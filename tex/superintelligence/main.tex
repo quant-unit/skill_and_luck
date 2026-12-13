@@ -33,8 +33,15 @@
 \newcommand{\gop}{\pi^{G}}
 \newcommand{\hh}{\widehat h}
 \newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \crefname{proposition}{proposition}{propositions}
 \Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{corollary}{corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
 
 % ==============================================================================
 % Title & Front Matter
@@ -51,28 +58,34 @@
 If every investment manager knew the conditional distribution of
 returns, would everyone hold the market? In a market with delegated investment,
 an AI manager who also knows the client's liabilities holds a hedge plus a share
-of the remaining market risk. The client's risk tolerance determines that share.
+of the remaining market risk, scaled by the client's risk tolerance.
 The market portfolio maximizes expected log growth only under a restriction on
 aggregate risk tolerance and hedging demand. We show that convergence of
 forecasts reduces portfolio dispersion within a client type, while better
-information about liabilities can increase it across types. With unit risk
-tolerance and unchanged mean forecast error, the two gains add in the clients'
-objective and subtract in average financial log growth. In a two-stock example,
-correcting all forecast and hedging errors leaves the distribution of holdings
-unchanged. With short-sale limits, learning about clients can even reduce
-dispersion. We propose measuring the value of matching portfolios to clients by
-randomly reassigning recommendations within risk categories. The comparison
-requires no estimate of expected returns.
+information about liabilities can increase it across types. Under a unit-tolerance
+arithmetic-surplus mandate with unchanged mean forecast error, the two gains add
+in the clients' objective and subtract in average financial log growth (and the
+same structure carries over to multiplicative CRRA funding-ratio utility, where
+true log utility eliminates hedging). Conversely, if shared AI models collapse
+disagreement while introducing common forecast bias---algorithmic monoculture---tracking
+error vanishes even as individual decision loss rises and contrarian rents widen.
+In a two-stock example, correcting all forecast and hedging errors leaves the
+distribution of holdings unchanged; with short-sale limits, learning about clients
+can even reduce dispersion. We synthesize the structural parameters shaping
+AI-managed public markets and propose measuring the value of client-portfolio
+matching by randomly reassigning recommendations within risk categories, a test
+requiring no estimate of expected returns.
 \end{abstract}
 
-\labsKeywords{Artificial intelligence; Portfolio choice; Growth optimality; Liability hedging.}
+\labsKeywords{Artificial intelligence; Portfolio choice; Growth optimality; Liability hedging; Algorithmic monoculture.}
 
 \labsJEL{G11, G12, G14, D83.}
 
 \bigskip
-\noindent This paper takes up the questions on information and delegation in
-Section~7 of the companion survey \emph{On the Growth-Optimal Portfolio}
-(December 2026).
+\noindent This paper takes up the questions on information convergence, delegation,
+and performance attribution raised in the companion Tausch Capital Labs surveys
+\emph{On the Growth-Optimal Portfolio} (Section~7, December 2026) and
+\emph{Skill and Luck in Financial Portfolios} (December 2026).
 
 \section{Introduction}\label{sec:intro}
 
@@ -151,19 +164,44 @@ utility in \citet{Samuelson1971}.
 
 \subsection{Relation to earlier work}
 
-\citet[pp.~315--322]{Sharpe1990} aggregates
-risk tolerances and derives two-fund separation. \citet{Cochrane1999} asks
-which risks an investor should bear differently from the average investor.
-In a model of sustainable investing, \citet[Proposition~3]{PastorStambaughTaylor2020}
-show how relative tastes generate tilts around the market. Our question is how
-the ability to \emph{observe} a client's desired hedge changes the interpretation
-of a manager's tracking error.
+Three strands of financial economics meet in this paper. First, in portfolio choice
+and asset pricing with heterogeneous mandates, \citet[pp.~315--322]{Sharpe1990}
+aggregates risk tolerances and derives two-fund separation,
+\citet{SharpeTint1990} formalize local arithmetic-surplus optimization against
+liabilities, \citet{Merton1971,Merton1973} and \citet{Viceira2001} derive
+intertemporal and nontradable labor-income hedging demands, \citet{Cochrane1999}
+asks which risks an investor should bear differently from the average investor, and
+\citet[Proposition~3]{PastorStambaughTaylor2020} show how relative non-pecuniary
+tastes generate tilts around the market. Our question is how the ability to
+\emph{observe} a client's desired hedge alters both equilibrium dispersion and the
+interpretation of a manager's tracking error.
 
-In the one-asset model of \citet[slides 14--16]{DouEtAl2026}, under weak
-feedback and their learning conditions, the expected coefficients of AI trading
-rules based on prices converge to those of an uninformed rational expectations
-investor. We take forecast quality as given and ask what a common trading rule
-does when applied to different clients.
+Second, in information equilibrium and algorithmic trading,
+\citet{GrossmanStiglitz1980} establish the tension between costly information
+production and price informativeness, while \citet{FarboodiVeldkamp2020} analyze
+the long-run equilibrium effects of financial data technology on asset prices and
+uncertainty. In the one-asset model of \citet[slides 14--16]{DouEtAl2026}, under
+weak feedback and their learning conditions, the expected coefficients of AI
+trading rules based on prices converge to those of an uninformed rational
+expectations investor, whereas \citet[Section~7.3.2]{Li2026} studies how higher
+data productivity reshapes cross-stock ownership specialization. When trading is
+costly, \citet{GarleanuPedersen2013} and \citet{JensenKellyMalamudPedersen2026}
+show that quadratic market impact bends the implementable efficient frontier
+downward with investor scale and shifts weights toward slower-decaying signals. We
+take forecast quality as given and isolate what a common trading rule does when
+applied to heterogeneous clients.
+
+Third, in growth optimality, evolutionary finance, and performance attribution,
+\citet{Kelly1956}, \citet{Samuelson1971}, \citet{KaratzasKardaras2007}, and
+\citet{PlatenRunggaldier2007} separate the num{\'e}raire/viability role of the GOP
+from non-logarithmic utility choice; \citet{Sandroni2000},
+\citet{BlumeEasley2006}, \citet{KoganRossWangWesterfield2006,KoganRossWangWesterfield2017},
+\citet{Yan2008}, \citet{EvstigneevHensSchenkHoppe2008}, and
+\citet{BottazziDindoGiachini2018} map when market selection forces convergence to
+belief accuracy or Kelly compounding versus persistent heterogeneity; and
+\citet{FamaFrench2010}, \citet{Mauboussin2012}, and \citet{GilbertWells2019}
+document how narrowing skill dispersion leaves observed performance dominated by
+luck.
 
 \section{A market for delegated portfolios}\label{sec:model}
 
@@ -191,8 +229,12 @@ to a liability. The client's local objective, up to constants, is
 \begin{equation}\label{eq:client}
   U_i(w)= w^\top\mu-\frac{1}{2\tau_i}\norm{w-h_i}^2 .
 \end{equation}
-This criterion prices the variance of assets less liabilities. It is a local mandate.
-It omits future consumption choices and changes in investment opportunities. With \(h_i=0\) and \(\tau_i=1\) it gives expected log growth above cash.
+This criterion is a local mean--variance \emph{arithmetic-surplus mandate}
+\citep{SharpeTint1990}: it prices the variance of assets less liabilities per
+dollar of wealth, while omitting future consumption choices and shifts in
+investment opportunities. With \(h_i=0\) and \(\tau_i=1\) it coincides with
+expected financial log growth above cash; \Cref{rem:crra} shows how the same
+linear structure extends to multiplicative CRRA utility over a funding ratio.
 
 An adviser observes a client category \(C(i)\), including risk tolerance,
 and uses its wealth-weighted average hedge
@@ -258,6 +300,39 @@ over after all hedges. With no liabilities, every client holds the same
 \emph{risky mix}, but the amount invested in that mix depends on risk
 tolerance. The risky mix itself can differ once liabilities enter.
 
+\begin{remark}[Multiplicative CRRA funding-ratio utility]\label{rem:crra}
+Suppose client~\(i\) instead maximizes local constant relative risk aversion
+(CRRA) utility over the funding ratio \(F_t=W_t/L_t\) with risk aversion
+\(\gamma_i=1/\tau_i>0\), where \(dL_t/L_t=\mu_L\,dt+h_i^\top\sigma\,dZ_t+dL_{\perp,t}\).
+By It\^o's formula, the local certainty-equivalent drift of \(F_t^{1-\gamma_i}/(1-\gamma_i)\)
+equals \(w^\top\mu-\frac{\gamma_i}{2}\norm{w}^2+(\gamma_i-1)w^\top\Sigma h_i\)
+up to terms independent of \(w\), yielding
+\begin{equation}\label{eq:crra_choice}
+  w_{ij}^{\mathrm{CRRA}}=(1-\tau_i)\hh_i+\tau_i\Sigma^{-1}(\mu+e_j).
+\end{equation}
+Thus every result in this paper carries over verbatim to multiplicative CRRA
+utility upon replacing \(h_i\) by the effective hedge \(\tilde h_i=(1-\tau_i)h_i\).
+Crucially, however, \emph{true logarithmic utility} (\(\tau_i=1\)) satisfies
+\(\log(W_t/L_t)=\log W_t-\log L_t\) and therefore carries \emph{zero} liability
+hedging demand (\(w_{ij}^{\mathrm{CRRA}}=\gop+\Sigma^{-1}e_j\)), whereas hedging
+strengthens monotonically as risk aversion rises (\(\tau_i<1\); cf.\
+\citealp{Merton1971,Viceira2001}). Whenever we specialize below to \(\tau_i=1\)
+with nonzero hedges, the mandate is strictly the arithmetic-surplus objective
+\eqref{eq:client}, not logarithmic utility.
+\end{remark}
+
+\begin{remark}[Investor scale and trading frictions]\label{rem:scale}
+\Cref{prop:clearing} assumes frictionless trading at exogenous \(\Sigma\).
+Under quadratic market impact \(\frac{1}{2}\Delta x_t^\top\Lambda_t\Delta x_t\)
+and dynamic return predictability, \citet{GarleanuPedersen2013} and
+\citet{JensenKellyMalamudPedersen2026} show that net Sharpe ratios decline
+strictly with portfolio volatility and assets under management \(w_i\), shifting
+larger pools smoothly toward slower-decaying signals. Even with identical
+superintelligent forecasts (\(e_j\equiv0\)) and zero liabilities (\(h_i\equiv0\)),
+heterogeneity in investor scale \(w_i\) therefore creates an additional
+friction-driven wedge against universal portfolio convergence.
+\end{remark}
+
 
 \section{Can a superintelligent investor beat the market?}\label{sec:beat}
 
@@ -294,9 +369,22 @@ Now let a fraction \(x\) of wealth have an autonomous compounding mandate
 \end{equation}
 At fixed supply weights the gap in exposures shrinks to zero as \(x\to1\).
 The fraction of wealth \emph{managed by AI} can already be one at \(x=0\).
-The share \(x\) is a comparative static. Predicting its evolution requires
-a theory of saving, withdrawals and survival. Even in complete markets,
-selection can depend on patience and beliefs \citep{BlumeEasley2006}.
+The share \(x\) is a comparative static; evolutionary finance shows why
+\(x\to1\) is neither rapid nor guaranteed. In dynamically complete economies
+with endogenous savings, bounded endowments or bounded relative risk aversion
+force selection to operate on \emph{belief accuracy and patience} rather than
+logarithmic risk aversion \citep{Sandroni2000,BlumeEasley2006,KoganRossWangWesterfield2017},
+so equally well-informed AI agents serving heterogeneous human principals
+(\(\tau_i\neq1\)) can coexist indefinitely. Even when beliefs differ, wealth
+selection half-lives on aggregate equity run to centuries and are easily overturned
+by modest patience or fee differences \citep{Yan2008}, vanishing pessimists can
+retain substantial price impact \citep{KoganRossWangWesterfield2006}, and slowly
+declining absolute risk aversion lets inaccurate investors keep half of aggregate
+consumption \citep{KoganRossWangWesterfield2017}. Only under fixed-mix rules with
+common saving rates and an exact objective Kelly trader does global convergence to
+Kelly obtain \citep{EvstigneevHensSchenkHoppe2008}, whereas without exact
+probabilities endogenous price feedback sustains oscillating heterogeneity
+\citep{BottazziDindoGiachini2018}.
 
 \subsection{Four performance comparisons}
 
@@ -333,6 +421,13 @@ With equal initial wealth, for \(c>1\),
 \end{equation}
 A realized winner is entirely possible. The inequality rules out a guaranteed
 gain and gives little protection against mistaking a lucky record for skill.
+Indeed, \eqref{eq:tail} links superintelligence directly to the ``paradox of
+skill'' documented in \citet{FamaFrench2010}, \citet{Mauboussin2012},
+\citet{GilbertWells2019}, and the companion survey \emph{Skill and Luck in
+Financial Portfolios}: as AI compresses true skill dispersion across managers
+(\(F\to0\)), irreducible return volatility leaves the \(1/c\) luck tail intact,
+making ex-post alpha attribution \emph{harder} rather than easier even as average
+decision quality improves.
 
 \section{When better advice widens portfolio dispersion}\label{sec:dispersion}
 
@@ -407,14 +502,51 @@ For example, if each centered error contracts by a factor
 \(\rho\in[0,1]\), then \(J=(1-\rho^2)F\). At fixed mean error, when \(J=K>0\),
 clients gain on average with no change in dispersion or average log growth.
 When \(K>J>0\), both sources of advice improve and average financial growth
-falls. If instead all managers start repeating a large common error, \(F'\)
-is zero but the loss in \eqref{eq:loss} can increase. A smaller \(F\) alone
-is weak evidence of better forecasts.
+falls. What if instead shared foundation models or training corpora collapse
+disagreement while introducing a \emph{common} forecast error \(\bar e'\neq\bar e\)?
 
-The comparison places wealth weights on client objectives. A gain in the
-average need not benefit every client. Likewise, \(\bar g\) averages individual
-growth rates. A fund pooling all accounts earns \(g(m)\). Confusing these
-two quantities would erase the cost of offsetting active risks.
+\begin{corollary}[Algorithmic monoculture and common bias]\label{cor:monoculture}
+Under the assumptions of \Cref{prop:learning}, drop the restriction
+\(\bar e'=\bar e\) and write
+\(\Delta_{\mathrm{alloc}}\equiv\frac{1}{2}\bigl(\frac{\bar\tau}{\sum_i s_i\tau_i^2}J
++\sum_i\frac{s_i}{\tau_i}\norm{\hh'_i-\hh_i}^2\bigr)\)
+for the allocative gain in \eqref{eq:Uchange}. Then:
+\begin{align}
+  \bar g'-\bar g &= -m^\top(\bar e'-\bar e)+\tfrac{1}{2}(J-K),\label{eq:g_mono}\\
+  \bar U'-\bar U &= -m^\top(\bar e'-\bar e)+\Delta_{\mathrm{alloc}},\label{eq:U_mono}\\
+  L'-L &= \tfrac{\bar\tau}{2}\bigl(\dual{\bar e'}^2-\dual{\bar e}^2\bigr)-\Delta_{\mathrm{alloc}}.\label{eq:L_mono}
+\end{align}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:clearing}, \(\mu'-\mu=-(\bar e'-\bar e)\), while \eqref{eq:active}
+shows that equilibrium holdings \(w_{ij}\) do not depend on \(\bar e\). Since
+\(\sum_{ij}s_i p_j w_{ij}=m\), changing \(\bar e\) shifts both \(g(m)\) and
+\(\bar U=\sum_{ij}s_i p_j[w_{ij}^\top\mu-\frac{1}{2\tau_i}\norm{w_{ij}-h_i}^2]\)
+by \(m^\top(\mu'-\mu)=-m^\top(\bar e'-\bar e)\), yielding \eqref{eq:g_mono} and
+\eqref{eq:U_mono}. Equation \eqref{eq:L_mono} follows directly from decomposing
+\(\sum_j p_j\dual{e_j}^2=\dual{\bar e}^2+F/\sum_i s_i\tau_i^2\) in \eqref{eq:loss}.
+\end{proof}
+
+\Cref{cor:monoculture} separates two effects of algorithmic monoculture
+(\(F'=0\) with \(\bar e'\neq0\)). In fixed-supply clearing, a common bullish bias
+(\(m^\top\bar e'>0\)) leaves equilibrium holdings unchanged while compressing true
+forward market returns and realized growth one-for-one via \(-m^\top\bar e'\).
+Simultaneously, it raises individual price-taking decision loss \(L\) quadratically
+by \(\frac{\bar\tau}{2}\dual{\bar e'}^2\) and shifts \(\gop\) away from \(m\) by
+\(-\Sigma^{-1}\bar e'\) in \eqref{eq:gop}---creating an exact arbitrage-like rent
+for any uncorrupted contrarian even though cross-sectional disagreement \(F'\) is
+zero. A smaller \(F\) alone is therefore weak evidence of better forecasts.
+
+Two further qualifications apply to \Cref{prop:learning}. First, the comparison
+places wealth weights on client objectives; a gain in the average need not benefit
+every client, and \(\bar g\) averages individual growth rates rather than computing
+the growth rate \(g(m)\) of a pooled fund (confusing the two erases the cost of
+offsetting active risks). Second, independent client--manager assignment
+(\(s_i p_j\)) ensures that client tilts \(b_i\) and manager errors \(a_{ij}\) are
+orthogonal in \(D\) and \eqref{eq:loss}. In live markets where institutional and
+retail clients sort selectively into different managers (\(q_{ij}\neq s_i p_j\)),
+cross-terms between \(b_i\) and \(a_{ij}\) mix forecast error with mandate
+heterogeneity, motivating the balanced paired-mandate design in \Cref{sec:design}.
 
 \subsection{Two stocks and four accounts}\label{sec:example}
 
@@ -537,15 +669,49 @@ Log volatility through the news date rises from \(10\%\) to \(17.3\%\). After
 that date it falls from \(17.3\%\) to \(10\%\). Full-horizon log volatility
 remains \(20\%\).
 
-The full-horizon result depends on a fixed dividend distribution. In a model
+The full-horizon result depends on a fixed dividend distribution (and pricing in
+units of the date-2 consumption claim normalizes the interim real short rate to
+zero, abstracting from interest-rate jumps at date~1). In a model
 with endogenous information processing and a long-lived asset,
 \citet{FarboodiVeldkamp2020} show how better future processing can raise
 current uncertainty about resale payoffs under sufficiently low risk aversion.
 In our example, changes in productivity, market concentration or the incidence
 of catastrophic losses could change \(a_0\) or \(V\) itself. A pure increase in
 \(a_0\) scales today's price and expected cash flow together. A change in \(V\)
-alters the full-horizon premium. The effects of AI on production and on the
+alters the full-horizon premium, directly shifting both the permanent stochastic
+discount factor entropy bound \citep{AlvarezJermann2005} and option-implied
+market return bounds \citep{Martin2017}. The effects of AI on production and on the
 timing of price discovery therefore require different evidence.
+
+\Cref{tab:parameters} summarizes the structural parameters that shape an
+AI-managed public market across \Cref{sec:model,sec:beat,sec:dispersion,sec:volatility}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Key structural parameters shaping an AI-managed public market.}
+Each row reports the ceteris paribus effect of an increase in the listed parameter
+across our baseline conditional equilibrium (\Cref{sec:model,sec:beat,sec:dispersion}),
+the news-timing economy (\Cref{sec:volatility}), and scale-friction extensions
+(\Cref{rem:scale}).}
+\label{tab:parameters}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth} >{\raggedright\arraybackslash}p{.16\linewidth} >{\raggedright\arraybackslash}p{.16\linewidth} >{\raggedright\arraybackslash}p{.16\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Market premium \(\mu_M^{\rm total}\)} & \textbf{Volatility} & \textbf{GOP gap \(\gop - m\)} & \textbf{Dispersion \(D\) \& welfare \(\bar U, L\)}\\
+\midrule
+Aggregate risk tolerance \(\bar\tau\) & Falls (for residual risk \(v_M > m^\top\Sigma\bar h\)) & Fixed (\(\Sigma\)) & Moves toward \(-m\) if \(\bar\tau > 1\); \(0\) at \eqref{eq:condition} & Alters between-client tilts \((\tau_i/\bar\tau - 1)(m-\bar h)\).\\[3pt]
+Aggregate hedge demand \(\bar h\) & Falls when \(m^\top\Sigma\bar h > 0\) & Fixed (\(\Sigma\)) & Shifts by \(-\bar h/\bar\tau\) & Dispersion depends on cross-sectional variance of \(h_i\), not \(\bar h\).\\[3pt]
+Autonomous GOP share \(x\) & Moves toward \(r + v_M\) & Fixed (\(\Sigma\)) & Shrinks monotonically toward \(0\) \eqref{eq:share} & Compresses \(D\to 0\) only if \(x\to 1\) dominates human mandates.\\[3pt]
+Forecast agreement \(J = F-F'\) & Unchanged (fixed \(\bar e\)) & Fixed (\(\Sigma\)) & Unchanged & \(D\) falls by \(J\); \(\bar g\) rises by \(J/2\); \(\bar U\) rises, \(L\) falls.\\[3pt]
+Client hedge refinement \(K\) & Unchanged & Fixed (\(\Sigma\)) & Unchanged & \(D\) rises by \(K\) (unconstrained; may fall with \(w\ge 0\)); \(\bar g\) falls by \(K/2\); \(\bar U\) rises.\\[3pt]
+Common AI bias \(\bar e\) (monoculture) & Shifts by \(-m^\top\bar e\) & Fixed (\(\Sigma\)) & Shifts by \(-\Sigma^{-1}\bar e\) & Holdings \(w_{ij}\) \& \(F\) invariant, yet \(L\) rises by \(\frac{\bar\tau}{2}\dual{\bar e}^2\) (\Cref{cor:monoculture}).\\[3pt]
+Earlier news (\(-v\) at fixed \(V\)) & Pulls return earlier; full-horizon fixed & Front-loaded (early \(\uparrow\), late \(\downarrow\)) & Unchanged full-horizon & Unchanged full-horizon; real-economy shifts in \(V\) change permanent SDF \& \(\text{SVIX}^2\).\\[3pt]
+Wealth scale \& impact \(w_i\Lambda\) & Net premium falls in \(w_i\) & Net Sharpe falls in \(\sigma\) & Practical gap widens vs.\ frictionless \(\gop\) & Creates scale-driven portfolio dispersion across AUM tiers (\Cref{rem:scale}).\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{How to tell the two kinds of learning apart}\label{sec:design}
 
@@ -646,16 +812,25 @@ averages to zero in the new one,
 This is twice the gain from disclosure alone in \eqref{eq:Uchange}. Random
 assignment can give someone the opposite hedge. In panel B of
 \Cref{fig:accounts}, correct matching is worth 36 basis points per year
-relative to random assignment and 18 relative to pooling.
+relative to random assignment and 18 relative to pooling. Note an important
+empirical boundary: while \(M\) eliminates estimation of \(\mu\) completely, it
+still requires \(\Sigma\) and the client exposure \(h_i\). In the synthetic
+paired-mandate benchmark of \Cref{sec:design}, \(h_i\) is known by construction; in
+live client accounts, \(M\) must be evaluated using observable liability proxies
+(such as industry labor-income betas or pension benefit duration), inheriting
+attenuation if those proxies are noisy.
 
 \subsection{The private-capital boundary}
 
-Two bidders can agree on a company's existing cash flows and differ on what
-each could generate after taking control.
-\citet[Tables 15--16 and 19--20]{GompersKaplanMukharlyamov2015} document how
-private equity investors describe their roles in sourcing deals, appointing
+In our public-market model, portfolio weights \(w\) allocate claims over an
+exogenous cash-flow distribution \((a_0, V)\). In control buyouts and venture
+capital, that boundary breaks: two bidders can agree on a company's existing cash
+flows and still differ on what \((a_0, V)\) each could generate after taking
+control. \citet[Tables 15--16 and 19--20]{GompersKaplanMukharlyamov2015} document
+how private equity investors describe their roles in sourcing deals, appointing
 directors and replacing managers. None of these roles guarantees protection
-from automation.
+from automation, yet operational control alters the cash-flow process itself rather
+than merely forecasting it.
 
 Compare sealed valuations of the same deal under a common operating plan
 and under each bidder's own plan. Better analysis of a shared data room
