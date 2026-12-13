@@ -1,0 +1,699 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[sc]{mathpazo}
+\linespread{1.08}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usepackage{caption,fancyhdr,titlesec}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage{doi}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentSlate}{HTML}{326678}
+\definecolor{SoftTint}{HTML}{EDF3F7}
+\definecolor{TextGray}{HTML}{334155}
+\titleformat{\section}{\large\bfseries\color{PrimaryNavy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{PrimaryNavy}}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont={bf,color=PrimaryNavy},labelsep=period,margin=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{How Does the Superintelligent Portfolio Look?}}
+\fancyhead[R]{\small\textsc{Working Paper}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\bibsep}{6pt}
+\urlstyle{same}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\DeclareMathOperator{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\Sigma}}
+\newcommand{\dual}[1]{\lVert #1\rVert_{\Sigma^{-1}}}
+\newcommand{\gop}{\pi^{G}}
+\newcommand{\hh}{\widehat h}
+\newtheorem{proposition}{Proposition}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\hypersetup{pdftitle={How Does the Superintelligent Portfolio Look?},
+  pdfsubject={Forecast accuracy, client mandates, and the growth-optimal portfolio}}
+
+\title{\vspace{-0.65cm}\LARGE\bfseries\color{PrimaryNavy}
+  How Does the Superintelligent Portfolio Look?}
+\author{Working Paper \enspace$\cdot$\enspace First Draft}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent If every investment manager knew the conditional distribution of
+returns, would everyone hold the market? In a market with delegated investment,
+an AI manager who also knows the client's liabilities holds a hedge plus a share
+of the remaining market risk. The client's risk tolerance determines that share.
+The market portfolio maximizes expected log growth only under a restriction on
+aggregate risk tolerance and hedging demand. We show that convergence of
+forecasts reduces portfolio dispersion within a client type, while better
+information about liabilities can increase it across types. With unit risk
+tolerance and unchanged mean forecast error, the two gains add in the clients'
+objective and subtract in average financial log growth. In a two-stock example,
+correcting all forecast and hedging errors leaves the distribution of holdings
+unchanged. With short-sale limits, learning about clients can even reduce
+dispersion. We propose measuring the value of matching portfolios to clients by
+randomly reassigning recommendations within risk categories. The comparison
+requires no estimate of expected returns.
+\end{abstract}
+
+% A cell reports the weight of the first of two stocks.
+\newcommand{\cellweight}[3]{%
+  \ifnum#3>50 \def\filltone{AccentSlate}\def\inktone{white}%
+  \else \def\filltone{SoftTint}\def\inktone{PrimaryNavy}\fi
+  \node[fill=\filltone,text=\inktone,minimum width=1.98cm,minimum height=.86cm,
+    font=\large\bfseries] at (#1,#2) {#3\%};}
+\newcommand{\panel}[6]{%
+  \begin{scope}[xshift=#1cm]
+    \node[font=\bfseries\small,text=PrimaryNavy] at (0,1.56) {#2};
+    \node at (-.3,.91) {Manager 1};
+    \node at (1.73,.91) {Manager 2};
+    \node[anchor=east] at (-1.38,.13) {Client A};
+    \node[anchor=east] at (-1.38,-.77) {Client B};
+    \cellweight{-.3}{.13}{#3}\cellweight{1.73}{.13}{#4}
+    \cellweight{-.3}{-.77}{#5}\cellweight{1.73}{-.77}{#6}
+  \end{scope}}
+\medskip
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,text=TextGray]
+  \panel{0}{A.\enspace Managers disagree}{80}{20}{80}{20}
+  \panel{7.5}{B.\enspace Clients hedge different risks}{80}{80}{20}{20}
+\end{tikzpicture}
+\caption{\textbf{Who holds the 80\% position?} Each cell gives the share of an
+account invested in stock 1. Stock 2 receives the balance. In both markets,
+half the accounts hold 80\% and half hold 20\%. Read across a row to compare
+managers, then down a column to compare clients. \Cref{sec:example} derives both
+allocations with the same market weights and return distribution.}
+\label{fig:accounts}
+\end{figure}
+
+\bigskip
+\noindent\small\textbf{Keywords}\quad Artificial intelligence, portfolio choice,
+growth optimality, liability hedging.\\[4pt]
+\textbf{JEL classification}\quad G11, G12, G14, D83.
+\par\bigskip
+\noindent\textcolor{TextGray}{This paper takes up the questions on information
+and delegation in Section~7 of the companion survey
+\emph{On the Growth-Optimal Portfolio} (December 2026).}
+\normalsize
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+
+A worker's salary and retirement savings both depend on her employer.
+A pension plan owes benefits linked to wages in the same industry. If the
+firm's stock tends to rise with those wages, a manager may sell it for the
+worker and buy it for the plan. Better analysis of the firm could give both
+clients the same forecast. Better knowledge of the clients could push their
+portfolios further apart.
+
+We use \emph{superintelligence} as a limiting experiment in delegated investment.
+Every system can recover the correct conditional distribution given the same
+public information and solve its assigned optimization problem. Future shocks
+remain uncertain. A separate decision determines whether a principal discloses
+a liability, authorizes a hedge, or simply instructs the system to compound
+wealth. This distinction matters even if a single provider manages the entire
+market.
+
+Do managers agree on what to buy for a given client? Do all clients hold the
+market? Does the market maximize expected log growth? A common forecast can
+settle the first question under common implementation rules. The second depends
+on how clients differ. The third depends on aggregate demand for risk. Equally
+cautious clients can all hold the market while a growth investor would borrow
+to buy more of it. Offsetting demands for insurance can leave the market
+growth-optimal even though nobody holds it.
+
+Our main result concerns what one can infer from a change in dispersion.
+Consider two improvements. The first removes differences in forecasts. The
+second gives managers finer information about clients' obligations. We measure
+holdings in units of active return variance. A reduction of \(J\) in disagreement
+and an increase of \(K\) in the variance of correctly identified hedges change
+total dispersion by \(K-J\). With unit risk tolerance and unchanged average
+beliefs, the gain in the clients' objective is instead \((K+J)/2\). Thus a
+complete absence of change in dispersion can conceal an economically valuable
+change in who bears risk. \Cref{fig:accounts} illustrates the identification
+problem.
+
+The distinction also changes how to evaluate a manager. The value of
+information to a single investor facing fixed prices is central to
+\citet{Kelly1956}. In a diffusion, a better estimate of the market price of risk can
+raise attainable log growth \citep[Corollaries 4--5]{PlatenRunggaldier2007}.
+When every investor upgrades, the expected returns that clear the market can
+change. And a client who wants to fund a liability can rationally give up
+financial growth, a concrete instance of the distinction between growth and
+utility in \citet{Samuelson1971}.
+
+\subsection{Relation to earlier work}
+
+\citet[pp.~315--322]{Sharpe1990} aggregates
+risk tolerances and derives two-fund separation. \citet{Cochrane1999} asks
+which risks an investor should bear differently from the average investor.
+In a model of sustainable investing, \citet[Proposition~3]{PastorStambaughTaylor2020}
+show how relative tastes generate tilts around the market. Our question is how
+the ability to \emph{observe} a client's desired hedge changes the interpretation
+of a manager's tracking error.
+
+In the one-asset model of \citet[slides 14--16]{DouEtAl2026}, under weak
+feedback and their learning conditions, the expected coefficients of AI trading
+rules based on prices converge to those of an uninformed rational expectations
+investor. We take forecast quality as given and ask what a common trading rule
+does when applied to different clients.
+
+\section{A market for delegated portfolios}\label{sec:model}
+
+\subsection{Securities, liabilities and information}
+
+Fix a date and state. There are \(n\) risky securities with current capitalization
+weights \(m\), \(\mathbf 1^\top m=1\), and a cash account in zero net supply
+earning \(r\). Under the physical law, risky total returns in excess of cash obey
+\begin{equation}\label{eq:returns}
+  dR=\mu\,dt+\sigma\,dZ,\qquad
+  \Sigma=\sigma\sigma^\top\succ0,\qquad
+  \norm{x}^2=x^\top\Sigma x .
+\end{equation}
+Here \(Z\) is a vector of standard Brownian motions. A portfolio \(w\) holds
+\(1-\mathbf 1^\top w\) in cash. Borrowing and short sales are allowed. We solve
+for the local excess drift \(\mu\) that clears the market at given \(m,\Sigma,r\)
+and wealth shares. This is a conditional equilibrium. It does not determine
+today's capitalization weights from firms' future dividends.
+
+Client type \(i\) accounts for wealth share \(s_i>0\) and has risk tolerance
+\(\tau_i>0\). Its net liability shock per dollar of wealth has traded component
+\(h_i^\top\sigma\,dZ\). An orthogonal component adds a constant to the variance
+of surplus. An outside income exposure enters \(h_i\) with the opposite sign
+to a liability. The client's local objective, up to constants, is
+\begin{equation}\label{eq:client}
+  U_i(w)= w^\top\mu-\frac{1}{2\tau_i}\norm{w-h_i}^2 .
+\end{equation}
+This criterion prices the variance of assets less liabilities. It is a local mandate.
+It omits future consumption choices and changes in investment opportunities. With \(h_i=0\) and \(\tau_i=1\) it gives expected log growth above cash.
+
+An adviser observes a client category \(C(i)\), including risk tolerance,
+and uses its wealth-weighted average hedge
+\begin{equation}\label{eq:proxy}
+  \hh_i=\E_s[h\mid C(i)]
+     =\frac{\sum_{k\in C(i)}s_k h_k}{\sum_{k\in C(i)}s_k}.
+\end{equation}
+For example, the category may initially distinguish pension plans by risk
+budget alone. Disclosing indexation terms lets the adviser distinguish
+nominal from wage-linked benefits within a budget. A refinement splits existing
+categories. The mean hedge stays \(\bar h=\sum_i s_i h_i=\sum_i s_i\hh_i\).
+This gives a specific meaning to more information about a client.
+
+Manager \(j\) serves fraction \(p_j>0\) of each type's wealth, with
+\(\sum_i s_i=\sum_j p_j=1\). Each account has one manager. The product
+\(s_i p_j\) describes assignment across accounts. Managers agree on \(\Sigma\)
+and forecast \(\mu+e_j\), where \(e_j\) is a drift error common to manager
+\(j\)'s clients. We specify these errors before returns are realized,
+allowing for a common bias \(\bar e=\sum_j p_j e_j\). The forecast error is
+an input to the model. Endogenous acquisition of costly signals and strategic
+price impact are outside its scope.
+
+\subsection{What clears the market?}
+
+The manager maximizes the category average of \eqref{eq:client} using its
+forecast. The unobserved within-category variance is independent of \(w\).
+Write \(\bar\tau=\sum_i s_i\tau_i\).
+
+\begin{proposition}[Market clearing]\label{prop:clearing}
+The unique optimal portfolios and clearing excess drift satisfy
+\begin{align}
+  w_{ij}&=\hh_i+\tau_i\Sigma^{-1}(\mu+e_j),\label{eq:choice}\\
+  \mu&=\frac{\Sigma(m-\bar h)}{\bar\tau}-\bar e .\label{eq:clearing}
+\end{align}
+In particular, the active portfolio separates into a client component and a
+manager component,
+\begin{equation}\label{eq:active}
+  w_{ij}-m=
+  \underbrace{\hh_i-\bar h+
+    \left(\frac{\tau_i}{\bar\tau}-1\right)(m-\bar h)}_{b_i}
+    +\underbrace{\tau_i\Sigma^{-1}(e_j-\bar e)}_{a_{ij}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first-order condition is \(\Sigma(w_{ij}-\hh_i)=\tau_i(\mu+e_j)\).
+The Hessian is negative definite. Weighting by \(s_i p_j\) and imposing
+\(\sum_{ij}s_i p_j w_{ij}=m\) gives \eqref{eq:clearing}. Substitution gives
+\eqref{eq:active}. The cash market clears because the risky weights in
+aggregate sum to one.
+\end{proof}
+
+A common upward error in the forecast lowers the true required drift that
+clears this market, one for one. It leaves no cross-sectional trace in
+\eqref{eq:active}. Managers can agree precisely and still be wrong. Conversely,
+when every \(e_j=0\) and the hedge is fully observed, the portfolio for client
+\(i\) is simply
+\begin{equation}\label{eq:answer}
+   \boxed{\displaystyle w_i^{\,*}=h_i+
+                 \frac{\tau_i}{\bar\tau}(m-\bar h).}
+\end{equation}
+Each client takes the hedge it needs, then bears a share of the risk left
+over after all hedges. With no liabilities, every client holds the same
+\emph{risky mix}, but the amount invested in that mix depends on risk
+tolerance. The risky mix itself can differ once liabilities enter.
+
+
+\section{Can a superintelligent investor beat the market?}\label{sec:beat}
+
+\subsection{Financial growth and the ownership of capital}
+
+For a self-financing portfolio, It\^o's formula gives the expected
+log growth rate \(g(w)=r+w^\top\mu-\norm{w}^2/2\). Completing the square gives
+the growth-optimal portfolio (GOP) and its advantage over the market,
+\begin{equation}\label{eq:gop}
+  \gop=\Sigma^{-1}\mu
+       =\frac{m-\bar h}{\bar\tau}-\Sigma^{-1}\bar e,
+  \qquad
+  g(\gop)-g(m)=\tfrac12\norm{\gop-m}^2.
+\end{equation}
+This is the portfolio a fully informed agent would choose \emph{if instructed
+to maximize financial growth}. When forecasts are correct, \(m=\gop\) holds
+exactly when
+\begin{equation}\label{eq:condition}
+  \bar h=(1-\bar\tau)m .
+\end{equation}
+This restriction is on averages. Universal market holding instead requires
+\(b_i=0\) for every client in \eqref{eq:active}. With no liabilities and all
+\(\tau_i=1/2\), everyone holds \(m\), yet \(\gop=2m\), financed by borrowing
+one dollar per dollar of wealth. With all \(\tau_i=1\) and equal and opposite
+nonzero hedges, \(\gop=m\), yet each informed adviser departs from \(m\).
+
+Now let a fraction \(x\) of wealth have an autonomous compounding mandate
+\((\tau,h)=(1,0)\), and let the remaining human principals have averages
+\((\bar\tau_H,\bar h_H)\). With correct forecasts,
+\begin{equation}\label{eq:share}
+  \gop-m=
+  \frac{1-x}{x+(1-x)\bar\tau_H}
+     \big[(1-\bar\tau_H)m-\bar h_H\big].
+\end{equation}
+At fixed supply weights the gap in exposures shrinks to zero as \(x\to1\).
+The fraction of wealth \emph{managed by AI} can already be one at \(x=0\).
+The share \(x\) is a comparative static. Predicting its evolution requires
+a theory of saving, withdrawals and survival. Even in complete markets,
+selection can depend on patience and beliefs \citep{BlumeEasley2006}.
+
+\subsection{Four performance comparisons}
+
+\emph{Arithmetic return.} The active expected excess return of an account is
+\((w_{ij}-m)^\top\mu\). A higher exposure to rewarded risk can make this
+positive with no informational advantage. When \(\bar h=\bar e=0\), it equals
+\((\beta_{ij}-1)m^\top\mu\), where
+\(\beta_{ij}=w_{ij}^\top\Sigma m/(m^\top\Sigma m)\).
+In that case a market regression has zero conditional intercept. With aggregate
+hedging demand, a market-only regression can omit a priced exposure.
+
+\emph{The average dollar.} At the same instant, clearing implies
+\(\sum_{ij}s_i p_j(w_{ij}-m)^\top dR=0\) before fees and trading costs.
+The comparison covers all holders in the specified market
+\citep{Sharpe1991}. A subset of AI managers can outperform at the expense of
+others. A higher fee directly reduces a client's net return.
+
+\emph{Expected log growth.} For any feasible \(w\),
+\(g(w)-g(m)=(\norm{m-\gop}^2-\norm{w-\gop}^2)/2\).
+A price taker can improve on the market exactly when the market is away from
+the GOP in this unconstrained model. The same calculation applies to an
+equal-weight rule \(u=\mathbf 1/n\). Its advantage requires \(u\) to be closer
+to the GOP in covariance distance. Precise estimation alone gives no such
+ranking.
+
+\emph{Realized wealth.} If \(m_t=\gop_t\) throughout an interval, the ratio
+of any admissible positive wealth process to market wealth is a nonnegative
+local martingale here, hence a supermartingale
+\citep[Definition~3.1]{KaratzasKardaras2007}. Indeed, its proportional
+drift is \((w_t-m_t)^\top(\mu_t-\Sigma_t m_t)=0\).
+With equal initial wealth, for \(c>1\),
+\begin{equation}\label{eq:tail}
+   \Pr\{W_T^w\ge c W_T^m\}\ \le\ 1/c .
+\end{equation}
+A realized winner is entirely possible. The inequality rules out a guaranteed
+gain and gives little protection against mistaking a lucky record for skill.
+
+\section{When better advice widens portfolio dispersion}\label{sec:dispersion}
+
+Let \(v_i=\sum_j p_j w_{ij}\) be the mean portfolio for client type \(i\).
+Define total active variance \(D\) and its within-type and between-type components,
+\begin{align}
+  D&=\sum_{ij}s_i p_j\norm{w_{ij}-m}^2,\label{eq:D}\\
+  F&=\sum_{ij}s_i p_j\norm{w_{ij}-v_i}^2,\qquad
+  B=\sum_i s_i\norm{v_i-m}^2 .\label{eq:FB}
+\end{align}
+The square root of \(D\) is root mean squared tracking error. Equivalently,
+\(D\,dt\) is the leading term in the expected wealth-weighted cross-sectional
+variance of instantaneous returns. By construction \(D=F+B\). The identity
+holds whenever the overall mean is \(m\). From \eqref{eq:active},
+\begin{equation}\label{eq:F}
+  F=\left(\sum_i s_i\tau_i^2\right)
+       \sum_j p_j\dual{e_j-\bar e}^2,\qquad
+  B=\sum_i s_i\norm{b_i}^2 ,
+\end{equation}
+where \(\dual{z}^2=z^\top\Sigma^{-1}z\).
+For a fixed client, the difference between two portfolios reflects only the
+difference between the forecasts, scaled by risk tolerance and the inverse
+covariance matrix. Agreement need not imply accuracy.
+
+\begin{proposition}[Learning about securities and clients]\label{prop:learning}
+Compare two economies with the same \(s,p,\tau,h,m,r,\Sigma\). Let forecast
+errors change from \(e_j\) to \(e'_j\) and refine the client categories, giving
+hedge estimates \(\hh'_i\). Define the reduction in disagreement and the size
+of the hedge revision by
+\[
+  J=F-F',\qquad
+  K=\sum_i s_i\norm{\hh'_i-\hh_i}^2 .
+\]
+Then \(B'=B+K\) and \(D'-D=K-J\).
+If also \(\bar e'=\bar e\), the changes in the wealth-weighted mean financial
+growth rate \(\bar g\) and mean client objective \(\bar U\) are
+\begin{align}
+ \bar g'-\bar g&=\tfrac12(J-K),\label{eq:gchange}\\
+ \bar U'-\bar U&=\frac12\left(
+   \frac{\bar\tau}{\sum_i s_i\tau_i^2}\,J+
+    \sum_i \frac{s_i}{\tau_i}\norm{\hh'_i-\hh_i}^2\right).\label{eq:Uchange}
+\end{align}
+In particular, at unit risk tolerance the client gain is \((J+K)/2\).
+\end{proposition}
+\begin{proof}
+Under a refinement,
+\(\delta_i=\hh'_i-\hh_i\) averages to zero in each old category. The old
+\(b_i\) is constant there because the category includes \(\tau_i\).
+Thus the cross term in \(\sum_i s_i\norm{b_i+\delta_i}^2\) vanishes,
+giving the result for \(B\).
+
+A fixed mean error holds \(\mu\) fixed by \eqref{eq:clearing}. Since the
+weighted mean portfolio is \(m\), expansion gives
+\(\bar g=g(m)-D/2\) in each economy. For the client objective, the true
+unconstrained optimum is \(w_i^\circ=h_i+\tau_i\Sigma^{-1}\mu\).
+Completing the square in \eqref{eq:client} yields mean loss
+\begin{align}
+  L&=\sum_{ij}s_i p_j\left[U_i(w_i^\circ)-U_i(w_{ij})\right]\notag\\
+   &=\frac12\sum_i\frac{s_i}{\tau_i}\norm{h_i-\hh_i}^2
+     +\frac{\bar\tau}{2}\sum_j p_j\dual{e_j}^2 .\label{eq:loss}
+\end{align}
+The cross term vanishes because assignment is independent and
+\(\sum_i s_i(h_i-\hh_i)=0\). Within each new category \(h_i-\hh'_i\) averages
+to zero and \(\delta_i/\tau_i\) is constant. The reduction in the first
+term is therefore half the weighted squared refinement in \eqref{eq:Uchange}.
+The squared mean error in the second term is unchanged. The remaining error
+variance falls by \(J/\sum_i s_i\tau_i^2\). The true optimum is unchanged,
+so the decrease in loss is the increase in \(\bar U\).
+\end{proof}
+
+For example, if each centered error contracts by a factor
+\(\rho\in[0,1]\), then \(J=(1-\rho^2)F\). At fixed mean error, when \(J=K>0\),
+clients gain on average with no change in dispersion or average log growth.
+When \(K>J>0\), both sources of advice improve and average financial growth
+falls. If instead all managers start repeating a large common error, \(F'\)
+is zero but the loss in \eqref{eq:loss} can increase. A smaller \(F\) alone
+is weak evidence of better forecasts.
+
+The comparison places wealth weights on client objectives. A gain in the
+average need not benefit every client. Likewise, \(\bar g\) averages individual
+growth rates. A fund pooling all accounts earns \(g(m)\). Confusing these
+two quantities would erase the cost of offsetting active risks.
+
+\clearpage
+\subsection{Two stocks and four accounts}\label{sec:example}
+
+Each stock carries a common shock with volatility \(15\%\) per year and an
+independent spread shock with opposite signs across stocks. Let
+\[
+ \sigma=\begin{pmatrix}.15& .10\\ .15&-.10\end{pmatrix},
+ \qquad m=(.5,.5)^\top,\qquad d=(.3,-.3)^\top .
+\]
+Two equally wealthy types have unit risk tolerance and \(h_A=d,\ h_B=-d\).
+Two managers each serve half of each type. In every case below \(\bar e=0\),
+so \(\mu=\Sigma m=(.0225,.0225)^\top\), market volatility is \(15\%\), and
+\(m=\gop\). The portfolio \(m+d\) holds \(80\%\) of stock 1. Its tracking
+error is \(\norm{d}=.06\), entirely from the spread shock.
+
+Initially managers observe the pooled liability, zero, and their errors are
+\(e_1=\Sigma d=-e_2\). Correcting their forecasts sends every account to the
+market. Revealing each liability restores the original distribution of
+positions, now sorted by client as in \Cref{fig:accounts}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Identical dispersion, different client outcomes.}
+Each column describes a separate market. Tracking errors are annualized percentages.
+Losses are in basis points per year. All figures are illustrative.}
+\label{tab:example}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ & \textbf{A. Disagreement} & \textbf{Common forecast} & \textbf{B. Tailored hedges}\\
+ & Pooled clients & Pooled clients & Known liabilities\\
+\midrule
+Within clients, \(\sqrt F\) & 6\% & 0\% & 0\%\\
+Between clients, \(\sqrt B\) & 0\% & 0\% & 6\%\\
+\textbf{All accounts}, \(\sqrt D\) & \textbf{6\%} & \textbf{0\%} & \textbf{6\%}\\
+Growth forgone, \(g(m)-\bar g\) & 18 & 0 & 18\\
+Client loss, \(L\) & 36 & 18 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The last step costs \(0.06^2/2=0.0018\) in annual log growth and removes
+the same amount of client loss. A manager judged on growth alone would
+decline the hedge. A client concerned with surplus would pay up to
+18 basis points per year for it, assuming a continuous fee and no other costs.
+
+
+\subsection{A reversal when clients prohibit short sales}\label{sec:constraint}
+
+The increase in \(B\) in \Cref{prop:learning} relies on unconstrained choice.
+Keep the two stocks, correct forecasts and unit risk tolerance, but
+require full investment without short sales. Write \(w=(.5+q,.5-q)^\top\)
+and \(h=(z,-z)^\top\). The objective is a constant minus
+\(0.20^2(q-z)^2/2\), with \(-.5\le q\le .5\).
+
+Consider four equal accounts. In one category the hedge targets \(z\) are
+\(0,.8\), and in the other they are \(0,-.8\). Before disclosure, managers
+choose the category means \(q=\pm .4\). After disclosure, the optimal tilts
+are \(0,.5,0,-.5\). Both allocations clear at the original drift by symmetry.
+Root mean squared tracking error \emph{falls} from \(8\%\) to \(7.07\%\).
+The mean squared hedge error also falls, from \(.16\) to \(.045\), improving
+the client objective by 23 basis points per year. The two accounts without
+liabilities give up their tilts entirely, while the other two can increase
+theirs by only ten percentage points. A test of dispersion should therefore
+record which constraints bind.
+
+\clearpage
+\section{Market returns and the timing of volatility}\label{sec:volatility}
+
+The market's expected arithmetic return, variance and log growth rates are
+\begin{equation}\label{eq:premium}
+ \mu_M^{\rm total}
+ =r+\frac{v_M-m^\top\Sigma\bar h}{\bar\tau}-m^\top\bar e,
+ \qquad v_M=m^\top\Sigma m,\qquad
+ g(m)=\mu_M^{\rm total}-\tfrac12 v_M .
+\end{equation}
+A liability that rises with the market makes market exposure useful as
+insurance and reduces the premium required to hold it. Greater aggregate
+risk tolerance compresses a positive premium for residual risk. Eliminating a
+common bullish error raises the true forward premium, while eliminating a
+bearish error lowers it. Neither \(J\) nor \(K\) enters \eqref{eq:premium}.
+The invariance of market volatility follows from holding \(\Sigma\) and
+\(m\) fixed.
+
+\paragraph{When does the news reach prices?}
+
+Consider a separate economy with trading at dates 0 and 1 and a single
+dividend \(X>0\) at date 2. All investors are identical. The representative
+investor consumes \(X\) at date 2 and has marginal utility \(X^{-\gamma}\),
+\(\gamma>0\). A claim paying one unit of consumption at date 2 serves as cash.
+A public signal at date 1 reveals part of the news about log dividends,
+\begin{equation}\label{eq:signal}
+ \log X=a_0+u+\varepsilon,\qquad
+ u\sim N(0,V-v),\quad \varepsilon\sim N(0,v),\quad
+ u\perp\varepsilon,\qquad 0<v<V .
+\end{equation}
+Only \(u\) is observed at date 1. Better public inference means a smaller
+\(v\) at fixed prior variance \(V\). Marginal utility valuation gives the price
+in units of the date-2 claim,
+\[
+  P_t=\frac{\E_t[X^{1-\gamma}]}{\E_t[X^{-\gamma}]}
+     =\exp\!\left(a_t+(\tfrac12-\gamma)v_t\right),
+ \quad (a_1,v_1)=(a_0+u,v),\quad v_0=V .
+\]
+The second equality follows from the normal exponential moment. Thus
+\begin{align}
+  \log(P_1/P_0)&=u+(\gamma-\tfrac12)(V-v),\label{eq:early}\\
+  \log(X/P_1)&=\varepsilon+(\gamma-\tfrac12)v .\label{eq:late}
+\end{align}
+A fall in \(v\) moves precisely as much log-return variance into the first
+interval as it removes from the second. The expected gross returns are
+\(e^{\gamma(V-v)}\) and \(e^{\gamma v}\), respectively. The full-horizon
+gross return \(X/P_0\) retains its entire distribution. An observer measuring
+volatility around the announcement will see the market become more volatile.
+An investor buying after the announcement faces less risk and a lower
+expected simple return.
+
+For example, set \(V=.04\) and reduce \(v\) from \(.03\) to \(.01\).
+Log volatility through the news date rises from \(10\%\) to \(17.3\%\). After
+that date it falls from \(17.3\%\) to \(10\%\). Full-horizon log volatility
+remains \(20\%\).
+
+The full-horizon result depends on a fixed dividend distribution. In a model
+with endogenous information processing and a long-lived asset,
+\citet{FarboodiVeldkamp2020} show how better future processing can raise
+current uncertainty about resale payoffs under sufficiently low risk aversion.
+In our example, changes in productivity, market concentration or the incidence
+of catastrophic losses could change \(a_0\) or \(V\) itself. A pure increase in
+\(a_0\) scales today's price and expected cash flow together. A change in \(V\)
+alters the full-horizon premium. The effects of AI on production and on the
+timing of price discovery therefore require different evidence.
+
+\clearpage
+\section{How to tell the two kinds of learning apart}\label{sec:design}
+
+\subsection{A test with paired mandates}
+
+\citet[Tables 2, 4 and 5]{BoreikoMassarotti2020} compared three profiles
+across 53 automated advisers in Germany and the United States. Their results
+show differences both across profiles and across platforms for the same
+profile. The recommendations do not identify how an improvement in the
+underlying technology would affect either dimension.
+
+We propose running each manager on every case in a common set of synthetic
+mandates. At each date, freeze the securities, public data, costs, covariance
+matrix and feasible set. Ask for portfolio weights including cash and separate
+forecasts of excess returns. Start with one risk tolerance and two opposite,
+known liability exposures. Run each case twice, once with only the pooled
+category visible and once with the relevant exposure disclosed. Randomize
+case order and reset manager state between requests. Repeat this design for
+each model version. Use dated inputs strictly preceding the forecast target
+and reserve new cases for evaluation.
+
+\Cref{tab:tests} summarizes the comparisons.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observable implications of the allocation rule.} Hold prices
+and the covariance matrix fixed in each comparison. The first two tests use
+recommendations. The last requires subsequent outcomes.}
+\label{tab:tests}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Comparison} & \textbf{Prediction} & \textbf{What would challenge it}\\
+\midrule
+Same client, different managers &
+Differences in weights equal \(\tau_i\Sigma^{-1}\) times differences in forecasts. &
+Managers with identical forecasts take persistently different positions for
+the same disclosed risk.\\[4pt]
+Same manager, finer disclosure &
+Weights change by \(\hh'_i-\hh_i\). Opposite liabilities induce opposite trades.
+The forecast stays fixed. &
+The manager changes its forecast when only the client's liability changes,
+or fails to reverse the hedge.\\[4pt]
+Same cases, new model version &
+If forecasts converge to the truth, both disagreement and the error of
+the mean forecast should fall. &
+Recommendations converge but the mean forecast performs worse on new
+observations.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Compute \(F\) and \(B\) from the balanced panel, centering on the panel's own
+mean portfolio. A sample of recommendations need not clear a market.
+For any panel mean \(\bar w\), average squared distance to an index \(m\)
+equals \(F+B+\norm{\bar w-m}^2\), with \(B\) now centered at \(\bar w\).
+Report the last term separately. In live accounts, selective matching of
+managers and clients can mix both sources of dispersion. Uneven adoption
+also matters. In \citet[Section~7.3.2]{Li2026}, a counterfactual increase in
+data productivity makes the owner bases of different stocks more distinct.
+That statistic compares stocks. Our test compares investors.
+
+For forecast evaluation, compare paired out-of-sample squared errors against
+the same subsequent returns over a fixed horizon. A single realization
+cannot reveal the conditional drift. Use repeated dates, preserve common
+shocks across managers when resampling time blocks, and keep repeated runs
+of one case together. This experiment tests portfolio demand. Estimating
+the market response in \eqref{eq:clearing} would also require aggregate
+positions, supplies and variation in market-wide adoption.
+
+\subsection{The value of assigning portfolios to the right clients}\label{sec:match}
+
+Keep each manager's recommendations after disclosure, \(w'_{ij}\). For each
+client \(i\), draw another recommendation from the same manager by sampling
+\(k\) independently within \(C(i)\) using wealth weights, allowing \(k=i\).
+The expected advantage of correct matching is
+\begin{align}
+ M&=\sum_{ij}s_i p_j\left[U_i(w'_{ij})-
+                 \E_{k\mid C(i)} U_i(w'_{kj})\right]\notag\\
+  &=\sum_{ij}\frac{s_i p_j}{\tau_i}\,h_i^\top\Sigma
+        \left(w'_{ij}-\E_{k\mid C(i)}w'_{kj}\right).
+        \label{eq:match}
+\end{align}
+Within each category, reassignment preserves the portfolio distribution in
+expectation. Risk tolerance is constant there. Hence the return and variance
+terms in \eqref{eq:client} cancel in the aggregate. Only covariance with the
+assigned liability matters. This comparison works for any recommendations,
+even with binding constraints.
+
+Under \eqref{eq:choice} the parenthesis in \eqref{eq:match} equals
+\(\delta_i=\hh'_i-\hh_i\).
+Since \(\delta_i\) averages to zero in the old category and \(h_i-\hh'_i\)
+averages to zero in the new one,
+\[
+   M=\sum_i\frac{s_i}{\tau_i}\norm{\delta_i}^2 .
+\]
+This is twice the gain from disclosure alone in \eqref{eq:Uchange}. Random
+assignment can give someone the opposite hedge. In panel B of
+\Cref{fig:accounts}, correct matching is worth 36 basis points per year
+relative to random assignment and 18 relative to pooling.
+
+\subsection{The private-capital boundary}
+
+Two bidders can agree on a company's existing cash flows and differ on what
+each could generate after taking control.
+\citet[Tables 15--16 and 19--20]{GompersKaplanMukharlyamov2015} document how
+private equity investors describe their roles in sourcing deals, appointing
+directors and replacing managers. None of these roles guarantees protection
+from automation.
+
+Compare sealed valuations of the same deal under a common operating plan
+and under each bidder's own plan. Better analysis of a shared data room
+could compress the first spread while leaving the second wide. Recording
+invitations and withdrawals would help distinguish narrower beliefs from
+a change in who gets to bid.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A superintelligent manager who knows the client's obligations holds the
+client's hedge plus a risk-tolerance-weighted share of what the market still
+needs someone to hold. If all clients instead ask for maximum expected
+log growth, their portfolios and the market coincide. Hiring one provider
+for every account does not impose that objective.
+
+The sharpest test is to give two managers the same client, then give one
+manager two clients with opposite liabilities. If the first pair of portfolios
+converges while the second pair moves apart, an unchanged distribution of
+tracking errors can conceal a shift from speculation to insurance. Judging
+the system by the return of its average account would miss precisely the
+service for which the clients hired it.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
