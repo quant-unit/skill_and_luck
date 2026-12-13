@@ -38,4 +38,5 @@ without costs that still had code came out identical.
 | `learning_cost_false_alarms.txt` | How often that test rejects a true formula |
 | `learning_cost.txt` | Output of `code/gop/test_learning_cost.py`, run once on the files above |
 | `learning_cost_exploratory.txt` | Why the 25 portfolios beat the formula, explored afterwards |
+| `premium_lifespan_feasibility.txt` | Can the life span of premia be measured? Simulated data |
 | `learning_cost_frozen.sha256` | Checksums of the test plan and the code, taken before the download |

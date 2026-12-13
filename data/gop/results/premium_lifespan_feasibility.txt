@@ -1,0 +1,12 @@
+25 portfolios, 100 years
+  S=0 half-life None: lags 1-12: +0.02 (true 0.00, s.d. 0.54) | lags 13-60: +0.00 (true 0.00, s.d. 0.25) | lags 61-120: -0.01 (true 0.00, s.d. 0.25) | lags 121-240: +0.01 (true 0.00, s.d. 0.18)
+  S=1 half-life None: lags 1-12: +1.03 (true 1.00, s.d. 0.65) | lags 13-60: +1.05 (true 1.00, s.d. 0.45) | lags 61-120: +1.04 (true 1.00, s.d. 0.44) | lags 121-240: +1.04 (true 1.00, s.d. 0.44)
+  S=1 half-life 5: lags 1-12: +0.92 (true 0.93, s.d. 0.49) | lags 13-60: +0.66 (true 0.66, s.d. 0.32) | lags 61-120: +0.36 (true 0.36, s.d. 0.27) | lags 121-240: +0.13 (true 0.13, s.d. 0.21)
+  S=2 half-life None: lags 1-12: +4.18 (true 4.00, s.d. 1.34) | lags 13-60: +4.12 (true 4.00, s.d. 1.27) | lags 61-120: +4.13 (true 4.00, s.d. 1.26) | lags 121-240: +4.16 (true 4.00, s.d. 1.26)
+  S=2 half-life 5: lags 1-12: +3.67 (true 3.71, s.d. 0.65) | lags 13-60: +2.66 (true 2.66, s.d. 0.47) | lags 61-120: +1.44 (true 1.43, s.d. 0.45) | lags 121-240: +0.52 (true 0.54, s.d. 0.38)
+  S=2 half-life 20: lags 1-12: +3.93 (true 3.93, s.d. 0.86) | lags 13-60: +3.63 (true 3.60, s.d. 0.76) | lags 61-120: +3.12 (true 3.08, s.d. 0.73) | lags 121-240: +2.41 (true 2.39, s.d. 0.70)
+2,800 stocks, 50 years
+  S=0 half-life None: lags 1-12: -0.87 (true 0.00, s.d. 7.38) | lags 13-60: -0.39 (true 0.00, s.d. 4.51) | lags 61-120: +0.15 (true 0.00, s.d. 3.06) | lags 121-240: +0.56 (true 0.00, s.d. 2.69)
+  S=2 half-life None: lags 1-12: +3.64 (true 4.00, s.d. 5.87) | lags 13-60: +3.80 (true 4.00, s.d. 4.31) | lags 61-120: +5.04 (true 4.00, s.d. 4.56) | lags 121-240: +3.58 (true 4.00, s.d. 2.90)
+  S=2 half-life 5: lags 1-12: +5.49 (true 3.71, s.d. 6.95) | lags 13-60: +2.41 (true 2.66, s.d. 3.52) | lags 61-120: +1.04 (true 1.43, s.d. 4.00) | lags 121-240: +0.84 (true 0.54, s.d. 3.35)
+  S=2 half-life 20: lags 1-12: +1.34 (true 3.93, s.d. 5.85) | lags 13-60: +4.74 (true 3.60, s.d. 4.05) | lags 61-120: +2.77 (true 3.08, s.d. 3.22) | lags 121-240: +1.95 (true 2.39, s.d. 3.39)

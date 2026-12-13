@@ -167,3 +167,19 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 - **Result:** All Sharpe ratios and weights match. One date was wrong: the full-sample Kelly weights
   do worst in January 2001, not in "the 1932 momentum crash". They go bankrupt in 1937, 1980, 1987,
   2001 and 2009, and in no month of 1932. Corrected in the paper.
+
+## 10. Feasibility: can we measure how long premia live? (2026-12-13)
+
+- **Question:** The formula failed because it assumes that nothing changes. Can the data say how fast
+  premia change, even if they cannot say what the premia are?
+- **Idea:** Multiply (whitened) returns of one month with those L months later and average. This
+  estimates how much of the squared Sharpe ratio survives L months.
+- **Repeat:** `python3 code/gop/explore_premium_lifespan.py`, simulated data only.
+- **Output:** `premium_lifespan_feasibility.txt`.
+- **Result:** Works for 25 portfolios over 100 years if the true Sharpe ratio is near 2: with a
+  half-life of five years, the estimate falls from 3.7 (s.d. 0.7) in the first year to 0.5 (0.4) after ten.
+  Marginal near 1. Hopeless for 2,800 single stocks over 50 years (s.d. 3 to 7, signal 4).
+- **Limits:** Covariances are known and constant here, but changing ones caused about two thirds of
+  the surplus in entry 8. By Proposition C.5, full competition erases the trace in returns, so a
+  curve at zero would not prove that nothing is hidden.
+- **Not done:** no literature search on this estimator, no real data.
