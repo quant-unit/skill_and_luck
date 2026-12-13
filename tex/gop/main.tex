@@ -1,61 +1,34 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt]{article}
 
 % ==============================================================================
-% Packages & Typography (matching tex/skill_and_luck/main.tex)
+% Tausch Capital Labs paper style (tauschlabs.sty). Build: latexmk -pdf main.tex
+% Fonts, margins, captions, page header and title block come from the style.
 % ==============================================================================
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in]{geometry}
-\usepackage[sc]{mathpazo}
-\linespread{1.08}
+\usepackage[utf8]{inputenc}   % TeX Live 2017 does not assume UTF-8
+\usepackage{tauschlabs}
 \usepackage{microtype}
 \setlength{\emergencystretch}{3em}
-\usepackage{textcomp}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,longtable,tabularx,multirow,array}
+\usepackage{mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
 \usepackage{pdflscape}
-\usepackage{caption}
 \usepackage{enumitem}
-\usepackage[dvipsnames,table]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.13}
 \usepackage{placeins}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hyphens]{url}
-\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{doi}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
-% ==============================================================================
-% Custom Colors, Styles, and Math Operators
-% ==============================================================================
-\definecolor{PrimaryNavy}{HTML}{1B365D}
-\definecolor{AccentSlate}{HTML}{3B6978}
-\definecolor{SoftTint}{HTML}{F3F6FA}
-\definecolor{WarmTint}{HTML}{FDF6EC}
-\definecolor{BorderGray}{HTML}{CBD5E1}
-\definecolor{TextGray}{HTML}{334155}
-
-\titleformat{\section}{\large\bfseries\color{PrimaryNavy}}{\thesection.}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{PrimaryNavy}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\itshape\color{TextGray}}{\thesubsubsection}{0.6em}{}
-
-\captionsetup{
-  font=small,
-  labelfont={bf,color=PrimaryNavy},
-  margin=8pt
-}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\textsc{On the Growth-Optimal Portfolio}}
-\fancyhead[R]{\small\textsc{A Critical Survey (1956--2026)}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+% Figure colours: the tokens of tausch.capital/LABS, indigo as the one accent.
+\definecolor{labInk}{HTML}{1A1A1A}
+\definecolor{labIndigo}{HTML}{3A34C0}
+\definecolor{labIndigoDim}{HTML}{E8E6F2}
+\definecolor{labPaperTwo}{HTML}{F3F1EC}
+\definecolor{labTrack}{HTML}{D5D0C6}
 
 \DeclareMathOperator{\E}{\mathbb{E}}
 \DeclareMathOperator{\Var}{Var}
@@ -89,24 +62,21 @@
 % ==============================================================================
 % Title & Front Matter
 % ==============================================================================
-\title{\vspace{-1.2cm}\LARGE\bfseries\color{PrimaryNavy} On the Growth-Optimal Portfolio:\\[0.3em]
-\Large\normalfont\color{TextGray} Theory, Controversy, Pricing, and Modern Developments (1956--2026)}
-
-\author{Working Paper}
-\date{December 2026}
+\labsPaper{2026-12-13}{otgop}   % publication date, short name in the address
+\title{On the Growth-Optimal Portfolio}
+\labsSubtitle{Theory, Controversy, Pricing, and Modern Developments (1956--2026)}
+\labsAuthor{Christian Tausch}{Tausch Capital Labs, Munich}{christian.tausch@quant-unit.com}
 
 \begin{document}
 \maketitle
-\thispagestyle{empty}
 
 \begin{abstract}
-\noindent Seventy years after \citet{Kelly1956} linked Shannon information rates to maximal exponential wealth accumulation, the growth-optimal portfolio (GOP)---equivalently, the num{\'e}raire portfolio or log-optimal portfolio---remains one of the most unifying yet contested objects in financial economics and mathematical finance. Extending the landmark historical survey of \citet{ChristensenM2012} through 2026, this article provides a critical, primary-source synthesis of the global GOP literature across seven interconnected streams---examining 82 core foundational and modern studies in depth and situating them within a broader bibliography of over 180 theoretical and empirical works. We trace the GOP along four axes: (i)~its mathematical existence and duality in discrete time and general semimartingales, where market viability ($\text{NA}_1$/$\text{NUPBR}$) replaces equivalent martingale measures as the minimal axiom and filtration filtering and enlargements quantify the exact growth value of information (providing a formal filtration lens on investment skill versus luck); (ii)~its normative status as an investment rule, from the classic Samuelson--Latan{\'e}--Markowitz controversy and its modern revival in ergodicity economics to Bayesian myopia, transaction-cost shadow-price duality, fractional, drawdown-constrained, distributionally robust, universal, and continuous-time reinforcement-learning formulations; (iii)~its role in asset and derivative pricing, spanning Long's num{\'e}raire returns, Platen's Benchmark Approach and Law of the Minimal Price without risk-neutral measures, strict local martingale bubbles, long-run stochastic discount factor decompositions, and option-implied return bounds; and (iv)~its relation to diversified market portfolios via Platen's diversification theorems, Stochastic Portfolio Theory, and evolutionary market selection. Along the way, we document subtle mathematical and empirical pitfalls verified directly from primary texts, and conclude with six open questions---centered on informational convergence, preference heterogeneity, and endogenous market equilibrium---that motivate the study of markets populated by advanced algorithmic and AI investment managers.
-
-\medskip
-\noindent\textbf{Keywords:} Growth-optimal portfolio; Kelly criterion; Num{\'e}raire portfolio; Market viability; Benchmark approach; Stochastic portfolio theory; Evolutionary finance; Long-run stochastic discount factor; Ergodicity economics; Partial information.
-
-\noindent\textbf{JEL Classification:} G11, G12, G13, G14, C61, D81, D83.
+Seventy years after \citet{Kelly1956} linked Shannon information rates to maximal exponential wealth accumulation, the growth-optimal portfolio (GOP)---equivalently, the num{\'e}raire portfolio or log-optimal portfolio---remains one of the most unifying yet contested objects in financial economics and mathematical finance. Extending the landmark historical survey of \citet{ChristensenM2012} through 2026, this article provides a critical, primary-source synthesis of the global GOP literature across seven interconnected streams---examining 82 core foundational and modern studies in depth and situating them within a broader bibliography of over 180 theoretical and empirical works. We trace the GOP along four axes: (i)~its mathematical existence and duality in discrete time and general semimartingales, where market viability ($\text{NA}_1$/$\text{NUPBR}$) replaces equivalent martingale measures as the minimal axiom and filtration filtering and enlargements quantify the exact growth value of information (providing a formal filtration lens on investment skill versus luck); (ii)~its normative status as an investment rule, from the classic Samuelson--Latan{\'e}--Markowitz controversy and its modern revival in ergodicity economics to Bayesian myopia, transaction-cost shadow-price duality, fractional, drawdown-constrained, distributionally robust, universal, and continuous-time reinforcement-learning formulations; (iii)~its role in asset and derivative pricing, spanning Long's num{\'e}raire returns, Platen's Benchmark Approach and Law of the Minimal Price without risk-neutral measures, strict local martingale bubbles, long-run stochastic discount factor decompositions, and option-implied return bounds; and (iv)~its relation to diversified market portfolios via Platen's diversification theorems, Stochastic Portfolio Theory, and evolutionary market selection. Along the way, we document subtle mathematical and empirical pitfalls verified directly from primary texts, and conclude with six open questions---centered on informational convergence, preference heterogeneity, and endogenous market equilibrium---that motivate the study of markets populated by advanced algorithmic and AI investment managers.
 \end{abstract}
+
+\labsKeywords{Growth-optimal portfolio; Kelly criterion; Num{\'e}raire portfolio; Market viability; Benchmark approach; Stochastic portfolio theory; Evolutionary finance; Long-run stochastic discount factor; Ergodicity economics; Partial information.}
+
+\labsJEL{G11, G12, G13, G14, C61, D81, D83.}
 
 \newpage
 \tableofcontents
@@ -146,7 +116,7 @@ This survey synthesizes the global GOP literature across seven interconnected st
 \label{tab:gop_streams}
 \footnotesize
 \renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{@{}L{2.8cm}cL{4.9cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}cL{5.4cm}Y@{}}
 \toprule
 \textbf{Literature Stream} & \textbf{Core Studies} & \textbf{Representative Anchors} & \textbf{Central Question Addressed} \\
 \midrule
@@ -164,25 +134,25 @@ This survey synthesizes the global GOP literature across seven interconnected st
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  pillar/.style={rectangle, rounded corners=3pt, draw=PrimaryNavy!80, fill=SoftTint, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.45cm, text width=5.3cm},
-  tbox/.style={rectangle, rounded corners=3pt, draw=AccentSlate, fill=WarmTint, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.02cm, text width=5.4cm},
-  colhdr/.style={font=\small\bfseries\color{PrimaryNavy}, align=center},
-  arr/.style={-{Stealth[length=5pt]}, thick, color=PrimaryNavy!65}
+  pillar/.style={rectangle, rounded corners=3pt, draw=labInk!80, fill=labPaperTwo, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.45cm, text width=6.3cm},
+  tbox/.style={rectangle, rounded corners=3pt, draw=labIndigo, fill=labIndigoDim, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.02cm, text width=6.2cm},
+  colhdr/.style={font=\small\bfseries\color{labInk}, align=center},
+  arr/.style={-{Stealth[length=5pt]}, thick, color=labInk!65}
 ]
 \node[colhdr] (h1) at (0, 0) {Four Faces of the GOP\\(Sections~\ref{sec:theory}--\ref{sec:empirical_evo})};
-\node[colhdr] (h2) at (8.0, 0) {Six Structural Tensions \& Open Frontiers\\(Sections~\ref{sec:tensions}--\ref{sec:open})};
+\node[colhdr] (h2) at (9.1, 0) {Six Structural Tensions \& Open Frontiers\\(Sections~\ref{sec:tensions}--\ref{sec:open})};
 
 \node[pillar] (p1) at (0, -1.65) {\textbf{I. Existence, Viability \& Information (\S\ref{sec:theory})}\\Semimartingale duality ($\text{NA}_1 \Leftrightarrow \text{NUPBR} \Leftrightarrow \text{GOP}$), partial-information filtering, insider filtrations};
 \node[pillar] (p2) at (0, -4.15) {\textbf{II. Capital Growth \& Learning (\S\ref{sec:investing})}\\Samuelson vs.\ Kelly, ergodicity economics, MV link, fractional/DRO Kelly, universal portfolios \& RL};
 \node[pillar] (p3) at (0, -6.65) {\textbf{III. Pricing, Bubbles \& Long-Run SDF (\S\ref{sec:pricing})}\\Benchmark Approach, Law of Minimal Price, $\text{BESQ}^4$ bubbles, Hansen--Scheinkman SDF, SVIX bounds};
 \node[pillar] (p4) at (0, -9.15) {\textbf{IV. Diversification, SPT \& Selection (\S\ref{sec:empirical_evo})}\\Naive/hierarchical proxies, MDP, functional generation, evolutionary Kelly ESS vs.\ heterogeneity};
 
-\node[tbox] (t1) at (8.0, -1.30) {\textbf{T1.} Pathwise dominance vs.\ expected utility \& horizon patience};
-\node[tbox] (t2) at (8.0, -2.87) {\textbf{T2.} Strict local martingales, bubbles \& peso-problem identifiability};
-\node[tbox] (t3) at (8.0, -4.44) {\textbf{T3.} Drift estimation error vs.\ diversification regularity \& costs};
-\node[tbox] (t4) at (8.0, -6.01) {\textbf{T4.} One-sided boundary tests \& low empirical power};
-\node[tbox] (t5) at (8.0, -7.58) {\textbf{T5.} Belief selection vs.\ evolutionary convergence to Kelly};
-\node[tbox] (t6) at (8.0, -9.15) {\textbf{T6.} Price-taking filtering vs.\ endogenous AI reflexivity};
+\node[tbox] (t1) at (9.1, -1.30) {\textbf{T1.} Pathwise dominance vs.\ expected utility \& horizon patience};
+\node[tbox] (t2) at (9.1, -2.87) {\textbf{T2.} Strict local martingales, bubbles \& peso-problem identifiability};
+\node[tbox] (t3) at (9.1, -4.44) {\textbf{T3.} Drift estimation error vs.\ diversification regularity \& costs};
+\node[tbox] (t4) at (9.1, -6.01) {\textbf{T4.} One-sided boundary tests \& low empirical power};
+\node[tbox] (t5) at (9.1, -7.58) {\textbf{T5.} Belief selection vs.\ evolutionary convergence to Kelly};
+\node[tbox] (t6) at (9.1, -9.15) {\textbf{T6.} Price-taking filtering vs.\ endogenous AI reflexivity};
 
 \draw[arr] (p1.east) -- (t2.west);
 \draw[arr] (p1.east) -- (t4.west);
@@ -315,10 +285,10 @@ Subsequent post-2011 breakthroughs completed this viability paradigm. \citet{Kar
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  tier/.style={rectangle, rounded corners=4pt, draw=PrimaryNavy!80, fill=SoftTint, thick, align=center, font=\footnotesize, inner sep=6pt, text width=14.4cm},
-  highlight/.style={rectangle, rounded corners=4pt, draw=AccentSlate, fill=WarmTint, very thick, align=center, font=\footnotesize, inner sep=6pt, text width=14.4cm},
-  lbl/.style={rectangle, rounded corners=2pt, fill=white, inner sep=2.5pt, font=\scriptsize, text=TextGray, align=center},
-  imp/.style={-{Stealth[length=6pt]}, thick, color=PrimaryNavy!75}
+  tier/.style={rectangle, rounded corners=4pt, draw=labInk!80, fill=labPaperTwo, thick, align=center, font=\footnotesize, inner sep=6pt, text width=14.4cm},
+  highlight/.style={rectangle, rounded corners=4pt, draw=labIndigo, fill=labIndigoDim, very thick, align=center, font=\footnotesize, inner sep=6pt, text width=14.4cm},
+  lbl/.style={rectangle, rounded corners=2pt, fill=white, inner sep=2.5pt, font=\scriptsize, text=labMuted, align=center},
+  imp/.style={-{Stealth[length=6pt]}, thick, color=labInk!75}
 ]
 \node[tier] (nflvr) at (0, 0) {\textbf{Classical Risk-Neutral World: $\text{NFLVR} \Leftrightarrow$ ELMM / E$\sigma$MM Exists}\\Law of One Price holds; no asset bubbles; benchmarked savings account $\hat{S}^0$ is a true martingale \citep{DelbaenSchachermayer1998}};
 \node[highlight] (nupbr) at (0, -3.15) {\textbf{Market Viability (Minimal Axiom): $\text{NA}_1 \Leftrightarrow \text{NUPBR} \Leftrightarrow$ GOP / Num{\'e}raire Portfolio Exists}\\Strictly positive local/$\sigma$-martingale deflator $D^* = 1/S^{\delta^*}$ exists; Law of the Minimal Price applies; accommodates strict local martingale bubbles ($\text{BESQ}^4$ MMM), SPT relative arbitrage, and real-world pricing \citep{Platen2006MF,KaratzasKardaras2007,Kardaras2012}};
@@ -393,39 +363,39 @@ Even for an investor who embraces growth maximization, asymptotic dominance dema
 \begin{tikzpicture}
 \begin{axis}[
   width=0.47\textwidth,
-  height=5.6cm,
+  height=6.4cm,
   clip=false,
-  title={\small\bfseries\color{PrimaryNavy} (a) Growth-Rate Parabola \& Overbetting},
+  title={\small\bfseries\color{labInk} (a) Growth-Rate Parabola \& Overbetting},
   xlabel={\footnotesize Kelly Fraction / Leverage Multiple $f = |b_\delta|/|\theta|$},
   ylabel={\footnotesize Normalized Excess Growth $(g^\delta - r)/(\tfrac{1}{2}\theta^2)$},
   xmin=0, xmax=2.30,
   ymin=-0.65, ymax=1.32,
   ytick={-0.5, 0, 0.5, 1.0},
   grid=major,
-  grid style={BorderGray!70, dashed},
+  grid style={labTrack!70, dashed},
   tick label style={font=\scriptsize},
   axis lines=left
 ]
-\addplot[PrimaryNavy, very thick, domain=0:2.22, samples=100] {2*x - x^2};
-\addplot[AccentSlate, dashed, thick, domain=0:2.22] {0};
-\addplot[only marks, mark=*, mark size=2.2pt, color=AccentSlate] coordinates {(0.5, 0.75)};
-\addplot[only marks, mark=*, mark size=2.4pt, color=PrimaryNavy] coordinates {(1.0, 1.0)};
-\addplot[only marks, mark=square*, mark size=2.2pt, color=BrickRed] coordinates {(2.0, 0.0)};
-\node[font=\scriptsize, text=AccentSlate, align=center, anchor=north] at (axis cs:0.95,0.62) {Half-Kelly ($f=0.5$)\\75\% growth, 25\% var.};
-\draw[->, AccentSlate!80, thin] (axis cs:0.75,0.58) -- (axis cs:0.53,0.72);
-\node[font=\scriptsize, text=PrimaryNavy, anchor=south] at (axis cs:1.0,1.06) {\textbf{Full GOP ($f=1$)}};
-\node[font=\scriptsize, text=BrickRed, anchor=south east] at (axis cs:1.90,0.06) {Break-even ($f=2$)};
-\node[font=\scriptsize, text=BrickRed, anchor=east] at (axis cs:1.98,-0.38) {Overbetting ($g^\delta < r$)};
-\draw[->, BrickRed!80, thin] (axis cs:1.99,-0.38) -- (axis cs:2.14,-0.36);
+\addplot[labInk, very thick, domain=0:2.22, samples=100] {2*x - x^2};
+\addplot[labIndigo, dashed, thick, domain=0:2.22] {0};
+\addplot[only marks, mark=*, mark size=2.2pt, color=labIndigo] coordinates {(0.5, 0.75)};
+\addplot[only marks, mark=*, mark size=2.4pt, color=labInk] coordinates {(1.0, 1.0)};
+\addplot[only marks, mark=square*, mark size=2.2pt, color=labMuted] coordinates {(2.0, 0.0)};
+\node[font=\scriptsize, text=labIndigo, align=center, anchor=north] at (axis cs:0.95,0.62) {Half-Kelly ($f=0.5$)\\75\% growth, 25\% var.};
+\draw[->, labIndigo!80, thin] (axis cs:0.75,0.58) -- (axis cs:0.53,0.72);
+\node[font=\scriptsize, text=labInk, anchor=south] at (axis cs:1.0,1.06) {\textbf{Full GOP ($f=1$)}};
+\node[font=\scriptsize, text=labMuted, anchor=south east] at (axis cs:1.90,0.06) {Break-even ($f=2$)};
+\node[font=\scriptsize, text=labMuted, anchor=east] at (axis cs:1.98,-0.38) {Overbetting ($g^\delta < r$)};
+\draw[->, labMuted!80, thin] (axis cs:1.99,-0.38) -- (axis cs:2.14,-0.36);
 \end{axis}
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}
 \begin{axis}[
   width=0.47\textwidth,
-  height=5.6cm,
+  height=6.4cm,
   ymode=log,
-  title={\small\bfseries\color{PrimaryNavy} (b) Patience Horizon to Beat Cash},
+  title={\small\bfseries\color{labInk} (b) Patience Horizon to Beat Cash},
   xlabel={\footnotesize Market Sharpe Ratio $\theta$},
   ylabel={\footnotesize Horizon $T(\theta) = (2 z_\alpha / \theta)^2$ (Years, log scale)},
   xmin=0.14, xmax=0.72,
@@ -433,22 +403,22 @@ Even for an investor who embraces growth maximization, asymptotic dominance dema
   ytick={10,25,50,100,250,500,1000},
   yticklabels={10,25,50,100,250,500,1000},
   grid=major,
-  grid style={BorderGray!70, dashed},
+  grid style={labTrack!70, dashed},
   tick label style={font=\scriptsize},
   axis lines=left,
-  legend style={font=\scriptsize, at={(0.97,0.96)}, anchor=north east, draw=BorderGray, fill=white, fill opacity=0.9}
+  legend style={font=\scriptsize, at={(0.97,0.96)}, anchor=north east, draw=labTrack, fill=white, fill opacity=0.9}
 ]
-\addplot[BrickRed, very thick, domain=0.15:0.70, samples=90] {(2*2.32635/x)^2};
+\addplot[labMuted, very thick, domain=0.15:0.70, samples=90] {(2*2.32635/x)^2};
 \addlegendentry{99\% conf.}
-\addplot[PrimaryNavy, very thick, domain=0.15:0.70, samples=90] {(2*1.64485/x)^2};
+\addplot[labInk, very thick, domain=0.15:0.70, samples=90] {(2*1.64485/x)^2};
 \addlegendentry{95\% conf.}
-\addplot[AccentSlate, thick, dashed, domain=0.15:0.70, samples=90] {(2*1.28155/x)^2};
+\addplot[labIndigo, thick, dashed, domain=0.15:0.70, samples=90] {(2*1.28155/x)^2};
 \addlegendentry{90\% conf.}
-\addplot[only marks, mark=*, mark size=2.1pt, color=PrimaryNavy] coordinates {(0.25, 173.16) (0.50, 43.29)};
-\draw[->, PrimaryNavy!80, thin] (axis cs:0.25,52) -- (axis cs:0.25,152);
-\node[font=\scriptsize, text=PrimaryNavy, fill=white, inner sep=1.2pt, anchor=north] at (axis cs:0.26,50) {$\theta=0.25$: 173 yr};
-\draw[->, PrimaryNavy!80, thin] (axis cs:0.50,16) -- (axis cs:0.50,38);
-\node[font=\scriptsize, text=PrimaryNavy, fill=white, inner sep=1.2pt, anchor=north] at (axis cs:0.51,15.5) {$\theta=0.50$: 43 yr};
+\addplot[only marks, mark=*, mark size=2.1pt, color=labInk] coordinates {(0.25, 173.16) (0.50, 43.29)};
+\draw[->, labInk!80, thin] (axis cs:0.25,52) -- (axis cs:0.25,152);
+\node[font=\scriptsize, text=labInk, fill=white, inner sep=1.2pt, anchor=north] at (axis cs:0.26,50) {$\theta=0.25$: 173 yr};
+\draw[->, labInk!80, thin] (axis cs:0.50,16) -- (axis cs:0.50,38);
+\node[font=\scriptsize, text=labInk, fill=white, inner sep=1.2pt, anchor=north] at (axis cs:0.51,15.5) {$\theta=0.50$: 43 yr};
 \end{axis}
 \end{tikzpicture}
 \caption{Quantitative Geometry of Continuous-Time Kelly Sizing: (a)~Normalized excess log-growth rate $(g^\delta - r)/(\tfrac{1}{2}\theta^2) = 2f - f^2$ versus leverage multiple $f$, illustrating why half-Kelly captures 75\% of peak growth at one-quarter variance while overbetting ($f>2$) underperforms cash; (b)~Years $T(\theta) = (2 z_\alpha/\theta)^2$ required for the true GOP to beat cash with probability $\alpha \in \{90\%, 95\%, 99\%\}$ in a Black--Scholes market \citep[Table~1.1]{ChristensenM2012}.}

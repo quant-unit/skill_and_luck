@@ -1,58 +1,30 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt]{article}
 
 % ==============================================================================
-% Packages & Typography
+% Tausch Capital Labs paper style (tauschlabs.sty). Build: latexmk -pdf main.tex
+% Fonts, margins, captions, page header and title block come from the style.
 % ==============================================================================
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in]{geometry}
-\usepackage[sc]{mathpazo}
-\linespread{1.08}
+\usepackage[utf8]{inputenc}   % TeX Live 2017 does not assume UTF-8
+\usepackage{tauschlabs}
 \usepackage{microtype}
 \setlength{\emergencystretch}{3em}
-\usepackage{textcomp}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,longtable,tabularx,multirow,array}
+\usepackage{mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
 \usepackage{pdflscape}
-\usepackage{caption}
 \usepackage{enumitem}
-\usepackage[dvipsnames,table]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hyphens]{url}
-\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{doi}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
-% ==============================================================================
-% Custom Colors, Styles, and Math Operators
-% ==============================================================================
-\definecolor{PrimaryNavy}{HTML}{1B365D}
-\definecolor{AccentSlate}{HTML}{3B6978}
-\definecolor{SoftTint}{HTML}{F3F6FA}
-\definecolor{WarmTint}{HTML}{FDF6EC}
-\definecolor{BorderGray}{HTML}{CBD5E1}
-\definecolor{TextGray}{HTML}{334155}
-
-\titleformat{\section}{\large\bfseries\color{PrimaryNavy}}{\thesection.}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{PrimaryNavy}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\itshape\color{TextGray}}{\thesubsubsection}{0.6em}{}
-
-\captionsetup{
-  font=small,
-  labelfont={bf,color=PrimaryNavy},
-  margin=8pt
-}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\textsc{Skill versus Luck in Financial Portfolios}}
-\fancyhead[R]{\small\textsc{A Cross-Disciplinary Review}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+% Figure colours: the tokens of tausch.capital/LABS, indigo as the one accent.
+\definecolor{labInk}{HTML}{1A1A1A}
+\definecolor{labIndigo}{HTML}{3A34C0}
+\definecolor{labIndigoDim}{HTML}{E8E6F2}
+\definecolor{labPaperTwo}{HTML}{F3F1EC}
 
 \DeclareMathOperator{\E}{\mathbb{E}}
 \DeclareMathOperator{\Var}{Var}
@@ -69,24 +41,21 @@
 % ==============================================================================
 % Title & Front Matter
 % ==============================================================================
-\title{\vspace{-1.2cm}\LARGE\bfseries\color{PrimaryNavy} Disentangling Skill from Luck in Financial Portfolios:\\[0.3em]
-\Large\normalfont\color{TextGray} A Cross-Disciplinary Review of Evidence, Methods, and Lessons}
-
-\author{Working Paper}
-\date{December 2026}
+\labsPaper{2026-12-13}{salifp}   % publication date, short name in the address
+\title{Skill and Luck in Financial Portfolios}
+\labsSubtitle{A Cross-Disciplinary Review of Evidence, Methods, and Lessons}
+\labsAuthor{Christian Tausch}{Tausch Capital Labs, Munich}{christian.tausch@quant-unit.com}
 
 \begin{document}
 \maketitle
-\thispagestyle{empty}
 
 \begin{abstract}
-\noindent Separating investment skill from luck is a central identification problem in financial economics. Realized returns are dominated by noise, skill is heterogeneous and may change over time, and both managers and investors respond to past outcomes. This article reviews the literature on skill and luck in publicly traded portfolios and sets it beside work from fields that face the same problem: hedge funds and private equity, games and sports, reinforcement learning, entrepreneurship, executive labor markets, and the psychology of attribution. We review a core set of 30 studies in depth and place them in the wider literature. Across fields, six obstacles to inference recur: low statistical power and finite-sample distortions in multiple testing, dependence on the benchmark, time-varying parameters, endogenous scale and risk taking, reliance on outcome data alone, and biased attribution that feeds back into capital allocation. We also document methodological problems in several studies, including an inverted autocorrelation adjustment in Sharpe-ratio tests and rank-based persistence results that heterogeneous risk alone could produce. We close with lessons for empirical practice and open questions for future research.
-
-\medskip
-\noindent\textbf{Keywords:} Skill versus luck; Mutual fund performance; Performance persistence; Bootstrap inference; False discovery rate; Bayesian shrinkage; Risk taking; Attribution bias; Literature review.
-
-\noindent\textbf{JEL Classification:} G11, G12, G14, G23, C12, C15, D83.
+Separating investment skill from luck is a central identification problem in financial economics. Realized returns are dominated by noise, skill is heterogeneous and may change over time, and both managers and investors respond to past outcomes. This article reviews the literature on skill and luck in publicly traded portfolios and sets it beside work from fields that face the same problem: hedge funds and private equity, games and sports, reinforcement learning, entrepreneurship, executive labor markets, and the psychology of attribution. We review a core set of 30 studies in depth and place them in the wider literature. Across fields, six obstacles to inference recur: low statistical power and finite-sample distortions in multiple testing, dependence on the benchmark, time-varying parameters, endogenous scale and risk taking, reliance on outcome data alone, and biased attribution that feeds back into capital allocation. We also document methodological problems in several studies, including an inverted autocorrelation adjustment in Sharpe-ratio tests and rank-based persistence results that heterogeneous risk alone could produce. We close with lessons for empirical practice and open questions for future research.
 \end{abstract}
+
+\labsKeywords{Skill versus luck; Mutual fund performance; Performance persistence; Bootstrap inference; False discovery rate; Bayesian shrinkage; Risk taking; Attribution bias; Literature review.}
+
+\labsJEL{G11, G12, G14, G23, C12, C15, D83.}
 
 \newpage
 \tableofcontents
@@ -132,10 +101,10 @@ We review 30 studies in depth, summarized by stream in \Cref{tab:cluster_overvie
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  box/.style={rectangle, rounded corners=3pt, draw=PrimaryNavy!75, fill=SoftTint, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.45cm, text width=5.4cm},
-  bneck/.style={rectangle, rounded corners=3pt, draw=AccentSlate, fill=WarmTint, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.05cm, text width=5.6cm},
-  colhdr/.style={font=\small\bfseries\color{PrimaryNavy}, align=center},
-  arr/.style={-{Stealth[length=5pt]}, thick, color=PrimaryNavy!65}
+  box/.style={rectangle, rounded corners=3pt, draw=labInk!75, fill=labPaperTwo, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.45cm, text width=5.4cm},
+  bneck/.style={rectangle, rounded corners=3pt, draw=labIndigo, fill=labIndigoDim, thick, align=left, font=\footnotesize, inner sep=5pt, minimum height=1.05cm, text width=5.6cm},
+  colhdr/.style={font=\small\bfseries\color{labInk}, align=center},
+  arr/.style={-{Stealth[length=5pt]}, thick, color=labInk!65}
 ]
 % Column headers
 \node[colhdr] (h1) at (0, 0) {Five Literature Streams\\(30 Core Studies)};

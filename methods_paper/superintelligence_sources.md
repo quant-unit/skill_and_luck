@@ -1,4 +1,4 @@
-# How Does the Superintelligent Portfolio Look?
+# On the Superintelligent Portfolio
 
 ## Primary sources for the first draft
 

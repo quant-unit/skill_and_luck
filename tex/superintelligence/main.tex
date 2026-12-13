@@ -1,37 +1,28 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in,headheight=14pt]{geometry}
-\usepackage[sc]{mathpazo}
-\linespread{1.08}
+% ==============================================================================
+% Tausch Capital Labs paper style (tauschlabs.sty). Build: latexmk -pdf main.tex
+% Fonts, margins, captions, page header and title block come from the style.
+% ==============================================================================
+\usepackage[utf8]{inputenc}   % TeX Live 2017 does not assume UTF-8
+\usepackage{tauschlabs}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathtools}
 \usepackage{booktabs,tabularx}
-\usepackage[dvipsnames,table]{xcolor}
 \usepackage{tikz}
-\usepackage{caption,fancyhdr,titlesec}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hyphens]{url}
-\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{doi}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
-\definecolor{PrimaryNavy}{HTML}{1B365D}
-\definecolor{AccentSlate}{HTML}{326678}
-\definecolor{SoftTint}{HTML}{EDF3F7}
-\definecolor{TextGray}{HTML}{334155}
-\titleformat{\section}{\large\bfseries\color{PrimaryNavy}}{\thesection.}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{PrimaryNavy}}{\thesubsection}{0.6em}{}
-\captionsetup{font=small,labelfont={bf,color=PrimaryNavy},labelsep=period,margin=5pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\textsc{How Does the Superintelligent Portfolio Look?}}
-\fancyhead[R]{\small\textsc{Working Paper}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+% Figure colours: the tokens of tausch.capital/LABS, indigo as the one accent.
+\definecolor{labInk}{HTML}{1A1A1A}
+\definecolor{labIndigo}{HTML}{3A34C0}
+\definecolor{labIndigoDim}{HTML}{E8E6F2}
+
 \setlength{\emergencystretch}{2em}
-\setlength{\bibsep}{6pt}
+\setlength{\bibsep}{2pt plus 1pt}
 \urlstyle{same}
 \raggedbottom
 \widowpenalty=10000
@@ -44,20 +35,20 @@
 \newtheorem{proposition}{Proposition}
 \crefname{proposition}{proposition}{propositions}
 \Crefname{proposition}{Proposition}{Propositions}
-\hypersetup{pdftitle={How Does the Superintelligent Portfolio Look?},
-  pdfsubject={Forecast accuracy, client mandates, and the growth-optimal portfolio}}
 
-\title{\vspace{-0.65cm}\LARGE\bfseries\color{PrimaryNavy}
-  How Does the Superintelligent Portfolio Look?}
-\author{Working Paper \enspace$\cdot$\enspace First Draft}
-\date{December 2026}
+% ==============================================================================
+% Title & Front Matter
+% ==============================================================================
+\labsPaper{2026-12-13}{otsp}   % publication date, short name in the address
+\title{On the Superintelligent Portfolio}
+\labsSubtitle{Forecast Accuracy, Client Mandates, and the Growth-Optimal Portfolio}
+\labsAuthor{Christian Tausch}{Tausch Capital Labs, Munich}{christian.tausch@quant-unit.com}
 
 \begin{document}
 \maketitle
-\thispagestyle{empty}
 
 \begin{abstract}
-\noindent If every investment manager knew the conditional distribution of
+If every investment manager knew the conditional distribution of
 returns, would everyone hold the market? In a market with delegated investment,
 an AI manager who also knows the client's liabilities holds a hedge plus a share
 of the remaining market risk. The client's risk tolerance determines that share.
@@ -74,47 +65,14 @@ randomly reassigning recommendations within risk categories. The comparison
 requires no estimate of expected returns.
 \end{abstract}
 
-% A cell reports the weight of the first of two stocks.
-\newcommand{\cellweight}[3]{%
-  \ifnum#3>50 \def\filltone{AccentSlate}\def\inktone{white}%
-  \else \def\filltone{SoftTint}\def\inktone{PrimaryNavy}\fi
-  \node[fill=\filltone,text=\inktone,minimum width=1.98cm,minimum height=.86cm,
-    font=\large\bfseries] at (#1,#2) {#3\%};}
-\newcommand{\panel}[6]{%
-  \begin{scope}[xshift=#1cm]
-    \node[font=\bfseries\small,text=PrimaryNavy] at (0,1.56) {#2};
-    \node at (-.3,.91) {Manager 1};
-    \node at (1.73,.91) {Manager 2};
-    \node[anchor=east] at (-1.38,.13) {Client A};
-    \node[anchor=east] at (-1.38,-.77) {Client B};
-    \cellweight{-.3}{.13}{#3}\cellweight{1.73}{.13}{#4}
-    \cellweight{-.3}{-.77}{#5}\cellweight{1.73}{-.77}{#6}
-  \end{scope}}
-\medskip
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}[font=\small,text=TextGray]
-  \panel{0}{A.\enspace Managers disagree}{80}{20}{80}{20}
-  \panel{7.5}{B.\enspace Clients hedge different risks}{80}{80}{20}{20}
-\end{tikzpicture}
-\caption{\textbf{Who holds the 80\% position?} Each cell gives the share of an
-account invested in stock 1. Stock 2 receives the balance. In both markets,
-half the accounts hold 80\% and half hold 20\%. Read across a row to compare
-managers, then down a column to compare clients. \Cref{sec:example} derives both
-allocations with the same market weights and return distribution.}
-\label{fig:accounts}
-\end{figure}
+\labsKeywords{Artificial intelligence; Portfolio choice; Growth optimality; Liability hedging.}
+
+\labsJEL{G11, G12, G14, D83.}
 
 \bigskip
-\noindent\small\textbf{Keywords}\quad Artificial intelligence, portfolio choice,
-growth optimality, liability hedging.\\[4pt]
-\textbf{JEL classification}\quad G11, G12, G14, D83.
-\par\bigskip
-\noindent\textcolor{TextGray}{This paper takes up the questions on information
-and delegation in Section~7 of the companion survey
-\emph{On the Growth-Optimal Portfolio} (December 2026).}
-\normalsize
-\clearpage
+\noindent This paper takes up the questions on information and delegation in
+Section~7 of the companion survey \emph{On the Growth-Optimal Portfolio}
+(December 2026).
 
 \section{Introduction}\label{sec:intro}
 
@@ -151,6 +109,36 @@ beliefs, the gain in the clients' objective is instead \((K+J)/2\). Thus a
 complete absence of change in dispersion can conceal an economically valuable
 change in who bears risk. \Cref{fig:accounts} illustrates the identification
 problem.
+
+% A cell reports the weight of the first of two stocks.
+\newcommand{\cellweight}[3]{%
+  \ifnum#3>50 \def\filltone{labIndigo}\def\inktone{white}%
+  \else \def\filltone{labIndigoDim}\def\inktone{labInk}\fi
+  \node[fill=\filltone,text=\inktone,minimum width=1.98cm,minimum height=.86cm,
+    font=\large\bfseries] at (#1,#2) {#3\%};}
+\newcommand{\panel}[6]{%
+  \begin{scope}[xshift=#1cm]
+    \node[font=\bfseries\small,text=labInk] at (0,1.56) {#2};
+    \node at (-.3,.91) {Manager 1};
+    \node at (1.73,.91) {Manager 2};
+    \node[anchor=east] at (-1.38,.13) {Client A};
+    \node[anchor=east] at (-1.38,-.77) {Client B};
+    \cellweight{-.3}{.13}{#3}\cellweight{1.73}{.13}{#4}
+    \cellweight{-.3}{-.77}{#5}\cellweight{1.73}{-.77}{#6}
+  \end{scope}}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,text=labMuted]
+  \panel{0}{A.\enspace Managers disagree}{80}{20}{80}{20}
+  \panel{7.5}{B.\enspace Clients hedge different risks}{80}{80}{20}{20}
+\end{tikzpicture}
+\caption{\textbf{Who holds the 80\% position?} Each cell gives the share of an
+account invested in stock 1. Stock 2 receives the balance. In both markets,
+half the accounts hold 80\% and half hold 20\%. Read across a row to compare
+managers, then down a column to compare clients. \Cref{sec:example} derives both
+allocations with the same market weights and return distribution.}
+\label{fig:accounts}
+\end{figure}
 
 The distinction also changes how to evaluate a manager. The value of
 information to a single investor facing fixed prices is central to
@@ -428,7 +416,6 @@ average need not benefit every client. Likewise, \(\bar g\) averages individual
 growth rates. A fund pooling all accounts earns \(g(m)\). Confusing these
 two quantities would erase the cost of offsetting active risks.
 
-\clearpage
 \subsection{Two stocks and four accounts}\label{sec:example}
 
 Each stock carries a common shock with volatility \(15\%\) per year and an
@@ -495,7 +482,6 @@ liabilities give up their tilts entirely, while the other two can increase
 theirs by only ten percentage points. A test of dispersion should therefore
 record which constraints bind.
 
-\clearpage
 \section{Market returns and the timing of volatility}\label{sec:volatility}
 
 The market's expected arithmetic return, variance and log growth rates are
@@ -561,7 +547,6 @@ of catastrophic losses could change \(a_0\) or \(V\) itself. A pure increase in
 alters the full-horizon premium. The effects of AI on production and on the
 timing of price discovery therefore require different evidence.
 
-\clearpage
 \section{How to tell the two kinds of learning apart}\label{sec:design}
 
 \subsection{A test with paired mandates}
@@ -693,7 +678,6 @@ tracking errors can conceal a shift from speculation to insurance. Judging
 the system by the return of its average account would miss precisely the
 service for which the clients hired it.
 
-\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}
