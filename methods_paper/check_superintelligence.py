@@ -117,6 +117,31 @@ def example():
     threshold = 0.15 * np.sqrt(2 * 0.0036)
     check(market.solve(zero + threshold, disclosed)["L"], 0.0036)
 
+    # Section 4.1. Evaluate each client's utility under exact replication
+    # of the other client's target, keeping B's prices and liabilities fixed.
+    correct = b["w"]
+    swapped = correct[::-1]
+    check(np.einsum("i,j,ijk->k", market.s, market.p, swapped), market.market)
+    check(swapped @ b["mu"], correct @ b["mu"])
+    check(squared(swapped - market.market, cov), 0.06**2)
+    check(squared(swapped - correct, cov), 0.12**2)
+
+    def surplus(w):
+        return w @ b["mu"] - squared(w - market.hedge[:, None, :], cov) / 2
+
+    swap_loss = surplus(correct) - surplus(swapped)
+    random_loss = market.matching(correct, pooled)
+    check(swap_loss, 0.0072)
+    check(swap_loss / 2, random_loss)
+    print(f"Assignment losses in bp: swapped {1e4 * swap_loss.mean():.0f}, "
+          f"random {1e4 * random_loss:.0f}.")
+
+    # Section 5.1. A universal log-growth mandate with C's common error.
+    growth_only = Market(cov, s, s, s, np.ones(2), np.zeros((2, 2)))
+    biased = growth_only.solve(zero + 0.01, disclosed)
+    check(biased["w"] - s, 0)
+    check(biased["gop"], 5 * s / 9)
+
     # Fully invested long-only portfolios. The spread exposure is 0.20 per unit tilt.
     z = np.array([0, 0.8, 0, -0.8])
     q = np.clip(np.array([np.repeat(z.reshape(2, 2).mean(axis=1), 2), z]), -0.5, 0.5)

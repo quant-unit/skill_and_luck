@@ -4,6 +4,14 @@
 
 These notes distinguish four ways portfolios can look alike. Managers may learn the same trading rule, recommend the same exposure, hold the same securities or earn the same growth rate. The studies below measure different parts of that chain. Locators refer to the editions linked here, checked on 13 December 2026.
 
+### Who decides what the portfolio should accomplish?
+
+The [research note on investment roles](superintelligence_roles.md) distinguishes authority over goals, design of investment policy and implementation. Sections 1–2 of the draft draw on three primary sources.
+
+- [Goldstein, Johnson and Sharpe (2008), pp. 442–443, Figures 1–2](https://www.dangoldstein.com/papers/GoldsteinJohnsonSharpe_OutcomesVsProducts_JCR08.pdf#page=3) elicit retirement income distributions under a budget constraint. The example motivates a way to ask about trade-offs. The model takes risk tolerance as given.
+- [Norwegian Ministry of Finance, management mandate as of 4 September 2026, §§1-3 to 1-5](https://www.regjeringen.no/contentassets/9d68c55c272c41e99f0bf45d24397d8c/gpfg_mandate_updated_translation.pdf#page=2) distinguishes Norges Bank’s independent investment decisions, its Executive Board’s advisory role and the benchmark weights prescribed in the mandate. The ministry labels this translation unofficial.
+- [Van Binsbergen, Brandt and Koijen, March 2006 NBER Working Paper 12144, §2.4, equations (18)–(19)](https://www.nber.org/system/files/working_papers/w12144/w12144.pdf) study benchmark design when specialist managers have their own objectives. The main model here combines advice and portfolio choice. The reversed assignment in §4.1 adds a separate replication instruction as a counterfactual.
+
 ### Can algorithms learn the same rule?
 
 Winston W. Dou, Itay Goldstein, Zigang Li and Liyan Yang, *The Limits of AI Trading*. [NBER Summer Institute, Financial Market Structure, July 2026, slides 4–5 and 8–9](https://finance-faculty.wharton.upenn.edu/wdou/wp-content/uploads/sites/17/2026/07/NBER_SI_LimitsOfAITrading_WWD25min.pdf#page=5). In the benchmark, AI traders learn from prices and trading profits in a one-asset market. They face a common quadratic trading cost. Human investors receive private signals.

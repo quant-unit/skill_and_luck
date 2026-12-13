@@ -24,11 +24,11 @@ Keep the worker and pension plan immediately after this opening. They illustrate
 
 ## Where the proposal meets the current model
 
-The [delegated portfolio model](../tex/superintelligence/main.tex#L191) gives client $i$ an objective $U_i$, risk tolerance $\tau_i$ known to the adviser and a partly observed liability exposure $h_i$. Manager $j$ applies its forecast to the category-average client objective. Advice and portfolio choice are combined. Incentives are aligned by assumption. There is no separate benchmark contract, pay schedule, or execution decision. The model also takes goals as given.
+The [delegated portfolio model](../tex/superintelligence/main.tex#L238) gives client $i$ an objective $U_i$, risk tolerance $\tau_i$ known to the adviser and a partly observed liability exposure $h_i$. Manager $j$ applies its forecast to the category-average client objective. Advice and portfolio choice are combined. Incentives are aligned by assumption. There is no separate benchmark contract, pay schedule, or execution decision. The model also takes goals as given.
 
 The market $m$ is the aggregate risky supply portfolio. It is the reference for measured active risk. The informed choice $w_i^\circ$ is a welfare comparison at prevailing returns. A mandate portfolio $q_i$, recorded before trading, would be a third object. The three may differ. The draft's $b_i$ already denotes the client component of the active position.
 
-In [§7.1](../tex/superintelligence/main.tex#L829), compare managers on **the same mandate**. Fix the goal, information supplied, benchmark and its purpose, permitted instruments, risk budget, costs, horizon and starting assets. Ask separately for forecasts, the recommended policy and actual positions. Then change one input at a time. A passive replicator can ignore its own forecast entirely. The existing relation between differences in weights and forecasts applies to managers following equation (4).
+In [§7.1](../tex/superintelligence/main.tex#L927), compare managers on **the same mandate**. Fix the goal, information supplied, benchmark and its purpose, permitted instruments, risk budget, costs, horizon and starting assets. Ask separately for forecasts, the recommended policy and actual positions. Then change one input at a time. A passive replicator can ignore its own forecast entirely. The existing relation between differences in weights and forecasts applies to managers following equation (4).
 
 * **Intelligence convergence.** With fixed rules and a common mandate, closer forecasts reduce dispersion due to disagreement. The model has no income or demand equation for the value of active management.
 * **Human agency.** Better information about client exposures can change the correct hedge even when all clients have the same risk tolerance. The draft does not yet model discovering risk tolerance or choosing goals.
@@ -90,7 +90,7 @@ $$
 
 The first distance measures how well the assignment fits the client. The second measures implementation error. The cross term can have either sign. An active deviation can improve or worsen an unsuitable assignment. This is a separate accounting identity from the three-term loss in Proposition 2.
 
-Take [case B](../tex/superintelligence/main.tex#L514), where the two informed choices are $m+d$ and $m-d$, $d=(0.3,-0.3)^\top$, $\|d\|_\Sigma=0.06$ and both tolerances equal one. Give the implementer the assigned weights and require exact replication. All four comparisons below use the same true returns. Randomly permuting the two accounts within each manager preserves market clearing in every draw.
+Take [case B](../tex/superintelligence/main.tex#L574), where the two informed choices are $m+d$ and $m-d$, $d=(0.3,-0.3)^\top$, $\|d\|_\Sigma=0.06$ and both tolerances equal one. Give the implementer the assigned weights and require exact replication. All four comparisons below use the same true returns. Randomly permuting the two accounts within each manager preserves market clearing in every draw.
 
 | Assignment | Tracking error against instruction | Tracking error against market | Mean annual decision loss |
 | --- | ---: | ---: | ---: |
@@ -99,13 +99,13 @@ Take [case B](../tex/superintelligence/main.tex#L514), where the two informed ch
 | Uniform random permutation | 0% | 6% | 36 bp in expectation |
 | Both reversed | 0% | 6% | 72 bp |
 
-A reversal misses each informed choice by $2d$, giving $\tfrac12(2\times 0.06)^2=0.0072$. Both stocks have the same expected excess return. The 72 bp is an annualized shortfall in the client’s surplus objective, with no fall in expected arithmetic portfolio return. A random permutation reverses the pair with probability one half. This explains the 36 bp in [§7.2](../tex/superintelligence/main.tex#L886), which uses independent draws with the same marginal probabilities.
+A reversal misses each informed choice by $2d$, giving $\tfrac12(2\times 0.06)^2=0.0072$. Both stocks have the same expected excess return. The 72 bp is an annualized shortfall in the client’s surplus objective, with no fall in expected arithmetic portfolio return. A random permutation reverses the pair with probability one half. This explains the 36 bp in [§7.2](../tex/superintelligence/main.tex#L988), which uses independent draws with the same marginal probabilities.
 
 The reversal is a counterfactual deliberately breaking the matching rule. Exact replication is an added instruction. Neither is an optimizing outcome of Proposition 1 with accurate disclosure and correct forecasts. The 22.2 bp in case C comes from shared return error at different clearing returns.
 
 ### 2. Is an autonomous AI investor a fourth role?
 
-The draft specifies an objective and a wealth share. A system’s authority to choose its own objectives is a separate assumption. The term $x$ in [§5.1](../tex/superintelligence/main.tex#L581) measures wealth managed for expected financial log growth, with $(\tau,h)=(1,0)$. Any principal can choose this objective. A long horizon or the absence of withdrawals alone does not select it. [Samuelson (1971), pp. 2493–2494](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) gives counterexamples for expected utility.
+The draft specifies an objective and a wealth share. A system’s authority to choose its own objectives is a separate assumption. The term $x$ in [§5.1](../tex/superintelligence/main.tex#L661) measures wealth managed for expected financial log growth, with $(\tau,h)=(1,0)$. Any principal can choose this objective. A long horizon or the absence of withdrawals alone does not select it. [Samuelson (1971), pp. 2493–2494](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) gives counterexamples for expected utility.
 
 Let $H$ denote the remaining mandates and $T=x+(1-x)\bar\tau_H$. Substituting $\bar h=(1-x)\bar h_H$ and $\bar\tau=T$ into equation (21) restores the mean error term omitted under equation (23)'s correct-forecast assumption,
 

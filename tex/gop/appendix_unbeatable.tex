@@ -1,0 +1,273 @@
+% ==============================================================================
+% APPENDIX C: UNBEATABLE IS NOT OPTIMAL
+% Input by main.tex; continues Appendix B. All numbers are reproduced by
+% methods_paper/check_gop_unbeatable.py.
+% ==============================================================================
+\clearpage
+\section{Unbeatable Is Not Optimal}\label{app:unbeatable}
+\renewcommand{\thetable}{C.\arabic{table}}
+\renewcommand{\theHtable}{C.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{C.\arabic{figure}}
+\renewcommand{\theHfigure}{C.\arabic{figure}}
+\setcounter{figure}{0}
+
+Few investors beat the market, and a century of data did not refute it in \Cref{sec:id_empirical}. It is tempting to conclude that the market must be close to the GOP. This appendix shows that the conclusion does not follow, and measures how wrong it can be. Three statements about a portfolio are easily confused:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \emph{Unrefuted}: no strategy fixed in advance has become $1/\alpha$ times as rich.
+  \item \emph{Unbeatable}: no strategy based on past prices has higher expected log growth.
+  \item \emph{Optimal}: the portfolio is the GOP of an investor who knows the true market prices of risk.
+\end{enumerate}
+An optimal portfolio is unbeatable, and an unbeatable one stays unrefuted with probability at least $1-\alpha$. Neither statement can be reversed. \Cref{sec:un_evidence} treats the first gap, \Cref{sec:un_floor,sec:un_hidden,sec:un_crowd} the second, and \Cref{sec:un_check} compares the theory with published numbers.
+
+One example conveys the size of the second gap. Suppose 3,000 independent sources of risk carry small premia with a half-life of five years, and that the best use of past prices earns 1\% a year more than the market. Then the true GOP has a Sharpe ratio of 2.0 relative to the market, and 99.5\% of its extra growth is invisible in prices. If investors compete the last 1\% away, the market becomes unbeatable, and the hidden part does not shrink at all.
+
+\medskip
+\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits from prices that look unpredictable to the market maker. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. What we add is the unit, log growth, and three results that we have not found elsewhere: a formula for hidden growth (\Cref{prop:un_hidden}), its invariance to competition (\Cref{prop:un_crowd}), and the rate at which prices reveal it, which is zero. Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
+
+% ------------------------------------------------------------------------------
+\subsection{Evidence Is Growth}\label{sec:un_evidence}
+
+Why did the market survive a century of testing? The answer needs no model of returns. Let $V^*$ be the wealth of the GOP under $\Prob$ and $V^\pi > 0$ that of a candidate $\pi$, both starting at one. Call
+\begin{equation}\label{eq:un_shortfall}
+  \Delta_T(\pi) \;=\; \E\bigl[\ln(V^*_T/V^\pi_T)\bigr]
+\end{equation}
+the \emph{growth shortfall} of $\pi$ over $T$ years. We measure log wealth in natural units (nats): one nat is a factor of $e \approx 2.7$ in wealth.
+
+\begin{proposition}[Every portfolio is a belief]\label{prop:un_belief}
+Suppose $V^\pi/V^*$ is a martingale on $[0,T]$ and $\Delta_T(\pi) < \infty$. Define the probability measure $\Prob^\pi$ by $d\Prob^\pi/d\Prob = V^\pi_T/V^*_T$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Under $\Prob^\pi$, the portfolio $\pi$ is the GOP, and $\Delta_T(\pi) = D(\Prob\,\|\,\Prob^\pi)$.
+  \item Let $E_T \ge 0$ be any statistic of the history whose expectation is at most one under every law for which $\pi$ is the GOP. Then $\E[\ln E_T] \le \Delta_T(\pi)$, with equality for $E_T = V^*_T/V^\pi_T$.
+  \item A test that wrongly rejects ``$\pi$ is the GOP'' with probability at most $\alpha$ can reject it under $\Prob$ with probability $1-\beta \ge \alpha$ only if
+  \begin{equation}\label{eq:un_converse}
+    \Delta_T(\pi) \;\ge\; (1-\beta)\ln\frac{1-\beta}{\alpha} + \beta\ln\frac{\beta}{1-\alpha}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~For any strategy $V$ and $s \le t$, Bayes' rule gives $\E^{\Prob^\pi}[V_t/V^\pi_t \mid \calF_s] = \E[V_t/V^*_t \mid \calF_s]\,V^*_s/V^\pi_s \le V_s/V^\pi_s$, because $V/V^*$ is a supermartingale under $\Prob$. This property defines the GOP. The second claim is the definition of relative entropy.
+(2)~By part~(1), $\E^{\Prob^\pi}[E_T] \le 1$. Jensen's inequality gives $\E[\ln(E_T V^\pi_T/V^*_T)] \le \ln\E^{\Prob^\pi}[E_T] \le 0$. The ratio $V^*_T/V^\pi_T$ is an admissible choice, since it is the relative wealth of a fixed trading strategy and so has expectation at most one whenever $\pi$ is the GOP.
+(3)~Apply the data-processing inequality to $D(\Prob\,\|\,\Prob^\pi)$ and the event of rejection. The right-hand side of \eqref{eq:un_converse} increases in $1-\beta$ and decreases in $\alpha$ for $1-\beta \ge \alpha$.
+\end{proof}
+
+In words: to hold a portfolio is to hold a belief about returns. The growth it gives up equals the distance between that belief and the truth, and the same number caps the evidence that any method can collect against it. Part~(2) is the growth-optimality of betting scores \citep{Shafer2021,GrunwaldDeHeideKoolen2024,LarssonRamdasRuf2025} applied to portfolios. For 80\% power at the 5\% level, \eqref{eq:un_converse} requires 1.91 nats. Over a century, a portfolio can thus give up 1.9\% a year, or 85\% of typical final wealth, and no method will reliably show that it is not the GOP.
+
+In the market of \Cref{sec:id_setting}, the power of the natural test is known exactly.
+
+\begin{proposition}[Power depends on the shortfall alone]\label{prop:un_power}
+Let $\theta$ and the candidate's exposure $b$ be constant in \eqref{eq:id_market}, so that $\Delta = \Delta_T(\pi) = \frac{1}{2}|\theta-b|^2T$. The test that rejects once $V^*$ is $1/\alpha$ times as rich as $V^\pi$ rejects within $T$ years with probability
+\begin{equation}\label{eq:un_power}
+  \Phi\!\left(\sqrt{\tfrac{\Delta}{2}} - \frac{\ln(1/\alpha)}{\sqrt{2\Delta}}\right) + \frac{1}{\alpha}\,\Phi\!\left(-\sqrt{\tfrac{\Delta}{2}} - \frac{\ln(1/\alpha)}{\sqrt{2\Delta}}\right),
+\end{equation}
+where $\Phi$ is the standard normal distribution function.
+\end{proposition}
+\begin{proof}
+With $d = |\theta-b|$, $\ln(V^*_t/V^\pi_t)$ is a Brownian motion with drift $\frac{1}{2}d^2$ and variance $d^2$ per year. The formula is its first-passage probability for the level $\ln(1/\alpha)$.
+\end{proof}
+
+This test needs a shortfall of 2.3 nats for 50\% power, 4.3 for 80\% and 7.8 for 95\%. With a Sharpe ratio of 0.4, volatility of 16\% and a GOP at leverage 2.5, the unlevered market falls short by only 2.9 nats per century. Reaching 80\% power takes about 150 years (\Cref{fig:un_main}(a)). An investor who must also learn the GOP does worse still: by \Cref{prop:id_split}, the expected evidence, averaged over the prior, is at most the shortfall minus the cost of learning.
+
+This settles how to read \Cref{tab:id_empirical}. The ratio $V/V^\pi$ that refutes a portfolio is the same ratio that beats it. A failed refutation therefore says that the market was hard to beat. It does not say that the market was optimal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.4cm,
+  title={\small\bfseries\color{labInk} (a) Chance of Refuting the Market},
+  xlabel={\footnotesize Years of history $T$},
+  ylabel={\footnotesize Probability of refutation},
+  xmin=0, xmax=205,
+  ymin=0, ymax=1.05,
+  ytick={0,0.25,0.5,0.75,1},
+  yticklabels={0\%,25\%,50\%,75\%,100\%},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  clip=false
+]
+\addplot[labIndigo, very thick] coordinates {(0,0) (10,0.000) (20,0.021) (30,0.086) (40,0.175) (50,0.269) (60,0.358) (70,0.438) (80,0.509) (90,0.571) (100,0.624) (110,0.671) (120,0.711) (130,0.746) (140,0.776) (150,0.802) (160,0.825) (170,0.845) (180,0.862) (190,0.878) (200,0.891)};
+\addplot[labInk, very thick] coordinates {(0,0) (10,0.000) (20,0.000) (30,0.005) (40,0.022) (50,0.056) (60,0.106) (70,0.166) (80,0.231) (90,0.296) (100,0.361) (110,0.421) (120,0.480) (130,0.534) (140,0.583) (150,0.628) (160,0.667) (170,0.704) (180,0.737) (190,0.767) (200,0.792)};
+\addplot[labMuted, thick, dashed, domain=0:200] {0.8};
+\node[font=\scriptsize, text=labIndigo, anchor=south east] at (axis cs:112,0.655) {GOP known};
+\node[font=\scriptsize, text=labInk, anchor=north west] at (axis cs:118,0.46) {Mixture of 6 leverages};
+\node[font=\scriptsize, text=labMuted, anchor=south west] at (axis cs:2,0.80) {80\% power};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.4cm,
+  xmode=log, ymode=log,
+  title={\small\bfseries\color{labInk} (b) Hidden versus Attainable Growth},
+  xlabel={\footnotesize Attainable from past prices (\% a year)},
+  ylabel={\footnotesize Hidden (\% a year)},
+  xmin=0.1, xmax=10,
+  ymin=0.1, ymax=2000,
+  xtick={0.1,1,10},
+  xticklabels={0.1\%,1\%,10\%},
+  ytick={0.1,1,10,100,1000},
+  yticklabels={0.1\%,1\%,10\%,100\%,1000\%},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left
+]
+\addplot[labIndigo, very thick, domain=0.1:10, samples=2] {100*sqrt(3000*0.138629*x/100)};
+\addplot[labInk, very thick, domain=0.1:10, samples=2] {100*sqrt(50*0.138629*x/100)};
+\addplot[labMuted, very thick, domain=0.1:10, samples=2] {100*sqrt(0.138629*x/100)};
+\addplot[labMuted, thick, dashed, domain=0.1:10, samples=2] {x};
+\node[font=\scriptsize, text=labIndigo, anchor=south east] at (axis cs:2.2,330) {3,000 sources};
+\node[font=\scriptsize, text=labInk, anchor=south east] at (axis cs:2.2,42) {50 sources};
+\node[font=\scriptsize, text=labMuted, anchor=south east] at (axis cs:2.2,6) {1 source};
+\node[font=\scriptsize, text=labMuted, anchor=north west] at (axis cs:1.5,1.3) {hidden = attainable};
+\end{axis}
+\end{tikzpicture}
+\caption{Unrefuted, Unbeatable, Optimal. (a)~Probability that the unlevered market is refuted at the 5\% level within $T$ years when the true GOP holds it at leverage 2.5 (Sharpe ratio 0.4, volatility 16\%, no trading costs). ``GOP known'' is \eqref{eq:un_power}; the mixture splits wealth equally among leverages 0, 0.5, 1, 1.5, 2 and 2.5 (100,000 simulated histories, monthly steps). (b)~Hidden growth \eqref{eq:un_hidden} for market prices of risk with a half-life of five years.}
+\label{fig:un_main}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{A Floor but No Ceiling}\label{sec:un_floor}
+
+How rich is the GOP? Data answer this question from one side only.
+
+\begin{proposition}[Floor and ceiling]\label{prop:un_floor}
+The wealth of the GOP can be bounded from below but not from above.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Floor.} In any market with a GOP, and for any strategy $V \ge 0$ with $V_0 = 1$ fixed in advance, $V^*_t > \alpha V_t$ holds at all dates $t$ simultaneously with probability at least $1-\alpha$.
+  \item \emph{No ceiling.} In the market \eqref{eq:id_market} with $N \ge 2$, let $U$ be an upper confidence bound for the GOP premium: $\Prob_\theta(U \ge \frac{1}{2}|\theta|^2T) \ge 1-\alpha$ for all $\theta \in \R^N$. Then for every $\theta$ and every $\rho > 0$,
+  \begin{equation}\label{eq:un_ceiling}
+    \Prob_\theta\!\left(U \ge \tfrac{1}{2}|\theta|^2T + \tfrac{1}{2}\rho\sqrt{N-1}\right) \;\ge\; 1 - \alpha - \tfrac{1}{2}\sqrt{e^{\rho^2/2} - 1}.
+  \end{equation}
+  The additional premium $\frac{1}{2}\rho\sqrt{N-1}$ is almost worthless to investors: if its direction is unknown, even one who knows $\theta$ can earn on average at most $\frac{1}{2}\rho^2$ of it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~$V/V^*$ is a nonnegative supermartingale starting at one, and Ville's inequality applies.
+(2)~Let $\theta' = \theta + S\omega$ with $S^2T = \rho\sqrt{N-1}$ and $\omega$ uniform on the unit sphere of an $(N-1)$-dimensional subspace orthogonal to $\theta$. Then $|\theta'|^2 = |\theta|^2 + S^2$. Subtracting the known drift $\theta t$ reduces the comparison of $\Prob_\theta$ with the mixture $\Prob_\nu$ of the laws $\Prob_{\theta'}$ to \Cref{prop:id_detect} in $N-1$ dimensions, so their total variation distance is at most $\frac{1}{2}\sqrt{e^{\rho^2/2}-1}$. Under every $\theta'$, and hence under $\Prob_\nu$, $U$ is at least $\frac{1}{2}|\theta|^2T + \frac{1}{2}\rho\sqrt{N-1}$ with probability at least $1-\alpha$. The last claim is part~(1) of \Cref{prop:id_profit_boundary} in the same $N-1$ dimensions.
+\end{proof}
+
+Take $\rho = \frac{1}{2}$. With probability at least 77\%, every valid 95\% upper bound exceeds the true premium by $\frac{1}{4}\sqrt{N-1}$ nats or more. That is 1.8 nats for 50 sources and 13.7 for 3,000, and it grows without limit in $N$. Of this excess, at most an eighth of a nat can be earned. Any ceiling on the growth of the GOP is therefore an assumption about the number of independent sources of premium, not a finding.
+
+% ------------------------------------------------------------------------------
+\subsection{The Growth That Prices Hide}\label{sec:un_hidden}
+
+\Cref{sec:id_limits} showed that when market prices of risk drift, part of the GOP's growth is out of reach forever. We now measure that part. Write $\calA^k_t = \sigma\{Y_s : s \le t\}$ for the history of prices, as in \Cref{sec:information}. The $N$ sources are premia beyond those that everyone knows, such as the equity premium. All growth rates are measured relative to a portfolio that already holds the known premia, so ``cash'' in the formulas below can be read as ``the market''.
+
+\begin{proposition}[Hidden growth]\label{prop:un_hidden}
+Let each of the $N$ market prices of risk follow the Ornstein--Uhlenbeck process of \Cref{sec:id_limits}, with reversion rate $\kappa$ and long-run variance $S^2/N$, and let the filter be in its steady state. Let $g$ be the highest expected growth rate that a strategy based on past prices can attain, and $h = \frac{1}{2}S^2 - g$ the growth that remains hidden. Then
+\begin{equation}\label{eq:un_hidden}
+  h \;=\; \sqrt{N\kappa\,g}.
+\end{equation}
+If the investor also observes other signals that carry $k$ times the precision of returns, then $h = \sqrt{N\kappa\,g/(1+k)}$.
+\end{proposition}
+\begin{proof}
+Let $v = S^2/N$ and let $P$ be the posterior variance of each component. By \eqref{eq:info_gap}, the posterior mean is the best exposure, so $g = \frac{1}{2}N(v-P)$ and $h = \frac{1}{2}NP$. In the steady state $2\kappa(v-P) = (1+k)P^2$. Substituting gives $4\kappa g/N = 4(1+k)h^2/N^2$.
+\end{proof}
+
+The growth that prices hide is the geometric mean of the growth that they reveal and the product $N\kappa$ of breadth and speed of change. In terms of Sharpe ratios, with $F = \sqrt{2g}$ for the feasible and $S$ for the true one,
+\begin{equation}\label{eq:un_sharpe}
+  S^2 \;=\; F^2 + F\sqrt{2N\kappa}.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{How Much Growth Prices Hide. Each row fixes the growth $g$ attainable from past prices and reports the true GOP implied by \eqref{eq:un_hidden}, relative to a portfolio that holds all known premia. ``Years to refute'' is $\ln 20$ divided by the growth rate, the time at which expected log evidence against that portfolio reaches the 5\% threshold. The last column is the precision of non-price information, as a multiple of the precision of returns, with which an investor attains half of the full-information growth.}
+\label{tab:un_hidden}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Sources & Half-life & Attainable & Hidden & True Sharpe & Share & \multicolumn{2}{c}{Years to refute} & $k$ for \\
+\cmidrule(lr){7-8}
+$N$ & (years) & $g$ & $h$ & ratio $S$ & attainable & from prices & knowing $\theta$ & one half \\
+\midrule
+1     & 5  & 1\% & 4\%   & 0.31 & 21.2\% & 300 & 63.4 & 5 \\
+50    & 5  & 1\% & 26\%  & 0.74 & 3.7\%  & 300 & 11.0 & 50 \\
+500   & 5  & 1\% & 83\%  & 1.30 & 1.2\%  & 300 & 3.6  & 164 \\
+3,000 & 5  & 1\% & 204\% & 2.02 & 0.5\%  & 300 & 1.5  & 405 \\
+\midrule
+3,000 & 5  & 3\% & 353\% & 2.67 & 0.8\%  & 100 & 0.8  & 232 \\
+3,000 & 2  & 1\% & 322\% & 2.54 & 0.3\%  & 300 & 0.9  & 642 \\
+3,000 & 20 & 1\% & 102\% & 1.44 & 1.0\%  & 300 & 2.9  & 201 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:un_hidden} and \Cref{fig:un_main}(b) show the magnitudes. With one source, hidden growth is about four times attainable growth. With thousands it is larger by a factor of hundreds. The premia behind it look harmless one at a time. In the fourth row, each source has a Sharpe ratio with a standard deviation of only 0.037. For a stock with 30\% idiosyncratic volatility, this is an alpha with a standard deviation of 1.1\% a year. The best investor who uses prices alone needs 300 years to refute the market. One who knows $\theta$ needs 18 months.
+
+Two qualifications matter. First, hidden growth is a measure of distance, not a promise. The GOP of the fourth row runs at a volatility of 202\% a year, and its Sharpe ratio is the more practical number. Second, \eqref{eq:un_hidden} assumes equal sources. With unequal ones, hidden growth is $\sum_i\sqrt{\kappa_i g_i} \le \sqrt{N\bar\kappa\,g}$, where $\bar\kappa$ is the average speed. The formula is thus an upper bound, and it is far too high when the premium sits in a few places.
+
+% ------------------------------------------------------------------------------
+\subsection{Competition Removes Only What Prices Reveal}\label{sec:un_crowd}
+
+So far one investor learned and prices did not react. Now let many investors learn the same thing. This is the third limit of \Cref{sec:id_limits}.
+
+Let $\theta_t$ be the market prices of risk that would prevail if nobody traded on past prices. Investors with log utility do so with combined capital $\omega$ and exposure $b_t$ per unit of capital. Their demand presses on the premium in proportion to its size:
+\begin{equation}\label{eq:un_pressure}
+  dY_t = \lambda_t\,dt + dW_t, \qquad \lambda_t = \theta_t - \phi\,\omega\,b_t, \qquad \phi > 0.
+\end{equation}
+Each investor is small, takes $\lambda_t$ as given, and knows $\phi\omega$. The filter starts in its steady state from a publicly known mean. Let $m_t = \E[\theta_t \mid \calA^k_t]$, and let $g_0$ and $h = \sqrt{N\kappa g_0}$ be attainable and hidden growth without price pressure.
+
+\begin{proposition}[Competition leaves hidden growth untouched]\label{prop:un_crowd}
+In equilibrium:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Investors hold $b_t = m_t/(1+\phi\omega)$ and earn the growth rate $g(\omega) = g_0/(1+\phi\omega)^2$.
+  \item An investor who knows $\theta_t$ earns $g(\omega) + h$. The hidden part $h$ is the same for every $\omega$.
+  \item Over $T$ years, the relative entropy between the law of the price history and that of a market without any premium is $g(\omega)\,T$. As $\phi\omega \to \infty$ it vanishes: in the limit, discounted prices are driven by a Brownian motion with zero drift.
+  \item A small investor who also observes signals with $k$ times the precision of returns earns $g(\omega) + h - h_k$, where $h_k = \frac{1}{2}NP_k$ and $P_k > 0$ solves $2\kappa(S^2/N - P_k) = (1+k)P_k^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Investors know their own demand, so they observe $X_t = Y_t + \int_0^t \phi\omega b_s\,ds = \int_0^t\theta_s\,ds + W_t$. The filter $dm_t = -\kappa m_t\,dt + P(dX_t - m_t\,dt)$ is a linear equation that determines $m$ from $Y$ and from $X$ alike. Both histories therefore carry the same information, and $m$ and $P$ are those of a market without price pressure.
+(1)~Log investors hold $b_t = \E[\lambda_t \mid \calA^k_t] = m_t - \phi\omega b_t$. Their growth rate is $\frac{1}{2}\E|b_t|^2$.
+(2)~The error $\lambda_t - \E[\lambda_t \mid \calA^k_t] = \theta_t - m_t$ has variance $P$ per component, which does not depend on $\omega$. By \eqref{eq:info_gap}, it is worth $\frac{1}{2}NP = h$.
+(3)~The innovation $\bar W_t = X_t - \int_0^t m_s\,ds$ is a Brownian motion for $\calA^k$, and $dY_t = \frac{m_t}{1+\phi\omega}\,dt + d\bar W_t$. By Girsanov's theorem, the relative entropy is $\frac{1}{2}\int_0^T\E\bigl|\frac{m_t}{1+\phi\omega}\bigr|^2dt = g(\omega)T$.
+(4)~With posterior mean $m^{(k)}_t$, this investor holds $\frac{m_t}{1+\phi\omega} + (m^{(k)}_t - m_t)$. Since $\E[m^{(k)}_t \mid \calA^k_t] = m_t$, the two terms are uncorrelated. The second is worth $\frac{1}{2}N(P - P_k) = h - h_k$.
+\end{proof}
+
+Simulations with 400 sources at $\phi\omega = 0$, $1$ and in the limit confirm the growth rates in parts~(1), (2) and~(4). In the limit, annual returns showed no autocorrelation, as part~(3) requires. Four consequences follow.
+
+\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, prices follow the same law whether the hidden growth is zero or 200\% a year. No test on prices, of any size and at any horizon, can tell the two markets apart. \Cref{prop:un_floor} found no ceiling on the growth of the GOP in finite samples. Here there is none even with infinite data.
+
+\emph{Evidence runs out together with profit.} By part~(3), prices accumulate evidence of a premium at exactly the rate that price-based investors still earn. What can no longer be earned can no longer be seen.
+
+\emph{Learning does not slow itself down.} Competing investors lower each other's profits, not the precision of what they know. If learning costs $c < g_0$ a year, they enter until $g(\omega) = c$, at $\phi\omega = \sqrt{g_0/c} - 1$. Because $g_0 \ge c$, the growth left behind is at least $\sqrt{N\kappa c}$. This adds a magnitude to \citet{GrossmanStiglitz1980}: competition drives the visible premium down to the cost of learning and stops there, while the hidden premium may be a hundred times larger.
+
+\emph{To beat an unbeatable market takes other information, not more intelligence.} The filter already makes the best possible use of prices. In the limit of full competition, an investor with prices alone earns nothing, however capable. One with outside information of relative precision $k$ earns $h - h_k$. For small $k$ this is close to $k\,g_0$: if the information is $k$ times as precise as prices, it earns about $k$ times what prices paid before the competition arrived. In the fourth row of \Cref{tab:un_hidden}, earning 5\% a year requires $k \approx 5$, and reaching half of the full-information growth requires $k \approx 400$. This is a concrete form of open question~1 in \Cref{sec:open}. If AI systems extract the same beliefs from the same prices, they make the market unbeatable for one another and leave it far from optimal. If they bring information that prices do not contain, the gap narrows, but slowly.
+
+The qualitative message restates a known distinction: a market can be efficient with respect to past prices and not with respect to all information. The propositions add its size, and the finding that the first kind of efficiency says nothing about the second.
+
+% ------------------------------------------------------------------------------
+\subsection{A First Check against Published Numbers}\label{sec:un_check}
+
+\citet{DaNagelXiu2024} estimate feasible and infeasible Sharpe ratios for U.S.\ stocks from January 1970 to December 2020. They use rolling windows of 60 months, with 2,833 eligible stocks in an average month. The estimated infeasible Sharpe ratio averages 4.81. Their four feasible strategies reach between 0.62 and 0.82 before trading costs.
+
+\Cref{sec:id_cost} predicts this ratio without any free parameter. At the end of a window of $T$ years, the attainable share of the premium is $x/(1+x)$ with $x = S^2T/N$, so the feasible Sharpe ratio is $S\sqrt{x/(1+x)}$. With $S = 4.81$, $T = 5$ and $N = 2{,}833$, the attainable share is 3.9\% and the predicted feasible Sharpe ratio is 0.95. The best of their strategies reaches 0.82. The cost of learning is thus of the right size to explain most of a sixfold gap.
+
+We do not read more into this comparison than it can bear. The infeasible Sharpe ratio varies strongly between windows, and the formula applies to its average only roughly. It ignores the costs of estimating covariances and of choosing tuning parameters. And if investors already trade on past prices, the published numbers are net of their price pressure. By \Cref{prop:un_crowd}, the true gap is then larger than the measured one.
+
+The theory makes three predictions that could prove it wrong:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Breadth and length.} Across asset universes and estimation windows, feasible Sharpe ratios follow $F^2 = S^4T/(N+S^2T)$. If market prices of risk drift, longer windows stop helping at around $T = 1/(2\kappa)$.
+  \item \textbf{Crowding.} When a price-based method becomes widely known, its profits fall towards the cost of learning. The profits of investors with non-price information fall only by the same absolute amount, and so by a smaller proportion.
+  \item \textbf{Value of information.} Among markets in which past prices are equally profitable, outside information of given precision earns more where there are more sources and where premia change faster.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\subsection{What Follows}\label{sec:un_answer}
+
+\emph{If nobody can beat the market, is the market the GOP?} Not necessarily, and prices cannot tell us. For practice:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Report the power of a test next to its result.} A portfolio that loses 1.9\% a year can survive a century.
+  \item \textbf{Report a floor for the GOP, never a ceiling.} A ceiling is an assumption about breadth.
+  \item \textbf{Do not infer optimality from efficiency.} That price-based investors earn nothing is what we would observe with no hidden premium and with a large one.
+  \item \textbf{Ask an investor who claims an edge for $k$.} What matters is how much they know that prices do not say.
+\end{enumerate}
+
+\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Above all, \eqref{eq:un_pressure} is a reduced form: demand presses on premia in proportion, but price levels, volatility and the wealth of the investors do not react. In a full equilibrium, every revision of $m_t$ would move prices at once, and that movement would itself carry information. Whether hidden growth then remains untouched is the most important open question of this appendix. The other is empirical: whether the three predictions hold in data that the theory has not seen.
