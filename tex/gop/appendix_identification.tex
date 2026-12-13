@@ -1,0 +1,248 @@
+% ==============================================================================
+% APPENDIX B: HOW TO IDENTIFY THE GOP IN REALITY
+% Input by main.tex; develops open question 7 of Section 7.
+% ==============================================================================
+\clearpage
+\section{How to Identify the GOP in Reality}\label{app:identification}
+\renewcommand{\thetable}{B.\arabic{table}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\renewcommand{\theHfigure}{B.\arabic{figure}}
+\setcounter{figure}{0}
+
+The GOP is defined under the true probability measure $\Prob$. An investor sees one finite history drawn from $\Prob$ and never $\Prob$ itself. This appendix develops the last open question of \Cref{sec:open} by separating three tasks that are easily confused:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \emph{Attaining} the growth of the GOP without knowing the GOP (\Cref{sec:id_cost}).
+  \item \emph{Detecting} that a growth premium exists, as opposed to \emph{locating} the portfolio that earns it (\Cref{sec:id_detect}).
+  \item \emph{Ruling out} portfolios that are not the GOP (\Cref{sec:id_rule_out}).
+\end{enumerate}
+
+\noindent\textbf{Status of the results.} Unlike the body of this survey, this appendix reports our own calculations. The ingredients are standard, and we name their sources. We have not found them combined for this purpose in the literature reviewed here. The propositions hold in a deliberately simple market, and \Cref{sec:id_limits} explains what breaks outside it. All closed forms were checked numerically.
+
+% ------------------------------------------------------------------------------
+\subsection{Setting}\label{sec:id_setting}
+
+Volatilities are known and the market has $N$ independent sources of risk. Discounted returns then reveal the process
+\begin{equation}\label{eq:id_market}
+  dY_t = \theta\,dt + dW_t, \qquad Y_0 = 0,
+\end{equation}
+where the vector $\theta \in \R^N$ of market prices of risk is constant and unknown. Its length $S = |\theta|$ is the highest Sharpe ratio available in the market. A strategy chooses an exposure $b_t \in \R^N$ from the history of $Y$, and its discounted wealth $V$ satisfies $d\ln V_t = (b_t^\top\theta - \frac{1}{2}|b_t|^2)\,dt + b_t^\top dW_t$ with $V_0 = 1$. The GOP sets $b_t = \theta$ and earns the expected log-wealth premium $\frac{1}{2}S^2T$ over cash. We ask what \emph{share} of this premium a strategy can earn when $\theta$ must be learned from $Y$.
+
+% ------------------------------------------------------------------------------
+\subsection{Attaining Growth without Knowing the GOP}\label{sec:id_cost}
+
+Let $\Prob_\theta$ be the law of $Y$ on $[0,T]$ given $\theta$, and $\Prob_0$ its law when $\theta = 0$. Let $\nu$ be a prior for $\theta$ with finite second moment, and $\Prob_\nu = \int \Prob_\theta\,\nu(d\theta)$ the investor's predictive law. Write $D(\cdot\,\|\,\cdot)$ for relative entropy and $I(\theta;Y)$ for the mutual information between $\theta$ and the observed history.
+
+\begin{proposition}[Premium = attainable growth + information]\label{prop:id_split}
+For every strategy based on the history of $Y$ alone,
+\begin{equation}\label{eq:id_split}
+  \int \E_\theta[\ln V_T]\,\nu(d\theta) \;\le\; D(\Prob_\nu\,\|\,\Prob_0) \;=\; \underbrace{\tfrac{1}{2}T\!\int|\theta|^2\,\nu(d\theta)}_{\text{GOP premium}} \;-\; \underbrace{I(\theta;Y)}_{\text{cost of learning}},
+\end{equation}
+with equality when the investor holds the posterior mean, $b_t = \E[\theta \mid Y_s, s \le t]$.
+\end{proposition}
+\begin{proof}
+Under $\Prob_0$, discounted wealth is a nonnegative local martingale, so $\E_0[V_T] \le 1$. Let $Z_T = d\Prob_\nu/d\Prob_0$. Jensen's inequality gives $\E_\nu[\ln(V_T/Z_T)] \le \ln\E_\nu[V_T/Z_T] = \ln\E_0[V_T] \le 0$, and $\E_\nu[\ln Z_T] = D(\Prob_\nu\|\Prob_0)$. The process $Z$ is itself the wealth of the strategy that holds the posterior mean, which gives equality. Finally, the chain rule $\int D(\Prob_\theta\|\Prob_0)\,d\nu = D(\Prob_\nu\|\Prob_0) + \int D(\Prob_\theta\|\Prob_\nu)\,d\nu$ has left-hand side $\frac{1}{2}T\int|\theta|^2d\nu$, and its last term is $I(\theta;Y)$.
+\end{proof}
+
+By \citet{Duncan1970}, $I(\theta;Y) = \frac{1}{2}\int_0^T \E\,|\theta - \E[\theta\mid Y_s, s\le t]|^2\,dt$. The cost of learning is therefore the information gap \eqref{eq:info_gap} of \citet{PlatenRunggaldier2007} added up over time, and for one normally distributed drift it is the logarithmic cost of \citet[Eq.~58]{BrowneWhitt1996}. The result mirrors a familiar one. For \citet{Kelly1956} and \citet{BarronCover1988}, information about \emph{outcomes} raises growth by at most the mutual information. Here the investor gives up exactly the mutual information between the unknown \emph{parameter} and the price history.
+
+\Cref{prop:id_split} averages over a prior. The next result does not. It considers the \emph{shrinkage rule} $b_t = Y_t/(t + N/S_g^2)$, which needs a single number: the investor's guess $S_g$ of the highest Sharpe ratio $S$.
+
+\begin{proposition}[One number is enough]\label{prop:id_share}
+Let $u = S_g^2T/N$. For \emph{every} $\theta$ with $|\theta| = S$, the shrinkage rule earns the share
+\begin{equation}\label{eq:id_share_guess}
+  \frac{\E_\theta[\ln V_T]}{\frac{1}{2}S^2T} \;=\; \frac{u}{1+u} - \frac{S_g^2}{S^2}\left(\frac{\ln(1+u)}{u} - \frac{1}{1+u}\right)
+\end{equation}
+of the GOP premium. With the correct guess $S_g = S$, this share is
+\begin{equation}\label{eq:id_share}
+  A(x) \;=\; 1 - \frac{\ln(1+x)}{x}, \qquad x = \frac{S^2T}{N}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+With $\lambda = N/S_g^2$, the exposure $b_t = Y_t/(t+\lambda)$ has $\E_\theta|b_t-\theta|^2 = (\lambda^2S^2 + Nt)/(t+\lambda)^2$. Expected log wealth is $\frac{1}{2}S^2T - \frac{1}{2}\int_0^T \E_\theta|b_t-\theta|^2\,dt$, and integrating gives the claim.
+\end{proof}
+
+Four consequences follow.
+
+\emph{Growth does not require identification.} The share depends on the direction of $\theta$ only through its length. An investor who knows how much premium exists, but not where, still earns $A(x)$ in every case. The current share of the premium, $x/(1+x)$, reaches one half after $T = N/S^2$ years. At that date an investor who simply plugs in the sample estimate earns no premium on average, because the expected loss $N/(2T)$ equals the full gain $\frac{1}{2}S^2$.
+
+\emph{Breadth is costly, and structure is valuable.} If the premium is spread unequally, with prior variances $s_1^2,\dots,s_N^2$ summing to $S^2$, the cost of learning is $\frac{1}{2}\sum_i\ln(1+s_i^2T)$. It falls as the premium is concentrated in fewer directions. With $S = 1$ and $T = 50$ years, an investor facing 50 equal directions earns 31\% of the premium; one who correctly knows that only 5 matter earns 76\%. Correct economic structure can therefore replace centuries of data. The prior of \citet{KozakNagelSantosh2020}, which concentrates the premium in high-variance components, can be read in this way.
+
+\emph{Overconfidence is worse than caution.} For short histories, \eqref{eq:id_share_guess} is approximately $u\,(1 - S_g^2/(2S^2))$. An investor who overstates the highest Sharpe ratio by more than a factor $\sqrt{2}$ therefore starts out \emph{behind cash}. This is the learning counterpart of the rule that twice the Kelly exposure earns no growth. With $S = 1$, $N = 50$ and $T = 50$, guessing half the true value still earns 18\%, whereas guessing twice the true value earns $-1\%$.
+
+\emph{The guess itself can be hedged.}
+
+\begin{proposition}[Splitting wealth across guesses]\label{prop:id_mix}
+An investor who divides initial wealth equally among $K$ strategies ends, on every path, with log wealth no lower than that of the best of them minus $\ln K$.
+\end{proposition}
+\begin{proof}
+Total wealth is $\frac{1}{K}\sum_k V^{(k)}_T \ge \frac{1}{K}\max_k V^{(k)}_T$.
+\end{proof}
+
+This is the idea of \citet{Cover1991} applied to one number instead of a whole portfolio. The difference matters. Applied to the portfolio itself, with no model of returns, the exact worst-case cost of \citet{OrdentlichCover1998} for 50 assets traded daily over 50 years is 161 units of log wealth, while the entire GOP premium at $S=1$ is only 25. Applied to five guesses of $S$, the cost is at most $\ln 5 \approx 1.6$.
+
+\Cref{tab:id_share} shows how far this goes. When the premium is large or concentrated, not knowing $S$ costs little. When it is small and spread out, it costs almost everything: with $S = 0.5$ and 50 sources, the investor keeps 3\% of the premium after 50 years and ends below cash in 56\% of simulated histories.
+
+\begin{table}[htbp]
+\centering
+\caption{Share of the GOP Premium Attained by an Investor Who Must Learn $\theta$. ``$S$ known'' is \eqref{eq:id_share}. ``$S$ unknown'' splits wealth equally among the guesses $S_g \in \{\frac18,\frac14,\frac12,1,2\}$; it is the mean of two million simulated histories (standard errors below 0.05 percentage points), and the last column gives the fraction of those histories that end below cash.}
+\label{tab:id_share}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Highest Sharpe & Sources & Years & \multicolumn{2}{c}{Share of premium} & Ends below \\
+\cmidrule(lr){4-5}
+ratio $S$ & $N$ & $T$ & $S$ known & $S$ unknown & cash \\
+\midrule
+0.5 & 1  & 50  & 79\% & 72\% & 4\%  \\
+0.5 & 10 & 50  & 35\% & 24\% & 26\% \\
+0.5 & 50 & 50  & 11\% & 3\%  & 56\% \\
+0.5 & 50 & 100 & 19\% & 12\% & 24\% \\
+\midrule
+1.0 & 1  & 50  & 92\% & 89\% & 0\%  \\
+1.0 & 10 & 50  & 64\% & 59\% & 0\%  \\
+1.0 & 50 & 50  & 31\% & 25\% & 1\%  \\
+1.0 & 50 & 100 & 45\% & 42\% & 0\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.4cm,
+  title={\small\bfseries\color{labInk} (a) Share of the Premium Attained ($S=1$)},
+  xlabel={\footnotesize Years of history $T$},
+  ylabel={\footnotesize Share of GOP premium},
+  xmin=0, xmax=205,
+  ymin=0, ymax=1.05,
+  ytick={0,0.25,0.5,0.75,1},
+  yticklabels={0\%,25\%,50\%,75\%,100\%},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  clip=false
+]
+\addplot[labInk, very thick, domain=0.5:200, samples=150] {1 - ln(1+x)/x};
+\addplot[labIndigo, very thick, domain=0.5:200, samples=100] {1 - ln(1+x/10)/(x/10)};
+\addplot[labMuted, very thick, domain=0.5:200, samples=100] {1 - ln(1+x/50)/(x/50)};
+\addplot[labIndigo, thick, dashed, domain=0:200] {0.220};
+\node[font=\scriptsize, text=labInk, anchor=south] at (axis cs:120,0.965) {1 source};
+\node[font=\scriptsize, text=labIndigo, anchor=south] at (axis cs:120,0.80) {10 sources};
+\node[font=\scriptsize, text=labMuted, anchor=south] at (axis cs:150,0.565) {50 sources};
+\node[font=\scriptsize, text=labIndigo, anchor=north east] at (axis cs:204,0.21) {10 sources, drifting (5-year half-life)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.4cm,
+  xmode=log,
+  title={\small\bfseries\color{labInk} (b) Leverages Not Ruled Out},
+  xlabel={\footnotesize Years of history $T$ (log scale)},
+  ylabel={\footnotesize Leverage of the market portfolio},
+  xmin=25, xmax=1000,
+  ymin=-1.3, ymax=6.4,
+  xtick={25,50,100,200,500,1000},
+  xticklabels={25,50,100,200,500,1000},
+  ytick={-1,0,1,2,3,4,5,6},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left
+]
+\addplot[labIndigo, very thick, domain=25:1000, samples=80]
+  {(0.4 + sqrt(2/x*(ln(20) + 0.5*ln(1+0.16*x) + 0.5*6.25*x*0.16/(x+6.25))))/0.16};
+\addplot[labIndigo, very thick, domain=25:1000, samples=80]
+  {(0.4 - sqrt(2/x*(ln(20) + 0.5*ln(1+0.16*x) + 0.5*6.25*x*0.16/(x+6.25))))/0.16};
+\addplot[labInk, thick, domain=25:1000] {2.5};
+\addplot[labMuted, thick, dashed, domain=25:1000] {1};
+\node[font=\scriptsize, text=labInk, anchor=south east] at (axis cs:960,2.5) {True GOP (2.5)};
+\node[font=\scriptsize, text=labMuted, anchor=north east] at (axis cs:960,0.97) {Unlevered market (1.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Learning the GOP from One History. (a)~Share of the premium attained by the shrinkage rule when $S=1$ is known, from \eqref{eq:id_share}; the dashed line is the permanent ceiling \eqref{eq:id_drift} when market prices of risk drift. (b)~Leverages of a market portfolio with Sharpe ratio 0.4 and volatility 16\% that remain in the 95\% confidence set \eqref{eq:id_ball}, drawn for a history whose sample Sharpe ratio equals the true one.}
+\label{fig:id_learning}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Detecting a Premium Comes before Locating It}\label{sec:id_detect}
+
+Is there any premium beyond cash at all? This is an easier question than where the premium lies, and the gap between the two can be measured.
+
+\begin{proposition}[Detection limit]\label{prop:id_detect}
+Consider any test of $\theta = 0$ against $|\theta| = S$ based on $T$ years of history. Its probability of a false alarm plus its worst-case probability of missing the premium is at least
+\begin{equation}\label{eq:id_detect}
+  1 - \tfrac{1}{2}\sqrt{\exp\!\bigl(S^4T^2/(2N)\bigr) - 1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The worst case over directions is at least the average over $\theta = S\omega$ with $\omega$ uniform on the unit sphere; call the averaged law $\Prob_\nu$. With an independent copy $\omega'$, $\E_0[(d\Prob_\nu/d\Prob_0)^2] = \E[\exp(S^2T\,\omega^\top\omega')]$. The inner product $\omega^\top\omega'$ is distributed as one coordinate of $\omega$, whose even moments satisfy $\E[\omega_1^{2k}] \le (2k-1)!!/N^k$. Hence the expectation is at most $\exp(S^4T^2/(2N))$. The sum of error probabilities is at least one minus the total variation distance, which is at most half the square root of this second moment minus one.
+\end{proof}
+
+At $T = \sqrt{N}/S^2$ the two error probabilities sum to at least 0.60, so no method detects the premium reliably before that date. Conversely, the statistic $|Y_T|^2/T$ shifts by $S^2T$ when a premium exists and has standard deviation $\sqrt{2N}$ when none does, so a multiple of $\sqrt{N}/S^2$ years is enough. Locating the premium takes time of order $N/S^2$. Detection is thus faster by a factor of order $\sqrt{N}$. With $S=1$ and $N=50$, the two time scales are 7 and 50 years; with $N=500$, they are 22 and 500 years.
+
+There is consequently a long period in which an investor can be confident that a better portfolio than cash exists and still be unable to say which. The same logic applies to investment skill: a \emph{group} of managers can be shown to contain skill long before the skilled managers can be named.
+
+% ------------------------------------------------------------------------------
+\subsection{Ruling Out What Is Not the GOP}\label{sec:id_rule_out}
+
+The GOP cannot be confirmed from a finite history, but candidates can be refuted. The tool is the property that defines the GOP: every other strategy, measured in units of the GOP, is a nonnegative supermartingale \eqref{eq:supermart}. \citet{Ville1939}'s inequality bounds the probability that such a process ever becomes large.
+
+\begin{proposition}[A confidence set for the GOP]\label{prop:id_set}
+Fix a reference strategy in advance, with wealth $V$ and $V_0 = 1$, that uses no information beyond that on which the GOP is defined. For a class $\Pi$ of candidate strategies $\pi$ with wealth $V^\pi$ and $V^\pi_0=1$, let
+\begin{equation}\label{eq:id_set}
+  \calC_t = \bigl\{\pi \in \Pi : V_s < V^\pi_s/\alpha \ \text{ for all } s \le t\bigr\}.
+\end{equation}
+If the GOP belongs to $\Pi$, then with probability at least $1-\alpha$ it belongs to $\calC_t$ at all dates $t$ simultaneously.
+\end{proposition}
+\begin{proof}
+If $\pi$ is the GOP, $V/V^\pi$ is a nonnegative supermartingale starting at one. By Ville's inequality it ever reaches $1/\alpha$ with probability at most $\alpha$.
+\end{proof}
+
+In words: \emph{a candidate is ruled out at the 5\% level once the reference strategy has been 20 times as rich}. The guarantee does not assume normal returns, known volatility, continuous prices or a constant GOP. It remains valid if the investor looks at the data every day and stops whenever convenient. If the set becomes empty, we can conclude at the same confidence level that no strategy in the class $\Pi$ is the GOP. The construction belongs to the theory of testing by betting \citep{Shafer2021,RamdasGrunwaldVovkShafer2023}, whose optimal bets \citet{LarssonRamdasRuf2025} named after the num{\'e}raire portfolio, and \citet{OrabonaJun2024} derive confidence sequences for means from universal portfolios. Here the same idea is turned back on the portfolio that inspired it.
+
+In the market \eqref{eq:id_market}, take the shrinkage rule with $\lambda = N/S_g^2$ as reference and constant exposures $b$ as candidates. The candidates not ruled out at date $T$ form a ball around the sample estimate $\hat b = Y_T/T$:
+\begin{equation}\label{eq:id_ball}
+  |b - \hat b|^2 \;<\; \frac{2}{T}\left[\ln\frac{1}{\alpha} + \frac{N}{2}\ln\Bigl(1+\frac{T}{\lambda}\Bigr) + \frac{\lambda T|\hat b|^2}{2(T+\lambda)}\right].
+\end{equation}
+
+How informative is this in practice? Consider one risky asset, a market portfolio with Sharpe ratio 0.4 and volatility 16\%, so that the GOP holds it with leverage 2.5. These values are illustrative, not estimates. \Cref{fig:id_learning}(b) shows that a full century of data leaves every leverage from 0.55 to 4.45 in the set. Even a conventional 95\% interval, valid only for a single date chosen in advance, runs from 1.3 to 3.7. In 4,000 simulated histories of 200 years, the true GOP was ever ruled out in 4.1\% of cases, within the promised 5\%. The low power of GOP tests noted by \citet{ChristensenM2012} is thus not a defect of particular tests. It reflects how little one history reveals.
+
+\paragraph{A test of skill.} Let $\pi$ be a benchmark and $V$ the wealth of a manager. Once the manager's wealth reaches $1/\alpha$ times that of the benchmark, we can reject at level $\alpha$ that the benchmark is growth-optimal for an investor with the manager's information. A manager whose information adds growth $\frac{1}{2}\mathrm{IR}^2$ per year, where $\mathrm{IR}$ is the information ratio, is expected to need about $2\ln(1/\alpha)/\mathrm{IR}^2$ years. At the 5\% level this is 24 years for $\mathrm{IR}=0.5$ and 6 years for $\mathrm{IR}=1$. The test remains valid when a fund advertises after a good run, because it holds at every date. It is not valid for a manager picked as the best of $K$; the required multiple then rises to $K/\alpha$.
+
+% ------------------------------------------------------------------------------
+\subsection{Three Limits That Data Alone Cannot Remove}\label{sec:id_limits}
+
+\paragraph{The GOP moves.} Suppose each market price of risk reverts to zero at rate $\kappa$, with long-run variance $S^2/N$. The optimal filter then reaches a steady state, and \eqref{eq:info_gap} gives the share of the premium attained forever after:
+\begin{equation}\label{eq:id_drift}
+  1 - \frac{\sqrt{1+2y}-1}{y}, \qquad y = \frac{S^2}{N\kappa}.
+\end{equation}
+To see this, note that the posterior variance $P$ of each component solves $2\kappa(S^2/N - P) = P^2$. Comparing $y$ with $x = S^2T/N$ shows that the memory of the market, $1/\kappa$, takes the place of the length of the record, $T$. More history no longer helps. With $S = 1$ and a half-life of five years, the ceiling is 22\% for 10 sources and 6\% for 50.
+
+This also gives a unit for measuring superior information. When $\theta$ is constant, a signal about it with error variance $1/K$ per component is worth exactly $K$ additional years of return history. When $\theta$ drifts, a source that carries $k$ times as much information per year as returns do replaces $y$ by $(1+k)y$. Attaining half of the premium requires $(1+k)y = 4$. With $S=1$, 50 sources and a five-year half-life, that means $k \approx 27$: an investor, human or artificial, would need to learn about 27 times as much from other sources as from prices. Greater intelligence applied to price history alone cannot lift the ceiling.
+
+\paragraph{Crashes may not have happened yet.} Suppose the market portfolio loses a fraction $L$ in crashes that arrive at rate $\ell$ per year. As long as no crash occurs, histories from this market and from one without crashes look the same. Any test that tries to tell them apart therefore has error probabilities summing to at least $e^{-\ell T}$. The consequences for the GOP are large. Take volatility 16\% and excess drift 6.4\% between crashes. Without crashes the GOP has leverage 2.5. With one crash per century on average, the first-order condition $0.064 - 0.0256f = \ell L/(1-fL)$ lowers it to 1.6 if a crash costs 50\% and to 1.0 if it costs 80\%. Yet a century without any such crash has probability 37\%. This is the peso problem (T2) in its simplest form: the leverage of the GOP depends on an event that the record may not contain. The confidence set \eqref{eq:id_set} remains valid in this case, but it will not settle the matter.
+
+\paragraph{Prices respond to learning.} All results above treat $\theta$ as given. If many investors learn about the same premium, they compete it away and $S$ falls. Since learning takes time of order $N/S^2$, a smaller premium is also slower to learn, so learning should slow itself down before it is complete. This is the logic of \citet{GrossmanStiglitz1980}, in whose economy prices cannot reveal all information if information is costly. We have not modeled it here; it connects this question to tension T6 and to open questions~1 and~2 in \Cref{sec:open}.
+
+% ------------------------------------------------------------------------------
+\subsection{A Working Answer}\label{sec:id_answer}
+
+\emph{How much of the GOP's growth advantage is attainable by an investor who must learn $\Prob$ from one history?} In the simplest market, the share is $1 - \ln(1+x)/x$ with $x = S^2T/N$, and not knowing $S$ lowers it further. It is large when the premium is concentrated in a few stable sources and small when it is spread over many or moves quickly. For practice, this suggests the following order of work:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Aim at growth, not at the GOP.} Growth can be earned long before the portfolio can be named.
+  \item \textbf{Reduce $N$ before extending $T$.} Credible economic structure is worth more than additional decades of data.
+  \item \textbf{Shrink, and lean toward understating $S$.} Where $S$ is uncertain, split wealth across several guesses.
+  \item \textbf{Keep a record of what has been ruled out.} A confidence set for the GOP is more honest than a point estimate.
+  \item \textbf{State the crash assumption.} The data cannot supply it, and it can change the GOP's leverage by a factor of two.
+  \item \textbf{Measure an information advantage in years of data.} This makes claims about skill or artificial intelligence comparable.
+\end{enumerate}
+
+Four problems remain open. First, the best rule when $S$ is unknown: splitting wealth across guesses is simple, but we have not shown that it is optimal. Second, confidence sets for the GOP under trading costs, portfolio constraints and estimated volatilities. Third, an equilibrium in which investors learn and prices respond. Fourth, an empirical application: which portfolios does the longest available return history actually rule out?

@@ -1,6 +1,6 @@
 # On the Superintelligent Portfolio
 
-## Primary sources for the first draft
+## Primary sources and verification notes
 
 These notes distinguish four ways portfolios can look alike. Managers may learn the same trading rule, recommend the same exposure, hold the same securities or earn the same growth rate. The studies below measure different parts of that chain. Locators refer to the editions linked here, checked on 13 December 2026.
 
@@ -46,6 +46,38 @@ The five papers below were checked in the local GOP collection. The links identi
 
 [Gompers, Kaplan and Mukharlyamov (2015), NBER Working Paper 21133](https://www.nber.org/system/files/working_papers/w21133/w21133.pdf), Tables 15–16 and 19–20, asks about boards, management replacement, deal screening and sourcing. The paper cites this edition for the table numbers. Buyer-specific operating plans and the proposed paired valuation test are hypotheses for future work.
 
+### Which risks do clients hedge?
+
+- [Sharpe and Tint (1990), pp. 6–7 and 10](https://www.andreisimonov.com/NES/SharpeTint1990JPM.pdf#page=2) optimize one-period surplus relative to initial assets. Their objective is the mean of $Z=R_A-k(L_0/A_0)R_L$ less its variance divided by $t$. In the draft’s local adaptation, $t=2\tau$. If $\ell$ measures traded exposure per dollar of liability, the corresponding liability exposure per dollar of assets is $h=k(L/A)\ell$. A funding ratio instead uses the proportional shock to the liability itself.
+- [Merton (1971), p. 383, equation (27)](https://www.sfu.ca/~kkasa/Merton_71.pdf#page=11) derives continuous-time portfolio demand with state-dependent investment opportunities. [Merton (1973), pp. 876–877, equation (16)](https://doi.org/10.2307/1913811) interprets its second component as a hedge against changes in those opportunities. The draft derives its own funding-ratio hedge under a local objective.
+- [Viceira (2001), p. 433, abstract](https://onlinelibrary.wiley.com/doi/10.1111/0022-1082.00333) reports that positive correlation with labor income reduces stock demand. The approximate policy in [NBER Working Paper 7409, October 1999, p. 17, equation (21)](https://www.nber.org/system/files/working_papers/w7409/w7409.pdf#page=19) shows the sign of the hedge explicitly. The equation number refers to the working paper.
+
+### How do information costs, shared errors and scale affect convergence?
+
+- [Grossman and Stiglitz (1980), pp. 400–401, Theorem 5](https://www.sfu.ca/~kkasa/GrossmanStiglitz80.pdf#page=10) examine when a fully revealing price removes the incentive to acquire costly information. Their no-noise case requires a restriction on the information cost. The draft takes forecast errors as given.
+- Jon Kleinberg and Manish Raghavan, [*Algorithmic monoculture and social welfare*](https://pmc.ncbi.nlm.nih.gov/articles/PMC8179131/), *PNAS* 118(22), 2021, e2018340118, Definitions 2–3 and Theorem 1. In a hiring model, both firms can strictly prefer the same more accurate ranking yet select worse candidates in aggregate than with independent evaluations. The analogy concerns shared errors. A welfare loss in financial markets would require a separate argument.
+- [Gârleanu and Pedersen (2013), Propositions 2 and 4, equation (15)](https://w4.stern.nyu.edu/facdir/lpederse/papers/DynamicTrading.pdf#page=10) derive partial adjustment toward a target. When the cost matrix is proportional to the covariance matrix and the mean-reversion matrix is diagonal, the target discounts fast-decaying signals more heavily.
+- [Jensen, Kelly, Malamud and Pedersen (2026), Proposition 1(i) and (iv)](https://academic.oup.com/rfs/article/39/10/3035/8524346) make two comparisons under positive quadratic trading costs. At fixed wealth, the net Sharpe ratio declines along the frontier as volatility rises. At fixed risk, greater wealth lowers attainable expected net returns. These results concern the frontier and leave open whether the optimal portfolio weights differ for any particular pair of clients.
+
+### Does competition select a single portfolio?
+
+- [Sandroni (2000), Proposition 2, p. 1319](https://doi.org/10.1111/1468-0262.00163) gives a survival result under the paper’s prediction and discounting assumptions. [Blume and Easley (2006), §3.2 and Corollary 1, p. 941](https://doi.org/10.1111/j.1468-0262.2006.00691.x) consider identical discount factors. These results allow accurate investors with differing preferences to survive. Neither identifies the long-run share of autonomous growth mandates.
+- [Kogan, Ross, Wang and Westerfield (2006), Proposition 3](https://doi.org/10.1111/j.1540-6261.2006.00834.x) construct a pessimistic trader with small relative wealth and substantial price impact. Their [2017 paper, Theorem 4.1 and Corollary 4.2](https://doi.org/10.1016/j.jet.2016.12.002), checked in the November 2016 accepted manuscript, relates extinction to accumulated belief differences, endowments and utility curvature. The bounded relative risk aversion result also requires the likelihood ratio to vanish.
+- [Yan (2008), Figure 2B and pp. 1943–44](https://doi.org/10.1287/mnsc.1080.0911) reports nearly 400 years for the expected wealth share to halve under a 50% overestimate of the Sharpe ratio and common relative risk aversion of three. It is a calibration, not an estimate of how quickly AI investors displace other investors.
+- [Evstigneev, Hens and Schenk-Hoppé (2008), §3.3, Theorem 1, pp. 208–09](https://doi.org/10.1016/j.jet.2007.09.005) use expected relative dividends, completely mixed fixed portfolios, common investment rates and nonredundant assets. The corrected DOI matches the published paper. The theorem supplies sufficient conditions in that game. The diffusion GOP in this draft solves a different problem.
+- [Bottazzi, Dindo and Giachini (2018), Proposition 4](https://doi.org/10.1007/s00199-017-1066-8), checked in the online-first text, distinguishes dominance from coexistence in a two-agent model. For the latter the limiting relative log-wealth drifts at the two boundaries must have opposite, inward-pointing signs. Inaccurate beliefs alone do not ensure coexistence.
+
+### Do closer forecasts make realized skill harder to detect?
+
+- [Fama and French (2010), §§III–IV](https://doi.org/10.1111/j.1540-6261.2010.01598.x) simulate the cross-section of estimated fund performance under zero true alpha and explore alternative true-alpha distributions. Their study does not derive a relation between AI adoption and alpha precision.
+- [Mauboussin and Callahan (2020), p. 3](https://www.morganstanley.com/im/publication/insights/articles/dispersion-and-alpha-conversion.pdf#page=3) describe how uniformly high skill can obscure its role. This direct account replaces the earlier book citation. [Gilbert and Wells (2019), §§3–4.1](https://doi.org/10.1515/jqas-2018-0103), checked in the advance publication, measure variation in skill across player populations. These motivate a question. They cannot establish a nonzero probability of beating a portfolio benchmark.
+- The exact probability in the paper follows from the stochastic exponential with deterministic relative exposure. For a fixed outperformance threshold greater than one it tends to zero as relative variance tends to zero. The supermartingale bound is only an upper limit.
+
+### Which asset-pricing implications follow from the news model?
+
+- [Martin (2017)](https://doi.org/10.1093/qje/qjw034), checked in the June 2016 advance manuscript, equations (4)–(5) and (12)–(14), distinguishes the variance identity from the negative correlation condition for a bound. The risk-neutral variance of the ratio $R/R_f$ equals **horizon length times annualized SVIX squared**, where $R$ and $R_f$ are gross market and risk-free returns. In the draft’s date-2 bond units the risk-free gross return is one. The bound is valid for this lognormal model exactly when relative risk aversion is at least one, given positive log variance.
+- [Alvarez and Jermann (2005), pp. 1983–85, Propositions 1–2](https://doi.org/10.1111/j.1468-0262.2005.00643.x) construct a long-run decomposition and use the limiting bond return to bound variation in the permanent component. The paper’s finite-horizon kernel entropy is a direct lognormal calculation. The draft makes no claim to identify its permanent component.
+
 ### Which claims belong to the draft?
 
-The decomposition of changes in active variance and the client objective, the matching comparison, the two numerical examples and the two-date return calculation are derived in the draft. The numerical inputs illustrate the mechanisms. None is an estimate of the performance of an AI manager. The source checks above do not establish priority for the results.
+The three-term decision loss, common-error comparison, outsider growth calculation, portfolio matching test, and numerical examples follow from the stated assumptions. They are model results, not estimates of investor behavior or live AI performance. The source checks do not establish priority. Run `python3 methods_paper/check_superintelligence.py` from the repository root with NumPy to reproduce the four columns of Table 1 and check the identities.
