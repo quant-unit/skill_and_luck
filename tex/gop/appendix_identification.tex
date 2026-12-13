@@ -11,19 +11,19 @@
 \renewcommand{\theHfigure}{B.\arabic{figure}}
 \setcounter{figure}{0}
 
-The GOP is defined under the true probability measure $\Prob$. An investor sees one finite history drawn from $\Prob$ and never $\Prob$ itself. This appendix develops the last open question of \Cref{sec:open} by separating three tasks that are easily confused:
+The GOP is defined under the true probability measure $\Prob$. An investor sees one finite history drawn from $\Prob$ and never $\Prob$ itself. This appendix develops the last open question of \Cref{sec:open} by separating three tasks that are easily confused, and then testing the resulting bounds on a full century of U.S.\ return history:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \emph{Attaining} the growth of the GOP without knowing the GOP (\Cref{sec:id_cost}).
+  \item \emph{Attaining} the growth of the GOP without knowing the GOP (\Cref{sec:id_cost,sec:id_sharp}).
   \item \emph{Detecting} that a growth premium exists, as opposed to \emph{locating} the portfolio that earns it (\Cref{sec:id_detect}).
-  \item \emph{Ruling out} portfolios that are not the GOP (\Cref{sec:id_rule_out}).
+  \item \emph{Ruling out} portfolios that are not the GOP, both in theory (\Cref{sec:id_rule_out}) and on U.S.\ returns from 1926 to 2026 (\Cref{sec:id_empirical}).
 \end{enumerate}
 
-\noindent\textbf{Status of the results.} Unlike the body of this survey, this appendix reports our own calculations. The ingredients are standard, and we name their sources (including adjacent work in continuous-time Bayesian portfolio choice, \citealp{Lakner1995,KaratzasZhao2001}; information theory, \citealp{ClarkeBarron1990,GuoShamaiVerdu2005}; and minimax signal detection, \citealp{IngsterSuslina2003}). We have not found them combined for this purpose in the literature reviewed here. The propositions hold in a deliberately simple market, and \Cref{sec:id_limits} explains what breaks outside it. All closed forms were checked numerically.
+\noindent\textbf{Status of the results.} Unlike the body of this survey, this appendix reports our own calculations. The ingredients are standard, and we name their sources (including adjacent work in continuous-time Bayesian portfolio choice, \citealp{Lakner1995,KaratzasZhao2001}; information theory, \citealp{ClarkeBarron1990,GuoShamaiVerdu2005}; minimax signal detection, \citealp{IngsterSuslina2003}; and shadow-price frictions, \citealp{KallsenMuhleKarbe2010,CzichowskySchachermayer2016}). We have not found them combined for this purpose in the literature reviewed here. The propositions begin in a deliberately simple market, extend to unknown scale, sparsity, unknown covariances, proportional trading costs and rare crashes, and are confronted with a century of empirical data in \Cref{sec:id_empirical}. All closed forms and empirical figures were verified numerically.
 
 % ------------------------------------------------------------------------------
 \subsection{Setting}\label{sec:id_setting}
 
-Volatilities are known and the market has $N$ independent sources of risk. In continuous time, quadratic variation reveals the covariance matrix arbitrarily fast \citep{Merton1980}; in discrete finite samples with large $N$, estimating covariances adds a further penalty beyond the drift-learning costs derived below \citep{KanZhou2007,DeMiguelGarlappiUppal2009}, so our closed forms are an optimistic benchmark. Discounted returns then reveal the process
+Volatilities are known and the market has $N$ independent sources of risk. In continuous time, quadratic variation reveals the covariance matrix arbitrarily fast \citep{Merton1980}; in discrete finite samples with large $N$, estimating covariances adds a further penalty quantified in \Cref{sec:id_sharp} \citep{KanZhou2007,DeMiguelGarlappiUppal2009}, so the continuous-time model is an optimistic benchmark. Discounted returns then reveal the process
 \begin{equation}\label{eq:id_market}
   dY_t = \theta\,dt + dW_t, \qquad Y_0 = 0,
 \end{equation}
@@ -65,7 +65,7 @@ With $\lambda = N/S_g^2$, the exposure $b_t = Y_t/(t+\lambda)$ has $\E_\theta|b_
 
 Four consequences follow.
 
-\emph{Growth does not require identification.} The share depends on the direction of $\theta$ only through its length. An investor who knows how much premium exists, but not where, still earns $A(x)$ in every case. The instantaneous share of the premium at date $T$, $x/(1+x)$, reaches one half after $T = N/S^2$ years. At that date, plugging in the sample estimate $Y_T/T$ earns no instantaneous premium on average, because the expected loss $N/(2T)$ equals the full gain $\frac{1}{2}S^2$. Note that the linear shrinkage rule uses only $\E|\theta|^2 = S^2$, not the exact shell $|\theta| = S$: for $N=1$, knowing $|\theta|=S$ restricts $\theta$ to $\{-S,+S\}$ and bounds the learning cost forever by $\ln 2$ (raising the $S=0.5, T=50$ share from 79\% to 89\%), whereas for large $N$ the Gaussian prior concentrates on the sphere and linear shrinkage is asymptotically optimal.
+\emph{Growth does not require identification.} The share depends on the direction of $\theta$ only through its length. An investor who knows how much premium exists, but not where, still earns $A(x)$ in every case. The instantaneous share of the premium at date $T$, $x/(1+x)$, reaches one half after $T = N/S^2$ years. At that date, plugging in the sample estimate $Y_T/T$ earns no instantaneous premium on average, because the expected loss $N/(2T)$ equals the full gain $\frac{1}{2}S^2$.
 
 \emph{Breadth is costly, and structure is valuable.} If the premium is spread unequally, with prior variances $s_1^2,\dots,s_N^2$ summing to $S^2$, the cost of learning is $\frac{1}{2}\sum_i\ln(1+s_i^2T)$. It falls as the premium is concentrated in fewer directions. With $S = 1$ and $T = 50$ years, an investor facing 50 equal directions earns 31\% of the premium; one who correctly knows that only 5 matter earns 76\%. Correct economic structure can therefore replace centuries of data. The prior of \citet{KozakNagelSantosh2020}, which concentrates the premium in high-variance components, can be read in this way.
 
@@ -172,6 +172,61 @@ ratio $S$ & $N$ & $T$ & $S$ known & $S$ unknown & cash \\
 \end{figure}
 
 % ------------------------------------------------------------------------------
+\subsection{Sharp Limits: Minimax Scaling, Sparsity, and Unknown Covariances}\label{sec:id_sharp}
+
+Three sharp questions arise immediately from \Cref{sec:id_cost}: how close is linear shrinkage to the true minimax optimum; how much does not knowing $S$ cost for a continuous scale mixture; and what happens when only a few unknown directions matter or when covariances must also be estimated?
+
+\begin{proposition}[Minimax scaling and uniform-in-$T$ cost of unknown $S$]\label{prop:id_minimax_scale}
+In the market \eqref{eq:id_market}, write $Z_t(S_g) = (1 + S_g^2 t/N)^{-N/2}\exp\!\bigl(\frac{|Y_t|^2}{2(t + N/S_g^2)}\bigr)$ for the wealth of the shrinkage rule with guess $S_g$, and $I_\nu$ for the modified Bessel function of the first kind.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Exact minimax strategy for known $S$.} On the sphere $\{\theta \in \R^N : |\theta| = S\}$, the unique minimax-optimal strategy maximizing $\min_{|\theta|=S}\E_\theta[\ln V_T]$ is the Bayes rule for the uniform prior $\nu_S$ on that sphere:
+  \begin{equation}\label{eq:id_bessel}
+    b_t^{\mathrm{sph}} \;=\; S\,\frac{I_{N/2}(S|Y_t|)}{I_{N/2-1}(S|Y_t|)}\,\frac{Y_t}{|Y_t|},
+  \end{equation}
+  with wealth $Z_t^{\mathrm{sph}} = e^{-\frac{1}{2}S^2 t}\,\Gamma(N/2)\,(S|Y_t|/2)^{1-N/2}I_{N/2-1}(S|Y_t|)$.
+  \item \emph{Exact misspecification identity.} For every $\theta$ with $|\theta|=S$ and every $S_g > 0$,
+  \begin{equation}\label{eq:id_kl_scale}
+    \E_\theta[\ln Z_T(S)] - \E_\theta[\ln Z_T(S_g)] \;=\; \frac{N}{2}\bigl(p - 1 - \ln p\bigr), \qquad p = \frac{1+x}{1+(S_g^2/S^2)x}.
+  \end{equation}
+  \item \emph{Uniform-in-$T$ bound for a continuous scale mixture.} Let $Z_T^{\mathrm{LU}} = \frac{1}{L}\int_{\ln S_{\min}}^{\ln S_{\max}} Z_T(e^\eta)\,d\eta$ be the log-uniform wealth mixture on $[S_{\min}, S_{\max}]$ with $L = \ln(S_{\max}/S_{\min})$. Then for every $S \in [S_{\min}, S_{\max}]$, every $|\theta|=S$, and \emph{every} horizon $T > 0$,
+  \begin{equation}\label{eq:id_lu_bound}
+    \E_\theta[\ln Z_T(S)] - \E_\theta[\ln Z_T^{\mathrm{LU}}] \;\le\; \ln\!\bigl(\max(1,\,2L\sqrt{N})\bigr) + \frac{e^{1/\sqrt{N}}}{12} \;\le\; \tfrac{1}{2}\ln N + \ln(2L) + 0.23.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~Under the Haar prior $\nu_S$ on $|\theta|=S$, rotational invariance gives $Z_t^{\mathrm{sph}} = e^{-\frac{1}{2}S^2 t}\E_{\omega}[\exp(S|Y_t|\omega_1)]$ with $\omega$ uniform on the unit sphere; Poisson's integral representation for $I_{N/2-1}$ yields the stated wealth, and differentiating $\ln Z_t^{\mathrm{sph}}$ via $(z^{-\nu}I_\nu(z))' = z^{-\nu}I_{\nu+1}(z)$ gives \eqref{eq:id_bessel}. By \Cref{prop:id_split}, $b^{\mathrm{sph}}$ is Bayes-optimal for $\nu_S$; since $\E_\theta[\ln Z_T^{\mathrm{sph}}]$ depends on $\theta$ only through $|\theta|=S$, it is an equalizer rule and hence minimax optimal.
+(2)~Writing $r = S_g^2/S^2$ and $u = rx$ in \eqref{eq:id_share_guess} gives $\E_\theta[\ln Z_T(S_g)] = \frac{N}{2}\bigl(\frac{rx(1+x)}{1+rx} - \ln(1+rx)\bigr)$, and subtracting from $\frac{N}{2}(x - \ln(1+x))$ yields \eqref{eq:id_kl_scale} because $\frac{x(1-r)}{1+rx} = p - 1$.
+(3)~Set $\delta = \min(L, \frac{1}{2\sqrt{N}})$ and choose an interval $I \subset [\ln S_{\min},\ln S_{\max}]$ of length $\delta$ having $\ln S$ as one endpoint. Jensen's inequality gives $\E_\theta[\ln Z_T(S) - \ln Z_T^{\mathrm{LU}}] \le \ln(L/\delta) + \frac{1}{\delta}\int_I \frac{N}{2}(p - 1 - \ln p)\,d\eta$. Let $h = \eta - \ln S$ and $q = \ln p = \ln(1+x) - \ln(1+e^{2h}x)$. Because $h \mapsto \ln(1+e^{2h}x)$ is convex with derivative in $(0,2)$, we have $q \in [-2h,0]$ on $[0,\delta]$ (where $e^q - 1 - q \le \frac{1}{2}q^2 \le 2h^2$) and $q \in [0,2|h|]$ on $[-\delta,0]$ (where $e^q - 1 - q \le \frac{1}{2}e^q q^2 \le 2e^{2\delta}h^2$). Integrating $\frac{N}{2}(p-1-\ln p) \le N e^{2\delta}h^2$ over $I$ yields $\frac{1}{3}N e^{2\delta}\delta^2 \le \frac{1}{12}e^{1/\sqrt{N}}$, proving \eqref{eq:id_lu_bound}.
+\end{proof}
+
+Two sharp consequences follow. First, linear shrinkage $A(x)$ misses only the single radial degree of freedom out of $N$: for $N=1$, knowing $|\theta|=S$ restricts $\theta$ to $\{-S,+S\}$, bounding the learning cost forever by $\ln 2$ and lifting the $S=0.5, T=50$ share from $79.2\%$ to $88.8\%$ (and from $92.1\%$ to $97.1\%$ at $S=1$). Yet as soon as $N \ge 10$, the Gaussian prior concentrates on the sphere, and $A(x)$ lies within $0.0$--$1.0$ percentage points of the exact nonlinear minimax optimum \eqref{eq:id_bessel} (at $S=1, N=50$, $30.7\%$ vs.\ $30.7\%$ at $T=50$, and $76.0\%$ vs.\ $76.2\%$ at $T=500$). Second, by \eqref{eq:id_lu_bound}, the extra log-wealth cost of not knowing $S$ over $[S_{\min},S_{\max}]$ \emph{does not grow with $T$}: unlike the directional cost $\frac{N}{2}\ln(1+x)$, scale uncertainty saturates at a constant of order $\frac{1}{2}\ln N$. On $[1/8,2]$ ($L = \ln 16$) at $S=1, N=50$, the continuous log-uniform mixture pays only $1.21$ nats at $T=50$ (earning $25.9\%$ vs.\ $30.7\%$) and $2.23$ nats at $T=500$ (earning $75.1\%$ vs.\ $76.0\%$), well inside the uniform-in-$T$ bound $3.76$.
+
+\paragraph{Economic structure versus data-driven sparsity.}
+Suppose the true $\theta$ is $k$-sparse ($k \ll N$ nonzero sources with $|\theta|=S$), but the investor does not know \emph{which} $k$ directions are active. Averaging the shrinkage rules over all $\binom{N}{k}$ subsets by \Cref{prop:id_mix} adds at most the combinatorial search cost $\ln\binom{N}{k} \approx k\ln(eN/k)$ nats to the oracle cost $\frac{k}{2}\ln(1+S^2T/k)$, so data-driven variable selection cannot pay for itself until $T \gtrsim 2k\ln(eN/k)/S^2$. Under the tractable i.i.d.\ spike-and-slab prior $\theta_i \sim (1-q)\delta_0 + q\,\mathcal{N}(0,S^2/k)$ with $q = k/N$, the Bayes wealth factorizes across coordinates,
+\begin{equation}\label{eq:id_sparse}
+  Z_T^{\mathrm{SS}} \;=\; \prod_{i=1}^N \left[(1-q) + q\,(1+vT)^{-1/2}\exp\!\left(\frac{vY_{T,i}^2}{2(1+vT)}\right)\right], \qquad v = \frac{S^2}{k},
+\end{equation}
+yielding exact coordinate-wise soft-thresholding $b_{t,i} = \Prob(\theta_i \neq 0 \mid Y_{t,i})\,Y_{t,i}/(t + k/S^2)$. Evaluating \eqref{eq:id_sparse} numerically for an equal-split $k$-sparse vector at $S=1, k=5$ reveals a wide gap between \emph{knowing} structure and \emph{discovering} it from prices. With $N=50$ and $T=50$ years, oracle economic structure earns $76.0\%$, dense isotropic shrinkage earns $30.7\%$, and exact sparse Bayes earns only $36.4\%$---barely 6 percentage points above dense shrinkage and 40 points below ex-ante structure, because $\ln\binom{50}{5} = 14.57$ nats consumes more than half of the 25-nat premium. With $N=500$ and $T=50$, oracle structure still earns $76.0\%$, while sparse Bayes earns $15.3\%$ against $4.7\%$ for dense shrinkage ($\ln\binom{500}{5} = 26.27 > 25$). Only at $T=200$ years does sparse discovery overtake dense shrinkage decisively ($65.0\%$ vs.\ $15.9\%$). Machine learning can eventually discover sparsity, but on human investment horizons credible economic priors remain irreplaceable.
+
+\paragraph{Unknown covariance in finite discrete samples.}
+In discrete data with $m$ periods per year, $T$ years provide $M = mT$ return vectors $r_1,\dots,r_M \stackrel{\mathrm{iid}}{\sim} \mathcal{N}(\mu,\Sigma)$ across $N$ assets, with per-period squared Sharpe ratio $S_{\mathrm{per}}^2 = \mu^\top\Sigma^{-1}\mu = S^2/m$ and quadratic per-period growth $g(w) = w^\top\mu - \frac{1}{2}w^\top\Sigma w$.
+
+\begin{proposition}[Multiplicative penalty of unknown covariance]\label{prop:id_cov}
+Let $\hat\mu$ and $\hat\Sigma$ be the sample mean and sample covariance from $M > N+4$ observations, and let $x = S^2T/N$. Among scaled plug-in rules $w = \alpha\,\hat\Sigma^{-1}\hat\mu$, the optimal choice $\alpha^* = \frac{(M-N-1)(M-N-4)}{(M-1)(M-2)}\frac{x}{1+x}$ attains the exact instantaneous share
+\begin{equation}\label{eq:id_cov_share}
+  \frac{\E[g(\alpha^*\hat\Sigma^{-1}\hat\mu)]}{\frac{1}{2}S_{\mathrm{per}}^2}
+  \;=\; \underbrace{\frac{(M-N-1)(M-N-4)}{(M-2)(M-N-2)}}_{E(N,M)} \cdot \underbrace{\frac{x}{1+x}}_{\text{known-}\Sigma\text{ share}},
+\end{equation}
+which converges to $(1 - N/M)\,\frac{x}{1+x}$ as $N,M \to \infty$ with $N/M \to c \in (0,1)$.
+\end{proposition}
+\begin{proof}
+Since $(M-1)\hat\Sigma \sim \mathcal{W}_N(\Sigma,M-1)$ is independent of $\hat\mu \sim \mathcal{N}(\mu,\Sigma/M)$, exact inverse-Wishart moments give $\E[\hat\Sigma^{-1}] = k_1\Sigma^{-1}$ and $\E[\hat\Sigma^{-1}\Sigma\hat\Sigma^{-1}] = k_2\Sigma^{-1}$ with $k_1 = \frac{M-1}{M-N-2}$ and $k_2 = \frac{(M-1)^2(M-2)}{(M-N-1)(M-N-2)(M-N-4)}$ \citep{KanZhou2007}. Hence $\E[g(\alpha\hat\Sigma^{-1}\hat\mu)] = \alpha k_1 S_{\mathrm{per}}^2 - \frac{1}{2}\alpha^2 k_2 (S_{\mathrm{per}}^2 + N/M)$. Maximizing over $\alpha$ gives $\alpha^* = (k_1/k_2)\frac{x}{1+x}$ and value $\frac{1}{2}S_{\mathrm{per}}^2(k_1^2/k_2)\frac{x}{1+x}$, which simplifies to \eqref{eq:id_cov_share}.
+\end{proof}
+
+Equation~\eqref{eq:id_cov_share} separates horizon from sampling frequency cleanly: drift error depends solely on calendar span $T$ via $x = S^2T/N$, whereas covariance error depends solely on the observation ratio $N/M$. On 10 years of monthly data ($M=120, S=1$), estimating $\Sigma$ cuts the instantaneous attainable share by 43\% at $N=50$ (from $16.7\%$ to $9.5\%$) and by 86\% at $N=100$ (from $9.1\%$ to $1.3\%$). Daily returns ($M=2{,}520$) recover $98\%$ of the known-$\Sigma$ share when covariances are constant, restoring \citet{Merton1980}'s continuous-time limit; when covariances move or $N$ approaches $M$, regularizing $\hat\Sigma$ is as essential as shrinking $\hat\mu$.
+
+% ------------------------------------------------------------------------------
 \subsection{Detecting a Premium Comes before Locating It}\label{sec:id_detect}
 
 Is there any premium beyond cash at all? This is an easier question than where the premium lies, and the gap between the two can be measured.
@@ -189,6 +244,22 @@ The worst case over directions is at least the average over $\theta = S\omega$ w
 At $T = \sqrt{N}/S^2$ the two error probabilities sum to at least 0.60, so no method detects the premium reliably before that date. Conversely, the statistic $|Y_T|^2/T$ shifts by $S^2T$ when a premium exists and has standard deviation $\sqrt{2N}$ when none does, so a multiple of $\sqrt{N}/S^2$ years is enough (the Gaussian-sequence detection boundary of \citealp{IngsterSuslina2003}). Locating the premium takes time of order $N/S^2$. Detection is thus faster by a factor of order $\sqrt{N}$. With $S=1$ and $N=50$, the two time scales are 7 and 50 years; with $N=500$, they are 22 and 500 years.
 
 There is consequently a long period in which an investor can be confident that a better portfolio than cash exists and still be unable to say which. The same logic applies to investment skill: a \emph{group} of managers can be shown to contain skill long before the skilled managers can be named.
+
+When $S$ itself is unknown---so that $\theta = 0$ cannot be ruled out---the detection scale $\rho = S^2T/\sqrt{N}$ also governs when growth becomes attainable at all.
+
+\begin{proposition}[Detection-to-profit boundary]\label{prop:id_profit_boundary}
+Let $\rho = S^2T/\sqrt{N}$. For every nonnegative adapted strategy $V$ with $V_0 = 1$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $\min_{|\theta|=S}\E_\theta[\ln V_T] \;\le\; D(\Prob_{\nu_S}\,\|\,\Prob_0) \;\le\; \frac{1}{2}\rho^2$.
+  \item Among all strategies whose expected log-wealth loss in a zero-premium market is capped at $\varepsilon$ ($-\E_0[\ln V_T] \le \varepsilon$), the unique maximizer of $\min_{|\theta|=S}\E_\theta[\ln V_T]$ is the buy-and-hold split $V_t = (1-\alpha) + \alpha Z_t^{\mathrm{sph}}$ holding fraction $1-\alpha$ in cash and $\alpha \in [0,1]$ in the minimax strategy \eqref{eq:id_bessel}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~With $Z = d\Prob_{\nu_S}/d\Prob_0$, \Cref{prop:id_split}, Jensen's inequality under the probability measure $Z\,d\Prob_0$, and the second-moment bound from \Cref{prop:id_detect} give $\min_{|\theta|=S}\E_\theta[\ln V_T] \le D(\Prob_{\nu_S}\|\Prob_0) = \E_0[Z\ln Z] \le \ln\E_0[Z^2] \le \frac{1}{2}\rho^2$.
+(2)~Every maximal strategy has $\E_0[V_T]=1$, so $q = V_T$ is a density under $\Prob_0$. Maximizing the strictly concave functional $\int \ln q\,d\Prob_{\nu_S}$ over densities $q$ subject to $-\int \ln q\,d\Prob_0 \le \varepsilon$ has first-order condition $(Z+\gamma)/q = \lambda$ for Lagrange multipliers $\gamma \ge 0, \lambda > 0$, giving $q^* = (1-\alpha) + \alpha Z$ with $\alpha = (1+\gamma)^{-1}$. Since $q^*$ is an equalizer on $|\theta|=S$, it solves the minimax problem.
+\end{proof}
+
+\Cref{prop:id_profit_boundary} unifies \Cref{sec:id_cost,sec:id_detect}. Below the detection boundary ($\rho < 1$), total attainable expected log wealth even when $S$ is known is at most $\frac{1}{2}\rho^2$ (and roughly $\frac{1}{4}\rho^2$ for small $x$). Any adaptive scale mixture that risks an exploration loss above $\rho^2$ in a zero-premium market therefore loses money on average whenever $\rho$ is small: at $S=0.25, N=50, T=50$ ($\rho = 0.44$), even knowing $S$ earns only $0.047$ nats ($3.0\%$), whereas the log-uniform mixture loses $0.41$ nats ($-26.5\%$). Conversely, well above the detection boundary, part~(2) shows how cheaply cash protects against a null market: at $S=1, N=50, T=50$ ($\rho = 7.07$), holding 50\% cash and 50\% in the shrinkage rule keeps $7.06$ of the $7.69$ nats available when $S=1$, while cutting the expected loss at $S=0$ from $4.83$ nats down to $0.59$.
 
 % ------------------------------------------------------------------------------
 \subsection{Ruling Out What Is Not the GOP}\label{sec:id_rule_out}
@@ -216,6 +287,22 @@ The running confidence set $\calC_T$ in \eqref{eq:id_set} is the intersection of
 
 How informative is this in practice? Consider one risky asset, a market portfolio with Sharpe ratio 0.4 and volatility 16\%, so that the GOP holds it with leverage 2.5. These values are illustrative, not estimates. Even with the oracle reference choice $S_g = 0.4$ ($\lambda = 6.25$), \Cref{fig:id_learning}(b) shows that a full century of data leaves every leverage from 0.55 to 4.45 in the ball (misspecifying $S_g \in [0.2, 2.0]$ widens it modestly, to $[0.45, 4.55]$--$[0.33, 4.67]$). Even a conventional 95\% interval, valid only for a single date chosen in advance, runs from 1.3 to 3.7. In 4,000 simulated histories of 200 years, the true GOP was ever ruled out in 4.1\% of cases, within the promised 5\%. The low power of GOP tests noted by \citet{ChristensenM2012} is thus not a defect of particular tests. It reflects how little one history reveals.
 
+\paragraph{Transaction costs and shadow prices.}
+Proposition~\ref{prop:id_set} extends directly to markets with proportional trading costs. Suppose purchases of asset $i$ execute at ask $(1+c)S_t^i$ and sales at bid $(1-c)S_t^i$ for half-spread $c \in [0,1)$, and denote by $V_t^{\mathrm{liq}}(\cdot)$ liquidation wealth (closing positions at bid/ask) and by $V_t^{\mathrm{mid}}(\cdot)$ mid-price mark-to-market wealth, starting from initial cash 1.
+
+\begin{proposition}[Confidence sets under proportional transaction costs]\label{prop:id_costs}
+Suppose the frictional GOP $\pi^*$ belongs to $\Pi$, admits a frictionless shadow price process $\tilde{S}_t \in [(1-c)S_t,(1+c)S_t]$ \citep{KallsenMuhleKarbe2010,CzichowskySchachermayer2016}, and maintains gross risky leverage $\sum_i |\eta_t^{\pi^*,i}|S_t^i / V_t^{\mathrm{mid}}(\pi^*) \le \bar{L}_\pi$ with $c\bar{L}_\pi < 1$. Fix any self-financing reference strategy $V$ paying full cost $c$ whose liquidation wealth remains nonnegative ($V_t^{\mathrm{liq}} \ge 0$). Then
+\begin{equation}\label{eq:id_set_cost}
+  \calC_t^{(c)} \;=\; \left\{\pi \in \Pi : V_s^{\mathrm{liq}} < \frac{1 + c\bar{L}_\pi}{(1 - c\bar{L}_\pi)\alpha}\,V_s^{\mathrm{liq}}(\pi)\ \text{ for all } s \le t\right\}
+\end{equation}
+contains $\pi^*$ at all dates $t$ simultaneously with probability at least $1-\alpha$. Against mid-price candidate wealth $V_s^{\mathrm{mid}}(\pi)$, the factor $(1+c\bar{L}_\pi)/(1-c\bar{L}_\pi)$ sharpens to $1+c\bar{L}_\pi$.
+\end{proposition}
+\begin{proof}
+Because every trade of $V$ pays at least ask or receives at most bid relative to $\tilde{S}_t$, its liquidation wealth obeys $0 \le V_t^{\mathrm{liq}} \le \tilde{V}_t^{\mathrm{sf}}(V)$, where $\tilde{V}^{\mathrm{sf}}(V)$ is a self-financing wealth process in the frictionless shadow market $\tilde{S}$ with $\tilde{V}_0^{\mathrm{sf}} = 1$. Since $|\tilde{S}_t^i - S_t^i| \le c S_t^i$, the candidate's shadow wealth obeys $\tilde{V}_t(\pi^*) \le (1 + c\bar{L}_\pi)V_t^{\mathrm{mid}}(\pi^*)$ and $V_t^{\mathrm{liq}}(\pi^*) \ge (1 - c\bar{L}_\pi)V_t^{\mathrm{mid}}(\pi^*)$, so $\tilde{V}_t(\pi^*) \le \frac{1+c\bar{L}_\pi}{1-c\bar{L}_\pi} V_t^{\mathrm{liq}}(\pi^*)$. Because $\pi^*$ is the GOP in the shadow market $\tilde{S}$, $\tilde{V}^{\mathrm{sf}}(V)/\tilde{V}(\pi^*)$ is a nonnegative supermartingale starting at one, and Ville's inequality gives the claim.
+\end{proof}
+
+Crucially, the friction burden falls almost entirely on the reference strategy $V^{\mathrm{liq}}$ (which pays full rebalancing costs), while the refutation threshold inflates minimally: at $c = 25$~bp and $\bar{L}_\pi = 1$ (any long-only candidate), $(1+c)/(1-c) = 1.005$, moving the 5\% multiple only from $20.0\times$ to $20.1\times$.
+
 \paragraph{A test of skill.} Let $\pi$ be a benchmark and $V$ the wealth of a manager. Once the manager's wealth reaches $1/\alpha$ times that of the benchmark, we can reject at level $\alpha$ that the benchmark is growth-optimal for an investor with the manager's information. Two caveats apply. First, this is a joint test: rejecting $H_0$ isolates genuine skill (superior information) only if $\pi$ is already the public-information GOP; against an unlevered index when the public GOP is levered, an unskilled manager who merely adds leverage can eventually cross $1/\alpha$. Second, a manager whose information adds growth $\frac{1}{2}\mathrm{IR}^2$ per year, where $\mathrm{IR}$ is the information ratio, is expected to need $2\ln(1/\alpha)/\mathrm{IR}^2$ years---24 years at the 5\% level for $\mathrm{IR}=0.5$ and 6 years for $\mathrm{IR}=1$---but attaining $\frac{1}{2}\mathrm{IR}^2$ requires Kelly-scale active tracking error $\sigma_{\mathrm{TE}} = \mathrm{IR}$ (50\% or 100\% annually). For a conventional fund with $\mathrm{IR}=0.5$ and 5\% tracking error, raw wealth $V/V^\pi$ expects 126 years to reach $20\times$ unless an evaluator places a Kelly-scaled side-bet on active returns. The test remains valid when a fund advertises after a good run, because it holds at every date. It is not valid for a manager picked as the best of $K$; the required multiple then rises to $K/\alpha$.
 
 % ------------------------------------------------------------------------------
@@ -229,21 +316,184 @@ To see this, note that the posterior variance $P$ of each component solves $2\ka
 
 This also gives a unit for measuring superior information. When $\theta$ is constant, an independent Gaussian signal about it with error variance $1/K$ per component is worth exactly $K$ additional years of return history. When $\theta$ drifts, a source that carries $k$ times the precision (signal-to-noise) rate per year as returns do replaces $y$ by $(1+k)y$. Attaining half of the premium requires $(1+k)y = 4$. With $S=1$, 50 sources and a five-year half-life, that means $k \approx 27$: an investor, human or artificial, would need to learn about 27 times as much precision from other sources---such as forward-looking option bounds \citep{Martin2017,ChabiYoLoudis2020}, economic cross-sectional structure \citep{KozakNagelSantosh2020}, or non-price fundamentals---as from past returns. Greater intelligence applied to price history alone cannot lift the ceiling.
 
-\paragraph{Crashes may not have happened yet.} Suppose the market portfolio loses a fraction $L$ in crashes that arrive at rate $\ell$ per year. As long as no crash occurs, histories from this market and from one without crashes look the same. Any test that tries to tell them apart therefore has error probabilities summing to at least $e^{-\ell T}$. The consequences for the GOP are large. Take volatility 16\% and excess drift 6.4\% between crashes. Without crashes the GOP has leverage 2.5. With one crash per century on average, the first-order condition $0.064 - 0.0256f = \ell L/(1-fL)$ lowers it to 1.6 if a crash costs 50\% and to 1.0 if it costs 80\%---whereas holding the no-crash leverage 2.5 wipes out the portfolio completely on the first such crash ($1 - fL \le 0$). Yet a century without any such crash has probability 37\%. Option prices can reflect crash concern before a crash occurs, but blend physical arrival rate $\ell$ with crash risk aversion. This is the peso problem (T2) in its simplest form: the leverage of the GOP depends on an event that the record may not contain. The confidence set \eqref{eq:id_set} remains valid in this case for any nonnegative reference strategy (such as one with bounded leverage), but it will not settle the matter.
+\paragraph{Crashes may not have happened yet.} Suppose the market portfolio loses a fraction $L$ in crashes that arrive at rate $\ell$ per year. As long as no crash occurs, histories from this market and from one without crashes look the same. Any test that tries to tell them apart therefore has error probabilities summing to at least $e^{-\ell T}$. The consequences for the GOP are large. Take volatility 16\% and excess drift 6.4\% between crashes. Without crashes the GOP has leverage 2.5. With one crash per century on average, the first-order condition $0.064 - 0.0256f = \ell L/(1-fL)$ lowers it to 1.6 if a crash costs 50\% and to 1.0 if it costs 80\%---whereas holding the no-crash leverage 2.5 wipes out the portfolio completely on the first such crash ($1 - fL \le 0$). Yet a century without any such crash has probability 37\%.
+
+Even when no crash has occurred, this ambiguity imposes a permanent growth tax that can be solved in closed form.
+
+\begin{proposition}[Minimax peso-problem tax]\label{prop:id_peso_minimax}
+Suppose between-crash excess drift is $\mu_0 > 0$, volatility is $\sigma > 0$, and crashes have unknown rate $\ell \in [0,\ell_{\max}]$ and severity $L \in [0,L_{\max}]$. Write $g_{\ell,L}(f) = f\mu_0 - \frac{1}{2}f^2\sigma^2 + \ell\ln(1 - fL)$ and $g_{\ell,L}^* = \max_{f < 1/L} g_{\ell,L}(f)$, with no-crash optimum $f_0^* = \mu_0/\sigma^2$. The unique constant leverage minimizing the worst-case expected log-growth regret $\max_{(\ell,L)}[g_{\ell,L}^* - g_{\ell,L}(f)]$ is
+\begin{equation}\label{eq:id_peso_mm}
+  f_{\mathrm{mm}} \;=\; \frac{1 - \exp\!\bigl(-(g_0^* - g_{\ell_{\max},L_{\max}}^*)/\ell_{\max}\bigr)}{L_{\max}},
+\end{equation}
+with irreducible annual minimax growth tax $R_{\mathrm{mm}} = \frac{1}{2}\sigma^2(f_0^* - f_{\mathrm{mm}})^2$.
+\end{proposition}
+\begin{proof}
+Let $R(\ell,L;f) = g_{\ell,L}^* - g_{\ell,L}(f)$ for $f < 1/L_{\max}$. By the envelope theorem, $\partial R/\partial L = \ell(f - f_{\ell,L}^*)/[(1-f_{\ell,L}^*L)(1-fL)]$; since $f_{\ell,L}^*$ decreases strictly in $L$, $R$ decreases and then increases in $L$, attaining its maximum at $L = 0$ (where $R = R(0,0;f)$) or $L = L_{\max}$. Because $R(\ell,L_{\max};f)$ is convex in $\ell$ (a supremum of affine functions), its maximum over $\ell \in [0,\ell_{\max}]$ occurs at $\ell = 0$ or $\ell = \ell_{\max}$. Hence the worst-case regret is $\max\{R(0,0;f), R(\ell_{\max},L_{\max};f)\}$. On $[f_{\ell_{\max},L_{\max}}^*, \min(f_0^*, 1/L_{\max}))$, $R(0,0;f)$ decreases strictly while $R(\ell_{\max},L_{\max};f)$ increases strictly to $+\infty$, so the unique minimizer equalizes them. In $g_0^* - g_0(f) = g_{\ell_{\max},L_{\max}}^* - g_0(f) - \ell_{\max}\ln(1 - fL_{\max})$, the $g_0(f)$ terms cancel identically, giving \eqref{eq:id_peso_mm} and $R_{\mathrm{mm}} = R(0,0;f_{\mathrm{mm}}) = \frac{1}{2}\sigma^2(f_0^* - f_{\mathrm{mm}})^2$.
+\end{proof}
+
+At $\mu_0 = 6.4\%$, $\sigma = 16\%$ ($g_0^* = 8.00\%$/yr) and $\ell_{\max} = 0.01$, guarding against an unseen 50\% crash yields $f_{\mathrm{mm}} = 1.86$ and a permanent minimax tax of $0.53\%$/yr ($6.6\%$ of $g_0^*$). Guarding against an unseen 80\% crash forces $f_{\mathrm{mm}} = 1.24$ (just inside the $1.25$ ruin cliff) and surrenders $2.05\%$/yr---\emph{25.6\% of the entire no-crash GOP growth rate}---every year even if no crash ever occurs. Option prices can reflect crash concern before a crash occurs, but blend physical arrival rate $\ell$ with crash risk aversion. This is the peso problem (T2) in its simplest form: the leverage of the GOP depends on an event that the record may not contain. The confidence set \eqref{eq:id_set} remains valid in this case for any nonnegative reference strategy (such as one with bounded leverage), but it will not settle the matter.
 
 \paragraph{Prices respond to learning.} All results above treat $\theta$ as given. If many investors learn about the same premium, they compete it away and $S$ falls. Since learning takes time of order $N/S^2$, a smaller premium is also slower to learn, so learning should slow itself down before it is complete. This is the logic of \citet{GrossmanStiglitz1980}, in whose economy prices cannot reveal all information if information is costly. We have not modeled it here; it connects this question to tension T6 and to open questions~1 and~2 in \Cref{sec:open}.
 
 % ------------------------------------------------------------------------------
+\subsection{What a Century of U.S.\ Return History Actually Rules Out}\label{sec:id_empirical}
+
+\Cref{prop:id_set,prop:id_costs} turn an abstract question into an empirical measurement: \emph{which candidate portfolios does the longest available return record actually refute?} We apply \eqref{eq:id_set_cost} to the public Kenneth French / CRSP U.S.\ return library from July~1926 through October~2026 (1,204 monthly and 26,360 daily observations), covering the value-weighted market (\texttt{Mkt}), one-month T-bills (\texttt{RF}), 10 and 49 industry portfolios (value- and equal-weighted), the size and value factors (\texttt{SMB}, \texttt{HML}), momentum (\texttt{Mom}, from January~1927, 1,198 months), and profitability and investment (\texttt{RMW}, \texttt{CMA}, from July~1963). All wealths are measured in units of the T-bill account; every reference strategy is strictly causal (portfolio weights at date $t$ depend only on returns through $t-1$), nonnegative, and charged full proportional rebalancing costs $c$, annual margin borrowing spreads $s$ on long exposure above $100\%$, and---for long--short factors---internal portfolio-turnover drag (following \citealp{NovyMarxVelikov2016}: two-way annual internal turnover of $50\%$ for \texttt{SMB}, $60\%$ for \texttt{HML}/\texttt{RMW}/\texttt{CMA}, and $300\%$ for \texttt{Mom}).
+
+\begin{table}[htbp]
+\centering
+\caption{Anytime-Valid 5\% GOP Refutation on U.S.\ Returns (July~1926--October~2026). Each row tests whether a strictly causal reference strategy $V$ ever exceeds the friction-adjusted threshold $\frac{1+c\bar{L}_\pi}{1-c\bar{L}_\pi}\cdot 20$ from \Cref{prop:id_costs} against candidate $\pi$. Market leverage uses the zero-parameter equal-wealth mixture over $f \in \{0,0.5,1,1.5,2,2.5\}$. Multi-factor shrinkage uses the causal five-guess $S_g$ mixture with expanding regularized covariance (safety caps: annualized ex-ante volatility $\le 40\%$, $|w_i| \le 1.5$, except the aggressive post-1994 row at $\le 60\%$, $|w_i| \le 2.5$).}
+\label{tab:id_empirical}
+\footnotesize
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}Y l l r r r l@{}}
+\toprule
+Reference strategy $V$ (span) & Candidate $\pi$ & Frictions $(c, s)$ & End $V/V^\pi$ & Max $V/V^\pi$ & Peak & Refuted \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Panel A: Single-asset U.S.\ market leverage (1926:07--2026:10, 100.3 years, zero lookahead)}} \\
+Monthly 6-lev.\ mix & Cash ($0\times$) & $0, 0$~bp & $6{,}493\times$ & $6{,}823\times$ & 2026:08 & 1961:03 \\
+Monthly 6-lev.\ mix & Cash ($0\times$) & $10, 50$~bp & $3{,}406\times$ & $3{,}565\times$ & 2026:08 & 1961:11 \\
+Monthly 6-lev.\ mix & 60/40 ($0.6\times$) & $10, 50$~bp & $42.5\times$ & $44.4\times$ & 2026:08 & 2019:12 \\
+Monthly 6-lev.\ mix & Market ($1\times$) & $0, 0$~bp & $8.6\times$ & $8.8\times$ & 2026:08 & Never \\
+Monthly 6-lev.\ mix & Market ($1\times$) & $10, 50$~bp & $4.5\times$ & $4.6\times$ & 2026:08 & Never \\
+Monthly 6-lev.\ mix & $2.5\times$ Market & $10, 50$~bp & $0.6\times$ & $22.6\times$ & 1932:05 & 1932:05 \\
+Daily 6-lev.\ mix & Cash ($0\times$) & $10, 50$~bp & $4{,}547\times$ & $4{,}771\times$ & 2026:08 & 1959:03 \\
+Daily 6-lev.\ mix & Market ($1\times$) & $0, 0$~bp & $17.9\times$ & $18.9\times$ & 2026:08 & Never \\
+Daily 6-lev.\ mix & Market ($1\times$) & $10, 50$~bp & $5.9\times$ & $6.2\times$ & 2026:08 & Never \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Panel B: Zero-hindsight cross-sections (1926:07--2026:10, monthly)}} \\
+$1/N$ 49 VW Industries & Market ($1\times$) & $0, 0$~bp & $2.0\times$ & $2.5\times$ & 2011:06 & Never \\
+$1/N$ 49 EW Industries & Market ($1\times$) & $0, 0$~bp & $8.0\times$ & $17.8\times$ & 2011:03 & Never \\
+Shrinkage 10 VW Ind.\ (LO) & Market ($1\times$) & $0, 0$~bp & $0.6\times$ & $1.8\times$ & 1932:05 & Never \\
+Shrinkage 10 VW Ind.\ (lev.) & Market ($1\times$) & $0, 0$~bp & $0.8\times$ & $5.0\times$ & 1932:05 & Never \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Panel C: Multi-factor shrinkage --- full history (1927:01--2026:10) vs.\ strict post-publication}} \\
+Causal FF3 (1927--2026) & Market ($1\times$) & $0, 0$~bp & $2.0\times$ & $3.8\times$ & 2006:12 & Never \\
+Causal FF3+Mom (1927--2026) & Market ($1\times$) & $0, 0$~bp & $354{,}007\times$ & $477{,}059\times$ & 2026:06 & 1963:10 \\
+Causal FF3+Mom (1927--2026) & Market ($1\times$) & $10, 50$~bp & $88{,}950\times$ & $132{,}424\times$ & 2008:09 & 1965:10 \\
+Causal FF3+Mom (1927--2026) & Market ($1\times$) & $50, 100$~bp & $621\times$ & $2{,}584\times$ & 2008:09 & 1977:04 \\
+Post-1994 FF3+Mom (mod.) & Market ($1\times$) & $0, 0$~bp & $16.2\times$ & $21.8\times$ & 2026:06 & 2026:06 \\
+Post-1994 FF3+Mom (mod.) & Market ($1\times$) & $10, 50$~bp & $9.7\times$ & $15.4\times$ & 2008:10 & Never \\
+Post-1994 FF3+Mom (aggr.) & Market ($1\times$) & $10, 50$~bp & $21.8\times$ & $49.5\times$ & 2008:09 & 2002:06 \\
+Post-1994 FF3+Mom (aggr.) & Market ($1\times$) & $50, 100$~bp & $0.6\times$ & $10.4\times$ & 2006:04 & Never \\
+Post-2016 FF5+Mom (mod.) & Market ($1\times$) & $10, 50$~bp & $0.9\times$ & $2.0\times$ & 2022:12 & Never \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.5cm,
+  title={\small\bfseries\color{labInk} (a) 95\% Market Leverage Set (1926--2026)},
+  xlabel={\footnotesize Year},
+  ylabel={\footnotesize Leverage of the U.S.\ market portfolio},
+  xmin=1926, xmax=2028,
+  ymin=-2.1, ymax=4.6,
+  xtick={1930,1950,1970,1990,2010,2026},
+  xticklabels={1930,1950,1970,1990,2010,2026},
+  ytick={-2,-1,0,1,2,3,4},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left
+]
+% Single-date ball B_t (muted dashed)
+\addplot[labMuted, thick, dashed] coordinates {
+  (1927.54,-2.00) (1929.54,-2.00) (1929.71,-2.00) (1931.54,-2.00) (1931.71,-2.00) (1931.96,-2.00) (1932.38,-2.00) (1932.46,-2.00) (1933.54,-1.99) (1933.96,-1.95) (1935.54,-1.79) (1937.54,-1.42) (1939.54,-1.46) (1941.54,-1.41) (1943.54,-1.25) (1945.54,-1.05) (1947.54,-0.95) (1949.54,-0.92) (1951.54,-0.63) (1953.54,-0.56) (1955.54,-0.26) (1957.54,-0.20) (1959.54,-0.07) (1961.54,-0.02) (1961.88,0.01) (1963.54,-0.02) (1965.54,0.06) (1967.54,0.11) (1969.54,0.07) (1971.54,0.04) (1973.54,0.05) (1975.54,-0.08) (1977.54,-0.03) (1979.54,-0.02) (1981.54,0.03) (1983.54,0.07) (1985.54,0.08) (1987.54,0.21) (1989.54,0.19) (1991.54,0.18) (1993.54,0.23) (1995.54,0.29) (1997.54,0.41) (1999.54,0.46) (2001.54,0.40) (2003.54,0.33) (2005.54,0.40) (2007.54,0.43) (2009.54,0.30) (2011.54,0.38) (2013.54,0.46) (2015.54,0.52) (2017.54,0.56) (2019.54,0.59) (2021.54,0.68) (2023.54,0.66) (2025.54,0.70) (2026.79,0.73)
+};
+\addplot[labMuted, thick, dashed] coordinates {
+  (1927.54,4.50) (1929.54,4.50) (1929.71,4.50) (1931.54,4.19) (1931.71,3.09) (1931.96,2.94) (1932.38,2.46) (1932.46,2.46) (1933.54,2.77) (1933.96,2.76) (1935.54,2.81) (1937.54,3.02) (1939.54,2.72) (1941.54,2.65) (1943.54,2.73) (1945.54,2.84) (1947.54,2.87) (1949.54,2.86) (1951.54,3.01) (1953.54,3.04) (1955.54,3.18) (1957.54,3.20) (1959.54,3.25) (1961.54,3.26) (1961.88,3.27) (1963.54,3.25) (1965.54,3.27) (1967.54,3.29) (1969.54,3.26) (1971.54,3.23) (1973.54,3.22) (1975.54,3.11) (1977.54,3.13) (1979.54,3.12) (1981.54,3.12) (1983.54,3.13) (1985.54,3.13) (1987.54,3.19) (1989.54,3.12) (1991.54,3.10) (1993.54,3.13) (1995.54,3.15) (1997.54,3.21) (1999.54,3.22) (2001.54,3.17) (2003.54,3.11) (2005.54,3.15) (2007.54,3.16) (2009.54,3.05) (2011.54,3.09) (2013.54,3.13) (2015.54,3.16) (2017.54,3.18) (2019.54,3.19) (2021.54,3.23) (2023.54,3.20) (2025.54,3.23) (2026.79,3.24)
+};
+% Running intersection C_t (indigo solid)
+\addplot[labIndigo, very thick] coordinates {
+  (1927.54,-2.00) (1929.54,-2.00) (1929.71,-1.93) (1931.54,-1.93) (1931.71,-1.93) (1931.96,-1.93) (1932.38,-1.93) (1932.46,-1.93) (1933.54,-1.93) (1933.96,-1.91) (1935.54,-1.79) (1937.54,-1.39) (1939.54,-1.39) (1941.54,-1.39) (1943.54,-1.22) (1945.54,-1.03) (1947.54,-0.84) (1949.54,-0.84) (1951.54,-0.63) (1953.54,-0.54) (1955.54,-0.26) (1957.54,-0.19) (1959.54,-0.07) (1961.54,-0.02) (1961.88,0.01) (1963.54,0.01) (1965.54,0.08) (1967.54,0.11) (1969.54,0.16) (1971.54,0.16) (1973.54,0.16) (1975.54,0.16) (1977.54,0.16) (1979.54,0.16) (1981.54,0.16) (1983.54,0.16) (1985.54,0.16) (1987.54,0.21) (1989.54,0.22) (1991.54,0.22) (1993.54,0.23) (1995.54,0.29) (1997.54,0.41) (1999.54,0.47) (2001.54,0.50) (2003.54,0.50) (2005.54,0.50) (2007.54,0.50) (2009.54,0.50) (2011.54,0.50) (2013.54,0.50) (2015.54,0.52) (2017.54,0.56) (2019.54,0.60) (2021.54,0.68) (2023.54,0.69) (2025.54,0.70) (2026.79,0.74)
+};
+\addplot[labIndigo, very thick] coordinates {
+  (1927.54,4.50) (1929.54,4.50) (1929.71,4.50) (1931.54,4.16) (1931.71,3.09) (1931.96,2.94) (1932.38,2.46) (1932.46,2.46) (1933.54,2.46) (1933.96,2.46) (1935.54,2.46) (1937.54,2.46) (1939.54,2.46) (1941.54,2.46) (1943.54,2.46) (1945.54,2.46) (1947.54,2.46) (1949.54,2.46) (1951.54,2.46) (1953.54,2.46) (1955.54,2.46) (1957.54,2.46) (1959.54,2.46) (1961.54,2.46) (1961.88,2.46) (1963.54,2.46) (1965.54,2.46) (1967.54,2.46) (1969.54,2.46) (1971.54,2.46) (1973.54,2.46) (1975.54,2.46) (1977.54,2.46) (1979.54,2.46) (1981.54,2.46) (1983.54,2.46) (1985.54,2.46) (1987.54,2.46) (1989.54,2.46) (1991.54,2.46) (1993.54,2.46) (1995.54,2.46) (1997.54,2.46) (1999.54,2.46) (2001.54,2.46) (2003.54,2.46) (2005.54,2.46) (2007.54,2.46) (2009.54,2.46) (2011.54,2.46) (2013.54,2.46) (2015.54,2.46) (2017.54,2.46) (2019.54,2.46) (2021.54,2.46) (2023.54,2.46) (2025.54,2.46) (2026.79,2.46)
+};
+\addplot[labInk, thick, domain=1926:2027] {1.0};
+\addplot[labMuted, thin, dotted, domain=1926:2027] {0.0};
+\node[font=\scriptsize, text=labMuted, anchor=south east] at (axis cs:2026,3.26) {Single-date $B_t$ (3.24)};
+\node[font=\scriptsize, text=labIndigo, anchor=north east] at (axis cs:2026,2.42) {Running $\calC_t$ (2.46, set 1932)};
+\node[font=\scriptsize, text=labInk, anchor=south east] at (axis cs:2026,1.04) {Unlevered market (1.0)};
+\node[font=\scriptsize, text=labMuted, anchor=north east] at (axis cs:2026,-0.08) {Cash (0.0, out 1961)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.5cm,
+  ymode=log,
+  title={\small\bfseries\color{labInk} (b) Wealth Ratios vs.\ Market ($V_t/V_t^{\mathrm{mkt}}$)},
+  xlabel={\footnotesize Year},
+  ylabel={\footnotesize Wealth multiple over market (log scale)},
+  xmin=1926, xmax=2028,
+  ymin=0.08, ymax=4.5e5,
+  xtick={1930,1950,1970,1990,2010,2026},
+  xticklabels={1930,1950,1970,1990,2010,2026},
+  ytick={1,20,1000,100000},
+  yticklabels={$1\times$,$20\times$,$10^3\times$,$10^5\times$},
+  grid=major,
+  grid style={labTrack!70, dashed},
+  tick label style={font=\scriptsize},
+  axis lines=left
+]
+% 20x Ville refutation threshold
+\addplot[labInk, thick, dashed, domain=1926:2027] {20};
+% FF3+Mom full sample (10bp, 50bp)
+\addplot[labIndigo, very thick] coordinates {
+  (1927.04,1) (1928.04,0.8875) (1929.54,1.228) (1931.04,2.029) (1932.38,5.224) (1932.54,3.428) (1934.04,0.9176) (1935.54,0.7978) (1937.04,0.8505) (1938.54,0.6339) (1939.96,0.5269) (1940.04,0.5399) (1941.54,0.6388) (1943.04,0.6428) (1944.54,0.8197) (1946.04,1.163) (1947.54,1.161) (1949.04,1.508) (1950.54,1.52) (1952.04,1.855) (1953.54,2.103) (1955.04,2.909) (1956.54,3.565) (1958.04,3.953) (1959.54,5.833) (1961.04,6.863) (1962.54,9.47) (1964.04,13.91) (1965.54,17.63) (1965.79,21.12) (1967.04,25.73) (1968.54,49.56) (1970.04,49.96) (1971.54,45.04) (1973.04,55.11) (1974.54,94.7) (1974.71,109.5) (1976.04,126.6) (1977.54,232.3) (1979.04,339) (1980.54,465.2) (1982.04,701.3) (1983.54,1590) (1985.04,1746) (1986.54,2898) (1988.04,1889) (1989.54,2724) (1991.04,2345) (1992.54,3672) (1994.04,7706) (1995.54,8407) (1997.04,1.126e+04) (1998.54,1.712e+04) (2000.04,1.901e+04) (2000.21,2.218e+04) (2001.54,3.716e+04) (2003.04,6.114e+04) (2004.54,6.374e+04) (2006.04,1.113e+05) (2007.54,9.67e+04) (2008.71,1.324e+05) (2009.04,8.755e+04) (2009.29,5.184e+04) (2010.54,4.944e+04) (2011.21,5.984e+04) (2012.04,4.363e+04) (2013.54,6.89e+04) (2015.04,6.842e+04) (2016.54,6.867e+04) (2018.04,8.047e+04) (2019.54,6.581e+04) (2021.04,5.223e+04) (2022.54,7.692e+04) (2024.04,6.153e+04) (2025.54,6.633e+04) (2026.62,8.838e+04) (2026.79,8.895e+04)
+};
+% 1/N 49 EW Industries (zero cost)
+\addplot[labInk, thick] coordinates {
+  (1927.04,0.9978) (1928.04,1.038) (1929.54,0.9034) (1931.04,0.8071) (1932.38,0.7791) (1932.54,0.8498) (1934.04,1.482) (1935.54,1.442) (1937.04,1.996) (1938.54,1.783) (1939.96,1.745) (1940.04,1.771) (1941.54,1.944) (1943.04,2.36) (1944.54,3.112) (1946.04,3.971) (1947.54,3.602) (1949.04,3.423) (1950.54,3.43) (1952.04,3.364) (1953.54,3.337) (1955.04,3.361) (1956.54,3.016) (1958.04,3.26) (1959.54,3.676) (1961.04,3.819) (1962.54,3.727) (1964.04,3.425) (1965.54,3.721) (1965.79,3.858) (1967.04,4.675) (1968.54,6.908) (1970.04,6.611) (1971.54,5.746) (1973.04,4.815) (1974.54,4.607) (1974.71,4.795) (1976.04,5.334) (1977.54,7.005) (1979.04,9.346) (1980.54,10.58) (1982.04,11.74) (1983.54,15.53) (1985.04,12.6) (1986.54,11.59) (1988.04,10.03) (1989.54,9.455) (1991.04,7.514) (1992.54,8.76) (1994.04,9.92) (1995.54,9.183) (1997.04,8.287) (1998.54,6.683) (2000.04,5.783) (2000.21,5.913) (2001.54,8.004) (2003.04,10.06) (2004.54,13.26) (2006.04,14.59) (2007.54,14.73) (2008.71,13.22) (2009.04,11.94) (2009.29,13.65) (2010.54,16.98) (2011.21,18.21) (2012.04,16.55) (2013.54,16.51) (2015.04,15.63) (2016.54,14.82) (2018.04,13.79) (2019.54,12.02) (2021.04,13.8) (2022.54,13.15) (2024.04,10.6) (2025.54,9.218) (2026.62,8.971) (2026.79,8.23)
+};
+% Post-1994 FF3+Mom (10bp, 50bp, moderate)
+\addplot[labIndigo, very thick, densely dotted] coordinates {
+  (1994.04,1.014) (1994.54,0.9677) (1995.54,1.089) (1996.54,1.277) (1997.54,1.617) (1998.54,2.109) (1999.54,1.685) (2000.21,2.659) (2000.54,2.699) (2001.54,4.536) (2002.54,7.714) (2003.54,6.493) (2004.54,7.461) (2005.54,10.64) (2006.54,12.38) (2007.54,11.05) (2008.54,14.74) (2008.79,15.4) (2009.29,6.252) (2009.54,5.615) (2010.54,5.759) (2011.54,6.139) (2012.54,5.884) (2013.54,7.672) (2014.54,7.683) (2015.54,8.275) (2016.54,7.593) (2017.54,7.76) (2018.54,9.123) (2019.54,7.231) (2020.54,4.901) (2021.54,5.526) (2022.54,8.352) (2023.54,6.019) (2024.54,7.398) (2025.54,7.272) (2026.54,10.9) (2026.79,9.69)
+};
+% Single-asset Market leverage mix (10bp, 50bp)
+\addplot[labMuted, thick] coordinates {
+  (1927.04,0.9997) (1928.04,1.07) (1929.54,1.292) (1931.04,0.8843) (1932.38,1.097) (1932.54,0.9515) (1934.04,0.7266) (1935.54,0.7094) (1937.04,0.6642) (1938.54,0.652) (1939.96,0.6332) (1940.04,0.6356) (1941.54,0.6296) (1943.04,0.6168) (1944.54,0.5925) (1946.04,0.595) (1947.54,0.5815) (1949.04,0.5759) (1950.54,0.5865) (1952.04,0.6286) (1953.54,0.6334) (1955.04,0.7365) (1956.54,0.8471) (1958.04,0.7719) (1959.54,0.967) (1961.04,0.9667) (1962.54,0.904) (1964.04,1.049) (1965.54,1.112) (1965.79,1.176) (1967.04,1.109) (1968.54,1.205) (1970.04,1.012) (1971.54,1.015) (1973.04,1.105) (1974.54,0.7761) (1974.71,0.6837) (1976.04,0.8263) (1977.54,0.8243) (1979.04,0.8131) (1980.54,0.8579) (1982.04,0.7854) (1983.54,0.8948) (1985.04,0.872) (1986.54,0.9886) (1988.04,0.8895) (1989.54,1.023) (1991.04,0.926) (1992.54,1.035) (1994.04,1.144) (1995.54,1.227) (1997.04,1.472) (1998.54,1.782) (2000.04,1.966) (2000.21,2.093) (2001.54,1.511) (2003.04,1.11) (2004.54,1.339) (2006.04,1.503) (2007.54,1.576) (2008.71,1.287) (2009.04,0.9718) (2009.29,1.001) (2010.54,1.167) (2011.21,1.341) (2012.04,1.306) (2013.54,1.606) (2015.04,1.84) (2016.54,1.956) (2018.04,2.51) (2019.54,2.497) (2021.04,2.984) (2022.54,2.991) (2024.04,3.151) (2025.54,3.768) (2026.62,4.308) (2026.79,4.204)
+};
+\node[font=\scriptsize, text=labIndigo, anchor=south east] at (axis cs:1998,1.2e5) {FF3+Mom (1927)};
+\node[font=\scriptsize, text=labInk, anchor=south west] at (axis cs:1928,28) {5\% refutation ($20\times$)};
+\node[font=\scriptsize, text=labInk, anchor=north] at (axis cs:1980,5.2) {$1/N$ 49 EW Ind.};
+\node[font=\scriptsize, text=labIndigo, anchor=south east] (postlbl) at (axis cs:2026,60) {Post-1994 FF3+Mom};
+\draw[labIndigo, thin, ->, >=stealth] (postlbl.south) -- (axis cs:2008.8,17.5);
+\node[font=\scriptsize, text=labMuted, anchor=north] at (axis cs:1954,0.46) {6-lev.\ market mix};
+\end{axis}
+\end{tikzpicture}
+\caption{A Century of Anytime-Valid GOP Refutation on U.S.\ Data (1926--2026). (a)~Running 95\% confidence set $\calC_t$ (solid) versus single-date interval $B_t$ (dashed) for constant market leverage on monthly CRSP returns with $c = 10$~bp and $s = 50$~bp/yr; the May~1932 trough pins $\calC_t$'s upper bound permanently at $2.46$, while Cash exits in November~1961 and the unlevered market stays inside all century. (b)~Wealth ratios $V_t/V_t^{\mathrm{mkt}}$ from January~1927 against the 5\% threshold ($20\times$): full-sample causal FF3+Mom ($c=10$~bp, $s=50$~bp) decisively refutes the market in 1965, whereas naive $1/N$ across 49 equal-weighted industries (zero cost), the 6-leverage market mix, and pure post-1994 FF3+Mom (moderate risk, $c=10$~bp, $s=50$~bp) all stay below $20\times$.}
+\label{fig:id_empirical}
+\end{figure}
+
+\Cref{tab:id_empirical} and \Cref{fig:id_empirical} reveal four concrete lessons from a century of real market data.
+
+\emph{1.\ Single-asset market leverage refutes cash and over-leverage, but never the unlevered market.} Using a zero-parameter equal-wealth mixture across safe leverages $f \in \{0,0.5,1,1.5,2,2.5\}$, cash ($0\times$) is decisively refuted by 1958--1964 under every frequency and friction assumption ($3{,}565\times$--$15{,}011\times$ peak), and a 60/40 blend is refuted at 5\% by 1995--2019. On the upper side, \Cref{fig:id_empirical}(a) illustrates why the running intersection $\calC_t$ strictly dominates the single-date interval $B_t$: the Great Depression crash of May~1932 permanently refutes monthly leverage $2.5\times$ and above (pinning $\calC_t$'s upper edge at $2.46$ for the remaining 94 years), even though $B_t$ floats back to $3.24$ by 2026. Yet the unlevered cap-weighted market ($1.0\times$) survives all 100.3 years: even frictionless daily rebalancing peaks at $18.9\times$, just shy of $20\times$, and a realistic 50~bp borrowing spread plus 10~bp trading cost cuts the peak to $6.2\times$ daily ($4.6\times$ monthly), leaving 95\% confidence sets $[0.74, 2.46]$ monthly and $[0.80, 2.68]$ daily.
+
+\emph{2.\ Zero-hindsight naive diversification and industry shrinkage never refute the cap-weighted market.} Across 100.3 years, monthly rebalanced $1/N$ across 49 value-weighted industries peaks at only $2.5\times$ the market. Even $1/N$ across 49 \emph{equal-weighted} industries---a direct proxy for Platen's EWI evaluated at zero trading cost---peaks at $17.8\times$ in March~2011 and falls back to $8.0\times$ by October~2026, never reaching $20\times$. Strictly causal online shrinkage across 10 value-weighted industries fares worse ($1.8\times$ long-only, $5.0\times$ levered), confirming that $N=10$ diffuse industry directions carry too little cross-sectional Sharpe spread to overcome learning costs.
+
+\emph{3.\ Low-dimensional factor structure refutes the market in-sample---and breaks plug-in Kelly.} Over 1927--2026, causal \texttt{FF3} (\texttt{Mkt}, \texttt{SMB}, \texttt{HML}) alone still fails to refute the market ($\max 3.8\times$ gross), because size and value lift the full-sample Sharpe ratio only from $0.45$ to $0.52$. Adding momentum (\texttt{FF3+Mom}, full-sample Sharpe $0.94$ due to negative correlation between value and momentum) transforms the picture. Full-sample Gaussian Kelly weights $[3.30, 0.62, 4.60, 5.52]$ suffer instant bankruptcy in the historical record ($\min(1+w^\top r) = -0.48$ in the 1932 momentum crash), underscoring the crash-ruin warning of \Cref{sec:id_limits}. By contrast, our safety-capped causal five-guess shrinkage strategy decisively refutes the cap-weighted market: $477{,}059\times$ gross (refuted October~1963), $132{,}424\times$ at $c=10$~bp, $s=50$~bp (refuted October~1965), and $2{,}584\times$ even at harsh frictions of $c=50$~bp, $s=100$~bp (refuted April~1977).
+
+\emph{4.\ Removing factor-discovery hindsight brings Limit~3 back into view.} Although the portfolio weights above are causal, choosing \texttt{SMB}, \texttt{HML}, and \texttt{Mom} relies on anomalies canonized only in 1993--1997 \citep{FamaFrench1993,JegadeeshTitman1993,Carhart1997}. Restarting the supermartingale clock strictly \emph{post-publication} in January~1994 (32.8 years) exposes sharp post-discovery decay \citep{McLeanPontiff2016}: annualized Sharpe ratios fall from $0.27$ to $0.02$ for \texttt{SMB}, from $0.42$ to $0.17$ for \texttt{HML}, and from $0.55$ to $0.25$ for \texttt{Mom} (while the market rises from $0.40$ to $0.59$). At moderate risk ($\le 40\%$ ex-ante volatility, $|w_i|\le 1.5$), causal \texttt{FF3+Mom} barely touches $21.8\times$ frictionless in June~2026 and \emph{fails to refute the market at even 10~bp costs} (peaking at $15.4\times$ in October~2008). Allowing aggressive leverage ($\le 60\%$ volatility, $|w_i|\le 2.5$) does cross $20\times$ at 10--25~bp ($49.5\times$ and $27.7\times$ before September~2008), but only by enduring a $91\%$ peak-to-trough drawdown and a $-69\%$ single month in April~2009---and fails at 50~bp ($10.4\times$ peak, $0.6\times$ terminal). Similarly, post-2016 \texttt{FF5+Mom} (following \citealp{FamaFrench2015}) trails the market net of costs ($0.9\times$ at 10~bp). A full century of U.S.\ data therefore rules out cash, conservative blends, and excessive leverage with certainty, yet leaves the unlevered cap-weighted market portfolio remarkably difficult to refute without factor-selection hindsight, extreme crash exposure, or near-zero frictions.
+
+% ------------------------------------------------------------------------------
 \subsection{A Working Answer}\label{sec:id_answer}
 
-\emph{How much of the GOP's growth advantage is attainable by an investor who must learn $\Prob$ from one history?} In the simplest market, the share is $1 - \ln(1+x)/x$ with $x = S^2T/N$, and not knowing $S$ lowers it further. It is large when the premium is concentrated in a few stable sources and small when it is spread over many or moves quickly. For practice, this suggests the following order of work:
+\emph{How much of the GOP's growth advantage is attainable by an investor who must learn $\Prob$ from one history?} In the simplest market, linear shrinkage attains $1 - \ln(1+x)/x$ with $x = S^2T/N$---essentially the exact nonlinear minimax ceiling for $N \ge 10$---and a continuous scale mixture pays an extra cost bounded uniformly in $T$ by $\frac{1}{2}\ln N + \ln(2L) + 0.23$. The share is large when the premium is concentrated in a few stable sources and small when it is spread over many, buried below the detection boundary $T = \sqrt{N}/S^2$, eroded by unknown covariances $(1-N/M)$, or shifting quickly. For practice, this suggests the following order of work:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
   \item \textbf{Aim at growth, not at the GOP.} Growth can be earned long before the portfolio can be named.
-  \item \textbf{Reduce $N$ before extending $T$.} Credible economic structure is worth more than additional decades of data.
-  \item \textbf{Shrink, and lean toward understating $S$.} Where $S$ is uncertain, split wealth across several guesses.
-  \item \textbf{Keep a record of what has been ruled out.} A confidence set for the GOP is more honest than a point estimate.
-  \item \textbf{State the crash assumption.} The data cannot supply it, and it can change the GOP's leverage by a factor of two.
+  \item \textbf{Reduce $N$ before extending $T$.} Credible economic structure is worth more than additional decades of data; discovering $k$ sparse premia from returns alone costs $\ln\binom{N}{k}$ nats.
+  \item \textbf{Shrink, hedge scale uncertainty, and hold cash when near the detection boundary.} Continuous scale mixtures keep the cost of unknown $S$ bounded in $T$, while a buy-and-hold cash split is Pareto-optimal against a zero-premium world.
+  \item \textbf{Keep a running record of what has been ruled out.} The running confidence set $\calC_t^{(c)}$ (\Cref{prop:id_costs}) is sharper than a single-date interval, remains valid under proportional trading costs, and reveals on 1926--2026 U.S.\ data that cash and high leverage are refuted while the unlevered market is hard to rule out without hindsight.
+  \item \textbf{State the crash assumption and price the peso tax.} The data cannot supply $(\ell, L)$, and minimax protection against an unseen 80\% crash permanently costs a quarter of no-crash GOP growth.
   \item \textbf{Measure an information advantage in years of data.} This makes claims about skill or artificial intelligence comparable.
 \end{enumerate}
 
-Four problems remain open. First, minimax-optimal adaptive shrinkage when $S$ is unknown: splitting wealth across guesses is exact online empirical Bayes for a discrete scale prior, but optimal continuous scale mixtures and minimax regret bounds over $S$ remain to be worked out. Second, confidence sets for the GOP under trading costs, portfolio constraints and estimated volatilities. Third, an equilibrium in which investors learn and prices respond. Fourth, an empirical application: which portfolios does the longest available return history actually rule out?
+Three sharp problems remain open. First, \emph{joint minimax adaptation} across unknown $(S, k, \Sigma, \kappa)$ simultaneously---combining continuous scale mixtures, sparse structure, covariance shrinkage, and time-varying drift speed. Second, \emph{nonlinear filtering and jump-aware confidence sets} that replace the linear Ornstein--Uhlenbeck drift with abrupt regime switches and integrate forward-looking option bounds into Ville refutation sets. Third, \emph{dynamic endogenous-learning equilibria} in which collective learning compresses $S$ and slows itself down---linking this statistical barrier directly to tension T6 and open questions~1 and~2 in \Cref{sec:open}.
