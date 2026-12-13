@@ -1,0 +1,17 @@
+SELF-TEST ON SIMULATED DATA (no real returns)
+   affine invariance and batch code: OK
+   N=25, S=1: formula 0.30 0.47 0.63 0.76 | simulated mean 0.31 0.48 0.63 0.76
+      bands: level [-0.23, +0.22], length [-0.27, +0.33]
+      if premia drift (S=1, half-life 5y): mean F 0.26 0.29 0.24 0.18 | chance of rejecting the formula 38%
+      if premia drift (S=3, half-life 5y): mean F 1.35 1.44 1.18 0.86 | chance of rejecting the formula 100%
+      if premia drift (S=3, half-life 20y): mean F 1.64 2.03 2.06 1.84 | chance of rejecting the formula 100%
+   N=49, S=1: formula 0.31 0.48 0.63 | simulated mean 0.30 0.47 0.63
+      bands: level [-0.25, +0.21], length [-0.28, +0.28]
+      if premia drift (S=1, half-life 5y): mean F 0.14 0.15 0.11 | chance of rejecting the formula 12%
+      if premia drift (S=3, half-life 5y): mean F 1.07 1.01 0.76 | chance of rejecting the formula 100%
+      if premia drift (S=3, half-life 20y): mean F 1.54 1.80 1.68 | chance of rejecting the formula 98%
+   N=80, S=1: formula 0.19 0.36 0.53 | simulated mean 0.19 0.37 0.53
+      bands: level [-0.18, +0.22], length [-0.34, +0.31]
+      if premia drift (S=1, half-life 5y): mean F 0.08 0.14 0.11 | chance of rejecting the formula 8%
+      if premia drift (S=3, half-life 5y): mean F 0.70 0.86 0.69 | chance of rejecting the formula 95%
+      if premia drift (S=3, half-life 20y): mean F 1.04 1.57 1.58 | chance of rejecting the formula 87%

@@ -1,10 +1,10 @@
 """Verify all analytical theorems and 100-year empirical GOP refutation results.
 
 Run with Python 3 and NumPy. Downloads public Kenneth French CRSP datasets
-(1926-2026) on first run if not cached locally.
+(1926-2026) into data/gop/raw on first run if they are not there yet.
 
 Covers:
-  1. Existing Appendix B closed forms (Propositions 1-5, Table B.1, Fig B.1, Sec B.5).
+  1. Table B.1, including the Monte Carlo columns for unknown S.
   2. Theorem A1-A3: Exact minimax sphere-Bayes (Bessel) rule, exact KL identity
      for misspecified S_g, uniform-in-T regret bound for continuous log-uniform
      scale mixtures, and exact null-vs-premium Pareto frontier (detection-to-profit).
@@ -12,14 +12,15 @@ Covers:
   4. Theorem C: Unknown covariance Wishart efficiency factor (1 - N/M).
   5. Theorem D: Exact closed-form minimax peso-problem leverage and growth tax.
   6. Theorem E: Anytime-valid confidence sets under proportional transaction costs.
-  7. Empirical 100-year refutation (192607-202610) across US Market leverage,
-     10 & 49 Industries, FF3, FF3+Mom, FF5+Mom, and strict post-publication OOS.
+  7. Table B.2: market leverage, 1/N across 49 industries, and FF3+Mom.
+  8. Rebuilt on 2026-12-13 from the description in Appendix B, because the original code
+     was not saved: the rows of Table B.2 for 10 industries, FF3 alone and FF5+Mom, and
+     the curves of Figure B.2. See code/gop/LOG.md.
 """
 
 import io
 import math
 import os
-import tempfile
 import urllib.request
 import zipfile
 
@@ -57,6 +58,22 @@ def log_sphere_mgf(z_arr: np.ndarray, N: int, n_quad: int = 128) -> np.ndarray:
         mx = np.max(arg, axis=1, keepdims=True)
         out[i:i + chunk] = mx[:, 0] + np.log(np.sum(np.exp(arg - mx), axis=1))
     return out
+
+
+def table_b1(M: int = 2_000_000, seed: int = 2026) -> None:
+    """Table B.1. ln wealth of guess S_g at T is |Y|^2/(2(T+lam)) - N/2 ln(1+T/lam), lam = N/S_g^2."""
+    rng = np.random.default_rng(seed)
+    print("\n[Table B.1] Share of the GOP premium attained:")
+    for S, N, T in [(.5, 1, 50), (.5, 10, 50), (.5, 50, 50), (.5, 50, 100),
+                    (1., 1, 50), (1., 10, 50), (1., 50, 50), (1., 50, 100)]:
+        Y2 = rng.normal(S * T, math.sqrt(T), M)**2 + (T * rng.chisquare(N - 1, M) if N > 1 else 0.0)
+        lam = N / np.array([.125, .25, .5, 1., 2.])**2
+        lw = np.stack([Y2 / (2 * (T + l)) - .5 * N * math.log(1 + T / l) for l in lam])
+        mx = lw.max(0)
+        mix = mx + np.log(np.exp(lw - mx).mean(0))
+        prem = .5 * S**2 * T
+        print(f"  S={S} N={N:2d} T={T:3d}: S known {A(S**2*T/N):6.1%} | S unknown {mix.mean()/prem:6.1%} "
+              f"(s.e. {mix.std()/prem/math.sqrt(M):.2%}) | ends below cash {np.mean(mix < 0):5.1%}")
 
 
 def verify_theorems() -> None:
@@ -175,9 +192,11 @@ def verify_theorems() -> None:
 
 
 def fetch_or_load(cache_dir: str, name: str) -> str:
-    os.makedirs(cache_dir, exist_ok=True)
-    path = os.path.join(cache_dir, f"{name}.csv")
+    """Path of data/gop/raw/<file>/<file>.csv, with the file name used by the library."""
+    stem = os.path.basename(KF_URLS[name]).removesuffix("_CSV.zip")
+    path = os.path.join(cache_dir, stem, f"{stem}.csv")
     if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         req = urllib.request.Request(KF_URLS[name], headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
             data = r.read()
@@ -218,6 +237,59 @@ def parse_kf_table(path: str, date_len: int, marker: str = None):
     return np.array(dates), np.array(rows, dtype=np.float64)
 
 
+def leverage_path(r_d: np.ndarray, f: float, sp: float, c: float, ann: float) -> np.ndarray:
+    """Log wealth in units of the T-bill of constant leverage f, after costs c and spread sp."""
+    g = 1.0 + f * r_d - max(f - 1.0, 0.0) * (sp / ann)
+    if c > 0:
+        denom = 1.0 + f * r_d
+        valid_d = denom > 0.0
+        turn = np.where(valid_d, np.abs(f * (f - 1.0) * r_d / np.where(valid_d, denom, 1.0)), np.inf)
+        g = np.where(valid_d, g * (1.0 - c * turn), -1.0)
+    if np.any(g <= 0.0):
+        ri = int(np.argmax(g <= 0.0))
+        lw = np.full(len(r_d), -np.inf)
+        if ri > 0:
+            lw[:ri] = np.cumsum(np.log(g[:ri]))
+        return lw
+    return np.cumsum(np.log(g))
+
+
+def leverage_sets(fname: str, dates: np.ndarray, data: np.ndarray, ann: float) -> None:
+    """Panel A of Table B.2: constant leverage on the market against the six-leverage mixture."""
+    r_d = data[:, 0] / (1.0 + data[:, 3])
+    def lev_lw(f, sp, c):
+        return leverage_path(r_d, f, sp, c, ann)
+
+    f_ref = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
+    f_scan = np.linspace(-0.5, 4.5, 501)
+    print(f"\n[Exp 1: {fname} Market Leverage, {dates[0]}-{dates[-1]} ({len(dates)} obs)]")
+    for sp_bp, c_bp in [(0, 0), (50, 10), (100, 25)]:
+        sp, c = sp_bp / 10000.0, c_bp / 10000.0
+        rmat = np.vstack([lev_lw(fg, sp, c) for fg in f_ref])
+        mx = np.max(rmat, axis=0)
+        lw_ref = mx + np.log(np.mean(np.exp(rmat - mx[None, :]), axis=0))
+        lw_mkt = lev_lw(1.0, 0.0, 0.0)
+        surv_run, surv_end = [], []
+        for f in f_scan:
+            lw_f = lev_lw(f, sp, c)
+            th = math.log(20.0 * (1.0 + c * abs(f)) / (1.0 - c * abs(f)))
+            diff = lw_ref - lw_f
+            if np.max(diff) < th:
+                surv_run.append(f)
+            if diff[-1] < th:
+                surv_end.append(f)
+        h_cash = np.where(lw_ref >= math.log(20.0))[0]
+        print(f"  sp={sp_bp:3d}bp c={c_bp:2d}bp | 95% C_T=[{min(surv_run):.2f}, {max(surv_run):.2f}] "
+              f"(end B_T=[{min(surv_end):.2f}, {max(surv_end):.2f}]) | "
+              f"max V/Mkt={math.exp(np.max(lw_ref - lw_mkt)):5.2f}x | Cash@5%:{dates[h_cash[0]]}")
+        for nm, f in [("cash", 0.0), ("60/40", 0.6), ("market", 1.0), ("2.5x", 2.5)]:
+            diff = lw_ref - lev_lw(f, sp, c)
+            hit = np.where(diff >= math.log(20.0 * (1.0 + c * f) / (1.0 - c * f)))[0]
+            pk = int(np.argmax(diff))
+            print(f"      against {nm:6s}: end {math.exp(diff[-1]):8.1f}x, max {math.exp(diff[pk]):8.1f}x "
+                  f"at {dates[pk]}, refuted {dates[hit[0]] if len(hit) else 'never'}")
+
+
 def run_empirical_refutation(cache_dir: str) -> None:
     print("\n" + "=" * 78)
     print("PART 2: 100-YEAR EMPIRICAL GOP REFUTATION (CRSP / KENNETH FRENCH 1926-2026)")
@@ -231,46 +303,8 @@ def run_empirical_refutation(cache_dir: str) -> None:
     _, i49_ew = parse_kf_table(fetch_or_load(cache_dir, "Ind49_monthly"), 6,
                                "Average Equal Weighted Returns -- Monthly")
 
-    # 1. Single-asset market leverage confidence sets (monthly & daily)
-    for fname, dates, data, ann in [("Monthly", d_ff3_m, ff3_m, 12.0), ("Daily", d_ff3_d, ff3_d, 252.0)]:
-        r_d = data[:, 0] / (1.0 + data[:, 3])
-        def lev_lw(f, sp, c):
-            g = 1.0 + f * r_d - max(f - 1.0, 0.0) * (sp / ann)
-            if c > 0:
-                denom = 1.0 + f * r_d
-                valid_d = denom > 0.0
-                turn = np.where(valid_d, np.abs(f * (f - 1.0) * r_d / np.where(valid_d, denom, 1.0)), np.inf)
-                g = np.where(valid_d, g * (1.0 - c * turn), -1.0)
-            if np.any(g <= 0.0):
-                ri = int(np.argmax(g <= 0.0))
-                lw = np.full(len(r_d), -np.inf)
-                if ri > 0:
-                    lw[:ri] = np.cumsum(np.log(g[:ri]))
-                return lw
-            return np.cumsum(np.log(g))
-
-        f_ref = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
-        f_scan = np.linspace(-0.5, 4.5, 501)
-        print(f"\n[Exp 1: {fname} Market Leverage, {dates[0]}-{dates[-1]} ({len(dates)} obs)]")
-        for sp_bp, c_bp in [(0, 0), (50, 10), (100, 25)]:
-            sp, c = sp_bp / 10000.0, c_bp / 10000.0
-            rmat = np.vstack([lev_lw(fg, sp, c) for fg in f_ref])
-            mx = np.max(rmat, axis=0)
-            lw_ref = mx + np.log(np.mean(np.exp(rmat - mx[None, :]), axis=0))
-            lw_mkt = lev_lw(1.0, 0.0, 0.0)
-            surv_run, surv_end = [], []
-            for f in f_scan:
-                lw_f = lev_lw(f, sp, c)
-                th = math.log(20.0 * (1.0 + c * abs(f)) / (1.0 - c * abs(f)))
-                diff = lw_ref - lw_f
-                if np.max(diff) < th:
-                    surv_run.append(f)
-                if diff[-1] < th:
-                    surv_end.append(f)
-            h_cash = np.where(lw_ref >= math.log(20.0))[0]
-            print(f"  sp={sp_bp:3d}bp c={c_bp:2d}bp | 95% C_T=[{min(surv_run):.2f}, {max(surv_run):.2f}] "
-                  f"(end B_T=[{min(surv_end):.2f}, {max(surv_end):.2f}]) | "
-                  f"max V/Mkt={math.exp(np.max(lw_ref - lw_mkt)):5.2f}x | Cash@5%:{dates[h_cash[0]]}")
+    leverage_sets("Monthly", d_ff3_m, ff3_m, 12.0)
+    leverage_sets("Daily", d_ff3_d, ff3_d, 252.0)
 
     # 2. 49 Industries naive 1/N vs Cap-Weighted Market
     RF = ff3_m[:, 3]
@@ -290,69 +324,154 @@ def run_empirical_refutation(cache_dir: str) -> None:
     RF4 = ff3_m[idx4:, 3]
     R4 = np.column_stack([ff3_m[idx4:, :3], mom_m[:, 0]])
     r4_d = R4 / (1.0 + RF4)[:, None]
-    S_grid = np.array([0.125, 0.25, 0.5, 1.0, 2.0])
-    is_ls = np.array([False, True, True, True])
-    int_turn = np.array([0.0, 0.5, 0.6, 3.0])
-    leg_mult = np.array([1.0, 2.0, 2.0, 2.0])
-
+    ff = dict(is_ls=np.array([False, True, True, True]), int_turn=np.array([0.0, 0.5, 0.6, 3.0]))
     print("\n[Exp 2B: Causal FF3+Mom (Full 1927-2026 vs. Post-Publication 1994-2026)]")
     for lbl, start_ym, vcap, wcap in [
         ("Full 1927-2026 (vol<=40%, |w|<=1.5)", 192701, 0.40, 1.5),
         ("Post-1994 OOS  (vol<=40%, |w|<=1.5)", 199401, 0.40, 1.5),
         ("Post-1994 OOS  (vol<=60%, |w|<=2.5)", 199401, 0.60, 2.5),
     ]:
-        i0 = int(np.where(dates4 >= start_ym)[0][0])
-        T_len, N = R4.shape
-        sum_r = np.zeros(N)
-        sum_rr = 3.0 * np.diag(np.where(is_ls, 0.12**2, 0.18**2))
-        W_all = np.zeros((len(S_grid), T_len, N))
-        for t in range(T_len):
-            t_yrs = t / 12.0
-            Sig_reg = 0.90 * (sum_rr / (3.0 + t_yrs)) + 0.10 * np.diag(np.diag(sum_rr / (3.0 + t_yrs)))
-            raw = np.zeros(N) if t == 0 else np.linalg.solve(Sig_reg, sum_r)
-            for k, sg in enumerate(S_grid):
-                w = np.clip(raw / (t_yrs + N / sg**2), -wcap, wcap)
-                v_ex = math.sqrt(float(w @ Sig_reg @ w))
-                if v_ex > vcap:
-                    w = w * (vcap / v_ex)
-                W_all[k, t] = w
-            sum_r += r4_d[t]
-            sum_rr += np.outer(r4_d[t], r4_d[t])
+        report(lbl, dates4, r4_d, r4_d[:, 0], start_ym, vcap=vcap, wcap=wcap, **ff)
 
-        lw_m = np.cumsum(np.log(1.0 + r4_d[i0:, 0]))
-        print(f"  {lbl}:")
-        for c_bp, sp_bp in [(0, 0), (10, 50), (25, 50), (50, 100)]:
-            c, sp = c_bp / 10000.0, sp_bp / 10000.0
-            lws = []
-            for k in range(len(S_grid)):
-                lw = np.zeros(T_len - i0)
-                w_prev = np.zeros(N)
-                for j in range(T_len - i0):
-                    w = W_all[k, i0 + j]
-                    turn = float(np.sum(leg_mult * np.abs(w - w_prev)))
-                    borrow = max(float(w[0]) - 1.0, 0.0)
-                    drag = borrow * (sp / 12.0) + float(np.sum(np.abs(w) * int_turn * c)) / 12.0
-                    ret = float(w @ r4_d[i0 + j]) - drag
-                    step = (1.0 - c * turn) * (1.0 + ret)
-                    if step <= 0.0:
-                        lw[j:] = -np.inf
-                        break
-                    lw[j] = (lw[j - 1] if j > 0 else 0.0) + math.log(step)
-                    w_prev = np.where(is_ls, w / (1.0 + ret), w * (1.0 + r4_d[i0 + j]) / (1.0 + ret))
-                lws.append(lw)
-            lws = np.vstack(lws)
-            mx = np.max(lws, axis=0)
-            lw_mix = mx + np.log(np.mean(np.exp(lws - mx[None, :]), axis=0))
-            diff = lw_mix - lw_m
-            th95 = math.log(20.0 * (1.0 + c) / (1.0 - c))
-            h95 = np.where(diff >= th95)[0]
-            d95 = str(dates4[i0 + h95[0]]) if len(h95) else "never"
-            dd = 100.0 * (1.0 - math.exp(float(np.min(lw_mix - np.maximum.accumulate(lw_mix)))))
-            print(f"    c={c_bp:2d}bp sp={sp_bp:3d}bp: end={math.exp(diff[-1]):9.1f}x, "
-                  f"max={math.exp(np.max(diff)):9.1f}x | @5%:{d95:6s} | maxDD={dd:.1f}%")
+    print("\n[Numbers quoted in the text of B.7]")
+    for nm, x in (("as published", R4), ("in units of the T-bill", r4_d)):
+        mu, C = x.mean(0), np.cov(x.T)
+        sh = lambda k: math.sqrt(12 * mu[:k] @ np.linalg.solve(C[:k, :k], mu[:k]))
+        kelly = np.linalg.solve(C, mu)
+        worst = 1.0 + x @ kelly
+        print(f"  {nm}: best Sharpe Mkt {sh(1):.2f}, FF3 {sh(3):.2f}, FF3+Mom {sh(4):.2f}; Kelly weights "
+              f"{np.round(kelly, 2)}, worst month {worst.min():.2f} in {dates4[worst.argmin()]}, "
+              f"bankrupt in {', '.join(map(str, dates4[worst <= 0]))}")
+        cut = dates4 < 199401
+        for k, f in enumerate(("Mkt", "SMB", "HML", "Mom")):
+            q = lambda z: math.sqrt(12) * z.mean() / z.std(ddof=1)
+            print(f"    {f}: Sharpe before 1994 {q(x[cut, k]):.2f}, since 1994 {q(x[~cut, k]):.2f}")
+
+    print("\n[Rebuilt: FF3 alone, FF5+Mom, 10 industries]")
+    report("FF3 1927-2026 (vol<=40%, |w|<=1.5)", dates4, r4_d[:, :3], r4_d[:, 0], 192701,
+           is_ls=ff["is_ls"][:3], int_turn=ff["int_turn"][:3])
+    d5, f5 = parse_kf_table(fetch_or_load(cache_dir, "FF5_monthly"), 6)
+    mom5 = mom_m[np.searchsorted(d_mom_m, d5), 0]
+    r6 = np.column_stack([f5[:, :5], mom5]) / (1.0 + f5[:, 5])[:, None]
+    report("FF5+Mom 2016-2026, estimated from 1963 (vol<=40%, |w|<=1.5)", d5, r6, r6[:, 0], 201601,
+           is_ls=np.array([False] + [True] * 5), int_turn=np.array([0.0, 0.5, 0.6, 0.6, 0.6, 3.0]))
+    _, i10 = parse_kf_table(fetch_or_load(cache_dir, "Ind10_monthly"), 6,
+                            "Average Value Weighted Returns -- Monthly")
+    r10 = (i10 - RF[:, None]) / (1.0 + RF)[:, None]
+    mk = ff3_m[:, 0] / (1.0 + RF)
+    stocks = dict(is_ls=np.zeros(10, bool), int_turn=np.zeros(10))
+    report("10 VW industries, long only, no borrowing", d_ff3_m, r10, mk, 192607, long_only=True, **stocks)
+    report("10 VW industries, levered (vol<=40%, |w|<=1.5)", d_ff3_m, r10, mk, 192607, **stocks)
+
+
+S_GRID = np.array([0.125, 0.25, 0.5, 1.0, 2.0])
+
+
+def shrinkage_weights(r: np.ndarray, is_ls: np.ndarray, vcap: float, wcap: float, long_only: bool) -> np.ndarray:
+    """Causal weights of the five guesses; row t uses returns before t only."""
+    T_len, N = r.shape
+    sum_r = np.zeros(N)
+    sum_rr = 3.0 * np.diag(np.where(is_ls, 0.12**2, 0.18**2))
+    W = np.zeros((len(S_GRID), T_len, N))
+    for t in range(T_len):
+        t_yrs = t / 12.0
+        Sig_reg = 0.90 * (sum_rr / (3.0 + t_yrs)) + 0.10 * np.diag(np.diag(sum_rr / (3.0 + t_yrs)))
+        raw = np.zeros(N) if t == 0 else np.linalg.solve(Sig_reg, sum_r)
+        for k, sg in enumerate(S_GRID):
+            w = np.clip(raw / (t_yrs + N / sg**2), 0.0 if long_only else -wcap, wcap)
+            if long_only and w.sum() > 1.0:
+                w = w / w.sum()
+            v_ex = math.sqrt(float(w @ Sig_reg @ w))
+            if v_ex > vcap:
+                w = w * (vcap / v_ex)
+            W[k, t] = w
+        sum_r += r[t]
+        sum_rr += np.outer(r[t], r[t])
+    return W
+
+
+def shrinkage_wealth(r: np.ndarray, W: np.ndarray, i0: int, c: float, sp: float,
+                     is_ls: np.ndarray, int_turn: np.ndarray) -> np.ndarray:
+    """Log wealth of the equal-wealth mixture of the five guesses from row i0 on, after costs."""
+    leg_mult = np.where(is_ls, 2.0, 1.0)
+    lws = np.zeros((len(W), len(r) - i0))
+    for k, lw in enumerate(lws):
+        w_prev, total = np.zeros(r.shape[1]), 0.0
+        for j in range(len(lw)):
+            w = W[k, i0 + j]
+            turn = float(np.sum(leg_mult * np.abs(w - w_prev)))
+            borrow = max(float(np.sum(np.maximum(w, 0.0)[~is_ls])) - 1.0, 0.0)
+            drag = borrow * (sp / 12.0) + float(np.sum(np.abs(w) * int_turn * c)) / 12.0
+            ret = float(w @ r[i0 + j]) - drag
+            step = (1.0 - c * turn) * (1.0 + ret)
+            if step <= 0.0:
+                lw[j:] = -np.inf
+                break
+            total += math.log(step)
+            lw[j] = total
+            w_prev = np.where(is_ls, w / (1.0 + ret), w * (1.0 + r[i0 + j]) / (1.0 + ret))
+    mx = lws.max(axis=0)
+    return mx + np.log(np.mean(np.exp(lws - mx), axis=0))
+
+
+def report(lbl, dates, r, mkt, start_ym, is_ls, int_turn, vcap=0.40, wcap=1.5, long_only=False) -> None:
+    i0 = int(np.searchsorted(dates, start_ym))
+    W = shrinkage_weights(r, is_ls, vcap, wcap, long_only)
+    lw_m = np.cumsum(np.log(1.0 + mkt[i0:]))
+    print(f"  {lbl}:")
+    for c_bp, sp_bp in [(0, 0), (10, 50), (25, 50), (50, 100)]:
+        c, sp = c_bp / 10000.0, sp_bp / 10000.0
+        lw = shrinkage_wealth(r, W, i0, c, sp, is_ls, int_turn)
+        diff = lw - lw_m
+        pk = int(np.argmax(diff))
+        hit = np.where(diff >= math.log(20.0 * (1.0 + c) / (1.0 - c)))[0]
+        dd = 100.0 * (1.0 - math.exp(float(np.min(lw - np.maximum.accumulate(lw)))))
+        print(f"    c={c_bp:2d}bp sp={sp_bp:3d}bp: end={math.exp(diff[-1]):9.1f}x, max={math.exp(diff[pk]):9.1f}x "
+              f"at {dates[i0 + pk]} | @5%:{dates[i0 + hit[0]] if len(hit) else 'never'} | maxDD={dd:.1f}%")
+
+
+def figure_b2(cache_dir: str, out_csv: str) -> None:
+    """Every month of the curves in Figure B.2 (c = 10 bp, s = 50 bp/yr)."""
+    d, m = parse_kf_table(fetch_or_load(cache_dir, "FF3_monthly"), 6)
+    dm, mom = parse_kf_table(fetch_or_load(cache_dir, "Mom_monthly"), 6)
+    _, ew = parse_kf_table(fetch_or_load(cache_dir, "Ind49_monthly"), 6, "Average Equal Weighted Returns -- Monthly")
+    c, sp, RF = 0.001, 0.005, m[:, 3]
+    x = m[:, 0] / (1.0 + RF)
+    def mixture(r):
+        p = np.vstack([leverage_path(r, f, sp, c, 12.0) for f in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5)])
+        return p.max(0) + np.log(np.mean(np.exp(p - p.max(0)), axis=0))
+    grid = np.round(np.arange(-2.0, 4.501, 0.01), 2)
+    ref = mixture(x)
+    ok = np.vstack([ref - leverage_path(x, f, sp, c, 12.0)
+                    < math.log(20.0 * (1.0 + c * abs(f)) / (1.0 - c * abs(f))) for f in grid])
+    run = np.logical_and.accumulate(ok, axis=1)
+    ends = lambda a: np.array([(grid[col].min(), grid[col].max()) for col in a.T])
+    B, C = ends(ok), ends(run)
+
+    i = int(np.searchsorted(d, dm[0]))
+    r4 = np.column_stack([m[i:, :3], mom[:, 0]]) / (1.0 + RF[i:])[:, None]
+    ls, it = np.array([False, True, True, True]), np.array([0.0, 0.5, 0.6, 3.0])
+    W = shrinkage_weights(r4, ls, 0.40, 1.5, False)
+    mk = np.log(1.0 + x[i:])
+    full = shrinkage_wealth(r4, W, 0, c, sp, ls, it) - np.cumsum(mk)
+    j = int(np.searchsorted(dm, 199401))
+    post = shrinkage_wealth(r4, W, j, c, sp, ls, it) - np.cumsum(mk[j:])
+    r_ew = np.array([np.mean(row[row > -0.99]) for row in ew])
+    oneN = np.cumsum((np.log(1.0 + (r_ew - RF) / (1.0 + RF)) - np.log(1.0 + x))[i:])
+    lev = mixture(x[i:]) - np.cumsum(mk)
+    with open(out_csv, "w") as f:
+        f.write("month,B_low,B_high,C_low,C_high,ff3mom_full,one_over_n_49ew,ff3mom_post1994,leverage_mix\n")
+        for t, ym in enumerate(d):
+            v = [f"{z:.2f}" for z in (*B[t], *C[t])]
+            v += [f"{math.exp(z[t - i]):.5g}" if t >= i else "" for z in (full, oneN)]
+            v += [f"{math.exp(post[t - i - j]):.5g}" if t >= i + j else "", f"{math.exp(lev[t - i]):.5g}" if t >= i else ""]
+            f.write(f"{ym}," + ",".join(v) + "\n")
 
 
 if __name__ == "__main__":
+    table_b1()
     verify_theorems()
-    cache = os.environ.get("KF_DATA_DIR", os.path.join(tempfile.gettempdir(), "kf_data_cache"))
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    cache = os.environ.get("KF_DATA_DIR", os.path.join(repo, "data", "gop", "raw"))
     run_empirical_refutation(cache)
+    figure_b2(cache, os.path.join(repo, "data", "gop", "results", "figure_b2.csv"))

@@ -142,6 +142,6 @@ This example identifies a useful extension of the paper. Keep it separate from l
 
 ## Verification and scope
 
-The [existing reproduction script](check_superintelligence.py) passed for all four columns of Table 1 and 500 generated markets. Separate NumPy checks evaluated the two assignments directly from utility and tested the identities above in 500 further generated markets. They used seed 20261213, two to six securities, six clients and four values of $x$ per market (0, 0.5, 0.95 and 1). The checks concern the algebra. The examples do not estimate the prevalence or consequences of AI delegation.
+The [existing reproduction script](../code/superintelligence/check_superintelligence.py) passed for all four columns of Table 1 and 500 generated markets. Separate NumPy checks evaluated the two assignments directly from utility and tested the identities above in 500 further generated markets. They used seed 20261213, two to six securities, six clients and four values of $x$ per market (0, 0.5, 0.95 and 1). The checks concern the algebra. The examples do not estimate the prevalence or consequences of AI delegation.
 
 **Editorial priority.** Put the three decisions and the assignment example in the opening, identify the combined adviser and manager in §2, qualify $x$ in §5 and match mandates in §7. Reserve a separate model of contractual incentives or preference formation for work where those decisions are the question.

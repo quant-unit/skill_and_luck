@@ -1,0 +1,7 @@
+False alarms when the formula is true (target 0.83% per gap, 1.67% for either)
+   N=25, true S=1.0: level 1.33%, length 1.33%, either 2.67%
+   N=25, true S=1.5: level 1.50%, length 0.83%, either 2.33%
+   N=25, true S=2.0: level 1.17%, length 0.83%, either 2.00%
+   N=49, true S=1.0: level 0.50%, length 0.33%, either 0.83%
+   N=49, true S=1.5: level 1.33%, length 0.17%, either 1.50%
+   N=49, true S=2.0: level 1.00%, length 0.17%, either 1.17%

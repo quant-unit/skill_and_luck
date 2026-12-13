@@ -1,7 +1,8 @@
 % ==============================================================================
 % APPENDIX C: UNBEATABLE IS NOT OPTIMAL
 % Input by main.tex; continues Appendix B. All numbers are reproduced by
-% methods_paper/check_gop_unbeatable.py.
+% code/gop/check_gop_unbeatable.py, except the test of the first prediction:
+% code/gop/test_learning_cost.py and explore_learning_cost.py.
 % ==============================================================================
 \clearpage
 \section{Unbeatable Is Not Optimal}\label{app:unbeatable}
@@ -18,12 +19,12 @@ Few investors beat the market, and a century of data did not refute it in \Cref{
   \item \emph{Unbeatable}: no strategy based on past prices has higher expected log growth.
   \item \emph{Optimal}: the portfolio is the GOP of an investor who knows the true market prices of risk.
 \end{enumerate}
-An optimal portfolio is unbeatable, and an unbeatable one stays unrefuted with probability at least $1-\alpha$. Neither statement can be reversed. \Cref{sec:un_evidence} treats the first gap, \Cref{sec:un_floor,sec:un_hidden,sec:un_crowd} the second, and \Cref{sec:un_check} compares the theory with published numbers.
+An optimal portfolio is unbeatable, and an unbeatable one stays unrefuted with probability at least $1-\alpha$. Neither statement can be reversed. \Cref{sec:un_evidence} treats the first gap, \Cref{sec:un_floor,sec:un_hidden,sec:un_crowd,sec:un_equilibrium} the second, \Cref{sec:un_check} compares the theory with published numbers, and \Cref{sec:un_test} tests one of its predictions, which fails.
 
-One example conveys the size of the second gap. Suppose 3,000 independent sources of risk carry small premia with a half-life of five years, and that the best use of past prices earns 1\% a year more than the market. Then the true GOP has a Sharpe ratio of 2.0 relative to the market, and 99.5\% of its extra growth is invisible in prices. If investors compete the last 1\% away, the market becomes unbeatable, and the hidden part does not shrink at all.
+One example conveys the size of the second gap. Suppose 3,000 independent sources of risk carry small premia with a half-life of five years, and that the best use of past prices earns 1\% a year more than the market. Then the true GOP has a Sharpe ratio of 2.0 relative to the market, and 99.5\% of its extra growth is invisible in prices. If investors compete the last 1\% away, the market becomes unbeatable, and the hidden part does not shrink at all. It shrinks only when people who know more than prices trade on it.
 
 \medskip
-\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits from prices that look unpredictable to the market maker. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. What we add is the unit, log growth, and three results that we have not found elsewhere: a formula for hidden growth (\Cref{prop:un_hidden}), its invariance to competition (\Cref{prop:un_crowd}), and the rate at which prices reveal it, which is zero. Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
+\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits from prices that look unpredictable to the market maker. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. What we add is the unit, log growth, and three results that we have not found elsewhere: a formula for hidden growth (\Cref{prop:un_hidden}), its invariance to competition on public information (\Cref{prop:un_crowd,prop:un_invariance}), and the condition under which nobody pays to find it (\Cref{prop:un_cost}). Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
 
 % ------------------------------------------------------------------------------
 \subsection{Evidence Is Growth}\label{sec:un_evidence}
@@ -233,7 +234,7 @@ Investors know their own demand, so they observe $X_t = Y_t + \int_0^t \phi\omeg
 
 Simulations with 400 sources at $\phi\omega = 0$, $1$ and in the limit confirm the growth rates in parts~(1), (2) and~(4). In the limit, annual returns showed no autocorrelation, as part~(3) requires. Four consequences follow.
 
-\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, prices follow the same law whether the hidden growth is zero or 200\% a year. No test on prices, of any size and at any horizon, can tell the two markets apart. \Cref{prop:un_floor} found no ceiling on the growth of the GOP in finite samples. Here there is none even with infinite data.
+\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, returns follow the same law whether the hidden growth is zero or 200\% a year. No test on returns, of any size and at any horizon, can tell the two markets apart. \Cref{prop:un_floor} found no ceiling on the growth of the GOP in finite samples. Here there is none even with infinite data.
 
 \emph{Evidence runs out together with profit.} By part~(3), prices accumulate evidence of a premium at exactly the rate that price-based investors still earn. What can no longer be earned can no longer be seen.
 
@@ -244,20 +245,159 @@ Simulations with 400 sources at $\phi\omega = 0$, $1$ and in the limit confirm t
 The qualitative message restates a known distinction: a market can be efficient with respect to past prices and not with respect to all information. The propositions add its size, and the finding that the first kind of efficiency says nothing about the second.
 
 % ------------------------------------------------------------------------------
+\subsection{What a Full Equilibrium Changes}\label{sec:un_equilibrium}
+
+In \eqref{eq:un_pressure}, demand changed premia but not price levels, volatility or wealth. In reality, every revision of beliefs moves prices at once, and that movement might itself carry information. Does hidden growth survive? The answer has three parts. It survives any competition on public information. It does not survive trading by people who know more. And it can persist nevertheless, because the first piece of outside information is worth little.
+
+\paragraph{Public information.} The following result assumes nothing about preferences, wealth or price impact.
+
+\begin{proposition}[Hidden growth is the same in every public-information equilibrium]\label{prop:un_invariance}
+Let the public record, which may combine prices, cash flows and other data, be generated by $dX_t = \theta_t\,dt + dW_t$, where $W$ is a Brownian motion under full information, $\theta$ is hidden and $\int_0^T\E|\theta_t|^2dt < \infty$. Let $m_t$ be the expectation of $\theta_t$ given the record up to $t$. Suppose that supply and the demand of every trader depend on the public record alone, and that asset returns load on all components of $X$. Then in every equilibrium with a GOP:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Excess returns have the form $\sigma_t(\lambda_t\,dt + d\bar W_t)$, where $\sigma_t$ and $\lambda_t$ depend on the public record and $\bar W_t = X_t - \int_0^t m_s\,ds$ is its innovation.
+  \item The best strategy based on the public record grows at the rate $\frac{1}{2}\E|\lambda_t|^2$. A small investor who knows $\theta$ grows faster by $h_t = \frac{1}{2}\E|\theta_t - m_t|^2$.
+  \item $h_t$ is the same in all such equilibria. If $\theta$ is independent of $W$, then $\int_0^T h_t\,dt = I(\theta;X)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~Prices are functions of the public record, and every martingale of that record is a stochastic integral with respect to $\bar W$ \citep{FujisakiKallianpurKunita1972}. The existence of a GOP gives $\lambda_t$.
+(2)~Under full information, $d\bar W_t = (\theta_t - m_t)\,dt + dW_t$, so the market price of risk is $\lambda_t + \theta_t - m_t$. Since $\lambda_t$ depends on the record and $\E[\theta_t - m_t \mid \text{record}] = 0$, the cross term vanishes.
+(3)~$m_t$ depends on the joint law of $\theta$ and $X$ only. The last claim is the theorem of \citet{Duncan1970}.
+\end{proof}
+
+Trades based on public information contain no information. They can move prices by any amount, but everyone can compute the movement. This closes a circle. In \Cref{prop:id_split}, $I(\theta;X)$ was the cost of learning. Here the same quantity is what remains hidden from the market in equilibrium. Competition decides what the known part of the premium earns. It cannot touch the unknown part.
+
+An explicit example shows what does change. Each source is now an asset with cash flow $dD_t = \sigma_D(\theta_t\,dt + dW_t)$ and hidden growth $\theta_t$ as in \Cref{prop:un_hidden}. The interest rate $r$ is constant. Some investors ignore news about growth, value the asset at $D_t/r$, and buy $\eta$ shares for each unit by which the price falls below that value. Learners hold log-optimal positions with risk capital $\omega$, and net supply is zero.
+
+\begin{proposition}[A market with price levels]\label{prop:un_levels}
+There is an equilibrium with price
+\begin{equation}\label{eq:un_price}
+  p_t \;=\; \frac{D_t}{r} + a\,\frac{\sigma_D\,m_t}{r(r+\kappa)}, \qquad \frac{a}{1-a} = \frac{\omega\,(r+\kappa)\,r^2}{\eta\,\sigma_D^2\,M^2}, \qquad M = 1 + \frac{aP}{r+\kappa},
+\end{equation}
+where $P$ is the posterior variance of \Cref{prop:un_hidden} and the share $a \in [0,1)$ of news in the price is unique. Volatility is $M$ times its level without learning. Learners earn $g_0(1-a)^2/M^2$ in total over all sources, and hidden growth is $h = \sqrt{N\kappa g_0}$ for every $\omega$. As $\omega \to \infty$, $a \to 1$, and the price becomes the expected discounted value of all future cash flows given the public record.
+\end{proposition}
+\begin{proof}
+With $dm_t = -\kappa m_t\,dt + P\,d\bar W_t$, the excess return $dp_t + D_t\,dt - rp_t\,dt$ equals $\frac{\sigma_D}{r}\bigl[(1-a)m_t\,dt + M\,d\bar W_t\bigr]$. Learners hold $\omega$ times its drift over its variance. Setting their demand equal to the $\eta a\sigma_D m_t/(r(r+\kappa))$ shares that the other investors sell gives the condition on $a$. Its left side rises from zero to infinity and its right side falls in $a$, so the solution is unique. Hidden growth follows from \Cref{prop:un_invariance}.
+\end{proof}
+
+The limit is the textbook efficient market. Nobody can beat it with public information, and its distance from the full-information GOP is the same $h$ as before any learning. We checked this by simulating price levels for one strong source ($S^2 = 0.3$, half-life of five years, $r = 3\%$). As learners' capital grows, volatility doubles and their profits vanish, while the advantage of an investor who knows $\theta$ stays within 1\% of $h$.
+
+\Cref{sec:un_crowd} showed that returns then carry no trace of hidden growth. Other public data can. In this market, cash-flow growth is predictable, and the price reacts to cash-flow news $M$ times as strongly as $D_t/r$ does. In the efficient limit, $h = \frac{1}{2}N(r+\kappa)(M-1)$. The reaction of prices to news can thus measure growth that the same prices hide. The effect is small, however: in the fourth row of \Cref{tab:un_hidden}, $M - 1$ is only 0.8\%.
+
+\paragraph{Informed trading.} Now let some traders know $\theta$ and hold enough capital to move prices. Their trades are not functions of the public record, so \Cref{prop:un_invariance} no longer applies. In \citet{GrossmanStiglitz1980} and, over time, in \citet{Wang1993}, noise in supply keeps prices from revealing everything.
+
+\begin{proposition}[Informed trading reveals the hidden part]\label{prop:un_informed}
+In each source, let the private part of informed traders' demand be $q\,\theta_t$, and let noise demand $u_t$ be an independent Ornstein--Uhlenbeck process with the same reversion rate $\kappa$ and standard deviation $s_u$. All other demand depends on the public record. Let $\rho = q\,(S/\sqrt{N})/s_u$ be the size of informed positions relative to noise. Then the posterior variance $P$ given the public record is that of a market in which the variance of the premium is $S^2/(N(1+\rho^2))$ instead of $S^2/N$:
+\begin{equation}\label{eq:un_informed}
+  2\kappa\left(\frac{S^2}{N(1+\rho^2)} - P\right) = P^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Market clearing reveals $\zeta_t = q\theta_t + u_t$. Write $\theta_t = \beta\zeta_t + \theta^\perp_t$ with $\beta = \Cov(\theta_t,\zeta_t)/\Var(\zeta_t)$. Because $\theta$ and $u$ have the same $\kappa$, the covariance of $\theta^\perp_t$ with $\zeta_s$ is zero at all dates $s$ and $t$. Hence $\theta^\perp$ is an Ornstein--Uhlenbeck process independent of $\zeta$, with variance $S^2/(N(1+\rho^2))$, and the rest of the record is an observation of $\theta^\perp$ in the same white noise as before.
+\end{proof}
+
+When prices reveal little, as in the fourth row of \Cref{tab:un_hidden}, hidden growth falls in proportion to $1/(1+\rho^2)$. It halves once informed positions are as large as the noise they trade against (\Cref{tab:un_eq}, Panel~B). Price-based investors now matter too, but only through $\rho$. In numerical equilibria with one strong source, their capital raises volatility, informed traders take smaller positions, and prices reveal \emph{less}. With noise of a different persistence, the effect can go either way.
+
+\paragraph{Who pays for information?} If knowing $\theta$ is worth 204\% a year, why does nobody find out? The natural reply of \citet{GrossmanStiglitz1980} is that information must then cost at least as much. It need not.
+
+\begin{proposition}[When nobody buys information]\label{prop:un_cost}
+Let a small investor in a fully competitive market, as in \Cref{sec:un_crowd}, buy signals with $k$ times the precision of returns at a cost of $\gamma k$ a year. The value $h - h_k$ is concave in $k$, with slope at $k=0$
+\begin{equation}\label{eq:un_first_unit}
+  \frac{g_0}{\sqrt{1 + 2S^2/(N\kappa)}} \;\le\; g_0.
+\end{equation}
+If $\gamma$ is at least this large, it is an equilibrium that nobody buys information, and all of $h$ stays hidden.
+\end{proposition}
+\begin{proof}
+With $v = S^2/N$ and $z_k = \sqrt{1+2(1+k)v/\kappa}$, the posterior variance is $P_k = 2v/(1+z_k)$. The slope of $h - h_k$ is $\frac{Nv^2}{\kappa z_k(1+z_k)^2}$, which falls in $k$. At $k=0$ it equals \eqref{eq:un_first_unit}, because $g_0 = \frac{1}{4}NP_0^2/\kappa$. If nobody is informed, \Cref{prop:un_invariance} applies, and no small investor gains by deviating.
+\end{proof}
+
+What protects hidden growth is the low value of the first step, not a high cost of the whole way. In the fourth row of \Cref{tab:un_hidden}, 204\% a year is hidden, but a first signal as precise as returns is worth only 1\%. If it costs more, the gap stays open. If its price falls to half of that value, an investor buys 49 such signals and still misses 84\% of the hidden growth. At a tenth, they still miss 53\% (Panel~C). The condition depends on how information is sold: someone who could buy complete knowledge in one piece would pay up to $h$.
+
+\begin{table}[htbp]
+\centering
+\caption{What Closes the Gap? The market of the fourth row of \Cref{tab:un_hidden} (3,000 sources, half-life of five years, $g_0 = 1\%$, $r = 3\%$). Panel~A follows \Cref{prop:un_levels}, Panel~B \eqref{eq:un_informed}, and Panel~C \Cref{prop:un_cost}. Panels~A and~B report growth hidden from the public, Panel~C growth hidden from the investor who buys. Panel~B assumes that every source of risk is traded.}
+\label{tab:un_eq}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{Panel A: More capital learns from public information}} \\
+Share $a$ of news in the price & 0 & 0.50 & 0.75 & 0.90 & 0.99 \\
+Learners earn (a year) & 1.00\% & 0.25\% & 0.06\% & 0.01\% & 0.00\% \\
+Volatility multiple $M$ & 1.000 & 1.004 & 1.006 & 1.007 & 1.008 \\
+Hidden growth (a year) & 204\% & 204\% & 204\% & 204\% & 204\% \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel B: Informed traders take larger positions}} \\
+Positions relative to noise, $\rho$ & 0 & 0.5 & 1 & 2 & 3 \\
+Hidden growth (a year) & 204\% & 163\% & 102\% & 41\% & 20\% \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel C: Outside information becomes cheaper}} \\
+Price relative to \eqref{eq:un_first_unit} & 1 & 0.5 & 0.25 & 0.1 & 0.01 \\
+Precision bought, $k$ & 0 & 49 & 135 & 349 & 2,270 \\
+Hidden growth (a year) & 204\% & 170\% & 140\% & 108\% & 53\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For investors with artificial intelligence, this separates two effects. Better use of public data makes the market harder to beat and leaves the gap as it is. Cheaper information that prices do not contain is what closes it.
+
+% ------------------------------------------------------------------------------
 \subsection{A First Check against Published Numbers}\label{sec:un_check}
 
 \citet{DaNagelXiu2024} estimate feasible and infeasible Sharpe ratios for U.S.\ stocks from January 1970 to December 2020. They use rolling windows of 60 months, with 2,833 eligible stocks in an average month. The estimated infeasible Sharpe ratio averages 4.81. Their four feasible strategies reach between 0.62 and 0.82 before trading costs.
 
-\Cref{sec:id_cost} predicts this ratio without any free parameter. At the end of a window of $T$ years, the attainable share of the premium is $x/(1+x)$ with $x = S^2T/N$, so the feasible Sharpe ratio is $S\sqrt{x/(1+x)}$. With $S = 4.81$, $T = 5$ and $N = 2{,}833$, the attainable share is 3.9\% and the predicted feasible Sharpe ratio is 0.95. The best of their strategies reaches 0.82. The cost of learning is thus of the right size to explain most of a sixfold gap.
+\Cref{sec:id_cost} predicts this ratio without any free parameter. At the end of a window of $T$ years, the attainable share of the premium is $x/(1+x)$ with $x = S^2T/N$, so the feasible Sharpe ratio is $S\sqrt{x/(1+x)}$. With $S = 4.81$, $T = 5$ and $N = 2{,}833$, the attainable share is 3.9\% and the predicted feasible Sharpe ratio is 0.95. The best of their strategies reaches 0.82. The cost of learning is thus of the right size to explain most of a sixfold gap. \Cref{sec:un_test} shows that the formula can also fail.
 
 We do not read more into this comparison than it can bear. The infeasible Sharpe ratio varies strongly between windows, and the formula applies to its average only roughly. It ignores the costs of estimating covariances and of choosing tuning parameters. And if investors already trade on past prices, the published numbers are net of their price pressure. By \Cref{prop:un_crowd}, the true gap is then larger than the measured one.
 
-The theory makes three predictions that could prove it wrong:
+The theory makes four predictions that could prove it wrong:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
   \item \textbf{Breadth and length.} Across asset universes and estimation windows, feasible Sharpe ratios follow $F^2 = S^4T/(N+S^2T)$. If market prices of risk drift, longer windows stop helping at around $T = 1/(2\kappa)$.
   \item \textbf{Crowding.} When a price-based method becomes widely known, its profits fall towards the cost of learning. The profits of investors with non-price information fall only by the same absolute amount, and so by a smaller proportion.
   \item \textbf{Value of information.} Among markets in which past prices are equally profitable, outside information of given precision earns more where there are more sources and where premia change faster.
+  \item \textbf{Reaction to news.} Where price-based profits have been competed away, prices react to cash-flow news more strongly than its direct value warrants, by the factor $1 + 2h/(N(r+\kappa))$.
 \end{enumerate}
+
+% ------------------------------------------------------------------------------
+\subsection{A Test of the First Prediction}\label{sec:un_test}
+
+We tested the first prediction on U.S.\ data, and it failed. The plan, the code and the decision rule were fixed before the download. The returns of the industry portfolios were not new to us, since \Cref{sec:id_empirical} uses them.
+
+\paragraph{Design.} Each month, an investor estimates means and covariances of $N$ portfolios from the last $T$ years and holds the plug-in portfolio $\hat\Sigma^{-1}\hat\mu$ for one month. If premia are constant, the Sharpe ratio before trading costs is
+\begin{equation}\label{eq:un_test}
+  F \;=\; S\,\sqrt{E(N,12T)\,\frac{x}{1+x}}, \qquad x = \frac{S^2T}{N},
+\end{equation}
+where $E$ is the penalty for unknown covariances from \Cref{prop:id_cov}. We estimate $S$ once from the full sample. There is no free parameter. The data are three sets of portfolios from July~1926 to October~2026, and all windows are judged on the months from July~1966. The formula counts as rejected if the average gap between realized and predicted $F$, or the gain from the longest over the shortest window, falls outside a band that contains 99.2\% of simulated markets with constant premia. That makes six tests at a joint level of 5\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Realized and Predicted Sharpe Ratios of an Investor Who Learns from Rolling Windows. Monthly U.S.\ returns from Kenneth French's library, judged on July~1966--October~2026, before trading costs. $N$ counts the portfolios with complete data since 1926. ``Gap'' is the average of realized minus predicted values, with the band in which it lies if the formula is true.}
+\label{tab:un_test}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccrrrrcc@{}}
+\toprule
+ & & & \multicolumn{4}{c}{Window $T$ (years)} & & \\
+\cmidrule(lr){4-7}
+Portfolios & $N$ & $S$ & 5 & 10 & 20 & 40 & Gap & Band \\
+\midrule
+25 by size and value, realized & 25 & 0.90 & 0.68 & 0.91 & 0.90 & 0.95 & $\mathbf{+0.40}$ & $[-0.23, 0.23]$ \\
+\quad predicted by \eqref{eq:un_test} & & & 0.25 & 0.40 & 0.54 & 0.66 & & \\
+49 industries, realized & 40 & 0.57 & --- & 0.18 & 0.10 & 0.20 & $-0.04$ & $[-0.24, 0.23]$ \\
+\quad predicted by \eqref{eq:un_test} & & & --- & 0.12 & 0.19 & 0.27 & & \\
+100 by size and value, realized & 70 & 0.83 & --- & 0.36 & 0.57 & 0.59 & $+0.22$ & $[-0.22, 0.24]$ \\
+\quad predicted by \eqref{eq:un_test} & & & --- & 0.16 & 0.28 & 0.41 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} The formula is rejected for the 25 portfolios by size and value (\Cref{tab:un_test}). The failure favours the learner, who earns a Sharpe ratio of 0.86 on average instead of the predicted 0.46. The other two sets stay inside their bands, and so do all three gains from longer windows. With data from July~1963 only, both sets by size and value reject the formula, in the same direction. That learning costs nothing is rejected for the industries and the 100 portfolios, but not for the 25.
+
+The order of the months is what breaks the formula. When we shuffle them, the 25 portfolios give 0.28 to 0.63, close to the prediction. The true order beats all 500 shuffles. Something in these returns changes over time, and a rolling window can use it.
+
+\paragraph{What may explain it.} The following was explored after we knew the result. About two thirds of the surplus disappears if the investor uses the covariances of the full sample instead of recent ones. So changing volatilities and correlations matter most. Without the smallest fifth of stocks, the surplus falls from 0.40 to 0.14, and these stocks are costly to trade. Stale prices are not the reason: the surplus remains when a year passes between estimation and investment. Drifting premia may contribute. In simulated markets where they drift, learners beat the formula by 0.1 to 0.4 on average, because an $S$ estimated from the full sample misses what changes over time.
+
+\paragraph{What it means.} First, \eqref{eq:un_test} is not a ceiling for real investors. It holds in a market that stands still, and this one does not. Second, the agreement with \citet{DaNagelXiu2024} in \Cref{sec:un_check} is weaker evidence than it seems, because the same formula fails here. Third, the test does not decide the main claim of this appendix. Hidden growth follows from premia that drift, not from constant ones. But its size in \Cref{tab:un_hidden} assumes constant volatility and independent sources, and this test is a reason to treat these numbers as illustrations.
 
 % ------------------------------------------------------------------------------
 \subsection{What Follows}\label{sec:un_answer}
@@ -268,6 +408,7 @@ The theory makes three predictions that could prove it wrong:
   \item \textbf{Report a floor for the GOP, never a ceiling.} A ceiling is an assumption about breadth.
   \item \textbf{Do not infer optimality from efficiency.} That price-based investors earn nothing is what we would observe with no hidden premium and with a large one.
   \item \textbf{Ask an investor who claims an edge for $k$.} What matters is how much they know that prices do not say.
+  \item \textbf{Watch the price of outside information.} It decides whether the gap closes. The amount of capital that studies public data does not.
 \end{enumerate}
 
-\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Above all, \eqref{eq:un_pressure} is a reduced form: demand presses on premia in proportion, but price levels, volatility and the wealth of the investors do not react. In a full equilibrium, every revision of $m_t$ would move prices at once, and that movement would itself carry information. Whether hidden growth then remains untouched is the most important open question of this appendix. The other is empirical: whether the three predictions hold in data that the theory has not seen.
+\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Only \Cref{prop:un_invariance} is free of most of these assumptions, and it covers public information alone. Two questions remain open. The first is the equilibrium in which many investors buy imperfect information, trade on it, and thereby reveal part of it to the others. \Cref{prop:un_informed,prop:un_cost} treat the two halves of this problem separately. The second is empirical. The first prediction fails for one of three sets of portfolios (\Cref{sec:un_test}), which calls for a version of the formula in which volatilities, correlations and premia change. The other three predictions are untested.

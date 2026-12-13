@@ -1,0 +1,138 @@
+
+[Table B.1] Share of the GOP premium attained:
+  S=0.5 N= 1 T= 50: S known  79.2% | S unknown  71.6% (s.e. 0.04%) | ends below cash  3.6%
+  S=0.5 N=10 T= 50: S known  35.1% | S unknown  24.0% (s.e. 0.02%) | ends below cash 25.8%
+  S=0.5 N=50 T= 50: S known  10.7% | S unknown   3.1% (s.e. 0.01%) | ends below cash 56.5%
+  S=0.5 N=50 T=100: S known  18.9% | S unknown  11.9% (s.e. 0.01%) | ends below cash 23.7%
+  S=1.0 N= 1 T= 50: S known  92.1% | S unknown  89.0% (s.e. 0.02%) | ends below cash  0.0%
+  S=1.0 N=10 T= 50: S known  64.2% | S unknown  58.6% (s.e. 0.02%) | ends below cash  0.0%
+  S=1.0 N=50 T= 50: S known  30.7% | S unknown  25.4% (s.e. 0.01%) | ends below cash  1.0%
+  S=1.0 N=50 T=100: S known  45.1% | S unknown  42.0% (s.e. 0.01%) | ends below cash  0.0%
+==============================================================================
+PART 1: ANALYTICAL THEOREMS (A1-A3, B, C, D, E)
+==============================================================================
+[OK] Theorem A2: KL identity and uniform-in-T log-uniform regret bound verified.
+
+[Theorem A1/A2] Sphere-Minimax vs Linear Shrinkage vs Log-Uniform [1/8, 2]:
+  S=0.50 N= 1 T= 50 (rho=12.50): Sph= 88.8%, Lin= 79.2%, LU=  73.5% (Δ=0.36 <= 1.94)
+  S=0.50 N=10 T= 50 (rho= 3.95): Sph= 35.7%, Lin= 35.1%, LU=  26.4% (Δ=0.55 <= 2.98)
+  S=0.50 N=50 T= 50 (rho= 1.77): Sph= 10.8%, Lin= 10.7%, LU=   4.8% (Δ=0.37 <= 3.76)
+  S=1.00 N= 1 T= 50 (rho=50.00): Sph= 97.1%, Lin= 92.1%, LU=  89.1% (Δ=0.76 <= 1.94)
+  S=1.00 N=10 T= 50 (rho=15.81): Sph= 65.1%, Lin= 64.2%, LU=  59.2% (Δ=1.25 <= 2.98)
+  S=1.00 N=50 T= 50 (rho= 7.07): Sph= 30.7%, Lin= 30.7%, LU=  25.9% (Δ=1.21 <= 3.76)
+  S=1.00 N=50 T=500 (rho=70.71): Sph= 76.2%, Lin= 76.0%, LU=  75.1% (Δ=2.23 <= 3.76)
+  S=0.25 N=50 T= 50 (rho= 0.44): Sph=  3.0%, Lin=  3.0%, LU= -26.5% (Δ=0.46 <= 3.76)
+
+[Theorem B] Oracle Economic Structure vs. Exact Sparse Bayes vs. Dense:
+  N= 50 k=5 T= 50: Oracle= 76.0%, SparseBayes= 36.4%, Dense= 30.7% (ln C(N,k)=14.57)
+  N= 50 k=5 T=100: Oracle= 84.8%, SparseBayes= 58.2%, Dense= 45.1% (ln C(N,k)=14.57)
+  N= 50 k=1 T= 50: Oracle= 92.1%, SparseBayes= 74.1%, Dense= 30.7% (ln C(N,k)=3.91)
+  N=500 k=5 T= 50: Oracle= 76.0%, SparseBayes= 15.3%, Dense=  4.7% (ln C(N,k)=26.27)
+  N=500 k=5 T=200: Oracle= 90.7%, SparseBayes= 65.0%, Dense= 15.9% (ln C(N,k)=26.27)
+
+[Theorem C] Unknown Covariance Efficiency E(N,M) vs. 1 - N/M:
+  N= 50 T=10 m= 12 (c=0.417): E=0.5675, known-Σ=16.7%, unk-Σ= 9.5%
+  N= 50 T=50 m= 12 (c=0.083): E=0.9147, known-Σ=50.0%, unk-Σ=45.7%
+  N= 50 T=10 m=252 (c=0.020): E=0.9797, known-Σ=16.7%, unk-Σ=16.3%
+  N=100 T=10 m= 12 (c=0.833): E=0.1431, known-Σ= 9.1%, unk-Σ= 1.3%
+
+[Theorem D] Exact Minimax Peso-Problem Leverage & Growth Tax (mu0=6.4%, sig=16%):
+  ell_max=0.01, L=0.3: f_ell*=2.17, f_mm=2.321 (ruin=3.33), tax=0.04%/yr (0.5% of g0*)
+  ell_max=0.01, L=0.5: f_ell*=1.58, f_mm=1.858 (ruin=2.00), tax=0.53%/yr (6.6% of g0*)
+  ell_max=0.01, L=0.8: f_ell*=0.99, f_mm=1.236 (ruin=1.25), tax=2.05%/yr (25.6% of g0*)
+  ell_max=0.02, L=0.3: f_ell*=1.94, f_mm=2.193 (ruin=3.33), tax=0.12%/yr (1.5% of g0*)
+  ell_max=0.02, L=0.5: f_ell*=1.33, f_mm=1.721 (ruin=2.00), tax=0.78%/yr (9.7% of g0*)
+  ell_max=0.02, L=0.8: f_ell*=0.79, f_mm=1.179 (ruin=1.25), tax=2.23%/yr (27.9% of g0*)
+
+==============================================================================
+PART 2: 100-YEAR EMPIRICAL GOP REFUTATION (CRSP / KENNETH FRENCH 1926-2026)
+==============================================================================
+
+[Exp 1: Monthly Market Leverage, 192607-202610 (1204 obs)]
+  sp=  0bp c= 0bp | 95% C_T=[0.85, 2.48] (end B_T=[0.84, 3.33]) | max V/Mkt= 8.83x | Cash@5%:196103
+      against cash  : end   6493.1x, max   6823.0x at 202608, refuted 196103
+      against 60/40 : end     80.9x, max     83.9x at 202608, refuted 201502
+      against market: end      8.6x, max      8.8x at 202608, refuted never
+      against 2.5x  : end      0.4x, max     21.1x at 193206, refuted 193205
+  sp= 50bp c=10bp | 95% C_T=[0.74, 2.46] (end B_T=[0.73, 3.24]) | max V/Mkt= 4.62x | Cash@5%:196111
+      against cash  : end   3402.2x, max   3569.6x at 202608, refuted 196111
+      against 60/40 : end     42.9x, max     44.4x at 202608, refuted 201912
+      against market: end      4.5x, max      4.6x at 202608, refuted never
+      against 2.5x  : end      0.5x, max     22.6x at 193206, refuted 193205
+  sp=100bp c=25bp | 95% C_T=[0.63, 2.43] (end B_T=[0.63, 3.12]) | max V/Mkt= 2.47x | Cash@5%:196409
+      against cash  : end   1826.6x, max   1912.2x at 202608, refuted 196409
+      against 60/40 : end     23.4x, max     24.2x at 202608, refuted 202411
+      against market: end      2.4x, max      2.5x at 202605, refuted never
+      against 2.5x  : end      0.8x, max     24.4x at 193206, refuted 193205
+
+[Exp 1: Daily Market Leverage, 19260701-20261030 (26360 obs)]
+  sp=  0bp c= 0bp | 95% C_T=[0.99, 2.74] (end B_T=[0.98, 4.21]) | max V/Mkt=18.91x | Cash@5%:19580915
+      against cash  : end  13679.7x, max  15010.8x at 20260813, refuted 19580915
+      against 60/40 : end    176.5x, max    189.2x at 20260813, refuted 19950717
+      against market: end     17.9x, max     18.9x at 20260813, refuted never
+      against 2.5x  : end      0.3x, max     12.2x at 19320708, refuted never
+  sp= 50bp c=10bp | 95% C_T=[0.80, 2.68] (end B_T=[0.79, 3.73]) | max V/Mkt= 6.23x | Cash@5%:19590312
+      against cash  : end   4528.4x, max   4946.1x at 20260813, refuted 19590312
+      against 60/40 : end     61.1x, max     65.1x at 20260813, refuted 19980306
+      against market: end      5.9x, max      6.2x at 20260813, refuted never
+      against 2.5x  : end      0.4x, max     13.6x at 19320708, refuted never
+  sp=100bp c=25bp | 95% C_T=[0.63, 2.61] (end B_T=[0.62, 3.27]) | max V/Mkt= 2.07x | Cash@5%:19611102
+      against cash  : end   1517.0x, max   1642.3x at 20260813, refuted 19611102
+      against 60/40 : end     21.8x, max     23.1x at 20260813, refuted 20250911
+      against market: end      2.0x, max      2.1x at 20260813, refuted never
+      against 2.5x  : end      0.8x, max     15.7x at 19320708, refuted never
+
+[Exp 2A: Naive 1/N Diversification Across 49 Industries, 192607-202610 (zero cost)]
+  1/N 49 VW Ind : end V/Mkt= 1.99x, max V/Mkt= 2.53x (201106) -> refuted@5%: NO
+  1/N 49 EW Ind : end V/Mkt= 8.02x, max V/Mkt=17.75x (201103) -> refuted@5%: NO
+
+[Exp 2B: Causal FF3+Mom (Full 1927-2026 vs. Post-Publication 1994-2026)]
+  Full 1927-2026 (vol<=40%, |w|<=1.5):
+    c= 0bp sp=  0bp: end= 354006.6x, max= 477058.8x at 202606 | @5%:196310 | maxDD=78.2%
+    c=10bp sp= 50bp: end=  88949.5x, max= 132423.5x at 200809 | @5%:196510 | maxDD=78.5%
+    c=25bp sp= 50bp: end=  14116.7x, max=  30524.0x at 200809 | @5%:196804 | maxDD=79.6%
+    c=50bp sp=100bp: end=    621.2x, max=   2583.7x at 200809 | @5%:197704 | maxDD=81.0%
+  Post-1994 OOS  (vol<=40%, |w|<=1.5):
+    c= 0bp sp=  0bp: end=     16.2x, max=     21.8x at 202606 | @5%:202606 | maxDD=73.7%
+    c=10bp sp= 50bp: end=      9.7x, max=     15.4x at 200810 | @5%:never | maxDD=74.1%
+    c=25bp sp= 50bp: end=      5.0x, max=     11.5x at 200810 | @5%:never | maxDD=74.9%
+    c=50bp sp=100bp: end=      1.6x, max=      7.0x at 200810 | @5%:never | maxDD=77.4%
+  Post-1994 OOS  (vol<=60%, |w|<=2.5):
+    c= 0bp sp=  0bp: end=     65.7x, max=    109.6x at 202606 | @5%:200204 | maxDD=90.7%
+    c=10bp sp= 50bp: end=     21.8x, max=     49.5x at 200809 | @5%:200206 | maxDD=90.9%
+    c=25bp sp= 50bp: end=      5.7x, max=     27.7x at 200809 | @5%:200509 | maxDD=91.6%
+    c=50bp sp=100bp: end=      0.6x, max=     10.4x at 200604 | @5%:never | maxDD=93.4%
+
+[Numbers quoted in the text of B.7]
+  as published: best Sharpe Mkt 0.45, FF3 0.52, FF3+Mom 0.94; Kelly weights [3.29 0.62 4.61 5.51], worst month -0.48 in 200101, bankrupt in 193709, 198003, 198710, 200101, 200904
+    Mkt: Sharpe before 1994 0.40, since 1994 0.59
+    SMB: Sharpe before 1994 0.27, since 1994 0.02
+    HML: Sharpe before 1994 0.42, since 1994 0.17
+    Mom: Sharpe before 1994 0.55, since 1994 0.25
+  in units of the T-bill: best Sharpe Mkt 0.45, FF3 0.52, FF3+Mom 0.94; Kelly weights [3.3  0.62 4.6  5.52], worst month -0.48 in 200101, bankrupt in 193709, 198003, 198710, 200101, 200904
+    Mkt: Sharpe before 1994 0.40, since 1994 0.59
+    SMB: Sharpe before 1994 0.27, since 1994 0.02
+    HML: Sharpe before 1994 0.42, since 1994 0.17
+    Mom: Sharpe before 1994 0.55, since 1994 0.25
+
+[Rebuilt: FF3 alone, FF5+Mom, 10 industries]
+  FF3 1927-2026 (vol<=40%, |w|<=1.5):
+    c= 0bp sp=  0bp: end=      2.6x, max=      3.8x at 200612 | @5%:never | maxDD=81.2%
+    c=10bp sp= 50bp: end=      1.4x, max=      2.7x at 193205 | @5%:never | maxDD=81.1%
+    c=25bp sp= 50bp: end=      0.7x, max=      2.5x at 193205 | @5%:never | maxDD=81.1%
+    c=50bp sp=100bp: end=      0.2x, max=      2.2x at 193205 | @5%:never | maxDD=80.9%
+  FF5+Mom 2016-2026, estimated from 1963 (vol<=40%, |w|<=1.5):
+    c= 0bp sp=  0bp: end=      1.2x, max=      2.4x at 202212 | @5%:never | maxDD=59.2%
+    c=10bp sp= 50bp: end=      0.9x, max=      2.0x at 202212 | @5%:never | maxDD=60.2%
+    c=25bp sp= 50bp: end=      0.6x, max=      1.6x at 202212 | @5%:never | maxDD=61.4%
+    c=50bp sp=100bp: end=      0.3x, max=      1.1x at 201612 | @5%:never | maxDD=63.7%
+  10 VW industries, long only, no borrowing:
+    c= 0bp sp=  0bp: end=      0.6x, max=      1.8x at 193206 | @5%:never | maxDD=68.1%
+    c=10bp sp= 50bp: end=      0.6x, max=      1.8x at 193206 | @5%:never | maxDD=68.1%
+    c=25bp sp= 50bp: end=      0.6x, max=      1.8x at 193206 | @5%:never | maxDD=68.1%
+    c=50bp sp=100bp: end=      0.5x, max=      1.7x at 193206 | @5%:never | maxDD=68.2%
+  10 VW industries, levered (vol<=40%, |w|<=1.5):
+    c= 0bp sp=  0bp: end=     15.0x, max=     23.9x at 201606 | @5%:201406 | maxDD=90.2%
+    c=10bp sp= 50bp: end=      2.5x, max=      6.0x at 193206 | @5%:never | maxDD=90.2%
+    c=25bp sp= 50bp: end=      1.2x, max=      5.6x at 193206 | @5%:never | maxDD=90.4%
+    c=50bp sp=100bp: end=      0.1x, max=      4.8x at 193206 | @5%:never | maxDD=90.8%

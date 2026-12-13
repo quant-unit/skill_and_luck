@@ -1,0 +1,104 @@
+1. EVIDENCE IS GROWTH
+   shortfall needed by any 5% test with 80% power: 1.906 nats (wealth factor 6.73)
+   anytime-valid test, true GOP known: 50% power needs 2.26 nats
+   anytime-valid test, true GOP known: 80% power needs 4.30 nats
+   anytime-valid test, true GOP known: 95% power needs 7.76 nats
+   century blind spot around f*=2.5 at vol 16%: [1.28, 3.72]
+   T= 10: shortfall of 1x  0.29 nats | power, GOP known: formula 0.000, monthly simulation 0.000 | mixture 0.000
+   T= 20: shortfall of 1x  0.58 nats | power, GOP known: formula 0.021, monthly simulation 0.019 | mixture 0.000
+   T= 30: shortfall of 1x  0.86 nats | power, GOP known: formula 0.086, monthly simulation 0.081 | mixture 0.005
+   T= 36: shortfall of 1x  1.04 nats | power, GOP known: formula 0.138, monthly simulation 0.132 | mixture 0.013
+   T= 40: shortfall of 1x  1.15 nats | power, GOP known: formula 0.175, monthly simulation 0.168 | mixture 0.022
+   T= 50: shortfall of 1x  1.44 nats | power, GOP known: formula 0.269, monthly simulation 0.262 | mixture 0.056
+   T= 60: shortfall of 1x  1.73 nats | power, GOP known: formula 0.358, monthly simulation 0.349 | mixture 0.106
+   T= 70: shortfall of 1x  2.02 nats | power, GOP known: formula 0.438, monthly simulation 0.429 | mixture 0.166
+   T= 80: shortfall of 1x  2.30 nats | power, GOP known: formula 0.509, monthly simulation 0.500 | mixture 0.231
+   T= 90: shortfall of 1x  2.59 nats | power, GOP known: formula 0.571, monthly simulation 0.563 | mixture 0.296
+   T=100: shortfall of 1x  2.88 nats | power, GOP known: formula 0.624, monthly simulation 0.617 | mixture 0.361
+   T=110: shortfall of 1x  3.17 nats | power, GOP known: formula 0.671, monthly simulation 0.665 | mixture 0.421
+   T=120: shortfall of 1x  3.46 nats | power, GOP known: formula 0.711, monthly simulation 0.705 | mixture 0.480
+   T=130: shortfall of 1x  3.74 nats | power, GOP known: formula 0.746, monthly simulation 0.741 | mixture 0.534
+   T=140: shortfall of 1x  4.03 nats | power, GOP known: formula 0.776, monthly simulation 0.772 | mixture 0.583
+   T=150: shortfall of 1x  4.32 nats | power, GOP known: formula 0.802, monthly simulation 0.797 | mixture 0.628
+   T=155: shortfall of 1x  4.46 nats | power, GOP known: formula 0.814, monthly simulation 0.810 | mixture 0.648
+   T=160: shortfall of 1x  4.61 nats | power, GOP known: formula 0.825, monthly simulation 0.821 | mixture 0.667
+   T=170: shortfall of 1x  4.90 nats | power, GOP known: formula 0.845, monthly simulation 0.842 | mixture 0.704
+   T=180: shortfall of 1x  5.18 nats | power, GOP known: formula 0.862, monthly simulation 0.859 | mixture 0.737
+   T=190: shortfall of 1x  5.47 nats | power, GOP known: formula 0.878, monthly simulation 0.874 | mixture 0.767
+   T=200: shortfall of 1x  5.76 nats | power, GOP known: formula 0.891, monthly simulation 0.888 | mixture 0.792
+
+2. A FLOOR BUT NO CEILING
+   rho=0.5: an honest 95% upper bound exceeds the truth by 0.25*sqrt(N-1) nats with probability >= 0.768; attainable part <= 0.125 nats
+   N=       50:     1.8 nats
+   N=      500:     5.6 nats
+   N=    3,000:    13.7 nats
+   N=1,000,000:   250.0 nats
+
+3. HIDDEN-GROWTH LAW
+   identity h^2 = N kappa g/(1+k) and g + h = S^2/2: OK
+      N  half-life   g0    h      S    share  learner  oracle  k(half)
+       1      5    0.01  0.037  0.31  21.17%     300    63.4       5
+      50      5    0.01  0.263  0.74   3.66%     300    11.0      50
+     500      5    0.01  0.833  1.30   1.19%     300     3.6     164
+    3000      5    0.01  2.039  2.02   0.49%     300     1.5     405
+    3000      5    0.03  3.532  2.67   0.84%     100     0.8     232
+    3000      2    0.01  3.224  2.54   0.31%     300     0.9     642
+    3000     20    0.01  1.020  1.44   0.97%     300     2.9     201
+   per-source Sharpe s.d. 0.0370; alpha s.d. at 30% vol 1.11%/yr
+   Sharpe form: feasible 0.141, S from F^2+F*sqrt(2 N kappa) = 2.02
+   outside information needed to earn 1%/yr in the crowded market: k = 1.02
+   outside information needed to earn 5%/yr in the crowded market: k = 5.31
+   outside information needed to earn 10%/yr in the crowded market: k = 11.16
+
+4. CROWDING (simulation)
+   phi*omega= 0.0: price learner 0.0174 (theory 0.0174) | oracle minus learner 0.9859 (theory 0.9826) | informed k=25 0.2590 (theory 0.2581) | annual autocovariance +0.00440 (s.e. 0.00056)
+   phi*omega= 1.0: price learner 0.0045 (theory 0.0044) | oracle minus learner 0.9860 (theory 0.9826) | informed k=25 0.2467 (theory 0.2450) | annual autocovariance +0.00272 (s.e. 0.00056)
+   phi*omega= inf: price learner 0.0000 (theory 0.0000) | oracle minus learner 0.9819 (theory 0.9826) | informed k=25 0.2402 (theory 0.2407) | annual autocovariance +0.00003 (s.e. 0.00056)
+
+5. PUBLISHED SHARPE RATIOS (Da, Nagel, Xiu 2024, individual stocks)
+   T=3: x=0.0245, share 2.39%, predicted feasible Sharpe 0.74
+   T=5: x=0.0408, share 3.92%, predicted feasible Sharpe 0.95
+   T=7: x=0.0572, share 5.41%, predicted feasible Sharpe 1.12
+   feasible 0.62: growth 0.19 vs 11.6 nats/yr; implied half-life 2.9 years
+   feasible 0.70: growth 0.24 vs 11.6 nats/yr; implied half-life 3.8 years
+   feasible 0.82: growth 0.34 vs 11.6 nats/yr; implied half-life 5.2 years
+
+6. FULL EQUILIBRIUM
+   r=3%, N=3000, half-life 5y, g0=1%: largest volatility multiple 1.0081
+   capital   0: news in price a=0.000, volatility x1.0000, learner 0.01000, hidden 2.039
+   capital   1: news in price a=0.498, volatility x1.0040, learner 0.00250, hidden 2.039
+   capital   3: news in price a=0.748, volatility x1.0060, learner 0.00063, hidden 2.039
+   capital   9: news in price a=0.899, volatility x1.0072, learner 0.00010, hidden 2.039
+   capital  99: news in price a=0.990, volatility x1.0080, learner 0.00000, hidden 2.039
+   informed traders, position size rho relative to noise:
+     rho=0: hidden 2.039 (100.0%)
+     rho=0.1: hidden 2.019 (99.0%)
+     rho=0.25: hidden 1.920 (94.1%)
+     rho=0.5: hidden 1.633 (80.1%)
+     rho=1: hidden 1.022 (50.1%)
+     rho=2: hidden 0.409 (20.1%)
+     rho=3: hidden 0.205 (10.0%)
+   costly information, small investor in the crowded market:
+     value of first unit of precision 0.00990/yr; hidden growth 2.04/yr
+     price 0.90 of that: buys k=      5.7, still hidden from them 97.4%
+     price 0.50 of that: buys k=     48.8, still hidden from them 83.5%
+     price 0.25 of that: buys k=    134.8, still hidden from them 68.9%
+     price 0.10 of that: buys k=    348.9, still hidden from them 52.8%
+     price 0.01 of that: buys k=   2270.1, still hidden from them 25.9%
+   numerical equilibrium with informed traders (hidden growth relative to I=0):
+     N=3000 source, I= 0.0: W=0.01,1,10,100 -> rho=0.00 S=1.000 vol=1.00 | rho=0.00 S=1.000 vol=1.00 | rho=0.00 S=1.000 vol=1.01 | rho=0.00 S=1.000 vol=1.01
+     N=3000 source, I=0.03: W=0.01,1,10,100 -> rho=0.37 S=0.880 vol=1.00 | rho=0.37 S=0.881 vol=1.00 | rho=0.37 S=0.881 vol=1.00 | rho=0.37 S=0.882 vol=1.01
+     N=3000 source, I= 0.1: W=0.01,1,10,100 -> rho=1.23 S=0.398 vol=1.00 | rho=1.23 S=0.399 vol=1.00 | rho=1.23 S=0.401 vol=1.00 | rho=1.22 S=0.403 vol=1.01
+     N=3000 source, I= 0.3: W=0.01,1,10,100 -> rho=3.70 S=0.069 vol=1.00 | rho=3.69 S=0.069 vol=1.00 | rho=3.68 S=0.069 vol=1.00 | rho=3.65 S=0.070 vol=1.01
+     strong source, I= 0.0: W=0.01,1,10,100 -> rho=0.00 S=1.000 vol=1.00 | rho=0.00 S=1.000 vol=1.13 | rho=0.00 S=1.000 vol=1.47 | rho=0.00 S=1.000 vol=1.89
+     strong source, I=0.03: W=0.01,1,10,100 -> rho=5.48 S=0.052 vol=1.00 | rho=5.15 S=0.058 vol=1.04 | rho=3.29 S=0.129 vol=1.33 | rho=2.11 S=0.260 vol=1.79
+     strong source, I= 0.1: W=0.01,1,10,100 -> rho=18.24 S=0.005 vol=1.00 | rho=17.15 S=0.006 vol=1.03 | rho=10.64 S=0.014 vol=1.32 | rho=6.10 S=0.042 vol=1.76
+     strong source, I= 0.3: W=0.01,1,10,100 -> rho=54.38 S=0.001 vol=1.00 | rho=50.58 S=0.001 vol=1.04 | rho=31.62 S=0.002 vol=1.32 | rho=17.79 S=0.005 vol=1.76
+   same, noise of different persistence (N=3000 source, I=0.1, W=0.01 -> 100):
+     delta=0.5 kappa: public posterior variance 0.584 -> 0.663
+     delta=3 kappa: public posterior variance 0.545 -> 0.286
+   simulation from price levels, strong source: g0=0.0593, h=0.0907
+     a=0.347: volatility x1.373 (check 1.001) | learner +0.0136 (theory 0.0134) | knower minus learner 0.0916 (theory 0.0907, s.e. 0.0004)
+     a=0.737: volatility x1.793 (check 1.001) | learner +0.0012 (theory 0.0013) | knower minus learner 0.0906 (theory 0.0907, s.e. 0.0004)
+     a=1.000: volatility x2.076 (check 1.001) | learner -0.0000 (theory 0.0000) | knower minus learner 0.0908 (theory 0.0907, s.e. 0.0004)
+   informed traders, rho=0.82: posterior variance 0.1235 (theory 0.1237, without them 0.1814) | informed minus learner 0.0611 (theory 0.0607, s.e. 0.0003)

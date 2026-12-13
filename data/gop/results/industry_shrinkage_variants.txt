@@ -1,0 +1,13 @@
+printed in the paper: end 0.8, max 5.0 at 193205, never refuted (no costs)
+  as described: |w|<=1.5, vol<=40%     no costs: end   15.0 max   23.9 at 201606 refuted 201406 | 10/50bp: end    2.5 max    6.0 at 193206 refuted  never
+  weights >= 0, each <=1.5, vol<=40%   no costs: end   63.1 max   64.5 at 202205 refuted 199803 | 10/50bp: end   28.9 max   30.8 at 202205 refuted 201304
+  weights >= 0, sum <=1.5              no costs: end    4.9 max    6.4 at 201606 refuted  never | 10/50bp: end    3.6 max    4.9 at 201606 refuted  never
+  weights >= 0, sum <=2                no costs: end   18.0 max   19.4 at 202205 refuted  never | 10/50bp: end   10.6 max   12.0 at 201606 refuted  never
+  weights >= 0, sum <=2.5              no costs: end   38.2 max   39.1 at 202205 refuted 201209 | 10/50bp: end   18.7 max   19.9 at 202205 refuted  never
+  gross <=1.5                          no costs: end    0.1 max    4.6 at 193206 refuted  never | 10/50bp: end    0.1 max    4.5 at 193206 refuted  never
+  gross <=2.5                          no costs: end    0.5 max    5.2 at 193206 refuted  never | 10/50bp: end    0.3 max    5.0 at 193206 refuted  never
+  vol<=60%, |w|<=2.5                   no costs: end    1.7 max    7.1 at 192908 refuted  never | 10/50bp: end    0.5 max    6.3 at 192908 refuted  never
+  vol<=25%                             no costs: end    2.0 max    6.5 at 193206 refuted  never | 10/50bp: end    0.8 max    6.2 at 193206 refuted  never
+  prior correlation 0.6                no costs: end   10.2 max   16.2 at 201606 refuted  never | 10/50bp: end    1.5 max    4.8 at 193206 refuted  never
+  no covariance shrinkage              no costs: end   16.2 max   24.4 at 201606 refuted 201404 | 10/50bp: end    1.7 max    6.4 at 193206 refuted  never
+  covariance shrunk by half            no costs: end   64.0 max   64.8 at 202602 refuted 201301 | 10/50bp: end   18.8 max   19.3 at 202602 refuted  never

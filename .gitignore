@@ -1,6 +1,8 @@
 # My stuff
 
 literature/
+data/*/raw/
+.DS_Store
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

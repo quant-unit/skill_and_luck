@@ -1,0 +1,90 @@
+PRIMARY TEST
+   25 size/value: 25 of 25 portfolios have complete data from 192607 to 202610
+   49 industries: 40 of 49 portfolios have complete data from 192607 to 202610
+   100 size/value: 70 of 100 portfolios have complete data from 192607 to 202610
+
+25 size/value: N=25, months=1204, judged on 724, estimated S=0.90
+   window            5      10      20      40
+   realized F     0.68    0.91    0.90    0.95
+   predicted F    0.25    0.40    0.54    0.66
+   level gap  +0.40  band [-0.23, +0.23]  p=0.0010
+   length gap -0.14  band [-0.34, +0.33]  p=0.2729
+   'learning is free' gap -0.04, rejected below -0.21: not rejected
+
+49 industries: N=40, months=1204, judged on 724, estimated S=0.57
+   window           10      20      40
+   realized F     0.18    0.10    0.20
+   predicted F    0.12    0.19    0.27
+   level gap  -0.04  band [-0.24, +0.23]  p=0.6757
+   length gap -0.12  band [-0.34, +0.33]  p=0.3108
+   'learning is free' gap -0.41, rejected below -0.29: REJECTED
+
+100 size/value: N=70, months=1204, judged on 724, estimated S=0.83
+   window           10      20      40
+   realized F     0.36    0.57    0.59
+   predicted F    0.16    0.28    0.41
+   level gap  +0.22  band [-0.22, +0.24]  p=0.0180
+   length gap -0.02  band [-0.37, +0.35]  p=0.8326
+   'learning is free' gap -0.33, rejected below -0.27: REJECTED
+
+VERDICT ON THE FORMULA: REJECTED (25 size/value); 'learning is free' rejected in 2 of 3 universes
+
+SECONDARY 3: SHUFFLED MONTHS
+   25 size/value, shuffled months: mean F 0.28 0.42 0.53 0.63 | real 0.68 0.91 0.90 0.95 | share of shuffles with lower average F: 1.000, with smaller gain from length: 0.304
+   49 industries, shuffled months: mean F 0.12 0.18 0.25 | real 0.18 0.10 0.20 | share of shuffles with lower average F: 0.380, with smaller gain from length: 0.192
+   100 size/value, shuffled months: mean F 0.19 0.31 0.41 | real 0.36 0.57 0.59 | share of shuffles with lower average F: 0.990, with smaller gain from length: 0.500
+
+SECONDARY 2: HEDGED AGAINST THE MARKET
+
+25 size/value: N=25, months=1204, judged on 724, estimated S=0.79
+   window            5      10      20      40
+   realized F     0.62    0.87    0.88    0.83
+   predicted F    0.19    0.31    0.43    0.54
+   level gap  +0.43  band [-0.22, +0.22]  p=0.0020
+   length gap -0.14  band [-0.32, +0.36]  p=0.2817
+   'learning is free' gap +0.01, rejected below -0.22: not rejected
+
+49 industries: N=40, months=1204, judged on 724, estimated S=0.45
+   window           10      20      40
+   realized F     0.14    0.07    0.16
+   predicted F    0.08    0.13    0.18
+   level gap  -0.00  band [-0.22, +0.23]  p=0.9530
+   length gap -0.08  band [-0.29, +0.34]  p=0.5574
+   'learning is free' gap -0.33, rejected below -0.32: REJECTED
+
+100 size/value: N=70, months=1204, judged on 724, estimated S=0.70
+   window           10      20      40
+   realized F     0.32    0.57    0.49
+   predicted F    0.11    0.21    0.31
+   level gap  +0.25  band [-0.21, +0.25]  p=0.0100
+   length gap -0.02  band [-0.38, +0.36]  p=0.8671
+   'learning is free' gap -0.24, rejected below -0.27: not rejected
+
+SECONDARY 1: FROM JULY 1963
+   25 size/value: 25 of 25 portfolios have complete data from 196307 to 202610
+   49 industries: 47 of 49 portfolios have complete data from 196307 to 202610
+   100 size/value: 95 of 100 portfolios have complete data from 196307 to 202610
+
+25 size/value: N=25, months=760, judged on 520, estimated S=1.23
+   window            5      10      20
+   realized F     0.87    1.16    1.11
+   predicted F    0.44    0.67    0.86
+   level gap  +0.39  band [-0.25, +0.25]  p=0.0020
+   length gap -0.18  band [-0.38, +0.40]  p=0.1918
+   'learning is free' gap -0.18, rejected below -0.23: not rejected
+
+49 industries: N=47, months=760, judged on 520, estimated S=0.63
+   window           10      20
+   realized F     0.38    0.21
+   predicted F    0.14    0.21
+   level gap  +0.12  band [-0.31, +0.30]  p=0.2537
+   length gap -0.24  band [-0.32, +0.31]  p=0.0759
+   'learning is free' gap -0.34, rejected below -0.34: not rejected
+
+100 size/value: N=95, months=760, judged on 520, estimated S=1.54
+   window           10      20
+   realized F     0.70    1.04
+   predicted F    0.30    0.69
+   level gap  +0.37  band [-0.28, +0.27]  p=0.0020
+   length gap -0.05  band [-0.39, +0.40]  p=0.6913
+   'learning is free' gap -0.68, rejected below -0.33: REJECTED

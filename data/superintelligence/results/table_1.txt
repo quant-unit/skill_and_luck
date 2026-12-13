@@ -1,0 +1,7 @@
+Case    Premium %   Within %   Between %   Total %   Growth gap bp   Loss bp   Match bp
+A          2.2500     6.0000     0.0000     6.0000    18.0000    36.0000     0.0000
+Agree      2.2500     0.0000     0.0000     0.0000     0.0000    18.0000     0.0000
+B          2.2500     0.0000     6.0000     6.0000    18.0000     0.0000    36.0000
+C          1.2500     0.0000     6.0000     6.0000    18.0000    22.2222    36.0000
+Assignment losses in bp: swapped 72, random 36.
+Passed the examples and 500 generated markets.

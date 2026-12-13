@@ -88,4 +88,4 @@ The five papers below were checked in the local GOP collection. The links identi
 
 ### Which claims belong to the draft?
 
-The three-term decision loss, common-error comparison, outsider growth calculation, portfolio matching test, and numerical examples follow from the stated assumptions. They are model results, not estimates of investor behavior or live AI performance. The source checks do not establish priority. Run `python3 methods_paper/check_superintelligence.py` from the repository root with NumPy to reproduce the four columns of Table 1 and check the identities.
+The three-term decision loss, common-error comparison, outsider growth calculation, portfolio matching test, and numerical examples follow from the stated assumptions. They are model results, not estimates of investor behavior or live AI performance. The source checks do not establish priority. Run `python3 code/superintelligence/check_superintelligence.py` from the repository root with NumPy to reproduce the four columns of Table 1 and check the identities.
