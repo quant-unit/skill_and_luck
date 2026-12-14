@@ -26,6 +26,9 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/test_learning_cost.py` | Test of prediction 1 in Appendix C, planned in `prereg_learning_cost.md` | yes |
 | gop | `code/gop/explore_learning_cost.py` | Why that test failed, explored afterwards (Appendix C.7) | yes |
 | gop | `code/gop/explore_premium_lifespan.py` | Feasibility of measuring how long premia live | no |
+| gop | `code/gop/premium_lifespan.py` | How long premia live: formula, estimator, U.S. data (exploratory, not in the paper) | with `--us` |
+| gop | `code/gop/explore_lifespan_design.py` | Which design for that test has enough power | yes |
+| gop | `code/gop/test_premium_lifespan.py` | Test of the same question on three other regions, planned in `prereg_premium_lifespan.md`, not run yet | yes, three files not downloaded yet |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
 

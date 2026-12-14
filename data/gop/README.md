@@ -39,4 +39,8 @@ without costs that still had code came out identical.
 | `learning_cost.txt` | Output of `code/gop/test_learning_cost.py`, run once on the files above |
 | `learning_cost_exploratory.txt` | Why the 25 portfolios beat the formula, explored afterwards |
 | `premium_lifespan_feasibility.txt` | Can the life span of premia be measured? Simulated data |
+| `premium_lifespan.txt` | How long premia live: simulated data and U.S. portfolios, exploratory |
+| `premium_lifespan_design.txt` | Which design for a test on other regions has enough power |
+| `premium_lifespan_selftest.txt` | Self-test of the planned test on three other regions, simulated data |
 | `learning_cost_frozen.sha256` | Checksums of the test plan and the code, taken before the download |
+| `premium_lifespan_frozen.sha256` | Checksums of that plan and its code, taken before the download |

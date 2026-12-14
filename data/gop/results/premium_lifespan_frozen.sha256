@@ -1,0 +1,5 @@
+# Plan and code as frozen on 2026-12-14T00:59:46Z, before the download
+27a1d3842aac51cec6465120ed325ce577d07b6b6981000c4872cc238a6080e2  code/gop/prereg_premium_lifespan.md
+addc9979b984245faa78164ae1e108b3a979a3833f8e5f3dd9e34ceb1dbff3a7  code/gop/test_premium_lifespan.py
+5e67f1256d3cc98478eb292fcff44d847eddcfa105e0dbdf1824bb147e35e574  code/gop/premium_lifespan.py
+bcb2c9ce10f653999724d699a037f5bebdf1f1793d2d80aa3d264765b0a3fe04  code/gop/test_learning_cost.py

@@ -8,8 +8,9 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 
 ## What is still open
 
-1. **The learning-cost formula fails on real data** (entry 8). A version with changing volatilities,
-   correlations and premia is missing.
+1. **The learning-cost formula fails on real data** (entry 8). A version with changing premia exists
+   (entry 11), but it does not forecast one half of the data from the other any better. Changing
+   covariances are handled only roughly.
 2. **The levered industry row of Table B.2** does not reproduce its first printed numbers (entry 7).
    The cause is unknown because the original code is lost.
 3. **No equilibrium in which many investors buy imperfect signals and reveal them by trading.**
@@ -183,3 +184,78 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
   the surplus in entry 8. By Proposition C.5, full competition erases the trace in returns, so a
   curve at zero would not prove that nothing is hidden.
 - **Not done:** no literature search on this estimator, no real data.
+
+## 11. How long do premia live? Formula, estimator, U.S. data (2026-12-13 and 14)
+
+- **Question:** Did the formula fail in entry 8 because premia change? And how long do they last?
+- **Repeat:** `python3 code/gop/premium_lifespan.py --us` (about seven minutes).
+- **Output:** `premium_lifespan.txt`. Sections A and B use simulated data, C to E the U.S. files, F
+  simulated data.
+- **The curve:** gamma(L) is the squared Sharpe ratio still alive after L months. It equals the average
+  return of holding portfolios in proportion to their returns L months ago, weighted with the
+  inverse of a recent covariance matrix. Permanent premia give a flat line.
+- **The formula:** with a window of T years, F^2 = E(N,M) A^2 / (v N/T + G). A is the average of the
+  curve over the window, G its average over all pairs of months in the window, v corrects for old
+  covariances. A flat curve and v = 1 give back the formula of entry 8. We set v = 1 and did not
+  measure it.
+- **Simulated data:** The formula is within 0.07 of the simulated Sharpe ratios (drifting premia,
+  constant covariances). The estimator is right on average when covariances are constant. With
+  slow swings in volatility it reads about a quarter too low against an investor who knows them.
+  Its reported standard errors are too small for long-lived premia (0.35 reported, 0.57 true).
+- **U.S. data, EXPLORATORY** (the same returns as in entry 8):
+
+| Lags in months | 2-12 | 13-60 | 61-120 | 121-240 | 241-480 |
+|---|---|---|---|---|---|
+| 25 size/value | 4.5 | 2.1 | 2.3 | 2.1 | 2.2 |
+| Same, without the smallest fifth | 2.4 | 0.9 | 1.0 | 0.5 | 1.3 |
+| 49 industries | 10.7 | 0.3 | -0.5 | 0.1 | 0.6 |
+
+  - **Size and value:** a burst in the first year, then a flat line out to 40 years. If all premia had a
+    single half-life of 20 years or less, so flat a line would appear in at most 2% of simulated
+    worlds. With 40 years it is 2 to 5%. A mix of permanent and fading premia is not ruled out.
+  - **Industries:** a strong burst in the first year (momentum), then nothing we can see.
+  - **What this says about entry 8:** For size and value, slowly fading premia are *not* a good
+    explanation. With recent covariances the squared Sharpe ratio is 2.1, with one covariance matrix
+    for the whole century 0.8. The covariances change, and the old formula misses that.
+- **The new formula does not forecast better.** It looks good when the curve comes from the same
+  months, but that is partly circular: A is itself an average return. With the curve from the
+  other half of the months, the average miss is 0.26. The old formula, given the same half, misses by
+  0.21. We keep the curve and do not claim that the new formula repairs the old one.
+- **Wrong turn:** The first version of the estimator was twelve times too large (annualized twice)
+  and took a lagged month out of an uncentred covariance, which biased it. Both showed up on
+  simulated data and were fixed before any U.S. return was used.
+- **Literature** (about ten searches; not exhaustive):
+  - *Alti, Johnson and Titman*, "The Performance of Characteristic-Sorted Portfolios" (April 2025 version,
+    model and estimates read, https://faculty.mccombs.utexas.edu/aydogan.alti/Research/AJT.pdf).
+    Closest. They estimate a half-life by maximum likelihood, one portfolio at a time, with quarterly
+    U.S. returns 1963-2021. Value, investment and profitability fit both constant and drifting premia.
+    Size has a half-life of 1.2 years. They do not combine portfolios and give no learning formula
+    in the parts we read.
+  - *Chernov, Kelly, Malamud and Schwab*, "The Hidden Sharpe Ratio" (NBER w35988, 2026, abstract and code
+    description only; the paper refused access). They estimate the highest Sharpe ratio without building
+    the portfolio: 7.4 for U.S. stocks, 5.0 without micro-caps. "Hidden" means hidden by regularization.
+    The abstract does not mention premia that change. Read in full before we use the word "hidden" again.
+  - Multiplying returns with lagged returns is old (momentum and factor momentum). New, as far as we
+    found, is reading the whole curve as a surviving squared Sharpe ratio of all portfolios together.
+- **Not checked:** premia that return every January, trading costs, v.
+
+## 12. Planning a test on three other regions (2026-12-14)
+
+- **Question:** The flat curve in entry 11 was found while exploring. Does it hold in Europe, Japan and
+  Asia Pacific without Japan? Can 36 years of data tell us?
+- **Repeat:** `python3 code/gop/explore_lifespan_design.py` (five minutes) and
+  `python3 code/gop/test_premium_lifespan.py --selftest` (about half an hour).
+- **Output:** `premium_lifespan_design.txt`, `premium_lifespan_selftest.txt`.
+- **First design, dropped:** It compared late minus early values and wanted to reject half-lives of both
+  5 and 10 years. With permanent premia as large as in the U.S. it would have said "lasts" in only 32%
+  of invented data sets. Section F of `premium_lifespan.txt` had looked better (86 to 100%) because it
+  treats the regions as independent and the height of the curve as known.
+- **Six broad portfolios instead of 25:** no gain. Less noise, but also a smaller signal (1.2 instead of
+  2.1 in the U.S.).
+- **Chosen design:** 25 portfolios, late value alone, five years as the decisive half-life.
+  Self-test: if premia are permanent it says "lasts" in 78% of invented data sets at U.S. size (S^2 = 2),
+  in 16% at half that size. If the half-life is 5 years it says so in 1 to 4%. "Fades" is less safe:
+  8 to 13% wrong when premia are permanent. Against ten years the design finds a difference only
+  53% of the time, so that is a secondary check.
+- **Status:** plan and code frozen before the download, checksums in `premium_lifespan_frozen.sha256`.
+  The three files (about 100 KB each) are not downloaded.

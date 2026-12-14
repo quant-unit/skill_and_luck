@@ -1,0 +1,98 @@
+A. FORMULA AGAINST SIMULATION (N=25, 150 worlds, monthly, covariance estimated)
+   S=1, half-life  5: simulated 0.22 0.26 0.23 0.15 | formula 0.22 0.27 0.24 0.18 | old formula with the same S 0.30 0.47 0.63 0.76
+   S=2, half-life  5: simulated 0.74 0.83 0.72 0.51 | formula 0.74 0.84 0.71 0.52 | old formula with the same S 0.99 1.39 1.65 1.81
+   S=2, half-life 20: simulated 0.91 1.20 1.27 1.15 | formula 0.92 1.21 1.29 1.16 | old formula with the same S 0.99 1.39 1.65 1.81
+   S=2, half-life 50: simulated 0.91 1.24 1.43 1.44 | formula 0.96 1.31 1.49 1.50 | old formula with the same S 0.99 1.39 1.65 1.81
+B. ESTIMATOR AGAINST THE TRUTH (N=25, 1,204 months, 150 worlds; mean, s.d., average s.e.)
+   S=0, half-life 5, volatility swings 0.0:
+      lags   1-  1: +0.26 (true 0.00), s.d. 1.96, reported s.e. 2.03
+      lags   2- 12: -0.03 (true 0.00), s.d. 0.62, reported s.e. 0.60
+      lags  13- 60: +0.02 (true 0.00), s.d. 0.32, reported s.e. 0.29
+      lags  61-120: -0.00 (true 0.00), s.d. 0.26, reported s.e. 0.26
+      lags 121-240: -0.01 (true 0.00), s.d. 0.22, reported s.e. 0.20
+      lags 241-480: -0.00 (true 0.00), s.d. 0.14, reported s.e. 0.16
+   S=2, half-life 5, volatility swings 0.0:
+      lags   1-  1: +3.61 (true 3.95), s.d. 1.91, reported s.e. 2.07
+      lags   2- 12: +3.56 (true 3.69), s.d. 0.78, reported s.e. 0.74
+      lags  13- 60: +2.54 (true 2.66), s.d. 0.55, reported s.e. 0.43
+      lags  61-120: +1.47 (true 1.43), s.d. 0.49, reported s.e. 0.38
+      lags 121-240: +0.61 (true 0.54), s.d. 0.39, reported s.e. 0.32
+      lags 241-480: +0.07 (true 0.08), s.d. 0.43, reported s.e. 0.28
+   S=2, half-life 1e+06, volatility swings 0.0:
+      lags   1-  1: +4.10 (true 4.00), s.d. 2.00, reported s.e. 2.08
+      lags   2- 12: +3.98 (true 4.00), s.d. 0.80, reported s.e. 0.75
+      lags  13- 60: +4.07 (true 4.00), s.d. 0.55, reported s.e. 0.44
+      lags  61-120: +4.04 (true 4.00), s.d. 0.53, reported s.e. 0.39
+      lags 121-240: +4.04 (true 4.00), s.d. 0.53, reported s.e. 0.34
+      lags 241-480: +4.05 (true 4.00), s.d. 0.57, reported s.e. 0.35
+   S=0, half-life 5, volatility swings 0.4:
+      lags   1-  1: +0.17 (true 0.00), s.d. 2.66, reported s.e. 2.64
+      lags   2- 12: -0.08 (true 0.00), s.d. 0.81, reported s.e. 0.74
+      lags  13- 60: -0.02 (true 0.00), s.d. 0.34, reported s.e. 0.31
+      lags  61-120: +0.01 (true 0.00), s.d. 0.25, reported s.e. 0.26
+      lags 121-240: +0.02 (true 0.00), s.d. 0.24, reported s.e. 0.23
+      lags 241-480: -0.00 (true 0.00), s.d. 0.19, reported s.e. 0.20
+   S=2, half-life 5, volatility swings 0.4:
+      lags   1-  1: +5.46 (true 7.50), s.d. 2.93, reported s.e. 2.65
+      lags   2- 12: +5.07 (true 7.00), s.d. 1.12, reported s.e. 0.92
+      lags  13- 60: +3.71 (true 5.04), s.d. 0.69, reported s.e. 0.51
+      lags  61-120: +2.08 (true 2.72), s.d. 0.61, reported s.e. 0.43
+      lags 121-240: +0.78 (true 1.02), s.d. 0.57, reported s.e. 0.42
+      lags 241-480: +0.14 (true 0.16), s.d. 0.56, reported s.e. 0.38
+   25 size/value: 25 of 25 portfolios have complete data from 192607 to 202610
+   49 industries: 40 of 49 portfolios have complete data from 192607 to 202610
+   100 size/value: 70 of 100 portfolios have complete data from 192607 to 202610
+C. U.S. PORTFOLIOS, EXPLORATORY (these returns were already used in entry 8 of LOG.md)
+   25 size/value, covariance from 120 months: 1-1: -2.94 (6.31) | 2-12: +4.51 (1.00) | 13-60: +2.10 (0.43) | 61-120: +2.33 (0.59) | 121-240: +2.09 (0.54) | 241-480: +2.18 (0.36)
+   25 size/value, covariance from 240 months: 1-1: +1.92 (5.63) | 2-12: +4.95 (1.15) | 13-60: +1.93 (0.45) | 61-120: +2.13 (0.49) | 121-240: +1.71 (0.39) | 241-480: +1.85 (0.28)
+   25 size/value without the smallest fifth, covariance from 120 months: 1-1: +0.34 (2.96) | 2-12: +2.39 (0.82) | 13-60: +0.93 (0.36) | 61-120: +0.99 (0.34) | 121-240: +0.52 (0.35) | 241-480: +1.31 (0.25)
+   25 size/value without the smallest fifth, covariance from 240 months: 1-1: +4.30 (2.78) | 2-12: +2.95 (0.96) | 13-60: +0.78 (0.34) | 61-120: +0.99 (0.28) | 121-240: +0.58 (0.23) | 241-480: +1.22 (0.22)
+   49 industries, covariance from 120 months: 1-1: +1.86 (4.53) | 2-12: +10.66 (1.90) | 13-60: +0.33 (0.69) | 61-120: -0.51 (0.41) | 121-240: +0.12 (0.48) | 241-480: +0.56 (0.38)
+   49 industries, covariance from 240 months: 1-1: +8.84 (4.37) | 2-12: +9.34 (1.79) | 13-60: +0.57 (0.77) | 61-120: -0.65 (0.38) | 121-240: +0.09 (0.27) | 241-480: +0.35 (0.26)
+   100 size/value, covariance from 120 months: 1-1: -32.03 (11.76) | 2-12: +8.73 (2.72) | 13-60: +1.14 (1.00) | 61-120: +2.84 (0.91) | 121-240: +1.08 (0.69) | 241-480: +1.08 (0.61)
+   100 size/value, covariance from 240 months: 1-1: -15.36 (10.77) | 2-12: +7.25 (1.98) | 13-60: +1.80 (0.67) | 61-120: +1.81 (0.55) | 121-240: +1.05 (0.43) | 241-480: +1.61 (0.45)
+   market alone, covariance from 120 months: 1-1: +0.79 (0.36) | 2-12: +0.38 (0.14) | 13-60: +0.28 (0.10) | 61-120: +0.33 (0.08) | 121-240: +0.24 (0.09) | 241-480: +0.22 (0.07)
+   market alone, covariance from 240 months: 1-1: +0.89 (0.39) | 2-12: +0.26 (0.11) | 13-60: +0.22 (0.09) | 61-120: +0.26 (0.07) | 121-240: +0.19 (0.07) | 241-480: +0.23 (0.07)
+   25 size/value, months up to 602: 1-1: -5.01 (3.91) | 2-12: +2.78 (1.20) | 13-60: +1.41 (0.51) | 61-120: +1.38 (0.52) | 121-240: +1.98 (0.97) | 241-480: +1.11 (0.73)
+   25 size/value, later months: 1-1: -1.29 (10.91) | 2-12: +5.90 (1.44) | 13-60: +2.65 (0.62) | 61-120: +3.09 (0.94) | 121-240: +2.15 (0.64) | 241-480: +2.40 (0.39)
+D. WHICH LIFESPANS DOES THE FLAT LINE RULE OUT? (simulated, 200 worlds)
+   25 size/value: observed +2.10 at lags 13-60 and +2.18 at lags 241-480 (volatility swings 0.0)
+      half-life         5 years: simulated 2.10 -> 0.07; share of worlds that fall as little as observed 0.000
+      half-life        10 years: simulated 2.06 -> 0.36; share of worlds that fall as little as observed 0.000
+      half-life        20 years: simulated 2.15 -> 0.80; share of worlds that fall as little as observed 0.005
+      half-life        40 years: simulated 2.06 -> 1.32; share of worlds that fall as little as observed 0.045
+      half-life     1e+06 years: simulated 2.12 -> 2.10; share of worlds that fall as little as observed 0.435
+   25 size/value: observed +2.10 at lags 13-60 and +2.18 at lags 241-480 (volatility swings 0.4)
+      half-life         5 years: simulated 2.20 -> 0.08; share of worlds that fall as little as observed 0.000
+      half-life        10 years: simulated 2.13 -> 0.36; share of worlds that fall as little as observed 0.000
+      half-life        20 years: simulated 2.18 -> 0.80; share of worlds that fall as little as observed 0.005
+      half-life        40 years: simulated 2.11 -> 1.36; share of worlds that fall as little as observed 0.050
+      half-life     1e+06 years: simulated 2.21 -> 2.19; share of worlds that fall as little as observed 0.430
+   25 size/value without the smallest fifth: observed +0.93 at lags 13-60 and +1.31 at lags 241-480 (volatility swings 0.0)
+      half-life         5 years: simulated 0.96 -> 0.01; share of worlds that fall as little as observed 0.000
+      half-life        10 years: simulated 0.96 -> 0.14; share of worlds that fall as little as observed 0.000
+      half-life        20 years: simulated 0.92 -> 0.39; share of worlds that fall as little as observed 0.005
+      half-life        40 years: simulated 0.92 -> 0.59; share of worlds that fall as little as observed 0.015
+      half-life     1e+06 years: simulated 0.93 -> 0.92; share of worlds that fall as little as observed 0.120
+   25 size/value without the smallest fifth: observed +0.93 at lags 13-60 and +1.31 at lags 241-480 (volatility swings 0.4)
+      half-life         5 years: simulated 0.98 -> 0.03; share of worlds that fall as little as observed 0.005
+      half-life        10 years: simulated 0.99 -> 0.15; share of worlds that fall as little as observed 0.000
+      half-life        20 years: simulated 0.94 -> 0.40; share of worlds that fall as little as observed 0.020
+      half-life        40 years: simulated 0.93 -> 0.58; share of worlds that fall as little as observed 0.030
+      half-life     1e+06 years: simulated 0.98 -> 0.97; share of worlds that fall as little as observed 0.180
+E. OLD AND NEW FORMULA AGAINST THE U.S. DATA (windows of 5, 10, 20, 40 years)
+   'same months': the curve and the returns come from the same months, so this is partly circular.
+   'other half': the curve comes from the other half of the judged months.
+   25 size/value: realized +0.79 +0.91 +0.84 +0.94 | old formula +0.25 +0.40 +0.54 +0.66 | new, same months +0.88 +1.05 +1.06 +1.16
+      first half realized +0.76 +0.78 +0.67 +0.75 | from the other half: old +0.54 +0.80 +1.01 +1.16, new +1.02 +1.27 +1.36 +1.30 | average miss: old 0.25, new 0.49
+      second half realized +0.82 +1.02 +0.99 +1.12 | from the other half: old +0.45 +0.68 +0.87 +1.02, new +0.72 +0.79 +0.70 +0.99 | average miss: old 0.23, new 0.19
+   25 size/value without the smallest fifth: realized +0.33 +0.41 +0.32 +0.56 | old formula +0.19 +0.28 +0.39 +0.49 | new, same months +0.37 +0.47 +0.40 +0.75
+      first half realized +0.50 +0.53 +0.41 +0.62 | from the other half: old +0.25 +0.37 +0.50 +0.61, new +0.23 +0.39 +0.36 +0.72 | average miss: old 0.13, new 0.14
+      second half realized +0.17 +0.31 +0.26 +0.51 | from the other half: old +0.31 +0.45 +0.59 +0.71, new +0.50 +0.55 +0.44 +0.78 | average miss: old 0.20, new 0.26
+   49 industries: realized +0.33 +0.18 -0.03 +0.14 | old formula +0.06 +0.12 +0.19 +0.27 | new, same months +0.44 +0.19 -0.03 +0.18
+      first half realized +0.29 +0.10 +0.07 -0.08 | from the other half: old +0.08 +0.16 +0.24 +0.33, new +0.48 +0.24 -0.15 +0.43 | average miss: old 0.21, new 0.27
+      second half realized +0.36 +0.26 -0.11 +0.36 | from the other half: old +0.02 +0.05 +0.08 +0.11, new +0.39 +0.13 +0.09 -0.09 | average miss: old 0.24, new 0.20
+   average miss over all six rows: old 0.21, new 0.26
+F. POWER OF A NEW TEST ON UNTOUCHED REGIONS (436 months, S^2 = 2.1 at lags 13-60, level 5%)
+   1 region(s): premia alive at lags 13-60 found in 94%; permanent premia told apart at lags 121-240 from nothing in 98%, half-life 5 in 63%, half-life 10 in 36%
+   3 region(s): premia alive at lags 13-60 found in 100%; permanent premia told apart at lags 121-240 from nothing in 100%, half-life 5 in 100%, half-life 10 in 86%

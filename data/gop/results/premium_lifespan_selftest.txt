@@ -1,0 +1,11 @@
+SELF-TEST ON INVENTED DATA (no real returns)
+   fast code equals slow code, and repackaging the portfolios changes nothing: OK
+   share of 120 invented data sets with each verdict: NOT ALIVE | UNDECIDED | FADES | LASTS
+   S^2=0, half-life 5: 95% | 2% | 3% | 0%
+   S^2=1, half-life 5: 58% | 18% | 22% | 1%
+   S^2=2, half-life 5: 28% | 21% | 47% | 4%
+   S^2=3, half-life 5: 7% | 22% | 67% | 4%
+   S^2=2, half-life 10: 18% | 19% | 52% | 11%
+   S^2=1, half-life inf: 46% | 25% | 13% | 16%
+   S^2=2, half-life inf: 4% | 11% | 8% | 78%
+   S^2=3, half-life inf: 0% | 2% | 8% | 91%
