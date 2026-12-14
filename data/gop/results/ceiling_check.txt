@@ -1,0 +1,8 @@
+known covariances, S=7.4, N=5000, T=63: median 95% ceiling on S = 7.68
+known covariances, S=5.0, N=5000, T=63: median 95% ceiling on S = 5.32
+known covariances, S=2.0, N=3000, T=63: median 95% ceiling on S = 2.50
+known covariances, S=0.0, N=3000, T=63: median 95% ceiling on S = 1.47
+known covariances, S=0.5, N=3000, T=100: median 95% ceiling on S = 1.35
+half-life 5: share of S^2 in 20-year mean 0.48, in 63-year mean 0.20
+half-life 10: share of S^2 in 20-year mean 0.66, in 63-year mean 0.35
+half-life 20: share of S^2 in 20-year mean 0.80, in 63-year mean 0.54

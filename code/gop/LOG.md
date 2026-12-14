@@ -18,6 +18,8 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
    Propositions C.8 and C.9 treat the two halves separately.
 4. **Not read:** Didisheim et al. (NBER w33012, access refused), so not cited. Wang (1993) and
    Fleming, Kirby and Ostdiek (2001) were cited from their abstracts only.
+   MacKinlay (1995) is cited only for what Chernov et al. (2026) say about it. The proofs of Chernov et al.
+   were not checked (entry 16).
 5. **The flat U.S. curve was not confirmed abroad** (entry 13). Outside the U.S. the last 1 to 5 years say
    little about future premia, but the returns of 5 to 20 years ago do. We do not know why.
 6. **Not tested:** predictions 2 to 4 in Appendix C.6. All Sharpe ratios in entry 8 are before costs.
@@ -369,3 +371,47 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 - **In the paper since the same day:** Appendix C.7 has the new formula, Table C.4 with this test, and the
   warning about flat lines. C.8 now says that a formula with changing risk *and* premia is missing. Open
   question 7 in the main text has one sentence on it.
+
+## 16. Is hidden growth already in "The Hidden Sharpe Ratio"? (2026-12-14)
+
+- **Question:** Does the paper of Chernov, Kelly, Malamud and Schwab (NBER w35988, version of October 28, 2026)
+  already contain our argument about hidden growth?
+- **Read:** main text in full (pages 1-43) and the simulation design (pages 187-191). The proofs in the
+  appendices were searched for key terms, not checked. The file is in `literature/superintelligence/`, not in
+  `literature/gop/`. Also "Limits To (Machine) Learning" by Chen, Kelly and Malamud (arXiv 2512.12735v1, which
+  Appendix B already cites): Section 4.2 and the conclusion read directly, the rest only in part.
+- **Answer: no, but one of our conclusions is partly theirs.**
+
+| Claim | Theirs | Ours |
+|---|---|---|
+| What "hidden" means | hidden from regularized estimators, in low-variance directions, with finite data | hidden from everyone who sees only prices, even with infinite data |
+| Premia | constant within a window | drifting |
+| Competition, equilibrium, value of information | not treated | Props. C.5 to C.9 |
+| Unit | Sharpe ratio | log growth |
+| Data give a floor, a ceiling needs an assumption | yes (pp. 8, 22), and they credit the idea to MacKinlay (1995) | yes (Prop. C.3, C.8) |
+| Learners fall short even with more data | yes, at a fixed ratio of portfolios to months (Prop. 4) | yes, at fixed S^2 T/N (Appendix B) |
+
+- **What their method can see:** only premia that leave a trace in returns. In the limit of full competition
+  (Prop. C.5, part 3) returns have the same law with and without hidden growth, so their estimate, like any
+  other, would be the same in both cases. Their 7.4 is therefore neither evidence for our hidden growth nor
+  against it. It is also before trading costs; without micro-caps it is 5.0.
+- **A weak spot in our own text:** C.2 and C.8 say that a ceiling is an assumption about breadth. That is
+  incomplete. The proposition takes covariances as known and premia as constant. Under these conditions, and
+  with the number of sources given, a ceiling is quite tight (`check_ceiling.py`, no data, `ceiling_check.txt`):
+  5,000 sources, 63 years and a true Sharpe ratio of 7.4 give a median 95% ceiling of 7.7. For a true value of 0
+  with 3,000 sources it is 1.5. So there are three separate reasons why data give no ceiling: unknown breadth
+  (ours), unknown covariances when portfolios outnumber months (theirs), and premia that competition has
+  removed from prices (ours). The text should name all three.
+- **Excess volatility from learning:** Chen, Kelly and Malamud (Prop. 7) show that prices move more than
+  dividends justify when agents learn a constant coefficient from many signals. Our Prop. C.7 has volatility
+  rising with learning about a drifting one. Cite them there; we claim no novelty for it.
+- **A thought, not a result:** their rolling 20-year estimates (7 to 11) lie above the full-sample one (7.4).
+  Drifting premia would do that: with a half-life of 10 years, the 20-year mean keeps 66% of S^2 and the 63-year
+  mean 35%. But premia that fell over time, or the different ratio of portfolios to months, would do it too.
+- **Do not use:** our old formula gives 3.1 to 3.7 for S = 7.4, 5,000 sources and windows of 20 to 30 years, close
+  to the 3.7 they quote from Didisheim et al. We did not check that paper's window, and the old formula has
+  failed twice on real data.
+- **In the paper since the same day:** "Status of the results" says how their "hidden" differs from ours. C.2 names
+  the three reasons, cites Chernov et al. and MacKinlay, and gives the simulated ceilings. Prop. C.3 no longer
+  says that there is no bound from above, but that such a bound depends on the number of sources; C.4 and C.8
+  follow. C.5 cites Chen et al. for volatility from learning.

@@ -3,7 +3,8 @@
 % Input by main.tex; continues Appendix B. All numbers are reproduced by
 % code/gop/check_gop_unbeatable.py, except Section C.7: code/gop/test_learning_cost.py,
 % explore_learning_cost.py, premium_lifespan.py, test_premium_lifespan.py, changing_covariances.py,
-% test_changing_covariances.py, explore_changing_covariances_failure.py. See code/gop/LOG.md.
+% test_changing_covariances.py, explore_changing_covariances_failure.py, and the ceilings in
+% Section C.2: check_ceiling.py. See code/gop/LOG.md.
 % ==============================================================================
 \clearpage
 \section{Unbeatable Is Not Optimal}\label{app:unbeatable}
@@ -25,7 +26,7 @@ An optimal portfolio is unbeatable, and an unbeatable one stays unrefuted with p
 One example conveys the size of the second gap. Suppose 3,000 independent sources of risk carry small premia with a half-life of five years, and that the best use of past prices earns 1\% a year more than the market. Then the true GOP has a Sharpe ratio of 2.0 relative to the market, and 99.5\% of its extra growth is invisible in prices. If investors compete the last 1\% away, the market becomes unbeatable, and the hidden part does not shrink at all. It shrinks only when people who know more than prices trade on it.
 
 \medskip
-\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits from prices that look unpredictable to the market maker. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. What we add is the unit, log growth, and three results that we have not found elsewhere: a formula for hidden growth (\Cref{prop:un_hidden}), its invariance to competition on public information (\Cref{prop:un_crowd,prop:un_invariance}), and the condition under which nobody pays to find it (\Cref{prop:un_cost}). Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
+\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits from prices that look unpredictable to the market maker. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. \citet{ChernovKellyMalamudSchwab2026} also speak of a hidden Sharpe ratio, but mean something else. They estimate that the best combination of U.S.\ stock portfolios has a Sharpe ratio of 7.4 before trading costs, and that standard methods miss much of it. Their premia are constant within each estimation window, and the hidden part is hidden by the limits of finite samples. Our premia drift, and the hidden part is out of reach for anyone who sees only prices, however long the sample. Their method detects premia that leave a trace in returns. Since competition can erase that trace (\Cref{prop:un_crowd}), their estimate neither supports nor contradicts ours. That data give a floor but no ceiling is their point as well (\Cref{sec:un_floor}). What we add is the unit, log growth, and three results that we have not found elsewhere: a formula for hidden growth (\Cref{prop:un_hidden}), its invariance to competition on public information (\Cref{prop:un_crowd,prop:un_invariance}), and the condition under which nobody pays to find it (\Cref{prop:un_cost}). Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
 
 % ------------------------------------------------------------------------------
 \subsection{Evidence Is Growth}\label{sec:un_evidence}
@@ -136,10 +137,10 @@ This settles how to read \Cref{tab:id_empirical}. The ratio $V/V^\pi$ that refut
 % ------------------------------------------------------------------------------
 \subsection{A Floor but No Ceiling}\label{sec:un_floor}
 
-How rich is the GOP? Data answer this question from one side only.
+How rich is the GOP? Without further assumptions, data answer this question from one side only.
 
 \begin{proposition}[Floor and ceiling]\label{prop:un_floor}
-The wealth of the GOP can be bounded from below but not from above.
+The wealth of the GOP can be bounded from below in any market. A bound from above depends on the number of sources.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item \emph{Floor.} In any market with a GOP, and for any strategy $V \ge 0$ with $V_0 = 1$ fixed in advance, $V^*_t > \alpha V_t$ holds at all dates $t$ simultaneously with probability at least $1-\alpha$.
   \item \emph{No ceiling.} In the market \eqref{eq:id_market} with $N \ge 2$, let $U$ be an upper confidence bound for the GOP premium: $\Prob_\theta(U \ge \frac{1}{2}|\theta|^2T) \ge 1-\alpha$ for all $\theta \in \R^N$. Then for every $\theta$ and every $\rho > 0$,
@@ -155,6 +156,13 @@ The wealth of the GOP can be bounded from below but not from above.
 \end{proof}
 
 Take $\rho = \frac{1}{2}$. With probability at least 77\%, every valid 95\% upper bound exceeds the true premium by $\frac{1}{4}\sqrt{N-1}$ nats or more. That is 1.8 nats for 50 sources and 13.7 for 3,000, and it grows without limit in $N$. Of this excess, at most an eighth of a nat can be earned. Any ceiling on the growth of the GOP is therefore an assumption about the number of independent sources of premium, not a finding.
+
+The proposition even makes things easy for a ceiling, because it takes covariances as known and premia as constant. If the number of sources is given as well, a ceiling can be tight. In simulations with 5,000 sources, 63 years and a true Sharpe ratio of 7.4, the median 95\% upper bound is 7.7. With 3,000 sources and no premium at all, it is 1.5. Real markets offer none of this comfort, for three separate reasons:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \emph{Breadth is unknown.} This is part~(2) of \Cref{prop:un_floor}.
+  \item \emph{Covariances are unknown.} With more portfolios than months, very high Sharpe ratios can sit in combinations of portfolios that hardly vary, where a finite sample cannot detect them. \citet{ChernovKellyMalamudSchwab2026} make this point. They obtain an upper bound only by assuming how much such combinations can contribute, and trace the underlying idea, that data need economic discipline to rule out high Sharpe ratios, to \citet{MacKinlay1995}.
+  \item \emph{Competition erases the evidence.} If premia drift and investors trade on past prices, returns can look as if there were no premium. Then even infinite data give no ceiling (\Cref{prop:un_crowd}).
+\end{enumerate}
 
 % ------------------------------------------------------------------------------
 \subsection{The Growth That Prices Hide}\label{sec:un_hidden}
@@ -235,7 +243,7 @@ Investors know their own demand, so they observe $X_t = Y_t + \int_0^t \phi\omeg
 
 Simulations with 400 sources at $\phi\omega = 0$, $1$ and in the limit confirm the growth rates in parts~(1), (2) and~(4). In the limit, annual returns showed no autocorrelation, as part~(3) requires. Four consequences follow.
 
-\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, returns follow the same law whether the hidden growth is zero or 200\% a year. No test on returns, of any size and at any horizon, can tell the two markets apart. \Cref{prop:un_floor} found no ceiling on the growth of the GOP in finite samples. Here there is none even with infinite data.
+\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, returns follow the same law whether the hidden growth is zero or 200\% a year. No test on returns, of any size and at any horizon, can tell the two markets apart. In \Cref{prop:un_floor}, a ceiling on the growth of the GOP required knowing the number of sources. Here there is none even if that number is known and data are infinite.
 
 \emph{Evidence runs out together with profit.} By part~(3), prices accumulate evidence of a premium at exactly the rate that price-based investors still earn. What can no longer be earned can no longer be seen.
 
@@ -281,7 +289,7 @@ where $P$ is the posterior variance of \Cref{prop:un_hidden} and the share $a \i
 With $dm_t = -\kappa m_t\,dt + P\,d\bar W_t$, the excess return $dp_t + D_t\,dt - rp_t\,dt$ equals $\frac{\sigma_D}{r}\bigl[(1-a)m_t\,dt + M\,d\bar W_t\bigr]$. Learners hold $\omega$ times its drift over its variance. Setting their demand equal to the $\eta a\sigma_D m_t/(r(r+\kappa))$ shares that the other investors sell gives the condition on $a$. Its left side rises from zero to infinity and its right side falls in $a$, so the solution is unique. Hidden growth follows from \Cref{prop:un_invariance}.
 \end{proof}
 
-The limit is the textbook efficient market. Nobody can beat it with public information, and its distance from the full-information GOP is the same $h$ as before any learning. We checked this by simulating price levels for one strong source ($S^2 = 0.3$, half-life of five years, $r = 3\%$). As learners' capital grows, volatility doubles and their profits vanish, while the advantage of an investor who knows $\theta$ stays within 1\% of $h$.
+The limit is the textbook efficient market. Nobody can beat it with public information, and its distance from the full-information GOP is the same $h$ as before any learning. We checked this by simulating price levels for one strong source ($S^2 = 0.3$, half-life of five years, $r = 3\%$). As learners' capital grows, volatility doubles and their profits vanish, while the advantage of an investor who knows $\theta$ stays within 1\% of $h$. That learning can make prices move more than cash flows is known. \citet{ChenKellyMalamud2025} derive it for investors who learn constant coefficients from many signals.
 
 \Cref{sec:un_crowd} showed that returns then carry no trace of hidden growth. Other public data can. In this market, cash-flow growth is predictable, and the price reacts to cash-flow news $M$ times as strongly as $D_t/r$ does. In the efficient limit, $h = \frac{1}{2}N(r+\kappa)(M-1)$. The reaction of prices to news can thus measure growth that the same prices hide. The effect is small, however: in the fourth row of \Cref{tab:un_hidden}, $M - 1$ is only 0.8\%.
 
@@ -460,7 +468,7 @@ This also limits what the curve \eqref{eq:un_lifespan} can show. For short-term 
 \emph{If nobody can beat the market, is the market the GOP?} Not necessarily, and prices cannot tell us. For practice:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
   \item \textbf{Report the power of a test next to its result.} A portfolio that loses 1.9\% a year can survive a century.
-  \item \textbf{Report a floor for the GOP, never a ceiling.} A ceiling is an assumption about breadth.
+  \item \textbf{Report a floor for the GOP, and a ceiling only with its assumptions.} These concern the number of sources, the covariances, and the premia that competition has erased from prices (\Cref{sec:un_floor}).
   \item \textbf{Do not infer optimality from efficiency.} That price-based investors earn nothing is what we would observe with no hidden premium and with a large one.
   \item \textbf{Ask an investor who claims an edge for $k$.} What matters is how much they know that prices do not say.
   \item \textbf{Watch the price of outside information.} It decides whether the gap closes. The amount of capital that studies public data does not.
