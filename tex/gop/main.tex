@@ -110,9 +110,15 @@ As \citet{ChristensenM2012} documents in his widely read historical survey, the 
 \paragraph{Scope, Coverage, and Primary-Source Verification.}
 This survey synthesizes the global GOP literature across seven interconnected streams (\Cref{tab:gop_streams} and \Cref{fig:gop_architecture}), reviewing 82 core foundational and modern studies in depth (\Cref{app:inventory}) and placing them within the wider literature of classic foundations, mathematical-finance monographs, and contemporary extensions. Two bibliographical clarifications deserve mention up front. First, for \citet{ChristensenLarsen2007} we compare both the July~2005 preprint and the 2007 published article to document substantive proof revisions between editions (a corrected Lagrange multiplier bound in Theorem~5.1/5.5 and the deletion of an overly strong converse in Lemma~6.3), and \Cref{app:inventory} likewise records the exact edition examined wherever a study was consulted in a working-paper/arXiv$^{\dagger}$ or publisher pre-pagination$^{\ddagger}$ release. Second, we distinguish strictly between \textbf{Morten Mosegaard Christensen} (\citealp{ChristensenPlaten2005,ChristensenLarsen2007,ChristensenM2012}, Danske Bank / University of Southern Denmark) and econometrician \textbf{Timothy M.\ Christensen} (\citealp{ChristensenT2017}, New York University, \textit{Econometrica}), whose nonparametric SDF decomposition connects directly to the long-run GOP pricing kernel. Throughout, we maintain a strict primary-source verification standard: where original texts contain algebraic slips, proof gaps, boundary-inference subtleties, or strong implicit regularity assumptions, we document them explicitly rather than propagating them silently.
 
+% Core studies counted but not named as anchors (the counts are checkable this way):
+%   3: Browne1999, CzichowskySchachermayer2016, Ishijima1999
+%   4: ChristensenPlaten2005, Platen2004RiskMgmt, Platen2004Jumps, Platen2005Role,
+%      Platen2008MinimalPrice, Platen2011Kelly
+%   6: IshijimaTakanoTaniyama2004, LePlaten2006, Platen2004World, PlatenRendek2008,
+%      PlatenRendek2010Sim
 \begin{table}[htbp]
 \centering
-\caption{Organization of the Growth-Optimal Portfolio Literature Across Seven Streams (1956--2026).}
+\caption{Organization of the Growth-Optimal Portfolio Literature Across Seven Streams (1956--2026). The counts add up to the 82 studies of \Cref{app:inventory}. Three anchors, \citet{KaratzasKardaras2021}, \citet{Ruf2013} and \citet{FergussonPlaten2023}, come from the wider literature and are not counted.}
 \label{tab:gop_streams}
 \footnotesize
 \renewcommand{\arraystretch}{1.08}
@@ -120,12 +126,12 @@ This survey synthesizes the global GOP literature across seven interconnected st
 \toprule
 \textbf{Literature Stream} & \textbf{Core Studies} & \textbf{Representative Anchors} & \textbf{Central Question Addressed} \\
 \midrule
-\textbf{1. Historical Survey \& Classic Theory} & 7 & \citet{Kelly1956,Breiman1961,Samuelson1971,Long1990,KornSchal1999,KornSchal2009,ChristensenLarsen2007,ChristensenM2012} & Existence, uniqueness, myopia, supermartingale num{\'e}raire property, and strict-vs.-weak duality. \\[2pt]
+\textbf{1. Historical Survey \& Classic Theory} & 8 & \citet{Kelly1956,Breiman1961,Samuelson1971,Long1990,KornSchal1999,KornSchal2009,ChristensenLarsen2007,ChristensenM2012} & Existence, uniqueness, myopia, supermartingale num{\'e}raire property, and strict-vs.-weak duality. \\[2pt]
 \textbf{2. Semimartingale Viability \& Information} & 7 & \citet{KaratzasKardaras2007,PlatenRunggaldier2005,PlatenRunggaldier2007,Kardaras2012,KardarasRobertson2012,TakaokaSchweizer2014,AcciaioFontanaKardaras2016,KaratzasKardaras2021} & $\text{NA}_1$/$\text{NUPBR}$ equivalence, minimax drift-ambiguous growth, partial-information filtering, and enlargements. \\[2pt]
 \textbf{3. Investment Debates, Frictions \& Learning} & 17 & \citet{Cover1991,GrossmanZhou1993,BrowneWhitt1996,Barberis2000,MacLeanThorpZiemba2010,GerholdMuhleKarbeSchachermayer2013,GarleanuPedersen2013,BussetiRyuBoyd2016,RujeerapaiboonKuhnWiesemann2016,OrabonaPal2016,Peters2019,DoctorWakkerWang2020,WangZhou2020,DaiDongJiaZhou2023} & Normative validity vs.\ expected utility, drawdown/shadow-price duality, robust Kelly, coin betting, and RL. \\[2pt]
 \textbf{4. Benchmark Approach, Bubbles \& Pricing} & 14 & \citet{Platen2002,BuhlmannPlaten2003,Platen2006MF,PlatenHeath2006,Platen2009RealWorld,JarrowProtterShimbo2010,Ruf2013,BiaginiCretarolaPlaten2014,FergussonPlaten2023,Platen2025BenchmarkNeutral} & Valuation and hedging under $\Prob$ without EMMs, incomplete-market bubbles, Law of Minimal Price, and BN measures. \\[2pt]
 \textbf{5. Long-Run SDF \& Return Bounds} & 11 & \citet{BansalLehmann1997,AlvarezJermann2005,HansenScheinkman2009,BackusChernovZin2014,BorovickaHansenScheinkman2016,QinLinetsky2017,ChristensenT2017,Martin2017,MartinWagner2019,ChabiYoLoudis2020,KadanTang2020} & Permanent vs.\ transitory pricing kernels, SDF entropy \& horizon curves, Perron--Frobenius recovery, and SVIX bounds. \\[2pt]
-\textbf{6. Diversification, Empirical GOP, SPT \& ML} & 18 & \citet{Platen2005DivJumps,DeMiguelGarlappiUppal2009,PlatenRendek2012,PlatenRendek2020,ChoueifatyFroidureReynier2013,KaratzasRuf2017,CuchieroSchachermayerWong2019,RufXie2020,KozakNagelSantosh2020,CampbellWong2022,KellyMalamudZhou2024,JensenKellyMalamudPedersen2026} & Naive/hierarchical/Lyapunov/universal GOP proxies, trading-cost erosion, shrunk SDFs, and implementable ML. \\[2pt]
+\textbf{6. Diversification, Empirical GOP, SPT \& ML} & 17 & \citet{Platen2005DivJumps,DeMiguelGarlappiUppal2009,PlatenRendek2012,PlatenRendek2020,ChoueifatyFroidureReynier2013,KaratzasRuf2017,CuchieroSchachermayerWong2019,RufXie2020,KozakNagelSantosh2020,CampbellWong2022,KellyMalamudZhou2024,JensenKellyMalamudPedersen2026} & Naive/hierarchical/Lyapunov/universal GOP proxies, trading-cost erosion, shrunk SDFs, and implementable ML. \\[2pt]
 \textbf{7. Evolutionary Finance \& Selection} & 8 & \citet{BlumeEasley1992,Sandroni2000,BlumeEasley2006,KoganRossWangWesterfield2006,Yan2008,EvstigneevHensSchenkHoppe2008,KoganRossWangWesterfield2017,BottazziDindoGiachini2018} & Exogenous vs.\ endogenous savings selection, curvature-entropy races, price-impact decoupling, and Kelly ESS. \\
 \bottomrule
 \end{tabularx}

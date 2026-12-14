@@ -508,3 +508,43 @@ python3 -B code/gop/review_appendix_c.py > data/gop/results/review_checks.txt
 
 **Open questions.** How could pressure be measured separately from returns? How would informed orders
 change the public record if many buyers subscribed? The rolling tests do not address either question.
+
+## 19. Section C.7 shortened, stream counts corrected (2026-12-14)
+
+**Section C.7.** The text is about a third shorter. Both tables, all three verdicts and the failures stay in the
+paper. No calculation changed. The design details that left the paper are kept here:
+
+- **Constant-risk formula.** For a fresh return independent of the window, Var(w'r) = E[w' Sigma w] + Var(w' mu).
+  Optimized quadratic growth uses only the first term, so the formula omits the second when read as an
+  arithmetic Sharpe ratio. The simulated payoffs include both.
+- **Design of test 1.** Windows need M >= N + 24. S^2 is the bias-corrected full-sample estimate, cut off at zero,
+  which loses exact unbiasedness. Bands come from 2,000 Gaussian histories that re-estimate S. Each of the six
+  comparisons uses 5%/6. Complete histories are selected with all months; the first 480 months select the
+  same columns on all six U.S. panels (entry 18).
+- **Losses of at least 100%.** With the T-bill return added, the 25 size/value portfolios lose at least everything in
+  163, 68, 32 and 8 of 724 months for windows of 5, 10, 20 and 40 years. Other panels are in
+  `review_checks.txt`.
+- **Order of months.** The true order gives a higher average for the 25 portfolios than all 500 shuffles. The
+  surplus persists with a year between estimation and investment, which does not exclude every stale-price effect.
+- **Persistence estimator.** The inverse covariance uses the preceding 120 months, omits the lagged month when it
+  lies inside the window and is multiplied by n_w - N - 2 for the n_w months left. Long lags can cover other
+  calendar periods than short ones. The statistic can be negative.
+- **Regional test.** The reference distribution flips one random sign per month across all regions. An exact
+  randomization test would need invariance to these flips, which is stronger than zero conditional means. At
+  lags 121-240 the five-year model gave an upper-tail p of 0.001 and the permanent model a lower-tail p of 1.000.
+- **Changing-risk formula.** Even for independent Gaussian months, Cov(mean, r_j - mean) = (Sigma_j - average Sigma)/M.
+  So the estimated mean and covariance need not be independent, and the scatter is in general not Wishart.
+  mu mu' is proxied by the full-sample mean product minus Sigma/n, Sigma_t by the product of demeaned returns,
+  and b is floored at zero. The formula omits variation in conditional mean payoffs.
+- **Design of test 3.** Each of 2,000 histories adds fitted constant means to centered shocks with one random sign per
+  month for all three panels. For the constant-risk formula the months are shuffled as well. The
+  changing-risk bands use 2.5% each, the constant-risk comparison 5%.
+- **Eras.** Simulated histories with separate means for 1931-1960, 1961-1990 and 1991-2026 give average gaps of -0.14
+  for both level and length (entry 15). This shows one possible pattern, not the cause.
+
+**Overview table of the survey (Table 1).** Stream 1 said 7 core studies and listed 8, all of them in Appendix A. With 8
+the counts would add up to 83. No list of the original assignment exists. We assigned all 82 studies by
+topic and by the section that discusses them. This confirms every other count except stream 6, which has 17
+studies, not 18. The studies that are counted but not named in the table are listed in a comment above it
+in `main.tex`. Three named anchors are not among the 82 (Karatzas and Kardaras 2021, Ruf 2013, Fergusson
+and Platen 2023); the caption now says so.

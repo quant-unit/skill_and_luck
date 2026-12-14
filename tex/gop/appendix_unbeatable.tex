@@ -45,7 +45,7 @@ Let $V^*$ be the wealth of the GOP under $\Prob$ and $V^\pi>0$ that of a candida
 \begin{equation}\label{eq:un_shortfall}
   \Delta_T(\pi) \;=\; \E\bigl[\ln(V^*_T/V^\pi_T)\bigr]
 \end{equation}
-the \emph{growth shortfall} of $\pi$ over $T$ years. We use natural logarithms, so one nat corresponds to a wealth multiple of $e \approx 2.7$ in wealth.
+the \emph{growth shortfall} of $\pi$ over $T$ years. We use natural logarithms, so one nat corresponds to a wealth multiple of $e \approx 2.7$.
 
 \unresultspace
 \begin{proposition}[Every portfolio is a belief]\label{prop:un_belief}
@@ -474,24 +474,19 @@ Four implications have different maintained assumptions.
 
 % ------------------------------------------------------------------------------
 \subsection{What the Rolling Portfolios Test}\label{sec:un_test}
+% Design details and further checks: code/gop/LOG.md, entries 8, 11-15, 18 and 19.
 
-We tested a version of the first prediction with estimated covariances, then investigated two possible explanations for its failure. The three designs were frozen internally. The plans record that they preceded the respective downloads. The first plan and results entered the repository together. The other two plans appear before their results. Checksums verify the archived versions. This record supplies no independent timestamp for first data access. We had already used the industry returns in \Cref{sec:id_empirical}.
+We tested a version of the first prediction. It failed, so we tested two possible explanations. Each test had a written plan and frozen code. The plans state that they preceded the downloads, but no independent timestamp proves it, and the first plan entered our archive together with its results. We had already used the industry returns in \Cref{sec:id_empirical}.
 
-\paragraph{1. Constant premia and risk.} From the preceding $M=12T$ months estimate $w=\hat\Sigma^{-1}\hat\mu$ and record the next monthly excess payoff $w^\top r$. We compare annualized arithmetic Sharpe ratios before costs. The constant-parameter Gaussian benchmark from \Cref{prop:id_cov} is
+\paragraph{1. Constant premia and risk.} From the preceding $M=12T$ months estimate $w=\hat\Sigma^{-1}\hat\mu$ and record the next monthly excess payoff $w^\top r$. With constant parameters and Gaussian returns, \Cref{prop:id_cov} suggests the annualized Sharpe ratio
 \begin{equation}\label{eq:un_test}
   F_{\rm bench}=S\sqrt{E(N,12T)\,\frac{x}{1+x}},\qquad x=S^2T/N,
 \end{equation}
-where $E$ is the covariance estimation penalty. The proposition concerns optimized quadratic growth after rescaling. For a fresh return independent of the window, the actual payoff variance is
-\[
-  \Var(w^\top r)=\E[w^\top\Sigma w]+\Var(w^\top\mu).
-\]
-Optimizing the quadratic objective over a constant scale gives the squared mean divided by twice the first term. Thus \eqref{eq:un_test} omits the second term when used for arithmetic Sharpe ratios. The simulated payoffs include both.
+where $E$ is the covariance estimation penalty. This is an approximation. It leaves out how the expected payoff $w^\top\mu$ varies from window to window, which the simulated bands include.
 
-These comparisons describe trading directions. A positive constant rescaling leaves the excess Sharpe unchanged. At the raw scale in the code, adding the T-bill return gives losses of at least 100\% in 163, 68, 32 and 8 of 724 months for the four size--value windows with $N=25$. Such positions cannot be compounded as positive wealth strategies. Investment would require an explicit solvency and sizing rule.
+Monthly U.S.\ data run from July 1926 to October 2026, and all windows are judged from July 1966. The weights use only earlier months, but $S$ comes from the full sample, so the comparison is retrospective. For each of three panels we compare the average gap to the benchmark and the gain from the longest over the shortest window. The six comparisons share a 5\% error level.
 
-\paragraph{Design.} Monthly U.S.\ data run from July 1926 to October 2026. All windows are judged from July 1966, with $M\ge N+24$. Weights use only earlier months. The benchmark uses a full-sample, bias-corrected squared Sharpe estimate truncated at zero, making the comparison retrospective. Truncation loses exact unbiasedness. The code selects complete histories using all months. For all six U.S.\ panels in \Cref{tab:un_test,tab:un_risk}, using just the first 480 months would have selected the same columns.
-
-For each panel we compare the average realized-minus-benchmark difference and the corresponding difference in longest-minus-shortest gains. Each band uses 2,000 independent Gaussian histories with fitted $S$, re-estimating $S$ in each history. The six two-sided comparisons use a nominal Bonferroni level of $5\%/6$ each.
+The Sharpe ratios describe trading directions, not investable strategies. At the raw scale of our code, the five-year rule on the 25 size--value portfolios would have lost at least 100\% in 163 of 724 months.
 
 \begin{table}[htbp]
 \centering
@@ -515,25 +510,21 @@ Portfolios & $N$ & $S$ & 5 & 10 & 20 & 40 & Gap & Band \\
 \end{tabular}
 \end{table}
 
-\paragraph{Result.} The joint specification fails for the 25 size--value portfolios (\Cref{tab:un_test}). The average realized Sharpe is 0.86 against 0.46, a gap of $+0.40$ ($p=0.001$). The other two level gaps and all three length gaps lie inside their bands. In a secondary sample beginning in July 1963 both size--value panels reject in the same direction.
+The benchmark fails for the 25 size--value portfolios (\Cref{tab:un_test}). The average realized Sharpe ratio is 0.86 against 0.46, a gap of $+0.40$ ($p=0.001$). The other two level gaps and all three length gaps lie inside their bands. So where the formula fails, learners did better than it allows.
 
-The actual order of months gives a higher average for the 25 portfolios than all 500 shuffles. Exploratory changes suggest several explanations. Replacing recent covariances with full-sample estimates removes about two thirds of the surplus, but changes both timing and precision and uses hindsight. Excluding the smallest fifth reduces the gap to $+0.14$. It persists with a year's delay between estimation and investment, weakening explanations based solely on short lags. These comparisons cannot isolate a cause or exclude every stale-price effect.
+Checks made after the result point to changing risk. Replacing recent covariances with full-sample estimates removes about two thirds of the surplus, although this step uses hindsight and changes both timing and precision. Excluding the smallest fifth of stocks reduces the gap to $+0.14$. Neither check isolates a cause.
 
-\paragraph{2. Persistence.} For monthly excess returns $r_t$ consider the signed lag product with fixed positive definite covariance $\Sigma$,
+\paragraph{2. Persistence.} Do premia last? For monthly excess returns $r_t$ with covariance $\Sigma$ consider
 \begin{equation}\label{eq:un_lifespan}
   \gamma(L)=12\,\E[r_{t-L}^{\top}\Sigma^{-1}r_t],\qquad L>0.
 \end{equation}
-If $r_t=\mu_t+\varepsilon_t$ with centered shocks independent over time and independent of the entire premium process, only $12\,\E[\mu_{t-L}^{\top}\Sigma^{-1}\mu_t]$ remains. A common stationary mean-reverting Gaussian process then gives exponential decay. More generally the statistic can be negative. Serially dependent shocks, changing risk and feedback from shocks to future premia all complicate its interpretation. \citet{AltiJohnsonTitman2025} study persistence one portfolio at a time.
+If the shocks to returns are independent over time and of the premia, only the premia contribute, and $\gamma$ declines as fast as they fade. Changing risk, or shocks that feed into later premia, complicates this reading. We estimate $\Sigma$ from the preceding 120 months. \citet{AltiJohnsonTitman2025} study persistence one portfolio at a time.
 
-The implementation estimates inverse covariance from the preceding 120 months. It omits the lagged month when inside the window and multiplies the inverse centered scatter by $n_w-N-2$ for the remaining $n_w$ observations, the Gaussian correction. It averages over lag bands using dates with the whole band available. Consequently longer lags can cover different calendar periods.
+For the 25 U.S.\ size--value portfolios, explored before the test was planned, the estimate is about 4.5 at lags of 2--12 months and 2.1 to 2.3 in all later bands up to 480 months. With a common half-life of 5, 10 or 20 years, at most 1 of 200 simulated histories per setting fell as little between lags 13--60 and 241--480.
 
-\emph{Exploration in the U.S.} For the 25 size--value portfolios the estimate is about 4.5 at lags 2--12 months and 2.1 to 2.3 across the later bands through 480 months. At the simulated common half-lives of 5, 10 and 20 years, at most 1 of 200 histories per setting fell as little between lags 13--60 and 241--480. This comparison applies to the simulated grid only. Excluding the smallest fifth reduces the later level to roughly one. A flat average can conceal changes across eras.
+The test asked whether such premia are visible in Europe, Japan and Asia Pacific excluding Japan (July 1990--October 2026). It missed its threshold. The pooled estimate at lags 13--60 was 0.52, with $p=0.063$ against the required 5\%. A later run with more draws gave 0.075. Permanent premia with $S^2=2$, about the U.S.\ size, would miss the threshold in 4\% of simulated data sets, and premia with $S^2=1$ in 46\%. At lags 121--240 the estimate rose to 2.11. The plan had no verdict for a rise, so this remains exploratory.
 
-\emph{Regional test.} For 25 size--value portfolios in each of Europe, Japan and Asia Pacific excluding Japan (July 1990--October 2026), the pooled estimate at lags 13--60 was 0.52. The reference distribution flips one common random sign per month across all regions, preserving contemporaneous cross-products. An exact randomization test would require invariance to those sign changes, a stronger condition than zero conditional means. The frozen run gave 62 exceedances in 1,000 draws, or $p=63/1001=0.063$. This missed the required 5\% threshold. A retrospective run with 20,000 fresh draws gave $p=0.07455$.
-
-In 120 artificial data sets per setting with permanent premia, the first test missed the threshold in 4\% of cases at $S^2=2$ and 46\% at $S^2=1$. The observed estimate rose to 2.11 at lags 121--240. With the level calibrated from the early band, the five-year model gave an upper-tail $p=0.001$ and the permanent model a lower-tail $p=1.000$. The latter test looks for a decline. The rise remains exploratory because the first test failed.
-
-\paragraph{3. Changing risk.} Keep a constant monthly mean $\mu$ and let $\Sigma_t$ vary. Write $G_t$ for the inverse centered scatter of the preceding $M$ months multiplied by $M-N-2$, as under constant Gaussian risk. Consider the heuristic
+\paragraph{3. Changing risk.} Keep a constant monthly mean $\mu$ and let $\Sigma_t$ vary. Let $G_t$ be the inverse centered scatter of the preceding $M$ months multiplied by $M-N-2$. With bars for averages over evaluation months, consider
 \begin{equation}\label{eq:un_risk}
   F_{\rm risk}=\frac{\sqrt{12}\,a}{\sqrt{b+zN/[M E(N,M)]}},\qquad
   \begin{aligned}
@@ -542,15 +533,9 @@ In 120 artificial data sets per setting with permanent premia, the first test mi
     z&=N^{-1}\overline{\operatorname{tr}(G_t\Sigma_t)}.
   \end{aligned}
 \end{equation}
-Bars average evaluation months. The numerator estimates the payoff from the mean direction. The denominator adds an approximate estimation penalty to that direction's risk. Under independent constant Gaussian risk, replacing $a,b,z$ by their expectations gives $S^2/12$, $S^2/[12E(N,M)]$ and $1$, recovering \eqref{eq:un_test}.
+The numerator is the payoff from the mean direction. The denominator adds an estimation penalty to the risk of that direction. Under constant Gaussian risk, replacing $a,b,z$ by their expectations gives back \eqref{eq:un_test}. Otherwise the formula is a heuristic, because changing risk ties the estimated mean to the estimated covariance. Its inputs come from the full sample, so this comparison is retrospective as well. For the connection to volatility timing see \citet{FlemingKirbyOstdiek2001}.
 
-Changing risk breaks the argument behind those expectations. Even for independent Gaussian observations within a window,
-$\Cov(\hat\mu,r_j-\hat\mu)=(\Sigma_j-\overline\Sigma)/M$,
-where $\overline\Sigma$ is the window average. Mean and scatter need no longer be independent, nor does the scatter generally have a single-scale Wishart law. The correction need not be unbiased. The heuristic also omits variation in conditional mean payoffs.
-
-We proxy $\mu\mu^\top$ with $\bar r\bar r^\top-\hat\Sigma_{\rm all}/n$ using all $n$ months, replace $\Sigma_t$ by $(r_t-\bar r)(r_t-\bar r)^\top$ and floor estimated $b$ at zero. These inputs overlap the estimation and evaluation samples. The latent risk path is unobserved, and this calculation is retrospective. For the connection to volatility timing see \citet{FlemingKirbyOstdiek2001}.
-
-On the 25 portfolios used in developing the heuristic the average gap falls from $+0.40$ to $+0.04$ (\Cref{tab:un_risk}). The third design tests three further sorts of U.S.\ stocks. They share stocks and calendar shocks with the development sample.
+On the 25 portfolios used in developing the heuristic the average gap falls from $+0.40$ to $+0.04$ (\Cref{tab:un_risk}). The test uses three further sorts of U.S.\ stocks, which share stocks and calendar shocks with the first panel.
 
 \begin{table}[htbp]
 \centering
@@ -581,16 +566,12 @@ Size and long-term reversal, $N=21$ & realized & 0.38 & 0.53 & 0.49 & 0.61 & \\
 \end{tabular}
 \end{table}
 
-\emph{Primary decision.} The changing-risk specification failed. Its pooled level gap was $-0.15$ inside $[-0.30,0.30]$ ($p=0.303$). It overstated the gain from the longest versus the shortest window by 0.24, outside the band $[-0.19,0.19]$ ($p=0.005$). The constant-risk level gap was $+0.37$ against $[-0.13,0.17]$ ($p=0.001$). Changing risk reduced the absolute pooled level discrepancy. The band still permits material errors, and short-term reversal alone missed by $-0.34$.
+The formula failed this test. Its pooled level gap of $-0.15$ lies inside the band $[-0.30,0.30]$ ($p=0.303$). But it overstated the gain from the longest over the shortest window by 0.24, outside $[-0.19,0.19]$ ($p=0.005$), and short-term reversal alone missed the level by $-0.34$. Constant risk did worse on the level, with a gap of $+0.37$ against $[-0.13,0.17]$ ($p=0.001$). The bands come from 2,000 histories simulated with constant premia.
 
-These are fitted reference distributions. For each of 2,000 histories we add fitted constant means to centered shocks with common random signs by month across all three panels. For the constant-risk comparison we also shuffle months together. The signs preserve same-month shock products but can remove other dynamics. The changing-risk bands each use a two-sided 2.5\% level, the constant-risk comparison 5\%.
-
-\emph{Omitted secondary check.} The written plan called for excluding the smallest fifth. The frozen code skipped this step unless all panels retained 25 portfolios, a condition absent from the plan. We recovered the check retrospectively by dropping the first five original columns before selecting complete histories. This left 19, 20 and 18 portfolios. In 1,000 simulations the changing-risk level gap was $-0.04$ (band $[-0.23,0.23]$, $p=0.691$) and the length gap $-0.14$ ($[-0.21,0.20]$, $p=0.096$). The constant-risk level gap was $+0.22$ ($[-0.12,0.16]$, $p=0.004$). The length miss is sensitive to the sample. This exercise neither changes the primary decision nor establishes a significant difference between subsets.
-
-\emph{Exploration by era.} The estimated squared Sharpe for short-term reversal fell from 6.3 in 1961--1990 to 0.7 in 1991--2026 despite a nearly flat lag profile after the first year. Simulating histories around separate mean vectors fitted to 1931--1960, 1961--1990 and 1991--2026 gave mean pooled gaps of $-0.14$ for both level and length. These simulated discrepancies illustrate one possible pattern. They do not establish why the observed gaps arose.
+Two later findings qualify this result without changing it. First, the plan also called for a check without the smallest fifth of stocks, which our frozen code skipped because of a condition missing from the plan. Made afterwards, this check puts both gaps of the changing-risk formula inside their bands (level $-0.04$, $p=0.691$; length $-0.14$, $p=0.096$). The length miss thus depends on the sample. Second, the estimated squared Sharpe ratio of short-term reversal fell from 6.3 in 1961--1990 to 0.7 in 1991--2026, although its $\gamma(L)$ is nearly flat after the first year. A flat curve therefore does not show that premia last.
 
 \begin{samepage}
-\paragraph{Scope.} The first and third designs reject joint specifications. The second misses a required significance threshold. The results give no empirical basis for assigning the visible U.S.\ premia a common two- to twenty-year half-life. The remaining three predictions, invariance under full spanning and the finite-capital identification result are untested by these exercises.
+\paragraph{Scope.} The first and third tests reject their formulas, and the second misses its threshold. They give no empirical basis for assigning the visible U.S.\ premia a common half-life of two to twenty years. They do not test the other three predictions, invariance under full spanning or \Cref{prop:un_crowd}.
 \end{samepage}
 
 % ------------------------------------------------------------------------------
