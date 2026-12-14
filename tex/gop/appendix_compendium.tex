@@ -2,197 +2,611 @@
 % APPENDIX A: COMPENDIUM OF THE 82 CORE STUDIES
 % Input by main.tex.
 % ==============================================================================
+% ------------------------------------------------------------------------------
+% One study = one \study command, so the layout is defined only here:
+%   \study{citation}{setting}{core concept}{results}{assessment}{lesson}
+% Left: who and where. Right: the concept as headline, then results, assessment
+% and lesson. An entry never breaks across pages. Numbers are automatic.
+% ------------------------------------------------------------------------------
+\newcounter{study}
+\newcommand{\studylabel}[1]{\textcolor{labMuted}{\textit{#1}}\enspace}
+\newcommand{\study}[6]{%
+  \refstepcounter{study}%
+  \par\noindent
+  \begin{minipage}{\textwidth}
+    {\color{labRule}\hrule height 0.4pt}\vspace{5pt}%
+    \fontsize{9}{11}\selectfont\setlength{\parskip}{1.5pt}%
+    \begin{minipage}[t]{0.255\textwidth}\raggedright
+      \makebox[1.65em][l]{\textcolor{labIndigo}{\bfseries\thestudy}}%
+      \parbox[t]{\dimexpr\linewidth-1.65em}{\raggedright\bfseries #1\par
+        \vspace{2pt}\mdseries\fontsize{8.2}{9.8}\selectfont\color{labMuted}#2}%
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.715\textwidth}\setlength{\parindent}{0pt}%
+      {\raggedright\bfseries\boldmath #3\par}
+      \studylabel{Results}#4\par
+      \studylabel{Assessment}#5\par
+      \textcolor{labIndigo}{\textit{Lesson}}\enspace #6\par
+    \end{minipage}%
+    \vspace{7pt}%
+  \end{minipage}\par
+  \penalty0\vskip 0pt plus 3pt\relax}
+
 \clearpage
-\renewcommand{\thetable}{A.\arabic{table}}
-\setcounter{table}{0}
-\begin{landscape}
 \section{Compendium of the 82 Core Studies}\label{app:inventory}
 
-\Cref{tab:gop_corpus_inventory} summarizes the 82 core foundational and modern studies reviewed in depth across all seven streams, ordered alphabetically by first author and cited by published journal, conference, or book edition where published. Rows marked $^{\dagger}$ were examined in a working-paper, preprint, or arXiv edition (whose exact dates and report numbers are noted), and rows marked $^{\ddagger}$ were examined in an official publisher pre-pagination release (Early View, Advance Access, OnlineFirst, Articles in Advance, Accepted Article, Accepted Manuscript, or Journal Pre-proof). For item~\#19 (\citet{ChristensenLarsen2007}), both the July~2005 preprint and the 2007 published edition were compared to document substantive proof revisions (\Cref{sec:continuous}). Item~\#20 is by Timothy M.\ Christensen (NYU), distinct from Morten Mosegaard Christensen (items~\#19, \#21, \#22).
-
-\scriptsize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{@{}cL{2.9cm}L{2.6cm}L{3.1cm}L{5.3cm}L{5.5cm}@{}}
-\caption{The 82 Core Studies Reviewed in Depth: Setting, Core Concepts, Headline Results, and Assessment ($^{\dagger}$ working-paper/arXiv edition examined; $^{\ddagger}$ publisher online-first / accepted / pre-proof edition examined).}
-\label{tab:gop_corpus_inventory}\\
-\toprule
-\textbf{\#} & \textbf{Citation} & \textbf{Setting \& Version} & \textbf{Core GOP / Num{\'e}raire Concept} & \textbf{Main Theorems \& Quantitative Findings} & \textbf{Assessment / Lesson} \\
-\midrule
-\endfirsthead
-\multicolumn{6}{c}{\tablename\ \thetable\ -- \textit{Continued from previous page}} \\
-\toprule
-\textbf{\#} & \textbf{Citation} & \textbf{Setting \& Version} & \textbf{Core GOP / Num{\'e}raire Concept} & \textbf{Main Theorems \& Quantitative Findings} & \textbf{Assessment / Lesson} \\
-\midrule
-\endhead
-\midrule
-\multicolumn{6}{r}{\textit{Continued on next page}} \\
-\endfoot
-\bottomrule
-\endlastfoot
-
-1 & \citet{AcciaioFontanaKardaras2016} & Multidim.\ nonnegative semimartingales; published (\textit{SPA} 2016). & $\text{NA}_1$ preservation under progressive ($[0,\tau]$) \& initial ($J$) enlargements. & Thms.~1.4/1.7 (progressive via $Z=L(1-K)$) \& Thms.~1.11/1.12 (initial under Jacod $(J)$): $\text{NA}_1$ transfers whenever $\Prob[\eta<\infty,\Delta S_\eta\neq 0]=0$ (unconditional for continuous $S$); Ex.~1.5.1--1.5.3 jump failures. & Maintains Jacod $(J)$ ($\gamma_t\ll\gamma$), covers $[0,\tau]$ only, derives no insider log-utility formula; minor typos in Prop.~3.6(1) \& Proof of Thm.~1.12. \textbf{Lesson:} Continuous markets preserve $\text{NA}_1$ under enlargements; jump arbitrage requires simultaneous price/probability collapse. \\[2.5pt]
-
-2 & \citet{AlvarezJermann2005} & Discrete arbitrage-free SDF; U.S.\ 1946--99, 1871--97 \& U.K.\ 1801--98; published (\textit{Econometrica} 2005). & Permanent/transitory SDF decomposition $M=M^P M^T$ \& Theil entropy GOP bound. & Props.~1--4: $L_t(M^P_{t+1}/M^P_t)\ge \E_t\log(R/R_\infty)$ (sharpest at GOP); Props.~7--9 rule out stationary CRRA/habit, validate EZ; Tables~I--III: permanent share $76.7\%$--$100\%+$ (equity) tightening to $89.5\%$--$100\%+$ (GOP proxies, $L(M^P)\ge 0.2076$). & Requires joint stationarity/ergodicity, finite-maturity ($25$--$29$ yr) proxy for $R_\infty$, and in-sample GOP weights; Fig.~5 caption misprints ``1846--1997'' for ``1946--1997.'' \textbf{Lesson:} Equity/GOP premia vs.\ tiny bond term premia prove the pricing kernel is overwhelmingly a permanent martingale. \\[2.5pt]
-
-3 & \citet{BackusChernovZin2014} & Discrete stationary Markov SDFs; U.S.\ equities, options, bonds \& FX (1927--2008); published (\textit{JF} 2014). & Cumulant SDF entropy $L_t(m)$, GOP attainment ($r=1/m$) \& horizon curve $H(n)=-\E[y^n-y^1]$. & Eqs.~5--9, 22: empirical hurdle $I(1)\ge 1\%$/mo \& $|H(n)|\le 0.1\%$/mo; stationary habit drops out of $I(\infty)$; Tables~II--IV: power/ratio-habit fail both, while recursive utility + transient jumps passes cleanly ($I(1)=0.0193, H(120)=0.0005$). & \textit{Major error:} p.~74 drops $v/2$ in Campbell--Cochrane entropy, doubling Table~III $I(1)$ from true $0.0115$ to $0.0230$ and falsely claiming constant $L_t(m)$ at $b=0$; typos on p.~62 ($0.0100$ vs.\ $0.0010$), Fig.~5, and p.~81 ($r=-1/m$). \textbf{Lesson:} High short-horizon entropy plus flat bond spreads sharply constrain SDF dynamics toward transient jump risk. \\[2.5pt]
-
-4 & \citet{BansalLehmann1997} & Discrete SDF; 2 assets (1-mo T-bill + CRSP VW, Feb~1959--Jul~1991); published (\textit{Macroecon.\ Dyn.}\ 1997). & Maximal expected log-return SDF entropy bound $-\E[\ln M] \ge \E[\ln R_g]$. & Eqs.~5--8: restricts \emph{all} central moments of $M$ (unlike HJ variance bound); inherits myopia \& num{\'e}raire invariance; stationary habit/recursive terms drop out of raw log-SDF mean; Table~3 rejects CRRA $\alpha \in [1, 3.5]$ while Table~4 passes Campbell--Cochrane at $\alpha \ge 2.12$. & Tiny 2-asset menu (no size-decile tables); boundary GMM SEs (\texttt{SE~2}) explode near no-arbitrage limits; minor slips (Table~1 swaps Min/Max headers; Eq.~19 exponent sign; Table~4B $\alpha=6.5$ diff). \textbf{Lesson:} Log-SDF entropy restricts all moments and exposes stationarity collapse in habit/recursive kernels. \\[2.5pt]
-
-5 & \citet{Barberis2000} & Postwar U.S.\ monthly NYSE + T-bills (1952--95 \& 1986--95); published (\textit{JF} 2000). & Bayesian estimation risk vs.\ return predictability in multi-horizon CRRA choice. & i.i.d.\ buy-and-hold ($A=5$): estimation risk cuts 10-yr equity weight $69\%\to 58\%$ (1952--95) and by $35$~pp (1986--95); VAR(1) $d/p$ ($A=10$): $>30$~pp overallocation if ignored; dynamic learning induces negative hedging demand (Fig.~6); log utility ($A=1$) is analytical zero-hedging boundary (Eq.~32). & Never computes $A=1$ numerically ($A\in\{2,5,10,20\}$); freezes posterior in dynamic VAR (Fig.~5); caps $\omega\le 0.99$ (fn.~7: predictive power utility diverges at $\omega=1$); no leverage or trading costs. \textbf{Lesson:} Bayesian estimation risk cuts long-horizon CRRA equity tilts sharply, leaving log utility as the unique myopic boundary. \\[2.5pt]
-
-6 & \citet{BiaginiCretarolaPlaten2014} & General càdlàg semimartingales; published (\textit{MFE} 2014). & Benchmarked local risk-minimization under $\Prob$ without EMM. & Thm.~1: unique RM strategy via GKW decomposition under $\Prob$ when $\hat{S}$ is local martingale ($V\equiv 0$); Thm.~2: num{\'e}raire invariance for continuous $\hat{C}^\delta$; closed-form MMM and defaultable-call hedges (Sect.~5). & Requires $\hat{H}\in L^2(\Prob)$ (whereas $\hat{S}^0\notin L^2$ in MMM); general $V\neq 0$ case still needs minimal ELMM; Sect.~5.3 assumes default $\perp$ market. \textbf{Lesson:} Benchmarking bypasses minimal martingale measure in continuous markets. \\[2.5pt]
-
-7 & \citet{BlumeEasley1992} & Discrete i.i.d.\ short-lived Arrow markets, exogenous savings; published (\textit{JET} 1992). & Equilibrium Kelly dominance ($\alpha_t = q$) under fixed savings \& rationality critique. & Props.~3.1--3.2 / Thms.~4.1, 5.1--5.5: unique minimizer of $I_q(\alpha)-\log\delta$ captures $100\%$ of wealth; log-utility ``bet-your-beliefs'' rule dominates a.s.\ (Thm.~5.2), whereas correct-belief non-log CRRA loses to near-log misinformed traders (Thm.~5.4); Bayesians dominate (Thm.~6.1). & Relies on \emph{exogenous} savings rates (later overturned by \citealp{Sandroni2000}); \textit{proof error:} Cor.~4.1(c) (pp.~35--36) infers a.s.\ vanishing from a CLT $O_p(1)$ bound where the LIL allows $\sqrt{T\log\log T}$ fluctuations; Thm.~5.4 prints $(w)^{\sigma^i}$ for $(w)^{1-\sigma^i}$. \textbf{Lesson:} Under fixed savings, markets select for Kelly compounding rather than rationality or accurate beliefs. \\[2.5pt]
-
-8 & \citet{BlumeEasley2006} & Infinite-horizon exchange economy; published (\textit{Econometrica} 2006). & Complete- vs.\ incomplete-market belief selection vs.\ log-utility survival. & Lemma~1 / Thms.~1--8: complete-market survival depends solely on $\kappa_i=\log\beta_i - I_\rho(\rho^i)$, independent of $\gamma$; Thm.~6 ($\frac{d-d'}{2}\log t$ dimension penalty) vs.\ Thm.~7 (patience wins); Sect.~5 Ex.~1--2: incomplete markets let irrational oversavers or span-aligned traders eliminate rational ones. & Thm.~7 claims a.s.\ vanishing while App.~B proves convergence in probability; p.~955 slip writes ``risk-aversion coefficient is negative'' for $\alpha<0$; bounded endowments. \textbf{Lesson:} Complete markets select for beliefs and patience (not log utility), while incomplete markets can break rational selection. \\[2.5pt]
-
-9 & \citet{BorovickaHansenScheinkman2016}$^{\ddagger}$ & Discrete/continuous Markov SDFs + LRR calibration; Accepted Article (\textit{JF} 2016). & Identification limits of Ross recovery \& long bond as GOP under $\hat\Prob$. & Props.~1--3 \& Eq.~22: Perron--Frobenius extracts long-term risk-neutral measure $\hat\Prob$ (absorbing permanent martingale $\hat H$), under which $R^\infty$ is the GOP and all long-term risk premia vanish; in calibrated Bansal--Yaron LRR (Figs.~1--2), $\hat\Prob$ nearly coincides with risk-neutral $P^*$. & Accepted Article (pp.~19, 21 invert $S^H=SH/H_0$; App.~C drops hat on $\hat y_t[G]$; Ref.\ misprints BCZ Vol.~59 for 69); requires Markovian state; structured recovery (Cond.~7) needs external martingale anchor. \textbf{Lesson:} Arrow prices alone cannot separate physical beliefs from permanent martingale pricing risk. \\[2.5pt]
-
-10 & \citet{BottazziDindoGiachini2018}$^{\ddagger}$ & Complete \& incomplete fixed-mix exchange economies; OnlineFirst (\textit{Econ.\ Theory} 2018). & Endogenous price feedback, effective beliefs $\hat\pi^i(w_t)$, and oscillating heterogeneity. & Prop.~1: explicit no-arbitrage clearing; Lemma~4: strict negative feedback $\mu(0) > (1-\delta)\nabla_{x^*}(x^2\|x^1) > \mu(1)$; Props.~3--6 \& Cor.~4: absent exact $\Prob$, generic coexistence where $\liminf w_t^i=0$ and $\limsup w_t^i=1$ a.s.\ via effective-belief pull. & Applies to both complete ($K=S$) and incomplete ($K<S$) markets, but assumes i.i.d.\ states, fixed-mix rules, and common saving rate $\delta$; coexistence oscillates endlessly rather than converging. \textbf{Lesson:} Without an exact objective Kelly trader, endogenous price feedback generically sustains oscillating portfolio heterogeneity. \\[2.5pt]
-
-11 & \citet{Breiman1961} & i.i.d.\ finite-state favorable games, causal dynamic rules; published (\textit{4th Berkeley Symp.}\ 1961). & Dynamic asymptotic dominance, supermartingale ratio, and minimal hitting times. & Thm.~1 / Eq.~3.17: $\E[T^*(x)]-\E[T(x)]\le (\max_j\log o_j)/W$; Thm.~2: $\E[\lim S_n/S_n^*]\le 1$; Thm.~3: $\lim S_n^*/S_n=\infty \iff \sum[W-\E(W_k\mid R_{k-1})]=\infty$; Thm.~4: uniform finite-$n$ coin-toss goal optimality. & Finite-state i.i.d., frictionless; Thm.~1 requires nonlattice $W_n^*$; minor primary-text slips (Sect.~4 misnumbered ``3.'' on p.~72; symbol $\alpha$ reused between Eq.~3.3 and Eq.~3.10). \textbf{Lesson:} Closes Kelly's open problem against all dynamic causal strategies via supermartingale dominance and renewal hitting times. \\[2.5pt]
-
-12 & \citet{Browne1999} & Continuous incomplete GBM market + correlated benchmark; published (\textit{F\&S} 1999). & Outperforming a stochastic benchmark: goal probabilities \& hitting times vs.\ Kelly. & Thm.~1 / Cors.~1--3 / Prop.~2: benchmark-free Kelly $\pi^*=\Sigma^{-1}(\mu-r\mathbf{1})$ minimizes expected beat time ($\theta>0$) and maximizes shortfall time ($\theta<0$); goal-probability \& discounted policies are constant-proportion CRRA tilts blending active risk with $(\sigma^{-1})'b$. & Frictionless constant-parameter GBM, infinite horizon; primary-text slips: stray $(1-\rho^2)$ in Eq.~(28), wrong discounted log-value in Sect.~7 (p.~290), and missing $\Sigma^{-1}\hat\mu>0$ positivity condition in Rem.~5.2. \textbf{Lesson:} Benchmark-free Kelly governs optimal hitting times against moving targets, whereas probability goals induce CRRA tilts. \\[2.5pt]
-
-13 & \citet{BrowneWhitt1996} & Discrete RWIRE \& continuous diffusion with unknown constant drift $Z$; published (\textit{AAP} 1996). & Exact certainty equivalence of Bayesian Kelly and logarithmic learning regret. & Thms.~1, 6, 7 \& Eq.~64: for \emph{any} prior $G(z)$ and known $\sigma$, optimal policy is 100\% full Kelly at posterior mean $f_t^*=(\E[Z\mid\calF_t^X]-\gamma)/\sigma^2$ (no variance haircut); learning regret $= \frac{1}{2}\ln(1+cT/\sigma^2)$ (Eq.~58); breaks at 2 steps for non-log CRRA (Sect.~6). & Assumes static drift, known $\sigma$, unlimited leverage; primary-text slips: Eq.~(65) prints $X_0$ and $\E[\cdot\mid\calF_T^X]$; p.~1170 adds spurious $\sigma^2$ in marginal regret; p.~1157 prints posterior variance for increment variance. \textbf{Lesson:} With known volatility, Bayesian Kelly obeys exact certainty equivalence at $O(\ln T)$ regret---uniquely among CRRA rules. \\[2.5pt]
-
-14 & \citet{BuhlmannPlaten2003} & Discrete time, finance \& insurance; published (\textit{ASTIN} 2003). & Supermartingale GOP characterization; fair vs.\ actuarial reserves. & Thm.~3.3 / Cor.~3.4: GOP $\iff$ benchmarked supermartingale (no EMM); Sect.~5 lognormal corner regime ($|\mu|/\sigma^2 > 1/2 \Rightarrow$ strict supermartingale); Lemma~8.1: fair unit-linked reserve $R_i \le r_i$. & Corner strict supermartingales differ mechanically from continuous strict local martingales; minor wording slip on p.~162 (``squared variance'' vs.\ $|\mu|/\sigma^2 \le 1/2$). \textbf{Lesson:} Discrete unbounded returns create boundary strict supermartingales. \\[2.5pt]
-
-15 & \citet{BussetiRyuBoyd2016} & Discrete i.i.d.\ finite \& lognormal-mixture returns; published (\textit{J.\ Investing} 2016). & Convex Risk-Constrained Kelly (RCK) via $\E[(r^\top b)^{-\lambda}]\le 1$ \& QRCK. & Eq.~6 / Prob.~7: $\E[(r^\top b)^{-\lambda}]\le 1$ ($\lambda=\log\beta/\log\alpha$) bounds $\Prob(W^{\min}<\alpha)<\alpha^\lambda$ $\forall\alpha$; QRCK = Markowitz (Probs.~14--15); Ex.~1/5: at $10\%$ risk under jumps, RCK growth $0.047 >$ QRCK $0.044 >$ frac.\ Kelly $0.035$ (full Kelly $0.062$ at $39.7\%$ risk). & Bounds \emph{initial-wealth} drawdown $W^{\min}=\inf w_t$ (not peak-to-trough); known exact i.i.d.\ distribution; frac.\ Kelly matches RCK in lognormal mixtures; minor typos in Eq.~10 and Lemma~1 proof. \textbf{Lesson:} Exponential-moment constraints give tractable convex drawdown control that beats fractional Kelly under discrete jump risk. \\[2.5pt]
-
-16 & \citet{CampbellWong2022}$^{\dagger}$ & Discrete closed/open CRSP top-100 (1971--2020); \texttt{arXiv:2103.\allowbreak 10925v3} (Oct~2021; \textit{SIFIN} 2022). & Convex exponential-cone rank-based FGP optimization over $\beta$-smooth $\mathcal{E}_\beta$. & Thms.~3.8, 3.13, 4.7: existence, Wasserstein stability, and discretization convergence; rank-based $W \in [0.91,2.60]$ vs.\ name-based $[4.76,10.0]$ (Table~1); 1976--2020 open market (Figs.~4--7): unconstrained beats EW/IT at $\le 15$~bp, breaks even at $30$~bp, worst at $45$~bp; monotone tracks DW ($p=0.5$). & \textit{Verified math errors:} Lemma~2.12 (Eqs.~2.25--2.26) states false upper bound $\beta/n^2$ due to sign reversal in Eq.~(A.3) (violated $8.2\times$ on Ex.~2.11(i); true bound $\beta/n$); Thm.~3.13 omits $\lambda$ from $K$; Sec.~5.4 omits numerical tables. \textbf{Lesson:} Rank-based convex optimization makes functional SPT tractable and stable, though high turnover still fails at $45$~bp. \\[2.5pt]
-
-17 & \citet{ChabiYoLoudis2020}$^{\ddagger}$ & OptionMetrics S\&P~500 options (1996--2015); Journal Pre-proof (\textit{JFE} 2020). & Generalized higher-moment option bounds ($LBR^{(1)}$, $\widetilde{UBR}^{(1)}$) relaxing NCC. & Results~4--6: alternating-sign restrictions on central RN moments $M^{*(n)}$ \& $1/u'(\cdot)$ derivatives; $LBR^{(1)}$ raises 180d/360d $R^2_{\text{OS}}$ to $7.14\%/5.79\%$ vs.\ Martin $4.26\%/1.29\%$ (Tables~5--7); skew+kurt $= 24\%$ of 360d bound. & \textit{Major forensic catches:} CRRA ($\alpha>1$) violates Assump.~2 (fn.~9); cubic-truncated upper bound breaks down in deep left tails (360d max $21.66\% < 22.09\%$ in Table~3 \& $25.34\% < 29.16\%$ in Table~6); EZ proof (Eq.~A65) swaps $\Cov_t$ for $\Cov_t^*$; NLS $\hat a_3=-0.15$ violates Assump.~2. \textbf{Lesson:} Higher RN moments sharpen option-implied premia substantially, but cubic upper-bound truncation fails in left tails. \\[2.5pt]
-
-18 & \citet{ChoueifatyFroidureReynier2013} & Long-only equities; MSCI World 1999--2010 (avg.\ 793 stocks); published (\textit{JIS} 2013). & Most Diversified Portfolio (MDP) maximizing $\text{DR}(w) = w^\top\sigma/\sigma(w)$. & Equal-correlation KKT property ($1/\text{DR}$); unique ``polico'' + duplication + leverage invariance; MV-optimal iff all stocks share identical Sharpe $k$; MDP earns $7.9\%$, Sharpe $0.43$ vs.\ MKT $0.00$, FF3 $\alpha=2.26\%$ ($t=1.46$). & Never invokes GOP directly; equal-Sharpe assumption is restrictive; insignificant FF3 alpha ($t=1.46$); 82\% turnover, low-beta ($0.57$) favored by 1999--2010 crashes; commercial affiliation (TOBAM). \textbf{Lesson:} MDP is a covariance-only MV proxy, not directly GOP-optimal. \\[2.5pt]
-
-19 & \citet{ChristensenLarsen2007} & General semimartingales; both Jul~2005 preprint \& published (\textit{SAA} 2007) read. & Relative/num{\'e}raire-independent GOP (allowing $\E\log W^{\delta^*}=\infty$). & Thm.~5.1: GOP exists $\iff \calM^+\neq\emptyset \iff \exists$ num{\'e}raire with EMM; Thm.~6.6: explosion time $\tau = \inf\{\int\hat\lambda^2 d\langle M\rangle = \infty\}$; Thm.~8.2: pure-jump strict supermartingale boundaries. & Published copy fixes Lagrange multiplier $y_n$ in Thm.~5.1/5.5 proof and deletes false converse in Lemma~6.3; ResearchGate preprint cover mislists 7 authors; Sect.~6--8 cover 2 assets only. \textbf{Lesson:} Relative log-optimality unifies GOP existence with num{\'e}raire-invariant FTAP. \\[2.5pt]
-
-20 & \citet{ChristensenT2017} & Discrete Markov SDF; U.S.\ 1947:Q1--2016:Q1 ($n=277$); published (\textit{Econometrica} 2017). & Nonparametric sieve Hansen--Scheinkman SDF decomposition (T.~M.\ Christensen). & Prop.~2.1 (Krein--Rutman); Thms.~3.1--3.5 (minimax $L^2$ rates, semiparametric efficiency); Sec.~4 nonlinear PF for EZ ($\text{EIS}=1$); $\hat\gamma=24.5$, $\hat L=0.0193$/qtr, dominant countercyclical $\hat M^P$ ($\Corr=-0.39$ w/ GDP). & Distinct author from M.~M.\ Christensen; strictly requires $\text{EIS}=1$; wide 90\% CIs ($\hat\gamma \in [0.69, 44.76]$); high real long-run yield ($\hat y=1.90\%$/qtr); modest $n=277$ for 15-basis sieve. \textbf{Lesson:} Empirically refutes Ross recovery's $M^P\equiv 1$ assumption. \\[2.5pt]
-
-21 & \citet{ChristensenM2012} & Comprehensive 79-page survey; published book chapter (ICP/World Sci.\ 2012). & Historical, mathematical, investment, pricing, and empirical survey of GOP. & Synthesizes Bernoulli--Kelly--Breiman--Long--Platen; Samuelson debate; MV vs.\ GOP; Table~1.1 patience horizons (26--8,659 yrs); incomplete-market pricing \& peso problem; empirical low power. & Typo in Eq.~(1.11) writing $1+r$ instead of $(1+r)^{-1}$ (and $R_{\delta^*}$ vs.\ $1+R_{\delta^*}$ in p.~45 beta); predates post-2011 $\text{NA}_1$, SPT-universal, ergodicity, and RL breakthroughs. \textbf{Lesson:} Foundational historical baseline updated by this survey. \\[2.5pt]
-
-22 & \citet{ChristensenPlaten2005} & Expanding markets with stochastic jump sizes; published (\textit{SAA} 2005). & Generalized GOP in limit space $\mathcal{S}$ with $L^1(\mathcal{E})$ jump marks. & Thm.~2.6 / Thm.~2.9: Hahn--Banach extension of jump MPR functional $\psi^\theta < 1$ yielding closed-form generalized GOP; Thm.~3.4: approximate completeness without EMM; Ex.~4.4--4.5: $1/N$ limit pitfalls beyond $\mathcal{S}$. & Requires uniform lower bound $-K \le \psi^\theta < 1$; generalized GOP and hedges exist only as portfolio limits; Eq.~(13) is only sufficient in finite markets. \textbf{Lesson:} Naively taking $d\to\infty$ jump limits can escape $\mathcal{S}$ and create unpriced Brownian risk or near-arbitrage. \\[2.5pt]
-
-23 & \citet{Cover1991} & Model-free discrete simplex $\Delta_m$; 22-yr NYSE daily pairs (1963--85); published (\textit{Math.\ Finance} 1991). & Universal portfolio $\hat b_k = \frac{\int b S_{k-1}(b)\,db}{\int S_{k-1}(b)\,db}$ tracking best hindsight CRP. & Lemma~2.5 (telescoping $\hat S_n = \E_b[S_n(b)]$); Thm.~6.1: $\hat S_n \sim S_n^*(m-1)!(2\pi/n)^{(m-1)/2}|J_n^*|^{-1/2}$ ($O((\ln n)/n)$ growth regret); Tables~8.1--8.4: $\$38.67$ vs.\ BCRP $\$73.62$ (Iroquois/Kin Ark), $\$78.47$ vs.\ $\$144.00$ (CM/KA), $\$98.42$ vs.\ $\$262.40$ (50\% margin). & Ignores trading costs; $n^{-(m-1)/2}$ dimension cost; hand-picked volatile pairs (IBM/Coke barely beats B\&H); primary-text slips (duplicate Prop.~2.5, wrong Lemma cross-refs, Sect.~9 off-by-one face dimension, Fig.~8.2 ``20 Year'' vs.\ 22-yr text). \textbf{Lesson:} Uniform simplex capital-weighting matches hindsight CRP log-growth model-free, at an exponential dimensionality penalty. \\[2.5pt]
-
-24 & \citet{CuchieroSchachermayerWong2019}$^{\ddagger}$ & Closed, frictionless, long-only markets; Wiley Early View (\textit{Math.\ Finance} 2019). & Universal portfolios over $M$-Lipschitz (discrete) \& concave $C^{2,\alpha}$ FGPs (continuous). & Thm.~3.9 / Cor.~3.11 (discrete $\mathcal{L}^M$) \& Thm.~4.11 / Cor.~4.13--4.14 (continuous $\mathcal{G}^{M,\alpha}$): pathwise hindsight parity and ergodic log-growth convergence to num{\'e}raire portfolio (requiring gradient drift $\lambda=\nabla\log\hat G$ in continuous time). & No exponentially concave $\Phi$ or $L$-divergence (those are Pal--Wong); no convergence rates or empirical tests; closed-market, zero-cost ergodicity; Cor.~4.14 reaches only $V^{\mathrm{fun}}$ $\liminf$ for non-gradient drifts. \textbf{Lesson:} Model-free Bayesian mixtures match Markovian num{\'e}raire growth asymptotically on first-order log-returns in frictionless closed markets. \\[2.5pt]
-
-25 & \citet{CzichowskySchachermayer2016} & General 1D càdlàg prices under proportional costs $\lambda$; published (\textit{Ann.\ Appl.\ Prob.}\ 2016). & Sandwiched strong supermartingale duality \& log-utility num{\'e}raire under frictions. & Thms.~3.2, 3.5, 3.6 \& Prop.~3.9: duality and log-num{\'e}raire relation hold via sandwiched strong supermartingales $(\widehat Y^p, \widehat Y)$ under local $\text{CPS}^{\lambda'}$ $\forall\lambda'<\lambda$; Exs.~4.1--4.2: strict shadow price fails even for log utility under $\text{NFLVR}$. & 1D asset, finite $T$, $AE(U)<1$; Thm.~3.6 requires frictional solvency $V^{\text{liq}}\ge 0$; minor index/typo slips in App.~B. \textbf{Lesson:} Frictional duality generalizes via sandwiched strong supermartingales even where semimartingale shadow prices fail to exist. \\[2.5pt]
-
-26 & \citet{DaiDongJiaZhou2023}$^{\dagger}$ & Incomplete SV market; 3/2 SV sim \& S\&P~500 + VIX (2000--Nov~2025); \texttt{arXiv:2312.\allowbreak 11797v3} (Feb~2026). & Gaussian policy randomization for CRRA ($\gamma\neq 1$) Merton strategies without entropy term. & Thms.~1--4: mean of randomized policy equals exact Merton optimum; $O(n^{-1}\log n)$ ERWL rate in 1D BS; retains $97\%$ utility under noisy 3/2 SV (avoids MLE Riccati blow-ups, Table~1); S\&P~500 \texttt{RL-NN} SR $0.306$ vs.\ \texttt{B-H} $0.203$ (Table~2). & Explicitly excludes log utility ($\gamma=1$, Endnote~4); requires observable spot variance; backtest uses price-only S\&P~500 vs.\ flat $2\%$ cash at zero daily trading costs; Alg.~1--2 pseudocode typos. \textbf{Lesson:} Martingale-orthogonality policy randomization learns Merton policies without plug-in Riccati blow-ups, though omits log utility and trading costs. \\[2.5pt]
-
-27 & \citet{DeMiguelGarlappiUppal2009} & Static MV across 14 models, 7 empirical datasets ($M=120$) + sim; published (\textit{RFS} 2009). & Estimation-error dominance of naive $1/N$ CRP over plug-in \& shrinkage MV. & Prop.~1 \& Fig.~1: beating $1/N$ at $S_*=0.15, S_{\text{ew}}=0.12$ needs $>3{,}000$ mo ($N=25$) and $>6{,}000$ mo ($N=50$); Tables~3--5: only 2/72 CEQ cells significantly beat $1/N$, while \texttt{mv} turnover hits $606{,}594\times$ $1/N$; \texttt{min-c} beats $1/N$ SR significantly on only 1/6 datasets. & Prop.~1 grants $1/N$ oracle population risky-share scaling $c^*$ while penalizing \texttt{mv}; Tables~4 \& 6 copy-paste Table~3's Sharpe caption; one-sided $p$-values capped at $0.50$; diversified portfolio test assets. \textbf{Lesson:} Drift estimation error overwhelms sample optimization across realistic sample sizes, setting $1/N$ as a formidable benchmark. \\[2.5pt]
-
-28 & \citet{DoctorWakkerWang2020} & Conceptual decision-theory critique; published (\textit{Nature Physics} 2020). & Rebuttal to ergodicity economics defending expected utility \& dynamic consumption models. & Refutes ``parallel universe'' caricature; exposes log-growth ruin pathology via counterexample (preferring guaranteed $\$10{,}000\to 0.5$~cents over $99.9\%$ of $\$10\text{M}$ / $0.1\%$ of $\$0$); stresses interpersonal preference heterogeneity and life-cycle consumption. & 1-page Matters Arising format (detailed Meder et al.\ critiques deferred to online SI); focuses on behavioral decision theory rather than the Samuelson--Kelly finance archive. \textbf{Lesson:} Expected utility does not assume ergodicity, while pure log-growth maximization fails elementary ruin-boundary intuition. \\[2.5pt]
-
-29 & \citet{EvstigneevHensSchenkHoppe2008} & i.i.d.\ finite-state long-lived asset markets ($\rho\in(0,1)$); published (\textit{JET} 2008). & Globally evolutionarily stable fixed-mix Kelly rule $\lambda^*$ under endogenous clearing. & Thms.~1--5: betting unconditional expected relative dividends $\lambda_k^* = \E[D_k/\sum_m D_m]$ (independent of $\rho$) is the unique globally ESS and dominant-strategy Nash equilibrium, capturing $100\%$ of wealth a.s.\ from any $r_0 > 0$. & Restricts to i.i.d.\ states, fixed completely mixed rules, identical saving rate $\rho$, strictly positive dividends, and presence of exact $\lambda^*$ (contrasting with Markov/$\rho$-dependent local rule of EHS 2006). \textbf{Lesson:} In closed fixed-mix markets with identical saving rates, even one objective Kelly trader globally dominates. \\[2.5pt]
-
-30 & \citet{GarleanuPedersen2013} & Multi-horizon predictable returns + quadratic impact; 15 commodity futures (1996--2009); published (\textit{JF} 2013). & Partial constant-rate trading toward forward-looking ``aim portfolio'' under impact. & Props.~1--6: optimal rule trades smoothly toward discounted future Markowitz targets, weighting signals by $(1+\phi^k a/\gamma)^{-1}$ (favoring slow decay); Table~II turns myopic Markowitz Net SR $-9.84$ into $+0.58$ vs.\ best static $+0.46$ ($+0.53$ vs.\ $+0.39$ at high TC). & Quadratic cost has no no-trade band; CARA dollar objective omits compounding/leverage limits; in-sample FGLS/covariance calibration \& post-sample Dec~2010 ADV; Eq.~(A28) drops factor $\gamma/\lambda$. \textbf{Lesson:} Quadratic impact shifts dynamic portfolios toward slower-decaying signals and smooth aim-tracking rather than myopic rebalancing. \\[2.5pt]
-
-31 & \citet{GerholdMuhleKarbeSchachermayer2013} & 1D Black--Scholes with constant proportional cost $\lambda$; published (\textit{F\&S} 2013). & Explicit smooth-pasted It{\^o} shadow price $\tilde S_t = m_t g(S_t/m_t)$ for frictional GOP. & Thm.~5.1 / Cor.~6.2 / Prop.~6.3: explicit closed-form $g(s)$ yields no-trade band width $(6\theta^2(1-\theta)^2)^{1/3}\lambda^{1/3} + O(\lambda)$ around $\theta=\mu/\sigma^2$ (vanishing $\lambda^{2/3}$ term) and growth loss $O(\lambda^{2/3})$ (vanishing $\lambda^{1/3}, \lambda$ terms). & 1D constant-parameter BS, zero consumption, $\lambda<\lambda_0$ for $\theta>1$; primary-text algebra slip in Sec.~6.3 mid-price expansion ($2c/(2-\check\lambda)$ vs.\ $c(1+\check\lambda)$ shifts individual $O(\check\lambda)$ boundaries by $+\frac{1}{2}\theta(1-\theta)$). \textbf{Lesson:} Small proportional costs induce a wide $O(\lambda^{1/3})$ no-trade region but only a second-order $O(\lambda^{2/3})$ Kelly growth drag. \\[2.5pt]
-
-32 & \citet{GrossmanZhou1993} & 1D continuous Black--Scholes, infinite-horizon CRRA \& log utility; published (\textit{Math.\ Finance} 1993). & Running peak-to-trough drawdown floor $W_t \ge \alpha M_t$ and cushion CPPI optimal growth. & Prop.~2.1 / Sect.~3.1 / Thms.~4.1--4.2: unconstrained Merton/Kelly violates any $\alpha>0$ a.s.; at $\lambda=0$, $x^*_t = k(W_t-\alpha M_t)$ with $k = \mu/(\sigma^2[(1-\alpha)A+\alpha])$ pulls effective RRA toward log utility ($A=1$: $k=\mu/\sigma^2$, growth scaled by $1-\alpha$); expected risky share falls at $O(\sqrt{h})$ at highs. & Single frictionless GBM, infinite horizon; $\lambda>0$ existence in Thm.~4.1 is numerical only; Lemma~4.1 omits local-martingale integrability check (critical for $A>1$); log-utility verification omitted. \textbf{Lesson:} Hard peak-to-trough drawdown floors turn Kelly/CRRA into cushion CPPI policies pulling effective risk aversion toward log utility. \\[2.5pt]
-
-33 & \citet{HansenScheinkman2009} & Continuous-time Markov jump-diffusions (finite-activity jumps); published (\textit{Econometrica} 2009). & Perron--Frobenius operator factorization $M_t = e^{\rho t}\hat M_t \varphi(X_0)/\varphi(X_t)$ of long-term risk. & Props.~6.1--6.2, 7.1--7.4: Harris recurrence under twisted $\widehat{\Prob}$ uniquely selects minimal principal eigenvalue $\rho$ (Prop.~7.2); Eq.~(19) casts $e^{-\rho t}\varphi(X_t)$ as a num{\'e}raire; separates linear Gaussian vs.\ nonlinear Feller long-run risk prices (Sect.~8). & Purely Markovian, excludes infinite-activity jumps; \textit{primary-text slips:} p.~220 reverses spectral-radius bound ($\lambda\ge\|F\|$ for $\lambda\le\|F\|$); p.~218 sign error on $d\rho/d\gamma_o^g$; p.~228 Proof of Prop.~C.1 flips stopping-time indicators. \textbf{Lesson:} Stochastic stability uniquely anchors the Perron--Frobenius permanent--transitory SDF decomposition in nonlinear Markov economies. \\[2.5pt]
-
-34 & \citet{Ishijima1999} & CRSP monthly 749 surviving NYSE/AMEX stocks (1971--95, OOS 1993--95); published (\textit{APFM} 1999). & Incomplete-information ExLog learning: rolling SPOP vs.\ UP vs.\ EP under costs. & U-shaped $L$-profile (at $n=74, \gamma=1\%$: SPOP $-0.66\%$ at $L=12$ vs.\ $+1.51\%$ at $L=\text{ALL}$, UP $1.52\%$, EP $1.48\%$); EP beats SPOP/UP for $n=295,749$; $L=3$ SPOP collapses from $2.67\%$ to $0.24\%$ at $\gamma=2\%$. & Severe survivorship bias (300 unbroken months); tiny 3-year bull-market OOS window; no SEs; coarse $(n+1)$-point UP; minor table/text inconsistencies ($n=274$ vs.\ $295$; zero reported turnover at $\gamma=0\%$). \textbf{Lesson:} Overfitting and turnover erase short-window plug-in log-growth gains. \\[2.5pt]
-
-35 & \citet{IshijimaTakanoTaniyama2004}$^{\dagger}$ & 6 Japanese REITs, daily 2003 (8--11 mos); workshop working paper (Aug~2004). & Discrete-time Markov regime-switching GOP-CAPM (observed \& hidden regimes). & Two-regime EM improves AIC for all 6 J-REITs vs.\ TSE REIT Index and TOPIX; separates large office REITs ($\beta>1$) from smaller non-office REITs ($\beta<1$) and reveals regime $\beta$ shifts. & \textit{Math gap:} Eq.~(2.39) omits between-regime covariance term; tiny 8--11 mo sample; circular cap-weighted REIT proxy; TOPIX $R^2 \le 0.021$; conflates dividend dates and Iraq War shocks. \textbf{Lesson:} Regime-switching GOP betas need exact total-covariance formulas and independent proxies. \\[2.5pt]
-
-36 & \citet{JarrowProtterShimbo2010} & Incomplete càdlàg semimartingale markets + regime shifts; published (\textit{Math.\ Finance} 2010). & Asset price bubbles under NFLVR + Merton No Dominance \& equivalence to charges. & Thms.~4.1--4.4: Type~1/2/3 bubbles \& ELMM-shift bubble birth; Thms.~6.2--6.7: put--call parity holds, puts \& American calls bubble-free (no early exercise), European calls/forwards inherit Type~3 bubble; Thm.~7.5: signed independent futures bubbles; Thm.~8.3: bubbles $\iff$ purely finitely additive charges. & \textit{Verified math gaps:} Thm.~3.2 (Eqs.~3.4/3.9) conditions on $\calF_t$ instead of regime filtration $\mathcal{G}_t$; Thm.~8.3 proof (Eqs.~8.3--8.6) makes $\tau_n$ non-adapted via $\Xi_\nu$ and deletes $\Xi_\nu$ via $\wedge\nu$; Ex.~5.5 mislabels infinite-horizon BS a strict local martingale. \textbf{Lesson:} Market incompleteness permits rational bubble birth and links strict-local-martingale bubbles directly to finitely additive charges. \\[2.5pt]
-
-37 & \citet{JensenKellyMalamudPedersen2026}$^{\dagger}$ & U.S.\ NYSE stocks (1952--2020, OOS 1981--2020, 115 signals); SFI~22-63 / SSRN~4187217 (Jun~2024; \textit{RFS} 2026). & Implementable efficient frontier \& direct cost-aware RFF ridge ``Portfolio-ML.'' & Props.~1--5: net Sharpe falls strictly in $\sigma$ and wealth $w$; closed-form Portfolio-ML (Prop.~4) at $\$10\text{B}, \gamma=10$ (Table~2) earns $1.33$ net SR ($0.086$ utility, $0.25$ turnover) vs.\ Markowitz-ML ($2.06$ gross, negative net), Multiperiod-ML$^*$ ($0.83$, $0.020$), Static-ML$^*$ ($0.81$, $0.030$), and $1/N$ ($0.54$, $-0.051$); elevates Quality/Value/Momentum over Reversal. & NYSE-only sample (AMEX/Nasdaq excluded); quadratic impact only; \textit{working-paper slips:} Prop.~3 states $O(\epsilon^2)$ error vs.\ $O(\varepsilon)$ in Proof (p.~70, omitting state--return covariance); p.~34 drops $1/T$ in posterior variance and calls $99.9\%$ a ``p-value'' ($1-p$); p.~6 writes ``290\%'' gain for $0.086/0.030$ ($+187\%$). \textbf{Lesson:} Embedding trading-cost smoothing directly inside ML estimation rescues the efficient frontier and transforms optimal signal weights. \\[2.5pt]
-
-38 & \citet{KadanTang2020}$^{\ddagger}$ & OptionMetrics 874 S\&P~500 stocks (2000--16, 1.32M stock-days); Advance Access (Jun~2019; \textit{RFS} 2020). & Stock-level deflated RN variance bound $R_f\text{SVIX}_{j,t}^2$ under combined-risk screen $\delta_j=\beta_j/\rho_j^2\le\gamma$. & Prop.~2 / Cor.~1: $\delta_j$ screens NCC ($\gamma\ge\delta_j$) without multiplying the bound; Table~4: mean bound $11.20\%$ ($\hat\delta\le 7$, $\sim 81\%$ of stocks) vs.\ Martin--Wagner $1.64\%$ (Table~9); Table~6: 10--1 decile return spreads $1.00\%$ (1m) to $15.83\%$ (12m); no $R^2_{\text{OS}}$ reported. & \textit{Major Advance-Access bugs:} Table~7 columns cyclically shifted left by 1 across all panels (hiding negative Entire-sample realized-minus-bound across all 10 deciles at 6m/12m); Table~6 category means ($10.68\%$--$43.65\%$) all exceed Entire-sample mean ($7.69\%$) at 12m; Eq.~(16) drops $1/\lambda$; undisclosed one-sided stars. \textbf{Lesson:} Stock-level option bounds require screening on $\beta_j/\rho_j^2 \le \gamma$, yielding strong cross-sectional predictability subject to Advance-Access table checks. \\[2.5pt]
-
-39 & \citet{KaratzasKardaras2007} & General semimartingales, convex constraints $\calC$, stopping horizon $T$; published (\textit{F\&S} 2007). & Constrained num{\'e}raire portfolio $\rho$, supermartingale deflators $\calD_{\calC}$, $\text{NUPBR}_{\calC}$. & Thm.~3.15: predictable triplet characterization ($\text{NUIP} + \Psi_T < \infty$); Prop.~3.19: equivalence with relative log-optimality; Thm.~4.12: $\rho$ exists $\iff \calD_{\calC}\neq\emptyset \iff \text{NUPBR}_{\calC}$; Prop.~4.19: minimal condition for all utility maximization. & Ex.~4.7 proves NA lacks predictable characterization (unlike NUPBR); frictionless exogenous prices; open question (Rem.~4.17) on instant arbitrage with jumps at $t=0$. \textbf{Lesson:} Definitive semimartingale duality centering finance on NUPBR and the num{\'e}raire portfolio. \\[2.5pt]
-
-40 & \citet{KaratzasRuf2017} & Frictionless continuous nonnegative semimartingales (weights may hit $0$); published (\textit{F\&S} 2017). & Lyapunov generating functions ($ZG(\mu)$ supermartingale), additive vs.\ multiplicative FGPs. & Thms.~3.7--3.8: concave $\implies$ Lyapunov (under deflator at boundary; fails for ranked weights, Ex.~7.4); Thm.~5.1: additive $V^\phi = G(\mu)+\Gamma^G$ yields horizon-independent strong relative arbitrage $\forall T\ge T^*$; Ex.~5.3/5.5/6.2: entropy, quadratic, Gini \& rank portfolios. & \textit{Verified math gap:} Thm.~5.2 proof Eq.~(5.2) (pp.~771--772) requires $d\Gamma^G\ge 0$ (Lyapunov) even for $T^*$, not mere regularity; Ex.~6.2 (p.~777) omits $\mu_i$ in numerator of $\Pi_i^{G_L}$; closed fixed-$d$ frictionless market. \textbf{Lesson:} Lyapunov functions extend SPT to non-$C^2$ and boundary-hitting markets and unlock horizon-independent additive relative arbitrage. \\[2.5pt]
-
-41 & \citet{Kardaras2012} & 1D real-valued (possibly negative) semimartingales; published (\textit{F\&S} 2012). & Equivalence of $\text{NA}_1$ (market viability) and Equivalent Local Martingale Deflator (ELMD). & Thm.~2.1: $\text{NA}_1 \iff \exists$ ELMD; Thm.~3.1: constructs $\epsilon$-close measure $\tilde\Prob$ whose log-optimal num{\'e}raire $\tilde X$ satisfies interior FOCs so $1/\tilde X$ is a true $\tilde\Prob$-local martingale deflator (upgrading supermartingale deflators). & Proved strictly for 1D $S$ (Rem.~2.3 \& \S3.2.5 note 9-case jump-tilting does not extend to $d>1$; later resolved by \citealp{TakaokaSchweizer2014,KabanovKardarasSong2016}); minor typos on pp.~663 \& 666. \textbf{Lesson:} Establishes $\text{NA}_1 \Leftrightarrow \text{ELMD}$ via log-utility under an $\epsilon$-close measure change. \\[2.5pt]
-
-42 & \citet{KardarasRobertson2012} & Continuous diffusions, known $c(x)$ \& completely unknown drifts $\Pi$; published (\textit{Ann.\ Appl.\ Prob.}\ 2012). & Minimax robust asymptotic growth via principal eigenpair $L\eta^* = -\lambda^*\eta^*$. & Thm.~2.1: $\lambda^* = \sup_V\inf_{P\in\Pi^*} g(V;P)$ attained by functionally generated wealth $V^*_t = e^{\lambda^* t}\eta^*(X_t)$ (num{\'e}raire under $P^*$); Thm.~4.5: $V^*$ is the $T\to\infty$ ucp limit of Fernholz--Karatzas optimal arbitrage $V^T$; Exs.~6.1--6.7 show $\eta^*$ can blow up on $\partial E$. & Requires known covariance $c(x)$ and $\eta^*$-dependent $\Pi^*$; \textit{proof slips:} Ex.~6.4 (p.~1602) invokes Eq.~(5.11) where the integral diverges at $0$ (holds via Lemma~7.2); fn.~2 calls $(1/T)\log(X_T/X_0)$ unbiased for $b$ (omits $-\frac{1}{2}\sigma^2$); Thm.~2.1 proof drops $1/t$. \textbf{Lesson:} Under complete drift ambiguity with known volatility, robust optimal growth is functionally generated by the principal diffusion eigenfunction. \\[2.5pt]
-
-43 & \citet{Kelly1956} & Discrete memoryless noisy channels \& horse-race wagering; published (\textit{BSTJ} 1956). & Exponential capital growth rate $G$ equated to Shannon's mutual information rate $R$. & Fair/unfair odds (no take): $a(s/r)=q(s/r)$ ignores posted odds, giving $G_{\max}=H(\alpha)-H(X\mid Y)$ (increment $= R$); Track take (Eq.~3, pp.~923--925): exact reserve algorithm $a(s)=\max(p(s)-b/\alpha_s,0)$ revealing negative-EV hedging paradox. & Explicitly disavows log utility (``gambler's wife'' counterexample, pp.~925--926); proves dominance over constant-proportion rules only, leaving dynamic rules open; i.i.d.\ known probabilities. \textbf{Lesson:} Links multiplicative capital compounding directly to Shannon information rates without invoking utility theory. \\[2.5pt]
-
-44 & \citet{KellyMalamudZhou2024} & High-dim.\ RMT ridge regression; CRSP + 15 Goyal--Welch (1930--2020); published (\textit{JF} 2024). & ``Virtue of Complexity'' ($P/T = c \to \infty$) for OOS return timing \& Sharpe maximization. & Thm.~1: under misspecification and optimal ridge $z_*$, OOS SR \& $R^2$ rise monotonically past $c=1$ (``permanent ascent''); Table~I (12k RFFs, $z=10^3$): SR $0.47/0.42/0.41$ ($0.54$ long-only), IR $0.31/0.25/0.24$ ($t=2.2$--$2.9$), strong positive skew ($+0.9$ to $+2.5$). & Assumes uniform signal dispersion (Assumps.~4--5); zero trading costs; post-1975 IR halves; \textit{primary-text slips:} p.~463 conflates SR ($0.47$) with IR ($0.31$), Eq.~(21) miswrites $\cos$ Taylor expansion, Prop.~6(iii) flips sign of exploding leverage. \textbf{Lesson:} Overparameterized ridge predictors beat parsimony out of sample even when conventional $R^2$ is tiny. \\[2.5pt]
-
-45 & \citet{KoganRossWangWesterfield2006} & Continuous-time complete BS terminal-wealth economy; published (\textit{JF} 2006). & Decoupling of irrational wealth survival from persistent SDF and Sharpe-ratio impact. & Props.~1--7: pessimistic irrational traders ($\eta<0$) vanish exponentially ($\alpha_{n,t}\to 0$) yet hold SR at $0.45$ vs.\ rational $0.15$ (Figs.~2--3) via high-marginal-utility crash bets; moderate optimists ($0<\eta<2(\gamma-1)$, Prop.~4) drive $\gamma>1$ rational traders extinct! & No intermediate consumption (exogenous $100\%$ saving) and finite $T$; unbounded lognormal $D_T\to 0$; minor slips in p.~199 sign, Fig.~7 caption, and Prop.~3 proof constants. \textbf{Lesson:} Wealth extinction does not guarantee rational pricing when vanishing agents distort extreme-state marginal utility. \\[2.5pt]
-
-46 & \citet{KoganRossWangWesterfield2017}$^{\ddagger}$ & General infinite-horizon complete exchange economies; Accepted Ms.\ (Nov~2016; \textit{JET} 2017). & Curvature--entropy race governing general market selection \& primitive-SDF price impact. & Thm.~4.1 / Cors.~4.2--4.3, 4.7 / Props.~4.4--4.6, 5.1--5.8: unifies Sandroni, Blume--Easley, Kogan et al.\ (2006) \& Yan via $\int A(x)\,dx / (-\ln\lambda\xi_t)$; bounded RRA or bounded $D_t$ gives extinction + zero primitive-SDF impact; slow DARA yields $w_t\to 1/2$; knife-edge $\mu=\delta^2/2$ yields $w_t\to 0$ with persistent SDF impact (Ex.~3.1). & Frictionless complete markets, identical separable utility (no EZ); proofs of Props.~5.6--5.8 \& examples in separate online appendix; Accepted-Ms.\ Thm.~4.1 omits explicitly stating $\xi_t\to 0$. \textbf{Lesson:} Market selection is a three-way race between endowment growth, local utility curvature decline, and belief-error accumulation. \\[2.5pt]
-
-47 & \citet{KornSchal1999} & Multi-period discrete time (bounded returns); published (\textit{MMOR} 1999). & Unification of GOP, strict num{\'e}raire, value-preserving, and interest-oriented portfolios. & Thm.~4.12 (unique GOP); Thms.~4.14/4.22 (boundary condition for strict num{\'e}raire, always holds on finite $\Omega$); Ex.~5.4 (GOP \& EMM exist, yet no strict num{\'e}raire); Thm.~5.18 ($Q^* = Q^o$ iff binomial!). & Boundedness \& uniform NA assumptions; value-preserving option hedges require capital injections; sharp contrast between discrete ($Q^*=Q^o$ only if complete binomial) and continuous diffusions. \textbf{Lesson:} Strict martingale num{\'e}raires can fail to exist even when GOP and EMM both exist. \\[2.5pt]
-
-48 & \citet{KornSchal2009} & One-period discrete time with convex constraints $C$; published book chapter (de Gruyter 2009). & Weak (Becherer) vs.\ strict num{\'e}raire portfolio and $\text{NUIP}$ ($\calI \cap \check{C} = \emptyset$). & Translates Karatzas--Kardaras convex-constraint machinery to accessible 1-period discrete time; Prop.~4.1 ($\text{NUIP}$ necessary/sufficient); Ex.~D (infinite $\E\log V$ yet unique weak num{\'e}raire); insurance/portfolio applications. & Restricts explicitly to 1-period setting (citing myopia for multi-period extension); clarifies terminology cleanly across weak vs.\ strict num{\'e}raire concepts. \textbf{Lesson:} Accessible discrete-time bridge to modern constrained viability theory. \\[2.5pt]
-
-49 & \citet{KozakNagelSantosh2020}$^{\ddagger}$ & CRSP 50 anomalies, 80 WFR \& 1,375/3,400 interactions (1926--2017); Accepted Ms.\ (\textit{JFE} 2020). & Economically grounded $L^2$-shrunk cross-sectional SDF $\hat b = (\Sigma+\gamma I)^{-1}\bar\mu$. & Eqs.~18--29: prior $\mu\sim\mathcal{N}(0,\frac{\kappa^2}{\tau}\Sigma^2)$ ties $\gamma=\tau/(\kappa^2 T)$ to max $\text{SR}^2$; pure $L^1$ fails while dense $L^2$ delivers pure OOS (2005--17, Table~4) CAPM $\alpha$: $12.35\%$ (50 anom.), $20.05\%$ (80 WFR), $25.00\%$ (1,375 inter., beating 5-PC by $+12.41\%, t=3.81$). & Static unconditional $b$, known $\Sigma$, zero trading costs, linear MVE (not log-GOP); text (p.~37) cites ``30\%'' CV $R^2$ for 50 anomalies vs.\ Fig.~4 peaking at $\approx 24\%$; minor caption/typo slips (Eq.~29, Fig.~8). \textbf{Lesson:} Robust high-dimensional SDF/GOP estimation requires dense $L^2$ shrinkage crushing low-variance PCs rather than characteristic sparsity. \\[2.5pt]
-
-50 & \citet{LePlaten2006} & 104 DataStream world sector indices, daily 1973--2006; published (\textit{JRF} 2006). & Approximating GOP via PGFs mapping estimated GOP weights to long-only diversified indices. & Terminal values ($100$ start): MCI $3{,}470 <$ DWI $4{,}403 <$ EWI $7{,}960 \lesssim$ WSI $8{,}048$; Student-$t$ best SGH fit for all four ($\hat\nu = 4.50$--$4.65$). & Zero transaction costs on daily rebalancing; huge $\mu_t = 1{,}000$ makes WSI nearly identical to EWI ($+1.1\%$ over 33.7 yrs); drops jump terms without test; Fig.~3 caption swaps EWI/MCI order. \textbf{Lesson:} Naive sector equal-weighting captures virtually all of the PGF gain over cap-weighting. \\[2.5pt]
-
-51 & \citet{Long1990} & Discrete (\& continuous App.~B); 7 U.S.\ asset classes (NYSE size quintiles, bonds, bills); published (\textit{JFE} 1990). & Strict num{\'e}raire portfolio: $\E_t[(1+R_j)/(1+R_N)] = 1$ under $\Prob$ for abnormal returns. & Thm.~1: num{\'e}raire portfolio exists iff no profit opportunities (unique return); Thm.~2: myopia \& complete-market $\pi_e = \Prob(e)$; Thm.~3: MV tangency leverage; empirical VW NYSE ($T^2$ $p=0.314$) \& QML proxy ($p=0.397$) beat levered MKT. & Appendix~B's claim that NA alone suffices in continuous time is too strong (requires NUPBR/martingale density); relies on interior strict-martingale FOCs; frictionless short sales. \textbf{Lesson:} Pioneered physical-measure num{\'e}raire pricing and num{\'e}raire-denominated abnormal returns. \\[2.5pt]
-
-52 & \citet{MacLeanThorpZiemba2010} & Expository synthesis across binary games, lognormal diffusions \& CRRA; published (\textit{QF} 2010). & Good/bad properties of full vs.\ fractional Kelly and estimation-error sensitivity. & Catalogs 11 good / 3 bad properties; Table~1 (Chopra--Ziemba): mean:var:cov error losses $\sim 100:3:1$ for log utility vs.\ $20:2:1$ at $RT=50$; 700-wager bad run turns $\$1{,}000\to \$18$ full vs.\ $\$145$ half Kelly; shows fractional Kelly $\neq$ CRRA on coin bets ($f_\alpha^*=(p^\lambda-q^\lambda)/(p^\lambda+q^\lambda)$). & Expository (no new simulations); \textit{primary-text slips:} Obs.~7 Lemma sets $u(\lambda w)=0$ instead of FOC; Good \#10 repeats \#9; diagonal-$\Sigma$ Kelly is $\propto \text{SR}_i/\sigma_i$ (not $\text{SR}_i$); Obs.~6 157-yr GBM example underspecified ($\le 33.7$ yrs unlevered). \textbf{Lesson:} Full Kelly's extreme drift-error sensitivity and finite-sample drawdowns make fractional scaling indispensable in practice. \\[2.5pt]
-
-53 & \citet{Martin2017}$^{\ddagger}$ & OptionMetrics S\&P~500 options (1996--2012, 1.17M quotes); Advance Access (\textit{QJE} 2017). & Option-implied $\text{SVIX}^2$ equity-premium lower bound; exact equality under GOP ($M_T=1/R_T$). & Eqs.~4--5/12--15: under NCC, annualized bound $R_f\text{SVIX}^2$ averages $4.64\%$--$5.00\%$ (Nov~2008 peak $55.0\%$ 1-mo / $21.5\%$ 1-yr); zero-parameter $R^2_{\text{OS}}$ up to $4.86\%$ (6-mo) \& $4.73\%$ (1-yr); Results~1--4: real-world expectations, crash probs, VIX = RN entropy, $\text{SVIX}<\text{VIX}$ every day; survey $\Corr \in [-0.53,-0.37]$. & NCC not guaranteed by no-arbitrage alone (fails if $\gamma<1$); wide Hansen--Hodrick SEs on 16-yr sample; p.~16 text writes 1-yr min $1.22\%$ vs.\ Table~I $1.47\%$. \textbf{Lesson:} Connects option prices directly to the log-utility/GOP risk premium with strong parameter-free out-of-sample power. \\[2.5pt]
-
-54 & \citet{MartinWagner2019}$^{\ddagger}$ & OptionMetrics S\&P~500 \& S\&P~100 stocks (1996--2014); Accepted Article (\textit{JF} 2019). & Single-stock GOP forward-neutral projection yielding $\text{SVIX}_t^2+\frac{1}{2}(\text{SVIX}_{i,t}^2-\overline{\text{SVIX}}_t^2)$. & Eqs.~14--17: linearizing $\beta^{*2}\approx 2\beta^*-k$ yields zero-parameter stock expected returns beating historical market ($R^2_{\text{OS}}=+3.82\%$), stock mean ($+27.1\%$), CAPM, and univariate characteristics at 1~yr (Tables~IX--X); absorbs Size/B/M/Beta/Mom (Tables~VI--VII). & Contains \emph{no} long-short trading-strategy alphas or Sharpe ratios; relies on strong residual-variance homogeneity (FE Table~III rejects $\sum w_i\alpha_i=0$ at $p=0.000$); uses interpolated Volatility Surface IVs. \textbf{Lesson:} Forward-neutral GOP projection turns individual stock options into parameter-free cross-sectional return forecasts. \\[2.5pt]
-
-55 & \citet{OrabonaPal2016}$^{\dagger}$ & Adversarial online linear optimization (Hilbert) \& experts ($\Delta_N$); \texttt{arXiv:1602.\allowbreak 04128v4} (Nov~2016; \textit{NeurIPS} 2016). & Fenchel duality reducing parameter-free ML to adversarial Krichevsky--Trofimov Kelly coin betting. & Thms.~3--4, 13 \& Cors.~5--6: adaptive KT Kelly $\beta_t = \sum_{i<t}g_i/(t+\delta)$ achieves minimax-optimal $O(\|u\|\sqrt{T\ln(1+\|u\|T)})$ OLO regret in $O(1)$ time and $O(\sqrt{T(1+D(u\|\pi))})$ expert regret in $O(N)$ time with zero learning-rate tuning; matches oracle OGD/Hedge on LIBSVM \& Hadamard benchmarks. & Worst-case in $T$ (not second-order $\sum\|g_t\|^2$); Alg.~2 requires known $T$ (experiments drop $T/2$); \textit{primary-text slips:} Cor.~5 $T=0$ singularity \& App.~F.1 drops $\|u\|$ and double-counts $\epsilon$; Thm.~13 proof swaps signs. \textbf{Lesson:} Kelly wealth-growth betting provides the exact dual engine for parameter-free online learning. \\[2.5pt]
-
-56 & \citet{Peters2019} & Conceptual physics/economics perspective + 18-subject lab experiment; published (\textit{Nature Physics} 2019). & Ergodicity economics: time-average log-growth transform $v(x)=\ln x$ replacing EUT. & $+50\%/-40\%$ fair coin toss: ensemble $+5\%$/round ($>10^{20}$ by $t=1{,}000$) vs.\ time-average $-5.27\%$/round ($<10^{-20}$, Figs.~1--2); Meder et al.\ 18-subject experiment ($11{,}232$ choices, Fig.~3) shifts CRRA $\eta$ rightward in multiplicative vs.\ additive gambles. & Caricatures modern dynamic economics as static ensemble-wealth maximization; ignores finite horizons, consumption, ruin-boundary pathologies, and large inter-subject $\eta$ dispersion even in Fig.~3. \textbf{Lesson:} Popularized non-ergodic compounding intuition but overreaches in claiming log growth replaces expected utility. \\[2.5pt]
-
-57 & \citet{Platen2002} & Continuous complete markets; published (\textit{Adv.\ Appl.\ Prob.} 2002). & Founding continuous-time Benchmark Approach without EMM; arbitrage amounts \& HJM. & Thm.~2.1 (mutual fund theorem); Sect.~2.8 ($\text{BESQ}^4$ minimum-variance-drift GOP); Def.~3.3 (arbitrage amount $A_\delta$, Fig.~1 peaks at $\approx 2.5\times 10^{-9}$ for $T=10$); Thm.~3.5 (HJM without EMM). & Restricted to complete invertible diffusions; horizon-dependent arbitrage amount $A_\delta$ looks tiny at $T=10$ ($10^{-9}$) yet explodes to $>97\%$ discount by $T=88$ yrs; minor subscript font loss. \textbf{Lesson:} Even $10^{-9}$ supermartingale deficits disqualify EMM frameworks while remaining viable. \\[2.5pt]
-
-58 & \citet{Platen2004RiskMgmt}$^{\dagger}$ & General infinite-horizon semimartingales; Nov~2003 preprint of 2004 World Sci.\ chapter. & Perturbation derivation of GOP = num{\'e}raire portfolio and fair pricing on $[0,\infty]$. & Lemma~2.7 / Cor.~2.9: GOP $\iff$ supermartingale property; Cor.~4.5: pathwise max long-term growth; Cor.~5.4: minimal replicating price; Sect.~6 five analytical models ($\text{BESQ}^4$, jumps, discrete lognormal). & Wording slip in Cor.~5.4 text (``less than or equal to'' contradicts Eq.~5.6 and proof); postulates num{\'e}raire existence (Assump.~2.11) rather than characterizing it via predictable triplets. \textbf{Lesson:} Clean unified derivation of real-world pricing on $[0,\infty]$. \\[2.5pt]
-
-59 & \citet{Platen2004Jumps} & Complete continuous + intensity-based jump markets; published (\textit{JAP} 2004). & Explicit GOP in jump-diffusion markets without EMM; completeness \& hedging. & Prop.~2.1: nonlinear GOP jump exposure $c^k = \theta^k/(h^k - \theta^k)$ requiring $h^k > \theta^k$; Thm.~3.1: martingale-representation replication \& minimal fair price; Def.~3.5: supermartingale deficit $\Lambda_\delta$. & Requires exact $1$-to-$1$ securitization ($d$ assets for $d$ shocks), no simultaneous jumps, and non-random jump sizes; repurposes ``FLVR'' terminology for quantitative deficit $\Lambda_\delta$. \textbf{Lesson:} Priced jump risks enter GOP weights nonlinearly and always increase optimal growth. \\[2.5pt]
-
-60 & \citet{Platen2004World} & Continuous markets; empirical world stock index; published (\textit{IJTAF} 2004). & Tracking-rate log-shortfall identity and model-free $\text{BESQ}^4$ drift observability. & Eq.~(2.23): $d(\log S^{\delta^*} - \log S^\delta) = \frac{1}{2}R_\delta^d dt + \text{martingale}$; Lemma~3.1 / Thm.~3.1: $\alpha(t) = 4\frac{d}{dt}\langle\sqrt{\bar S^{\delta^*}}\rangle_t$, identifying discounted GOP trend from quadratic variation. & Same single-factor diversification regularity as \#61; Thm.~3.1 requires true martingality of $\bar S^{\delta^*} - 4\varphi$; empirical calibration relies on smoothness of $\alpha(t)$. \textbf{Lesson:} Quadratic variation of $\sqrt{\bar S^{\delta^*}}$ offers a high-frequency window on GOP drift. \\[2.5pt]
-
-61 & \citet{Platen2005DivJumps} & Expanding $d$-asset jump-diffusion markets; published (\textit{APFM} 2005). & Jump-diffusion Diversification Theorem via tracking rate $R_d^\delta(t)$. & Thm.~3.6: under $|\pi^j|\le K_2 d^{-1/2-K_1}$ and bounded factor reach $\E[(\sum_j |\sigma_d^{j,k}|)^2]\le K_5$, $\E[R_d^\delta(t)] \le K_2^2 K_5 d^{-2K_1} \to 0$; $d=50$ simulation shows EWI tracks GOP closely. & Regularity Def.~3.2 rules out pervasive non-GOP common factors across $O(d)$ benchmarked assets; forces vanishing cash weight $\pi^{(0)}\to 0$; proves pointwise-in-$t$ probability convergence only. \textbf{Lesson:} Diversification theorems implicitly assume a single common (GOP) factor structure. \\[2.5pt]
-
-62 & \citet{Platen2005Role} & Continuous markets; published (\textit{Aust.\ Econ.\ Papers} 2005). & Unifying GOP roles: HJB risk aversion $J_\delta$, efficient growth curve, specific vs.\ general risk. & Eq.~(3.12)--(3.26): Arrow--Pratt RRA $J_\delta = 1/(1-\gamma)$ gives $\pi = \pi_{\delta^*}/J_\delta$; efficient growth $g_\delta = r + |b_\delta||\theta| - \frac{1}{2}|b_\delta|^2$ peaks at $|b_\delta|=|\theta|$ and returns to $r$ at $2|\theta|$ (Figs.~1--2); Basle risk split. & Substantial overlap with \#63 and \#58; HJB embedding assumes deterministic $(b_t,\theta_t)$ (suppressing intertemporal hedging demands); market = GOP requires $\pi^0_{\bar\delta} = \pi^0_{\delta^*}$. \textbf{Lesson:} Clarifies exact geometry of overbetting and fractional Kelly in continuous diffusions. \\[2.5pt]
-
-63 & \citet{Platen2006MF} & Continuous complete diffusions; published (\textit{Math.\ Finance} 2006). & Utility-free CAPM, two-fund GOP separation, $\text{BESQ}^4$ identity, and MMM. & Thm.~3.1--3.2: locally optimal portfolios \& utility-free ICAPM; Eq.~(4.5)/(4.8): model-free $\text{BESQ}^4$ GOP with $\phi_t - \phi_0 = 4\langle\sqrt{\bar S^{\delta^*}}\rangle_t$; MMM predicts Student-$t(4)$ vs.\ empirical $\bar\nu \approx 3.94$ across 34 currencies. & Utility-free CAPM rests on Assumption~3.1 (all investors maximize \emph{instantaneous} drift/vol, ignoring Merton hedging demands); $\phi\in C^2$ is a smoothness ansatz. \textbf{Lesson:} Flagship journal synthesis of the continuous Benchmark Approach and MMM. \\[2.5pt]
-
-64 & \citet{Platen2008MinimalPrice}$^{\dagger}$ & General market framework; U.S.\ 1920--2007 ZCB illustration; QFRC Paper~215 (Feb~2008). & Law of the Minimal Price replacing the Law of One Price. & Proves fair replicating portfolio is cheapest among nonnegative replicating portfolios; illustrates fair ZCB systematically outperforming savings account on U.S.\ 1920--2007 data (Fig.~1.1). & Working paper largely reproduced in \citet{Platen2011Kelly} (\#66) and expanded in \citet{Platen2009RealWorld} (\#65); same stationarity and peso-problem caveats. \textbf{Lesson:} Articulates the conceptual break from Law of One Price to minimal replication. \\[2.5pt]
-
-65 & \citet{Platen2009RealWorld}$^{\dagger}$ & Observable discrete trading times; U.S.\ S\&P~500 + T-bills (Jan~1920--Mar~2009); QFRC Paper~262 (Nov~2009). & Real-world pricing of long-term ZCBs, puts, and variable annuities; liquidity premium view. & Calibrated stylized MMM ($\eta\approx 0.054, \alpha\approx 0.01468$): 88-yr fair ZCB $\$0.00077$ vs.\ savings bond $\$0.0335$ ($>97.7\%$ discount); monthly delta hedge max benchmarked error $\approx 6\times 10^{-5}$; closed-form fair put. & Working paper; massive long-horizon discount assumes stationary $\eta$ and $\alpha$ over 89 years, deterministic $r$, and S\&P~500 = GOP; exposed to peso problem. \textbf{Lesson:} Benchmark pricing predicts dramatic long-dated savings specifically on non-vanishing payoffs. \\[2.5pt]
-
-66 & \citet{Platen2011Kelly} & Model-independent continuous time; published book chapter (World Sci.\ 2011). & Kelly portfolio as num{\'e}raire, Law of Minimal Price, and Diversification Theorem. & Four optimality facets of Kelly; Thm.~4.1 (Law of Minimal Price); Cor.~5.1 (real-world pricing); Thm.~6.2 (no strong arbitrage); Thm.~7.1 (diversification approximation). & Heavy verbatim overlap (Sects.~2--6) with \citet{Platen2008MinimalPrice} (dropping empirical U.S.\ ZCB exercise and appending Sect.~7 Diversification Theorem); minor OCR garbling in Eqs.~(7.4)--(7.5). \textbf{Lesson:} Concise handbook exposition linking Kelly theory to Benchmark pricing. \\[2.5pt]
-
-67 & \citet{Platen2025BenchmarkNeutral}$^{\dagger}$ & Continuous diffusion MMM; global MCI (1984--2014); \texttt{arXiv:2407.\allowbreak 01542v1} (Jul~2024; \textit{QF} 2025). & Benchmark-neutral measure $dQ_{S^*}/dP \propto S^*/S^{**}$ pricing via unleveraged stock GOP $S^*$. & Thms.~3.2, 4.1, 4.2: $Q_{S^*}$ eliminates drift $\lambda^*_t$ while matching minimal real-world prices for BN-replicable claims; under deterministic-activity MMM, $Q_{S^*}\sim P$ while $Q_{S^0}$ fails; 30-yr savings-indexed ZCB priced at $\approx 0.76$ ($<1.5\%$ / $<0.18\%$ daily hedge P\&L). & Formalizes BN-replicable claims only (defers non-replicable claims to future work, p.~22); $0.18\%$ activity-time hedge uses in-sample 1984--2014 OLS, zero TC, and faces calendar-vs.-activity maturity mismatch; Eq.~(3.10) \& (5.1) typos. \textbf{Lesson:} Switching num{\'e}raire to the unleveraged stock GOP eliminates drift estimation while keeping minimal pricing exact. \\[2.5pt]
-
-68 & \citet{PlatenHeath2006} & 702-page comprehensive monograph (15 chapters, 199 figures); published (Springer 2006). & Complete textbook synthesis of the Benchmark Approach (probability to numerical SDEs). & Unifies real-world/actuarial/risk-neutral pricing (Ch.~9), continuous markets \& diversification (Ch.~10), portfolio optimization (Ch.~11), stochastic volatility \& $\text{BESQ}^4$ MMM (Ch.~12--13), jumps (Ch.~14), and numerical trees/PDEs (Ch.~15). & Canonical reference for the Benchmark Approach; predates general semimartingale $\text{NA}_1$ theory \citep{KaratzasKardaras2007,Kardaras2012} and benchmark-neutral extensions \citep{Platen2025BenchmarkNeutral}. \textbf{Lesson:} Definitive reference monograph for Platen's framework. \\[2.5pt]
-
-69 & \citet{PlatenRendek2008} & 12 regional/sector world indices in 27 currencies (daily 1973--2006; 214,658 pooled obs.); published (\textit{JSTP} 2008). & Empirical log-return distribution of GOP proxies within the GH/SGH class. & Pooled $\text{EWI}_{104s}$ MLE yields $\hat{\bar\alpha}=0, \hat\nu=4.33$, $L_n=4\times 10^{-7}$ vs.\ NIG $1{,}305$, Hyp $2{,}711$, VG $3{,}407$; $\hat\nu\in[3,5]$ across currencies; EWI/WSI consistently beat DWI and MCI. & \textit{Inference subtlety:} $\bar\alpha=0$ lies on the SGH parameter boundary (null is $\frac{1}{2}\delta_0+\frac{1}{2}\chi^2_1$, \citealp{SelfLiang1987}), and Eqs.~(3.13)--(3.14) apply \emph{lower} $\chi^2$ quantiles ($0.000157, 0.000002$) instead of upper rejection cutoffs; i.i.d.\ log-likelihood ignores volatility clustering. \textbf{Lesson:} Power-law Student-$t$ ($\nu\approx 4$) tails are a robust stylized fact, but boundary LR tests need proper calibration. \\[2.5pt]
-
-70 & \citet{PlatenRendek2010Sim}$^{\dagger}$ & Exact/almost-exact long-horizon sims ($T=150$, $d=1{,}000$) across 5 models; QFRC Paper~282 (Aug~2010). & Comparing benchmarked EWI vs.\ MCI under BS, Heston, ARCH, gOU, and multi-asset MMM. & EWI stays near constant benchmarked GOP across all 5 models; under multi-asset MMM, benchmarked MCI inherits downward strict-supermartingale drift from constituents whereas rebalanced EWI acts as a hedge restoring martingality. & Working paper (later World Sci.\ festschrift chapter); simulates independent benchmarked idiosyncratic noises (satisfying regularity by construction) and sets $r=0$, zero trading costs, and zero GOP cash weight. \textbf{Lesson:} Clearly isolates how rebalancing removes strict-supermartingale drag in bubbles. \\[2.5pt]
-
-71 & \citet{PlatenRendek2012} & 1,969 DataStream country--ICB subsector indices (1973--2011) + $d=1{,}900$ sim; published (\textit{JAM} 2012). & Naive Diversification Theorem (NDT) explaining \citet{DeMiguelGarlappiUppal2009} via GOP convergence. & $\text{EWI}_{114}$ earns $19.79\%$ ($11.35\%$ vol, Sharpe $1.42$ gross / $1.29$ at 40~bp / $1.17$ at 80~bp) vs.\ MCI $10.8\%$ ($13.4\%$ vol, Sharpe $0.54$); break-even daily cost 200--240~bp; 32-day rebalancing keeps Sharpe $1.35$ at 40~bp. & Well-securitized condition (Def.~2) still rules out common non-GOP factors across $O(\ell)$ benchmarked sectors; mixes pure rebalancing gain with small-country/sector tilts; uses fixed $r=5\%$ for Sharpe. \textbf{Lesson:} Compelling sector-level evidence for naive diversification as a drift-free GOP proxy. \\[2.5pt]
-
-72 & \citet{PlatenRendek2020} & Datastream 23 developed markets (~4,739 stocks, 1984--2014); published (\textit{IJTAF} 2020). & 4-level Hierarchically Weighted Index (HWI) \& strict-supermartingale bubble tests. & Thm.~A.3 (hierarchical diversification); Table~7 (40~bp TC): \texttt{HWI-TC} $14.15\%$ GR ($0.871$ SR) vs.\ \texttt{EWI-TC} $11.30\%$ ($0.642$) \& \texttt{MCI-TC} $9.20\%$ ($0.423$); pooled \texttt{HWI-TC}-benchmarked stock return $-1.67\%$ ($Z=-11.8$, Table~8). & \textit{Severe forensic catches:} Eqs.~(4.3)--(4.6) square Table~8's pooled mean SE as average stock volatility; unclustered 31.47M-obs SEs (Table~10 SE $5.4\times$ larger); extreme small-country weights (NZ $48\times$ cap); steep lag-$k$ microstructure/annualization confounds. \textbf{Lesson:} Hierarchical diversification boosts growth via small-market tilts, but empirical bubble tests require clustered inference. \\[2.5pt]
-
-73 & \citet{PlatenRunggaldier2005} & Multi-factor Markovian jump-diffusions under partial observation $\tilde{\calA}^k$; published (\textit{APFM} 2005). & Real-world filtering, pricing, and hedging under $\Prob$ without measure changes across filtrations. & Prop.~4.1 (Rao--Blackwell variance reduction): observing $m$ extra factors shrinks conditional valuation error variance by $\E[(\tilde u^{k+m}-\tilde u^k)^2\mid\tilde{\calA}^k_t]$; avoids EMM filtration inconsistencies. & Assumes finite-dimensional filters (Kalman / HMM) and observed jump intensities $\tilde\lambda_t(y_t)$; price-taking dynamics. \textbf{Lesson:} Filtering under $\Prob$ with the GOP num{\'e}raire eliminates measure-change conflicts across information levels. \\[2.5pt]
-
-74 & \citet{PlatenRunggaldier2007} & Continuous diffusions with hidden MPR $\theta(t,X_t)$ \& observed empirical covariations; published (\textit{APFM} 2007). & Filtered GOP $\pi^{j,k}_{\delta^*,t}$, information growth gap, utility maximization \& indifference pricing under $\calA^k$. & Cor.~4: $\pi^{j,k}_{\delta^*,t} = \E[\pi^j_{\delta^*,t}\mid\calA^k_t]$ with $\tilde\theta = \E[\theta\mid\calA^k]$; Cor.~5 (Jensen): $\E[\bar g^{\delta^*} - \bar g^{\delta^*,k}] = \frac{1}{2}\sum_i\E[\Var(\theta^i\mid\calA^k)] \ge 0$; Thm.~6: two-fund separation persists; utility indifference pricing is utility-free. & Assumes invertible observed volatility $b(t,Y_t)$, finite-dimensional filter, scalar Markov $\hat S^{0,k}$ for Prop.~9, and price-taking (exogenous $\theta$). \textbf{Lesson:} Quantifies the exact log-growth value of information---a direct building block for AI-investor models. \\[2.5pt]
-
-75 & \citet{QinLinetsky2017} & Non-Markovian positive càdlàg semimartingale SDFs (+ Borel right Markov); published (\textit{Econometrica} 2017). & Martingale long-term SDF factorization $S_t = M_t^\infty/B_t^\infty$ in {\'E}mery's topology; $B^\infty$ as $L$-GOP. & Thms.~3.1--3.5: under $L^1$ convergence $E_t^P[S_T]/E^P[S_T]\to M_t^\infty$, roll-over bonds $B^T\to B^\infty$ in semimartingale topology, $B^\infty$ is GOP \& HJ-maximal under long forward measure $L$, and long-term risk premia vanish under $L$; Thms.~4.1--4.2 recover Hansen--Scheinkman under exponential ergodicity. & Proofs deferred to Supplemental Material; purely theoretical; minor typos in Thms.~3.4 \& 3.5 writing $\lim_{t\to\infty}$ instead of $\lim_{T\to\infty}$ and omitting $\infty$ on $B_t$ in Eq.~(3.8). \textbf{Lesson:} Generalizes Alvarez--Jermann and Hansen--Scheinkman beyond Markov models, establishing the long bond as the GOP under $L$. \\[2.5pt]
-
-76 & \citet{RufXie2020}$^{\dagger}$ & CRSP top-$d$ ($100,300,500$) U.S.\ equities (1962--2016), dividends \& TC; \texttt{arXiv:1904.\allowbreak 08925v1} (Apr~2019; \textit{SIFIN} 2020). & Exact post-TC wealth scaling (Prop.~1) \& empirical stress test of EW, entropy, and smoothed DW FGPs. & Tables~3.1--3.10: $50$~bp proportional TC wipes out EW in \emph{every} setup (daily top-100 ER $+0.80\%\to -0.90\%$; monthly top-100 Sharpe break-even \textbf{22~bp}, Fig.~3.6), while weekly/monthly or $d=500$ entropy ($+0.03\%$--$+0.04\%$) and smoothed DW ($\alpha\in\{0.2,0.6\}$) survive $50$~bp. & Rigid exact-target rebalancing (no no-trade buffer) \& constant TC across 1962--2016; \textit{table bug:} Table~3.10 copies \texttt{DW}$^w$ Wealth/TC verbatim into \texttt{IT}$^w$ row; Table~3.10 caption mis-cites Table~3.1 for Table~3.2. \textbf{Lesson:} Stock-level proportional costs rapidly erase naive EW gains, requiring low-turnover entropy or smoothed functional weights. \\[2.5pt]
-
-77 & \citet{RujeerapaiboonKuhnWiesemann2016}$^{\ddagger}$ & Weak-sense white-noise DRO; 10Ind, 12Ind, iShares \& DJIA (2000--12); Articles in Advance (\textit{Mgmt.\ Sci.}\ 2016). & Distributionally robust finite-horizon growth percentiles ($\text{WVaR}_\epsilon$) via $T$-independent SOCP/SDP. & Thms.~2, 4, 5: closed-form SOCP ($\text{RGOP}/\text{RGOP}^+$) independent of $T$; Rem.~4 retains permanent $1/(2\epsilon)$ variance penalty as $T\to\infty$ ($\kappa\in[32,74]$); Table~6 (50~bp costs, 10Ind/12Ind): $\text{RGOP}^+$ Sharpe $0.1775/0.1805$ vs.\ $1/N$ $0.1130/0.1097$ ($p\le 0.031$) \& GOP $0.0143/0.0225$ ($p\le 0.013$). & Uses quadratic log-return approximation and rules out risk-free cash ($\Sigma\succ 0$); permanent $1/(2\epsilon)$ penalty makes RGOP ultra-conservative on the left decile of the MV frontier; Online Appendices separate. \textbf{Lesson:} Symmetry-reduced DRO turns fragile plug-in Kelly into tractable SOCPs that decisively beat GOP and $1/N$ out of sample. \\[2.5pt]
-
-78 & \citet{Samuelson1971} & Discrete i.i.d.\ multi-period expected utility; published (\textit{PNAS} 1971). & Refutation of the ``False Corollary'' equating asymptotic wealth dominance with expected utility. & Counterexamples proving strict finite-$T$ suboptimality of Kelly for all CRRA $u(x)=x^\gamma/\gamma$ ($\gamma\neq 0$): Pascal ($\gamma=1$, $\$2.70/\$0.30$: $\text{GM}=0.9<\text{AM}=1.5$) and upper-bounded $\gamma=-1$ ($\$2.40/\$0.60$: $\text{GM}=1.2$ vs.\ $\text{HM}=0.96$); nonuniform CARA beats all uniform rules (Eqs.~23--25). & \textit{Primary-text slips:} Eq.~(19) erroneously puts $1/\gamma$ inside the $T$-fold product (flipping signs for $\gamma<0$, even $T$); Eq.~(14) omits $T/2$ exponents; doubly-bounded uniform Thm.~(21) stated without proof; Ref.~2--3 misspell ``Kelley.'' \textbf{Lesson:} Asymptotic wealth dominance never implies finite-horizon expected-utility optimality for non-logarithmic preferences. \\[2.5pt]
-
-79 & \citet{Sandroni2000} & Dynamically complete bounded-dividend Lucas economy, endogenous savings; published (\textit{Econometrica} 2000). & Complete-market belief selection independent of risk aversion \& weak convergence to REE. & Props.~2--6: with equal $\beta$, strong-merging accurate predictors survive regardless of $u^i$ while inaccurate agents vanish (Sect.~3 shows correct-belief $\sqrt{c}$ wipes out wrong-belief log trader via endogenous savings); with $\beta^i$, selection follows $\mathcal{E}^i = \log\beta^i + \lim\frac{1}{t}\sum\mathcal{E}_k^i$; prices converge weakly to REE (Prop.~6). & Requires complete markets and uniformly bounded dividends; strong merging is demanding (continuous-prior Bayesians vanish against exact knowledge, fn.~17); \textit{proof slip:} Prop.~5 treats overlapping $l$-lag errors as uncorrelated (fixable by residue classes). \textbf{Lesson:} Endogenous savings in complete bounded-dividend economies restores pure belief-and-patience selection regardless of risk aversion. \\[2.5pt]
-
-80 & \citet{TakaokaSchweizer2014} & Finite-horizon $\mathbb{R}^d$-valued càdlàg semimartingales (no positivity/boundedness); published (\textit{F\&S} 2014). & Multidimensional $\text{NUPBR} \Leftrightarrow \exists$ strict $\sigma$-martingale density $Z$. & Thm.~2.6 \& Prop.~2.7: proves full $d$-dim equivalence via num{\'e}raire change to maximal 1-admissible wealth $W^{H^*}$ plus DS (1998) FTAP; Rem.~2.8 jump counterexample proves no strict $\sigma$-martingale density need equal $1/W^h$ for any traded portfolio. & Finite horizon only; non-constructive proof does not express $Z$ via predictable triplets; minor inequality typo in Proof line~(a'') (p.~400: $-W^{H^*}_t\ge -1$ before restoring $(H^*\cdot S)_t$) and solo-author acknowledgement vestige. \textbf{Lesson:} Completes the multidimensional semimartingale viability equivalence while separating $\sigma$-martingale deflators from traded reciprocals under jumps. \\[2.5pt]
-
-81 & \citet{WangZhou2020}$^{\ddagger}$ & 1D/multi-asset GBM; 28 sim regimes \& 11 S\&P~500 10-yr windows (2000--20); Early View (\textit{Math.\ Finance} 2020). & Entropy-regularized continuous-time exploratory MV (EMV) reinforcement learning. & Thm.~3.1 (optimal time-decaying Gaussian exploration); Thm.~3.4 (exact exploration cost $\lambda T/2$); Thm.~4.2 (2-step PIT convergence); EMV beats MLE in 28/28 \& DDPG in 23/28 sims (Table~1), and Markowitz in 10/11 S\&P~500 windows at $L=200\%$ (Table~2). & Parametric LQ ansatz identifies only $\rho^2$ (requires known $\text{sign}(\rho)$); zero trading costs; precommitted MV without ruin constraint; Table~2 (p.~31) misprints EW SR cell as ``28.28\%'' and Alg.~1 indents episode updates inside inner loop. \textbf{Lesson:} Entropy-regularized relaxed control yields fast Gaussian RL policies that outclass plug-in MLE and deep RL. \\[2.5pt]
-
-82 & \citet{Yan2008} & Infinite-horizon Lucas growth economy with intermediate consumption; published (\textit{Mgmt.\ Sci.}\ 2008). & Survival index $I_i = \frac{1}{2}\|\delta_i\|^2 + \rho_i + \gamma_i g_D$ \& century-long selection half-lives. & Prop.~2: lowest $I_i$ survives (reversing Kogan et al.\ asymptotically); Fig.~2 (Campbell 2003 calibration): $50\%$ SR mistake yields $\approx 400$-yr wealth half-life at $\gamma=3$ ($\sim 160$--$180$ yr at $\gamma=1$; 100--1,000 yrs across $\delta_2$), overturned by $96$~bp patience edge or $\Delta\gamma>0.54$. & \textit{Genuine proof flaw:} Cor.~1 proof (Eqs.~45--46, p.~1949) uses invalid Lagrange remainder for $\gamma>1$; Eq.~(11) misprints finiteness condition for $d\ln D$; single-factor baseline ignores cross-sectional alpha scaling. \textbf{Lesson:} On aggregate equity, natural selection takes centuries and is easily overturned by $<1\%$ patience, fee, or EIS differences. \\
-\end{longtable}
-\end{landscape}
+This appendix summarizes the 82 core foundational and modern studies reviewed in depth across all seven streams, ordered alphabetically by first author and cited by published journal, conference, or book edition where published. Entries marked $^{\dagger}$ were examined in a working-paper, preprint, or arXiv edition (whose exact dates and report numbers are noted), and entries marked $^{\ddagger}$ were examined in an official publisher pre-pagination release (Early View, Advance Access, OnlineFirst, Articles in Advance, Accepted Article, Accepted Manuscript, or Journal Pre-proof). For item~\#19 (\citet{ChristensenLarsen2007}), both the July~2005 preprint and the 2007 published edition were compared to document substantive proof revisions (\Cref{sec:continuous}). Item~\#20 is by Timothy M.\ Christensen (NYU), distinct from Morten Mosegaard Christensen (items~\#19, \#21, \#22). Each entry names the study and its setting on the left. On the right, it gives the core concept in bold, the main results, our assessment, and the lesson we draw.
+
+\bigskip
+\study{\citet{AcciaioFontanaKardaras2016}}
+  {Multidim.\ nonnegative semimartingales; published (\textit{SPA} 2016).}
+  {$\text{NA}_1$ preservation under progressive ($[0,\tau]$) \& initial ($J$) enlargements.}
+  {Thms.~1.4/1.7 (progressive via $Z=L(1-K)$) \& Thms.~1.11/1.12 (initial under Jacod $(J)$): $\text{NA}_1$ transfers whenever $\Prob[\eta<\infty,\Delta S_\eta\neq 0]=0$ (unconditional for continuous $S$); Ex.~1.5.1--1.5.3 jump failures.}
+  {Maintains Jacod $(J)$ ($\gamma_t\ll\gamma$), covers $[0,\tau]$ only, derives no insider log-utility formula; minor typos in Prop.~3.6(1) \& Proof of Thm.~1.12.}
+  {Continuous markets preserve $\text{NA}_1$ under enlargements; jump arbitrage requires simultaneous price/probability collapse.}
+
+\study{\citet{AlvarezJermann2005}}
+  {Discrete arbitrage-free SDF; U.S.\ 1946--99, 1871--97 \& U.K.\ 1801--98; published (\textit{Econometrica} 2005).}
+  {Permanent/transitory SDF decomposition $M=M^P M^T$ \& Theil entropy GOP bound.}
+  {Props.~1--4: $L_t(M^P_{t+1}/M^P_t)\ge \E_t\log(R/R_\infty)$ (sharpest at GOP); Props.~7--9 rule out stationary CRRA/habit, validate EZ; Tables~I--III: permanent share $76.7\%$--$100\%+$ (equity) tightening to $89.5\%$--$100\%+$ (GOP proxies, $L(M^P)\ge 0.2076$).}
+  {Requires joint stationarity/ergodicity, finite-maturity ($25$--$29$ yr) proxy for $R_\infty$, and in-sample GOP weights; Fig.~5 caption misprints ``1846--1997'' for ``1946--1997.''}
+  {Equity/GOP premia vs.\ tiny bond term premia prove the pricing kernel is overwhelmingly a permanent martingale.}
+
+\study{\citet{BackusChernovZin2014}}
+  {Discrete stationary Markov SDFs; U.S.\ equities, options, bonds \& FX (1927--2008); published (\textit{JF} 2014).}
+  {Cumulant SDF entropy $L_t(m)$, GOP attainment ($r=1/m$) \& horizon curve $H(n)=-\E[y^n-y^1]$.}
+  {Eqs.~5--9, 22: empirical hurdle $I(1)\ge 1\%$/mo \& $|H(n)|\le 0.1\%$/mo; stationary habit drops out of $I(\infty)$; Tables~II--IV: power/ratio-habit fail both, while recursive utility + transient jumps passes cleanly ($I(1)=0.0193, H(120)=0.0005$).}
+  {\textit{Major error:} p.~74 drops $v/2$ in Campbell--Cochrane entropy, doubling Table~III $I(1)$ from true $0.0115$ to $0.0230$ and falsely claiming constant $L_t(m)$ at $b=0$; typos on p.~62 ($0.0100$ vs.\ $0.0010$), Fig.~5, and p.~81 ($r=-1/m$).}
+  {High short-horizon entropy plus flat bond spreads sharply constrain SDF dynamics toward transient jump risk.}
+
+\study{\citet{BansalLehmann1997}}
+  {Discrete SDF; 2 assets (1-mo T-bill + CRSP VW, Feb~1959--Jul~1991); published (\textit{Macroecon.\ Dyn.}\ 1997).}
+  {Maximal expected log-return SDF entropy bound $-\E[\ln M] \ge \E[\ln R_g]$.}
+  {Eqs.~5--8: restricts \emph{all} central moments of $M$ (unlike HJ variance bound); inherits myopia \& num{\'e}raire invariance; stationary habit/recursive terms drop out of raw log-SDF mean; Table~3 rejects CRRA $\alpha \in [1, 3.5]$ while Table~4 passes Campbell--Cochrane at $\alpha \ge 2.12$.}
+  {Tiny 2-asset menu (no size-decile tables); boundary GMM SEs (\texttt{SE~2}) explode near no-arbitrage limits; minor slips (Table~1 swaps Min/Max headers; Eq.~19 exponent sign; Table~4B $\alpha=6.5$ diff).}
+  {Log-SDF entropy restricts all moments and exposes stationarity collapse in habit/recursive kernels.}
+
+\study{\citet{Barberis2000}}
+  {Postwar U.S.\ monthly NYSE + T-bills (1952--95 \& 1986--95); published (\textit{JF} 2000).}
+  {Bayesian estimation risk vs.\ return predictability in multi-horizon CRRA choice.}
+  {i.i.d.\ buy-and-hold ($A=5$): estimation risk cuts 10-yr equity weight $69\%\to 58\%$ (1952--95) and by $35$~pp (1986--95); VAR(1) $d/p$ ($A=10$): $>30$~pp overallocation if ignored; dynamic learning induces negative hedging demand (Fig.~6); log utility ($A=1$) is analytical zero-hedging boundary (Eq.~32).}
+  {Never computes $A=1$ numerically ($A\in\{2,5,10,20\}$); freezes posterior in dynamic VAR (Fig.~5); caps $\omega\le 0.99$ (fn.~7: predictive power utility diverges at $\omega=1$); no leverage or trading costs.}
+  {Bayesian estimation risk cuts long-horizon CRRA equity tilts sharply, leaving log utility as the unique myopic boundary.}
+
+\study{\citet{BiaginiCretarolaPlaten2014}}
+  {General càdlàg semimartingales; published (\textit{MFE} 2014).}
+  {Benchmarked local risk-minimization under $\Prob$ without EMM.}
+  {Thm.~1: unique RM strategy via GKW decomposition under $\Prob$ when $\hat{S}$ is local martingale ($V\equiv 0$); Thm.~2: num{\'e}raire invariance for continuous $\hat{C}^\delta$; closed-form MMM and defaultable-call hedges (Sect.~5).}
+  {Requires $\hat{H}\in L^2(\Prob)$ (whereas $\hat{S}^0\notin L^2$ in MMM); general $V\neq 0$ case still needs minimal ELMM; Sect.~5.3 assumes default $\perp$ market.}
+  {Benchmarking bypasses minimal martingale measure in continuous markets.}
+
+\study{\citet{BlumeEasley1992}}
+  {Discrete i.i.d.\ short-lived Arrow markets, exogenous savings; published (\textit{JET} 1992).}
+  {Equilibrium Kelly dominance ($\alpha_t = q$) under fixed savings \& rationality critique.}
+  {Props.~3.1--3.2 / Thms.~4.1, 5.1--5.5: unique minimizer of $I_q(\alpha)-\log\delta$ captures $100\%$ of wealth; log-utility ``bet-your-beliefs'' rule dominates a.s.\ (Thm.~5.2), whereas correct-belief non-log CRRA loses to near-log misinformed traders (Thm.~5.4); Bayesians dominate (Thm.~6.1).}
+  {Relies on \emph{exogenous} savings rates (later overturned by \citealp{Sandroni2000}); \textit{proof error:} Cor.~4.1(c) (pp.~35--36) infers a.s.\ vanishing from a CLT $O_p(1)$ bound where the LIL allows $\sqrt{T\log\log T}$ fluctuations; Thm.~5.4 prints $(w)^{\sigma^i}$ for $(w)^{1-\sigma^i}$.}
+  {Under fixed savings, markets select for Kelly compounding rather than rationality or accurate beliefs.}
+
+\study{\citet{BlumeEasley2006}}
+  {Infinite-horizon exchange economy; published (\textit{Econometrica} 2006).}
+  {Complete- vs.\ incomplete-market belief selection vs.\ log-utility survival.}
+  {Lemma~1 / Thms.~1--8: complete-market survival depends solely on $\kappa_i=\log\beta_i - I_\rho(\rho^i)$, independent of $\gamma$; Thm.~6 ($\frac{d-d'}{2}\log t$ dimension penalty) vs.\ Thm.~7 (patience wins); Sect.~5 Ex.~1--2: incomplete markets let irrational oversavers or span-aligned traders eliminate rational ones.}
+  {Thm.~7 claims a.s.\ vanishing while App.~B proves convergence in probability; p.~955 slip writes ``risk-aversion coefficient is negative'' for $\alpha<0$; bounded endowments.}
+  {Complete markets select for beliefs and patience (not log utility), while incomplete markets can break rational selection.}
+
+\study{\citet{BorovickaHansenScheinkman2016}$^{\ddagger}$}
+  {Discrete/continuous Markov SDFs + LRR calibration; Accepted Article (\textit{JF} 2016).}
+  {Identification limits of Ross recovery \& long bond as GOP under $\hat\Prob$.}
+  {Props.~1--3 \& Eq.~22: Perron--Frobenius extracts long-term risk-neutral measure $\hat\Prob$ (absorbing permanent martingale $\hat H$), under which $R^\infty$ is the GOP and all long-term risk premia vanish; in calibrated Bansal--Yaron LRR (Figs.~1--2), $\hat\Prob$ nearly coincides with risk-neutral $P^*$.}
+  {Accepted Article (pp.~19, 21 invert $S^H=SH/H_0$; App.~C drops hat on $\hat y_t[G]$; Ref.\ misprints BCZ Vol.~59 for 69); requires Markovian state; structured recovery (Cond.~7) needs external martingale anchor.}
+  {Arrow prices alone cannot separate physical beliefs from permanent martingale pricing risk.}
+
+\study{\citet{BottazziDindoGiachini2018}$^{\ddagger}$}
+  {Complete \& incomplete fixed-mix exchange economies; OnlineFirst (\textit{Econ.\ Theory} 2018).}
+  {Endogenous price feedback, effective beliefs $\hat\pi^i(w_t)$, and oscillating heterogeneity.}
+  {Prop.~1: explicit no-arbitrage clearing; Lemma~4: strict negative feedback $\mu(0) > (1-\delta)\nabla_{x^*}(x^2\|x^1) > \mu(1)$; Props.~3--6 \& Cor.~4: absent exact $\Prob$, generic coexistence where $\liminf w_t^i=0$ and $\limsup w_t^i=1$ a.s.\ via effective-belief pull.}
+  {Applies to both complete ($K=S$) and incomplete ($K<S$) markets, but assumes i.i.d.\ states, fixed-mix rules, and common saving rate $\delta$; coexistence oscillates endlessly rather than converging.}
+  {Without an exact objective Kelly trader, endogenous price feedback generically sustains oscillating portfolio heterogeneity.}
+
+\study{\citet{Breiman1961}}
+  {i.i.d.\ finite-state favorable games, causal dynamic rules; published (\textit{4th Berkeley Symp.}\ 1961).}
+  {Dynamic asymptotic dominance, supermartingale ratio, and minimal hitting times.}
+  {Thm.~1 / Eq.~3.17: $\E[T^*(x)]-\E[T(x)]\le (\max_j\log o_j)/W$; Thm.~2: $\E[\lim S_n/S_n^*]\le 1$; Thm.~3: $\lim S_n^*/S_n=\infty \iff \sum[W-\E(W_k\mid R_{k-1})]=\infty$; Thm.~4: uniform finite-$n$ coin-toss goal optimality.}
+  {Finite-state i.i.d., frictionless; Thm.~1 requires nonlattice $W_n^*$; minor primary-text slips (Sect.~4 misnumbered ``3.'' on p.~72; symbol $\alpha$ reused between Eq.~3.3 and Eq.~3.10).}
+  {Closes Kelly's open problem against all dynamic causal strategies via supermartingale dominance and renewal hitting times.}
+
+\study{\citet{Browne1999}}
+  {Continuous incomplete GBM market + correlated benchmark; published (\textit{F\&S} 1999).}
+  {Outperforming a stochastic benchmark: goal probabilities \& hitting times vs.\ Kelly.}
+  {Thm.~1 / Cors.~1--3 / Prop.~2: benchmark-free Kelly $\pi^*=\Sigma^{-1}(\mu-r\mathbf{1})$ minimizes expected beat time ($\theta>0$) and maximizes shortfall time ($\theta<0$); goal-probability \& discounted policies are constant-proportion CRRA tilts blending active risk with $(\sigma^{-1})'b$.}
+  {Frictionless constant-parameter GBM, infinite horizon; primary-text slips: stray $(1-\rho^2)$ in Eq.~(28), wrong discounted log-value in Sect.~7 (p.~290), and missing $\Sigma^{-1}\hat\mu>0$ positivity condition in Rem.~5.2.}
+  {Benchmark-free Kelly governs optimal hitting times against moving targets, whereas probability goals induce CRRA tilts.}
+
+\study{\citet{BrowneWhitt1996}}
+  {Discrete RWIRE \& continuous diffusion with unknown constant drift $Z$; published (\textit{AAP} 1996).}
+  {Exact certainty equivalence of Bayesian Kelly and logarithmic learning regret.}
+  {Thms.~1, 6, 7 \& Eq.~64: for \emph{any} prior $G(z)$ and known $\sigma$, optimal policy is 100\% full Kelly at posterior mean $f_t^*=(\E[Z\mid\calF_t^X]-\gamma)/\sigma^2$ (no variance haircut); learning regret $= \frac{1}{2}\ln(1+cT/\sigma^2)$ (Eq.~58); breaks at 2 steps for non-log CRRA (Sect.~6).}
+  {Assumes static drift, known $\sigma$, unlimited leverage; primary-text slips: Eq.~(65) prints $X_0$ and $\E[\cdot\mid\calF_T^X]$; p.~1170 adds spurious $\sigma^2$ in marginal regret; p.~1157 prints posterior variance for increment variance.}
+  {With known volatility, Bayesian Kelly obeys exact certainty equivalence at $O(\ln T)$ regret---uniquely among CRRA rules.}
+
+\study{\citet{BuhlmannPlaten2003}}
+  {Discrete time, finance \& insurance; published (\textit{ASTIN} 2003).}
+  {Supermartingale GOP characterization; fair vs.\ actuarial reserves.}
+  {Thm.~3.3 / Cor.~3.4: GOP $\iff$ benchmarked supermartingale (no EMM); Sect.~5 lognormal corner regime ($|\mu|/\sigma^2 > 1/2 \Rightarrow$ strict supermartingale); Lemma~8.1: fair unit-linked reserve $R_i \le r_i$.}
+  {Corner strict supermartingales differ mechanically from continuous strict local martingales; minor wording slip on p.~162 (``squared variance'' vs.\ $|\mu|/\sigma^2 \le 1/2$).}
+  {Discrete unbounded returns create boundary strict supermartingales.}
+
+\study{\citet{BussetiRyuBoyd2016}}
+  {Discrete i.i.d.\ finite \& lognormal-mixture returns; published (\textit{J.\ Investing} 2016).}
+  {Convex Risk-Constrained Kelly (RCK) via $\E[(r^\top b)^{-\lambda}]\le 1$ \& QRCK.}
+  {Eq.~6 / Prob.~7: $\E[(r^\top b)^{-\lambda}]\le 1$ ($\lambda=\log\beta/\log\alpha$) bounds $\Prob(W^{\min}<\alpha)<\alpha^\lambda$ $\forall\alpha$; QRCK = Markowitz (Probs.~14--15); Ex.~1/5: at $10\%$ risk under jumps, RCK growth $0.047 >$ QRCK $0.044 >$ frac.\ Kelly $0.035$ (full Kelly $0.062$ at $39.7\%$ risk).}
+  {Bounds \emph{initial-wealth} drawdown $W^{\min}=\inf w_t$ (not peak-to-trough); known exact i.i.d.\ distribution; frac.\ Kelly matches RCK in lognormal mixtures; minor typos in Eq.~10 and Lemma~1 proof.}
+  {Exponential-moment constraints give tractable convex drawdown control that beats fractional Kelly under discrete jump risk.}
+
+\study{\citet{CampbellWong2022}$^{\dagger}$}
+  {Discrete closed/open CRSP top-100 (1971--2020); \texttt{arXiv:2103.\allowbreak 10925v3} (Oct~2021; \textit{SIFIN} 2022).}
+  {Convex exponential-cone rank-based FGP optimization over $\beta$-smooth $\mathcal{E}_\beta$.}
+  {Thms.~3.8, 3.13, 4.7: existence, Wasserstein stability, and discretization convergence; rank-based $W \in [0.91,2.60]$ vs.\ name-based $[4.76,10.0]$ (Table~1); 1976--2020 open market (Figs.~4--7): unconstrained beats EW/IT at $\le 15$~bp, breaks even at $30$~bp, worst at $45$~bp; monotone tracks DW ($p=0.5$).}
+  {\textit{Verified math errors:} Lemma~2.12 (Eqs.~2.25--2.26) states false upper bound $\beta/n^2$ due to sign reversal in Eq.~(A.3) (violated $8.2\times$ on Ex.~2.11(i); true bound $\beta/n$); Thm.~3.13 omits $\lambda$ from $K$; Sec.~5.4 omits numerical tables.}
+  {Rank-based convex optimization makes functional SPT tractable and stable, though high turnover still fails at $45$~bp.}
+
+\study{\citet{ChabiYoLoudis2020}$^{\ddagger}$}
+  {OptionMetrics S\&P~500 options (1996--2015); Journal Pre-proof (\textit{JFE} 2020).}
+  {Generalized higher-moment option bounds ($LBR^{(1)}$, $\widetilde{UBR}^{(1)}$) relaxing NCC.}
+  {Results~4--6: alternating-sign restrictions on central RN moments $M^{*(n)}$ \& $1/u'(\cdot)$ derivatives; $LBR^{(1)}$ raises 180d/360d $R^2_{\text{OS}}$ to $7.14\%/5.79\%$ vs.\ Martin $4.26\%/1.29\%$ (Tables~5--7); skew+kurt $= 24\%$ of 360d bound.}
+  {\textit{Major forensic catches:} CRRA ($\alpha>1$) violates Assump.~2 (fn.~9); cubic-truncated upper bound breaks down in deep left tails (360d max $21.66\% < 22.09\%$ in Table~3 \& $25.34\% < 29.16\%$ in Table~6); EZ proof (Eq.~A65) swaps $\Cov_t$ for $\Cov_t^*$; NLS $\hat a_3=-0.15$ violates Assump.~2.}
+  {Higher RN moments sharpen option-implied premia substantially, but cubic upper-bound truncation fails in left tails.}
+
+\study{\citet{ChoueifatyFroidureReynier2013}}
+  {Long-only equities; MSCI World 1999--2010 (avg.\ 793 stocks); published (\textit{JIS} 2013).}
+  {Most Diversified Portfolio (MDP) maximizing $\text{DR}(w) = w^\top\sigma/\sigma(w)$.}
+  {Equal-correlation KKT property ($1/\text{DR}$); unique ``polico'' + duplication + leverage invariance; MV-optimal iff all stocks share identical Sharpe $k$; MDP earns $7.9\%$, Sharpe $0.43$ vs.\ MKT $0.00$, FF3 $\alpha=2.26\%$ ($t=1.46$).}
+  {Never invokes GOP directly; equal-Sharpe assumption is restrictive; insignificant FF3 alpha ($t=1.46$); 82\% turnover, low-beta ($0.57$) favored by 1999--2010 crashes; commercial affiliation (TOBAM).}
+  {MDP is a covariance-only MV proxy, not directly GOP-optimal.}
+
+\study{\citet{ChristensenLarsen2007}}
+  {General semimartingales; both Jul~2005 preprint \& published (\textit{SAA} 2007) read.}
+  {Relative/num{\'e}raire-independent GOP (allowing $\E\log W^{\delta^*}=\infty$).}
+  {Thm.~5.1: GOP exists $\iff \calM^+\neq\emptyset \iff \exists$ num{\'e}raire with EMM; Thm.~6.6: explosion time $\tau = \inf\{\int\hat\lambda^2 d\langle M\rangle = \infty\}$; Thm.~8.2: pure-jump strict supermartingale boundaries.}
+  {Published copy fixes Lagrange multiplier $y_n$ in Thm.~5.1/5.5 proof and deletes false converse in Lemma~6.3; ResearchGate preprint cover mislists 7 authors; Sect.~6--8 cover 2 assets only.}
+  {Relative log-optimality unifies GOP existence with num{\'e}raire-invariant FTAP.}
+
+\study{\citet{ChristensenT2017}}
+  {Discrete Markov SDF; U.S.\ 1947:Q1--2016:Q1 ($n=277$); published (\textit{Econometrica} 2017).}
+  {Nonparametric sieve Hansen--Scheinkman SDF decomposition (T.~M.\ Christensen).}
+  {Prop.~2.1 (Krein--Rutman); Thms.~3.1--3.5 (minimax $L^2$ rates, semiparametric efficiency); Sec.~4 nonlinear PF for EZ ($\text{EIS}=1$); $\hat\gamma=24.5$, $\hat L=0.0193$/qtr, dominant countercyclical $\hat M^P$ ($\Corr=-0.39$ w/ GDP).}
+  {Distinct author from M.~M.\ Christensen; strictly requires $\text{EIS}=1$; wide 90\% CIs ($\hat\gamma \in [0.69, 44.76]$); high real long-run yield ($\hat y=1.90\%$/qtr); modest $n=277$ for 15-basis sieve.}
+  {Empirically refutes Ross recovery's $M^P\equiv 1$ assumption.}
+
+\study{\citet{ChristensenM2012}}
+  {Comprehensive 79-page survey; published book chapter (ICP/World Sci.\ 2012).}
+  {Historical, mathematical, investment, pricing, and empirical survey of GOP.}
+  {Synthesizes Bernoulli--Kelly--Breiman--Long--Platen; Samuelson debate; MV vs.\ GOP; Table~1.1 patience horizons (26--8,659 yrs); incomplete-market pricing \& peso problem; empirical low power.}
+  {Typo in Eq.~(1.11) writing $1+r$ instead of $(1+r)^{-1}$ (and $R_{\delta^*}$ vs.\ $1+R_{\delta^*}$ in p.~45 beta); predates post-2011 $\text{NA}_1$, SPT-universal, ergodicity, and RL breakthroughs.}
+  {Foundational historical baseline updated by this survey.}
+
+\study{\citet{ChristensenPlaten2005}}
+  {Expanding markets with stochastic jump sizes; published (\textit{SAA} 2005).}
+  {Generalized GOP in limit space $\mathcal{S}$ with $L^1(\mathcal{E})$ jump marks.}
+  {Thm.~2.6 / Thm.~2.9: Hahn--Banach extension of jump MPR functional $\psi^\theta < 1$ yielding closed-form generalized GOP; Thm.~3.4: approximate completeness without EMM; Ex.~4.4--4.5: $1/N$ limit pitfalls beyond $\mathcal{S}$.}
+  {Requires uniform lower bound $-K \le \psi^\theta < 1$; generalized GOP and hedges exist only as portfolio limits; Eq.~(13) is only sufficient in finite markets.}
+  {Naively taking $d\to\infty$ jump limits can escape $\mathcal{S}$ and create unpriced Brownian risk or near-arbitrage.}
+
+\study{\citet{Cover1991}}
+  {Model-free discrete simplex $\Delta_m$; 22-yr NYSE daily pairs (1963--85); published (\textit{Math.\ Finance} 1991).}
+  {Universal portfolio $\hat b_k = \frac{\int b S_{k-1}(b)\,db}{\int S_{k-1}(b)\,db}$ tracking best hindsight CRP.}
+  {Lemma~2.5 (telescoping $\hat S_n = \E_b[S_n(b)]$); Thm.~6.1: $\hat S_n \sim S_n^*(m-1)!(2\pi/n)^{(m-1)/2}|J_n^*|^{-1/2}$ ($O((\ln n)/n)$ growth regret); Tables~8.1--8.4: $\$38.67$ vs.\ BCRP $\$73.62$ (Iroquois/Kin Ark), $\$78.47$ vs.\ $\$144.00$ (CM/KA), $\$98.42$ vs.\ $\$262.40$ (50\% margin).}
+  {Ignores trading costs; $n^{-(m-1)/2}$ dimension cost; hand-picked volatile pairs (IBM/Coke barely beats B\&H); primary-text slips (duplicate Prop.~2.5, wrong Lemma cross-refs, Sect.~9 off-by-one face dimension, Fig.~8.2 ``20 Year'' vs.\ 22-yr text).}
+  {Uniform simplex capital-weighting matches hindsight CRP log-growth model-free, at an exponential dimensionality penalty.}
+
+\study{\citet{CuchieroSchachermayerWong2019}$^{\ddagger}$}
+  {Closed, frictionless, long-only markets; Wiley Early View (\textit{Math.\ Finance} 2019).}
+  {Universal portfolios over $M$-Lipschitz (discrete) \& concave $C^{2,\alpha}$ FGPs (continuous).}
+  {Thm.~3.9 / Cor.~3.11 (discrete $\mathcal{L}^M$) \& Thm.~4.11 / Cor.~4.13--4.14 (continuous $\mathcal{G}^{M,\alpha}$): pathwise hindsight parity and ergodic log-growth convergence to num{\'e}raire portfolio (requiring gradient drift $\lambda=\nabla\log\hat G$ in continuous time).}
+  {No exponentially concave $\Phi$ or $L$-divergence (those are Pal--Wong); no convergence rates or empirical tests; closed-market, zero-cost ergodicity; Cor.~4.14 reaches only $V^{\mathrm{fun}}$ $\liminf$ for non-gradient drifts.}
+  {Model-free Bayesian mixtures match Markovian num{\'e}raire growth asymptotically on first-order log-returns in frictionless closed markets.}
+
+\study{\citet{CzichowskySchachermayer2016}}
+  {General 1D càdlàg prices under proportional costs $\lambda$; published (\textit{Ann.\ Appl.\ Prob.}\ 2016).}
+  {Sandwiched strong supermartingale duality \& log-utility num{\'e}raire under frictions.}
+  {Thms.~3.2, 3.5, 3.6 \& Prop.~3.9: duality and log-num{\'e}raire relation hold via sandwiched strong supermartingales $(\widehat Y^p, \widehat Y)$ under local $\text{CPS}^{\lambda'}$ $\forall\lambda'<\lambda$; Exs.~4.1--4.2: strict shadow price fails even for log utility under $\text{NFLVR}$.}
+  {1D asset, finite $T$, $AE(U)<1$; Thm.~3.6 requires frictional solvency $V^{\text{liq}}\ge 0$; minor index/typo slips in App.~B.}
+  {Frictional duality generalizes via sandwiched strong supermartingales even where semimartingale shadow prices fail to exist.}
+
+\study{\citet{DaiDongJiaZhou2023}$^{\dagger}$}
+  {Incomplete SV market; 3/2 SV sim \& S\&P~500 + VIX (2000--Nov~2025); \texttt{arXiv:2312.\allowbreak 11797v3} (Feb~2026).}
+  {Gaussian policy randomization for CRRA ($\gamma\neq 1$) Merton strategies without entropy term.}
+  {Thms.~1--4: mean of randomized policy equals exact Merton optimum; $O(n^{-1}\log n)$ ERWL rate in 1D BS; retains $97\%$ utility under noisy 3/2 SV (avoids MLE Riccati blow-ups, Table~1); S\&P~500 \texttt{RL-NN} SR $0.306$ vs.\ \texttt{B-H} $0.203$ (Table~2).}
+  {Explicitly excludes log utility ($\gamma=1$, Endnote~4); requires observable spot variance; backtest uses price-only S\&P~500 vs.\ flat $2\%$ cash at zero daily trading costs; Alg.~1--2 pseudocode typos.}
+  {Martingale-orthogonality policy randomization learns Merton policies without plug-in Riccati blow-ups, though omits log utility and trading costs.}
+
+\study{\citet{DeMiguelGarlappiUppal2009}}
+  {Static MV across 14 models, 7 empirical datasets ($M=120$) + sim; published (\textit{RFS} 2009).}
+  {Estimation-error dominance of naive $1/N$ CRP over plug-in \& shrinkage MV.}
+  {Prop.~1 \& Fig.~1: beating $1/N$ at $S_*=0.15, S_{\text{ew}}=0.12$ needs $>3{,}000$ mo ($N=25$) and $>6{,}000$ mo ($N=50$); Tables~3--5: only 2/72 CEQ cells significantly beat $1/N$, while \texttt{mv} turnover hits $606{,}594\times$ $1/N$; \texttt{min-c} beats $1/N$ SR significantly on only 1/6 datasets.}
+  {Prop.~1 grants $1/N$ oracle population risky-share scaling $c^*$ while penalizing \texttt{mv}; Tables~4 \& 6 copy-paste Table~3's Sharpe caption; one-sided $p$-values capped at $0.50$; diversified portfolio test assets.}
+  {Drift estimation error overwhelms sample optimization across realistic sample sizes, setting $1/N$ as a formidable benchmark.}
+
+\study{\citet{DoctorWakkerWang2020}}
+  {Conceptual decision-theory critique; published (\textit{Nature Physics} 2020).}
+  {Rebuttal to ergodicity economics defending expected utility \& dynamic consumption models.}
+  {Refutes ``parallel universe'' caricature; exposes log-growth ruin pathology via counterexample (preferring guaranteed $\$10{,}000\to 0.5$~cents over $99.9\%$ of $\$10\text{M}$ / $0.1\%$ of $\$0$); stresses interpersonal preference heterogeneity and life-cycle consumption.}
+  {1-page Matters Arising format (detailed Meder et al.\ critiques deferred to online SI); focuses on behavioral decision theory rather than the Samuelson--Kelly finance archive.}
+  {Expected utility does not assume ergodicity, while pure log-growth maximization fails elementary ruin-boundary intuition.}
+
+\study{\citet{EvstigneevHensSchenkHoppe2008}}
+  {i.i.d.\ finite-state long-lived asset markets ($\rho\in(0,1)$); published (\textit{JET} 2008).}
+  {Globally evolutionarily stable fixed-mix Kelly rule $\lambda^*$ under endogenous clearing.}
+  {Thms.~1--5: betting unconditional expected relative dividends $\lambda_k^* = \E[D_k/\sum_m D_m]$ (independent of $\rho$) is the unique globally ESS and dominant-strategy Nash equilibrium, capturing $100\%$ of wealth a.s.\ from any $r_0 > 0$.}
+  {Restricts to i.i.d.\ states, fixed completely mixed rules, identical saving rate $\rho$, strictly positive dividends, and presence of exact $\lambda^*$ (contrasting with Markov/$\rho$-dependent local rule of EHS 2006).}
+  {In closed fixed-mix markets with identical saving rates, even one objective Kelly trader globally dominates.}
+
+\study{\citet{GarleanuPedersen2013}}
+  {Multi-horizon predictable returns + quadratic impact; 15 commodity futures (1996--2009); published (\textit{JF} 2013).}
+  {Partial constant-rate trading toward forward-looking ``aim portfolio'' under impact.}
+  {Props.~1--6: optimal rule trades smoothly toward discounted future Markowitz targets, weighting signals by $(1+\phi^k a/\gamma)^{-1}$ (favoring slow decay); Table~II turns myopic Markowitz Net SR $-9.84$ into $+0.58$ vs.\ best static $+0.46$ ($+0.53$ vs.\ $+0.39$ at high TC).}
+  {Quadratic cost has no no-trade band; CARA dollar objective omits compounding/leverage limits; in-sample FGLS/covariance calibration \& post-sample Dec~2010 ADV; Eq.~(A28) drops factor $\gamma/\lambda$.}
+  {Quadratic impact shifts dynamic portfolios toward slower-decaying signals and smooth aim-tracking rather than myopic rebalancing.}
+
+\study{\citet{GerholdMuhleKarbeSchachermayer2013}}
+  {1D Black--Scholes with constant proportional cost $\lambda$; published (\textit{F\&S} 2013).}
+  {Explicit smooth-pasted It{\^o} shadow price $\tilde S_t = m_t g(S_t/m_t)$ for frictional GOP.}
+  {Thm.~5.1 / Cor.~6.2 / Prop.~6.3: explicit closed-form $g(s)$ yields no-trade band width $(6\theta^2(1-\theta)^2)^{1/3}\lambda^{1/3} + O(\lambda)$ around $\theta=\mu/\sigma^2$ (vanishing $\lambda^{2/3}$ term) and growth loss $O(\lambda^{2/3})$ (vanishing $\lambda^{1/3}, \lambda$ terms).}
+  {1D constant-parameter BS, zero consumption, $\lambda<\lambda_0$ for $\theta>1$; primary-text algebra slip in Sec.~6.3 mid-price expansion ($2c/(2-\check\lambda)$ vs.\ $c(1+\check\lambda)$ shifts individual $O(\check\lambda)$ boundaries by $+\frac{1}{2}\theta(1-\theta)$).}
+  {Small proportional costs induce a wide $O(\lambda^{1/3})$ no-trade region but only a second-order $O(\lambda^{2/3})$ Kelly growth drag.}
+
+\study{\citet{GrossmanZhou1993}}
+  {1D continuous Black--Scholes, infinite-horizon CRRA \& log utility; published (\textit{Math.\ Finance} 1993).}
+  {Running peak-to-trough drawdown floor $W_t \ge \alpha M_t$ and cushion CPPI optimal growth.}
+  {Prop.~2.1 / Sect.~3.1 / Thms.~4.1--4.2: unconstrained Merton/Kelly violates any $\alpha>0$ a.s.; at $\lambda=0$, $x^*_t = k(W_t-\alpha M_t)$ with $k = \mu/(\sigma^2[(1-\alpha)A+\alpha])$ pulls effective RRA toward log utility ($A=1$: $k=\mu/\sigma^2$, growth scaled by $1-\alpha$); expected risky share falls at $O(\sqrt{h})$ at highs.}
+  {Single frictionless GBM, infinite horizon; $\lambda>0$ existence in Thm.~4.1 is numerical only; Lemma~4.1 omits local-martingale integrability check (critical for $A>1$); log-utility verification omitted.}
+  {Hard peak-to-trough drawdown floors turn Kelly/CRRA into cushion CPPI policies pulling effective risk aversion toward log utility.}
+
+\study{\citet{HansenScheinkman2009}}
+  {Continuous-time Markov jump-diffusions (finite-activity jumps); published (\textit{Econometrica} 2009).}
+  {Perron--Frobenius operator factorization $M_t = e^{\rho t}\hat M_t \varphi(X_0)/\varphi(X_t)$ of long-term risk.}
+  {Props.~6.1--6.2, 7.1--7.4: Harris recurrence under twisted $\widehat{\Prob}$ uniquely selects minimal principal eigenvalue $\rho$ (Prop.~7.2); Eq.~(19) casts $e^{-\rho t}\varphi(X_t)$ as a num{\'e}raire; separates linear Gaussian vs.\ nonlinear Feller long-run risk prices (Sect.~8).}
+  {Purely Markovian, excludes infinite-activity jumps; \textit{primary-text slips:} p.~220 reverses spectral-radius bound ($\lambda\ge\|F\|$ for $\lambda\le\|F\|$); p.~218 sign error on $d\rho/d\gamma_o^g$; p.~228 Proof of Prop.~C.1 flips stopping-time indicators.}
+  {Stochastic stability uniquely anchors the Perron--Frobenius permanent--transitory SDF decomposition in nonlinear Markov economies.}
+
+\study{\citet{Ishijima1999}}
+  {CRSP monthly 749 surviving NYSE/AMEX stocks (1971--95, OOS 1993--95); published (\textit{APFM} 1999).}
+  {Incomplete-information ExLog learning: rolling SPOP vs.\ UP vs.\ EP under costs.}
+  {U-shaped $L$-profile (at $n=74, \gamma=1\%$: SPOP $-0.66\%$ at $L=12$ vs.\ $+1.51\%$ at $L=\text{ALL}$, UP $1.52\%$, EP $1.48\%$); EP beats SPOP/UP for $n=295,749$; $L=3$ SPOP collapses from $2.67\%$ to $0.24\%$ at $\gamma=2\%$.}
+  {Severe survivorship bias (300 unbroken months); tiny 3-year bull-market OOS window; no SEs; coarse $(n+1)$-point UP; minor table/text inconsistencies ($n=274$ vs.\ $295$; zero reported turnover at $\gamma=0\%$).}
+  {Overfitting and turnover erase short-window plug-in log-growth gains.}
+
+\study{\citet{IshijimaTakanoTaniyama2004}$^{\dagger}$}
+  {6 Japanese REITs, daily 2003 (8--11 mos); workshop working paper (Aug~2004).}
+  {Discrete-time Markov regime-switching GOP-CAPM (observed \& hidden regimes).}
+  {Two-regime EM improves AIC for all 6 J-REITs vs.\ TSE REIT Index and TOPIX; separates large office REITs ($\beta>1$) from smaller non-office REITs ($\beta<1$) and reveals regime $\beta$ shifts.}
+  {\textit{Math gap:} Eq.~(2.39) omits between-regime covariance term; tiny 8--11 mo sample; circular cap-weighted REIT proxy; TOPIX $R^2 \le 0.021$; conflates dividend dates and Iraq War shocks.}
+  {Regime-switching GOP betas need exact total-covariance formulas and independent proxies.}
+
+\study{\citet{JarrowProtterShimbo2010}}
+  {Incomplete càdlàg semimartingale markets + regime shifts; published (\textit{Math.\ Finance} 2010).}
+  {Asset price bubbles under NFLVR + Merton No Dominance \& equivalence to charges.}
+  {Thms.~4.1--4.4: Type~1/2/3 bubbles \& ELMM-shift bubble birth; Thms.~6.2--6.7: put--call parity holds, puts \& American calls bubble-free (no early exercise), European calls/forwards inherit Type~3 bubble; Thm.~7.5: signed independent futures bubbles; Thm.~8.3: bubbles $\iff$ purely finitely additive charges.}
+  {\textit{Verified math gaps:} Thm.~3.2 (Eqs.~3.4/3.9) conditions on $\calF_t$ instead of regime filtration $\mathcal{G}_t$; Thm.~8.3 proof (Eqs.~8.3--8.6) makes $\tau_n$ non-adapted via $\Xi_\nu$ and deletes $\Xi_\nu$ via $\wedge\nu$; Ex.~5.5 mislabels infinite-horizon BS a strict local martingale.}
+  {Market incompleteness permits rational bubble birth and links strict-local-martingale bubbles directly to finitely additive charges.}
+
+\study{\citet{JensenKellyMalamudPedersen2026}$^{\dagger}$}
+  {U.S.\ NYSE stocks (1952--2020, OOS 1981--2020, 115 signals); SFI~22-63 / SSRN~4187217 (Jun~2024; \textit{RFS} 2026).}
+  {Implementable efficient frontier \& direct cost-aware RFF ridge ``Portfolio-ML.''}
+  {Props.~1--5: net Sharpe falls strictly in $\sigma$ and wealth $w$; closed-form Portfolio-ML (Prop.~4) at $\$10\text{B}, \gamma=10$ (Table~2) earns $1.33$ net SR ($0.086$ utility, $0.25$ turnover) vs.\ Markowitz-ML ($2.06$ gross, negative net), Multiperiod-ML$^*$ ($0.83$, $0.020$), Static-ML$^*$ ($0.81$, $0.030$), and $1/N$ ($0.54$, $-0.051$); elevates Quality/Value/Momentum over Reversal.}
+  {NYSE-only sample (AMEX/Nasdaq excluded); quadratic impact only; \textit{working-paper slips:} Prop.~3 states $O(\epsilon^2)$ error vs.\ $O(\varepsilon)$ in Proof (p.~70, omitting state--return covariance); p.~34 drops $1/T$ in posterior variance and calls $99.9\%$ a ``p-value'' ($1-p$); p.~6 writes ``290\%'' gain for $0.086/0.030$ ($+187\%$).}
+  {Embedding trading-cost smoothing directly inside ML estimation rescues the efficient frontier and transforms optimal signal weights.}
+
+\study{\citet{KadanTang2020}$^{\ddagger}$}
+  {OptionMetrics 874 S\&P~500 stocks (2000--16, 1.32M stock-days); Advance Access (Jun~2019; \textit{RFS} 2020).}
+  {Stock-level deflated RN variance bound $R_f\text{SVIX}_{j,t}^2$ under combined-risk screen $\delta_j=\beta_j/\rho_j^2\le\gamma$.}
+  {Prop.~2 / Cor.~1: $\delta_j$ screens NCC ($\gamma\ge\delta_j$) without multiplying the bound; Table~4: mean bound $11.20\%$ ($\hat\delta\le 7$, $\sim 81\%$ of stocks) vs.\ Martin--Wagner $1.64\%$ (Table~9); Table~6: 10--1 decile return spreads $1.00\%$ (1m) to $15.83\%$ (12m); no $R^2_{\text{OS}}$ reported.}
+  {\textit{Major Advance-Access bugs:} Table~7 columns cyclically shifted left by 1 across all panels (hiding negative Entire-sample realized-minus-bound across all 10 deciles at 6m/12m); Table~6 category means ($10.68\%$--$43.65\%$) all exceed Entire-sample mean ($7.69\%$) at 12m; Eq.~(16) drops $1/\lambda$; undisclosed one-sided stars.}
+  {Stock-level option bounds require screening on $\beta_j/\rho_j^2 \le \gamma$, yielding strong cross-sectional predictability subject to Advance-Access table checks.}
+
+\study{\citet{KaratzasKardaras2007}}
+  {General semimartingales, convex constraints $\calC$, stopping horizon $T$; published (\textit{F\&S} 2007).}
+  {Constrained num{\'e}raire portfolio $\rho$, supermartingale deflators $\calD_{\calC}$, $\text{NUPBR}_{\calC}$.}
+  {Thm.~3.15: predictable triplet characterization ($\text{NUIP} + \Psi_T < \infty$); Prop.~3.19: equivalence with relative log-optimality; Thm.~4.12: $\rho$ exists $\iff \calD_{\calC}\neq\emptyset \iff \text{NUPBR}_{\calC}$; Prop.~4.19: minimal condition for all utility maximization.}
+  {Ex.~4.7 proves NA lacks predictable characterization (unlike NUPBR); frictionless exogenous prices; open question (Rem.~4.17) on instant arbitrage with jumps at $t=0$.}
+  {Definitive semimartingale duality centering finance on NUPBR and the num{\'e}raire portfolio.}
+
+\study{\citet{KaratzasRuf2017}}
+  {Frictionless continuous nonnegative semimartingales (weights may hit $0$); published (\textit{F\&S} 2017).}
+  {Lyapunov generating functions ($ZG(\mu)$ supermartingale), additive vs.\ multiplicative FGPs.}
+  {Thms.~3.7--3.8: concave $\implies$ Lyapunov (under deflator at boundary; fails for ranked weights, Ex.~7.4); Thm.~5.1: additive $V^\phi = G(\mu)+\Gamma^G$ yields horizon-independent strong relative arbitrage $\forall T\ge T^*$; Ex.~5.3/5.5/6.2: entropy, quadratic, Gini \& rank portfolios.}
+  {\textit{Verified math gap:} Thm.~5.2 proof Eq.~(5.2) (pp.~771--772) requires $d\Gamma^G\ge 0$ (Lyapunov) even for $T^*$, not mere regularity; Ex.~6.2 (p.~777) omits $\mu_i$ in numerator of $\Pi_i^{G_L}$; closed fixed-$d$ frictionless market.}
+  {Lyapunov functions extend SPT to non-$C^2$ and boundary-hitting markets and unlock horizon-independent additive relative arbitrage.}
+
+\study{\citet{Kardaras2012}}
+  {1D real-valued (possibly negative) semimartingales; published (\textit{F\&S} 2012).}
+  {Equivalence of $\text{NA}_1$ (market viability) and Equivalent Local Martingale Deflator (ELMD).}
+  {Thm.~2.1: $\text{NA}_1 \iff \exists$ ELMD; Thm.~3.1: constructs $\epsilon$-close measure $\tilde\Prob$ whose log-optimal num{\'e}raire $\tilde X$ satisfies interior FOCs so $1/\tilde X$ is a true $\tilde\Prob$-local martingale deflator (upgrading supermartingale deflators).}
+  {Proved strictly for 1D $S$ (Rem.~2.3 \& \S3.2.5 note 9-case jump-tilting does not extend to $d>1$; later resolved by \citealp{TakaokaSchweizer2014,KabanovKardarasSong2016}); minor typos on pp.~663 \& 666.}
+  {Establishes $\text{NA}_1 \Leftrightarrow \text{ELMD}$ via log-utility under an $\epsilon$-close measure change.}
+
+\study{\citet{KardarasRobertson2012}}
+  {Continuous diffusions, known $c(x)$ \& completely unknown drifts $\Pi$; published (\textit{Ann.\ Appl.\ Prob.}\ 2012).}
+  {Minimax robust asymptotic growth via principal eigenpair $L\eta^* = -\lambda^*\eta^*$.}
+  {Thm.~2.1: $\lambda^* = \sup_V\inf_{P\in\Pi^*} g(V;P)$ attained by functionally generated wealth $V^*_t = e^{\lambda^* t}\eta^*(X_t)$ (num{\'e}raire under $P^*$); Thm.~4.5: $V^*$ is the $T\to\infty$ ucp limit of Fernholz--Karatzas optimal arbitrage $V^T$; Exs.~6.1--6.7 show $\eta^*$ can blow up on $\partial E$.}
+  {Requires known covariance $c(x)$ and $\eta^*$-dependent $\Pi^*$; \textit{proof slips:} Ex.~6.4 (p.~1602) invokes Eq.~(5.11) where the integral diverges at $0$ (holds via Lemma~7.2); fn.~2 calls $(1/T)\log(X_T/X_0)$ unbiased for $b$ (omits $-\frac{1}{2}\sigma^2$); Thm.~2.1 proof drops $1/t$.}
+  {Under complete drift ambiguity with known volatility, robust optimal growth is functionally generated by the principal diffusion eigenfunction.}
+
+\study{\citet{Kelly1956}}
+  {Discrete memoryless noisy channels \& horse-race wagering; published (\textit{BSTJ} 1956).}
+  {Exponential capital growth rate $G$ equated to Shannon's mutual information rate $R$.}
+  {Fair/unfair odds (no take): $a(s/r)=q(s/r)$ ignores posted odds, giving $G_{\max}=H(\alpha)-H(X\mid Y)$ (increment $= R$); Track take (Eq.~3, pp.~923--925): exact reserve algorithm $a(s)=\max(p(s)-b/\alpha_s,0)$ revealing negative-EV hedging paradox.}
+  {Explicitly disavows log utility (``gambler's wife'' counterexample, pp.~925--926); proves dominance over constant-proportion rules only, leaving dynamic rules open; i.i.d.\ known probabilities.}
+  {Links multiplicative capital compounding directly to Shannon information rates without invoking utility theory.}
+
+\study{\citet{KellyMalamudZhou2024}}
+  {High-dim.\ RMT ridge regression; CRSP + 15 Goyal--Welch (1930--2020); published (\textit{JF} 2024).}
+  {``Virtue of Complexity'' ($P/T = c \to \infty$) for OOS return timing \& Sharpe maximization.}
+  {Thm.~1: under misspecification and optimal ridge $z_*$, OOS SR \& $R^2$ rise monotonically past $c=1$ (``permanent ascent''); Table~I (12k RFFs, $z=10^3$): SR $0.47/0.42/0.41$ ($0.54$ long-only), IR $0.31/0.25/0.24$ ($t=2.2$--$2.9$), strong positive skew ($+0.9$ to $+2.5$).}
+  {Assumes uniform signal dispersion (Assumps.~4--5); zero trading costs; post-1975 IR halves; \textit{primary-text slips:} p.~463 conflates SR ($0.47$) with IR ($0.31$), Eq.~(21) miswrites $\cos$ Taylor expansion, Prop.~6(iii) flips sign of exploding leverage.}
+  {Overparameterized ridge predictors beat parsimony out of sample even when conventional $R^2$ is tiny.}
+
+\study{\citet{KoganRossWangWesterfield2006}}
+  {Continuous-time complete BS terminal-wealth economy; published (\textit{JF} 2006).}
+  {Decoupling of irrational wealth survival from persistent SDF and Sharpe-ratio impact.}
+  {Props.~1--7: pessimistic irrational traders ($\eta<0$) vanish exponentially ($\alpha_{n,t}\to 0$) yet hold SR at $0.45$ vs.\ rational $0.15$ (Figs.~2--3) via high-marginal-utility crash bets; moderate optimists ($0<\eta<2(\gamma-1)$, Prop.~4) drive $\gamma>1$ rational traders extinct!}
+  {No intermediate consumption (exogenous $100\%$ saving) and finite $T$; unbounded lognormal $D_T\to 0$; minor slips in p.~199 sign, Fig.~7 caption, and Prop.~3 proof constants.}
+  {Wealth extinction does not guarantee rational pricing when vanishing agents distort extreme-state marginal utility.}
+
+\study{\citet{KoganRossWangWesterfield2017}$^{\ddagger}$}
+  {General infinite-horizon complete exchange economies; Accepted Ms.\ (Nov~2016; \textit{JET} 2017).}
+  {Curvature--entropy race governing general market selection \& primitive-SDF price impact.}
+  {Thm.~4.1 / Cors.~4.2--4.3, 4.7 / Props.~4.4--4.6, 5.1--5.8: unifies Sandroni, Blume--Easley, Kogan et al.\ (2006) \& Yan via $\int A(x)\,dx / (-\ln\lambda\xi_t)$; bounded RRA or bounded $D_t$ gives extinction + zero primitive-SDF impact; slow DARA yields $w_t\to 1/2$; knife-edge $\mu=\delta^2/2$ yields $w_t\to 0$ with persistent SDF impact (Ex.~3.1).}
+  {Frictionless complete markets, identical separable utility (no EZ); proofs of Props.~5.6--5.8 \& examples in separate online appendix; Accepted-Ms.\ Thm.~4.1 omits explicitly stating $\xi_t\to 0$.}
+  {Market selection is a three-way race between endowment growth, local utility curvature decline, and belief-error accumulation.}
+
+\study{\citet{KornSchal1999}}
+  {Multi-period discrete time (bounded returns); published (\textit{MMOR} 1999).}
+  {Unification of GOP, strict num{\'e}raire, value-preserving, and interest-oriented portfolios.}
+  {Thm.~4.12 (unique GOP); Thms.~4.14/4.22 (boundary condition for strict num{\'e}raire, always holds on finite $\Omega$); Ex.~5.4 (GOP \& EMM exist, yet no strict num{\'e}raire); Thm.~5.18 ($Q^* = Q^o$ iff binomial!).}
+  {Boundedness \& uniform NA assumptions; value-preserving option hedges require capital injections; sharp contrast between discrete ($Q^*=Q^o$ only if complete binomial) and continuous diffusions.}
+  {Strict martingale num{\'e}raires can fail to exist even when GOP and EMM both exist.}
+
+\study{\citet{KornSchal2009}}
+  {One-period discrete time with convex constraints $C$; published book chapter (de Gruyter 2009).}
+  {Weak (Becherer) vs.\ strict num{\'e}raire portfolio and $\text{NUIP}$ ($\calI \cap \check{C} = \emptyset$).}
+  {Translates Karatzas--Kardaras convex-constraint machinery to accessible 1-period discrete time; Prop.~4.1 ($\text{NUIP}$ necessary/sufficient); Ex.~D (infinite $\E\log V$ yet unique weak num{\'e}raire); insurance/portfolio applications.}
+  {Restricts explicitly to 1-period setting (citing myopia for multi-period extension); clarifies terminology cleanly across weak vs.\ strict num{\'e}raire concepts.}
+  {Accessible discrete-time bridge to modern constrained viability theory.}
+
+\study{\citet{KozakNagelSantosh2020}$^{\ddagger}$}
+  {CRSP 50 anomalies, 80 WFR \& 1,375/3,400 interactions (1926--2017); Accepted Ms.\ (\textit{JFE} 2020).}
+  {Economically grounded $L^2$-shrunk cross-sectional SDF $\hat b = (\Sigma+\gamma I)^{-1}\bar\mu$.}
+  {Eqs.~18--29: prior $\mu\sim\mathcal{N}(0,\frac{\kappa^2}{\tau}\Sigma^2)$ ties $\gamma=\tau/(\kappa^2 T)$ to max $\text{SR}^2$; pure $L^1$ fails while dense $L^2$ delivers pure OOS (2005--17, Table~4) CAPM $\alpha$: $12.35\%$ (50 anom.), $20.05\%$ (80 WFR), $25.00\%$ (1,375 inter., beating 5-PC by $+12.41\%, t=3.81$).}
+  {Static unconditional $b$, known $\Sigma$, zero trading costs, linear MVE (not log-GOP); text (p.~37) cites ``30\%'' CV $R^2$ for 50 anomalies vs.\ Fig.~4 peaking at $\approx 24\%$; minor caption/typo slips (Eq.~29, Fig.~8).}
+  {Robust high-dimensional SDF/GOP estimation requires dense $L^2$ shrinkage crushing low-variance PCs rather than characteristic sparsity.}
+
+\study{\citet{LePlaten2006}}
+  {104 DataStream world sector indices, daily 1973--2006; published (\textit{JRF} 2006).}
+  {Approximating GOP via PGFs mapping estimated GOP weights to long-only diversified indices.}
+  {Terminal values ($100$ start): MCI $3{,}470 <$ DWI $4{,}403 <$ EWI $7{,}960 \lesssim$ WSI $8{,}048$; Student-$t$ best SGH fit for all four ($\hat\nu = 4.50$--$4.65$).}
+  {Zero transaction costs on daily rebalancing; huge $\mu_t = 1{,}000$ makes WSI nearly identical to EWI ($+1.1\%$ over 33.7 yrs); drops jump terms without test; Fig.~3 caption swaps EWI/MCI order.}
+  {Naive sector equal-weighting captures virtually all of the PGF gain over cap-weighting.}
+
+\study{\citet{Long1990}}
+  {Discrete (\& continuous App.~B); 7 U.S.\ asset classes (NYSE size quintiles, bonds, bills); published (\textit{JFE} 1990).}
+  {Strict num{\'e}raire portfolio: $\E_t[(1+R_j)/(1+R_N)] = 1$ under $\Prob$ for abnormal returns.}
+  {Thm.~1: num{\'e}raire portfolio exists iff no profit opportunities (unique return); Thm.~2: myopia \& complete-market $\pi_e = \Prob(e)$; Thm.~3: MV tangency leverage; empirical VW NYSE ($T^2$ $p=0.314$) \& QML proxy ($p=0.397$) beat levered MKT.}
+  {Appendix~B's claim that NA alone suffices in continuous time is too strong (requires NUPBR/martingale density); relies on interior strict-martingale FOCs; frictionless short sales.}
+  {Pioneered physical-measure num{\'e}raire pricing and num{\'e}raire-denominated abnormal returns.}
+
+\study{\citet{MacLeanThorpZiemba2010}}
+  {Expository synthesis across binary games, lognormal diffusions \& CRRA; published (\textit{QF} 2010).}
+  {Good/bad properties of full vs.\ fractional Kelly and estimation-error sensitivity.}
+  {Catalogs 11 good / 3 bad properties; Table~1 (Chopra--Ziemba): mean:var:cov error losses $\sim 100:3:1$ for log utility vs.\ $20:2:1$ at $RT=50$; 700-wager bad run turns $\$1{,}000\to \$18$ full vs.\ $\$145$ half Kelly; shows fractional Kelly $\neq$ CRRA on coin bets ($f_\alpha^*=(p^\lambda-q^\lambda)/(p^\lambda+q^\lambda)$).}
+  {Expository (no new simulations); \textit{primary-text slips:} Obs.~7 Lemma sets $u(\lambda w)=0$ instead of FOC; Good \#10 repeats \#9; diagonal-$\Sigma$ Kelly is $\propto \text{SR}_i/\sigma_i$ (not $\text{SR}_i$); Obs.~6 157-yr GBM example underspecified ($\le 33.7$ yrs unlevered).}
+  {Full Kelly's extreme drift-error sensitivity and finite-sample drawdowns make fractional scaling indispensable in practice.}
+
+\study{\citet{Martin2017}$^{\ddagger}$}
+  {OptionMetrics S\&P~500 options (1996--2012, 1.17M quotes); Advance Access (\textit{QJE} 2017).}
+  {Option-implied $\text{SVIX}^2$ equity-premium lower bound; exact equality under GOP ($M_T=1/R_T$).}
+  {Eqs.~4--5/12--15: under NCC, annualized bound $R_f\text{SVIX}^2$ averages $4.64\%$--$5.00\%$ (Nov~2008 peak $55.0\%$ 1-mo / $21.5\%$ 1-yr); zero-parameter $R^2_{\text{OS}}$ up to $4.86\%$ (6-mo) \& $4.73\%$ (1-yr); Results~1--4: real-world expectations, crash probs, VIX = RN entropy, $\text{SVIX}<\text{VIX}$ every day; survey $\Corr \in [-0.53,-0.37]$.}
+  {NCC not guaranteed by no-arbitrage alone (fails if $\gamma<1$); wide Hansen--Hodrick SEs on 16-yr sample; p.~16 text writes 1-yr min $1.22\%$ vs.\ Table~I $1.47\%$.}
+  {Connects option prices directly to the log-utility/GOP risk premium with strong parameter-free out-of-sample power.}
+
+\study{\citet{MartinWagner2019}$^{\ddagger}$}
+  {OptionMetrics S\&P~500 \& S\&P~100 stocks (1996--2014); Accepted Article (\textit{JF} 2019).}
+  {Single-stock GOP forward-neutral projection yielding $\text{SVIX}_t^2+\frac{1}{2}(\text{SVIX}_{i,t}^2-\overline{\text{SVIX}}_t^2)$.}
+  {Eqs.~14--17: linearizing $\beta^{*2}\approx 2\beta^*-k$ yields zero-parameter stock expected returns beating historical market ($R^2_{\text{OS}}=+3.82\%$), stock mean ($+27.1\%$), CAPM, and univariate characteristics at 1~yr (Tables~IX--X); absorbs Size/B/M/Beta/Mom (Tables~VI--VII).}
+  {Contains \emph{no} long-short trading-strategy alphas or Sharpe ratios; relies on strong residual-variance homogeneity (FE Table~III rejects $\sum w_i\alpha_i=0$ at $p=0.000$); uses interpolated Volatility Surface IVs.}
+  {Forward-neutral GOP projection turns individual stock options into parameter-free cross-sectional return forecasts.}
+
+\study{\citet{OrabonaPal2016}$^{\dagger}$}
+  {Adversarial online linear optimization (Hilbert) \& experts ($\Delta_N$); \texttt{arXiv:1602.\allowbreak 04128v4} (Nov~2016; \textit{NeurIPS} 2016).}
+  {Fenchel duality reducing parameter-free ML to adversarial Krichevsky--Trofimov Kelly coin betting.}
+  {Thms.~3--4, 13 \& Cors.~5--6: adaptive KT Kelly $\beta_t = \sum_{i<t}g_i/(t+\delta)$ achieves minimax-optimal $O(\|u\|\sqrt{T\ln(1+\|u\|T)})$ OLO regret in $O(1)$ time and $O(\sqrt{T(1+D(u\|\pi))})$ expert regret in $O(N)$ time with zero learning-rate tuning; matches oracle OGD/Hedge on LIBSVM \& Hadamard benchmarks.}
+  {Worst-case in $T$ (not second-order $\sum\|g_t\|^2$); Alg.~2 requires known $T$ (experiments drop $T/2$); \textit{primary-text slips:} Cor.~5 $T=0$ singularity \& App.~F.1 drops $\|u\|$ and double-counts $\epsilon$; Thm.~13 proof swaps signs.}
+  {Kelly wealth-growth betting provides the exact dual engine for parameter-free online learning.}
+
+\study{\citet{Peters2019}}
+  {Conceptual physics/economics perspective + 18-subject lab experiment; published (\textit{Nature Physics} 2019).}
+  {Ergodicity economics: time-average log-growth transform $v(x)=\ln x$ replacing EUT.}
+  {$+50\%/-40\%$ fair coin toss: ensemble $+5\%$/round ($>10^{20}$ by $t=1{,}000$) vs.\ time-average $-5.27\%$/round ($<10^{-20}$, Figs.~1--2); Meder et al.\ 18-subject experiment ($11{,}232$ choices, Fig.~3) shifts CRRA $\eta$ rightward in multiplicative vs.\ additive gambles.}
+  {Caricatures modern dynamic economics as static ensemble-wealth maximization; ignores finite horizons, consumption, ruin-boundary pathologies, and large inter-subject $\eta$ dispersion even in Fig.~3.}
+  {Popularized non-ergodic compounding intuition but overreaches in claiming log growth replaces expected utility.}
+
+\study{\citet{Platen2002}}
+  {Continuous complete markets; published (\textit{Adv.\ Appl.\ Prob.} 2002).}
+  {Founding continuous-time Benchmark Approach without EMM; arbitrage amounts \& HJM.}
+  {Thm.~2.1 (mutual fund theorem); Sect.~2.8 ($\text{BESQ}^4$ minimum-variance-drift GOP); Def.~3.3 (arbitrage amount $A_\delta$, Fig.~1 peaks at $\approx 2.5\times 10^{-9}$ for $T=10$); Thm.~3.5 (HJM without EMM).}
+  {Restricted to complete invertible diffusions; horizon-dependent arbitrage amount $A_\delta$ looks tiny at $T=10$ ($10^{-9}$) yet explodes to $>97\%$ discount by $T=88$ yrs; minor subscript font loss.}
+  {Even $10^{-9}$ supermartingale deficits disqualify EMM frameworks while remaining viable.}
+
+\study{\citet{Platen2004RiskMgmt}$^{\dagger}$}
+  {General infinite-horizon semimartingales; Nov~2003 preprint of 2004 World Sci.\ chapter.}
+  {Perturbation derivation of GOP = num{\'e}raire portfolio and fair pricing on $[0,\infty]$.}
+  {Lemma~2.7 / Cor.~2.9: GOP $\iff$ supermartingale property; Cor.~4.5: pathwise max long-term growth; Cor.~5.4: minimal replicating price; Sect.~6 five analytical models ($\text{BESQ}^4$, jumps, discrete lognormal).}
+  {Wording slip in Cor.~5.4 text (``less than or equal to'' contradicts Eq.~5.6 and proof); postulates num{\'e}raire existence (Assump.~2.11) rather than characterizing it via predictable triplets.}
+  {Clean unified derivation of real-world pricing on $[0,\infty]$.}
+
+\study{\citet{Platen2004Jumps}}
+  {Complete continuous + intensity-based jump markets; published (\textit{JAP} 2004).}
+  {Explicit GOP in jump-diffusion markets without EMM; completeness \& hedging.}
+  {Prop.~2.1: nonlinear GOP jump exposure $c^k = \theta^k/(h^k - \theta^k)$ requiring $h^k > \theta^k$; Thm.~3.1: martingale-representation replication \& minimal fair price; Def.~3.5: supermartingale deficit $\Lambda_\delta$.}
+  {Requires exact $1$-to-$1$ securitization ($d$ assets for $d$ shocks), no simultaneous jumps, and non-random jump sizes; repurposes ``FLVR'' terminology for quantitative deficit $\Lambda_\delta$.}
+  {Priced jump risks enter GOP weights nonlinearly and always increase optimal growth.}
+
+\study{\citet{Platen2004World}}
+  {Continuous markets; empirical world stock index; published (\textit{IJTAF} 2004).}
+  {Tracking-rate log-shortfall identity and model-free $\text{BESQ}^4$ drift observability.}
+  {Eq.~(2.23): $d(\log S^{\delta^*} - \log S^\delta) = \frac{1}{2}R_\delta^d dt + \text{martingale}$; Lemma~3.1 / Thm.~3.1: $\alpha(t) = 4\frac{d}{dt}\langle\sqrt{\bar S^{\delta^*}}\rangle_t$, identifying discounted GOP trend from quadratic variation.}
+  {Same single-factor diversification regularity as \#61; Thm.~3.1 requires true martingality of $\bar S^{\delta^*} - 4\varphi$; empirical calibration relies on smoothness of $\alpha(t)$.}
+  {Quadratic variation of $\sqrt{\bar S^{\delta^*}}$ offers a high-frequency window on GOP drift.}
+
+\study{\citet{Platen2005DivJumps}}
+  {Expanding $d$-asset jump-diffusion markets; published (\textit{APFM} 2005).}
+  {Jump-diffusion Diversification Theorem via tracking rate $R_d^\delta(t)$.}
+  {Thm.~3.6: under $|\pi^j|\le K_2 d^{-1/2-K_1}$ and bounded factor reach $\E[(\sum_j |\sigma_d^{j,k}|)^2]\le K_5$, $\E[R_d^\delta(t)] \le K_2^2 K_5 d^{-2K_1} \to 0$; $d=50$ simulation shows EWI tracks GOP closely.}
+  {Regularity Def.~3.2 rules out pervasive non-GOP common factors across $O(d)$ benchmarked assets; forces vanishing cash weight $\pi^{(0)}\to 0$; proves pointwise-in-$t$ probability convergence only.}
+  {Diversification theorems implicitly assume a single common (GOP) factor structure.}
+
+\study{\citet{Platen2005Role}}
+  {Continuous markets; published (\textit{Aust.\ Econ.\ Papers} 2005).}
+  {Unifying GOP roles: HJB risk aversion $J_\delta$, efficient growth curve, specific vs.\ general risk.}
+  {Eq.~(3.12)--(3.26): Arrow--Pratt RRA $J_\delta = 1/(1-\gamma)$ gives $\pi = \pi_{\delta^*}/J_\delta$; efficient growth $g_\delta = r + |b_\delta||\theta| - \frac{1}{2}|b_\delta|^2$ peaks at $|b_\delta|=|\theta|$ and returns to $r$ at $2|\theta|$ (Figs.~1--2); Basle risk split.}
+  {Substantial overlap with \#63 and \#58; HJB embedding assumes deterministic $(b_t,\theta_t)$ (suppressing intertemporal hedging demands); market = GOP requires $\pi^0_{\bar\delta} = \pi^0_{\delta^*}$.}
+  {Clarifies exact geometry of overbetting and fractional Kelly in continuous diffusions.}
+
+\study{\citet{Platen2006MF}}
+  {Continuous complete diffusions; published (\textit{Math.\ Finance} 2006).}
+  {Utility-free CAPM, two-fund GOP separation, $\text{BESQ}^4$ identity, and MMM.}
+  {Thm.~3.1--3.2: locally optimal portfolios \& utility-free ICAPM; Eq.~(4.5)/(4.8): model-free $\text{BESQ}^4$ GOP with $\phi_t - \phi_0 = 4\langle\sqrt{\bar S^{\delta^*}}\rangle_t$; MMM predicts Student-$t(4)$ vs.\ empirical $\bar\nu \approx 3.94$ across 34 currencies.}
+  {Utility-free CAPM rests on Assumption~3.1 (all investors maximize \emph{instantaneous} drift/vol, ignoring Merton hedging demands); $\phi\in C^2$ is a smoothness ansatz.}
+  {Flagship journal synthesis of the continuous Benchmark Approach and MMM.}
+
+\study{\citet{Platen2008MinimalPrice}$^{\dagger}$}
+  {General market framework; U.S.\ 1920--2007 ZCB illustration; QFRC Paper~215 (Feb~2008).}
+  {Law of the Minimal Price replacing the Law of One Price.}
+  {Proves fair replicating portfolio is cheapest among nonnegative replicating portfolios; illustrates fair ZCB systematically outperforming savings account on U.S.\ 1920--2007 data (Fig.~1.1).}
+  {Working paper largely reproduced in \citet{Platen2011Kelly} (\#66) and expanded in \citet{Platen2009RealWorld} (\#65); same stationarity and peso-problem caveats.}
+  {Articulates the conceptual break from Law of One Price to minimal replication.}
+
+\study{\citet{Platen2009RealWorld}$^{\dagger}$}
+  {Observable discrete trading times; U.S.\ S\&P~500 + T-bills (Jan~1920--Mar~2009); QFRC Paper~262 (Nov~2009).}
+  {Real-world pricing of long-term ZCBs, puts, and variable annuities; liquidity premium view.}
+  {Calibrated stylized MMM ($\eta\approx 0.054, \alpha\approx 0.01468$): 88-yr fair ZCB $\$0.00077$ vs.\ savings bond $\$0.0335$ ($>97.7\%$ discount); monthly delta hedge max benchmarked error $\approx 6\times 10^{-5}$; closed-form fair put.}
+  {Working paper; massive long-horizon discount assumes stationary $\eta$ and $\alpha$ over 89 years, deterministic $r$, and S\&P~500 = GOP; exposed to peso problem.}
+  {Benchmark pricing predicts dramatic long-dated savings specifically on non-vanishing payoffs.}
+
+\study{\citet{Platen2011Kelly}}
+  {Model-independent continuous time; published book chapter (World Sci.\ 2011).}
+  {Kelly portfolio as num{\'e}raire, Law of Minimal Price, and Diversification Theorem.}
+  {Four optimality facets of Kelly; Thm.~4.1 (Law of Minimal Price); Cor.~5.1 (real-world pricing); Thm.~6.2 (no strong arbitrage); Thm.~7.1 (diversification approximation).}
+  {Heavy verbatim overlap (Sects.~2--6) with \citet{Platen2008MinimalPrice} (dropping empirical U.S.\ ZCB exercise and appending Sect.~7 Diversification Theorem); minor OCR garbling in Eqs.~(7.4)--(7.5).}
+  {Concise handbook exposition linking Kelly theory to Benchmark pricing.}
+
+\study{\citet{Platen2025BenchmarkNeutral}$^{\dagger}$}
+  {Continuous diffusion MMM; global MCI (1984--2014); \texttt{arXiv:2407.\allowbreak 01542v1} (Jul~2024; \textit{QF} 2025).}
+  {Benchmark-neutral measure $dQ_{S^*}/dP \propto S^*/S^{**}$ pricing via unleveraged stock GOP $S^*$.}
+  {Thms.~3.2, 4.1, 4.2: $Q_{S^*}$ eliminates drift $\lambda^*_t$ while matching minimal real-world prices for BN-replicable claims; under deterministic-activity MMM, $Q_{S^*}\sim P$ while $Q_{S^0}$ fails; 30-yr savings-indexed ZCB priced at $\approx 0.76$ ($<1.5\%$ / $<0.18\%$ daily hedge P\&L).}
+  {Formalizes BN-replicable claims only (defers non-replicable claims to future work, p.~22); $0.18\%$ activity-time hedge uses in-sample 1984--2014 OLS, zero TC, and faces calendar-vs.-activity maturity mismatch; Eq.~(3.10) \& (5.1) typos.}
+  {Switching num{\'e}raire to the unleveraged stock GOP eliminates drift estimation while keeping minimal pricing exact.}
+
+\study{\citet{PlatenHeath2006}}
+  {702-page comprehensive monograph (15 chapters, 199 figures); published (Springer 2006).}
+  {Complete textbook synthesis of the Benchmark Approach (probability to numerical SDEs).}
+  {Unifies real-world/actuarial/risk-neutral pricing (Ch.~9), continuous markets \& diversification (Ch.~10), portfolio optimization (Ch.~11), stochastic volatility \& $\text{BESQ}^4$ MMM (Ch.~12--13), jumps (Ch.~14), and numerical trees/PDEs (Ch.~15).}
+  {Canonical reference for the Benchmark Approach; predates general semimartingale $\text{NA}_1$ theory \citep{KaratzasKardaras2007,Kardaras2012} and benchmark-neutral extensions \citep{Platen2025BenchmarkNeutral}.}
+  {Definitive reference monograph for Platen's framework.}
+
+\study{\citet{PlatenRendek2008}}
+  {12 regional/sector world indices in 27 currencies (daily 1973--2006; 214,658 pooled obs.); published (\textit{JSTP} 2008).}
+  {Empirical log-return distribution of GOP proxies within the GH/SGH class.}
+  {Pooled $\text{EWI}_{104s}$ MLE yields $\hat{\bar\alpha}=0, \hat\nu=4.33$, $L_n=4\times 10^{-7}$ vs.\ NIG $1{,}305$, Hyp $2{,}711$, VG $3{,}407$; $\hat\nu\in[3,5]$ across currencies; EWI/WSI consistently beat DWI and MCI.}
+  {\textit{Inference subtlety:} $\bar\alpha=0$ lies on the SGH parameter boundary (null is $\frac{1}{2}\delta_0+\frac{1}{2}\chi^2_1$, \citealp{SelfLiang1987}), and Eqs.~(3.13)--(3.14) apply \emph{lower} $\chi^2$ quantiles ($0.000157, 0.000002$) instead of upper rejection cutoffs; i.i.d.\ log-likelihood ignores volatility clustering.}
+  {Power-law Student-$t$ ($\nu\approx 4$) tails are a robust stylized fact, but boundary LR tests need proper calibration.}
+
+\study{\citet{PlatenRendek2010Sim}$^{\dagger}$}
+  {Exact/almost-exact long-horizon sims ($T=150$, $d=1{,}000$) across 5 models; QFRC Paper~282 (Aug~2010).}
+  {Comparing benchmarked EWI vs.\ MCI under BS, Heston, ARCH, gOU, and multi-asset MMM.}
+  {EWI stays near constant benchmarked GOP across all 5 models; under multi-asset MMM, benchmarked MCI inherits downward strict-supermartingale drift from constituents whereas rebalanced EWI acts as a hedge restoring martingality.}
+  {Working paper (later World Sci.\ festschrift chapter); simulates independent benchmarked idiosyncratic noises (satisfying regularity by construction) and sets $r=0$, zero trading costs, and zero GOP cash weight.}
+  {Clearly isolates how rebalancing removes strict-supermartingale drag in bubbles.}
+
+\study{\citet{PlatenRendek2012}}
+  {1,969 DataStream country--ICB subsector indices (1973--2011) + $d=1{,}900$ sim; published (\textit{JAM} 2012).}
+  {Naive Diversification Theorem (NDT) explaining \citet{DeMiguelGarlappiUppal2009} via GOP convergence.}
+  {$\text{EWI}_{114}$ earns $19.79\%$ ($11.35\%$ vol, Sharpe $1.42$ gross / $1.29$ at 40~bp / $1.17$ at 80~bp) vs.\ MCI $10.8\%$ ($13.4\%$ vol, Sharpe $0.54$); break-even daily cost 200--240~bp; 32-day rebalancing keeps Sharpe $1.35$ at 40~bp.}
+  {Well-securitized condition (Def.~2) still rules out common non-GOP factors across $O(\ell)$ benchmarked sectors; mixes pure rebalancing gain with small-country/sector tilts; uses fixed $r=5\%$ for Sharpe.}
+  {Compelling sector-level evidence for naive diversification as a drift-free GOP proxy.}
+
+\study{\citet{PlatenRendek2020}}
+  {Datastream 23 developed markets (~4,739 stocks, 1984--2014); published (\textit{IJTAF} 2020).}
+  {4-level Hierarchically Weighted Index (HWI) \& strict-supermartingale bubble tests.}
+  {Thm.~A.3 (hierarchical diversification); Table~7 (40~bp TC): \texttt{HWI-TC} $14.15\%$ GR ($0.871$ SR) vs.\ \texttt{EWI-TC} $11.30\%$ ($0.642$) \& \texttt{MCI-TC} $9.20\%$ ($0.423$); pooled \texttt{HWI-TC}-benchmarked stock return $-1.67\%$ ($Z=-11.8$, Table~8).}
+  {\textit{Severe forensic catches:} Eqs.~(4.3)--(4.6) square Table~8's pooled mean SE as average stock volatility; unclustered 31.47M-obs SEs (Table~10 SE $5.4\times$ larger); extreme small-country weights (NZ $48\times$ cap); steep lag-$k$ microstructure/annualization confounds.}
+  {Hierarchical diversification boosts growth via small-market tilts, but empirical bubble tests require clustered inference.}
+
+\study{\citet{PlatenRunggaldier2005}}
+  {Multi-factor Markovian jump-diffusions under partial observation $\tilde{\calA}^k$; published (\textit{APFM} 2005).}
+  {Real-world filtering, pricing, and hedging under $\Prob$ without measure changes across filtrations.}
+  {Prop.~4.1 (Rao--Blackwell variance reduction): observing $m$ extra factors shrinks conditional valuation error variance by $\E[(\tilde u^{k+m}-\tilde u^k)^2\mid\tilde{\calA}^k_t]$; avoids EMM filtration inconsistencies.}
+  {Assumes finite-dimensional filters (Kalman / HMM) and observed jump intensities $\tilde\lambda_t(y_t)$; price-taking dynamics.}
+  {Filtering under $\Prob$ with the GOP num{\'e}raire eliminates measure-change conflicts across information levels.}
+
+\study{\citet{PlatenRunggaldier2007}}
+  {Continuous diffusions with hidden MPR $\theta(t,X_t)$ \& observed empirical covariations; published (\textit{APFM} 2007).}
+  {Filtered GOP $\pi^{j,k}_{\delta^*,t}$, information growth gap, utility maximization \& indifference pricing under $\calA^k$.}
+  {Cor.~4: $\pi^{j,k}_{\delta^*,t} = \E[\pi^j_{\delta^*,t}\mid\calA^k_t]$ with $\tilde\theta = \E[\theta\mid\calA^k]$; Cor.~5 (Jensen): $\E[\bar g^{\delta^*} - \bar g^{\delta^*,k}] = \frac{1}{2}\sum_i\E[\Var(\theta^i\mid\calA^k)] \ge 0$; Thm.~6: two-fund separation persists; utility indifference pricing is utility-free.}
+  {Assumes invertible observed volatility $b(t,Y_t)$, finite-dimensional filter, scalar Markov $\hat S^{0,k}$ for Prop.~9, and price-taking (exogenous $\theta$).}
+  {Quantifies the exact log-growth value of information---a direct building block for AI-investor models.}
+
+\study{\citet{QinLinetsky2017}}
+  {Non-Markovian positive càdlàg semimartingale SDFs (+ Borel right Markov); published (\textit{Econometrica} 2017).}
+  {Martingale long-term SDF factorization $S_t = M_t^\infty/B_t^\infty$ in {\'E}mery's topology; $B^\infty$ as $L$-GOP.}
+  {Thms.~3.1--3.5: under $L^1$ convergence $E_t^P[S_T]/E^P[S_T]\to M_t^\infty$, roll-over bonds $B^T\to B^\infty$ in semimartingale topology, $B^\infty$ is GOP \& HJ-maximal under long forward measure $L$, and long-term risk premia vanish under $L$; Thms.~4.1--4.2 recover Hansen--Scheinkman under exponential ergodicity.}
+  {Proofs deferred to Supplemental Material; purely theoretical; minor typos in Thms.~3.4 \& 3.5 writing $\lim_{t\to\infty}$ instead of $\lim_{T\to\infty}$ and omitting $\infty$ on $B_t$ in Eq.~(3.8).}
+  {Generalizes Alvarez--Jermann and Hansen--Scheinkman beyond Markov models, establishing the long bond as the GOP under $L$.}
+
+\study{\citet{RufXie2020}$^{\dagger}$}
+  {CRSP top-$d$ ($100,300,500$) U.S.\ equities (1962--2016), dividends \& TC; \texttt{arXiv:1904.\allowbreak 08925v1} (Apr~2019; \textit{SIFIN} 2020).}
+  {Exact post-TC wealth scaling (Prop.~1) \& empirical stress test of EW, entropy, and smoothed DW FGPs.}
+  {Tables~3.1--3.10: $50$~bp proportional TC wipes out EW in \emph{every} setup (daily top-100 ER $+0.80\%\to -0.90\%$; monthly top-100 Sharpe break-even \textbf{22~bp}, Fig.~3.6), while weekly/monthly or $d=500$ entropy ($+0.03\%$--$+0.04\%$) and smoothed DW ($\alpha\in\{0.2,0.6\}$) survive $50$~bp.}
+  {Rigid exact-target rebalancing (no no-trade buffer) \& constant TC across 1962--2016; \textit{table bug:} Table~3.10 copies \texttt{DW}$^w$ Wealth/TC verbatim into \texttt{IT}$^w$ row; Table~3.10 caption mis-cites Table~3.1 for Table~3.2.}
+  {Stock-level proportional costs rapidly erase naive EW gains, requiring low-turnover entropy or smoothed functional weights.}
+
+\study{\citet{RujeerapaiboonKuhnWiesemann2016}$^{\ddagger}$}
+  {Weak-sense white-noise DRO; 10Ind, 12Ind, iShares \& DJIA (2000--12); Articles in Advance (\textit{Mgmt.\ Sci.}\ 2016).}
+  {Distributionally robust finite-horizon growth percentiles ($\text{WVaR}_\epsilon$) via $T$-independent SOCP/SDP.}
+  {Thms.~2, 4, 5: closed-form SOCP ($\text{RGOP}/\text{RGOP}^+$) independent of $T$; Rem.~4 retains permanent $1/(2\epsilon)$ variance penalty as $T\to\infty$ ($\kappa\in[32,74]$); Table~6 (50~bp costs, 10Ind/12Ind): $\text{RGOP}^+$ Sharpe $0.1775/0.1805$ vs.\ $1/N$ $0.1130/0.1097$ ($p\le 0.031$) \& GOP $0.0143/0.0225$ ($p\le 0.013$).}
+  {Uses quadratic log-return approximation and rules out risk-free cash ($\Sigma\succ 0$); permanent $1/(2\epsilon)$ penalty makes RGOP ultra-conservative on the left decile of the MV frontier; Online Appendices separate.}
+  {Symmetry-reduced DRO turns fragile plug-in Kelly into tractable SOCPs that decisively beat GOP and $1/N$ out of sample.}
+
+\study{\citet{Samuelson1971}}
+  {Discrete i.i.d.\ multi-period expected utility; published (\textit{PNAS} 1971).}
+  {Refutation of the ``False Corollary'' equating asymptotic wealth dominance with expected utility.}
+  {Counterexamples proving strict finite-$T$ suboptimality of Kelly for all CRRA $u(x)=x^\gamma/\gamma$ ($\gamma\neq 0$): Pascal ($\gamma=1$, $\$2.70/\$0.30$: $\text{GM}=0.9<\text{AM}=1.5$) and upper-bounded $\gamma=-1$ ($\$2.40/\$0.60$: $\text{GM}=1.2$ vs.\ $\text{HM}=0.96$); nonuniform CARA beats all uniform rules (Eqs.~23--25).}
+  {\textit{Primary-text slips:} Eq.~(19) erroneously puts $1/\gamma$ inside the $T$-fold product (flipping signs for $\gamma<0$, even $T$); Eq.~(14) omits $T/2$ exponents; doubly-bounded uniform Thm.~(21) stated without proof; Ref.~2--3 misspell ``Kelley.''}
+  {Asymptotic wealth dominance never implies finite-horizon expected-utility optimality for non-logarithmic preferences.}
+
+\study{\citet{Sandroni2000}}
+  {Dynamically complete bounded-dividend Lucas economy, endogenous savings; published (\textit{Econometrica} 2000).}
+  {Complete-market belief selection independent of risk aversion \& weak convergence to REE.}
+  {Props.~2--6: with equal $\beta$, strong-merging accurate predictors survive regardless of $u^i$ while inaccurate agents vanish (Sect.~3 shows correct-belief $\sqrt{c}$ wipes out wrong-belief log trader via endogenous savings); with $\beta^i$, selection follows $\mathcal{E}^i = \log\beta^i + \lim\frac{1}{t}\sum\mathcal{E}_k^i$; prices converge weakly to REE (Prop.~6).}
+  {Requires complete markets and uniformly bounded dividends; strong merging is demanding (continuous-prior Bayesians vanish against exact knowledge, fn.~17); \textit{proof slip:} Prop.~5 treats overlapping $l$-lag errors as uncorrelated (fixable by residue classes).}
+  {Endogenous savings in complete bounded-dividend economies restores pure belief-and-patience selection regardless of risk aversion.}
+
+\study{\citet{TakaokaSchweizer2014}}
+  {Finite-horizon $\mathbb{R}^d$-valued càdlàg semimartingales (no positivity/boundedness); published (\textit{F\&S} 2014).}
+  {Multidimensional $\text{NUPBR} \Leftrightarrow \exists$ strict $\sigma$-martingale density $Z$.}
+  {Thm.~2.6 \& Prop.~2.7: proves full $d$-dim equivalence via num{\'e}raire change to maximal 1-admissible wealth $W^{H^*}$ plus DS (1998) FTAP; Rem.~2.8 jump counterexample proves no strict $\sigma$-martingale density need equal $1/W^h$ for any traded portfolio.}
+  {Finite horizon only; non-constructive proof does not express $Z$ via predictable triplets; minor inequality typo in Proof line~(a'') (p.~400: $-W^{H^*}_t\ge -1$ before restoring $(H^*\cdot S)_t$) and solo-author acknowledgement vestige.}
+  {Completes the multidimensional semimartingale viability equivalence while separating $\sigma$-martingale deflators from traded reciprocals under jumps.}
+
+\study{\citet{WangZhou2020}$^{\ddagger}$}
+  {1D/multi-asset GBM; 28 sim regimes \& 11 S\&P~500 10-yr windows (2000--20); Early View (\textit{Math.\ Finance} 2020).}
+  {Entropy-regularized continuous-time exploratory MV (EMV) reinforcement learning.}
+  {Thm.~3.1 (optimal time-decaying Gaussian exploration); Thm.~3.4 (exact exploration cost $\lambda T/2$); Thm.~4.2 (2-step PIT convergence); EMV beats MLE in 28/28 \& DDPG in 23/28 sims (Table~1), and Markowitz in 10/11 S\&P~500 windows at $L=200\%$ (Table~2).}
+  {Parametric LQ ansatz identifies only $\rho^2$ (requires known $\text{sign}(\rho)$); zero trading costs; precommitted MV without ruin constraint; Table~2 (p.~31) misprints EW SR cell as ``28.28\%'' and Alg.~1 indents episode updates inside inner loop.}
+  {Entropy-regularized relaxed control yields fast Gaussian RL policies that outclass plug-in MLE and deep RL.}
+
+\study{\citet{Yan2008}}
+  {Infinite-horizon Lucas growth economy with intermediate consumption; published (\textit{Mgmt.\ Sci.}\ 2008).}
+  {Survival index $I_i = \frac{1}{2}\|\delta_i\|^2 + \rho_i + \gamma_i g_D$ \& century-long selection half-lives.}
+  {Prop.~2: lowest $I_i$ survives (reversing Kogan et al.\ asymptotically); Fig.~2 (Campbell 2003 calibration): $50\%$ SR mistake yields $\approx 400$-yr wealth half-life at $\gamma=3$ ($\sim 160$--$180$ yr at $\gamma=1$; 100--1,000 yrs across $\delta_2$), overturned by $96$~bp patience edge or $\Delta\gamma>0.54$.}
+  {\textit{Genuine proof flaw:} Cor.~1 proof (Eqs.~45--46, p.~1949) uses invalid Lagrange remainder for $\gamma>1$; Eq.~(11) misprints finiteness condition for $d\ln D$; single-factor baseline ignores cross-sectional alpha scaling.}
+  {On aggregate equity, natural selection takes centuries and is easily overturned by $<1\%$ patience, fee, or EIS differences.}

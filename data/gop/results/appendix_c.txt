@@ -1,8 +1,8 @@
 1. EVIDENCE IS GROWTH
    shortfall needed by any 5% test with 80% power: 1.906 nats (wealth factor 6.73)
-   anytime-valid test, true GOP known: 50% power needs 2.26 nats
-   anytime-valid test, true GOP known: 80% power needs 4.30 nats
-   anytime-valid test, true GOP known: 95% power needs 7.76 nats
+   oracle wealth-ratio crossing test: 50% power needs 2.26 nats
+   oracle wealth-ratio crossing test: 80% power needs 4.30 nats
+   oracle wealth-ratio crossing test: 95% power needs 7.76 nats
    century blind spot around f*=2.5 at vol 16%: [1.28, 3.72]
    T= 10: shortfall of 1x  0.29 nats | power, GOP known: formula 0.000, monthly simulation 0.000 | mixture 0.000
    T= 20: shortfall of 1x  0.58 nats | power, GOP known: formula 0.021, monthly simulation 0.019 | mixture 0.000
@@ -27,7 +27,7 @@
    T=190: shortfall of 1x  5.47 nats | power, GOP known: formula 0.878, monthly simulation 0.874 | mixture 0.767
    T=200: shortfall of 1x  5.76 nats | power, GOP known: formula 0.891, monthly simulation 0.888 | mixture 0.792
 
-2. A FLOOR BUT NO CEILING
+2. WIDTH OF A CONFIDENCE BOUND
    rho=0.5: an honest 95% upper bound exceeds the truth by 0.25*sqrt(N-1) nats with probability >= 0.768; attainable part <= 0.125 nats
    N=       50:     1.8 nats
    N=      500:     5.6 nats
@@ -59,11 +59,11 @@
    T=3: x=0.0245, share 2.39%, predicted feasible Sharpe 0.74
    T=5: x=0.0408, share 3.92%, predicted feasible Sharpe 0.95
    T=7: x=0.0572, share 5.41%, predicted feasible Sharpe 1.12
-   feasible 0.62: growth 0.19 vs 11.6 nats/yr; implied half-life 2.9 years
-   feasible 0.70: growth 0.24 vs 11.6 nats/yr; implied half-life 3.8 years
-   feasible 0.82: growth 0.34 vs 11.6 nats/yr; implied half-life 5.2 years
+   feasible 0.62: growth 0.19 vs 11.6 nats/yr; uncrowded illustration, implied half-life 2.9 years
+   feasible 0.70: growth 0.24 vs 11.6 nats/yr; uncrowded illustration, implied half-life 3.8 years
+   feasible 0.82: growth 0.34 vs 11.6 nats/yr; uncrowded illustration, implied half-life 5.2 years
 
-6. FULL EQUILIBRIUM
+6. PRICE AND SIGNAL EXAMPLES
    r=3%, N=3000, half-life 5y, g0=1%: largest volatility multiple 1.0081
    capital   0: news in price a=0.000, volatility x1.0000, learner 0.01000, hidden 2.039
    capital   1: news in price a=0.498, volatility x1.0040, learner 0.00250, hidden 2.039
@@ -79,13 +79,13 @@
      rho=2: hidden 0.409 (20.1%)
      rho=3: hidden 0.205 (10.0%)
    costly information, small investor in the crowded market:
-     value of first unit of precision 0.00990/yr; hidden growth 2.04/yr
+     marginal value at zero precision 0.00990/yr; hidden growth 2.04/yr
      price 0.90 of that: buys k=      5.7, still hidden from them 97.4%
      price 0.50 of that: buys k=     48.8, still hidden from them 83.5%
      price 0.25 of that: buys k=    134.8, still hidden from them 68.9%
      price 0.10 of that: buys k=    348.9, still hidden from them 52.8%
      price 0.01 of that: buys k=   2270.1, still hidden from them 25.9%
-   numerical equilibrium with informed traders (hidden growth relative to I=0):
+   numerical equilibrium with informed traders (posterior variance relative to I=0):
      N=3000 source, I= 0.0: W=0.01,1,10,100 -> rho=0.00 S=1.000 vol=1.00 | rho=0.00 S=1.000 vol=1.00 | rho=0.00 S=1.000 vol=1.01 | rho=0.00 S=1.000 vol=1.01
      N=3000 source, I=0.03: W=0.01,1,10,100 -> rho=0.37 S=0.880 vol=1.00 | rho=0.37 S=0.881 vol=1.00 | rho=0.37 S=0.881 vol=1.00 | rho=0.37 S=0.882 vol=1.01
      N=3000 source, I= 0.1: W=0.01,1,10,100 -> rho=1.23 S=0.398 vol=1.00 | rho=1.23 S=0.399 vol=1.00 | rho=1.23 S=0.401 vol=1.00 | rho=1.22 S=0.403 vol=1.01

@@ -463,3 +463,48 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
   Prop. B.1. We now claim two new results (C.4, C.9) and one new step (public trading leaves the public
   information set as it is), no longer three new results. C.2 and C.4 state the condition on updating, with the
   figures above.
+
+## 18. What the return law identifies at finite capital (2026-12-14)
+
+**Question.** Could a researcher who sees normalized returns recover the advantage of knowing the drift,
+given the number of sources and their common reversion speed? Investors know the parameters and start
+with the stationary public estimate. The researcher sees neither the estimate nor the parameters governing
+premium size and price pressure.
+
+**Result.** In Theorem C.5, the law identifies p = P/(1+c) by adjacent-increment covariance. Holding p
+fixed and varying c over finite nonnegative values gives exactly the interval from sqrt(N kappa g) upwards
+when g is positive. Finite c and zero g imply zero gap. Taking c to infinity first gives a separate model
+with Brownian public returns. At fixed latent variance, changing capital alone leaves the gap fixed.
+
+**Reproduction.** Run from the repository root with the archived CSVs in place.
+
+```sh
+python3 -B code/gop/check_gop_unbeatable.py > data/gop/results/appendix_c.txt
+python3 -B code/gop/check_discrete_updating.py > data/gop/results/discrete_updating.txt
+python3 -B code/gop/review_appendix_c.py > data/gop/results/review_checks.txt
+```
+
+- The last script checks covariance at three lags directly from the two-dimensional state and the
+  shared return shock at c = 0, 1, 9 and 99. In row four, c = 0 and 1 admit identical return laws with
+  annual gaps of 2.03933 and 4.07867 nats. Raising c to 1 without changing the state variance instead
+  cuts g from 1% to 0.25%. The proof establishes equality of path laws.
+- Corrections to entry 17. The uncrowded relation follows from published growth rates. C.6 requires
+  a fixed observation structure and spanning of the estimation error. C.9 is a marginal test for a
+  specified signal and charge. The divisible cutoff is 0.99029% per year versus 0.98081% for one
+  whole unit. The paper cites the filtering, feedback and information acquisition precedents.
+- The updating script uses a weak-signal approximation. Numerical inversion of Gaussian likelihood-ratio
+  distributions on grids of 64, 128 and 256 points gives powers of 31.10%, 12.69%, 6.77% and 5.35%
+  on the finest grid for the four intervals. The first two commands above changed output labels only.
+- **Retrospective checks for Section C.7.** Rebuilding the rolling windows reproduces the excess payoff
+  paths. The first 480 months select the same complete columns as full histories on all six U.S. panels.
+  The raw five-year rule on 25 size/value portfolios loses at least 100% in 163 months including the
+  risk-free return. The original regional signs give 62 exceedances out of 1,000. A fresh seed gives
+  1,490 out of 20,000, again above the decision threshold.
+- **Secondary check omitted in entry 15.** Drop original columns 1–5 before selecting complete histories.
+  This leaves 19, 20 and 18 portfolios. The original secondary simulator with 1,000 draws gives a level
+  gap of -0.04 (p = 0.691), a length gap of -0.14 (p = 0.096), and a constant-risk gap of +0.22
+  (p = 0.004). This variant meets the plan's support criterion. The primary result still fails on length.
+  All three frozen plans and scripts retain their original checksums.
+
+**Open questions.** How could pressure be measured separately from returns? How would informed orders
+change the public record if many buyers subscribed? The rolling tests do not address either question.

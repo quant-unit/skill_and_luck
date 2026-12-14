@@ -1,11 +1,11 @@
 % ==============================================================================
 % APPENDIX C: UNBEATABLE IS NOT OPTIMAL
-% Input by main.tex; continues Appendix B. All numbers are reproduced by
-% code/gop/check_gop_unbeatable.py, except Section C.7: code/gop/test_learning_cost.py,
-% explore_learning_cost.py, premium_lifespan.py, test_premium_lifespan.py, changing_covariances.py,
-% test_changing_covariances.py, explore_changing_covariances_failure.py, and the ceilings in
-% Section C.2: check_ceiling.py, and the updating intervals in Section C.4:
-% check_discrete_updating.py. See code/gop/LOG.md.
+% Input by main.tex. Theory: check_gop_unbeatable.py, check_ceiling.py,
+% check_discrete_updating.py and review_appendix_c.py in code/gop/.
+% Section C.7: test_learning_cost.py, explore_learning_cost.py, premium_lifespan.py,
+% test_premium_lifespan.py, changing_covariances.py, test_changing_covariances.py,
+% explore_changing_covariances_failure.py and the retrospective checks in
+% review_appendix_c.py. See code/gop/LOG.md and data/gop/results/.
 % ==============================================================================
 \clearpage
 \section{Unbeatable Is Not Optimal}\label{app:unbeatable}
@@ -15,37 +15,45 @@
 \renewcommand{\thefigure}{C.\arabic{figure}}
 \renewcommand{\theHfigure}{C.\arabic{figure}}
 \setcounter{figure}{0}
+% Reserve space before hyperref places the anchor for each result.
+\newcommand{\unresultspace}{\Needspace{5\baselineskip}}
 
-Few investors beat the market, and a century of data did not refute it in \Cref{sec:id_empirical}. It is tempting to conclude that the market must be close to the GOP. This appendix shows that the conclusion does not follow, and measures how wrong it can be. Three statements about a portfolio are easily confused:
+Suppose we knew the probability law of every return we could ever observe. How much more could an investor earn by seeing the true premia? Even when returns are predictable, this question can have a lower bound and no finite upper bound.
+
+The main result is \Cref{prop:un_crowd}. Traders learn about $N$ independent, statistically identical Gaussian premia. Their demand puts linear pressure on expected returns. Let $g$ be their annual expected log growth above cash, $\kappa$ the speed of mean reversion and $h$ the further growth available to someone who observes the premia. The return law determines $g$. If $g>0$ and both the scale of premia and price pressure are unknown, the sharp lower bound on $h$ is $\sqrt{N\kappa g}$. \emph{Every larger finite gap is compatible with exactly the same return law, at finite capital.} For example, with 3,000 sources, a five-year half-life and $g=1\%$, the same distribution of returns permits gaps of 204\%, 408\% or more per year in log units.
+
+\paragraph{Three questions.} Fix a publicly tradable candidate, the admissible strategies and the benchmark. We use the num\'eraire property of the GOP throughout the testing arguments.
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \emph{Unrefuted}: no strategy fixed in advance has become $1/\alpha$ times as rich.
-  \item \emph{Unbeatable}: no strategy based on past prices has higher expected log growth.
-  \item \emph{Optimal}: the portfolio is the GOP of an investor who knows the true market prices of risk.
+  \item \emph{Unrefuted by a given test.} A comparator fixed in advance has yet to reach $1/\alpha$ times the candidate's wealth, starting from equal wealth.
+  \item \emph{Unbeatable with public information.} No public strategy has higher expected log wealth over the horizon.
+  \item \emph{Optimal with full information.} The candidate is the GOP even for an investor observing the true premia.
 \end{enumerate}
-An optimal portfolio is unbeatable, and an unbeatable one stays unrefuted with probability at least $1-\alpha$. Neither statement can be reversed. \Cref{sec:un_evidence} treats the first gap, \Cref{sec:un_floor,sec:un_hidden,sec:un_crowd,sec:un_equilibrium} the second, \Cref{sec:un_check} compares the theory with published numbers, and \Cref{sec:un_test} tests one of its predictions, which fails.
+Full optimality implies public optimality. Under the public num\'eraire property, Ville's inequality protects one prespecified comparator or one fixed mixture with probability at least $1-\alpha$. To test a family separately one can use thresholds $1/(\alpha w_i)$ for positive weights summing to at most one. A failed test settles neither optimality question.
 
-One example conveys the size of the second gap. Suppose 3,000 independent sources of risk carry small premia with a half-life of five years, and that the best use of past prices earns 1\% a year more than the market. Then the true GOP has a Sharpe ratio of 2.0 relative to the market, and 99.5\% of its extra growth is invisible in prices. If investors compete the last 1\% away, the market becomes unbeatable, and the hidden part does not shrink at all. It shrinks only when people who know more than prices trade on it.
+Sections~\ref{sec:un_evidence}--\ref{sec:un_floor} study finite samples. Sections~\ref{sec:un_hidden}--\ref{sec:un_crowd} distinguish the investor's problem of earning growth from the researcher's problem of identifying it. Section~\ref{sec:un_equilibrium} varies the market and its information. Sections~\ref{sec:un_check}--\ref{sec:un_test} examine rolling portfolios. Those exercises do not measure $h$.
 
-\medskip
-\noindent\textbf{Status of the results.} As in \Cref{app:identification}, the calculations are our own and the ingredients are standard. The distinction itself is old. \citet{Samuelson1965} proved that properly anticipated prices fluctuate randomly. \citet{Summers1986} showed that tests of market efficiency have almost no power against large and persistent mispricing, so that a failure to reject is not evidence for efficiency. \citet{BarberisThaler2003} separate ``no free lunch'' from ``prices are right''. In \citet{Back1992}, an insider profits although market makers cannot tell the insider's orders from noise. In \citet{MartinNagel2022}, nobody can predict returns in real time, although someone who knew the true coefficients could. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios when alphas are constant. \citet{ColaneriHerzelNicolosi2019} price information about one mean-reverting market price of risk for a single investor. \citet{ChernovKellyMalamudSchwab2026} also speak of a hidden Sharpe ratio, but mean something else. They estimate that the best combination of U.S.\ stock portfolios has a Sharpe ratio of 7.4 before trading costs, and that standard methods miss much of it. Their premia are constant within each estimation window, and the hidden part is hidden by the limits of finite samples. Our premia drift, and the hidden part is out of reach for anyone who sees only prices, however long the sample. Their method detects premia that leave a trace in returns. Since competition can erase that trace (\Cref{prop:un_crowd}), their estimate neither supports nor contradicts ours. That data give a floor but no ceiling is their point as well (\Cref{sec:un_floor}).
+\paragraph{Relation to earlier work.} \citet{Samuelson1965} studies predictability, \citet{Summers1986} the power of efficiency tests, and \citet{BarberisThaler2003} the distinction between correct prices and absent trading profits. \citet{MartinNagel2022} contrast hindsight with real-time prediction. \citet{DaNagelXiu2024} compare feasible and infeasible Sharpe ratios, and \citet{ColaneriHerzelNicolosi2019} value knowledge of a drifting market price of risk. The hidden Sharpe ratio of \citet{ChernovKellyMalamudSchwab2026} concerns estimation from finite samples with premia held constant within windows. Our question holds the entire return law fixed and varies the economy generating it.
 
-The closest mathematical relative is \citet{AnkirchnerDereichImkeller2006}. They show, for one asset, that better information raises expected log wealth by an amount that depends only on the two information sets and not on the price process. If the information is held from the start, the amount is its mutual information with prices. This is the core of \Cref{prop:un_invariance}. What we add is one economic step and two results that we have not found elsewhere. The step is that trading on public information leaves that information as it is, so that hidden growth is the same in every such equilibrium (\Cref{prop:un_crowd,prop:un_invariance}). The results are a formula for hidden growth (\Cref{prop:un_hidden}) and the condition under which nobody pays to find it (\Cref{prop:un_cost}). Our search outside the reviewed literature was limited, so these claims of novelty are provisional.
+We build on published growth rates, filtering with feedback, the value of enlarging a filtration, and models of costly information. The step in \Cref{prop:un_crowd} is to characterize \emph{all} the gaps compatible with a given normalized return law in a specified family of equilibria. The following sections give the relevant precedents alongside each calculation.
 
 % ------------------------------------------------------------------------------
 \subsection{Evidence Is Growth}\label{sec:un_evidence}
 
-Why did the market survive a century of testing? The answer needs no model of returns. Let $V^*$ be the wealth of the GOP under $\Prob$ and $V^\pi > 0$ that of a candidate $\pi$, both starting at one. Call
+In \Cref{tab:id_empirical} the levered industry strategy reached 23.9 times market wealth before costs and only 6.0 times after the stated charges. The aggressive post-1994 factor strategy reached 49.5 times even at the lower nonzero charges. So the answer depends on the comparator and the costs. What can one refutation test establish?
+
+Let $V^*$ be the wealth of the GOP under $\Prob$ and $V^\pi>0$ that of a candidate, both starting at one. Call
 \begin{equation}\label{eq:un_shortfall}
   \Delta_T(\pi) \;=\; \E\bigl[\ln(V^*_T/V^\pi_T)\bigr]
 \end{equation}
-the \emph{growth shortfall} of $\pi$ over $T$ years. We measure log wealth in natural units (nats): one nat is a factor of $e \approx 2.7$ in wealth.
+the \emph{growth shortfall} of $\pi$ over $T$ years. We use natural logarithms, so one nat corresponds to a wealth multiple of $e \approx 2.7$ in wealth.
 
+\unresultspace
 \begin{proposition}[Every portfolio is a belief]\label{prop:un_belief}
-Suppose $V^\pi/V^*$ is a martingale on $[0,T]$ and $\Delta_T(\pi) < \infty$. Define the probability measure $\Prob^\pi$ by $d\Prob^\pi/d\Prob = V^\pi_T/V^*_T$.
+Use a common admissible strategy class and filtration. Suppose $V^\pi/V^*$ is a true martingale on $[0,T]$ and $\Delta_T(\pi)<\infty$. Define $\Prob^\pi$ by $d\Prob^\pi/d\Prob=V^\pi_T/V^*_T$. Take as null all laws under which $\pi$ has the num\'eraire property.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item Under $\Prob^\pi$, the portfolio $\pi$ is the GOP, and $\Delta_T(\pi) = D(\Prob\,\|\,\Prob^\pi)$.
-  \item Let $E_T \ge 0$ be any statistic of the history whose expectation is at most one under every law for which $\pi$ is the GOP. Then $\E[\ln E_T] \le \Delta_T(\pi)$, with equality for $E_T = V^*_T/V^\pi_T$.
-  \item A test that wrongly rejects ``$\pi$ is the GOP'' with probability at most $\alpha$ can reject it under $\Prob$ with probability $1-\beta \ge \alpha$ only if
+  \item If $E_T\ge0$ is an observable statistic with expectation at most one under every null law, then $\E[\ln E_T]\le\Delta_T(\pi)$. Equality is attained by $V^*_T/V^\pi_T$ when this ratio is observable and the strategy producing $V^*$ is admissible under every null law.
+  \item A test of this null with size at most $\alpha$ can have power $1-\beta\ge\alpha$ under $\Prob$ only if
   \begin{equation}\label{eq:un_converse}
     \Delta_T(\pi) \;\ge\; (1-\beta)\ln\frac{1-\beta}{\alpha} + \beta\ln\frac{\beta}{1-\alpha}.
   \end{equation}
@@ -53,28 +61,27 @@ Suppose $V^\pi/V^*$ is a martingale on $[0,T]$ and $\Delta_T(\pi) < \infty$. Def
 \end{proposition}
 \begin{proof}
 (1)~For any strategy $V$ and $s \le t$, Bayes' rule gives $\E^{\Prob^\pi}[V_t/V^\pi_t \mid \calF_s] = \E[V_t/V^*_t \mid \calF_s]\,V^*_s/V^\pi_s \le V_s/V^\pi_s$, because $V/V^*$ is a supermartingale under $\Prob$. This property defines the GOP. The second claim is the definition of relative entropy.
-(2)~By part~(1), $\E^{\Prob^\pi}[E_T] \le 1$. Jensen's inequality gives $\E[\ln(E_T V^\pi_T/V^*_T)] \le \ln\E^{\Prob^\pi}[E_T] \le 0$. The ratio $V^*_T/V^\pi_T$ is an admissible choice, since it is the relative wealth of a fixed trading strategy and so has expectation at most one whenever $\pi$ is the GOP.
+(2)~By part~(1), $\E^{\Prob^\pi}[E_T]\le1$. Jensen's inequality gives $\E[\ln(E_T V^\pi_T/V^*_T)]\le\ln\E^{\Prob^\pi}[E_T]\le0$. Under the stated observability and admissibility conditions the reciprocal density is a valid statistic by the null num\'eraire property.
 (3)~Apply the data-processing inequality to $D(\Prob\,\|\,\Prob^\pi)$ and the event of rejection. The right-hand side of \eqref{eq:un_converse} increases in $1-\beta$ and decreases in $\alpha$ for $1-\beta \ge \alpha$.
 \end{proof}
 
-In words: to hold a portfolio is to hold a belief about returns. The growth it gives up equals the distance between that belief and the truth, and the same number caps the evidence that any method can collect against it. Part~(2) is the growth-optimality of betting scores \citep{Shafer2021,GrunwaldDeHeideKoolen2024,LarssonRamdasRuf2025} applied to portfolios. For 80\% power at the 5\% level, \eqref{eq:un_converse} requires 1.91 nats. Over a century, a portfolio can thus give up 1.9\% a year, or 85\% of typical final wealth, and no method will reliably show that it is not the GOP.
+Part~(2) applies the growth-optimality of betting scores \citep{Shafer2021,GrunwaldDeHeideKoolen2024,LarssonRamdasRuf2025} to portfolios. A bound based on an unobservable oracle can be loose. For 80\% power at the 5\% level, \eqref{eq:un_converse} requires 1.91 nats. A shortfall of 1.9\% a year for a century falls just below this threshold despite an 85\% reduction in the geometric mean of final wealth.
 
-In the market of \Cref{sec:id_setting}, the power of the natural test is known exactly.
+In the market of \Cref{sec:id_setting}, one crossing rule has an exact power formula.
 
-\begin{proposition}[Power depends on the shortfall alone]\label{prop:un_power}
+\unresultspace
+\begin{proposition}[Power of the oracle crossing rule]\label{prop:un_power}
 Let $\theta$ and the candidate's exposure $b$ be constant in \eqref{eq:id_market}, so that $\Delta = \Delta_T(\pi) = \frac{1}{2}|\theta-b|^2T$. The test that rejects once $V^*$ is $1/\alpha$ times as rich as $V^\pi$ rejects within $T$ years with probability
 \begin{equation}\label{eq:un_power}
   \Phi\!\left(\sqrt{\tfrac{\Delta}{2}} - \frac{\ln(1/\alpha)}{\sqrt{2\Delta}}\right) + \frac{1}{\alpha}\,\Phi\!\left(-\sqrt{\tfrac{\Delta}{2}} - \frac{\ln(1/\alpha)}{\sqrt{2\Delta}}\right),
 \end{equation}
-where $\Phi$ is the standard normal distribution function.
+where $\Phi$ is the standard normal distribution function. For $\Delta=0$ the probability is zero by continuity ($0<\alpha<1$).
 \end{proposition}
 \begin{proof}
 With $d = |\theta-b|$, $\ln(V^*_t/V^\pi_t)$ is a Brownian motion with drift $\frac{1}{2}d^2$ and variance $d^2$ per year. The formula is its first-passage probability for the level $\ln(1/\alpha)$.
 \end{proof}
 
-This test needs a shortfall of 2.3 nats for 50\% power, 4.3 for 80\% and 7.8 for 95\%. With a Sharpe ratio of 0.4, volatility of 16\% and a GOP at leverage 2.5, the unlevered market falls short by only 2.9 nats per century. Reaching 80\% power takes about 150 years (\Cref{fig:un_main}(a)). An investor who must also learn the GOP does worse still: by \Cref{prop:id_split}, the expected evidence, averaged over the prior, is at most the shortfall minus the cost of learning.
-
-This settles how to read \Cref{tab:id_empirical}. The ratio $V/V^\pi$ that refutes a portfolio is the same ratio that beats it. A failed refutation therefore says that the market was hard to beat. It does not say that the market was optimal.
+This particular test needs 2.3 nats for 50\% power, 4.3 for 80\% and 7.8 for 95\% at $\alpha=5\%$. With Sharpe ratio 0.4, volatility 16\% and a GOP at leverage 2.5, the unlevered market falls short by 2.88 nats per century. Reaching 80\% power takes about 150 years (\Cref{fig:un_main}(a)). For a fixed deadline and known drift direction the one-sided Gaussian test instead has power $\Phi(\sqrt{2\Delta}-\Phi^{-1}(1-\alpha))$. Learning the direction also costs expected log evidence on average over a prior (\Cref{prop:id_split}).
 
 \begin{figure}[htbp]
 \centering
@@ -133,72 +140,96 @@ This settles how to read \Cref{tab:id_empirical}. The ratio $V/V^\pi$ that refut
 \node[font=\scriptsize, text=labMuted, anchor=north west] at (axis cs:1.5,1.3) {hidden = attainable};
 \end{axis}
 \end{tikzpicture}
-\caption{Unrefuted, Unbeatable, Optimal. (a)~Probability that the unlevered market is refuted at the 5\% level within $T$ years when the true GOP holds it at leverage 2.5 (Sharpe ratio 0.4, volatility 16\%, no trading costs). ``GOP known'' is \eqref{eq:un_power}; the mixture splits wealth equally among leverages 0, 0.5, 1, 1.5, 2 and 2.5 (100,000 simulated histories, monthly steps). (b)~Hidden growth \eqref{eq:un_hidden} for market prices of risk with a half-life of five years.}
+\caption{Testing and Attaining Growth. (a) Probability of crossing twenty times unlevered market wealth within $T$ years at zero cost. The GOP uses leverage 2.5 (Sharpe ratio 0.4, volatility 16\%). The oracle is monitored continuously by \eqref{eq:un_power}. The equal mixture of leverages 0, 0.5, 1, 1.5, 2 and 2.5 is monitored monthly in 100,000 simulations. At 100 years the monthly oracle reaches 61.7\%, versus 62.4\% continuously. (b) Growth before price pressure for premia with a five-year half-life, by \eqref{eq:un_hidden}.}
 \label{fig:un_main}
 \end{figure}
 
 % ------------------------------------------------------------------------------
-\subsection{A Floor but No Ceiling}\label{sec:un_floor}
+\subsection{How Wide Must a Confidence Bound Be?}\label{sec:un_floor}
 
-How rich is the GOP? Without further assumptions, data answer this question from one side only.
+A lower bound on realized GOP wealth needs just one comparator. An upper bound on the \emph{expected} premium faces a dimension penalty even with known noise.
 
-\begin{proposition}[Floor and ceiling]\label{prop:un_floor}
-The wealth of the GOP can be bounded from below in any market. A bound from above depends on the number of sources.
+\unresultspace
+\begin{proposition}[A wealth floor and a bound on precision]\label{prop:un_floor}
+Fix $0<\alpha<1$.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item \emph{Floor.} In any market with a GOP, and for any strategy $V \ge 0$ with $V_0 = 1$ fixed in advance, $V^*_t > \alpha V_t$ holds at all dates $t$ simultaneously with probability at least $1-\alpha$.
-  \item \emph{No ceiling.} In the market \eqref{eq:id_market} with $N \ge 2$, let $U$ be an upper confidence bound for the GOP premium: $\Prob_\theta(U \ge \frac{1}{2}|\theta|^2T) \ge 1-\alpha$ for all $\theta \in \R^N$. Then for every $\theta$ and every $\rho > 0$,
+  \item \emph{Excess width.} In \eqref{eq:id_market} with $N\ge2$, let $U$ satisfy $\Prob_\theta(U\ge\tfrac12|\theta|^2T)\ge1-\alpha$ for every $\theta\in\R^N$. For every $\theta$ and $\rho>0$,
   \begin{equation}\label{eq:un_ceiling}
     \Prob_\theta\!\left(U \ge \tfrac{1}{2}|\theta|^2T + \tfrac{1}{2}\rho\sqrt{N-1}\right) \;\ge\; 1 - \alpha - \tfrac{1}{2}\sqrt{e^{\rho^2/2} - 1}.
   \end{equation}
-  The additional premium $\frac{1}{2}\rho\sqrt{N-1}$ is almost worthless to investors: if its direction is unknown, even one who knows $\theta$ can earn on average at most $\frac{1}{2}\rho^2$ of it.
+  For such an extra premium in a uniform direction in an $(N-1)$-dimensional subspace orthogonal to $\theta$, an investor knowing only $\theta$ and the prior earns at most $\rho^2/2$ extra nats on average.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 (1)~$V/V^*$ is a nonnegative supermartingale starting at one, and Ville's inequality applies.
-(2)~Let $\theta' = \theta + S\omega$ with $S^2T = \rho\sqrt{N-1}$ and $\omega$ uniform on the unit sphere of an $(N-1)$-dimensional subspace orthogonal to $\theta$. Then $|\theta'|^2 = |\theta|^2 + S^2$. Subtracting the known drift $\theta t$ reduces the comparison of $\Prob_\theta$ with the mixture $\Prob_\nu$ of the laws $\Prob_{\theta'}$ to \Cref{prop:id_detect} in $N-1$ dimensions, so their total variation distance is at most $\frac{1}{2}\sqrt{e^{\rho^2/2}-1}$. Under every $\theta'$, and hence under $\Prob_\nu$, $U$ is at least $\frac{1}{2}|\theta|^2T + \frac{1}{2}\rho\sqrt{N-1}$ with probability at least $1-\alpha$. The last claim is part~(1) of \Cref{prop:id_profit_boundary} in the same $N-1$ dimensions.
+(2)~Mix $\theta'=\theta+S\omega$ over those directions with $S^2T=\rho\sqrt{N-1}$. The premium increases by $S^2T/2$ in every direction. Coverage under the mixture thus gives the event in \eqref{eq:un_ceiling} probability at least $1-\alpha$. After subtracting $\theta\,dt$, \Cref{prop:id_detect} bounds the second moment of the mixture density $Z$ under $\Prob_\theta$ by $e^{\rho^2/2}$. The total variation distance is at most $\tfrac12\sqrt{\E_\theta Z^2-1}$, proving the bound. Measuring wealth relative to the exposure $\theta$, \Cref{prop:id_split} and Jensen bound the expected extra log wealth by $\E_\theta[Z\ln Z]\le\ln\E_\theta Z^2\le\rho^2/2$.
 \end{proof}
 
-Take $\rho = \frac{1}{2}$. With probability at least 77\%, every valid 95\% upper bound exceeds the true premium by $\frac{1}{4}\sqrt{N-1}$ nats or more. That is 1.8 nats for 50 sources and 13.7 for 3,000, and it grows without limit in $N$. Of this excess, at most an eighth of a nat can be earned. Any ceiling on the growth of the GOP is therefore an assumption about the number of independent sources of premium, not a finding.
+Take $\rho=1/2$. For each valid 95\% upper bound, \eqref{eq:un_ceiling} gives a probability lower bound of about 76.8\% for an overshoot of at least $\tfrac14\sqrt{N-1}$ nats. This is 1.8 nats for 50 sources and 13.7 for 3,000. The expected gain available under the direction prior is at most an eighth of a nat.
 
-The proposition even makes things easy for a ceiling, because it takes covariances as known and premia as constant. If the number of sources is given as well, a ceiling can be tight. In simulations with 5,000 sources, 63 years and a true Sharpe ratio of 7.4, the median 95\% upper bound is 7.7. With 3,000 sources and no premium at all, it is 1.5. Real markets offer none of this comfort, for three separate reasons:
-\begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \emph{Breadth is unknown.} This is part~(2) of \Cref{prop:un_floor}.
-  \item \emph{Covariances are unknown.} With more portfolios than months, very high Sharpe ratios can sit in combinations of portfolios that hardly vary, where a finite sample cannot detect them. \citet{ChernovKellyMalamudSchwab2026} make this point. They obtain an upper bound only by assuming how much such combinations can contribute, and trace the underlying idea, that data need economic discipline to rule out high Sharpe ratios, to \citet{MacKinlay1995}.
-  \item \emph{Competition erases the evidence.} If premia drift and investors trade on past prices, returns can look as if there were no premium. In the limit of full competition and continuous updating, even infinite data give no ceiling (\Cref{prop:un_crowd}).
-\end{enumerate}
+Here $N$ is observed. In this constant-drift model, finite bounds exist. In simulations with 5,000 sources, 63 years and a true Sharpe ratio of 7.4, the median 95\% upper bound on that ratio is 7.7. With 3,000 sources and zero premium it is 1.5. Unknown covariances add another difficulty. With more portfolios than months, scarcely varying combinations can carry large Sharpe ratios \citep{MacKinlay1995,ChernovKellyMalamudSchwab2026}. A separate problem arises in \Cref{prop:un_crowd}, where the population law itself cannot give a finite upper bound.
 
 % ------------------------------------------------------------------------------
 \subsection{The Growth That Prices Hide}\label{sec:un_hidden}
 
-\Cref{sec:id_limits} showed that when market prices of risk drift, part of the GOP's growth is out of reach forever. We now measure that part. Write $\calA^k_t = \sigma\{Y_s : s \le t\}$ for the history of prices, as in \Cref{sec:information}. The $N$ sources are premia beyond those that everyone knows, such as the equity premium. All growth rates are measured relative to a portfolio that already holds the known premia, so ``cash'' in the formulas below can be read as ``the market''.
-
-\begin{proposition}[Hidden growth]\label{prop:un_hidden}
-Let each of the $N$ market prices of risk follow the Ornstein--Uhlenbeck process of \Cref{sec:id_limits}, with reversion rate $\kappa$ and long-run variance $S^2/N$, and let the filter be in its steady state. Let $g$ be the highest expected growth rate that a strategy based on past prices can attain, and $h = \frac{1}{2}S^2 - g$ the growth that remains hidden. Then
-\begin{equation}\label{eq:un_hidden}
-  h \;=\; \sqrt{N\kappa\,g}.
+Consider first a market in which trading leaves premia unchanged. Use cash as benchmark in \eqref{eq:id_market}. A separate block of known, independent risks can be included if the benchmark holds their log-optimal exposures. An exposure $u_t$ earns $u_t^\top dX_t-\tfrac12|u_t|^2dt$ in excess log wealth. We allow all predictable exposures with finite expected integrated squared norm on finite horizons. Write
+\begin{equation}\label{eq:un_state}
+  dX_t=\theta_t\,dt+dW_t,\qquad
+  d\theta_t=-\kappa\theta_t\,dt+\sqrt{2\kappa v}\,dB_t,\qquad v=S^2/N,
 \end{equation}
-If the investor also observes other signals that carry $k$ times the precision of returns, then $h = \sqrt{N\kappa\,g/(1+k)}$.
+where $X_0=0$, $\kappa>0$, $v\ge0$, and $B,W$ are independent standard $N$-dimensional Brownian motions. The $N$ independent premia have half-life $\ln 2/\kappa$. Investors know the parameters.
+
+\paragraph{What investors see.} The public record starts with an estimate $m_0$ and continues with $X$. To put both state and filter in stationarity, take
+\[
+  2\kappa(v-P)=P^2,\quad P\ge0,\qquad
+  m_0\sim\mathcal N(0,(v-P)I_N),\quad
+  \theta_0=m_0+e_0,\quad e_0\sim\mathcal N(0,PI_N).
+\]
+Here $m_0,e_0$ and the future driving noises are independent. The public conditional mean $m_t$ of $\theta_t$ follows the Kalman--Bucy filter
+\begin{equation}\label{eq:un_filter}
+  dm_t=-\kappa m_t\,dt+P\,d\bar W_t,\qquad d\bar W_t=dX_t-m_t\,dt.
+\end{equation}
+To verify this directly, solve \eqref{eq:un_filter} with input $X$. The error $e=\theta-m$ satisfies
+$de=-(\kappa+P)e\,dt+\sqrt{2\kappa v}\,dB-P\,dW$.
+Its covariance stays at $PI_N$ by the equation for $P$. For $s\le t$,
+$\E[e_t\bar W_s^\top]=\int_0^s e^{-(\kappa+P)(t-u)}(P-P)I_N\,du=0$,
+since the contributions of $e_u\,du$ and $dW_u$ cancel. The Gaussian error is thus independent of $m_0$ and the past innovation, which together recover $X$ by \eqref{eq:un_filter}. This verifies the conditional mean. The innovation is a public martingale with quadratic variation $tI_N$, hence Brownian and independent of $m_0$.
+
+\unresultspace
+\begin{proposition}[Growth before price pressure]\label{prop:un_hidden}
+Let $g_0$ be the highest public expected log growth rate and $h$ the additional rate attainable by observing $\theta$ as well. Then
+\begin{equation}\label{eq:un_hidden}
+  g_0=\tfrac12 N(v-P),\qquad h=\tfrac12 NP=\sqrt{N\kappa\,g_0}.
+\end{equation}
+With a further observation $dZ_t=\sqrt{k}\,\theta_t\,dt+dB'_t$, $k\ge0$, where $B'$ is independent standard Brownian noise in all $N$ components, the corresponding stationary rates are
+\[
+  g_k=\tfrac12 N(v-P_k),\qquad
+  h_k=\tfrac12 NP_k=\sqrt{N\kappa g_k/(1+k)},\qquad
+  2\kappa(v-P_k)=(1+k)P_k^2,\quad P_k\ge0.
+\]
+We use nested observation histories from the stationary past, or equivalently the long-run rates for a new subscriber.
 \end{proposition}
 \begin{proof}
-Let $v = S^2/N$ and let $P$ be the posterior variance of each component. By \eqref{eq:info_gap}, the posterior mean is the best exposure, so $g = \frac{1}{2}N(v-P)$ and $h = \frac{1}{2}NP$. In the steady state $2\kappa(v-P) = (1+k)P^2$. Substituting gives $4\kappa g/N = 4(1+k)h^2/N^2$.
+Conditional expected log growth is maximized at the conditional mean of the drift, by completing the square. Orthogonality of the estimation error gives $\E|m_t|^2=N(v-P)$ and $\E|\theta_t-m_t|^2=NP$. The two independent measurements have total precision rate $1+k$, so the variance equation replaces $P^2$ by $(1+k)P_k^2$. Substitution gives both identities.
 \end{proof}
 
-The growth that prices hide is the geometric mean of the growth that they reveal and the product $N\kappa$ of breadth and speed of change. In terms of Sharpe ratios, with $F = \sqrt{2g}$ for the feasible and $S$ for the true one,
+Subtracting the one-source growth rates in \citet[Theorems~2.2 and~3.2]{BelHadjAyed2015} gives \eqref{eq:un_hidden} for $N=1$. For extra signals see \citet[Lemma~2.2 and Proposition~5.1]{SassWestphalWunderlich2020}. In root-mean-square instantaneous Sharpe units $F=\sqrt{2g_0}$ and $S=\sqrt{2(g_0+h)}$, the identity reads
 \begin{equation}\label{eq:un_sharpe}
-  S^2 \;=\; F^2 + F\sqrt{2N\kappa}.
+  S^2 = F^2 + F\sqrt{2N\kappa}.
 \end{equation}
 
 \begin{table}[htbp]
 \centering
-\caption{How Much Growth Prices Hide. Each row fixes the growth $g$ attainable from past prices and reports the true GOP implied by \eqref{eq:un_hidden}, relative to a portfolio that holds all known premia. ``Years to refute'' is $\ln 20$ divided by the growth rate, the time at which expected log evidence against that portfolio reaches the 5\% threshold. The last column is the precision of non-price information, as a multiple of the precision of returns, with which an investor attains half of the full-information growth.}
+\caption{Growth before Price Pressure. $S$ measures instantaneous risk-adjusted returns and can differ from an annual arithmetic Sharpe ratio. The horizons are $\ln 20$ divided by $g_0$ and $g_0+h$. The last column gives the extra precision for $g_k=(g_0+h)/2$, rounded.}
 \label{tab:un_hidden}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
-Sources & Half-life & Attainable & Hidden & True Sharpe & Share & \multicolumn{2}{c}{Years to refute} & $k$ for \\
+Sources & Half-life & Public & Hidden & Full & Share & \multicolumn{2}{c}{Years to mean $\ln 20$} & $k$ for \\
 \cmidrule(lr){7-8}
-$N$ & (years) & $g$ & $h$ & ratio $S$ & attainable & from prices & knowing $\theta$ & one half \\
+$N$ & (years) & $g_0$ & $h$ & $S$ & public & public & knowing $\theta$ & one half \\
 \midrule
 1     & 5  & 1\% & 4\%   & 0.31 & 21.2\% & 300 & 63.4 & 5 \\
 50    & 5  & 1\% & 26\%  & 0.74 & 3.7\%  & 300 & 11.0 & 50 \\
@@ -212,124 +243,195 @@ $N$ & (years) & $g$ & $h$ & ratio $S$ & attainable & from prices & knowing $\the
 \end{tabular}
 \end{table}
 
-\Cref{tab:un_hidden} and \Cref{fig:un_main}(b) show the magnitudes. With one source, hidden growth is about four times attainable growth. With thousands it is larger by a factor of hundreds. The premia behind it look harmless one at a time. In the fourth row, each source has a Sharpe ratio with a standard deviation of only 0.037. For a stock with 30\% idiosyncratic volatility, this is an alpha with a standard deviation of 1.1\% a year. The best investor who uses prices alone needs 300 years to refute the market. One who knows $\theta$ needs 18 months.
+In row four each premium has standard deviation 0.037, or 1.1\% annual alpha at 30\% volatility. Together they imply 202\% root-mean-square GOP volatility. About 99.5\% of full growth is beyond public reach. The mean log ratio to cash reaches $\ln 20$ after 300 years for the public strategy and 18 months for the informed one. These horizons give neither power nor expected waiting times.
 
-Two qualifications matter. First, hidden growth is a measure of distance, not a promise. The GOP of the fourth row runs at a volatility of 202\% a year, and its Sharpe ratio is the more practical number. Second, \eqref{eq:un_hidden} assumes equal sources. With unequal ones, hidden growth is $\sum_i\sqrt{\kappa_i g_i} \le \sqrt{N\bar\kappa\,g}$, where $\bar\kappa$ is the average speed. The formula is thus an upper bound, and it is far too high when the premium sits in a few places.
+For unequal independent sources, $h=\sum_i\sqrt{\kappa_i g_{0i}}\le\sqrt{N\bar\kappa g_0}$ by Cauchy--Schwarz, where $\bar\kappa$ is the average speed and $g_0=\sum_i g_{0i}$. This upper bound fixes growth \emph{before} price pressure.
 
 % ------------------------------------------------------------------------------
-\subsection{Competition Removes Only What Prices Reveal}\label{sec:un_crowd}
+\subsection{A Floor but No Ceiling}\label{sec:un_crowd}
 
-So far one investor learned and prices did not react. Now let many investors learn the same thing. This is the third limit of \Cref{sec:id_limits}.
+Can a researcher recover the scale of latent premia from predictable returns? Stronger premia and more capital trading on them can offset each other exactly.
 
-Let $\theta_t$ be the market prices of risk that would prevail if nobody traded on past prices. Investors with log utility do so with combined capital $\omega$ and exposure $b_t$ per unit of capital. Their demand presses on the premium in proportion to its size:
+Keep \eqref{eq:un_state} and its initialization. A continuum of log investors with fixed aggregate risk capital $\omega$ takes returns as given. Their common exposure per unit of capital, $b_t$, reduces the drift linearly. Write $c=\phi\omega$ for price pressure, with $\phi>0$ and $0\le c<\infty$. The traded excess returns are
 \begin{equation}\label{eq:un_pressure}
-  dY_t = \lambda_t\,dt + dW_t, \qquad \lambda_t = \theta_t - \phi\,\omega\,b_t, \qquad \phi > 0.
+  dY_t=(\theta_t-c b_t)\,dt+dW_t,\qquad Y_0=0.
 \end{equation}
-Each investor is small, takes $\lambda_t$ as given, and knows $\phi\omega$. The filter starts in its steady state from a publicly known mean. Let $m_t = \E[\theta_t \mid \calA^k_t]$, and let $g_0$ and $h = \sqrt{N\kappa g_0}$ be attainable and hidden growth without price pressure.
+The case $c=0$ includes the benchmark without pressure. Investors see $m_0$ and $Y$ and know all parameters. An outside researcher observes \emph{only} $Y$ and knows the model, $N$, $\kappa$ and the noise normalization. The initial estimate, positions, $v$ and $c$ are unobserved.
 
-\begin{proposition}[Competition leaves hidden growth untouched]\label{prop:un_crowd}
-In equilibrium:
+\unresultspace
+\begin{theorem}[Finite-capital identification]\label{prop:un_crowd}
+For each $(v,c)$ there is a linear equilibrium with stationary exposure $b_t=m_t/(1+c)$. Within this family, put $p=P/(1+c)$.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item Investors hold $b_t = m_t/(1+\phi\omega)$ and earn the growth rate $g(\omega) = g_0/(1+\phi\omega)^2$.
-  \item An investor who knows $\theta_t$ earns $g(\omega) + h$. The hidden part $h$ is the same for every $\omega$.
-  \item Over $T$ years, the relative entropy between the law of the price history and that of a market without any premium is $g(\omega)\,T$. As $\phi\omega \to \infty$ it vanishes: in the limit, discounted prices are driven by a Brownian motion with zero drift.
-  \item A small investor who also observes signals with $k$ times the precision of returns earns $g(\omega) + h - h_k$, where $h_k = \frac{1}{2}NP_k$ and $P_k > 0$ solves $2\kappa(S^2/N - P_k) = (1+k)P_k^2$.
+  \item The public log growth rate $g$ and the additional rate $h$ for a price taker observing $\theta$ are
+  \begin{equation}\label{eq:un_rates}
+    g=\frac{Np^2}{4\kappa}=\frac{g_0}{(1+c)^2},\qquad
+    h=\frac{NP}{2}=(1+c)\sqrt{N\kappa g}.
+  \end{equation}
+  \item For any $T>0$, two economies induce the same law of $Y$ on $[0,T]$ if and only if they have the same $p$. Equivalently, the return law identifies $g$.
+  \item For a given return law in the family, the exact set of compatible gaps is
+  \begin{equation}\label{eq:un_identified}
+    \boxed{\mathcal H(g)=
+    \begin{cases}
+      [\sqrt{N\kappa g},\infty) & \text{if }g>0,\\
+      \{0\} & \text{if }g=0.
+    \end{cases}}
+  \end{equation}
+  Each compatible finite gap can be attained with the same return law on \emph{all} horizons.
 \end{enumerate}
-\end{proposition}
+\end{theorem}
 \begin{proof}
-Investors know their own demand, so they observe $X_t = Y_t + \int_0^t \phi\omega b_s\,ds = \int_0^t\theta_s\,ds + W_t$. The filter $dm_t = -\kappa m_t\,dt + P(dX_t - m_t\,dt)$ is a linear equation that determines $m$ from $Y$ and from $X$ alike. Both histories therefore carry the same information, and $m$ and $P$ are those of a market without price pressure.
-(1)~Log investors hold $b_t = \E[\lambda_t \mid \calA^k_t] = m_t - \phi\omega b_t$. Their growth rate is $\frac{1}{2}\E|b_t|^2$.
-(2)~The error $\lambda_t - \E[\lambda_t \mid \calA^k_t] = \theta_t - m_t$ has variance $P$ per component, which does not depend on $\omega$. By \eqref{eq:info_gap}, it is worth $\frac{1}{2}NP = h$.
-(3)~The innovation $\bar W_t = X_t - \int_0^t m_s\,ds$ is a Brownian motion for $\calA^k$, and $dY_t = \frac{m_t}{1+\phi\omega}\,dt + d\bar W_t$. By Girsanov's theorem, the relative entropy is $\frac{1}{2}\int_0^T\E\bigl|\frac{m_t}{1+\phi\omega}\bigr|^2dt = g(\omega)T$.
-(4)~With posterior mean $m^{(k)}_t$, this investor holds $\frac{m_t}{1+\phi\omega} + (m^{(k)}_t - m_t)$. Since $\E[m^{(k)}_t \mid \calA^k_t] = m_t$, the two terms are uncorrelated. The second is worth $\frac{1}{2}N(P - P_k) = h - h_k$.
+\emph{Construction and recovery.} Start from $X$ and its filter $m$ in \eqref{eq:un_filter}. Set $a=c/(1+c)$ and $Y_t=X_t-a\int_0^t m_s\,ds$. Thus $Y$ is determined by $m_0$ and $X$. Conversely, substitution gives
+\[
+  dm_t=-(\kappa+p)m_t\,dt+P\,dY_t,\qquad
+  m_t=e^{-(\kappa+p)t}m_0+P\int_0^t e^{-(\kappa+p)(t-s)}\,dY_s .
+\]
+This recovers $m$, hence $X$, from $m_0$ and $Y$ up to the same date. The two records with $m_0$ generate the same filtration. In particular $m_t$ is still the conditional mean of $\theta_t$. This explicit inverse is important in a model with feedback \citep[cf.][Lemma~8]{GeorgiouLindquist2012}.
+
+\emph{Optimality.} Against the proposed aggregate policy, a single investor's conditional objective per unit time is $u^\top(m_t-cb_t)-|u|^2/2$. Its maximizer $m_t-cb_t$ equals $b_t=m_t/(1+c)$, verifying consistency with \eqref{eq:un_pressure}. The public rate is $\E|b_t|^2/2$. An informed price taker chooses $\theta_t-cb_t=b_t+(\theta_t-m_t)$. The cross term has zero expectation. The gain is $NP/2$, and $v-P=P^2/(2\kappa)$ gives \eqref{eq:un_rates}.
+
+\emph{Sufficiency.} In the investors' filtration the joint dynamics reduce to
+\begin{equation}\label{eq:un_reduced}
+  dY_t=b_t\,dt+d\bar W_t,\qquad
+  db_t=-\kappa b_t\,dt+p\,d\bar W_t,\qquad
+  b_0\sim\mathcal N\!\left(0,\frac{p^2}{2\kappa}I_N\right).
+\end{equation}
+The same Brownian motion drives both equations and is independent of $b_0$. Given $p$, these linear equations determine the joint law of $(b,Y)$. Indeed two economies with the same $p$ can use the same $b_0$ and $\bar W$, giving identical return paths.
+
+\emph{Necessity.} Use one coordinate and choose $0<d\le T/2$. Conditional on the public record at $d$, the mean of $Y_{2d}-Y_d$ is $A_d b_d$, where $A_d=(1-e^{-\kappa d})/\kappa$. Stationarity gives $\E[b_s b_d]=p^2e^{-\kappa(d-s)}/(2\kappa)$ for $s\le d$. Solving the second equation of \eqref{eq:un_reduced} and applying It\^o isometry gives $\E[\bar W_d b_d]=p A_d$. Consequently
+\begin{equation}\label{eq:un_cov}
+  \Cov(Y_d-Y_0,Y_{2d}-Y_d)
+   = A_d\,\E[Y_d b_d]
+   = A_d^2\left(p+\frac{p^2}{2\kappa}\right).
+\end{equation}
+The left side belongs to the marginal return law. The right side strictly increases on $p\ge0$, proving the converse.
+
+\emph{Sharpness.} Fix the recovered $p$. For each finite $c\ge0$ set $P=(1+c)p$ and $v=P+P^2/(2\kappa)$. This solves the variance equation, permits the stated initialization and preserves \eqref{eq:un_reduced}. Conversely every compatible pair must be of this form. If $p>0$, the resulting $NP/2$ ranges from $\sqrt{N\kappa g}$ to arbitrarily large finite values. If $p=0$, finite $c$ forces $P=v=0$.
 \end{proof}
 
-Simulations with 400 sources at $\phi\omega = 0$, $1$ and in the limit confirm the growth rates in parts~(1), (2) and~(4). In the limit, annual returns showed no autocorrelation, as part~(3) requires. Four consequences follow.
+\paragraph{Two different comparisons.} In row four of \Cref{tab:un_hidden}, $g_0=1\%$ and $h\simeq204\%$ in annual log units. Hold the underlying economy fixed and raise $c$ from zero to one. Public growth falls to $0.25\%$ and $h$ stays at $204\%$. Now hold the \emph{return law} fixed instead. To maintain $g=1\%$ at $c=1$, the construction doubles $P$ and raises $v$. The new gap is $408\%$. Even an infinite return history has the same distribution in this economy as in the original one.
 
-\emph{An efficient market and an empty one print the same tape.} In the limit of full competition, returns follow the same law whether the hidden growth is zero or 200\% a year. No test on returns, of any size and at any horizon, can tell the two markets apart. In \Cref{prop:un_floor}, a ceiling on the growth of the GOP required knowing the number of sources. Here there is none even if that number is known and data are infinite. The counterpart for order flow is Theorem~3 of \citet{Back1992}: to market makers, the orders of an insider and of noise traders together look like noise alone.
+The reason is visible in \eqref{eq:un_reduced}. The public forecast $b$ responds to a unit of news with sensitivity $p$. Larger underlying premia raise the filter gain $P$, while price pressure scales the forecast down by $1/(1+c)$. These changes cancel even in the joint law of returns and forecasts. The estimation error still has variance $P$.
 
-This result needs investors who update their beliefs continuously. If they update at intervals, premia drift away from their beliefs in between, and returns vary slightly more than without premia. In \citet{MartinNagel2022}, where investors update once per long period, a test with hindsight finds the premia almost surely if there are many assets. For the fourth row of \Cref{tab:un_hidden}, we computed the best possible test on 100 years of returns, at the 5\% level and with the noise known exactly. It finds the premia in 31\% of histories if investors update every ten years, in 13\% if every year, in 7\% if every month, and in 5\% if every day, which is no better than chance. With monthly updating, a test with 80\% power would need 27,000 years. The two tapes are then not identical, but no realistic history could tell them apart.
+\paragraph{Information about price pressure.} A known $c$ identifies $h$. A credible bound $0\le c\le C$ gives the sharp upper endpoint $(1+C)\sqrt{N\kappa g}$. Requiring $c>0$ removes the lower endpoint for $g>0$. These are statements about population laws. Estimating the small covariance in \eqref{eq:un_cov} from a single history is a separate problem.
 
-\emph{Evidence runs out together with profit.} By part~(3), prices accumulate evidence of a premium at exactly the rate that price-based investors still earn. What can no longer be earned can no longer be seen.
+There is also a finite-sample implication. Let $U(Y)$ be an upper confidence bound for $h$ with coverage at least $1-\alpha$ throughout the family. For any one law with $g>0$, choose compatible $h_j\uparrow\infty$. Under this \emph{same} law, $\Prob(U\ge h_j)\ge1-\alpha$ for every $j$. Continuity from above gives $\Prob(U=+\infty)\ge1-\alpha$. This impossibility holds even at known breadth, persistence and noise variance.
 
-\emph{Learning does not slow itself down.} Competing investors lower each other's profits, not the precision of what they know. If learning costs $c < g_0$ a year, they enter until $g(\omega) = c$, at $\phi\omega = \sqrt{g_0/c} - 1$. Because $g_0 \ge c$, the growth left behind is at least $\sqrt{N\kappa c}$. This adds a magnitude to \citet{GrossmanStiglitz1980}: competition drives the visible premium down to the cost of learning and stops there, while the hidden premium may be a hundred times larger.
+\paragraph{The competitive limit.} At fixed $v$, let $c\to\infty$. The construction converges on every finite horizon to $Y=X-\int m\,dt=\bar W$, a public Brownian motion. In this limiting market $g=0$ is consistent with \emph{any} gap $H\ge0$ by taking $P=2H/N$ and $v=P+P^2/(2\kappa)$. This explains the different zero case in \eqref{eq:un_identified}. At every finite $c$ and positive $v$, adjacent increments have positive covariance. In the limit the public strategy earns zero, yet the joint law of the returns and the hidden state still depends on $v$. For a related result about the law of order flow see \citet[Theorem~3]{Back1992}.
 
-\emph{To beat an unbeatable market takes other information, not more intelligence.} The filter already makes the best possible use of prices. In the limit of full competition, an investor with prices alone earns nothing, however capable. One with outside information of relative precision $k$ earns $h - h_k$. For small $k$ this is close to $k\,g_0$: if the information is $k$ times as precise as prices, it earns about $k$ times what prices paid before the competition arrived. In the fourth row of \Cref{tab:un_hidden}, earning 5\% a year requires $k \approx 5$, and reaching half of the full-information growth requires $k \approx 400$. This is a concrete form of open question~1 in \Cref{sec:open}. If AI systems extract the same beliefs from the same prices, they make the market unbeatable for one another and leave it far from optimal. If they bring information that prices do not contain, the gap narrows, but slowly.
+\paragraph{Evidence and initial information.} Let $\mathsf W_T$ denote Wiener measure and $\nu$ the law of $m_0$. Write $\mathcal L$ for law and $Y$ for the path to $T$. Then
+\begin{equation}\label{eq:un_entropy}
+  D\bigl(\mathcal L(m_0,Y)\,\|\,\nu\otimes\mathsf W_T\bigr)=gT,\qquad
+  D\bigl(\mathcal L(Y)\,\|\,\mathsf W_T\bigr)=gT-I(m_0;Y).
+\end{equation}
+Indeed, $db=-(\kappa+p)b\,dt+p\,dY$ makes the drift a causal function of the initial estimate and returns. Under the product law, stop the Girsanov exponential for drift $b$ at the first time $|b|\ge n$. The stopped integrand is bounded, so the exponential is a true martingale. Under the tilted law the stopped dynamics agree with \eqref{eq:un_reduced} until exit, by uniqueness. The exit probability tends to zero since that solution is nonexplosive. Thus the unstopped density has mass one. Its expected log under the joint law is $\tfrac12\int_0^T\E|b_t|^2dt=gT$. The chain rule gives the second equality.
 
-The qualitative message restates a known distinction: a market can be efficient with respect to past prices and not with respect to all information. The propositions add its size, and the finding that the first kind of efficiency says nothing about the second.
+The correction stays bounded. Subtract from $dY$ the drift obtained by running the same causal equation for $b$ with initial value zero. This invertible operation leaves $d\bar W_t+e^{-(\kappa+p)t}b_0\,dt$ (the inverse runs \eqref{eq:un_reduced} from zero on this new input). Projection onto the deterministic exponential gives one Gaussian observation per component, with independent orthogonal noise. Hence
+\[
+  I(m_0;Y)=\frac N2\ln\!\left(1+\frac{p^2}{2\kappa}
+                 \int_0^T e^{-2(\kappa+p)t}\,dt\right).
+\]
+Thus returns can distinguish a finite-pressure economy with $g>0$ from pure noise over long horizons while never distinguishing the economies in \eqref{eq:un_identified}.
+
+\paragraph{Updating at intervals.} The Wiener limit uses continuous updating. Suppose investors instead revise every $d$ years using the intervening record and extrapolate the last estimate by mean reversion in between. In the limiting market, within each interval the excess covariance kernel over white noise is
+$K(s,t)=v e^{-\kappa|s-t|}-(v-P)e^{-\kappa(s+t)}$.
+This follows by subtracting the covariance of the conditional means at the last revision. Successive Gaussian residual blocks are independent because each is orthogonal to the preceding record.
+
+For row four, a Gaussian likelihood-ratio test with known noise at the 5\% level has approximate power over 100 years of 31.10\% with decennial updates, 12.69\% with annual updates, 6.77\% with monthly updates and 5.35\% with daily updates. We discretize $K$ on 256 midpoints per interval and invert the weighted chi-squared laws. For eigenvalues $\ell$ of the discretized integral operator, the quadratic statistic has weights $\ell/(1+\ell)$ under white noise and $\ell$ under the alternative. A weak-signal normal approximation gives about 27,000 years for 80\% power with monthly updating. \citet[Proposition~4]{MartinNagel2022} obtain rejection probability tending to one in a different experiment with growing numbers of assets and characteristics.
+
+\paragraph{A private observation.} In \eqref{eq:un_pressure} a small subscriber to the signal of \Cref{prop:un_hidden} holds $b_t+(m_t^{(k)}-m_t)$, where $m^{(k)}$ conditions on both records. The increment has conditional mean zero given the public record. By nested projection its contribution to growth is $V(k)=N(P-P_k)/2=h-h_k$. Thus the subscriber earns $g+V(k)$ before fees, even as $g$ tends to zero. This calculation holds the public equilibrium fixed.
 
 % ------------------------------------------------------------------------------
-\subsection{What a Full Equilibrium Changes}\label{sec:un_equilibrium}
+\subsection{What Changes with Prices, Spanning and Information?}\label{sec:un_equilibrium}
 
-In \eqref{eq:un_pressure}, demand changed premia but not price levels, volatility or wealth. In reality, every revision of beliefs moves prices at once, and that movement might itself carry information. Does hidden growth survive? The answer has three parts. It survives any competition on public information. It does not survive trading by people who know more. And it can persist nevertheless, because the first piece of outside information is worth little.
+\Cref{prop:un_crowd} uses an invertible link between two records. We now vary the assets investors can trade, how prices respond to news and the signals investors see.
 
-\paragraph{Public information.} The following result assumes nothing about preferences, wealth or price impact.
+\unresultspace
+\begin{proposition}[The part of the information gap that can be traded]\label{prop:un_invariance}
+Fix the joint law of a hidden drift $\theta$, initial public information $J$ and a record $dX_t=\theta_t\,dt+dW_t$, where $W$ is Brownian under full information and $\int_0^T\E|\theta_t|^2dt<\infty$. Let $\calF_t$ be generated by $J$ and $X$ up to $t$, $m_t$ the public conditional mean of $\theta_t$ and $\bar W_t=X_t-\int_0^t m_s\,ds$, with $X_0=0$.
 
-\begin{proposition}[Hidden growth is the same in every public-information equilibrium]\label{prop:un_invariance}
-Let the public record, which may combine prices, cash flows and other data, be generated by $dX_t = \theta_t\,dt + dW_t$, where $W$ is a Brownian motion under full information, $\theta$ is hidden and $\int_0^T\E|\theta_t|^2dt < \infty$. Let $m_t$ be the expectation of $\theta_t$ given the record up to $t$. Suppose that supply and the demand of every trader depend on the public record alone, and that asset returns load on all components of $X$. Then in every equilibrium with a GOP:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item Excess returns have the form $\sigma_t(\lambda_t\,dt + d\bar W_t)$, where $\sigma_t$ and $\lambda_t$ depend on the public record and $\bar W_t = X_t - \int_0^t m_s\,ds$ is its innovation.
-  \item The best strategy based on the public record grows at the rate $\frac{1}{2}\E|\lambda_t|^2$. A small investor who knows $\theta$ grows faster by $h_t = \frac{1}{2}\E|\theta_t - m_t|^2$.
-  \item $h_t$ is the same in all such equilibria. If $\theta$ is independent of $W$, then $\int_0^T h_t\,dt = I(\theta;X)$.
-\end{enumerate}
+Compare markets whose excess gains have public It\^o dynamics $dR_t=\mu_t\,dt+\sigma_t\,d\bar W_t$ with predictable coefficients. Assume $\mu_t$ lies in the range of $\sigma_t$, write
+$\lambda_t=\sigma_t^+\mu_t$ and $\Pi_t=\sigma_t^+\sigma_t$ using the Moore--Penrose inverse, and assume $\E\int_0^T|\lambda_t|^2dt<\infty$. Allow unrestricted portfolios with square-integrable risk exposures. The optimal public rate and the additional rate from observing $\theta$ are, almost everywhere,
+\begin{equation}\label{eq:un_span}
+  g_t=\tfrac12\E|\lambda_t|^2,\qquad
+  h_t=\tfrac12\E|\Pi_t(\theta_t-m_t)|^2.
+\end{equation}
+If $\sigma_t$ has full column rank, $h_t=\tfrac12\E|\theta_t-m_t|^2$ is the same across these markets. It suffices that the error lies in the row space almost surely.
 \end{proposition}
 \begin{proof}
-(1)~Prices are functions of the public record, and every martingale of that record is a stochastic integral with respect to $\bar W$ \citep{FujisakiKallianpurKunita1972}. The existence of a GOP gives $\lambda_t$.
-(2)~Under full information, $d\bar W_t = (\theta_t - m_t)\,dt + dW_t$, so the market price of risk is $\lambda_t + \theta_t - m_t$. Since $\lambda_t$ depends on the record and $\E[\theta_t - m_t \mid \text{record}] = 0$, the cross term vanishes.
-(3)~$m_t$ depends on the joint law of $\theta$ and $X$ only. The last claim is the theorem of \citet{Duncan1970}. For one asset, parts~(2) and~(3) follow from Theorems~5.11 and~5.13 of \citet{AnkirchnerDereichImkeller2006} once the public record is given.
+The conditional mean of each increment of $\bar W$ given the public past is zero by iterated conditioning. Its quadratic variation matrix is $tI$, so it is public Brownian motion. A position $w$ gives exposure $u=\sigma_t^\top w$ in the row space and public log drift $u^\top\lambda_t-|u|^2/2$. Every such exposure is attainable using the pseudoinverse. The maximizer is $\lambda_t$. Under full information $d\bar W_t=dW_t+(\theta_t-m_t)\,dt$. Projecting the new drift onto the row space gives the maximizer $\lambda_t+\Pi_t(\theta_t-m_t)$. The cross term averages to zero because $\lambda_t,\Pi_t$ are public. This proves \eqref{eq:un_span}. With full spanning the projection is the identity and the fixed joint law determines the remaining expectation.
 \end{proof}
 
-Trades based on public information contain no information. They can move prices by any amount, but everyone can compute the movement. This closes a circle. In \Cref{prop:id_split}, $I(\theta;X)$ was the cost of learning. Here the same quantity is what remains hidden from the market in equilibrium. Competition decides what the known part of the premium earns. It cannot touch the unknown part.
+\paragraph{Why spanning matters.} Let $\theta=(A,-A)$ for a centered nondegenerate Gaussian constant $A$ independent of $W$, with no initial signal. A single asset paying $dX_1+dX_2$ loads on both shocks, yet its drift is zero even under full information. It leaves no tradable gap although the conditional variance of $A$ stays positive at each finite date. Conversely, full rank alone need not make the record recoverable from traded gains. For Brownian $X$, $\int\operatorname{sign}(X)\,dX$ is unchanged when the path is reflected. Investors here observe the stipulated record. A returns-only argument needs a separate inverse, as in \Cref{prop:un_crowd}.
 
-An explicit example shows what does change. Each source is now an asset with cash flow $dD_t = \sigma_D(\theta_t\,dt + dW_t)$ and hidden growth $\theta_t$ as in \Cref{prop:un_hidden}. The interest rate $r$ is constant. Some investors ignore news about growth, value the asset at $D_t/r$, and buy $\eta$ shares for each unit by which the price falls below that value. Learners hold log-optimal positions with risk capital $\omega$, and net supply is zero.
+If $W$ is independent of $(\theta,J)$ as paths and the error is fully spanned, \citet{Duncan1970} applied conditionally gives $\int_0^T h_t\,dt=I(\theta_{[0,T]};X_{[0,T]}\mid J)$. The one-asset filtration result of \citet[Theorem~5.11]{AnkirchnerDereichImkeller2006} concerns additional log utility under their representation assumptions. Their Theorem~5.13 treats information supplied initially. In the independent-noise case revealing the whole drift path at the start leaves the noise Brownian, so the growth calculation agrees with progressive observation.
 
-\begin{proposition}[A market with price levels]\label{prop:un_levels}
-There is an equilibrium with price
+Public trading by itself guarantees neither a fixed observation structure nor the disappearance of $\lambda_t$. For related examples without informed traders see \citet[footnote~3]{GrossmanStiglitz1980} and \citet[eq.~(5.2)]{Wang1993}.
+
+\paragraph{Prices that move with news.} For each source in \eqref{eq:un_state} with $v>0$, let the dividend \emph{rate} satisfy $dD_t=\sigma_D\,dX_t$ with known initial level. A share pays $D_t\,dt$. Take $r,\eta,\sigma_D>0$ constant. Passive demand is $\eta(D_t/r-p_t)$ shares at price $p_t$, learners have fixed aggregate risk capital $\omega$, and net supply is zero. We use dollar gains per share. Gaussian rates and price levels may be negative.
+
+\unresultspace
+\begin{proposition}[Linear clearing with fixed risk capital]\label{prop:un_levels}
 \begin{equation}\label{eq:un_price}
   p_t \;=\; \frac{D_t}{r} + a\,\frac{\sigma_D\,m_t}{r(r+\kappa)}, \qquad \frac{a}{1-a} = \frac{\omega\,(r+\kappa)\,r^2}{\eta\,\sigma_D^2\,M^2}, \qquad M = 1 + \frac{aP}{r+\kappa},
 \end{equation}
-where $P$ is the posterior variance of \Cref{prop:un_hidden} and the share $a \in [0,1)$ of news in the price is unique. Volatility is $M$ times its level without learning. Learners earn $g_0(1-a)^2/M^2$ in total over all sources, and hidden growth is $h = \sqrt{N\kappa g_0}$ for every $\omega$. As $\omega \to \infty$, $a \to 1$, and the price becomes the expected discounted value of all future cash flows given the public record.
+where $P$ is as in \Cref{prop:un_hidden}. The coefficient $a\in[0,1)$ is unique within this specification. Dollar volatility is multiplied by $M$. The public growth rate across all sources is $g_0(1-a)^2/M^2$ and the extra rate is $h=\sqrt{N\kappa g_0}$. As $\omega\to\infty$, $a\to1$ and the price becomes the public conditional present value of future dividends.
 \end{proposition}
 \begin{proof}
-With $dm_t = -\kappa m_t\,dt + P\,d\bar W_t$, the excess return $dp_t + D_t\,dt - rp_t\,dt$ equals $\frac{\sigma_D}{r}\bigl[(1-a)m_t\,dt + M\,d\bar W_t\bigr]$. Learners hold $\omega$ times its drift over its variance. Setting their demand equal to the $\eta a\sigma_D m_t/(r(r+\kappa))$ shares that the other investors sell gives the condition on $a$. Its left side rises from zero to infinity and its right side falls in $a$, so the solution is unique. Hidden growth follows from \Cref{prop:un_invariance}.
+The excess dollar gain $dp_t+D_t\,dt-rp_t\,dt$ is $\sigma_D[(1-a)m_t\,dt+M\,d\bar W_t]/r$ by \eqref{eq:un_filter}. Learners demand $\omega$ times its drift divided by its variance rate. Matching this to $\eta a\sigma_D m_t/[r(r+\kappa)]$ gives \eqref{eq:un_price} by matching coefficients. Its left side increases from zero to infinity and its right side is nonincreasing in $a$. Since $M$ is bounded, $a\to1$ as $\omega\to\infty$. The growth rates follow from \eqref{eq:un_span}. Finally the expected dividend rate at $t+s$ is $D_t+\sigma_D m_t(1-e^{-\kappa s})/\kappa$. Integrating against $e^{-rs}ds$ gives the limiting price.
 \end{proof}
 
-The limit is the textbook efficient market. Nobody can beat it with public information, and its distance from the full-information GOP is the same $h$ as before any learning. We checked this by simulating price levels for one strong source ($S^2 = 0.3$, half-life of five years, $r = 3\%$). As learners' capital grows, volatility doubles and their profits vanish, while the advantage of an investor who knows $\theta$ stays within 1\% of $h$. That learning can make prices move more than cash flows is known. In \citet{Wang1993}, prices react more strongly to dividends when investors must infer growth from them. \citet{ChenKellyMalamud2025} derive excess volatility for investors who learn constant coefficients from many signals.
+For one strong source ($S^2=0.3$, five-year half-life, $r=3\%$), the limiting multiplier is about 2.08. Price responses to dividend news also appear in \citet{Wang1993}. \citet{ChenKellyMalamud2025} study volatility under learning about constant coefficients.
 
-\Cref{sec:un_crowd} showed that returns then carry no trace of hidden growth. Other public data can. In this market, cash-flow growth is predictable, and the price reacts to cash-flow news $M$ times as strongly as $D_t/r$ does. In the efficient limit, $h = \frac{1}{2}N(r+\kappa)(M-1)$. The reaction of prices to news can thus measure growth that the same prices hide. The effect is small, however: in the fourth row of \Cref{tab:un_hidden}, $M - 1$ is only 0.8\%.
+Here quadratic variation can reveal $M$ given the baseline volatility. In the efficient limit $h=N(r+\kappa)(M-1)/2$. For row four of \Cref{tab:un_hidden}, $M-1$ is only 0.8\% at $r=3\%$. This extra observable illustrates the scope of \Cref{prop:un_crowd}, which fixes the noise of normalized returns. Its equivalence need not extend to price levels or dollar gains in a different market.
 
-\paragraph{Informed trading.} Now let some traders know $\theta$ and hold enough capital to move prices. Their trades are not functions of the public record, so \Cref{prop:un_invariance} no longer applies. In \citet{GrossmanStiglitz1980} and, over time, in \citet{Wang1993}, noise in supply keeps prices from revealing everything. \citet{Breugem2026} argues that noise may not even be needed: for a bet with two outcomes, prices reveal private signals only in part if investors have log utility.
+\paragraph{Informed trading.} Trading can change the record itself. Noise in supply limits revelation in \citet{GrossmanStiglitz1980,Wang1993}. For partial revelation without supply noise in a binary market see \citet{Breugem2026}. We isolate the filtering calculation given the loadings, as in the equal-reversion case of \citet[eq.~(A.8)]{Wang1993}.
 
-\begin{proposition}[Informed trading reveals the hidden part]\label{prop:un_informed}
-In each source, let the private part of informed traders' demand be $q\,\theta_t$, and let noise demand $u_t$ be an independent Ornstein--Uhlenbeck process with the same reversion rate $\kappa$ and standard deviation $s_u$. All other demand depends on the public record. Let $\rho = q\,(S/\sqrt{N})/s_u$ be the size of informed positions relative to noise. Then the posterior variance $P$ given the public record is that of a market in which the variance of the premium is $S^2/(N(1+\rho^2))$ instead of $S^2/N$:
+\unresultspace
+\begin{proposition}[Information in an observed mixture of orders]\label{prop:un_informed}
+For each source let the public observe $X$ and $\zeta_t=q\theta_t+u_t$ from the stationary past, with no other informative signal. Here $u$ is a centered stationary Gaussian Ornstein--Uhlenbeck process with the same $\kappa$ and standard deviation $s_u>0$, independent across sources and of $(\theta,W)$. The loadings are known. Such a mixture is observable if supply and all other orders are public and clearing reveals their residual. With $\rho=q\sqrt v/s_u$, the stationary error variance $P_\rho$ is the nonnegative root of
 \begin{equation}\label{eq:un_informed}
-  2\kappa\left(\frac{S^2}{N(1+\rho^2)} - P\right) = P^2 .
+  2\kappa\left(\frac{v}{1+\rho^2}-P_\rho\right)=P_\rho^2.
 \end{equation}
 \end{proposition}
 \begin{proof}
-Market clearing reveals $\zeta_t = q\theta_t + u_t$. Write $\theta_t = \beta\zeta_t + \theta^\perp_t$ with $\beta = \Cov(\theta_t,\zeta_t)/\Var(\zeta_t)$. Because $\theta$ and $u$ have the same $\kappa$, the covariance of $\theta^\perp_t$ with $\zeta_s$ is zero at all dates $s$ and $t$. Hence $\theta^\perp$ is an Ornstein--Uhlenbeck process independent of $\zeta$, with variance $S^2/(N(1+\rho^2))$, and the rest of the record is an observation of $\theta^\perp$ in the same white noise as before.
+Set $\beta=qv/(q^2v+s_u^2)$. The two autocovariances decay at the same rate, so $\theta_t^\perp=\theta_t-\beta\zeta_t$ is uncorrelated with $\zeta_s$ for every $s,t$. Gaussianity makes the paths independent. The residual is Ornstein--Uhlenbeck with variance $v/(1+\rho^2)$. Subtracting $\beta\zeta_t\,dt$ from $dX_t$ leaves a unit-noise observation of that residual. Its stationary variance equation is \eqref{eq:un_informed}.
 \end{proof}
 
-When prices reveal little, as in the fourth row of \Cref{tab:un_hidden}, hidden growth falls in proportion to $1/(1+\rho^2)$. It halves once informed positions are as large as the noise they trade against (\Cref{tab:un_eq}, Panel~B). Price-based investors now matter too, but only through $\rho$. In numerical equilibria with one strong source, their capital raises volatility, informed traders take smaller positions, and prices reveal \emph{less}. With noise of a different persistence, the effect can go either way.
+The factor $1/(1+\rho^2)$ applies to the residual \emph{prior} variance. For weak sources the posterior falls by nearly the same factor. The drift of $\zeta$ is $-\kappa\zeta$ under both information sets and its noise is independent of $W$. With full spanning the remaining gap is $NP_\rho/2$, about half the original at $\rho=1$ in \Cref{tab:un_eq}, Panel~B. In a one-asset model driven by two public innovations, the filter alone determines only the variance. To value it one also needs the projection in \eqref{eq:un_span}. The proposition takes $q$ as given.
 
-\paragraph{Who pays for information?} If knowing $\theta$ is worth 204\% a year, why does nobody find out? The natural reply of \citet{GrossmanStiglitz1980} is that information must then cost at least as much. It need not.
+\paragraph{Who pays for information?} Suppose the public equilibrium in \Cref{sec:un_crowd} is in place. Each potential buyer is an atomless log investor who can subscribe privately to the independent signal of \Cref{prop:un_hidden}. Precision $k\ge0$ is divisible, uniform across components and priced at a recurring charge $\gamma k$ per year proportional to current wealth, deducted from the log growth rate. A unilateral purchase changes neither prices nor public beliefs. There is no resale.
 
-\begin{proposition}[When nobody buys information]\label{prop:un_cost}
-Let a small investor in a fully competitive market, as in \Cref{sec:un_crowd}, buy signals with $k$ times the precision of returns at a cost of $\gamma k$ a year. The value $h - h_k$ is concave in $k$, with slope at $k=0$
+\unresultspace
+\begin{proposition}[When nobody buys precision]\label{prop:un_cost}
+For $v>0$ the gross stationary benefit $V(k)=h-h_k$ is increasing and strictly concave. No investor gains by deviating from zero purchases at these prices if and only if
 \begin{equation}\label{eq:un_first_unit}
-  \frac{g_0}{\sqrt{1 + 2S^2/(N\kappa)}} \;\le\; g_0.
+  \gamma\ \ge\ V'(0)=\frac{NP^2}{4(\kappa+P)}
+       =\frac{g_0}{\sqrt{1+2v/\kappa}}.
 \end{equation}
-If $\gamma$ is at least this large, it is an equilibrium that nobody buys information, and all of $h$ stays hidden.
+The same cutoff prevents profitable deterministic subscription schedules starting from the public variance, at every finite horizon. Below it a constant subscription is profitable over sufficiently long horizons.
 \end{proposition}
 \begin{proof}
-With $v = S^2/N$ and $z_k = \sqrt{1+2(1+k)v/\kappa}$, the posterior variance is $P_k = 2v/(1+z_k)$. The slope of $h - h_k$ is $\frac{Nv^2}{\kappa z_k(1+z_k)^2}$, which falls in $k$. At $k=0$ it equals \eqref{eq:un_first_unit}, because $g_0 = \frac{1}{4}NP_0^2/\kappa$. If nobody is informed, \Cref{prop:un_invariance} applies, and no small investor gains by deviating.
+Write $z_k=\sqrt{1+2(1+k)v/\kappa}$. Then $P_k=2v/(1+z_k)$ and $V'(k)=Nv^2/[\kappa z_k(1+z_k)^2]$ decreases strictly to zero. At zero this is \eqref{eq:un_first_unit}. Concavity and $V(0)=0$ give the stationary test.
+
+For locally integrable deterministic $k_t\ge0$, let $Q(0)=P$. The equation $\dot Q=2\kappa(v-Q)-(1+k_t)Q^2$ implies $0<Q\le P$ by comparison. Rearrangement gives
+\[
+  k_t=f(Q)+(1/Q)',\qquad f(x)=2\kappa v/x^2-2\kappa/x-1.
+\]
+On $(0,P]$, $f$ is convex, $f(P)=0$ and $f'(P)=-2(\kappa+P)/P^2$. The tangent bound and $1/Q(T)-1/P\ge0$ imply
+\[
+  \int_0^T \tfrac N2(P-Q(t))\,dt
+     \le V'(0)\int_0^T k_t\,dt.
+\]
+The left side is the gross expected log gain by nested projection. If $\gamma<V'(0)$, choose small constant $k>0$ with $V(k)>\gamma k$. Then $Q(t)\to P_k$, proving eventual profitability.
 \end{proof}
 
-What protects hidden growth is the low value of the first step, not a high cost of the whole way. In the fourth row of \Cref{tab:un_hidden}, 204\% a year is hidden, but a first signal as precise as returns is worth only 1\%. If it costs more, the gap stays open. If its price falls to half of that value, an investor buys 49 such signals and still misses 84\% of the hidden growth. At a tenth, they still miss 53\% (Panel~C). The condition depends on how information is sold: someone who could buy complete knowledge in one piece would pay up to $h$.
+In row four of \Cref{tab:un_hidden}, $h\simeq204\%$ but $V'(0)=0.99029\%$ per year and $V(1)=0.98081\%$. A fee of $0.985\%$ per precision unit induces a fractional purchase. With integer units it induces none, since concavity makes $V(1)$ the relevant cutoff. At half the marginal price an individual buys about 49 units and still forgoes roughly 84\% of $h$ (Panel~C). For small $k$ the gain is approximately $kV'(0)$, close to $kg_0$ only for weak sources. A subscription revealing the entire state would be worth $h$. A fixed dollar fee would pose a different problem because its cost relative to wealth varies.
+
+\citet[Theorems~2--3]{GrossmanStiglitz1980} compare the cost and benefit of the signal actually offered. \citet[Lemma~2]{Verrecchia1982} studies endogenous precision in a static market. For related marginal conditions see \citet[Theorem~4]{Takeuchi2015} on stationary filtering and \citet[Lemma~6.1 and Proposition~6.5]{KnochenhauerMerkelZhang2024} on discounted information choice. Here the cutoff is a unilateral test at the public equilibrium. It leaves open how positive aggregate purchases would change prices and revelation in this model.
 
 \begin{table}[htbp]
 \centering
-\caption{What Closes the Gap? The market of the fourth row of \Cref{tab:un_hidden} (3,000 sources, half-life of five years, $g_0 = 1\%$, $r = 3\%$). Panel~A follows \Cref{prop:un_levels}, Panel~B \eqref{eq:un_informed}, and Panel~C \Cref{prop:un_cost}. Panels~A and~B report growth hidden from the public, Panel~C growth hidden from the investor who buys. Panel~B assumes that every source of risk is traded.}
+\caption{Public and Private Information. Row four of \Cref{tab:un_hidden} with $r=3\%$. Panel~A varies price responses in \Cref{prop:un_levels}. Panel~B assumes full spanning of the public innovations in \Cref{prop:un_informed}. Panel~C reports a single subscriber's choice at unchanged public prices and the growth still beyond that subscriber's reach. Growth is in annual log units.}
 \label{tab:un_eq}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -346,46 +448,54 @@ Positions relative to noise, $\rho$ & 0 & 0.5 & 1 & 2 & 3 \\
 Hidden growth (a year) & 204\% & 163\% & 102\% & 41\% & 20\% \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Panel C: Outside information becomes cheaper}} \\
-Price relative to \eqref{eq:un_first_unit} & 1 & 0.5 & 0.25 & 0.1 & 0.01 \\
+Price relative to $V'(0)$ & 1 & 0.5 & 0.25 & 0.1 & 0.01 \\
 Precision bought, $k$ & 0 & 49 & 135 & 349 & 2,270 \\
 Hidden growth (a year) & 204\% & 170\% & 140\% & 108\% & 53\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For investors with artificial intelligence, this separates two effects. Better use of public data makes the market harder to beat and leaves the gap as it is. Cheaper information that prices do not contain is what closes it.
+These channels have different implications for AI investors. More capital behind an unchanged public estimate can depress $g$ without reducing $h$. A private signal can benefit one subscriber. A disclosure, or trading that reveals part of the signal, can improve the estimate available to everyone.
 
 % ------------------------------------------------------------------------------
-\subsection{A First Check against Published Numbers}\label{sec:un_check}
+\subsection{Published Sharpe Ratios and Four Predictions}\label{sec:un_check}
 
-\citet{DaNagelXiu2024} estimate feasible and infeasible Sharpe ratios for U.S.\ stocks from January 1970 to December 2020. They use rolling windows of 60 months, with 2,833 eligible stocks in an average month. The estimated infeasible Sharpe ratio averages 4.81. Their four feasible strategies reach between 0.62 and 0.82 before trading costs.
+\citet[Section~4.2.2]{DaNagelXiu2024} study U.S.\ stocks from January 1970 to December 2020 with 60-month windows. Their truncated infeasible Sharpe estimate averages 4.81. The average stock count for two of their methods is 2,833. Their four feasible strategies achieve 0.62 to 0.82 before trading costs.
 
-\Cref{sec:id_cost} predicts this ratio without any free parameter. At the end of a window of $T$ years, the attainable share of the premium is $x/(1+x)$ with $x = S^2T/N$, so the feasible Sharpe ratio is $S\sqrt{x/(1+x)}$. With $S = 4.81$, $T = 5$ and $N = 2{,}833$, the attainable share is 3.9\% and the predicted feasible Sharpe ratio is 0.95. The best of their strategies reaches 0.82. The cost of learning is thus of the right size to explain most of a sixfold gap. \Cref{sec:un_test} shows that the formula can also fail.
+For constant premia and known covariance, the end-of-window growth share in \Cref{sec:id_cost} is $x/(1+x)$, $x=S^2T/N$. Plugging in $S=4.81$, $T=5$ and $N=2{,}833$ gives 3.9\% and a Sharpe measure of $S\sqrt{x/(1+x)}=0.95$. This compares magnitudes across different strategies. Applying a nonlinear formula to averages ignores variation across windows, covariance estimation and tuning. The comparison cannot identify the growth gap in \Cref{prop:un_crowd}.
 
-We do not read more into this comparison than it can bear. The infeasible Sharpe ratio varies strongly between windows, and the formula applies to its average only roughly. It ignores the costs of estimating covariances and of choosing tuning parameters. And if investors already trade on past prices, the published numbers are net of their price pressure. By \Cref{prop:un_crowd}, the true gap is then larger than the measured one.
-
-The theory makes four predictions that could prove it wrong:
+Four implications have different maintained assumptions.
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Breadth and length.} Across asset universes and estimation windows, feasible Sharpe ratios follow $F^2 = S^4T/(N+S^2T)$. If market prices of risk drift, longer windows stop helping at around $T = 1/(2\kappa)$.
-  \item \textbf{Crowding.} When a price-based method becomes widely known, its profits fall towards the cost of learning. The profits of investors with non-price information fall only by the same absolute amount, and so by a smaller proportion.
-  \item \textbf{Value of information.} Among markets in which past prices are equally profitable, outside information of given precision earns more where there are more sources and where premia change faster.
-  \item \textbf{Reaction to news.} Where price-based profits have been competed away, prices react to cash-flow news more strongly than its direct value warrants, by the factor $1 + 2h/(N(r+\kappa))$.
+  \item \textbf{Breadth and length.} With constant premia and known covariance the benchmark implies $F^2=S^4 T/(N+S^2T)$. With drifting premia and $v/\kappa$ small, the stationary public share before pressure is approximately $v/(2\kappa)$ by \eqref{eq:id_drift}. Equating it to the weak-signal approximation $vT$ gives an equivalent history of $1/(2\kappa)$ years. The best rectangular rolling window need not have that length.
+  \item \textbf{Competition.} In \eqref{eq:un_pressure} at fixed $v$, public profits and a small subscriber's gross profits decline by the same absolute amount as $c$ rises, holding $k$ fixed. If capital adjusts freely until public growth covers a cost $0<\ell<g_0$, the interior solution has $c=\sqrt{g_0/\ell}-1$.
+  \item \textbf{Value of information.} At fixed \emph{uncrowded} growth $g_0>0$ the gain $d=V(k)$ for a given $k>0$ increases with $N\kappa$. Dividing the two variance equations gives $(1+k)(1-d/h)^2=1+d/g_0$. For $0<d<h$ the left side falls in $d$ and rises in $h=\sqrt{N\kappa g_0}$. Equal observed $g$ alone cannot rank these gains.
+  \item \textbf{Reaction to news.} In the limiting price model of \Cref{prop:un_levels}, the response to dividend news relative to the known baseline is $1+2h/[N(r+\kappa)]$.
 \end{enumerate}
 
 % ------------------------------------------------------------------------------
-\subsection{A Test of the First Prediction}\label{sec:un_test}
+\subsection{What the Rolling Portfolios Test}\label{sec:un_test}
 
-We tested the first prediction on U.S.\ data, and it failed. The plan, the code and the decision rule were fixed before the download. The returns of the industry portfolios were not new to us, since \Cref{sec:id_empirical} uses them.
+We tested a version of the first prediction with estimated covariances, then investigated two possible explanations for its failure. The three designs were frozen internally. The plans record that they preceded the respective downloads. The first plan and results entered the repository together. The other two plans appear before their results. Checksums verify the archived versions. This record supplies no independent timestamp for first data access. We had already used the industry returns in \Cref{sec:id_empirical}.
 
-\paragraph{Design.} Each month, an investor estimates means and covariances of $N$ portfolios from the last $T$ years and holds the plug-in portfolio $\hat\Sigma^{-1}\hat\mu$ for one month. If premia are constant, the Sharpe ratio before trading costs is
+\paragraph{1. Constant premia and risk.} From the preceding $M=12T$ months estimate $w=\hat\Sigma^{-1}\hat\mu$ and record the next monthly excess payoff $w^\top r$. We compare annualized arithmetic Sharpe ratios before costs. The constant-parameter Gaussian benchmark from \Cref{prop:id_cov} is
 \begin{equation}\label{eq:un_test}
-  F \;=\; S\,\sqrt{E(N,12T)\,\frac{x}{1+x}}, \qquad x = \frac{S^2T}{N},
+  F_{\rm bench}=S\sqrt{E(N,12T)\,\frac{x}{1+x}},\qquad x=S^2T/N,
 \end{equation}
-where $E$ is the penalty for unknown covariances from \Cref{prop:id_cov}. We estimate $S$ once from the full sample. There is no free parameter. The data are three sets of portfolios from July~1926 to October~2026, and all windows are judged on the months from July~1966. The formula counts as rejected if the average gap between realized and predicted $F$, or the gain from the longest over the shortest window, falls outside a band that contains 99.2\% of simulated markets with constant premia. That makes six tests at a joint level of 5\%.
+where $E$ is the covariance estimation penalty. The proposition concerns optimized quadratic growth after rescaling. For a fresh return independent of the window, the actual payoff variance is
+\[
+  \Var(w^\top r)=\E[w^\top\Sigma w]+\Var(w^\top\mu).
+\]
+Optimizing the quadratic objective over a constant scale gives the squared mean divided by twice the first term. Thus \eqref{eq:un_test} omits the second term when used for arithmetic Sharpe ratios. The simulated payoffs include both.
+
+These comparisons describe trading directions. A positive constant rescaling leaves the excess Sharpe unchanged. At the raw scale in the code, adding the T-bill return gives losses of at least 100\% in 163, 68, 32 and 8 of 724 months for the four size--value windows with $N=25$. Such positions cannot be compounded as positive wealth strategies. Investment would require an explicit solvency and sizing rule.
+
+\paragraph{Design.} Monthly U.S.\ data run from July 1926 to October 2026. All windows are judged from July 1966, with $M\ge N+24$. Weights use only earlier months. The benchmark uses a full-sample, bias-corrected squared Sharpe estimate truncated at zero, making the comparison retrospective. Truncation loses exact unbiasedness. The code selects complete histories using all months. For all six U.S.\ panels in \Cref{tab:un_test,tab:un_risk}, using just the first 480 months would have selected the same columns.
+
+For each panel we compare the average realized-minus-benchmark difference and the corresponding difference in longest-minus-shortest gains. Each band uses 2,000 independent Gaussian histories with fitted $S$, re-estimating $S$ in each history. The six two-sided comparisons use a nominal Bonferroni level of $5\%/6$ each.
 
 \begin{table}[htbp]
 \centering
-\caption{Realized and Predicted Sharpe Ratios of an Investor Who Learns from Rolling Windows. Monthly U.S.\ returns from Kenneth French's library, judged on July~1966--October~2026, before trading costs. $N$ counts the portfolios with complete data since 1926. ``Gap'' is the average of realized minus predicted values, with the band in which it lies if the formula is true.}
+\caption{Sharpe Ratios of Rolling Excess Payoffs. Monthly U.S.\ returns from Kenneth French's library, evaluated July 1966--October 2026, before costs. $N$ counts complete histories. The gap averages realized minus benchmark Sharpe ratios over eligible windows. Bands are fitted Gaussian simulation quantiles.}
 \label{tab:un_test}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -405,34 +515,46 @@ Portfolios & $N$ & $S$ & 5 & 10 & 20 & 40 & Gap & Band \\
 \end{tabular}
 \end{table}
 
-\paragraph{Result.} The formula is rejected for the 25 portfolios by size and value (\Cref{tab:un_test}). The failure favours the learner, who earns a Sharpe ratio of 0.86 on average instead of the predicted 0.46. The other two sets stay inside their bands, and so do all three gains from longer windows. With data from July~1963 only, both sets by size and value reject the formula, in the same direction. That learning costs nothing is rejected for the industries and the 100 portfolios, but not for the 25.
+\paragraph{Result.} The joint specification fails for the 25 size--value portfolios (\Cref{tab:un_test}). The average realized Sharpe is 0.86 against 0.46, a gap of $+0.40$ ($p=0.001$). The other two level gaps and all three length gaps lie inside their bands. In a secondary sample beginning in July 1963 both size--value panels reject in the same direction.
 
-The order of the months is what breaks the formula. When we shuffle them, the 25 portfolios give 0.28 to 0.63, close to the prediction. The true order beats all 500 shuffles. Something in these returns changes over time, and a rolling window can use it.
+The actual order of months gives a higher average for the 25 portfolios than all 500 shuffles. Exploratory changes suggest several explanations. Replacing recent covariances with full-sample estimates removes about two thirds of the surplus, but changes both timing and precision and uses hindsight. Excluding the smallest fifth reduces the gap to $+0.14$. It persists with a year's delay between estimation and investment, weakening explanations based solely on short lags. These comparisons cannot isolate a cause or exclude every stale-price effect.
 
-\paragraph{What may explain it.} The following was explored after we knew the result. About two thirds of the surplus disappears if the investor uses the covariances of the full sample instead of recent ones. So changing volatilities and correlations matter most. Without the smallest fifth of stocks, the surplus falls from 0.40 to 0.14, and these stocks are costly to trade. Stale prices are not the reason: the surplus remains when a year passes between estimation and investment. Drifting premia are a second candidate. In simulated markets where they drift, learners beat the formula by 0.1 to 0.4 on average, because an $S$ estimated from the full sample misses what changes over time.
-
-\paragraph{How long premia live.} Did the formula fail because premia fade? Returns can answer this, but only for premia that they still reveal. Let $r_t$ be the excess returns of month $t$ and $\Sigma_t$ their covariance matrix, estimated from the preceding ten years. Then
+\paragraph{2. Persistence.} For monthly excess returns $r_t$ consider the signed lag product with fixed positive definite covariance $\Sigma$,
 \begin{equation}\label{eq:un_lifespan}
-  \gamma(L) \;=\; 12\,\E\!\left[r_{t-L}^{\top}\,\Sigma_t^{-1}\,r_t\right]
+  \gamma(L)=12\,\E[r_{t-L}^{\top}\Sigma^{-1}r_t],\qquad L>0.
 \end{equation}
-is the squared Sharpe ratio that is still alive after $L$ months. Permanent premia give a flat line, fading premia a falling one. \citet{AltiJohnsonTitman2025} estimate such persistence for one portfolio at a time; \eqref{eq:un_lifespan} pools all of them. For the 25 U.S.\ portfolios, $\gamma$ is 4.5 in months 2 to 12 and then stays between 2.1 and 2.3 for up to 40 years. If all premia shared a half-life of 20 years or less, so flat a line would appear in at most 2\% of simulated markets. Without the smallest fifth of stocks, the level after the first year is about 1. Industry premia are large in the first year and cannot be detected afterwards. So slowly fading premia do not explain why the formula fails for size and value. Moreover, a version of \eqref{eq:un_test} that allows for changing premia predicts one half of the sample from the other no better than the original.
+If $r_t=\mu_t+\varepsilon_t$ with centered shocks independent over time and independent of the entire premium process, only $12\,\E[\mu_{t-L}^{\top}\Sigma^{-1}\mu_t]$ remains. A common stationary mean-reverting Gaussian process then gives exponential decay. More generally the statistic can be negative. Serially dependent shocks, changing risk and feedback from shocks to future premia all complicate its interpretation. \citet{AltiJohnsonTitman2025} study persistence one portfolio at a time.
 
-We found the flat line while exploring, so we tested it on new data. The plan was again fixed before the download, and \emph{the prediction failed}. For the 25 portfolios by size and value in Europe, Japan, and Asia Pacific without Japan (July~1990 to October~2026), $\gamma$ averages 0.5 in months 13 to 60. Markets without premia reach this value in 6.3\% of simulations, above our limit of 5\%. With premia that are permanent and as large as in the U.S., the test would fail in this way only 4\% of the time; with premia half as large, 46\%. The curve also has a shape that we did not foresee. It rises to 2.1 in months 121 to 240, which neither fading nor permanent premia explain well, and we have no tested explanation. That premia by size and value do not fade is therefore an exploratory finding for the U.S.\ only.
+The implementation estimates inverse covariance from the preceding 120 months. It omits the lagged month when inside the window and multiplies the inverse centered scatter by $n_w-N-2$ for the remaining $n_w$ observations, the Gaussian correction. It averages over lag bands using dates with the whole band available. Consequently longer lags can cover different calendar periods.
 
-\paragraph{When risk changes.} Now let covariances change while premia $\mu$ stay constant. Let $G_t$ be the unbiased estimate of the inverse covariance matrix from the $M = 12T$ months before month $t$, and $\Sigma_t$ the true covariance matrix of month $t$. Given the path of covariances, the investor with weights $G_t\hat\mu$ earns $\mu^{\top}G_t\mu$ on average. The risk of that position is $\mu^{\top}G_t\Sigma_tG_t\mu$, and the noise in $\hat\mu$ adds about $N/M$ per unit of relative risk. Up to terms of order $S^2/M$,
+\emph{Exploration in the U.S.} For the 25 size--value portfolios the estimate is about 4.5 at lags 2--12 months and 2.1 to 2.3 across the later bands through 480 months. At the simulated common half-lives of 5, 10 and 20 years, at most 1 of 200 histories per setting fell as little between lags 13--60 and 241--480. This comparison applies to the simulated grid only. Excluding the smallest fifth reduces the later level to roughly one. A flat average can conceal changes across eras.
+
+\emph{Regional test.} For 25 size--value portfolios in each of Europe, Japan and Asia Pacific excluding Japan (July 1990--October 2026), the pooled estimate at lags 13--60 was 0.52. The reference distribution flips one common random sign per month across all regions, preserving contemporaneous cross-products. An exact randomization test would require invariance to those sign changes, a stronger condition than zero conditional means. The frozen run gave 62 exceedances in 1,000 draws, or $p=63/1001=0.063$. This missed the required 5\% threshold. A retrospective run with 20,000 fresh draws gave $p=0.07455$.
+
+In 120 artificial data sets per setting with permanent premia, the first test missed the threshold in 4\% of cases at $S^2=2$ and 46\% at $S^2=1$. The observed estimate rose to 2.11 at lags 121--240. With the level calibrated from the early band, the five-year model gave an upper-tail $p=0.001$ and the permanent model a lower-tail $p=1.000$. The latter test looks for a decline. The rise remains exploratory because the first test failed.
+
+\paragraph{3. Changing risk.} Keep a constant monthly mean $\mu$ and let $\Sigma_t$ vary. Write $G_t$ for the inverse centered scatter of the preceding $M$ months multiplied by $M-N-2$, as under constant Gaussian risk. Consider the heuristic
 \begin{equation}\label{eq:un_risk}
-  F \;=\; \frac{\sqrt{12}\;a}{\sqrt{\,b + \dfrac{vN}{M\,E(N,M)}\,}}, \qquad
-  a = \overline{\mu^{\top}G_t\mu}, \quad
-  b = \overline{\mu^{\top}G_t\Sigma_tG_t\mu}, \quad
-  v = \tfrac{1}{N}\,\overline{\operatorname{tr}(G_t\Sigma_t)},
+  F_{\rm risk}=\frac{\sqrt{12}\,a}{\sqrt{b+zN/[M E(N,M)]}},\qquad
+  \begin{aligned}
+    a&=\overline{\mu^\top G_t\mu},\quad
+    b=\overline{\mu^\top G_t\Sigma_tG_t\mu},\\
+    z&=N^{-1}\overline{\operatorname{tr}(G_t\Sigma_t)}.
+  \end{aligned}
 \end{equation}
-where bars denote averages over the judged months. With constant covariances this is \eqref{eq:un_test}. If they change, $a$ rises, because months of low risk count more, and $v$ exceeds one, because the window is out of date. We estimate $\mu$ from all months and correct for its noise. Nothing is fitted to the investor's returns, but \eqref{eq:un_risk} uses the actual path of risk. It explains the past and does not forecast. In simulated markets it is accurate to within 0.05, where \eqref{eq:un_test} misses by up to 0.40. That changing covariances are valuable is known as volatility timing \citep{FlemingKirbyOstdiek2001}. Here the value comes from correlations and relative risks. Adjusting only for the overall level of volatility adds almost nothing.
+Bars average evaluation months. The numerator estimates the payoff from the mean direction. The denominator adds an approximate estimation penalty to that direction's risk. Under independent constant Gaussian risk, replacing $a,b,z$ by their expectations gives $S^2/12$, $S^2/[12E(N,M)]$ and $1$, recovering \eqref{eq:un_test}.
 
-For the 25 portfolios by size and value, the average gap shrinks from $+0.40$ to $+0.04$ (\Cref{tab:un_risk}). Since we knew these returns when we derived \eqref{eq:un_risk}, we fixed a third plan and tested the formula on three sets of U.S.\ portfolios that we had never used.
+Changing risk breaks the argument behind those expectations. Even for independent Gaussian observations within a window,
+$\Cov(\hat\mu,r_j-\hat\mu)=(\Sigma_j-\overline\Sigma)/M$,
+where $\overline\Sigma$ is the window average. Mean and scatter need no longer be independent, nor does the scatter generally have a single-scale Wishart law. The correction need not be unbiased. The heuristic also omits variation in conditional mean payoffs.
+
+We proxy $\mu\mu^\top$ with $\bar r\bar r^\top-\hat\Sigma_{\rm all}/n$ using all $n$ months, replace $\Sigma_t$ by $(r_t-\bar r)(r_t-\bar r)^\top$ and floor estimated $b$ at zero. These inputs overlap the estimation and evaluation samples. The latent risk path is unobserved, and this calculation is retrospective. For the connection to volatility timing see \citet{FlemingKirbyOstdiek2001}.
+
+On the 25 portfolios used in developing the heuristic the average gap falls from $+0.40$ to $+0.04$ (\Cref{tab:un_risk}). The third design tests three further sorts of U.S.\ stocks. They share stocks and calendar shocks with the development sample.
 
 \begin{table}[htbp]
 \centering
-\caption{Sharpe Ratios When Risk Changes. Realized values of the rolling-window investor, and predictions with changing covariances \eqref{eq:un_risk} and with constant ones \eqref{eq:un_test}, before trading costs. The first set was known when \eqref{eq:un_risk} was derived and is judged from July~1966. The other three are new, start in January~1931 and are judged from January~1971. $N$ counts the portfolios with complete data.}
+\caption{Rolling Excess Payoffs and Two Benchmarks. Annualized arithmetic Sharpe ratios before costs under \eqref{eq:un_risk} and \eqref{eq:un_test}. The first panel was used in developing the heuristic and is evaluated from July 1966. The other three start in January 1931 and are evaluated from January 1971. All end in October 2026. $N$ counts complete histories.}
 \label{tab:un_risk}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -459,24 +581,23 @@ Size and long-term reversal, $N=21$ & realized & 0.38 & 0.53 & 0.49 & 0.61 & \\
 \end{tabular}
 \end{table}
 
-\emph{By the rule of the plan, \eqref{eq:un_risk} failed, but only in part.} The average gap over the three new sets is $-0.15$, inside its band of $[-0.30, 0.30]$. The gain from the longest over the shortest window is too small by 0.24, outside its band of $[-0.19, 0.19]$ ($p = 0.005$). Constant risk is rejected again, with an average gap of $+0.37$ and a band of $[-0.13, 0.17]$.
+\emph{Primary decision.} The changing-risk specification failed. Its pooled level gap was $-0.15$ inside $[-0.30,0.30]$ ($p=0.303$). It overstated the gain from the longest versus the shortest window by 0.24, outside the band $[-0.19,0.19]$ ($p=0.005$). The constant-risk level gap was $+0.37$ against $[-0.13,0.17]$ ($p=0.001$). Changing risk reduced the absolute pooled level discrepancy. The band still permits material errors, and short-term reversal alone missed by $-0.34$.
 
-Looking for the reason afterwards, we found that premia weakened. The squared Sharpe ratio of the portfolios by short-term reversal is 6.3 in 1961--1990 and 0.7 since 1991. Changing risk alone would lower it to 2.6. Momentum shows the same pattern, size and value do not. If each of the eras 1931--1960, 1961--1990 and 1991--2026 had its own premia, the average gap would be $-0.14$ and the shortfall of long windows 0.14. That explains the first gap and about half of the second.
+These are fitted reference distributions. For each of 2,000 histories we add fitted constant means to centered shocks with common random signs by month across all three panels. For the constant-risk comparison we also shuffle months together. The signs preserve same-month shock products but can remove other dynamics. The changing-risk bands each use a two-sided 2.5\% level, the constant-risk comparison 5\%.
 
-This also limits what the curve \eqref{eq:un_lifespan} can show. For short-term reversal it is flat from the second year to the fortieth, although the premium collapsed, because it averages over all months. \emph{A flat line does not prove that a premium is still there.}
+\emph{Omitted secondary check.} The written plan called for excluding the smallest fifth. The frozen code skipped this step unless all panels retained 25 portfolios, a condition absent from the plan. We recovered the check retrospectively by dropping the first five original columns before selecting complete histories. This left 19, 20 and 18 portfolios. In 1,000 simulations the changing-risk level gap was $-0.04$ (band $[-0.23,0.23]$, $p=0.691$) and the length gap $-0.14$ ($[-0.21,0.20]$, $p=0.096$). The constant-risk level gap was $+0.22$ ($[-0.12,0.16]$, $p=0.004$). The length miss is sensitive to the sample. This exercise neither changes the primary decision nor establishes a significant difference between subsets.
 
-\paragraph{What it means.} First, \eqref{eq:un_test} is not a ceiling for real investors. It holds in a market that stands still, and this one does not. Changing risk explains how much learners earn on average, but constant premia seem wrong for portfolios sorted by recent returns. Second, the agreement with \citet{DaNagelXiu2024} in \Cref{sec:un_check} is weaker evidence than it seems, because the same formula fails here. Third, the tests do not decide the main claim of this appendix. Hidden growth follows from premia that drift, not from constant ones. The flat line does not contradict it, because competition erases the trace of hidden premia in returns (\Cref{prop:un_crowd}). But the size of hidden growth in \Cref{tab:un_hidden} assumes constant volatility, independent sources and a half-life of 2 to 20 years. The premia by size and value that we can see in the U.S.\ do not support such a half-life, and slower premia hide less. These tests are a reason to treat the numbers as illustrations.
+\emph{Exploration by era.} The estimated squared Sharpe for short-term reversal fell from 6.3 in 1961--1990 to 0.7 in 1991--2026 despite a nearly flat lag profile after the first year. Simulating histories around separate mean vectors fitted to 1931--1960, 1961--1990 and 1991--2026 gave mean pooled gaps of $-0.14$ for both level and length. These simulated discrepancies illustrate one possible pattern. They do not establish why the observed gaps arose.
+
+\begin{samepage}
+\paragraph{Scope.} The first and third designs reject joint specifications. The second misses a required significance threshold. The results give no empirical basis for assigning the visible U.S.\ premia a common two- to twenty-year half-life. The remaining three predictions, invariance under full spanning and the finite-capital identification result are untested by these exercises.
+\end{samepage}
 
 % ------------------------------------------------------------------------------
 \subsection{What Follows}\label{sec:un_answer}
 
-\emph{If nobody can beat the market, is the market the GOP?} Not necessarily, and prices cannot tell us. For practice:
-\begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Report the power of a test next to its result.} A portfolio that loses 1.9\% a year can survive a century.
-  \item \textbf{Report a floor for the GOP, and a ceiling only with its assumptions.} These concern the number of sources, the covariances, and the premia that competition has erased from prices (\Cref{sec:un_floor}).
-  \item \textbf{Do not infer optimality from efficiency.} That price-based investors earn nothing is what we would observe with no hidden premium and with a large one.
-  \item \textbf{Ask an investor who claims an edge for $k$.} What matters is how much they know that prices do not say.
-  \item \textbf{Watch the price of outside information.} It decides whether the gap closes. The amount of capital that studies public data does not.
-\end{enumerate}
+An investor and an outside researcher face different limits. Given the public record, the investor can attain $g$ but cannot trade on the current estimation error. Given the return law, the researcher can identify $g$ in \Cref{prop:un_crowd} but cannot say how much the error is worth without further restrictions. Even a small \emph{positive} predictable component is consistent with arbitrarily large full-information advantages at finite capital.
 
-\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Only \Cref{prop:un_invariance} is free of most of these assumptions, and it covers public information alone. Two questions remain open. The first is the equilibrium in which many investors buy imperfect information, trade on it, and thereby reveal part of it to the others. \Cref{prop:un_informed,prop:un_cost} treat the two halves of this problem separately. The second is empirical. The first prediction fails if risk is taken as constant. Letting risk change repairs the average level, on known and on new returns, but not the gain from long windows (\Cref{sec:un_test}). What is missing is a formula in which risk and premia change together. The other three predictions are untested.
+Three practical questions follow. Which comparator, costs and power underlie a failed refutation? What evidence bounds price pressure independently of returns? Which additional observations would reveal the state, and which of its risks could an investor trade? A measured response to cash-flow news is one possible source of information in \Cref{prop:un_levels}.
+
+The sharp bound assumes identical independent Gaussian sources, continuous updating, known parameters for investors, unrestricted exposures and linear pressure on normalized returns. It is an identification result within that family. Two questions remain for this model. How would the stationary gap depend on signal prices if many investors bought information and their orders revealed part of it? And can a model with jointly changing premia and risk predict both the level and the window-length effect of rolling payoffs on new data?

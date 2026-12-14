@@ -1,0 +1,52 @@
+C.5: fixed return law, N = 3000 kappa = 0.13862943611198905 p = 0.0013595559868917451
+  c=0 v=0.0013662227 g=1.000000% h=203.933398%
+  V'(0)=0.9902881%, V(1)=0.9808084%
+  same v at c=1: g=0.250000%, h=203.933398%
+  c=1 v=0.0027457786 g=1.000000% h=407.866796%
+  c=9 v=0.0142622265 g=1.000000% h=2039.333980%
+  c=99 v=0.2026222654 g=1.000000% h=20393.339803%
+interval 10 power [0.311100812370876, 0.3110526618622438, 0.3110406233042564]
+interval 1 power [0.1269248480306751, 0.1269239353603992, 0.12692370719217644]
+interval 0.08333333333333333 power [0.0676692105092579, 0.06766919644373398, 0.06766919292735529]
+interval 0.003968253968253968 power [0.053515029715546725, 0.05351502959371501, 0.0535150295632571]
+25_Portfolios_5x5 removed columns (1-based) []
+60 observed, constant risk 0.68021 0.25177 loss >= 100% 163 worst 198710 -13.48497
+120 observed, constant risk 0.90697 0.39664 loss >= 100% 68 worst 198710 -4.01263
+240 observed, constant risk 0.9029 0.53704 loss >= 100% 32 worst 200112 -3.16328
+480 observed, constant risk 0.95263 0.6624 loss >= 100% 8 worst 200901 -2.18183
+49_Industry_Portfolios removed columns (1-based) [ 3 11 15 20 26 27 33 36 39]
+120 observed, constant risk 0.17883 0.12493 loss >= 100% 146 worst 199201 -5.34671
+240 observed, constant risk 0.09853 0.19201 loss >= 100% 44 worst 200904 -4.59425
+480 observed, constant risk 0.19744 0.26746 loss >= 100% 13 worst 200904 -2.32738
+100_Portfolios_10x10 removed columns (1-based) [  1   2   3   4   5   6   7  11  12  13  15  21  22  23  24  26  31  34
+  41  60  70  77  80  86  88  89  90  98  99 100]
+120 observed, constant risk 0.36101 0.15777 loss >= 100% 248 worst 196611 -12.05916
+240 observed, constant risk 0.5653 0.28375 loss >= 100% 102 worst 196611 -4.58905
+480 observed, constant risk 0.58912 0.40948 loss >= 100% 34 worst 200003 -3.138
+25_Portfolios_ME_Prior_12_2 removed columns (1-based) [21]
+60 observed, constant risk 1.06722 0.34976 loss >= 100% 109 worst 200101 -14.158
+120 observed, constant risk 1.2481 0.53395 loss >= 100% 58 worst 200101 -9.90174
+240 observed, constant risk 1.22324 0.7004 loss >= 100% 34 worst 200101 -10.36267
+480 observed, constant risk 1.13508 0.83644 loss >= 100% 23 worst 200101 -7.42496
+25_Portfolios_ME_Prior_1_0 removed columns (1-based) []
+60 observed, constant risk 0.99133 0.48521 loss >= 100% 142 worst 198011 -20.09804
+120 observed, constant risk 1.19211 0.7294 loss >= 100% 63 worst 199912 -6.31179
+240 observed, constant risk 1.12688 0.93075 loss >= 100% 28 worst 199912 -5.8224
+480 observed, constant risk 0.8862 1.08066 loss >= 100% 13 worst 199912 -5.2856
+25_Portfolios_ME_Prior_60_13 removed columns (1-based) [ 4  5 21 22]
+60 observed, constant risk 0.38288 0.11152 loss >= 100% 120 worst 198003 -6.51753
+120 observed, constant risk 0.52981 0.17493 loss >= 100% 44 worst 197410 -3.85598
+240 observed, constant risk 0.49442 0.24635 loss >= 100% 15 worst 200101 -2.01907
+480 observed, constant risk 0.61097 0.32306 loss >= 100% 8 worst 200101 -1.78461
+Europe_25_Portfolios_ME_BE-ME removed columns (1-based) []
+Japan_25_Portfolios_ME_BE-ME removed columns (1-based) []
+Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME removed columns (1-based) []
+early 0.5165494416450533 seed 17 draws 1000 exceedances 62 p 0.06293706293706294
+early 0.5165494416450533 seed 14637 draws 20000 exceedances 1490 p 0.07454627268636568
+25_Portfolios_ME_Prior_12_2 removed columns (1-based) [21]
+25_Portfolios_ME_Prior_1_0 removed columns (1-based) []
+25_Portfolios_ME_Prior_60_13 removed columns (1-based) [21 22]
+omitting the original first quintile [(1150, 19), (1150, 20), (1150, 18)]
+   retrospective sensitivity check: SUPPORTED
+      new formula: gap -0.04, band [-0.23, +0.23], p=0.691 | longest minus shortest -0.14, band [-0.21, +0.20], p=0.096
+      old formula: gap +0.22, band [-0.12, +0.16], p=0.004

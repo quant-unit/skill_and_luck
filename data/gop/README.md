@@ -52,6 +52,7 @@ without costs that still had code came out identical.
 | `figure_b2.csv` | Every month of the curves in Figure B.2 |
 | `industry_shrinkage_variants.txt` | Twelve readings of one row of Table B.2 |
 | `appendix_c.txt` | Appendix C: output of `code/gop/check_gop_unbeatable.py` |
+| `review_checks.txt` | Output of `code/gop/review_appendix_c.py` covering Theorem C.5, the precision cutoff, Gaussian test power, rolling payoffs, sign flips and the retrospective size exclusion |
 | `learning_cost_selftest.txt` | Self-test of the learning-cost test on simulated data |
 | `learning_cost_false_alarms.txt` | How often that test rejects a true formula |
 | `learning_cost.txt` | Output of `code/gop/test_learning_cost.py`, run once on the files above |

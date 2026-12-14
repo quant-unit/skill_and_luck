@@ -1,9 +1,10 @@
 """Does hindsight expose hidden premia once competition has removed what investors know?
 
-Prop. C.5 says no: returns have the same law as without any premium. Martin and Nagel (2022) say yes, almost
-surely. Their investors update once per long period, ours all the time. Here investors update every d years.
-After full competition a source pays theta - m, where m is the belief at the last update.
-Test with hindsight: sum of squared returns against its law without premia (noise variance known), 5% level.
+The continuous-update limit of Theorem C.5 gives Wiener returns. Here investors revise
+every d years. For drifting premia they extrapolate their last estimate by mean reversion
+between updates and incorporate all intervening returns at the next revision.
+Constant premia: compare squared returns to a normal approximation under known noise.
+OU premia: use a weak-signal approximation. See review_appendix_c.py for a check.
 Simulation only, no data. Used in LOG.md, entry 17. Run: python3 code/gop/check_discrete_updating.py
 """
 import math
@@ -29,10 +30,10 @@ def rejection(N, S2, T, d, sims=400):
 
 
 def shift(N, kappa, g, T, d):
-    """Shift, in standard deviations, of the best possible test between hidden premia and none.
+    """Approximate standardized shift of the likelihood ratio.
 
     Within a period between updates, a source pays theta - belief, with covariance K over time. Periods are
-    independent, the signal is weak and N is large, so the likelihood ratio is normal and its shift is
+    independent, the signal is weak and N is large, so we approximate the log likelihood ratio by a normal with shift
     sqrt(N * periods / 2 * double integral of K^2)."""
     h = math.sqrt(N * kappa * g)
     v, P = 2 * (g + h) / N, 2 * h / N
@@ -57,7 +58,7 @@ def simulate(N, kappa, g, T, d, dt, sims, premia=True):
         P = rho**2 * P / (1 + P * dt) + q
     gain, n = P / (1 + P * dt), round(d / dt)
     t = np.arange(n) * dt
-    h0 = 2 * h / N                                              # weights of the best test, as in shift()
+    h0 = 2 * h / N                                              # first-order weights, as in shift()
     v0 = 2 * (g + h) / N
     K = v0 * np.exp(-kappa * abs(t[:, None] - t[None, :])) - (v0 - h0) * np.exp(-kappa * (t[:, None] + t[None, :]))
     periods, hits = round(T / d), 0
@@ -83,7 +84,7 @@ for d in (50, 10, 5, 1, 0.25):
 print("No premia at all (should be 5%):", f"{rejection(500, 0., 50., 1):.0%}")
 
 row4 = dict(N=3000, kappa=math.log(2) / 5, g=0.01)
-print("Fourth row of Table C.1 (3,000 sources, half-life five years), best possible test over 100 years:")
+print("Fourth row of Table C.1 (3,000 sources, half-life five years), weak-signal approximation over 100 years:")
 for name, d in (("ten years", 10), ("year", 1), ("month", 1 / 12), ("day", 1 / 252)):
     s = shift(T=100, d=d, **row4)
     print(f"   update every {name:10s}: shift {s:.2f} s.d., found in {power(s):.1%} of histories; "

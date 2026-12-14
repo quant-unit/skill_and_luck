@@ -22,7 +22,8 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 |---|---|---|---|
 | gop | `code/gop/check_gop_identification.py` | Appendix B: Tables B.1 and B.2, Figure B.2 and the theorems | yes, downloads what is missing |
 | gop | `code/gop/explore_industry_shrinkage.py` | Levered industry row of Table B.2 under twelve rules | yes |
-| gop | `code/gop/check_gop_unbeatable.py` | Appendix C | no |
+| gop | `code/gop/check_gop_unbeatable.py` | Appendix C formulas and simulations | no |
+| gop | `code/gop/review_appendix_c.py` | Theorem C.5, signal prices, updating intervals and retrospective checks of the three tests | yes |
 | gop | `code/gop/test_learning_cost.py` | Test of prediction 1 in Appendix C, planned in `prereg_learning_cost.md` | yes |
 | gop | `code/gop/explore_learning_cost.py` | Why that test failed, explored afterwards (Appendix C.7) | yes |
 | gop | `code/gop/explore_premium_lifespan.py` | Feasibility of measuring how long premia live | no |

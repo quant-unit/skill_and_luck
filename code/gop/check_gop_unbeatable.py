@@ -1,16 +1,16 @@
-"""Verify every closed form and number in Appendix C, "Unbeatable Is Not Optimal".
+"""Check formulas and calibrations in Appendix C, "Unbeatable Is Not Optimal".
 
 Run with Python 3 and NumPy only; no data are downloaded.
 
   1. Evidence is growth: converse (binary relative entropy) and the closed-form
-     power of the best anytime-valid test, against simulation.
-  2. A floor but no ceiling: the level an honest upper bound must reach.
+     power of the oracle wealth-ratio crossing test, against simulation.
+  2. Dimension penalty for a confidence bound on the expected premium.
   3. Hidden-growth law h^2 = N kappa g / (1 + k), and the numbers of Table C.1.
-  4. Crowding: learnable growth shrinks, hidden growth does not, the price
-     history becomes white noise, and outside information keeps its value.
+  4. Crowding: learnable growth shrinks, hidden growth does not, normalized
+     returns become white noise in the limit, and outside information keeps its value.
   5. Attainability formula of Appendix B against published Sharpe ratios of
      Da, Nagel and Xiu (2024).
-  6. Full equilibrium: price levels and volatility respond to learning, informed
+  6. Price and signal examples: price levels and volatility respond to learning, informed
      traders reveal what they know, and the demand for costly information.
      Growth rates are measured from simulated price levels, not from the formulas.
 """
@@ -58,7 +58,7 @@ def part1():
     print(f"   shortfall needed by any 5% test with 80% power: {need:.3f} nats "
           f"(wealth factor {math.exp(need):.2f})")
     for pw in (0.5, 0.8, 0.95):
-        print(f"   anytime-valid test, true GOP known: {pw:.0%} power needs "
+        print(f"   oracle wealth-ratio crossing test: {pw:.0%} power needs "
               f"{bisect(lambda s: power(s) - pw, 0.01, 60):.2f} nats")
     sig, fstar = 0.16, 2.5
     r = math.sqrt(2 * need / 100) / sig
@@ -86,7 +86,7 @@ def part1():
 
 
 def part2():
-    print("\n2. A FLOOR BUT NO CEILING")
+    print("\n2. WIDTH OF A CONFIDENCE BOUND")
     rho = 0.5
     miss = 0.5 * math.sqrt(math.exp(rho**2 / 2) - 1)
     print(f"   rho=0.5: an honest 95% upper bound exceeds the truth by 0.25*sqrt(N-1) nats "
@@ -175,7 +175,7 @@ def part5():
         print(f"   T={T}: x={x:.4f}, share {x/(1+x):.2%}, predicted feasible Sharpe {S*math.sqrt(x/(1+x)):.2f}")
     for F in (.62, .70, .82):
         kap = ((S * S - F * F) / F)**2 / (2 * N)
-        print(f"   feasible {F:.2f}: growth {F*F/2:.2f} vs {S*S/2:.1f} nats/yr; implied half-life {LN2/kap:.1f} years")
+        print(f"   feasible {F:.2f}: growth {F*F/2:.2f} vs {S*S/2:.1f} nats/yr; uncrowded illustration, implied half-life {LN2/kap:.1f} years")
 
 
 def post_var(kappa, v, q=1.0):
@@ -221,7 +221,7 @@ def informed_equilibrium(I, W, kappa, v, r, sd_u, eta=1.0, delta=None):
 
 
 def part6():
-    print("\n6. FULL EQUILIBRIUM")
+    print("\n6. PRICE AND SIGNAL EXAMPLES")
     r, kap = 0.03, LN2 / 5
     h = math.sqrt(3000 * kap * .01)
     v = 2 * (h + .01) / 3000
@@ -239,7 +239,7 @@ def part6():
               f"({post_var(kap, v/(1+rho*rho))/P:.1%})")
     print("   costly information, small investor in the crowded market:")
     slope = .01 / z
-    print(f"     value of first unit of precision {slope:.5f}/yr; hidden growth {h:.2f}/yr")
+    print(f"     marginal value at zero precision {slope:.5f}/yr; hidden growth {h:.2f}/yr")
     for frac in (.9, .5, .25, .1, .01):
         def excess(k):
             Pk = post_var(kap, v, 1 + k)
@@ -248,7 +248,7 @@ def part6():
         print(f"     price {frac:.2f} of that: buys k={k:9.1f}, still hidden from them "
               f"{post_var(kap, v, 1+k)/P:.1%}")
 
-    print("   numerical equilibrium with informed traders (hidden growth relative to I=0):")
+    print("   numerical equilibrium with informed traders (posterior variance relative to I=0):")
     for nm, vv in (("N=3000 source", v), ("strong source", .3)):
         P0 = post_var(kap, vv)
         for I in (0.0, .03, .1, .3):
