@@ -30,8 +30,9 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/explore_lifespan_design.py` | Which design for that test has enough power | yes |
 | gop | `code/gop/test_premium_lifespan.py` | Test of the same question on three other regions (Appendix C.7), planned in `prereg_premium_lifespan.md` | yes |
 | gop | `code/gop/explore_lifespan_regions.py` | Why that test failed, explored afterwards | yes |
-| gop | `code/gop/changing_covariances.py` | Learning-cost formula with changing covariances (exploratory, not in the paper) | with `--us` |
-| gop | `code/gop/test_changing_covariances.py` | Test of that formula on three new U.S. sets, planned in `prereg_changing_covariances.md`, not run yet | yes, three files not downloaded yet |
+| gop | `code/gop/changing_covariances.py` | Learning-cost formula with changing covariances (Appendix C.7) | with `--us` |
+| gop | `code/gop/test_changing_covariances.py` | Test of that formula on three new U.S. sets (Appendix C.7, Table C.4), planned in `prereg_changing_covariances.md` | yes |
+| gop | `code/gop/explore_changing_covariances_failure.py` | Why that test failed, explored afterwards | yes |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
 

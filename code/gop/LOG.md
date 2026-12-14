@@ -10,13 +10,14 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 
 1. **The learning-cost formula fails on real data** (entry 8). A version with changing premia exists
    (entry 11), but it does not forecast one half of the data from the other any better. A version with
-   changing covariances fits the known data (entry 14) and waits for a test on new data.
+   changing covariances (entry 14) gets the average level right on new data, but not the value of long
+   windows (entry 15). Missing: a version in which covariances and premia both change.
 2. **The levered industry row of Table B.2** does not reproduce its first printed numbers (entry 7).
    The cause is unknown because the original code is lost.
 3. **No equilibrium in which many investors buy imperfect signals and reveal them by trading.**
    Propositions C.8 and C.9 treat the two halves separately.
-4. **Not read:** Didisheim et al. (NBER w33012, access refused), so not cited. Wang (1993) was
-   cited from its abstract only.
+4. **Not read:** Didisheim et al. (NBER w33012, access refused), so not cited. Wang (1993) and
+   Fleming, Kirby and Ostdiek (2001) were cited from their abstracts only.
 5. **The flat U.S. curve was not confirmed abroad** (entry 13). Outside the U.S. the last 1 to 5 years say
    little about future premia, but the returns of 5 to 20 years ago do. We do not know why.
 6. **Not tested:** predictions 2 to 4 in Appendix C.6. All Sharpe ratios in entry 8 are before costs.
@@ -329,3 +330,42 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
   short-term reversal, size and long-term reversal. Plan `prereg_changing_covariances.md`, self-test
   `changing_covariances_selftest.txt` (2.5 minutes), checksums `changing_covariances_frozen.sha256`. If the formula
   is true, the plan says "supported" in 91 to 96% of histories for S^2 of 1 or more. Files not downloaded.
+
+## 15. Result of the test of the formula with changing covariances (2026-12-14)
+
+- **Output:** `changing_covariances_test.txt`, one run with the frozen plan and code (checksums still match,
+  plan committed before the download as `dd49a1c`).
+- **Verdict by the rule in the plan: failed.** The average gap of the new formula is fine (-0.15, band -0.30 to
+  +0.30). But long windows do worse than it says: 40 years against 5 years is off by -0.24, the band is
+  -0.19 to +0.19 (p = 0.005).
+- **The old formula is clearly rejected on new data too:** gap +0.37, band -0.13 to +0.17 (p = 0.001).
+
+| Sharpe ratio, windows of 5, 10, 20, 40 years | Realized | New formula | Old formula |
+|---|---|---|---|
+| size and momentum | 1.07 1.25 1.22 1.14 | 0.88 1.15 1.28 1.24 | 0.35 0.53 0.70 0.84 |
+| size and short-term reversal | 0.99 1.19 1.13 0.89 | 1.19 1.39 1.45 1.52 | 0.49 0.73 0.93 1.08 |
+| size and long-term reversal | 0.38 0.53 0.49 0.61 | 0.52 0.61 0.68 0.73 | 0.11 0.17 0.25 0.32 |
+
+- **On its own (not decisive):** short-term reversal fails on both counts. Momentum and long-term reversal
+  would be called "supported".
+- **Dropped portfolios:** one of 25 for momentum and four of 25 for long-term reversal had a missing month.
+  So the check without the smallest fifth was not run, as coded in the plan.
+- **Exploratory, after the result was known** (`explore_changing_covariances_failure.py`,
+  `changing_covariances_failure_exploratory.txt`, half a minute). The plan had named weaker premia in recent
+  decades as a possible reason to fail.
+  - The squared Sharpe ratio of short-term reversal falls from 6.3 (1961-1990) to 0.7 (1991-2026), that of
+    momentum from 4.9 to 1.4. Changing risk alone would give falls to 2.6 and 2.2. Such large falls appear
+    in 1.2% and 1.3% of histories with constant premia. Size/value shows no fall.
+  - If each era has its own premia, the new formula would miss the average by -0.14 (observed -0.15)
+    and the length by -0.14 (observed -0.24, s.d. 0.09). So a break after 1990 explains the average gap
+    and roughly half of the length gap.
+- **Lesson about entry 11:** the curve by lag does not show this break. For short-term reversal it is flat from
+  year 2 to year 40 although the premium collapsed, because it averages over all months. "The curve is flat"
+  does not mean "the premium is still there". The flat line for size/value must be read with the same care,
+  although its squared Sharpe ratio did not fall after 1990.
+- **What stands after three frozen tests:** constant risk is wrong (rejected twice). Changing risk explains the
+  level of what learners earn, on known and on new data. Constant premia are wrong for portfolios
+  sorted by recent returns.
+- **In the paper since the same day:** Appendix C.7 has the new formula, Table C.4 with this test, and the
+  warning about flat lines. C.8 now says that a formula with changing risk *and* premia is missing. Open
+  question 7 in the main text has one sentence on it.

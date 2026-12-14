@@ -1,0 +1,22 @@
+   size and momentum: 24 of 25 portfolios have complete data from 193101 to 202610
+   size and short-term reversal: 25 of 25 portfolios have complete data from 193101 to 202610
+   size and long-term reversal: 21 of 25 portfolios have complete data from 193101 to 202610
+   25 size/value: 25 of 25 portfolios have complete data from 193101 to 202610
+   49 industries: 42 of 49 portfolios have complete data from 193101 to 202610
+   100 size/value: 76 of 100 portfolios have complete data from 193101 to 202610
+A. size and momentum: 2-12: +6.52 (constant premia 3.39) | 13-60: +4.27 (constant premia 3.45) | 61-120: +4.28 (constant premia 3.45) | 121-240: +4.10 (constant premia 3.76) | 241-480: +3.29 (constant premia 3.29)
+      falls by +0.98 from 13-60 to 241-480, p=0.048
+B.    S^2 by era: 1931-1960: 1.60 (constant premia 0.95) | 1961-1990: 4.90 (constant premia 3.43) | 1991-2026: 1.44 (constant premia 2.18) | falls after 1990 by +3.46, p=0.013
+A. size and short-term reversal: 2-12: +6.70 (constant premia 4.71) | 13-60: +4.23 (constant premia 4.75) | 61-120: +4.37 (constant premia 4.75) | 121-240: +4.23 (constant premia 5.19) | 241-480: +4.31 (constant premia 4.86)
+      falls by -0.08 from 13-60 to 241-480, p=0.488
+B.    S^2 by era: 1931-1960: 4.25 (constant premia 0.97) | 1961-1990: 6.30 (constant premia 5.73) | 1991-2026: 0.69 (constant premia 2.63) | falls after 1990 by +5.61, p=0.012
+A. size and long-term reversal: 2-12: +3.34 (constant premia 1.10) | 13-60: +0.58 (constant premia 1.06) | 61-120: +0.98 (constant premia 1.09) | 121-240: +0.97 (constant premia 1.18) | 241-480: +1.00 (constant premia 1.09)
+      falls by -0.42 from 13-60 to 241-480, p=0.874
+B.    S^2 by era: 1931-1960: 0.45 (constant premia 0.17) | 1961-1990: 1.06 (constant premia 0.82) | 1991-2026: 0.64 (constant premia 0.83) | falls after 1990 by +0.41, p=0.213
+A. size and value (known): 2-12: +4.73 (constant premia 2.06) | 13-60: +2.15 (constant premia 2.06) | 61-120: +2.44 (constant premia 2.07) | 121-240: +2.32 (constant premia 2.25) | 241-480: +2.28 (constant premia 2.29)
+      falls by -0.13 from 13-60 to 241-480, p=0.416
+B.    S^2 by era: 1931-1960: 0.42 (constant premia 0.52) | 1961-1990: 0.68 (constant premia 1.76) | 1991-2026: 2.11 (constant premia 1.50) | falls after 1990 by -1.43, p=0.990
+C. three sets together: average gap -0.15, with premia by era -0.14 (s.d. 0.13) | longest minus shortest -0.24, with premia by era -0.14 (0.09)
+C. size and momentum: average gap +0.03, with premia by era -0.01 (s.d. 0.19) | longest minus shortest -0.30, with premia by era -0.13 (0.13)
+C. size and short-term reversal: average gap -0.34, with premia by era -0.39 (s.d. 0.15) | longest minus shortest -0.43, with premia by era -0.21 (0.14)
+C. size and long-term reversal: average gap -0.13, with premia by era -0.02 (s.d. 0.18) | longest minus shortest +0.02, with premia by era -0.07 (0.15)

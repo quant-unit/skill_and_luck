@@ -28,11 +28,19 @@ returns in U.S. dollars from July 1990:
 | `Japan_25_Portfolios_ME_BE-ME` | The same, Japan | `f5522e5c0558641bcf109c33c7103dbd6d4a516ee032998662e92796b2920eed` |
 | `Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME` | The same, Asia Pacific without Japan | `b75a8cd255f27ae756cb403fe2c3336bbfb0f26de2011f20e276cd05807b83a1` |
 
+Downloaded on 2026-12-14, after the plan of the third test was frozen, built from the 202610 CRSP database:
+
+| File | Content | SHA-256 of the zip |
+|---|---|---|
+| `25_Portfolios_ME_Prior_12_2` | 25 portfolios by size and momentum | `2269de816422641ed16194cf04ed8d4eca428ef46f883f72ef09378042ea900e` |
+| `25_Portfolios_ME_Prior_1_0` | 25 portfolios by size and short-term reversal | `40cb5ae6ed7e7532a6dd076683dc2712c6bb7ce2cc55e969b46ec0b18d48fa90` |
+| `25_Portfolios_ME_Prior_60_13` | 25 portfolios by size and long-term reversal | `d2fed537c39c710bfe2ccff5fea513972ca7b286518ea0f848cc2fe0474ac83c` |
+
 The library revises its history from time to time, so a later download can differ slightly.
 
 The learning-cost test uses the first four files of the first table. Appendix B uses all of the first
-table except the 25 and 100 size portfolios. The three regional files serve one test only
-(`LOG.md`, entry 13). The numbers printed in
+table except the 25 and 100 size portfolios. The three regional files and the three
+files sorted by past returns each serve one test (`LOG.md`, entries 13 and 15). The numbers printed in
 Appendix B come from an earlier download that was not kept. It had the same content: every row
 without costs that still had code came out identical.
 
@@ -56,6 +64,8 @@ without costs that still had code came out identical.
 | `premium_lifespan_regions_exploratory.txt` | Why the curve rises outside the U.S., explored afterwards |
 | `learning_cost_frozen.sha256` | Checksums of the test plan and the code, taken before the download |
 | `changing_covariances.txt` | Formula with changing covariances: invented data and known returns, exploratory |
-| `changing_covariances_selftest.txt` | Self-test of the planned test of that formula |
+| `changing_covariances_selftest.txt` | Self-test of the test of that formula |
+| `changing_covariances_test.txt` | Output of `code/gop/test_changing_covariances.py`, run once on the three files above |
+| `changing_covariances_failure_exploratory.txt` | Why long windows did worse than the formula says, explored afterwards |
 | `changing_covariances_frozen.sha256` | Checksums of that test's plan and code, taken before the download |
 | `premium_lifespan_frozen.sha256` | Checksums of the life-span test's plan and code, taken before the download |

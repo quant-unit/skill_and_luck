@@ -1,8 +1,9 @@
 % ==============================================================================
 % APPENDIX C: UNBEATABLE IS NOT OPTIMAL
 % Input by main.tex; continues Appendix B. All numbers are reproduced by
-% code/gop/check_gop_unbeatable.py, except the test of the first prediction:
-% code/gop/test_learning_cost.py and explore_learning_cost.py.
+% code/gop/check_gop_unbeatable.py, except Section C.7: code/gop/test_learning_cost.py,
+% explore_learning_cost.py, premium_lifespan.py, test_premium_lifespan.py, changing_covariances.py,
+% test_changing_covariances.py, explore_changing_covariances_failure.py. See code/gop/LOG.md.
 % ==============================================================================
 \clearpage
 \section{Unbeatable Is Not Optimal}\label{app:unbeatable}
@@ -405,7 +406,53 @@ is the squared Sharpe ratio that is still alive after $L$ months. Permanent prem
 
 We found the flat line while exploring, so we tested it on new data. The plan was again fixed before the download, and \emph{the prediction failed}. For the 25 portfolios by size and value in Europe, Japan, and Asia Pacific without Japan (July~1990 to October~2026), $\gamma$ averages 0.5 in months 13 to 60. Markets without premia reach this value in 6.3\% of simulations, above our limit of 5\%. With premia that are permanent and as large as in the U.S., the test would fail in this way only 4\% of the time; with premia half as large, 46\%. The curve also has a shape that we did not foresee. It rises to 2.1 in months 121 to 240, which neither fading nor permanent premia explain well, and we have no tested explanation. That premia by size and value do not fade is therefore an exploratory finding for the U.S.\ only.
 
-\paragraph{What it means.} First, \eqref{eq:un_test} is not a ceiling for real investors. It holds in a market that stands still, and this one does not. Second, the agreement with \citet{DaNagelXiu2024} in \Cref{sec:un_check} is weaker evidence than it seems, because the same formula fails here. Third, the test does not decide the main claim of this appendix. Hidden growth follows from premia that drift, not from constant ones. The flat line does not contradict it, because competition erases the trace of hidden premia in returns (\Cref{prop:un_crowd}). But the size of hidden growth in \Cref{tab:un_hidden} assumes constant volatility, independent sources and a half-life of 2 to 20 years. The premia by size and value that we can see in the U.S.\ do not support such a half-life, and slower premia hide less. These tests are a reason to treat the numbers as illustrations.
+\paragraph{When risk changes.} Now let covariances change while premia $\mu$ stay constant. Let $G_t$ be the unbiased estimate of the inverse covariance matrix from the $M = 12T$ months before month $t$, and $\Sigma_t$ the true covariance matrix of month $t$. Given the path of covariances, the investor with weights $G_t\hat\mu$ earns $\mu^{\top}G_t\mu$ on average. The risk of that position is $\mu^{\top}G_t\Sigma_tG_t\mu$, and the noise in $\hat\mu$ adds about $N/M$ per unit of relative risk. Up to terms of order $S^2/M$,
+\begin{equation}\label{eq:un_risk}
+  F \;=\; \frac{\sqrt{12}\;a}{\sqrt{\,b + \dfrac{vN}{M\,E(N,M)}\,}}, \qquad
+  a = \overline{\mu^{\top}G_t\mu}, \quad
+  b = \overline{\mu^{\top}G_t\Sigma_tG_t\mu}, \quad
+  v = \tfrac{1}{N}\,\overline{\operatorname{tr}(G_t\Sigma_t)},
+\end{equation}
+where bars denote averages over the judged months. With constant covariances this is \eqref{eq:un_test}. If they change, $a$ rises, because months of low risk count more, and $v$ exceeds one, because the window is out of date. We estimate $\mu$ from all months and correct for its noise. Nothing is fitted to the investor's returns, but \eqref{eq:un_risk} uses the actual path of risk. It explains the past and does not forecast. In simulated markets it is accurate to within 0.05, where \eqref{eq:un_test} misses by up to 0.40. That changing covariances are valuable is known as volatility timing \citep{FlemingKirbyOstdiek2001}. Here the value comes from correlations and relative risks. Adjusting only for the overall level of volatility adds almost nothing.
+
+For the 25 portfolios by size and value, the average gap shrinks from $+0.40$ to $+0.04$ (\Cref{tab:un_risk}). Since we knew these returns when we derived \eqref{eq:un_risk}, we fixed a third plan and tested the formula on three sets of U.S.\ portfolios that we had never used.
+
+\begin{table}[htbp]
+\centering
+\caption{Sharpe Ratios When Risk Changes. Realized values of the rolling-window investor, and predictions with changing covariances \eqref{eq:un_risk} and with constant ones \eqref{eq:un_test}, before trading costs. The first set was known when \eqref{eq:un_risk} was derived and is judged from July~1966. The other three are new, start in January~1931 and are judged from January~1971. $N$ counts the portfolios with complete data.}
+\label{tab:un_risk}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llccccr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Window $T$ (years)} & Average \\
+\cmidrule(lr){3-6}
+Portfolios & & 5 & 10 & 20 & 40 & gap \\
+\midrule
+Size and value (known), $N=25$ & realized & 0.68 & 0.91 & 0.90 & 0.95 & \\
+ & risk changes & 0.67 & 0.76 & 0.91 & 0.93 & $+0.04$ \\
+ & risk constant & 0.25 & 0.40 & 0.54 & 0.66 & $+0.40$ \\
+\midrule
+Size and momentum, $N=24$ & realized & 1.07 & 1.25 & 1.22 & 1.14 & \\
+ & risk changes & 0.88 & 1.15 & 1.28 & 1.24 & $+0.03$ \\
+ & risk constant & 0.35 & 0.53 & 0.70 & 0.84 & $+0.56$ \\
+Size and short-term reversal, $N=25$ & realized & 0.99 & 1.19 & 1.13 & 0.89 & \\
+ & risk changes & 1.19 & 1.39 & 1.45 & 1.52 & $-0.34$ \\
+ & risk constant & 0.49 & 0.73 & 0.93 & 1.08 & $+0.24$ \\
+Size and long-term reversal, $N=21$ & realized & 0.38 & 0.53 & 0.49 & 0.61 & \\
+ & risk changes & 0.52 & 0.61 & 0.68 & 0.73 & $-0.13$ \\
+ & risk constant & 0.11 & 0.17 & 0.25 & 0.32 & $+0.29$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{By the rule of the plan, \eqref{eq:un_risk} failed, but only in part.} The average gap over the three new sets is $-0.15$, inside its band of $[-0.30, 0.30]$. The gain from the longest over the shortest window is too small by 0.24, outside its band of $[-0.19, 0.19]$ ($p = 0.005$). Constant risk is rejected again, with an average gap of $+0.37$ and a band of $[-0.13, 0.17]$.
+
+Looking for the reason afterwards, we found that premia weakened. The squared Sharpe ratio of the portfolios by short-term reversal is 6.3 in 1961--1990 and 0.7 since 1991. Changing risk alone would lower it to 2.6. Momentum shows the same pattern, size and value do not. If each of the eras 1931--1960, 1961--1990 and 1991--2026 had its own premia, the average gap would be $-0.14$ and the shortfall of long windows 0.14. That explains the first gap and about half of the second.
+
+This also limits what the curve \eqref{eq:un_lifespan} can show. For short-term reversal it is flat from the second year to the fortieth, although the premium collapsed, because it averages over all months. \emph{A flat line does not prove that a premium is still there.}
+
+\paragraph{What it means.} First, \eqref{eq:un_test} is not a ceiling for real investors. It holds in a market that stands still, and this one does not. Changing risk explains how much learners earn on average, but constant premia seem wrong for portfolios sorted by recent returns. Second, the agreement with \citet{DaNagelXiu2024} in \Cref{sec:un_check} is weaker evidence than it seems, because the same formula fails here. Third, the tests do not decide the main claim of this appendix. Hidden growth follows from premia that drift, not from constant ones. The flat line does not contradict it, because competition erases the trace of hidden premia in returns (\Cref{prop:un_crowd}). But the size of hidden growth in \Cref{tab:un_hidden} assumes constant volatility, independent sources and a half-life of 2 to 20 years. The premia by size and value that we can see in the U.S.\ do not support such a half-life, and slower premia hide less. These tests are a reason to treat the numbers as illustrations.
 
 % ------------------------------------------------------------------------------
 \subsection{What Follows}\label{sec:un_answer}
@@ -419,4 +466,4 @@ We found the flat line while exploring, so we tested it on new data. The plan wa
   \item \textbf{Watch the price of outside information.} It decides whether the gap closes. The amount of capital that studies public data does not.
 \end{enumerate}
 
-\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Only \Cref{prop:un_invariance} is free of most of these assumptions, and it covers public information alone. Two questions remain open. The first is the equilibrium in which many investors buy imperfect information, trade on it, and thereby reveal part of it to the others. \Cref{prop:un_informed,prop:un_cost} treat the two halves of this problem separately. The second is empirical. The first prediction fails for one of three sets of portfolios (\Cref{sec:un_test}), and letting premia change does not repair it. What is missing is a version in which volatilities and correlations change. The other three predictions are untested.
+\noindent The results rest on strong simplifications. The sources are independent, normally distributed and alike, and investors know $S$, $\kappa$ and all covariances. There are no trading costs. Only \Cref{prop:un_invariance} is free of most of these assumptions, and it covers public information alone. Two questions remain open. The first is the equilibrium in which many investors buy imperfect information, trade on it, and thereby reveal part of it to the others. \Cref{prop:un_informed,prop:un_cost} treat the two halves of this problem separately. The second is empirical. The first prediction fails if risk is taken as constant. Letting risk change repairs the average level, on known and on new returns, but not the gain from long windows (\Cref{sec:un_test}). What is missing is a formula in which risk and premia change together. The other three predictions are untested.

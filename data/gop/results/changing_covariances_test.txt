@@ -1,0 +1,20 @@
+   size and momentum: 24 of 25 portfolios have complete data from 193101 to 202610
+   size and short-term reversal: 25 of 25 portfolios have complete data from 193101 to 202610
+   size and long-term reversal: 21 of 25 portfolios have complete data from 193101 to 202610
+   size and momentum: S^2=1.13 | realized +1.07 +1.25 +1.22 +1.14 | new +0.88 +1.15 +1.28 +1.24 | old +0.35 +0.53 +0.70 +0.84 | v +1.24 +1.19 +1.17 +1.13
+   size and short-term reversal: S^2=1.69 | realized +0.99 +1.19 +1.13 +0.89 | new +1.19 +1.39 +1.45 +1.52 | old +0.49 +0.73 +0.93 +1.08 | v +1.29 +1.24 +1.22 +1.20
+   size and long-term reversal: S^2=0.30 | realized +0.38 +0.53 +0.49 +0.61 | new +0.52 +0.61 +0.68 +0.73 | old +0.11 +0.17 +0.25 +0.32 | v +1.20 +1.15 +1.12 +1.06
+PRIMARY TEST
+   three sets together: FAILED
+      new formula: gap -0.15, band [-0.30, +0.30], p=0.303 | longest minus shortest -0.24, band [-0.19, +0.19], p=0.005
+      old formula: gap +0.37, band [-0.13, +0.17], p=0.001
+SECONDARY (not decisive)
+   size and momentum: SUPPORTED
+      new formula: gap +0.03, band [-0.43, +0.41], p=0.903 | longest minus shortest -0.30, band [-0.31, +0.30], p=0.030
+      old formula: gap +0.56, band [-0.20, +0.23], p=0.002
+   size and short-term reversal: FAILED
+      new formula: gap -0.34, band [-0.31, +0.34], p=0.020 | longest minus shortest -0.43, band [-0.28, +0.28], p=0.002
+      old formula: gap +0.24, band [-0.20, +0.23], p=0.042
+   size and long-term reversal: SUPPORTED
+      new formula: gap -0.13, band [-0.38, +0.42], p=0.462 | longest minus shortest +0.02, band [-0.31, +0.33], p=0.999
+      old formula: gap +0.29, band [-0.16, +0.22], p=0.012
