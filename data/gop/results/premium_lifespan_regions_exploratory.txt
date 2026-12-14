@@ -1,0 +1,21 @@
+   Europe: 25 of 25 portfolios have complete data from 199007 to 202610
+   Japan: 25 of 25 portfolios have complete data from 199007 to 202610
+   Asia Pacific without Japan: 25 of 25 portfolios have complete data from 199007 to 202610
+   25 size/value: 25 of 25 portfolios have complete data from 199007 to 202610
+   49 industries: 49 of 49 portfolios have complete data from 199007 to 202610
+   100 size/value: 95 of 100 portfolios have complete data from 199007 to 202610
+A. SAME MONTHS, DIFFERENT LAGS
+   Europe: 13-60: +0.51 | 61-120: +2.11 | 121-240: +1.60 | 13-60 judged 2000-2010: +1.87 | 13-60 judged from July 2010: -0.32 | 61-120 judged from July 2010: +1.99
+   Japan: 13-60: -0.36 | 61-120: +0.65 | 121-240: +1.07 | 13-60 judged 2000-2010: -0.68 | 13-60 judged from July 2010: -0.16 | 61-120 judged from July 2010: +0.68
+   Asia Pacific without Japan: 13-60: +1.39 | 61-120: +2.38 | 121-240: +3.67 | 13-60 judged 2000-2010: +3.29 | 13-60 judged from July 2010: +0.23 | 61-120 judged from July 2010: +3.01
+   U.S. (25 size/value, for comparison): 13-60: +2.50 | 61-120: +3.77 | 121-240: +2.33 | 13-60 judged 2000-2010: +3.83 | 13-60 judged from July 2010: +1.68 | 61-120 judged from July 2010: +2.45
+B. LUCK? three regions, share of 1000 histories without premia that reach the observed value
+   13-60: +0.52 (p=0.063) | 61-120: +1.72 (p=0.001) | 121-240: +2.11 (p=0.001) | 13-60 judged 2000-2010: +1.49 (p=0.007) | 13-60 judged from July 2010: -0.08 (p=0.571) | 61-120 judged from July 2010: +1.89 (p=0.001)
+C. COULD A FLAT LINE LOOK LIKE THIS? permanent premia of different size, share of histories
+   S^2=0.5: mean 0.60 and 0.70 | 13-60 as low as observed 0.447 | 121-240 as high 0.006 | rises as much as observed 0.001
+   S^2=1.0: mean 1.22 and 1.40 | 13-60 as low as observed 0.053 | 121-240 as high 0.076 | rises as much as observed 0.004
+   S^2=1.5: mean 1.79 and 2.10 | 13-60 as low as observed 0.004 | 121-240 as high 0.470 | rises as much as observed 0.012
+   S^2=2.0: mean 2.39 and 2.78 | 13-60 as low as observed 0.000 | 121-240 as high 0.840 | rises as much as observed 0.022
+   S^2=3.0: mean 3.57 and 4.17 | 13-60 as low as observed 0.000 | 121-240 as high 0.999 | rises as much as observed 0.051
+B. LUCK? without the smallest fifth, share of 1000 histories without premia that reach the observed value
+   13-60: -0.31 (p=0.834) | 61-120: +0.58 (p=0.016) | 121-240: +0.41 (p=0.077) | 13-60 judged 2000-2010: +0.55 (p=0.127) | 13-60 judged from July 2010: -0.83 (p=0.990) | 61-120 judged from July 2010: +0.74 (p=0.013)

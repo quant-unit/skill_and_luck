@@ -17,7 +17,9 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
    Propositions C.8 and C.9 treat the two halves separately.
 4. **Not read:** Didisheim et al. (NBER w33012, access refused), so not cited. Wang (1993) was
    cited from its abstract only.
-5. **Not tested:** predictions 2 to 4 in Appendix C.6. All Sharpe ratios in entry 8 are before costs.
+5. **The flat U.S. curve was not confirmed abroad** (entry 13). Outside the U.S. the last 1 to 5 years say
+   little about future premia, but the returns of 5 to 20 years ago do. We do not know why.
+6. **Not tested:** predictions 2 to 4 in Appendix C.6. All Sharpe ratios in entry 8 are before costs.
 
 ## 1. Appendix B, theory (2026-12-13)
 
@@ -259,3 +261,34 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
   53% of the time, so that is a secondary check.
 - **Status:** plan and code frozen before the download, checksums in `premium_lifespan_frozen.sha256`.
   The three files (about 100 KB each) are not downloaded.
+
+## 13. Result of the test on three other regions (2026-12-14)
+
+- **Output:** `premium_lifespan_test.txt`, one run with the frozen plan and code (checksums still match,
+  plan committed before the download as `002d6d5`).
+- **Verdict by the rule in the plan: not alive. The prediction failed.** At lags of 13-60 months the
+  surviving squared Sharpe ratio is 0.52. Luck alone reaches that in 6.3% of histories; the limit was 5%.
+- **The shape is not what anyone predicted:** 0.52 at 13-60 months, but 2.11 at 121-240 months. The plan
+  had no verdict for a curve that rises, because it assumed that premia can only stay or fade.
+- **By region:** Asia Pacific without Japan 1.4 and 3.7 (alone it would say "lasts"), Europe 0.5 and 1.6,
+  Japan -0.4 and 1.1 (both "not alive"). Without the smallest fifth of stocks -0.3 and 0.4: nothing found.
+- **How to read it:** With permanent premia as large as in the U.S., the test says "not alive" only 4% of
+  the time. With premia half as large, 46%. So premia of U.S. size are unlikely, smaller ones are not.
+- **Exploratory, after the result was known** (`explore_lifespan_regions.py`,
+  `premium_lifespan_regions_exploratory.txt`). These checks were chosen after seeing the numbers, so their
+  p-values are too optimistic:
+  - The late value is not luck: none of 1,000 histories without premia reaches 2.11. The same holds for
+    lags of 61-120 months (1.72).
+  - It is not only a matter of different months. Judged from July 2010 on, the last 1 to 5 years say nothing
+    (-0.1), while 5 to 10 years ago says 1.9.
+  - A flat line rarely looks like this. Permanent premia of any size we tried rise this much in
+    0.1 to 5% of histories.
+  - From 2000 to 2010 the recent past did help (1.5). After that it did not.
+- **A guess, not tested:** permanent premia plus swings over several years. If value does badly for some
+  years and then recovers, the recent past misleads and the distant past does not.
+- **Lesson for the next plan:** include a verdict for "none of our models fits".
+- **Consequence:** the claim "size and value premia do not fade" rests on U.S. data alone and was found by
+  exploring. It should not go into the paper as a result without this failure next to it.
+- **In the paper since the same day:** two paragraphs in Appendix C.7 (the U.S. curve and this failed test), a
+  remark there that the half-lives of Table C.1 get no support from the U.S. size and value premia, and
+  the last paragraph of C.8. Alti, Johnson and Titman are now cited (April 2025 version, partly read).

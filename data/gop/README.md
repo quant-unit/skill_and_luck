@@ -19,10 +19,20 @@ Downloaded on 2026-12-13, built from the 202610 CRSP database:
 | `F-F_Research_Data_5_Factors_2x3` | Five factors and the T-bill | `d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422` |
 | `10_Industry_Portfolios` | 10 industries | `33f09b685ca024356d8240c4e9c7be3d4c445687a275714b9b94d64aefbb1ad1` |
 
+Downloaded on 2026-12-14, after the test plan was frozen, built from the 202610 Bloomberg database,
+returns in U.S. dollars from July 1990:
+
+| File | Content | SHA-256 of the zip |
+|---|---|---|
+| `Europe_25_Portfolios_ME_BE-ME` | 25 portfolios by size and book-to-market, Europe | `539d6c426de49136f90842550e64b81b6b078b52cdd83a0a858a9d33515bec19` |
+| `Japan_25_Portfolios_ME_BE-ME` | The same, Japan | `f5522e5c0558641bcf109c33c7103dbd6d4a516ee032998662e92796b2920eed` |
+| `Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME` | The same, Asia Pacific without Japan | `b75a8cd255f27ae756cb403fe2c3336bbfb0f26de2011f20e276cd05807b83a1` |
+
 The library revises its history from time to time, so a later download can differ slightly.
 
-The learning-cost test uses the first four files. Appendix B uses all except the 25 and 100 size
-portfolios. The numbers printed in
+The learning-cost test uses the first four files of the first table. Appendix B uses all of the first
+table except the 25 and 100 size portfolios. The three regional files serve one test only
+(`LOG.md`, entry 13). The numbers printed in
 Appendix B come from an earlier download that was not kept. It had the same content: every row
 without costs that still had code came out identical.
 
@@ -41,6 +51,8 @@ without costs that still had code came out identical.
 | `premium_lifespan_feasibility.txt` | Can the life span of premia be measured? Simulated data |
 | `premium_lifespan.txt` | How long premia live: simulated data and U.S. portfolios, exploratory |
 | `premium_lifespan_design.txt` | Which design for a test on other regions has enough power |
-| `premium_lifespan_selftest.txt` | Self-test of the planned test on three other regions, simulated data |
+| `premium_lifespan_selftest.txt` | Self-test of the test on three other regions, simulated data |
+| `premium_lifespan_test.txt` | Output of `code/gop/test_premium_lifespan.py`, run once on the three regional files |
+| `premium_lifespan_regions_exploratory.txt` | Why the curve rises outside the U.S., explored afterwards |
 | `learning_cost_frozen.sha256` | Checksums of the test plan and the code, taken before the download |
 | `premium_lifespan_frozen.sha256` | Checksums of that plan and its code, taken before the download |
