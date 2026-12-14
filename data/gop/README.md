@@ -55,4 +55,7 @@ without costs that still had code came out identical.
 | `premium_lifespan_test.txt` | Output of `code/gop/test_premium_lifespan.py`, run once on the three regional files |
 | `premium_lifespan_regions_exploratory.txt` | Why the curve rises outside the U.S., explored afterwards |
 | `learning_cost_frozen.sha256` | Checksums of the test plan and the code, taken before the download |
-| `premium_lifespan_frozen.sha256` | Checksums of that plan and its code, taken before the download |
+| `changing_covariances.txt` | Formula with changing covariances: invented data and known returns, exploratory |
+| `changing_covariances_selftest.txt` | Self-test of the planned test of that formula |
+| `changing_covariances_frozen.sha256` | Checksums of that test's plan and code, taken before the download |
+| `premium_lifespan_frozen.sha256` | Checksums of the life-span test's plan and code, taken before the download |

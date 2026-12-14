@@ -9,8 +9,8 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 ## What is still open
 
 1. **The learning-cost formula fails on real data** (entry 8). A version with changing premia exists
-   (entry 11), but it does not forecast one half of the data from the other any better. Changing
-   covariances are handled only roughly.
+   (entry 11), but it does not forecast one half of the data from the other any better. A version with
+   changing covariances fits the known data (entry 14) and waits for a test on new data.
 2. **The levered industry row of Table B.2** does not reproduce its first printed numbers (entry 7).
    The cause is unknown because the original code is lost.
 3. **No equilibrium in which many investors buy imperfect signals and reveal them by trading.**
@@ -292,3 +292,40 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
 - **In the paper since the same day:** two paragraphs in Appendix C.7 (the U.S. curve and this failed test), a
   remark there that the half-lives of Table C.1 get no support from the U.S. size and value premia, and
   the last paragraph of C.8. Alti, Johnson and Titman are now cited (April 2025 version, partly read).
+
+## 14. A formula with changing covariances (2026-12-14)
+
+- **Question:** Entry 8 found that two thirds of the surplus come from recent covariances. Does the formula
+  hold if covariances change and premia stay constant?
+- **Repeat:** `python3 code/gop/changing_covariances.py --us` (about four minutes).
+- **Output:** `changing_covariances.txt`. Section A uses invented data, B to E real returns.
+- **The formula:** F = sqrt(12) a / sqrt(b + v N/(M E)). a is the squared Sharpe ratio that the window's
+  covariances promise, b the risk actually taken for it, v how far today's risk exceeds the window's.
+  Constant covariances give back the old formula. It needs no time order of premia and fits nothing
+  to the investor's returns, but it uses the real path of risk, which the old one does not.
+- **Invented data:** within 0.05 of the simulated Sharpe ratios. The old formula misses by up to 0.40.
+- **Known returns, EXPLORATORY** (Sharpe ratios for windows of 5, 10, 20, 40 years):
+
+| | 5 | 10 | 20 | 40 | average gap |
+|---|---|---|---|---|---|
+| 25 size/value, realized | 0.68 | 0.91 | 0.90 | 0.95 | |
+| new formula | 0.67 | 0.76 | 0.91 | 0.93 | +0.04 |
+| old formula | 0.25 | 0.40 | 0.54 | 0.66 | +0.40 |
+
+  - All seven sets lie inside the new formula's bands: 25 size/value with and without the smallest fifth,
+    49 industries, 100 size/value, Europe, Japan, Asia Pacific. The bands are wide (about +-0.3).
+  - Shuffled months: realized 0.28 to 0.63, new formula 0.29 to 0.63.
+  - **The test could have failed:** premia that drift with a half-life of 5 years would be rejected in 74 to
+    100% of histories, premia that rise and fall with risk in 47%.
+- **What drives it:** correlations and relative risks, not the overall level of volatility. Adjusting only
+  the level moves the 25 portfolios from 0.42-0.80 to 0.48-0.80. Letting everything change gives 0.68-0.95.
+- **What it does not do:** it does not forecast better. With premia from the other half of the months the
+  miss is 0.22 against 0.23 for the old formula (U.S.), and 0.40 against 0.46 (three regions). The noise in the
+  premia dominates both.
+- **Literature** (two searches): closed forms for learning investors assume constant covariances as far as we
+  found (Kan and Zhou and successors). That changing covariances have value is known as volatility timing
+  (Fleming, Kirby and Ostdiek 2001, abstract only).
+- **Next:** a frozen test on three U.S. sets this project has never used: size and momentum, size and
+  short-term reversal, size and long-term reversal. Plan `prereg_changing_covariances.md`, self-test
+  `changing_covariances_selftest.txt` (2.5 minutes), checksums `changing_covariances_frozen.sha256`. If the formula
+  is true, the plan says "supported" in 91 to 96% of histories for S^2 of 1 or more. Files not downloaded.

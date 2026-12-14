@@ -1,0 +1,29 @@
+SELF-TEST: risk from the known 25 size/value portfolios, premia invented. One set instead of three.
+   25 size/value: 25 of 25 portfolios have complete data from 193101 to 202610
+   49 industries: 42 of 49 portfolios have complete data from 193101 to 202610
+   100 size/value: 76 of 100 portfolios have complete data from 193101 to 202610
+   share of 400 histories with each verdict: FAILED | UNDECIDED | SUPPORTED
+   S^2=0.5: new formula's bands [-0.45, +0.41] and [-0.31, +0.31], old formula's band [-0.17, +0.21]
+      premia constant, risk changes: 4% | 24% | 72%
+      premia and risk constant: 6% | 88% | 6%
+      premia rise and fall with risk: 17% | 79% | 4%
+      premia drift, half-life 5 years: 35% | 35% | 30%
+      premia drift, half-life 20 years: 25% | 24% | 52%
+   S^2=1.0: new formula's bands [-0.44, +0.33] and [-0.28, +0.30], old formula's band [-0.18, +0.21]
+      premia constant, risk changes: 8% | 2% | 91%
+      premia and risk constant: 4% | 91% | 6%
+      premia rise and fall with risk: 34% | 52% | 14%
+      premia drift, half-life 5 years: 84% | 4% | 12%
+      premia drift, half-life 20 years: 64% | 3% | 33%
+   S^2=2.0: new formula's bands [-0.39, +0.34] and [-0.28, +0.31], old formula's band [-0.24, +0.19]
+      premia constant, risk changes: 4% | 0% | 96%
+      premia and risk constant: 5% | 89% | 6%
+      premia rise and fall with risk: 80% | 6% | 15%
+      premia drift, half-life 5 years: 100% | 0% | 0%
+      premia drift, half-life 20 years: 93% | 0% | 7%
+   S^2=4.0: new formula's bands [-0.39, +0.26] and [-0.20, +0.33], old formula's band [-0.33, +0.19]
+      premia constant, risk changes: 7% | 0% | 93%
+      premia and risk constant: 11% | 84% | 4%
+      premia rise and fall with risk: 99% | 0% | 1%
+      premia drift, half-life 5 years: 100% | 0% | 0%
+      premia drift, half-life 20 years: 97% | 0% | 3%
