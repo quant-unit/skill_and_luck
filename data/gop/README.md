@@ -68,5 +68,6 @@ without costs that still had code came out identical.
 | `changing_covariances_test.txt` | Output of `code/gop/test_changing_covariances.py`, run once on the three files above |
 | `changing_covariances_failure_exploratory.txt` | Why long windows did worse than the formula says, explored afterwards |
 | `ceiling_check.txt` | 95% ceilings on the Sharpe ratio with known covariances, and what drifting premia leave in a window mean (no data used) |
+| `discrete_updating.txt` | How often a test with hindsight finds hidden premia, by updating interval (no data used) |
 | `changing_covariances_frozen.sha256` | Checksums of that test's plan and code, taken before the download |
 | `premium_lifespan_frozen.sha256` | Checksums of the life-span test's plan and code, taken before the download |

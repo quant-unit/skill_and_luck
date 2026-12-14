@@ -16,10 +16,9 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
    The cause is unknown because the original code is lost.
 3. **No equilibrium in which many investors buy imperfect signals and reveal them by trading.**
    Propositions C.8 and C.9 treat the two halves separately.
-4. **Not read:** Didisheim et al. (NBER w33012, access refused), so not cited. Wang (1993) and
-   Fleming, Kirby and Ostdiek (2001) were cited from their abstracts only.
-   MacKinlay (1995) is cited only for what Chernov et al. (2026) say about it. The proofs of Chernov et al.
-   were not checked (entry 16).
+4. **Read only in part or from abstracts:** Fleming, Kirby and Ostdiek (2001) from the abstract. MacKinlay (1995)
+   only through Chernov et al. (2026). Proofs of Chernov et al. not checked (entry 16). What was read of the
+   other papers is in entry 17.
 5. **The flat U.S. curve was not confirmed abroad** (entry 13). Outside the U.S. the last 1 to 5 years say
    little about future premia, but the returns of 5 to 20 years ago do. We do not know why.
 6. **Not tested:** predictions 2 to 4 in Appendix C.6. All Sharpe ratios in entry 8 are before costs.
@@ -415,3 +414,52 @@ All runs: Python 3.11.4, NumPy 2.4.0, macOS. Random seeds are fixed in the scrip
   the three reasons, cites Chernov et al. and MacKinlay, and gives the simulated ceilings. Prop. C.3 no longer
   says that there is no bound from above, but that such a bound depends on the number of sources; C.4 and C.8
   follow. C.5 cites Chen et al. for volatility from learning.
+
+## 17. Six papers read against Appendix C (2026-12-14)
+
+- **Question:** Which of our claims in Appendix C are already in the literature?
+- **Files:** all in `literature/superintelligence/` (saved there by the user). Names: `0503013v2` Ankirchner et al.,
+  `rfs%2F5.3.387` Back, `2298057` Wang, `2605.09136v1` Breugem, `4388526` Didisheim et al. (version of
+  November 16, 2026), `Martin_market_efficiency...` Martin and Nagel.
+- **Read:** Ankirchner et al.: Sections 0-2, 5, 6 (not the convergence proofs in 3-4). Back: pages 387-390, 394-396, 402
+  (a scan). Wang: pages 249-270. Breugem: pages 1-10 and 19-29. Martin and Nagel: Sections 1-3.3 and 8.
+  Didisheim et al.: introduction, Section 3.7.3, Appendix A.6.4.
+
+| Our claim | Already there? |
+|---|---|
+| h over time equals the mutual information I(theta; X) (Prop. C.6, part 3) | **Yes**, for one asset: Ankirchner, Dereich and Imkeller (2006), Theorem 5.13 |
+| h does not depend on the price process (Prop. C.6) | **The core is there:** Theorem 5.11 and Remark 5.10. The extra log utility depends only on the two information sets |
+| Public trading leaves the public information set as it is, so h is the same in every such equilibrium | Not found. This is the economic step, and it is ours |
+| "An efficient market and an empty one print the same tape" (C.4) | **For order flow, yes:** Back (1992), p. 390 and Theorem 3. Insider and noise orders together look to market makers like noise alone |
+| Unbeatable is not optimal | **Close:** Martin and Nagel (2022), Props. 4 and 6. Nobody can predict returns in real time, although the truth would predict them. No growth, no size, constant coefficients |
+| Learning makes prices react more than one for one to cash-flow news (Prop. C.7) | **Yes:** Wang (1993), pp. 264-265. Recomputed: uninformed 7.45, informed 6.76 for his parameters without supply shocks |
+| h = sqrt(N kappa g) (Prop. C.4) | Not found |
+| Nobody buys information if the first unit costs more than about g (Prop. C.9) | Not found. Breugem (2026) has a positive value of a first signal, but no such threshold |
+
+- **A condition that our text does not state.** Martin and Nagel find that a test with hindsight exposes the premia almost
+  surely. Prop. C.5 says that no test can. Both are right: their investors update once per long period
+  (they suggest a decade), ours all the time. `check_discrete_updating.py`, output `discrete_updating.txt`:
+  - 500 sources, S^2 = 10, 50 years: hindsight finds the premia in 100% of histories if investors update every
+    10 years, 42% if every year, 21% if every quarter. Without premia 4%.
+  - Fourth row of Table C.1, 100 years, best possible test: 31% if every ten years, 13% every year, 7% every
+    month, 5% every day. A test with 80% power would need about 460, 2,400, 27,000 and 560,000 years.
+    Full simulation with 1,000 histories: 33% and 14% for the first two, 5.1% without premia.
+  - **Correction, same day:** the first version of the script gave 51% for ten years. It used the shift
+    P sqrt(N T d/2), which ignores that premia drift back between updates. The other three figures did not change.
+  - For short intervals d the shift of the test is about P sqrt(N T d/2). It grows with T. So "even with infinite
+    data" holds only for continuous updating. The test assumes that the noise variance is known exactly,
+    which favours it. Back (p. 390) makes the same remark about Kyle's model in discrete time.
+- **For the open equilibrium question:** Breugem shows, for a one-period bet with two outcomes, that prices reveal private
+  signals only in part if investors have log or other CRRA utility, even without noise traders. Marked by the
+  author as preliminary. Whether it holds in our market with normal returns is open: there, log investors
+  hold positions linear in their beliefs, which may bring full revelation back.
+- **Long windows, second source:** Didisheim et al., Figure IA.15 (read off by eye): out-of-sample Sharpe ratios of
+  1.7, 2.6, 2.9 and 3.35 for windows of 1, 5, 10 and 30 years. Their calibration with constant premia gives
+  1.6, 2.6, 3.0 and 3.7. Long windows do worse than constant premia say, the direction of our entry 15. Weak
+  evidence: the same U.S. stocks, and their line takes the best penalty while the data points have a fixed one.
+- **Correction to entry 16:** their window is 30 years, but with up to 360,000 factors, not 5,000. The match between our old
+  formula and their Sharpe ratio is a coincidence of the number we put in.
+- **Changed in the paper, same day:** the prior results are named in "Status of the results", at Props. C.5 to C.8 and at
+  Prop. B.1. We now claim two new results (C.4, C.9) and one new step (public trading leaves the public
+  information set as it is), no longer three new results. C.2 and C.4 state the condition on updating, with the
+  figures above.

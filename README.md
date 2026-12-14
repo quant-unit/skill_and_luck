@@ -34,6 +34,7 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/test_changing_covariances.py` | Test of that formula on three new U.S. sets (Appendix C.7, Table C.4), planned in `prereg_changing_covariances.md` | yes |
 | gop | `code/gop/explore_changing_covariances_failure.py` | Why that test failed, explored afterwards | yes |
 | gop | `code/gop/check_ceiling.py` | How tight a ceiling on the Sharpe ratio would be if covariances were known (simulation, Appendix C.2) | no |
+| gop | `code/gop/check_discrete_updating.py` | When hindsight can expose hidden premia: it depends on how often investors update (simulation) | no |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
 
