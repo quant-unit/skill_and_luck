@@ -1,0 +1,586 @@
+% ==============================================================================
+% APPENDIX A: SUPERINTELLIGENT STOCK PRICING
+% Input by main.tex. Every number is printed by
+% code/superintelligence/check_stock_pricing.py; output in
+% data/superintelligence/results/appendix_a.txt. See code/superintelligence/LOG.md.
+% ==============================================================================
+\clearpage
+\section{Superintelligent Stock Pricing}\label{app:stock}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\theequation}{A.\arabic{equation}}
+\def\theHequation{A.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\theproposition}{A.\arabic{proposition}}
+\def\theHproposition{A.\arabic{proposition}}
+\setcounter{proposition}{0}
+
+\Cref{sec:volatility} prices one claim held by identical investors. Better
+public inference moves return variance to the date of the news and leaves the
+full-horizon return unchanged. That claim pays once, and its discount rate is
+fixed. This appendix asks how a market run by superintelligent systems prices
+a stock that pays dividends forever. What moves its price? Which of its
+mispricings survive? How risky is it for a later buyer, and how does its
+price respond to demand? In brief:
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Discount-rate news is human news.} The expected return is
+    pinned by clearing at every date. Its revisions are news about future
+    risk, supply, hedging needs and risk tolerance. Every revision of beliefs
+    about dividends, including the correction of a shared error, is
+    cash-flow news (\Cref{sec:a_news}).
+  \item \emph{The cross-section is corrected quickly, the level slowly.}
+    Errors spread over many stocks are found within years. Errors shared as
+    a factor or by the market as a whole can last for centuries
+    (\Cref{sec:a_dictum}).
+  \item \emph{Only hedge premia survive as anomalies}, together with errors
+    shaped like factors (\Cref{sec:a_dictum}).
+  \item \emph{Foresight makes stocks safer for later buyers} and removes
+    insurance for those who are not yet trading (\Cref{sec:a_foresight}).
+  \item \emph{Demand for single stocks becomes elastic.} Demand for the
+    market stays as inelastic as clients' mandates (\Cref{sec:a_elastic}).
+  \item \emph{Shared errors are largest in long-duration stocks,} and
+    duration does not make them easier to detect (\Cref{sec:a_duration}).
+\end{enumerate}
+
+\paragraph{Status of the results.} The propositions combine standard
+ingredients with the conditional equilibrium of \Cref{prop:clearing}. Every
+number is printed by
+\texttt{code/\allowbreak superintelligence/\allowbreak check\_stock\_pricing.py},
+which also checks each identity numerically. Where we go beyond what is
+derived, we say so.
+
+\subsection{A price for every stock}\label{sec:a_setup}
+
+Extend the conditional equilibrium to a sequence of years
+\(t=0,1,2,\dots\). At each date, \eqref{eq:clearing} holds with that date's
+\(\Sigma_t\), \(m_t\), \(\bar h_t\) and \(\bar\tau_t\), and the cash rate \(r\)
+is constant. Stock \(k\) pays dividend \(D_{k,t}\) and has log return
+\(r_{k,t+1}=\log\{(P_{k,t+1}+D_{k,t+1})/P_{k,t}\}\). Write
+\(pd=\log(P/D)\) and \(\Delta d_{t+1}=\log(D_{t+1}/D_t)\). We use the
+approximation of \citet{CampbellShiller1988},
+\begin{equation}\label{eq:a_cs}
+  r_{k,t+1}\approx\kappa_k+\rho_k\,pd_{k,t+1}+\Delta d_{k,t+1}-pd_{k,t},
+  \qquad \rho_k=\frac{\Pi_k}{1+\Pi_k},
+\end{equation}
+where \(\Pi_k\) is the stock's average price-dividend ratio. In this appendix
+\(\rho\) denotes this coefficient. Two assumptions define a superintelligent
+market.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item[(S1)] \emph{One coherent model.} All managers forecast with the same
+    probability law \(\mathbb M\), whose conditional expectations
+    \(\E^{\mathbb M}_t\) obey the law of iterated expectations. Then
+    \(e_j=\bar e\) for every manager and \(F=0\).
+  \item[(S2)] \emph{No bubbles under the model.}
+    \(\rho_k^j\,\E^{\mathbb M}_t pd_{k,t+j}\to0\) as \(j\to\infty\).
+\end{itemize}
+
+The true law can differ from \(\mathbb M\). As in the body,
+\(\bar e_{k,t}=\E^{\mathbb M}_t r_{k,t+1}-\E_t r_{k,t+1}\) is the shared error
+in stock \(k\)'s expected return. Averaging the forecasts behind
+\eqref{eq:choice} and using \eqref{eq:clearing} gives the model's expected log
+return at every date,
+\begin{equation}\label{eq:a_pinned}
+  \E^{\mathbb M}_t r_{k,t+1}=r+\tilde c_{k,t},\qquad
+  \tilde c_{k,t}=c_{k,t}-\tfrac12(\Sigma_t)_{kk},\qquad
+  c_t=\frac{\Sigma_t(m_t-\bar h_t)}{\bar\tau_t}.
+\end{equation}
+We call \(c_t\) the clearing premium. It contains no belief. Equation
+\eqref{eq:b_consensus} states the same fact for a single date.
+
+\subsection{Discount-rate news is human news}\label{sec:a_news}
+
+A surprise in a stock's return is news about its cash flows minus news about
+its future returns \citep{Campbell1991}. In today's markets the second part
+can contain revisions of beliefs about returns. In a superintelligent market
+it cannot.
+
+\begin{proposition}[Discount-rate news is human news]\label{prop:a_news}
+Under (S1) and (S2), for every stock \(k\),
+\begin{equation}\label{eq:a_decomp}
+\begin{gathered}
+  r_{k,t+1}-\E^{\mathbb M}_t r_{k,t+1}=N^{\rm CF}_{k,t+1}-N^{\rm DR}_{k,t+1},\\
+  N^{\rm CF}_{k,t+1}=\big(\E^{\mathbb M}_{t+1}-\E^{\mathbb M}_t\big)
+    \sum_{j\ge0}\rho_k^j\,\Delta d_{k,t+1+j},\qquad
+  N^{\rm DR}_{k,t+1}=\big(\E^{\mathbb M}_{t+1}-\E^{\mathbb M}_t\big)
+    \sum_{j\ge1}\rho_k^j\,\tilde c_{k,t+j}.
+\end{gathered}
+\end{equation}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] Discount-rate news is a revision of expected future risk,
+    supply, hedging demand and risk tolerance. A revision of beliefs about
+    dividends enters only \(N^{\rm CF}\). Under the true law,
+    \(\E_t\big[N^{\rm CF}_{k,t+1}-N^{\rm DR}_{k,t+1}\big]=-\bar e_{k,t}\).
+  \item[(ii)] Hold \(\Sigma\) and \(m\) fixed, let
+    \(\bar h_t/\bar\tau_t=\sum_{l=1}^L b_{l,t}H_l\) for fixed portfolios
+    \(H_l\), and let the model's law of \((1/\bar\tau_t,b_{1,t},\dots,b_{L,t})\)
+    be linear with Gaussian innovations \(u_{t+1}\in\mathbb R^{L+1}\). Then
+    \(N^{\rm DR}_{t+1}=\mathcal A\,u_{t+1}\) for a constant \(n\times(L+1)\) matrix \(\mathcal A\),
+    so the discount-rate news of all \(n\) stocks has rank at most \(L+1\). If
+    all \(\rho_k\) are equal, the columns of \(\mathcal A\) lie in the span of
+    \(\Sigma m,\Sigma H_1,\dots,\Sigma H_L\), and a portfolio \(q\) with
+    \(q^\top\Sigma m=q^\top\Sigma H_l=0\) for all \(l\) has no discount-rate
+    news to first order.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Iterating \eqref{eq:a_cs} forward and using (S2) gives
+\(pd_{k,t}=\kappa_k/(1-\rho_k)+\sum_{j\ge0}\rho_k^j(\Delta d_{k,t+1+j}
+-r_{k,t+1+j})\) along every path. Apply \(\E^{\mathbb M}_t\) and
+\(\E^{\mathbb M}_{t+1}\) and substitute into \eqref{eq:a_cs}, as in
+\citet{Campbell1991}. For \(j\ge1\), the law of iterated expectations and
+\eqref{eq:a_pinned} give \(\E^{\mathbb M}_{t+1}r_{k,t+1+j}
+=\E^{\mathbb M}_{t+1}\E^{\mathbb M}_{t+j}r_{k,t+1+j}
+=r+\E^{\mathbb M}_{t+1}\tilde c_{k,t+j}\). The constant \(r\) cancels in the
+revision, which proves \eqref{eq:a_decomp}. In (i), \(\tilde c\) depends on
+\(\Sigma,m,\bar h,\bar\tau\) only. The expectation under the true law
+restates the definition of \(\bar e_{k,t}\). In (ii),
+\(c_t=\Sigma m/\bar\tau_t-\sum_l\Sigma H_l\,b_{l,t}\) is linear in the
+state. With state dynamics \(X_{t+1}=\Phi X_t+Ku_{t+1}\), the revision of
+\(X_{t+j}\) is \(\Phi^{j-1}Ku_{t+1}\), so each \(N^{\rm DR}_k\) is a fixed
+linear function of \(u_{t+1}\). With equal \(\rho_k\), \(N^{\rm DR}_{t+1}\) is
+\(\Sigma m\) times the revision of \(\sum_j\rho^j/\bar\tau_{t+j}\) minus
+\(\Sigma H_l\) times the revisions of \(\sum_j\rho^jb_{l,t+j}\).
+\end{proof}
+
+Is a stock's price then moved by news alone? For its own component, yes. If
+the stock's hedging role does not change, its discount-rate news is common
+to all stocks. A portfolio that is uncorrelated with the market and with
+every hedge portfolio earns nothing but cash-flow news. For the market as a
+whole, no. Its discount rate moves whenever clients' risk tolerance or
+hedging needs move, and no intelligence can forecast that away.
+
+The data already lean in this direction. \citet{Vuolteenaho2002} finds that
+firm-level returns are mainly driven by cash-flow news. For a typical stock
+the variance of cash-flow news is more than twice that of expected-return
+news, and expected-return news is highly correlated across firms. For the
+aggregate market, \citet{Cochrane2011} concludes that all variation in
+price-dividend ratios corresponds to discount-rate variation.
+\Cref{prop:a_news} predicts what superintelligence would keep. Firm-specific
+discount-rate news would vanish. Aggregate discount-rate news would remain,
+with as many factors as clients have independent sources of change in risk
+tolerance and hedging needs.
+
+The proposition also separates two readings of the excess volatility of
+\citet{Shiller1981}. If discount rates vary because risk prices vary, the
+variation survives superintelligence as human news. If they vary because
+beliefs about returns vary, it does not. Survey evidence points to beliefs.
+\citet{GreenwoodShleifer2014} find that investors' expectations of returns are
+strongly negatively correlated with model-based expected returns. In a
+superintelligent market the survey would report the clearing premium
+\eqref{eq:a_pinned}. The change in market volatility as systems take over
+would then indicate how much of today's discount-rate variation is belief.
+
+A shared error leaves a trace of its own. When the common model corrects a
+belief about dividends, every stock it misjudged moves at once. This
+\emph{model news} is cash-flow news without news about the world. The script
+checks \eqref{eq:a_decomp} in a six-stock economy with persistent human states
+and a persistent shared error. Discount-rate news has rank two there, one
+dimension for risk tolerance and one for the hedge. Cash-flow news has rank
+six, and the mean return surprise equals \(-\bar e\) in Monte Carlo draws.
+
+\subsection{Micro-efficient, macro-inefficient}\label{sec:a_dictum}
+
+Samuelson held that the stock market is micro efficient but macro
+inefficient \citep{JungShiller2005}. The selection clock of
+\Cref{prop:b_clock} supplies a mechanism. A shared error \(e\) is corrected,
+by wealth or by statistics, at a rate set by \(\kappa^2=\dual{e}^2\), the
+squared Sharpe ratio of the portfolio that bets against it. Where the error
+sits determines \(\kappa\).
+
+\begin{proposition}[Where shared errors hide]\label{prop:a_dictum}
+Let \(\Sigma=B\Omega B^\top+\Psi\), with a loading matrix \(B\) of full
+column rank, \(\Omega\succ0\) and \(\Psi=\mathrm{diag}(\psi_1,\dots,\psi_n)\succ0\).
+Write \(e=B\lambda+\alpha\) with
+\(\lambda=(B^\top\Psi^{-1}B)^{-1}B^\top\Psi^{-1}e\). Then
+\begin{equation}\label{eq:a_kappa}
+  \kappa^2=\sum_{k=1}^n\frac{\alpha_k^2}{\psi_k}
+   +\lambda^\top\big(\Omega+(B^\top\Psi^{-1}B)^{-1}\big)^{-1}\lambda ,
+\end{equation}
+and the second term is at most \(\lambda^\top\Omega^{-1}\lambda\).
+\end{proposition}
+\begin{proof}
+By construction \(B^\top\Psi^{-1}\alpha=0\). The Woodbury identity gives
+\(\Sigma^{-1}=\Psi^{-1}-\Psi^{-1}B(\Omega^{-1}+G)^{-1}B^\top\Psi^{-1}\) with
+\(G=B^\top\Psi^{-1}B\). Hence \(\alpha^\top\Sigma^{-1}\alpha=
+\alpha^\top\Psi^{-1}\alpha\), the cross term vanishes, and
+\(B^\top\Sigma^{-1}B=G-G(\Omega^{-1}+G)^{-1}G=(G^{-1}+\Omega)^{-1}\preceq
+\Omega^{-1}\).
+\end{proof}
+
+The first term adds up over stocks. The second is bounded by the squared
+Sharpe ratio of the mispriced factors, however many stocks there are. This
+is the arbitrage pricing theory of \citet{Ross1976} and
+\citet{ChamberlainRothschild1983} read as a clock. \Cref{tab:a_where} shows
+the effect for an error of one percentage point.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Where a shared error of one percentage point survives.} The
+error is one point in the expected return of each asset named.
+Stocks have 30\% residual volatility, and errors in different stocks are
+independent. Odds double: \(2\log2/\kappa^2\), the time in which the informed
+mandate of \Cref{prop:b_clock} doubles its wealth odds. Detection: \(4/\kappa^2\),
+the horizon at which the expected \(z\)-statistic reaches two, as in
+\Cref{tab:b_clock}.}
+\label{tab:a_where}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Error in} & \(\kappa\) & \textbf{Odds double (years)} &
+\textbf{Detection (years)}\\
+\midrule
+One stock, residual & 0.033 & 1{,}248 & 3{,}600\\
+Market premium, 15\% volatility (case C) & 0.067 & 312 & 900\\
+Long-short factor, 10\% volatility & 0.100 & 139 & 400\\
+100 stocks, residual & 0.333 & 12.5 & 36\\
+500 stocks, residual & 0.745 & 2.5 & 7.2\\
+3{,}000 stocks, residual & 1.826 & 0.4 & 1.2\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Alone, an error in one stock is harder to detect than case C's error on the
+market: 3{,}600 years against 900. Spread over 500 stocks, the same errors
+are detected within about seven years, and the odds of a mandate that avoids
+them double every 2.5 years. Turned around, an error stays hidden for
+\(T\) years only if \(\kappa^2T<4\). With 500 stocks and 50 years, the
+root mean squared residual error per stock may be at most 0.38 percentage
+points, while an error in the market premium may reach 4.24 points. The ratio is
+\(\sqrt n\) times the market's volatility over a stock's residual volatility,
+here 11.2.
+
+The errors of a single model need not be independent across stocks. A
+learner who estimates how characteristics predict cash flows, as in
+\citet{MartinNagel2022}, makes errors that are linear combinations of the
+characteristics. Such errors behave like factors in \eqref{eq:a_kappa}.
+Superintelligent mispricing, if it survives, has few dimensions.
+
+Which anomalies remain? Let \(\beta_k=(\Sigma m)_k/v_M\), \(H=\bar h^\top R\)
+the return on the aggregate hedge portfolio, and \(H^\perp=H-bR_M\) its residual
+on the market, \(b=\mathrm{Cov}(H,R_M)/v_M\).
+
+\begin{proposition}[Which anomalies survive]\label{prop:a_anomaly}
+In the equilibrium of \Cref{prop:clearing}, the CAPM alpha of stock \(k\) is
+\begin{equation}\label{eq:a_alpha}
+  \alpha_k=\mu_k-\beta_k\,m^\top\mu
+   =-\frac{\mathrm{Cov}(R_k,H^\perp)}{\bar\tau}
+    -\big(\bar e_k-\beta_k\,m^\top\bar e\big),
+\end{equation}
+with covariances per unit of time.
+\end{proposition}
+\begin{proof}
+Substitute \eqref{eq:clearing}. Then \(\mu_k-\beta_k m^\top\mu=
+-\big[(\Sigma\bar h)_k-\beta_k m^\top\Sigma\bar h\big]/\bar\tau
+-(\bar e_k-\beta_km^\top\bar e)\), and the bracket equals
+\(\mathrm{Cov}(R_k,H)-\beta_k\mathrm{Cov}(R_M,H)=\mathrm{Cov}(R_k,H^\perp)\).
+\end{proof}
+
+The first term is a hedge premium. It is not an error. Every forecast already
+contains it, and the clients who hold the stock as a hedge accept the lower
+return. No system will trade it away. The second term is the shared error,
+which decays at the rate of \eqref{eq:a_kappa}: quickly where residual,
+slowly where shaped like a factor. In the long run the anomalies of a
+superintelligent market are hedge loadings and factor-shaped errors. In
+the AI-capital example of \Cref{sec:b_supply}, both stocks have a beta of one.
+AI capital has an alpha of \(-30\) basis points and the rest \(+30\), and no
+system removes either. \citet{McLeanPontiff2016} find that returns on 97
+published predictors fall by 26\% out of sample and by 58\% after
+publication. Publication tells investors about a mispricing. A
+superintelligent market learns of all of them at once. It cannot remove the
+first term of \eqref{eq:a_alpha}.
+
+\subsection{Foresight: safer stocks, lost insurance}\label{sec:a_foresight}
+
+A superintelligent system may learn more than expected returns. Some shocks
+to dividends may become predictable years ahead. The two-date example of
+\Cref{sec:volatility} shows that earlier news moves variance to the news
+date. For a stock that pays forever, earlier news also lowers the variance
+of every later return.
+
+\begin{proposition}[Foresight]\label{prop:a_foresight}
+Let \(D_{t+1}=D_te^{g+\varepsilon_{t+1}}\) with \(\varepsilon_t\) i.i.d.\
+\(N(0,s^2)\). Let the required gross return be \(R>G=e^{g+s^2/2}\), and write
+\(\Pi=G/(R-G)\) for the price-dividend ratio without foresight. At each date
+the market knows the next \(h\ge0\) shocks. Then:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] \(P_t=\sum_{j=1}^h D_{t+j}R^{-j}+R^{-h}D_{t+h}\Pi\). A claim
+    on any of the next \(h\) dividends is riskless.
+  \item[(ii)] The return \(R_{t+1}=(P_{t+1}+D_{t+1})/P_t\) has
+    \(\E_tR_{t+1}=R\) and
+    \begin{equation}\label{eq:a_var}
+      \mathrm{Var}_t(R_{t+1})=\big(e^{s^2}-1\big)
+      \left(\frac{R^{1-h}G\,D_{t+h}}{(R-G)P_t}\right)^{\!2}.
+    \end{equation}
+  \item[(iii)] If the known dividends lie on their expected path,
+    \(D_{t+j}=D_tG^j\), then \(P_t=\Pi D_t\), as without foresight, and
+    \(\mathrm{Var}_t(R_{t+1})=\rho^{2h}R^2(e^{s^2}-1)\), \(\rho^{2h}\) times
+    the variance without foresight, where \(\rho=G/R=\Pi/(1+\Pi)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+After date \(t+h\), expected dividends grow at \(G\), so the value at \(t+h\)
+of the dividends after \(t+h\) is \(D_{t+h}\Pi\). This gives (i). At \(t+1\),
+the only new term is \(D_{t+1+h}=D_{t+h}e^{g+\varepsilon_{t+1+h}}\), which enters
+\(P_{t+1}\) with weight \(R^{-h}(1+\Pi)=R^{1-h}/(R-G)\). Its variance is
+\(D_{t+h}^2G^2(e^{s^2}-1)\), which gives \eqref{eq:a_var}. The mean follows from
+discounting at \(R\). On the expected path, \(\sum_{j=1}^h\rho^j=
+\rho(1-\rho^h)/(1-\rho)\) and \(\rho/(1-\rho)=\Pi\) give \(P_t=\Pi D_t\), and
+substitution gives (iii).
+\end{proof}
+
+Return volatility thus falls by the factor \(\rho^h\approx e^{-h/\Pi}\). News
+about dividends \(h\) years away moves only the part of the price that those
+dividends represent, a fraction \(\rho^h\). Short-duration stocks lose the
+most risk. Five years of foresight cut volatility by 38\% at a
+price-dividend ratio of 10, by 18\% at 25 and by 9\% at 50
+(\Cref{tab:a_foresight}). The risk does not vanish. It arrives when the
+foresight is acquired, and whoever holds the stock then bears it.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Foresight and stock risk.} Panel A: the factor \(\rho^h\) by
+which \(h\) years of foresight reduce return volatility on the expected path,
+for three price-dividend ratios \(\Pi\). Panel B: the market in the
+conditional equilibrium with cash rate 2\% and risk tolerance 0.75 held
+fixed, calibrated to a 3\% premium, 15\% volatility and \(\Pi=25\) without
+foresight. The premium solves \(\mu=\mathrm{Var}_t(R_{t+1})/\bar\tau\) with
+the variance of \Cref{prop:a_foresight}(iii).}
+\label{tab:a_foresight}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{A. Volatility factor} \(\rho^h\)}\\
+\midrule
+\(\Pi\) & \(h=1\) & \(h=5\) & \(h=10\) & & & \\
+10 & 0.909 & 0.621 & 0.386 & & & \\
+25 & 0.962 & 0.822 & 0.676 & & & \\
+50 & 0.980 & 0.906 & 0.820 & & & \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{B. Market at a fixed cash rate and risk tolerance}}\\
+\midrule
+Foresight \(h\) (years) & 0 & 1 & 5 & 10 & 20 & \(\infty\)\\
+Premium & 3.00\% & 2.77\% & 2.16\% & 1.71\% & 1.20\% & 0\\
+Volatility & 15.00\% & 14.42\% & 12.73\% & 11.33\% & 9.50\% & 0\\
+Price-dividend ratio & 25.0 & 26.5 & 31.6 & 36.7 & 45.0 & 97.2\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the conditional equilibrium, lower risk means a lower premium and a higher
+price. With the cash rate and risk tolerance fixed, five years of foresight
+lower the premium from 3.00\% to 2.16\% and raise the price-dividend ratio
+from 25 to 31.6 (\Cref{tab:a_foresight}, Panel B). This valuation effect is
+conditional on the cash rate. Suppose instead that utility is time-separable
+and aggregate consumption is known one year ahead. Then the one-period pricing
+kernel \(M_{t+1}\) is known at \(t\), and \(\E_t[M_{t+1}R_{t+1}]=1\) gives
+\(\E_tR_{t+1}=1/M_{t+1}\), the cash return, for every asset. All one-year risk
+premia vanish. Compensation for risk then appears only in returns measured
+against long-dated claims, as in \eqref{eq:early}.
+
+Part (i) yields a direct test. \citet{vanBinsbergenBrandtKoijen2012} find that
+short-term dividend strips have higher expected returns, Sharpe ratios and
+volatilities than the index. Under foresight \(h\), strips shorter than
+\(h\) years become bonds, and the term structure of equity premia starts at
+zero.
+
+Foresight also has a cost. Information that is public before trading cannot
+be insured against.
+
+\begin{proposition}[Foresight removes insurance]\label{prop:a_insurance}
+In the setting of \Cref{prop:b_new}, let the shock \(\eta\) of a period become
+public before the clients exposed to it can trade. Measured before the shock
+is revealed, these clients lose exactly the gain of \Cref{prop:b_new},
+\(\tfrac{v^2}{2}\big(\sum_i s_ih_{i,\eta}^2/\tau_i-\bar h_\eta^2/\bar\tau\big)\)
+per period.
+\end{proposition}
+\begin{proof}
+Once \(\eta\) is known, the contract pays a known amount and shares no risk.
+Each client bears its exposure \(vh_{i,\eta}\) to the realized shock
+unhedged. Before the shock is revealed, this costs
+\(v^2h_{i,\eta}^2/(2\tau_i)\) in the units of \eqref{eq:client}, the
+position before the contract exists. The gain of \Cref{prop:b_new} is measured
+against that position.
+\end{proof}
+
+\citet[p.~568]{Hirshleifer1971} showed that information released before
+trading adds a distributive risk to the underlying risk. In his pure-exchange
+economy, risk-averse individuals would even pay to keep it secret. Foresight
+by superintelligent systems releases such information continuously. In the
+wage example of \Cref{sec:b_complete}, the two clients each lose 18 basis
+points a year for every year whose wage shock is revealed before they
+can trade. Who is exposed before being able to trade? Those not yet born or
+not yet employed. Risks cannot be shared with generations not yet born
+\citep{BallMankiw2007}. The further superintelligence sees, the more risks
+resolve before the exposed are present. Insurance that markets once provided
+then becomes a question for fiscal policy.
+
+\subsection{Elastic stocks, inelastic market}\label{sec:a_elastic}
+
+In \eqref{eq:choice}, demand splits into an inelastic part, the hedge
+\(\hh_i\), and an elastic part, \(\tau_i\Sigma^{-1}(\mu+e_j)\). A mandate that
+fixes a client's equity share acts through \(h_i\). Prices respond to shifts
+in the inelastic part. Map the expected return into a price with the Gordon
+formula, so that stock \(k\)'s log price has semi-elasticity \(-\Pi_k\) with
+respect to its expected return.
+
+\begin{proposition}[Price multipliers]\label{prop:a_impact}
+Hold expected dividends and capitalization weights fixed. A shift
+\(\Delta\bar h\) in aggregate hedging demand changes expected returns by
+\(-\Sigma\Delta\bar h/\bar\tau\) and log prices by
+\begin{equation}\label{eq:a_impact}
+  \Delta p_k=\Pi_k\,\frac{(\Sigma\Delta\bar h)_k}{\bar\tau}.
+\end{equation}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] If \(\Delta\bar h=x\,m\) and every \(\Pi_k=\Pi\), the market's log
+    price rises by \(\mathcal Mx\), where
+    \(\mathcal M=\Pi v_M/\bar\tau=\Pi\bar f_M/(1-\beta_H)\),
+    \(\bar f_M=m^\top(\mu+\bar e)\) is the consensus market premium and
+    \(\beta_H=m^\top\Sigma\bar h/v_M\).
+  \item[(ii)] If inelastic demand for stock \(k\) rises by a fraction \(x_k\)
+    of its shares, its log price rises by \(\mathcal M_kx_k\), where
+    \(\mathcal M_k=\Pi_k\Sigma_{kk}m_k/\bar\tau\). With \(\mathcal M\) from (i),
+    \(\mathcal M_k/\mathcal M=m_k(\Pi_k/\Pi)(\Sigma_{kk}/v_M)\), which does not
+    depend on preferences.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:clearing}, \(\Delta\mu=-\Sigma\Delta\bar h/\bar\tau\), and
+\(\Delta p_k=-\Pi_k\Delta\mu_k\). In (i), \(\sum_k m_k\Pi\beta_kv_Mx/\bar\tau
+=\Pi v_Mx/\bar\tau\) because \(\sum_km_k\beta_k=1\), and
+\(m^\top(\mu+\bar e)=v_M(1-\beta_H)/\bar\tau\) by \eqref{eq:clearing}. In
+(ii), \(\Delta\bar h\) is \(x_km_k\) in asset \(k\) and zero elsewhere.
+\end{proof}
+
+With no inelastic demand, a 3\% premium and \(\Pi=25\), the market
+multiplier is \(\mathcal M=0.75\). \citet{GabaixKoijen2021} estimate a
+multiplier of about 5 for the US stock market: a dollar flowing into stocks
+raises their value by about five dollars. In (i), that requires
+\(\beta_H=0.85\). Mandates and hedges would then absorb 85\% of market risk, and
+demand driven by risk tolerance would bear the rest. Superintelligence leaves
+\(\beta_H\) to clients. The multiplier of the market is set by humans.
+
+The ratio in (ii) is free of preferences. Take a stock with 0.03\% of the
+market and five times the market's variance. Then
+\(\mathcal M_k/\mathcal M=0.0015\). Even with \(\mathcal M=5\), index funds
+buying 10\% of its shares raise its price by 0.075\%.
+\citet{Shleifer1986} found positive abnormal returns when stocks were added to
+the S\&P~500, related to buying by index funds. \citet{GreenwoodSammon2025}
+find that the effect fell from an average of 7.4\% in the 1990s to less than
+1\% over the past decade. A superintelligent market predicts the end point:
+almost no price impact for single stocks and an unchanged multiplier for the
+market. Letting capitalization weights respond lowers \(\mathcal M_k\) further. In
+the script's market of 40 equal stocks the reduction is 5\%, and it shrinks
+with the stock's weight.
+
+\subsection{Duration: where shared errors grow}\label{sec:a_duration}
+
+\Cref{sec:b_pays} shows that a shared error of one point raises a
+price-dividend ratio of 25 by a third. The effect depends strongly on
+duration.
+
+\begin{proposition}[Shared errors and duration]\label{prop:a_duration}
+Let a stock's dividends grow at rate \(g\), and let its clearing premium plus
+the cash rate be \(c>g\), so that its price-dividend ratio without error is
+\(\Pi=1/(c-g)\). All systems overstate its growth by \(e>0\).
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] If \(e\Pi<1\), its price-dividend ratio is \(\Pi/(1-e\Pi)\) and
+    its true expected return is \(c-e\).
+  \item[(ii)] Correcting the error lowers its price by the fraction \(e\Pi\).
+  \item[(iii)] If \(e\Pi\ge1\), no finite price satisfies
+    \eqref{eq:a_pinned}.
+  \item[(iv)] The error in expected return is \(e\) whatever \(\Pi\). With
+    return volatility \(\sigma_k\), its Sharpe ratio is \(\kappa=e/\sigma_k\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The model's price satisfies \(D/P=c-(g+e)\), positive if and only if
+\(e\Pi<1\). The true expected return is \(D/P+g=c-e\). The ratio of the
+corrected to the erroneous price is \(1-e\Pi\).
+\end{proof}
+
+A growth error of one point raises a price-dividend ratio of 25 to 33.3, one
+of 50 to 100 and one of 80 to 400. Correcting it costs holders 25\%, 50\% and
+80\%. At 15\% volatility each error takes 900 years to detect and 312 years
+for the odds of an informed mandate to double. Duration multiplies the price
+error and leaves its detection unchanged. Long-duration firms often pay no
+dividends yet, so their dividends cannot reveal the error either. The largest
+errors a superintelligent market can sustain therefore lie where
+\eqref{eq:a_kappa} and \Cref{prop:a_duration} meet: errors shared across many
+stocks as a factor, in long-duration assets. AI capital is a candidate on
+both counts. Its cash flows lie far ahead, and the hedge demand of
+\Cref{sec:b_supply} lowers its discount rate, which lengthens its duration
+further. When the common model is revised, such a stock can lose half its
+value without any news about the world.
+
+\subsection{What a superintelligent price looks like}\label{sec:a_summary}
+
+\Cref{tab:a_summary} collects the results.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{What superintelligence removes from a stock price and what
+remains.}}
+\label{tab:a_summary}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}
+ >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}p{.075\linewidth}@{}}
+\toprule
+\textbf{Object} & \textbf{Removed} & \textbf{Remains} & \textbf{Section}\\
+\midrule
+Discount-rate news & Revisions of beliefs about returns & News about risk, supply, hedges and risk tolerance; low rank & \ref{sec:a_news}\\[3pt]
+Pricing errors & Errors spread over many stocks & Errors shared as a factor or by the market & \ref{sec:a_dictum}\\[3pt]
+CAPM anomalies & Residual errors & Hedge premia and factor-shaped errors & \ref{sec:a_dictum}\\[3pt]
+Return risk & Risk of dividends inside the foresight horizon & Risk beyond it, borne when foresight arrives & \ref{sec:a_foresight}\\[3pt]
+Insurance & For risks revealed before the exposed can trade & For risks still unknown when they trade & \ref{sec:a_foresight}\\[3pt]
+Price impact of demand & For single stocks & For the market, set by mandates & \ref{sec:a_elastic}\\[3pt]
+Price level & Errors that data reveal quickly & Errors multiplied by duration & \ref{sec:a_duration}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A superintelligent stock price is exact in relative terms and possibly wrong
+in level. Its surprises are cash-flow news for the stock itself and human
+news for the market. It is safer for later buyers and less useful as
+insurance. Its response to demand is small for each stock and as large for
+the market as clients' mandates make it.
+
+\subsection{Open questions}\label{sec:a_open}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Private data and higher-order beliefs.} With short-lived,
+    differently informed traders, prices depend on average expectations of
+    tomorrow's price, and public signals gain disproportionate influence
+    \citep{AllenMorrisShin2006}. If systems hold private data but share a
+    model, does the model act as such a public signal and gain weight in
+    prices?
+  \item \emph{The valuation effect of foresight.} \Cref{tab:a_foresight}
+    holds the cash rate fixed. With time-separable utility and foreseen
+    consumption, all one-year premia over cash vanish instead. Which way does
+    the effect go when preferences depend on when uncertainty is resolved?
+  \item \emph{Learning and measured predictability.} When investors learn
+    about cash flows, returns can look predictable to an econometrician
+    although investors can neither perceive nor exploit the pattern
+    \citep{LewellenShanken2002}. How much of a superintelligent market's
+    measured anomalies would be of this kind?
+  \item \emph{Real effects.} If firms' managers use the model that sets
+    prices, prices teach them nothing new \citep{BondEdmansGoldstein2012}.
+    Does a shared error then steer investment unopposed?
+  \item \emph{Who pays for foresight?} Extending the foresight horizon
+    requires data. Does the insurance lost under \Cref{prop:a_insurance}
+    exceed what better allocation gains, and who would pay for the data
+    \citep{GrossmanStiglitz1980}?
+  \item \emph{The price of model news.} Revisions of the common model move
+    every stock it misprices together. Would clients demand a premium for
+    this risk, and would that premium reward diversity of models?
+\end{enumerate}
+
+\Cref{app:market} turns from the price of a stock to the market as a whole:
+how large a shared error can be, how fast it is selected away, who owns the
+machine and who pays when an error arrives.

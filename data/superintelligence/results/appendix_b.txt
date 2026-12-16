@@ -1,0 +1,19 @@
+B.1/B.2  consensus pinned and loss = mean squared error: 500 markets passed.
+B.2  squared Sharpe errors with K independent models:
+  K= 1: individual 0.00903 (exact 0.00903), consensus 0.00903 (exact 0.00903)
+  K= 2: individual 0.00903 (exact 0.00903), consensus 0.00542 (exact 0.00542)
+  K= 5: individual 0.00903 (exact 0.00903), consensus 0.00324 (exact 0.00325)
+  K=10: individual 0.00903 (exact 0.00903), consensus 0.00253 (exact 0.00253)
+B.2  posterior floor: simulated 0.016167, exact 0.016154; diffuse prior after 50 years: 0.0400 = N/T.
+     Case C: market vol 0.15, kappa^2 = 1/225, one s.e. after 225 years, N/kappa^2 = 450 years.
+B.3  selection clock: simulated mean log-odds change over 600 years 1.3294 (exact 1.3333), sd 1.6237 (exact 1.6330).
+     kappa   drift bp   odds double   1% to 50%   detect: returns   detect: wealth  (years)
+         0.0667        22.2       311.9      2067.8       900.0      3600.0
+         0.1000        50.0       138.6       919.0       400.0      1600.0
+         0.2000       200.0        34.7       229.8       100.0       400.0
+         0.5000      1250.0         5.5        36.8        16.0        64.0
+B.4  AI capital: premia 1.95% / 2.55%, GOP (0.35, 0.65), workers hold (0.65, 0.35), owners (0.35, 0.65).
+B.5  new market: premium 0, gain 18 bp each, root mean squared tracking error vs all supply 8.49% (was 6%).
+B.6  Gordon: price-dividend ratio 25.0 -> 33.33 (+33.3%); a later buyer overpays 25% of the price.
+B.7  hidden tolerance: harmonic mean 0.75, premium 3.00% pooled vs 2.25% after disclosure; 500 refinements passed.
+B.8  growth vs hedger: 18 bp a year; a 4% payout gap doubles the odds every 17.3 years.

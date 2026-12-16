@@ -38,13 +38,15 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/check_discrete_updating.py` | When hindsight can expose hidden premia: it depends on how often investors update (simulation) | no |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
+| superintelligence | `code/superintelligence/check_stock_pricing.py` | Appendix A: propositions, Tables A.1 and A.2, all numbers | no |
+| superintelligence | `code/superintelligence/check_market_future.py` | Appendix B: propositions, Tables B.1 and B.2, all numbers | no |
 
 `skill_and_luck` is a literature review and has no code or data yet.
 
 ## Where we write down what we did
 
 - **`code/<paper>/LOG.md`**: one entry per experiment, with the question, the command, the result,
-  its place in the paper, wrong turns and open points. So far only `gop` needs one.
+  its place in the paper, wrong turns and open points. `gop` and `superintelligence` have one.
 - **`prereg_*.md`** next to the code: the plan of a test, written before looking at the data.
 - **`data/<paper>/README.md`**: source, date and checksum of every download.
 - **`methods_paper/`**: ideas, source checks for the superintelligence paper, and archived designs.

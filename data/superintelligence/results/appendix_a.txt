@@ -1,0 +1,35 @@
+Prop A.1  6 stocks, 4000 years: surprise = CF news - DR news (max error < 1e-9); DR news = revisions of clearing premia; rank of DR news 2, of CF news 6; true mean surprise = -ebar in 3 states (Monte Carlo, 400000 draws).
+Prop A.2  kappa^2 = residual + factor term: 500 factor models passed.
+     1 pp error in            kappa    odds double   detect (z=2)   (years)
+     one stock, 30% residual risk                0.033     1247.7       3600.0
+     market premium, 15% volatility (case C)     0.067      311.9        900.0
+     long-short factor, 10% volatility           0.100      138.6        400.0
+     100 stocks, independent                     0.333       12.5         36.0
+     500 stocks, independent                     0.745        2.5          7.2
+     3000 stocks, independent                    1.826        0.4          1.2
+     Hidden for 50 years at z<2: residual error per stock <= 0.38 pp (N=500), market error <= 4.24 pp; ratio 11.2 = sqrt(N) * 0.15/0.30.
+Prop A.3  CAPM alpha decomposition: 500 markets passed; AI capital of B.4 has alpha -30 bp, the rest +30 bp, betas 1.
+Prop A.4  foresight: E[R] = R and Var_t(R) = exact formula in random states (2,000,000 draws each, h = 0, 1, 5, 10); on the expected path Var = rho^(2h) Var_0.
+     volatility factor rho^h, rho = PD/(1+PD):
+       PD     h=1     h=5    h=10   exp(-5/PD)
+       10  0.909  0.621  0.386   0.607
+       25  0.962  0.822  0.676   0.819
+       50  0.980  0.906  0.820   0.905
+     market at fixed r = 2% and tau = 0.75 (no hedges), calibrated to premium 3%, vol 15%, P/D 25 at h = 0:
+        h   premium   vol      P/D
+        0    3.00%  15.00%    25.0
+        1    2.77%  14.42%    26.5
+        5    2.16%  12.73%    31.6
+       10    1.71%  11.33%    36.7
+       20    1.20%   9.50%    45.0
+     limit h -> infinity: premium 0, P/D 97.2
+Prop A.5  revelation before trading: each side of the B.4 wage contract loses 18 bp a year; average 18 bp.
+Prop A.6  market multiplier D f/(1-beta_H): 0.75 with no inelastic demand; a multiplier of 5 needs beta_H = 0.85.
+     stock with weight 0.03%, variance ratio 5.0: M_k/M = 0.0015, M_k = 0.0075 when M = 5; a flow of 10% of its shares moves its price by 0.075%.
+     exact Gordon market, 40 stocks of weight 2.5%: market multiplier 0.7500 (formula 0.7500); stock multiplier 0.08098 vs first order 0.08523 (-4.98%; 1/(1+M_k) would give -7.85%).
+Prop A.7  shared growth error e = 1 pp:
+       true P/D   market P/D   overvalued   loss at correction
+           25         33.3          33%                25%
+           50        100.0         100%                50%
+           80        400.0         400%                80%
+     no finite price for P/D >= 100; kappa = 0.0667 for every P/D: detection 900 years, odds double 312 years.
