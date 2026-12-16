@@ -1,0 +1,14 @@
+C.1  shared covariance error: clearing, holdings, drift and loss in 500 markets passed.
+C.1  case C_Sigma: Sigma_hat = 5/9 Sigma, z = 1.00% per stock, loss 22.2 bp, true drift = stated forecast = 1.25%, weights in stock 1: 80% / 20%.
+     market volatility 15.00% true, 11.18% perceived; stock volatility 18.03% true, 13.44% perceived.
+     variance test: E[z] = 2 after 23.2 returns asymptotically; simulated E[z] first reaches 2 at N = 27 (2.026). Mean test in case C: E[z] = 2 after 900 years.
+C.2  echo rule: simulated variance and autocorrelation match the closed forms (G = 0.3, 0.6, 0.9; 1, 10 and infinitely many users; 400,000 periods).
+     G     vol ratio: blind  N=10  aware    lag-1 autocorr: blind  N=10  aware    long-run response: blind   N=10  aware
+    0.30              1.048 1.047  1.044                    0.300 0.297  0.275                        1.43   1.41   1.30
+    0.60              1.250 1.228  1.166                    0.600 0.580  0.441                        2.50   2.30   1.60
+    0.90              2.294 1.832  1.345                    0.900 0.837  0.497                       10.00   5.74   1.90
+    0.99              7.089 2.399  1.407                    0.990 0.908  0.500                      100.00  10.08   1.99
+C.3  shared risk revision: clearing premium c(1+x)/(1+x-phi x) in 500 markets passed.
+     phi = 1.0, x = 10%: premium 3.00% -> 3.300%, log price change -7.23% (first order -7.50%).
+     phi = 0.5, x = 10%: premium 3.00% -> 3.143%, log price change -3.51% (first order -3.75%).
+     Pi c = 0.75 = M (1 - beta_H) with M = 5, beta_H = 0.85.

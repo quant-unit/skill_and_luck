@@ -83,11 +83,11 @@ Labs surveys \emph{On the Growth-Optimal Portfolio} (Section~7) and
 \emph{Skill and Luck in Financial Portfolios} (December 2026).
 \clearpage
 
-% Keep the main text and both appendices on one contents page.
+% Keep the main text and all three appendices on one contents page.
 \begingroup
 \pdfbookmark[1]{\contentsname}{contents}
 \hypersetup{linktoc=all}
-\fontsize{10.5}{12.3}\selectfont
+\fontsize{10.5}{11.6}\selectfont
 \makeatletter
 \patchcmd{\l@section}{1.0em}{.4em}{}{}
 \makeatother
@@ -237,7 +237,7 @@ welfare-loss components of \Cref{prop:learning}. \Cref{sec:private} notes
 the boundary of this public-market framework in private capital, where
 control buyers can alter cash-flow distributions directly.
 
-Two substantive extensions follow the main text. \Cref{app:stock} moves from
+Three substantive extensions follow the main text. \Cref{app:stock} moves from
 single-period returns to long-lived dividend-paying stocks, characterizing
 when discount-rate news reflects human preferences alone, how fast return
 histories can expose shared errors in factors versus idiosyncratic
@@ -252,13 +252,18 @@ overweighting AI capital, new zero-net-supply risk-sharing contracts, the
 distinction between portfolio loss, buyer--seller transfers and
 real-investment distortion, hidden risk tolerances, strategic concentration,
 and how modest payout gaps can cause the better forecaster to lose market
-share. The script
+share. \Cref{app:feedback} lets prices feed back into forecasts and risk
+estimates. A shared risk model is as invisible in holdings as a shared
+forecast error but far easier to detect. A common model that learns from
+returns its own trades have moved amplifies news, most when many small
+managers run it, and a shared revision of risk moves prices by an amount
+that depends on the diversity of risk models. The script
 \texttt{code/\allowbreak superintelligence/\allowbreak check\_superintelligence.py}
 checks the identities and numbers in the main text.
 
 \subsection{Related literature}\label{sec:lit}
 
-Our analysis connects four strands of financial economics. First, the value
+Our analysis connects five strands of financial economics. First, the value
 of information to a single investor facing fixed odds is central to
 \citet{Kelly1956}, and in diffusions filtering raises attainable log growth
 when it resolves uncertainty about the market price of risk
@@ -297,6 +302,22 @@ screening externalities: a common error alters the expected returns that
 clear fixed supply while leaving holdings and stated forecasts unchanged
 (\Cref{cor:monoculture}). A shared technology need not introduce such a
 mistake, and holdings alone cannot reveal whether it has.
+
+Fifth, our conditional equilibrium closes the loop from forecasts to
+expected returns but not the loop from prices back to forecasts and risk
+estimates. Research on heterogeneous agents and adaptive markets studies
+that second loop. When agents choose between forecasting rules according
+to realized performance, a stronger response to performance can
+destabilize the rational steady state \citep{BrockHommes1997,BrockHommes1998}.
+In artificial stock markets, prices settle at the rational benchmark only
+when agents revise their rules slowly \citep{ArthurEtAl1997,LeBaron2006}. A
+risk model shared by many traders can raise the volatility it measures
+\citep{DanielssonShinZigrand2004}, and portfolios that are optimally
+diversified for each investor can fail together
+\citep{Wagner2011,BealeEtAl2011}. \Cref{app:feedback} shows that a shared
+covariance error is as invisible in holdings as a shared forecast error,
+and derives how much a common model that learns from returns amplifies
+news.
 
 \section{A market for delegated portfolios}\label{sec:model}
 
@@ -597,6 +618,21 @@ even under optimal updating, \Cref{sec:a_duration} traces how a uniform
 growth error distorts relative stock prices despite exact return spreads,
 and \Cref{sec:b_pays} distinguishes the portfolio loss, forward premium,
 buyer--seller transfer and real-investment cost.
+
+The analysis also assumes that managers agree on \(\Sigma\) and that the
+matrix they agree on is correct. Agreement on a wrong matrix is a
+monoculture of its own. By \Cref{prop:c_cov}, it leaves holdings unchanged
+and acts at the decision date like the common error
+\(z_\Sigma=(\Sigma-\hat\Sigma)(m-\bar h)/\bar\tau\). In the two-stock example
+below, a risk model that sees 11.2\% market volatility where the truth is
+15\% costs clients the 22.2 basis points of case~C while every forecast of
+expected returns is correct. If \(\Sigma\) does not depend on what managers
+do, such an error is quick to detect. It becomes dangerous when the shared
+model's trades move the risk it measures, as when similar quantitative
+portfolios were unwound together in August 2007 \citep{KhandaniLo2011}. The
+loss in case~C therefore measures only the cost of a shared error in
+expected returns at fixed risk. \Cref{app:feedback} examines what fixed
+risk rules out.
 
 \section{Two stocks, four accounts and a shared mistake}\label{sec:example}
 
@@ -1152,14 +1188,16 @@ bias on any one date. A persistent signed forecast residual provides a
 separate check on mean calibration. Because accurate return spreads still
 miss a uniform level error, the archive should score the market forecast
 alongside long--short spreads (\Cref{sec:a_summary}); \Cref{sec:a_dictum}
-quantifies how long returns alone take to detect each.
+quantifies how long returns alone take to detect each. The archive should
+also store risk forecasts. A shared risk model can leave every forecast of
+expected returns correct and still misprice the market (\Cref{sec:c_cov}).
 
 Repeat over new dates and preserve common shocks across managers when
 resampling time blocks. Keep repeated runs of a case together. This design
 tests demand and prediction at observed prices. It cannot reveal how the
 return law would change if every institution adopted a different system.
 That comparison needs variation in aggregate adoption and a model of market
-clearing.
+clearing. \Cref{sec:c_open} proposes running it in an artificial market.
 
 \subsection{The private-capital boundary}\label{sec:private}
 
@@ -1202,11 +1240,14 @@ ask who holds the risk, what that risk insures, and how the consensus
 forecast fares when the returns arrive. The extensions in \Cref{app:stock}
 and \Cref{app:market} trace how those same three questions govern long-lived
 stock prices, detection horizons, market-completing contracts and long-run
-ownership of the market.
+ownership of the market. \Cref{app:feedback} adds a fourth question for a
+market run by a common model: how many others react to the same return in
+the same way?
 
 \appendix
 \input{appendix_stock}    % A: Superintelligent Stock Pricing
 \input{appendix_market}   % B: The Superintelligent Capital Market
+\input{appendix_feedback} % C: Feedback and Fragility
 
 \clearpage
 \phantomsection

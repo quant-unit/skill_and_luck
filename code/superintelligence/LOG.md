@@ -22,6 +22,16 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
    checked only as an identity in the script.
 4. **Proposition A.4 valuation effect** (Table A.2, Panel B) holds the cash rate and risk
    tolerance fixed. It is not a general-equilibrium result; see open question 2 of Section A.8.
+5. **Appendix C is a first draft (2026-12-17), and its new sources are unread.** The 21
+   references added for it (entry 7) are cited from memory for headline results. Crossref
+   confirmed their bibliographic data, and abstracts confirmed the claims for Wagner (2011),
+   Beale et al. (2011), Brunnermeier and Sannikov (2014) and Scholl, Calinescu and Farmer
+   (2021) only. Check against the PDFs before submission, in particular: Hsieh (1991, the
+   nonlinearity is conditional heteroskedasticity rather than chaos), Hardiman, Bercot and
+   Bouchaud (2013, branching ratio near criticality), Filimonov and Sornette (2012),
+   Danielsson, Valenzuela and Zer (2018, low volatility predicts crises), Heemeijer et al.
+   (2009, negative feedback converges, positive feedback does not), Khandani and Lo (2011)
+   and Gensler and Bailey (2020). The risk-model loop in Section C.3 is a conjecture.
 
 ## 0. Body of the paper (before this log)
 
@@ -219,3 +229,46 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
     the smallest quintile versus +2.3 pp in the largest).
   - Two additional working papers filed in `literature/superintelligence/` (Massa, Zhang
     and Zhou 2024; Qin and Zhu 2025) were reviewed and left uncited to keep scope tight.
+
+## 7. Appendix C, feedback and fragility (2026-12-17)
+
+- **Question:** Does the paper need complexity or chaos? The main text holds risk and supply
+  fixed and treats forecast errors as inputs, so it closes the loop from forecasts to expected
+  returns but not the loop from prices back to forecasts and risk estimates. What changes when
+  that second loop is open?
+- **Repeat:** `python3 code/superintelligence/check_feedback.py` (about 2 seconds).
+- **Output:** `appendix_c.txt`.
+- **Results:**
+  - C.1: if every manager uses the same wrong covariance matrix Sigma_hat, holdings keep the
+    client component, the consensus is Sigma_hat (m - hbar)/taubar, and the drift and loss
+    equal those of a correct-Sigma market with mean error ebar + z, z = (Sigma - Sigma_hat)
+    (m - hbar)/taubar. Checked against the Market class and a direct loss calculation in 500
+    generated markets. With common forecasts, holdings do not depend on the common model.
+  - Case C_Sigma: Sigma_hat = 5/9 Sigma in case B gives z = 1% per stock, 22.2 bp loss,
+    true drift = stated forecast = 1.25%, weights 80/20, perceived market volatility 11.18%
+    (true 15%). A log-variance test reaches E[z] = 2 after 27 returns (simulated; the
+    asymptotic 23.2 ignores the -1/N bias of the log sample variance), against 900 years for
+    the mean error of case C.
+  - C.2: with loop gain G = phi psi, an echo-blind learning rule gives AR(1) returns
+    (variance 1/(1-G^2), long-run response 1/(1-G)); an echo-aware rule gives MA(1) returns
+    (variance 1+G^2, autocorrelation at most 1/2, response 1+G); N managers who each correct
+    only their own footprint give the closed forms with G_N = G(1-1/N). Simulated over 400,000
+    periods and by impulse response. Table C.1: at G = 0.9, volatility ratio 2.29 / 1.83
+    (N = 10) / 1.35, long-run response 10 / 5.74 / 1.90.
+  - C.3: a share phi revising covariance by (1+x) moves the clearing forecast to
+    c(1+x)/(1+x-phi x) (500 markets). With Pi = 25 and a 3% premium, a persistent 10% rise in
+    perceived variance lowers the market 7.5% to first order (7.2% exact Gordon); half the
+    capital: 3.75% (3.5%). Pi c = 0.75 = M(1 - beta_H) with M = 5, beta_H = 0.85.
+- **Used in:** `tex/superintelligence/appendix_feedback.tex`, all numbers; `main.tex`
+  Sections 1 (extensions paragraph, fifth literature strand), 3.2 (shared covariance
+  paragraph), 7.3 (risk forecasts in the archive, adoption experiment) and 8.
+- **Wrong turns:** (1) a first sketch of the risk-model loop with an EWMA estimator and a
+  within-period fixed point gave a fold (no clearing price beyond a threshold shock), but its
+  calibration depended on treating transitory revisions as permanent; dropped, and the loop
+  is stated as a conjecture. (2) A first version of C.2 claimed that an echo-aware model
+  causes no amplification; wrong, its own justified revision still moves the price (response
+  1 + G). (3) The detection count was first quoted as 23 returns from the asymptotic formula;
+  the simulation gives 27.
+- **Layout:** the contents page overflowed with Appendix C; line spacing of the contents
+  reduced from 12.3 pt to 11.6 pt (font unchanged) to keep it on one page.
+
