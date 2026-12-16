@@ -83,8 +83,9 @@ independent annual returns is \(15\%/\sqrt T\). After 225 years the
 one-point error of case~C is still only one standard error.
 
 \begin{proposition}[Common prior, common error]\label{prop:b_floor}
-Hold \(\mu\) and the known \(\Sigma\) fixed in \eqref{eq:returns}.
-Every system updates the same prior \(\mu\sim N(\mu_0,\Omega)\) with
+Hold the return parameters \(\mu\) and \(\Sigma\) constant over time in
+\eqref{eq:returns}, with \(\Sigma\) known. Every system updates the same
+prior \(\mu\sim N(\mu_0,\Omega)\) with
 the same \(T\) years of returns. Then \(F=0\) and the shared error
 \(\bar e\), the posterior mean minus \(\mu\), satisfies
 \begin{equation}\label{eq:b_floor}
@@ -285,9 +286,11 @@ understates it by as much on the other half. The investor's consumption
 share falls from 50\% to 3.7\% in 25 years on the median path.
 The error is orthogonal to the market, and their
 transfer index is \(\kappa^2=\dual{e}^2\), which grows with the number of
-trees. With \(\gamma=6\), the median consumption share of the informed
-investor rises from 50\% to 90\% in 1{,}706 years with one tree, 569 with
-two, 17 with 100 and 3.4 with 500. The error per tree, 0.124 in Sharpe
+trees; because their covariance scaling holds aggregate volatility fixed,
+\(\kappa^2\) scales as \(N+1\) for even \(N\ge2\) rather than \(N\). With
+\(\gamma=6\), the median consumption share of the informed investor rises
+from 50\% to 90\% in 1{,}706 years with one tree, 569 with two, 17 with
+100 and 3.4 with 500. The error per tree, 0.124 in Sharpe
 units, is close to Yan's. Here many independent errors accumulate, and
 each tree has only 3.2\% idiosyncratic volatility. Raising it to 30\%
 would stretch the 17 years to about 1,483.
@@ -490,7 +493,7 @@ can differ in data, models and incentives to trade. Once they act
 strategically, the dispersion of their holdings on a common mandate
 can reflect their price impact as well as their forecasts. And a buyer
 who acquires control of a firm may change the dividend itself
-(\Cref{sec:design}).
+(\Cref{sec:private}).
 
 \subsection{Who ultimately owns the market?}\label{sec:b_wealth}
 

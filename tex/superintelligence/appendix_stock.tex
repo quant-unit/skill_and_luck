@@ -87,10 +87,11 @@ the local clearing condition \eqref{eq:clearing}, with constant cash rate
   \tilde c_{k,t}=c_{k,t}-\tfrac12(\Sigma_t)_{kk},\qquad
   c_t=\frac{\Sigma_t(m_t-\bar h_t)}{\bar\tau_t}.
 \end{equation}
-We call \(c_t\) the clearing premium. Given risk, supply, hedges and risk
-tolerance, the consensus forecast is pinned down even if managers
-disagree (\Cref{app:market}, \eqref{eq:b_consensus}). Assumption (S1)
-allows us to follow that forecast through time under a single law.
+We call \(c_t\) the clearing premium. By \eqref{eq:clearing}, risk,
+supply, hedges and risk tolerance pin down the consensus forecast even if
+managers disagree (see \Cref{sec:b_shows}, \eqref{eq:b_consensus}).
+Assumption (S1) allows us to follow that forecast through time under a
+single law.
 
 \subsection{When is discount-rate news human news?}\label{sec:a_news}
 
@@ -119,8 +120,9 @@ for every stock \(k\),
     \(\E_t\big[N^{\rm CF}_{k,t+1}-N^{\rm DR}_{k,t+1}\big]=-\bar e_{k,t}\).
   \item[(ii)] Hold \(\Sigma\) and \(m\) fixed, let
     \(\bar h_t/\bar\tau_t=\sum_{l=1}^L b_{l,t}H_l\) for fixed portfolios
-    \(H_l\), and let the model's law of \((1/\bar\tau_t,b_{1,t},\dots,b_{L,t})\)
-    be linear with innovations \(u_{t+1}\in\mathbb R^{L+1}\). Then
+    \(H_l\), and let \((1/\bar\tau_t,b_{1,t},\dots,b_{L,t})\) follow a
+    first-order linear vector autoregression under \(\mathbb M\) with
+    innovations \(u_{t+1}\in\mathbb R^{L+1}\). Then
     \(N^{\rm DR}_{t+1}=\mathcal A\,u_{t+1}\) for a constant \(n\times(L+1)\) matrix \(\mathcal A\),
     so the discount-rate news of all \(n\) stocks has rank at most \(L+1\). If
     all \(\rho_k\) are equal, the columns of \(\mathcal A\) lie in the span of
@@ -247,8 +249,9 @@ is the arbitrage pricing theory of \citet{Ross1976} and
 
 The same \(\kappa\) governs a separate experiment. Let an informed
 log-growth mandate enter with positive wealth and compete with a biased
-log-growth mandate. This relaxes (S1). By \Cref{prop:b_clock}, the informed mandate's
-expected log wealth ratio grows by \(\kappa^2/2\) per year. Under (S1)
+log-growth mandate. This relaxes (S1). As shown below in
+\Cref{prop:b_clock}, the informed mandate's expected log wealth ratio grows
+by \(\kappa^2/2\) per year. Under (S1)
 there is no such competitor. Even strong statistical evidence changes
 prices only when someone uses it.
 
@@ -317,9 +320,11 @@ Substitute \eqref{eq:clearing}. Then \(\mu_k-\beta_k m^\top\mu=
 \end{proof}
 
 The first term is a hedge premium. It survives perfect forecasts because
-clients accept a lower return on a stock that insures them. In the
-AI-capital example of \Cref{sec:b_supply}, both stocks have a beta of one.
-AI capital has an alpha of \(-30\) basis points and the rest \(+30\).
+clients accept a lower return on a stock that insures them. For example,
+when workers hedge displacement by overweighting AI capital
+(\Cref{sec:b_supply}), both stocks retain a beta of one while expected
+returns move to 1.95\% on AI capital and 2.55\% on the rest. AI capital
+then carries an alpha of \(-30\) basis points and the rest \(+30\).
 
 The second term is the part of the shared error left after adjusting for
 market exposure. \citet{McLeanPontiff2016} find that returns on 97 published
@@ -438,12 +443,22 @@ in \Cref{prop:a_foresight} applies to full revelation of the next \(h\)
 shocks on the expected path.
 
 Foresight also has a cost. Information that is public before trading cannot
-be insured against.
+be insured against. Consider a risk factor \(\eta\), independent of the
+traded shocks \(Z\), spanned by a zero-net-supply contract with volatility
+\(v>0\). Let client \(i\)'s liability load on \(\eta\) with \(h_{i,\eta}\)
+per dollar of wealth in units of \(v\), with wealth-weighted mean
+\(\bar h_\eta=\sum_i s_i h_{i,\eta}\). When clients disclose these
+loadings under correct forecasts, adding the contract raises the average
+client objective by
+\(\tfrac{v^2}{2}\big(\sum_i s_i h_{i,\eta}^2/\tau_i-\bar h_\eta^2/\bar\tau\big)\)
+per unit of time (derived in \Cref{prop:b_new}).
 
 \begin{proposition}[Foresight removes insurance]\label{prop:a_insurance}
-In the setting of \Cref{prop:b_new}, let the shock \(\eta\) of a period become
-public before the clients exposed to it can trade. Measured before the shock
-is revealed, these clients lose exactly the gain of \Cref{prop:b_new},
+Let a zero-net-supply contract span an orthogonal shock \(\eta\) with
+volatility \(v>0\) and disclosed client loadings \(h_{i,\eta}\) under
+correct forecasts. If \(\eta\) becomes public before the exposed clients
+can trade, then measured before revelation these clients lose the entire
+risk-sharing gain of the contract,
 \(\tfrac{v^2}{2}\big(\sum_i s_ih_{i,\eta}^2/\tau_i-\bar h_\eta^2/\bar\tau\big)\)
 per period.
 \end{proposition}
@@ -451,18 +466,20 @@ per period.
 Once \(\eta\) is known, the contract pays a known amount and shares no risk.
 Each client bears its exposure \(vh_{i,\eta}\) to the realized shock
 unhedged. Before the shock is revealed, this costs
-\(v^2h_{i,\eta}^2/(2\tau_i)\) in the units of \eqref{eq:client}, the
-position before the contract exists. The gain of \Cref{prop:b_new} is measured
-against that position.
+\(v^2h_{i,\eta}^2/(2\tau_i)\) in the units of \eqref{eq:client}, the same
+variance penalty as when no contract exists. Because the gain of
+\Cref{prop:b_new} is measured relative to that unhedged position,
+pre-trade revelation eliminates it completely.
 \end{proof}
 
 \citet[p.~568]{Hirshleifer1971} showed that information released before
 trading adds a distributive risk to the underlying risk. In his pure-exchange
 economy, risk-averse individuals would even pay to keep it secret. Foresight
-by superintelligent systems releases such information continuously. In the
-wage example of \Cref{sec:b_complete}, the two clients each lose 18 basis
-points a year for every year whose wage shock is revealed before they
-can trade. Who is exposed before being able to trade? Those not yet born or
+by superintelligent systems releases such information continuously. For two
+equally wealthy clients with unit risk tolerance and opposite orthogonal
+wage shocks of 6\% annual volatility (\Cref{sec:b_complete}), each client
+loses 18 basis points a year for every year whose wage shock is revealed
+before they can trade. Who is exposed before being able to trade? Those not yet born or
 not yet employed. Risks cannot be shared with generations not yet born
 \citep{BallMankiw2007}. The further superintelligence sees, the more risks
 resolve before the exposed are present. Insurance that markets once provided
@@ -569,11 +586,11 @@ offsets their optimism. How far the price must rise depends on how small
 the yield was to begin with.
 
 We take the common error of case~C and give the two stocks different
-durations. As in \Cref{sec:b_pays}, we hold required returns fixed to
-isolate the valuation effect. If capitalization weights adjust, the
+durations. We hold required returns fixed to isolate the valuation effect,
+and trace the resulting transfer across buyers and sellers in
+\Cref{sec:b_pays}. If capitalization weights adjust, the
 resulting change in clearing premia can also affect relative prices.
 
-\newpage
 \begin{proposition}[Shared errors and duration]\label{prop:a_duration}
 Let stock \(k\) pay a dividend flow \(D_k>0\) with constant expected growth
 \(g_k\). Hold its required total return \(c_k>g_k\) fixed. Write
@@ -639,7 +656,7 @@ five years of foresight cut volatility by 18\% at a multiple of 25 and
 only 9\% at 50. The stock that gains less protection from knowing the next
 five dividends loses more when the long-run growth forecast is corrected.
 AI capital could illustrate both effects if most of its cash flows lie
-far ahead. The hedge demand in \Cref{sec:b_supply} lowers its required
+far ahead. Workers' hedge demand (\Cref{sec:b_supply}) lowers its required
 return and lengthens its duration further, holding growth fixed.
 
 \subsection{What return spreads leave out}\label{sec:a_summary}
