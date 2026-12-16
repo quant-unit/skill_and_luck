@@ -97,70 +97,86 @@ Labs surveys \emph{On the Growth-Optimal Portfolio} (Section~7) and
 
 \section{Introduction}\label{sec:intro}
 
-\noindent\textbf{If superintelligence can solve every investment problem,
-who determines which investment problem it should solve?}
+If every investor could delegate portfolio management to an equally capable
+artificial intelligence system---one that recovers the true conditional
+return distribution from public data and solves any assigned optimization
+problem exactly, while leaving future shocks unknown---would all portfolios
+collapse to the market? A common intuition answers yes: once forecasting
+ability equalizes, active bets vanish and every account holds the index. We
+show that this intuition conflates three distinct economic forces:
+convergence of return forecasts, heterogeneity in client objectives and
+liabilities, and forecast errors shared across systems. Even when a single
+system both advises and trades, the client sets the objective and decides
+what to disclose. Separating those three forces shows that forecast
+convergence, client heterogeneity, and algorithmic monoculture can produce
+the exact same cross-sectional distribution of holdings while carrying
+opposite consequences for client welfare and market prices.
 
-\smallskip
-\noindent In our model the client sets the objective and retains the right
-to change it, even when an investment system decides every trade.
-
-A worker depends on her employer for her salary. A pension plan owes
-benefits linked to wages in the same industry. Suppose the employer's
-stock tends to rise and fall with those wages. The worker risks losing
-savings just as her earnings fall. The plan can use gains on the stock
-to help pay higher benefits when wages rise. With a single forecast,
-an adviser could recommend selling the stock for the worker and buying
-it for the plan.
-
-\subsection{Who sets the mandate?}\label{sec:roles}
-
-\paragraph{The client or asset owner chooses the objective.}
-The worker might want to protect a minimum retirement income. How much
-upside would she give up for a smaller chance of falling below that floor?
-She can answer by comparing possible retirement incomes. An adviser can
-then infer which trade-offs she accepts \citep[pp.~442--443]{GoldsteinJohnsonSharpe2008}.
-For a pension plan, a governing body may make those choices on behalf of
-many beneficiaries.
-
-\paragraph{The financial adviser designs the portfolio.}
-The adviser asks how the client's income, existing assets and obligations
-move together. For the worker, the salary is a resource at risk. For the
-plan, the wage-linked promise is a liability. The adviser translates those
-exposures and the client's priorities into an investment policy, including
-how much risk to take and which risks to hedge.
-
-\paragraph{The asset manager implements the policy.}
-One mandate might require a manager to track an index at low cost.
-Another might reward outperformance after costs within a risk budget.
-The same trade can satisfy one instruction and violate the other. To
-evaluate the manager we need the mandate. To evaluate the advice we
-need to know what the portfolio does for the client.
-
-Suppose the adviser accidentally swaps the two clients' instructions.
-Both managers could track their assigned portfolios exactly. Both clients
-would receive the wrong hedge. In our two-stock example, the extra risk
-costs each client the equivalent of 72 basis points of return per year.
-The portfolios themselves have identical expected returns
+Delegated asset management separates into three distinct authorities: the
+client or asset owner chooses the objective, the financial adviser maps the
+client's outside income, assets, and obligations into an investment policy,
+and the asset manager implements that policy. Large institutions often
+codify this separation explicitly---for Norway's Government Pension Fund
+Global, the Ministry of Finance sets the strategic benchmark while Norges
+Bank invests independently within the mandate and advises on revisions
+\citep[Sections 1-3 to 1-5]{NorwayMandate2026}. Even when an individual
+delegates both advice and execution to one system, risk preferences can be
+elicited from outcome comparisons
+\citep[pp.~442--443]{GoldsteinJohnsonSharpe2008} while authority to set and
+revise the objective stays with the principal. A simple pair of clients
+illustrates why this separation matters even under a single return forecast.
+A worker whose salary covaries with her employer's stock risks losing
+savings precisely when her earnings fall and therefore underweights that
+stock, whereas a pension plan owing wage-linked benefits in the same
+industry uses the stock as a hedge and overweights it. If an adviser
+inadvertently swaps the two mandates, both managers can track their assigned
+targets with zero tracking error and identical expected returns, yet both
+clients hold the wrong hedge---imposing a welfare loss equivalent to 72
+basis points of annual return in our benchmark calibration
 (\Cref{sec:swap}).
 
-Who can change the instructions when one institution performs several
-roles? For Norway's Government Pension Fund Global, the Ministry of
-Finance sets the strategic benchmark. Norges Bank invests independently
-within the mandate and its Executive Board advises the Ministry on possible
-changes \citep[Sections 1-3 to 1-5]{NorwayMandate2026}.
+To analyze all three forces in a unified setting, \Cref{sec:model} builds a
+conditional equilibrium model of delegated arithmetic-surplus mandates
+\citep{SharpeTint1990,Sharpe1990} with heterogeneous risk tolerances,
+client-specific liability exposures, partial disclosure of client
+categories, and manager-specific drift forecast errors. Under unconstrained
+market clearing (\Cref{prop:clearing}), each account's active portfolio
+relative to the market decomposes additively into a client component, driven
+by disclosed hedges and relative risk tolerance, and a manager component
+proportional to the manager's forecast error relative to the consensus. In
+the fully informed limit, every client holds its own hedge plus a
+risk-tolerance-weighted share of residual market risk \eqref{eq:answer}.
+Decomposing total active variance \(D\) into within-client manager
+dispersion \(F\) and between-client dispersion \(B\) (\Cref{prop:learning})
+reveals why both active risk and financial growth can misread improvements
+in advice. Refining client disclosure raises between-client dispersion \(B\)
+by \(K>0\) and lowers average financial log growth \(\bar g\) by \(K/2\),
+yet strictly reduces client decision loss \(L\) relative to individually
+informed choice. Forecast convergence lowers within-client dispersion \(F\)
+by \(J>0\) and reduces decision loss in the opposite direction. Whenever
+\(K>J>0\), better advice on both dimensions raises aggregate tracking error
+and lowers average financial growth while making clients strictly better off.
 
-What, then, would happen if every client could hire an equally capable
-system? The answer depends on what the systems learn about securities,
-what they learn about clients and which mistakes they share.
-
-\newpage
-\subsection{Three forces shaping portfolios}\label{sec:forces}
-
-We use \emph{superintelligence} as a limiting experiment. Given the same
-public information, every system can recover the true conditional return
-distribution and solve its assigned problem. Future shocks remain unknown.
-We compare that limit to two departures from it, disagreement and shared
-error. Holding the investment rules fixed, what would we see in the accounts?
+A common model across managers introduces a third effect that neither
+holdings nor stated forecasts can identify. Adding a uniform error \(z\) to
+every manager's forecast shifts clearing expected returns by \(-z\), leaving
+all portfolio weights and all stated forecasts unchanged across equilibria
+(\Cref{cor:monoculture}). \Cref{fig:accounts} illustrates the three regimes
+in the two-stock calibration of \Cref{sec:example}, where two equally
+wealthy client types have opposite liability exposures and two managers
+serve each type equally. In Panel~A, managers disagree and do not observe
+client liabilities, generating 6\% tracking error entirely from
+within-client disagreement and an annual decision loss of 36 basis points.
+In Panel~B, forecasts converge to the truth and liabilities are disclosed:
+within-client dispersion disappears, between-client dispersion replaces it,
+decision loss drops to zero, and the cross-sectional distribution of
+holdings (80\% versus 20\% in stock~1) is unchanged. In Panel~C, both
+managers share a one-percentage-point annual overestimate on each stock.
+True expected excess returns fall by 100 basis points to clear the market,
+leaving holdings, stated forecasts, and tracking error identical to Panel~B
+while decision loss rises to 22.2 basis points per year---the gain an
+informed client could recover at prevailing prices by shifting four-ninths
+of wealth into cash.
 
 \begin{figure}[htbp]
 \centering
@@ -186,79 +202,99 @@ error. Holding the investment rules fixed, what would we see in the accounts?
   \panel{4.65}{B.\enspace Tailored hedges}{80}{80}{20}{20}{0 bp}
   \panel{9.30}{C.\enspace Shared bias}{80}{80}{20}{20}{22.2 bp}
 \end{tikzpicture}
-\caption{\textbf{Who holds the 80\% position?} Each cell gives the weight of
-stock 1. Stock 2 receives the balance. In A, managers disagree and cannot
-distinguish liabilities. In B and C, both managers see the liabilities.
-Only C has a common forecast error. Loss is the annual shortfall in the
-client objective relative to a fully informed price taker, averaged over
-four equal accounts. \Cref{sec:example} derives the numbers.}
+\caption{\textbf{Identical holdings under three regimes.} Each cell reports
+the portfolio weight in stock~1; stock~2 receives the balance. In Panel~A,
+managers disagree and cannot observe client liabilities. In Panels~B and~C,
+both managers observe liabilities; only Panel~C contains a common forecast
+error (\(+100\)~bp per stock). Loss is the annual shortfall in the client
+objective relative to a fully informed price taker, averaged over the four
+equal accounts (\Cref{sec:example}).}
 \label{fig:accounts}
 \end{figure}
 
-\paragraph{Forecast convergence.}
-Read across a row of \Cref{fig:accounts}. In A, the two managers give the
-same client different portfolios. If their forecasts converge to the truth,
-managers solving the same mandate with the same information about the
-client agree on the weights. In B, it no longer matters which manager
-the client hires.
+Four further results follow from the framework. First, the dispersion
+increase of \Cref{prop:learning} depends on unconstrained choice: under
+binding short-sale constraints, finer disclosure can lower aggregate
+tracking error while still raising client welfare (\Cref{sec:constraint}).
+Second, delegating every account to the same superintelligent system does
+not make the market growth-optimal (\Cref{sec:beat}); market
+growth-optimality holds only when aggregate hedging demand, average risk
+tolerance, and consensus bias satisfy the exact condition
+\eqref{eq:condition}, and an informed outsider trading against a biased
+monoculture improves expected log growth without arbitrage. Third, holding
+fundamental dividend variance fixed, earlier public news shifts return
+volatility from post-announcement to pre-announcement periods without
+altering full-horizon volatility or the risk-neutral variance bound
+(\Cref{sec:volatility}). Fourth, because holdings alone cannot separate the
+three forces, \Cref{sec:design} develops a two-part empirical test suited
+to automated and AI-based advisers: a balanced panel of paired synthetic
+mandates with a within-category reassignment statistic \(M\) that isolates
+client-matching value independently of forecast accuracy (worth 36 basis
+points per year relative to random assignment in Panel~B), combined with
+pre-archived consensus forecast scoring against realized returns, where
+weighting by \(\Sigma^{-1}\) maps squared forecast errors directly onto the
+welfare-loss components of \Cref{prop:learning}. \Cref{sec:private} notes
+the boundary of this public-market framework in private capital, where
+control buyers can alter cash-flow distributions directly.
 
-\paragraph{Human agency.}
-Now read down a column. In B, the clients have disclosed different
-obligations. Either manager gives one client an 80\% position and the
-other a 20\% position. Moving from A to B leaves the distribution of
-holdings unchanged while eliminating two sources of decision loss.
-
-\paragraph{Algorithmic monoculture.}
-Compare B with C. In C, both managers overestimate expected returns by
-the same amount. In our equilibrium the true market premium falls, yet
-each client sees the same portfolio and hears the same forecast as in B.
-Reassigning recommendations within risk categories tests the value of
-matching. Testing the common forecast requires subsequent outcomes.
-
-\subsection{What the paper adds}
-
-The value of extra information to a single investor facing given odds is
-central to \citet{Kelly1956}. In a diffusion, filtering improves attainable
-growth when it resolves uncertainty about the market price of risk
-\citep[Corollaries 4--5]{PlatenRunggaldier2007}. When every investor
-upgrades, the returns that clear the market can change. Moreover, a client
-can rationally forgo growth to insure a liability \citep{Samuelson1971}.
-
-We combine the aggregation of risk tolerances in
-\citet[pp.~315--322]{Sharpe1990} with a surplus mandate adapted from
-\citet{SharpeTint1990}. Differences from the average investor matter for
-hedging \citep{Cochrane1999} and for portfolios shaped by nonfinancial
-preferences \citep[Proposition~3]{PastorStambaughTaylor2020}. We ask how
-much of that heterogeneity an adviser can observe. The answer determines
-how to interpret an increase in active risk.
-
-In a model of costly information, the informativeness of prices affects the
-incentive to acquire signals \citep{GrossmanStiglitz1980}. A different
-mechanism operates in \citet[slides 14--16]{DouEtAl2026}. Under their
-learning and weak feedback conditions, the expected coefficients of
-price-based trading rules converge to those of an uninformed rational
-expectations investor. Our model takes forecast errors as inputs. It lets us
-vary agreement, knowledge of the client and shared bias independently.
-
-The motivation for the third comparison comes in part from
-\citet{KleinbergRaghavan2021}. In their hiring model, firms can each prefer
-a more accurate common ranking and jointly select worse candidates. In our
-market the potential cost of a common model comes through a different
-mechanism. The same mistake across managers changes the return required to
-clear supply. A shared technology need not introduce such a mistake.
-
-Two substantive extensions follow the main text. \Cref{app:stock} moves
-from single-period returns to long-lived stocks, examining discount-rate
-news, how fast returns can expose a shared error, multi-year foresight and
-lost insurance, price multipliers, and why a uniform growth error can leave
-return spreads exact while distorting relative prices. \Cref{app:market}
-turns to the capital market as a whole: finite-sample shared errors, the
-speed of wealth selection, workers hedging AI displacement, new
-risk-sharing contracts, who pays for a shared error, hidden risk tolerance,
-concentration, and how payouts can make the better forecaster lose market
+Two substantive extensions follow the main text. \Cref{app:stock} moves from
+single-period returns to long-lived dividend-paying stocks, characterizing
+when discount-rate news reflects human preferences alone, how fast return
+histories can expose shared errors in factors versus idiosyncratic
+residuals, how multi-year foresight lowers return volatility while removing
+pre-trade insurance, how competitive micro multipliers compare with
+inelastic macro multipliers, and why a uniform growth overestimate can leave
+every expected return spread exact while distorting relative stock prices by
+50\%. \Cref{app:market} examines market-wide implications: irreducible
+shared errors from finite common data, an exact wealth-selection clock
+unifying prior survival calibrations, workers hedging AI displacement by
+overweighting AI capital, new zero-net-supply risk-sharing contracts, the
+distinction between portfolio loss, buyer--seller transfers, and
+real-investment distortion, hidden risk tolerances, strategic concentration,
+and how modest payout gaps can cause the better forecaster to lose market
 share. The script
 \texttt{code/\allowbreak superintelligence/\allowbreak check\_superintelligence.py}
 checks the identities and numbers in the main text.
+
+\subsection{Related literature}\label{sec:lit}
+
+Our analysis connects four strands of financial economics. First, the value
+of information to a single investor facing fixed odds is central to
+\citet{Kelly1956}, and in diffusions filtering raises attainable log growth
+when it resolves uncertainty about the market price of risk
+\citep[Corollaries 4--5]{PlatenRunggaldier2007}. \citet{Samuelson1971}
+emphasized that non-logarithmic investors rationally forgo maximum growth.
+We embed these results in market clearing: when every investor upgrades,
+equilibrium expected returns adjust, and \eqref{eq:condition} characterizes
+when the market itself coincides with the growth-optimal portfolio.
+
+Second, we combine the risk-tolerance aggregation of
+\citet[pp.~315--322]{Sharpe1990} with the arithmetic-surplus mandate of
+\citet{SharpeTint1990}. Deviations from the average investor govern hedging
+demands \citep{Cochrane1999} and portfolios tilted by nonfinancial
+preferences \citep[Proposition~3]{PastorStambaughTaylor2020}. Our
+contribution is to model partial observability of those client exposures
+through category refinements, showing via \Cref{prop:learning} that better
+advice can raise active risk and reduce financial growth while improving
+client welfare.
+
+Third, models of costly information acquisition relate price informativeness
+to private incentives to gather signals \citep{GrossmanStiglitz1980}, while
+\citet[slides 14--16]{DouEtAl2026} study learning dynamics under which
+price-based trading rules converge in expectation to uninformed rational
+expectations benchmarks. Taking forecast errors as primitives in the main
+text lets us vary manager agreement, client disclosure, and shared bias
+independently; \Cref{sec:b_info} connects the shared-error term back to
+finite-sample Bayesian updating from a common history.
+
+Fourth, our analysis of shared errors relates to algorithmic monoculture in
+\citet{KleinbergRaghavan2021}, where firms individually prefer a more
+accurate common ranking yet jointly make worse hiring decisions. In our
+asset market the mechanism runs through equilibrium pricing rather than
+screening externalities: a common error alters the expected returns that
+clear fixed supply while leaving holdings and stated forecasts unchanged
+(\Cref{cor:monoculture}). A shared technology need not introduce such a
+mistake, and holdings alone cannot reveal whether it has.
 
 \section{A market for delegated portfolios}\label{sec:model}
 
@@ -308,7 +344,7 @@ returns covary \citep{Viceira2001}. We omit the separate demands induced
 by changes in future investment opportunities
 \citep{Merton1971,Merton1973}. We take preferences as given. The manager
 knows \(\tau_i\) and may learn more about \(h_i\). Inferring a client's
-risk tolerance from choices such as those in \Cref{sec:roles} is a
+risk tolerance from choices such as those in \Cref{sec:intro} is a
 separate learning problem (\Cref{sec:b_prefs} analyzes pooling across hidden
 tolerances).
 
@@ -821,7 +857,11 @@ of outcomes as competitors become more evenly matched
 simulated zero-alpha distribution. Our \(F\) measures active variance
 within a client type. It measures neither the dispersion of true alpha nor
 the precision of an estimated alpha. A claim about the difficulty of skill
-attribution would need a model for both.
+attribution would need a model for both. Even so, as forecast convergence
+compresses within-client active risk \(F\)---driving the relative return
+variance \(q\) above toward zero---manager comparisons lose power and
+evaluation shifts toward client matching and consensus calibration
+(\Cref{sec:design}).
 
 \section{Market returns and the timing of volatility}\label{sec:volatility}
 
@@ -973,7 +1013,10 @@ profile. The recommendations do not identify how an improvement in the
 underlying technology would affect either dimension.
 
 We propose running each manager on every case in a common set of synthetic
-mandates. Give each manager the same objective and discretion. A request
+mandates. Because blinded randomization, state resets and separate elicitation
+of forecasts and weights are straightforward for software systems, this
+protocol is directly executable on automated advisers and AI-based portfolio
+engines. Give each manager the same objective and discretion. A request
 to replicate an index cannot test whether the manager trades on its
 forecast. At each date, fix the horizon, starting positions, securities,
 public data, costs, covariance matrix and feasible set. Record any
@@ -983,8 +1026,9 @@ one risk tolerance and two opposite,
 known liability exposures. Run each case twice, once with only the pooled
 category visible and once with the relevant exposure disclosed. Randomize
 case order and reset manager state between requests. Repeat this design for
-each model version. Use dated inputs strictly preceding the forecast target
-and reserve new cases for evaluation.
+each model version. Use dated inputs strictly preceding the forecast target,
+evaluate foundation-model versions only on targets postdating their training
+cutoffs, and reserve new cases for evaluation.
 
 \Cref{tab:tests} summarizes the comparisons.
 
