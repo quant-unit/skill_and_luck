@@ -133,3 +133,52 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   new question on strategic systems).
 - **Wrong turns:** the DOI first noted for Veronesi (2000), 10.1111/0022-1082.00221, belongs to
   Gomes (2000); Crossref gives 10.1111/0022-1082.00227. Fixed before the bib entry was written.
+
+## 4. What return spreads leave out (2026-12-16)
+
+- Can all expected return spreads be right when relative prices are wrong?
+  Repeat with `python3 code/superintelligence/check_stock_pricing.py`.
+  The output is in `data/superintelligence/results/appendix_a.txt`.
+- In Proposition A.7, hold required returns fixed and overstate dividend growth by one
+  percentage point on each stock. For equal current dividends and unbiased multiples of
+  25 and 50, the price ratio rises from 2 to 3. Repricing directly from the yields
+  verifies the relative price formula for all pairs of the three example stocks.
+  At constant multiples all spread forecast errors are zero. The value-weighted
+  portfolio retains the full 100 bp error. A correction changes the multiples.
+- In Section A.3, the expected test statistic reaches two after 7.2 years for 500
+  independent residuals in a known direction. This qualifies the interpretation in
+  entry 2. Discovery and correction can take longer. The wealth comparison assumes
+  an informed entrant. The test bound and factor decomposition pass in 500 markets.
+  With the covariance of case C the optimal test uses the market. Its expected statistic
+  reaches two after 900 years.
+- Section A.2 distinguishes agreement from the assumption of fixed risk and supply.
+  In the six-stock example the market and hedge span discount-rate news at equal
+  durations. Unequal durations can invalidate that hedge even at rank two.
+
+## 5. Can the better forecaster lose the market? (2026-12-16)
+
+- Repeat with `python3 code/superintelligence/check_market_future.py`. Results are in
+  `data/superintelligence/results/appendix_b.txt`. The paper uses these results in
+  `tex/superintelligence/appendix_market.tex`. Concentration is now Section B.8,
+  and ownership and payouts are Section B.9.
+- B.2 distinguishes assigning one manager per account from pooling forecasts within
+  an account. With ten models, the consensus squared error falls 72% relative to one.
+  At unit risk tolerance, pooling adds 32.5 bp per year to the expected client
+  objective before fees. The individual loss comparison in entry 1 held assignment
+  to one manager fixed. Clearing and the utility gain were checked in 500 markets.
+- In B.3 the persistent error belongs to the biased mandate. Its expected statistic
+  reaches two after 900 years in case C. With an informed entrant starting at 1%,
+  the changing consensus has an expected statistic of 1.86506 at that date.
+  Integrating over dates and normal log odds agrees with the simulation of 20,000
+  paths over 900 years at quarterly steps (1.86322). Neither horizon dates discovery.
+- In B.7 disclosure raises effective risk tolerance from 0.75 to 1 in both examples.
+  The premium falls from 3% to 2.25% with no hedges but rises from 0.75% to 1.125%
+  when the cautious client wants the market as a hedge. The script checks category
+  optimality and clearing before and after 500 refinements.
+- Proposition B.6 and Table B.3 combine the selection clock and constant payouts.
+  Across 500 generated markets, the net log-odds drift equals half the squared
+  Sharpe error minus the extra payout rate. A gap of 25 bp reverses the 22.2 bp
+  advantage. At 4%, median informed wealth odds halve in 18.3 years. The break-even
+  error at 15% volatility is 4.24 percentage points, also the threshold in A.3
+  for an expected statistic of two over 50 years. These are fixed-mandate results
+  with no other flows. The calculation leaves changes in legal ownership open.

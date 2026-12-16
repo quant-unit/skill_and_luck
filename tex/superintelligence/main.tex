@@ -83,6 +83,18 @@ Labs surveys \emph{On the Growth-Optimal Portfolio} (Section~7) and
 \emph{Skill and Luck in Financial Portfolios} (December 2026).
 \clearpage
 
+% Keep the main text and both appendices on one contents page.
+\begingroup
+\pdfbookmark[1]{\contentsname}{contents}
+\hypersetup{linktoc=all}
+\fontsize{10.5}{12.3}\selectfont
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.4em}{}{}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
 \section{Introduction}\label{sec:intro}
 
 \noindent\textbf{If superintelligence can solve every investment problem,
@@ -1105,6 +1117,8 @@ forecast fares when the returns arrive.
 \input{appendix_market}   % B: The Superintelligent Capital Market
 
 \clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

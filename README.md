@@ -39,7 +39,7 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
 | superintelligence | `code/superintelligence/check_stock_pricing.py` | Appendix A: propositions, Tables A.1 and A.2, all numbers | no |
-| superintelligence | `code/superintelligence/check_market_future.py` | Appendix B: propositions, Tables B.1 and B.2, all numbers | no |
+| superintelligence | `code/superintelligence/check_market_future.py` | Appendix B: propositions, Tables B.1–B.3, all numbers | no |
 
 `skill_and_luck` is a literature review and has no code or data yet.
 

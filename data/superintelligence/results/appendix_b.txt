@@ -1,27 +1,37 @@
-B.1/B.2  consensus pinned and loss = mean squared error: 500 markets passed.
-B.2  squared Sharpe errors with K independent models:
-  K= 1: individual 0.00903 (exact 0.00903), consensus 0.00903 (exact 0.00903)
-  K= 2: individual 0.00903 (exact 0.00903), consensus 0.00542 (exact 0.00542)
-  K= 5: individual 0.00903 (exact 0.00903), consensus 0.00324 (exact 0.00325)
-  K=10: individual 0.00903 (exact 0.00903), consensus 0.00253 (exact 0.00253)
+B.1/B.2  consensus, loss and private gain from pooling: 500 markets passed.
+B.2  squared Sharpe errors and pooling gain (tau=1, common SD 0.5%, specific SD 1%):
+  K= 1: individual 0.00903 (exact 0.00903), consensus 0.00903 (exact 0.00903), reduction 0%, pooling gain 0.0 bp/year
+  K= 2: individual 0.00903 (exact 0.00903), consensus 0.00542 (exact 0.00542), reduction 40%, pooling gain 18.1 bp/year
+  K= 5: individual 0.00903 (exact 0.00903), consensus 0.00324 (exact 0.00325), reduction 64%, pooling gain 28.9 bp/year
+  K=10: individual 0.00903 (exact 0.00903), consensus 0.00253 (exact 0.00253), reduction 72%, pooling gain 32.5 bp/year
 B.2  posterior floor: simulated 0.016167, exact 0.016154; diffuse prior after 50 years: 0.0400 = N/T.
      Case C: market vol 0.15, kappa^2 = 1/225, one s.e. after 225 years, N/kappa^2 = 450 years.
-B.3  selection clock: simulated mean log-odds change over 600 years 1.3294 (exact 1.3333), sd 1.6237 (exact 1.6330).
-     kappa   drift bp   odds double   1% to 50%   detect: returns   detect: wealth  (years)
-         0.0667        22.2       311.9      2067.8       900.0      3600.0
-         0.1000        50.0       138.6       919.0       400.0      1600.0
-         0.2000       200.0        34.7       229.8       100.0       400.0
-         0.5000      1250.0         5.5        36.8        16.0        64.0
+B.3  selection clock: simulated mean log-odds change over 900 years 1.9939 (exact 2.0000), sd 1.9885 (exact 2.0000).
+     Initial informed share 1%, T=900: biased forecast E[z]=2.00; consensus E[z]=1.86506 (simulated 1.86322).
+     kappa   drift bp   median odds x2   1% to 50%   E[z]=2: forecast / wealth (years)
+    0.0667       22.2            311.9      2067.8             900.0     3600.0
+    0.1000       50.0            138.6       919.0             400.0     1600.0
+    0.2000      200.0             34.7       229.8             100.0      400.0
+    0.5000     1250.0              5.5        36.8              16.0       64.0
 B.3  published calibrations on the clock: Fedyk et al. (gamma = 6, from 50% to 90%)
         N   kappa^2 = d'R^-1 d   their K   years   published
         1              0.01545   0.01545   1706.5   1706
         2              0.04635   0.04635    568.8   569
       100              1.56052   1.56052     16.9   17
       500              7.74080   7.74080      3.4   3.4
-     N = 100: E[h_25] = 3.25, irrational consumption share after 25 years 3.7% (published 3.7%); error per tree 0.124 in Sharpe units; with 30% instead of 3.2% idiosyncratic volatility: 1,483 years.
+     N = 100: E[h_25] = 3.25, median biased consumption share after 25 years 3.7% (published 3.7%); error per tree 0.124 in Sharpe units; with 30% instead of 3.2% idiosyncratic volatility: 1,483 years.
      Yan: error 0.139 in Sharpe units, gamma = 3: expected consumption share halves after 403 years (median path 344); Yan reports almost 400 years.
 B.4  AI capital: premia 1.95% / 2.55%, GOP (0.35, 0.65), workers hold (0.65, 0.35), owners (0.35, 0.65).
+     Full insurance: 2.25% / 2.25%; overinsurance: 2.55% / 1.95%.
 B.5  new market: premium 0, gain 18 bp each, root mean squared tracking error vs all supply 8.49% (was 6%).
 B.6  Gordon: price-dividend ratio 25.0 -> 33.33 (+33.3%); a later buyer overpays 25% of the price.
-B.7  hidden tolerance: harmonic mean 0.75, premium 3.00% pooled vs 2.25% after disclosure; 500 refinements passed.
-B.8  growth vs hedger: 18 bp a year; a 4% payout gap doubles the odds every 17.3 years.
+B.7  category optimality, clearing and effective tolerance: 500 refinements passed.
+     h1=0*m, h2=0: tolerance 0.75 -> 1.00; aggregate hedge 0.00m -> 0.00m; premium 3.000% -> 2.250%.
+     h1=1*m, h2=0: tolerance 0.75 -> 1.00; aggregate hedge 0.75m -> 0.50m; premium 0.750% -> 1.125%.
+B.9  selection with payouts: 500 markets passed; gross advantage 22.222 bp.
+     payout gap   0.000 bp, net log-odds drift   +22.2 bp, median odds double in 311.9 years; P(share rises after 50 years)=59.3168%.
+     payout gap  22.222 bp, net log-odds drift    +0.0 bp, median odds unchanged; P(share rises after 50 years)=50.0000%.
+     payout gap  25.000 bp, net log-odds drift    -2.8 bp, median odds halve in 2,495.3 years; P(share rises after 50 years)=48.8248%.
+     payout gap 400.000 bp, net log-odds drift  -377.8 bp, median odds halve in 18.3 years; P(share rises after 50 years)=0.0031%.
+     4% payout gap: identical portfolios halve informed odds in 17.3 years; break-even error at 15% volatility 4.24 pp, E[z]=2 after 50 years. Hedge cost 18 bp/year.
+     Consensus market premium 2.25%; limiting true premium 2.25% under informed dominance, 1.25% under biased dominance.

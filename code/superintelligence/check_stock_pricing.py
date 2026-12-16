@@ -19,7 +19,7 @@ LN2 = np.log(2)
 
 
 # ----------------------------------------------------------------------------------
-# Proposition A.1  Discount-rate news is human news
+# Proposition A.1  Sources of discount-rate news
 # ----------------------------------------------------------------------------------
 class LinearEconomy:
     """Campbell-Shiller economy in deviations from the steady state.
@@ -112,6 +112,21 @@ def discount_rate_news():
     rank_cf = int(np.sum(sv_cf > 1e-9 * sv_cf[0]))
     check(rank_dr, 2)
     check(rank_cf, econ.n)
+    # A portfolio orthogonal to Sigma m and Sigma H hedges both shocks for
+    # equal durations. For unequal durations the news still has rank two.
+    y, b = X[:, -2:].T
+    dy = y[1:] - econ.phi_y * y[:-1]
+    db = b[1:] - econ.phi_b * b[:-1]
+
+    def discounted_news(rho):
+        return (np.outer(dy, econ.sm * rho / (1 - rho * econ.phi_y))
+                - np.outer(db, econ.sh * rho / (1 - rho * econ.phi_b)))
+
+    basis, _ = np.linalg.qr(np.column_stack([econ.sm, econ.sh]), mode="complete")
+    hedges = basis[:, 2:]
+    check(discounted_news(econ.rho), dr)
+    check(discounted_news(econ.rho.mean()) @ hedges, 0)
+    assert np.linalg.norm(dr @ hedges) > 1e-9
     # Shared-error news is cash-flow news: dr does not move with xi at all.
     dxi = xi[1:] - econ.phi_xi * xi[:-1]
     assert abs(np.corrcoef(dxi, dr[:, 0])[0, 1]) < 0.05
@@ -138,10 +153,12 @@ def discount_rate_news():
     print(f"Prop A.1  {econ.n} stocks, 4000 years: surprise = CF news - DR news (max error < 1e-9); "
           f"DR news = revisions of clearing premia; rank of DR news {rank_dr}, of CF news "
           f"{rank_cf}; true mean surprise = -ebar in 3 states (Monte Carlo, {draws} draws).")
+    print("     Portfolios orthogonal to the market and hedge: zero DR news at equal durations,"
+          " nonzero exposure in the heterogeneous example.")
 
 
 # ----------------------------------------------------------------------------------
-# Propositions A.2-A.3  Micro-efficient, macro-inefficient
+# Propositions A.2-A.3  Micro-efficient, macro-inefficient?
 # ----------------------------------------------------------------------------------
 def samuelson(count=500):
     rng = np.random.default_rng(102)
@@ -157,7 +174,11 @@ def samuelson(count=500):
         lam = np.linalg.solve(G, B.T @ (e / psi))
         alpha = e - B @ lam
         check(B.T @ (alpha / psi), np.zeros(f))
-        kappa2 = e @ np.linalg.solve(Sigma, e)
+        optimal = np.linalg.solve(Sigma, e)
+        kappa2 = e @ optimal
+        # Expected z per sqrt(year) for a prespecified forecast-error portfolio.
+        check(optimal @ e / np.sqrt(optimal @ Sigma @ optimal), np.sqrt(kappa2))
+        assert (alpha @ e)**2 <= (alpha @ Sigma @ alpha) * kappa2 + 1e-14
         factor = lam @ np.linalg.solve(Omega + np.linalg.inv(G), lam)
         resid = alpha @ (alpha / psi)
         check(kappa2, resid + factor)
@@ -169,16 +190,16 @@ def samuelson(count=500):
             ("100 stocks, independent", 100 * (0.01 / 0.30)**2),
             ("500 stocks, independent", 500 * (0.01 / 0.30)**2),
             ("3000 stocks, independent", 3000 * (0.01 / 0.30)**2)]
-    print(f"Prop A.2  kappa^2 = residual + factor term: {count} factor models passed.")
-    print("     1 pp error in            kappa    odds double   detect (z=2)   (years)")
+    print(f"Prop A.2  test bound and kappa^2 = residual + factor term: {count} factor models passed.")
+    print("     1 pp error in                                  kappa  median odds x2   E[z]=2 (years)")
     for name, k2 in rows:
-        print(f"     {name:42s} {np.sqrt(k2):6.3f} {LN2 / (k2 / 2):10.1f} {4 / k2:12.1f}")
+        print(f"     {name:42s} {np.sqrt(k2):8.3f} {LN2 / (k2 / 2):15.1f} {4 / k2:13.1f}")
     check(LN2 / ((0.01 / 0.15)**2 / 2), 450 * LN2)
     n, T = 500, 50
     stock = 0.30 * 2 / np.sqrt(n * T)
     market = 0.15 * 2 / np.sqrt(T)
-    print(f"     Hidden for {T} years at z<2: residual error per stock <= {100 * stock:.2f} pp "
-          f"(N={n}), market error <= {100 * market:.2f} pp; ratio {market / stock:.1f} "
+    print(f"     Known direction, E[z]=2 at {T} years: RMS residual error per stock {100 * stock:.2f} pp "
+          f"(N={n}), market error {100 * market:.2f} pp; ratio {market / stock:.1f} "
           f"= sqrt(N) * 0.15/0.30.")
     check(market / stock, np.sqrt(n) * 0.5)
 
@@ -261,10 +282,11 @@ def foresight():
     print("Prop A.4  foresight: E[R] = R and Var_t(R) = exact formula in random states "
           "(2,000,000 draws each, h = 0, 1, 5, 10); on the expected path Var = rho^(2h) Var_0.")
     print("     volatility factor rho^h, rho = PD/(1+PD):")
-    print("       PD     h=1     h=5    h=10   exp(-5/PD)")
+    print("       PD     h=1     h=5    h=10   exp(-5/PD)   reduction at h=5")
     for pd in (10, 25, 50):
         rho = pd / (1 + pd)
-        print(f"     {pd:4d}  {rho:.3f}  {rho**5:.3f}  {rho**10:.3f}   {np.exp(-5 / pd):.3f}")
+        print(f"     {pd:4d}  {rho:.3f}  {rho**5:.3f}  {rho**10:.3f}   {np.exp(-5 / pd):.3f}"
+              f"              {1 - rho**5:.0%}")
     print("     market at fixed r = 2% and tau = 0.75 (no hedges), calibrated to "
           "premium 3%, vol 15%, P/D 25 at h = 0:")
     print("        h   premium   vol      P/D")
@@ -375,16 +397,46 @@ def elasticity():
 def duration():
     e, vol = 0.01, 0.15
     print("Prop A.7  shared growth error e = 1 pp:")
-    print("       true P/D   market P/D   overvalued   loss at correction")
-    for pd in (25, 50, 80):
-        market = pd / (1 - e * pd)
-        check(1 - pd / market, e * pd)
-        print(f"     {pd:8.0f} {market:12.1f} {100 * (market / pd - 1):11.0f}% "
-              f"{100 * e * pd:17.0f}%")
-    check(25 / (1 - 0.25), 100 / 3)
+    # Equal current dividend flows of one. Reprice directly from the perceived
+    # growth rates and compare with the duration formulas at fixed required returns.
+    required = np.array([0.05, 0.04, 0.03])
+    growth = required - 1 / np.array([25., 50., 80.])
+    price = 1 / (required - growth)
+    biased = 1 / (required - (growth + e))
+    check(biased, [100 / 3, 100, 400])
+    check(biased, price / (1 - e * price))
+    check(1 - price / biased, e * price)
+    print("       true P/D   market P/D   yield before/after bias   overvalued   loss at correction")
+    for pd, market in zip(price, biased):
+        print(f"     {pd:8.0f} {market:12.1f}        {1/pd:6.2%} / {1/market:6.2%}    "
+              f"{market / pd - 1:11.0%} {1 - pd / market:18.0%}")
+
+    # True expected returns at the biased prices, before any repricing.
+    actual = 1 / biased + growth
+    spread_error = np.subtract.outer(required, required) - np.subtract.outer(actual, actual)
+    errors = required - actual
+    check(errors, np.full(len(price), e))
+    check(spread_error, np.zeros_like(spread_error))
+    weights = biased / biased.sum()
+    check(weights @ errors, e)
+    ratios = np.divide.outer(price, price)
+    biased_ratios = np.divide.outer(biased, biased)
+    distortion = biased_ratios / ratios - 1
+    check(distortion, e * np.subtract.outer(price, price) / (1 - e * price[:, None]))
+    check([ratios[1, 0], biased_ratios[1, 0], distortion[1, 0]], [2, 3, 0.5])
+    print(f"     Stocks 2 vs 1: price ratio {ratios[1, 0]:.0f} -> {biased_ratios[1, 0]:.0f} "
+          f"({distortion[1, 0]:+.0%}); absolute spread forecast error {abs(spread_error[1, 0]) * 1e4:.0f} bp.")
+    print(f"     Value-weighted forecast error across the three stocks: {weights @ errors * 1e4:.0f} bp.")
+    # Give the first two stocks the covariance and fixed supply weights of case C.
+    direction = np.linalg.solve(COV, errors[:2])
+    check(direction / direction.sum(), HALF)
+    check(np.array([-1., 1.]) @ errors[:2], 0)
     k2 = (e / vol)**2
+    check(direction @ errors[:2], k2)
+    print(f"     Case C: optimal test weights {HALF}, kappa = {np.sqrt(k2):.4f}, "
+          f"E[z]=2 after {4 / k2:.0f} years.")
     print(f"     no finite price for P/D >= {1 / e:.0f}; kappa = {e / vol:.4f} for every P/D: "
-          f"detection {4 / k2:.0f} years, odds double {LN2 / (k2 / 2):.0f} years.")
+          f"single-stock E[z]=2 after {4 / k2:.0f} years.")
 
 
 if __name__ == "__main__":

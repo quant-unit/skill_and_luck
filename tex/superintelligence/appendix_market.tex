@@ -16,96 +16,77 @@
 \def\theHproposition{B.\arabic{proposition}}
 \setcounter{proposition}{0}
 
-The body of the paper asks which portfolio a superintelligent system would
-choose for one client at given prices. \Cref{app:stock} asks how such
-systems would price a single stock. This appendix asks what a capital
-market run by them would look like. The two questions differ. To
-answer the first, the paper holds fixed what such a market would change
-most: the supply of securities and their risk, the menu of contracts, the
-size of a shared error, the wealth behind each mandate and the number of
-competing systems. We relax these assumptions one at a time.
+A retirement fund hires the only manager who gets the market premium
+right. A second fund overestimates it by one percentage point every year.
+Both managers maximize expected log growth. The retirement fund pays
+benefits. The second fund reinvests everything. Which fund will hold most
+of the market in the long run?
 
-\paragraph{Status of the results.} The propositions below are our own
-calculations from standard ingredients. Every number is printed by
-\texttt{code/superintelligence/check\_market\_future.py}, which also checks
-each identity in 500 generated markets. Statements marked as conjectures are
-not derived.
+At the volatility of case~C in \Cref{sec:example}, the better forecast
+earns 22.2 basis points a year in additional expected log growth. A payout
+gap of just 25 basis points reverses that advantage. If the forecasting
+error persists and there are no other flows, the retirement fund's share
+of invested wealth tends to zero (\Cref{sec:b_wealth}).
 
-\subsection{What the thought experiment already shows}\label{sec:b_shows}
+\subsection{What can intelligence overcome?}\label{sec:b_shows}
 
-Three findings of the body seem to us the most interesting.
-
-\paragraph{Clearing sets the consensus, accuracy does not.} Average the forecasts
-of all managers. By \eqref{eq:clearing}, in every equilibrium of
-\Cref{prop:clearing},
+Could an observer detect the mistake by interviewing every manager?
+Weighting forecasts by the managers' shares \(p_j\) of each client's
+wealth gives, by \Cref{prop:clearing},
 \begin{equation}\label{eq:b_consensus}
   \bar f=\sum_j p_j(\mu+e_j)=\mu+\bar e=\frac{\Sigma(m-\bar h)}{\bar\tau}.
 \end{equation}
-Supply, aggregate hedging demand and risk tolerance determine the consensus
-forecast. Its accuracy does not enter. An observer who knows supply, risk,
-hedges and risk tolerances can compute the consensus without asking a single
-manager. A survey of superintelligent forecasts would
-therefore report the same number whether the systems are right or wrong. Only
-the true drift \(\mu\) depends on the common error, and only later returns
-reveal it.
+Anyone who knows supply, risk, hedges and risk tolerances can compute
+the consensus without asking a single manager. To learn its error
+\(\bar e\) the observer needs independent evidence. Even accurate
+return spreads can hide a shared mistake (\Cref{sec:a_summary}).
 
-\paragraph{Dispersion reports agency, not ignorance.} In
-\Cref{prop:learning}, better knowledge of clients raises active risk between
-clients by \(K\). A regulator who reads rising tracking error as rising
-speculation would misread a market in which advice has improved.
+Holdings pose a different difficulty. Better advice can raise tracking
+error (\Cref{prop:learning}), and even perfect forecasts need not make
+the market growth-optimal (\Cref{eq:condition}).
+\Cref{tab:b_fixed} groups the extensions under three questions. The script
+\texttt{code/\allowbreak superintelligence/\allowbreak check\_market\_future.py}
+checks the identities and reproduces the numerical examples.
 
-\paragraph{The market is the GOP only by a coincidence of averages.} By
-\eqref{eq:condition}, universal delegation to equally capable systems makes
-the market growth-optimal only if aggregate hedging demand, aggregate risk
-tolerance and the mean error happen to offset.
-
-Each finding rests on an assumption that a superintelligent capital market
-would relax. \Cref{tab:b_fixed} lists these assumptions and the sections
-that relax them.
-
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
-\caption{\textbf{What the superintelligent portfolio holds fixed.} Each row
-names an assumption of the body, how a superintelligent capital market could
-change it and the section that relaxes it.}
+\caption{\textbf{From one account to a capital market.}}
 \label{tab:b_fixed}
 \small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}
- >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
- >{\raggedright\arraybackslash}p{.075\linewidth}@{}}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}
+ >{\raggedright\arraybackslash}X r@{}}
 \toprule
-\textbf{Object} & \textbf{In the body} & \textbf{In a superintelligent market} & \textbf{Section}\\
+\textbf{Change} & \textbf{Implication} & \textbf{Section}\\
 \midrule
-Forecast errors & Inputs, of any size & A floor set by data and the common prior & \ref{sec:b_info}\\[3pt]
-Correction & None; errors persist & Wealth moves to better systems; outcomes accumulate & \ref{sec:b_clock}\\[3pt]
-Supply \(m\) and hedges \(h_i\) & Fixed & AI capital changes what is supplied and who needs which hedge & \ref{sec:b_supply}\\[3pt]
-Securities & \(n\) traded; part of each liability unhedgeable & New contracts in zero net supply & \ref{sec:b_complete}\\[3pt]
-Welfare & Decision loss at prevailing prices & Price level, cohorts of savers, real investment & \ref{sec:b_pays}\\[3pt]
-Client information & Hedges learned; risk tolerance known & Risk tolerance learned too & \ref{sec:b_prefs}\\[3pt]
-Wealth shares & Fixed, with human principals & Compounding, payouts, non-consuming capital & \ref{sec:b_wealth}\\[3pt]
-Competition & Price takers & Few systems with price impact & \ref{sec:b_few}\\
+\multicolumn{3}{@{}l}{\emph{What can intelligence overcome?}}\\
+Learning from data & Managers can learn the same wrong answer & \ref{sec:b_info}\\
+An informed entrant & Evidence and wealth accumulate at different rates & \ref{sec:b_clock}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{What changes when everyone delegates?}}\\
+AI displaces workers & Workers buy shares in the firms that replace them & \ref{sec:b_supply}\\
+New contracts & Foresight can undo the insurance they provide & \ref{sec:b_complete}\\
+A shared pricing error & A seller can gain at the next buyer's expense & \ref{sec:b_pays}\\
+Clients reveal preferences & The market premium can rise or fall & \ref{sec:b_prefs}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Who ultimately owns the market?}}\\
+Concentrated management & Large managers may trade strategically & \ref{sec:b_few}\\
+Unequal payouts & The better forecaster can lose its wealth share & \ref{sec:b_wealth}\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Intelligence is not information}\label{sec:b_info}
 
-The limiting experiment of \Cref{sec:forces} lets every system recover the true
-conditional return distribution from public information. Intelligence alone
-cannot do this. An expected return is a mean, and means are learned slowly.
-The standard error of a sample mean return with 15\% volatility is
-\(15\%/\sqrt T\). After 225 years it is still one percentage point, the
-error of case C. Case C therefore does not describe a badly built system.
-It describes what an ideal estimator of the market premium would still get
-wrong after more than two centuries of stationary data.
+At 15\% annual volatility the standard error of the mean of \(T\)
+independent annual returns is \(15\%/\sqrt T\). After 225 years the
+one-point error of case~C is still only one standard error.
 
 \begin{proposition}[Common prior, common error]\label{prop:b_floor}
-Let \(\mu\) be constant and \(\Sigma\) known. Every system updates the same
-Gaussian prior \(\mu\sim N(\mu_0,\Omega)\) with the same \(T\) years of excess
-returns, and the return law stays fixed while the systems learn. Then all
-forecasts coincide, \(F=0\), and the common error \(\bar e\), the posterior
-mean minus \(\mu\), satisfies
+Hold \(\mu\) and the known \(\Sigma\) fixed in \eqref{eq:returns}.
+Every system updates the same prior \(\mu\sim N(\mu_0,\Omega)\) with
+the same \(T\) years of returns. Then \(F=0\) and the shared error
+\(\bar e\), the posterior mean minus \(\mu\), satisfies
 \begin{equation}\label{eq:b_floor}
   \E\dual{\bar e}^2=\operatorname{tr}\!\left(\Sigma^{-1}V_T\right),
   \qquad V_T=\left(\Omega^{-1}+T\Sigma^{-1}\right)^{-1}.
@@ -121,26 +102,22 @@ expectation of \(\bar e^\top\Sigma^{-1}\bar e\). For a diffuse prior,
 \(\Omega^{-1}\to0\) and \(V_T=\Sigma/T\).
 \end{proof}
 
-Two consequences follow. First, with a diffuse prior the two-stock market
-reaches case C's squared Sharpe-ratio error, \(\dual{z}^2=1/225\), only after
-450 years. With hundreds of securities the error never becomes small. A
-superintelligent system must therefore rely on a prior: an asset pricing
-model, a model of cash flows, or data other than returns. Second, agreement
-among Bayesian systems then reveals a common prior, not the truth. The
-monoculture of \Cref{sec:mono} becomes a monoculture of priors.
+With a diffuse prior the expected squared error for the two-stock market
+reaches case~C's \(\dual{z}^2=1/225\) after 450 years. Each additional
+unrestricted mean adds \(1/T\) to the expected squared error. A model of
+cash flows or a restriction on risk premia can reduce the number of means
+to estimate. If every manager uses the same restriction, the same mistake
+can survive across all accounts.
 
-Data other than returns can shrink \(V_T\) faster. It also changes what
-efficiency looks like. In \citet{MartinNagel2022}, investors learn how many
-characteristics predict cash flows and set prices with optimal real-time
-updating. When the number of characteristics is comparable to the number of
-assets, in-sample tests reject market efficiency with high probability,
-while out-of-sample tests keep their meaning. If superintelligent systems learn from
-high-dimensional data, in-sample anomalies may become more common, not less.
-Their model lets prices respond to learning, which \Cref{prop:b_floor} does
-not. The companion survey \emph{On the Growth-Optimal Portfolio}
-(its Appendix~B) measures the same cost of learning in units of log growth.
+In \citet{MartinNagel2022}, prices respond as investors learn how
+characteristics predict cash flows. With nearly as many characteristics
+as assets, in-sample tests often reject efficiency even under optimal
+updating. Out-of-sample tests retain their meaning. Here we hold the
+return law fixed to isolate the cost of estimation.
 
-Would diversity of models help? The answer depends on whom it should help.
+\paragraph{Who gains from model diversity?} Ten managers can each advise
+a tenth of every client type, or every client can use the average of all
+ten forecasts. The market sees the same consensus. What does the client gain?
 
 \begin{proposition}[Whose problem is a shared error?]\label{prop:b_whose}
 In the unconstrained market of \Cref{prop:clearing},
@@ -152,6 +129,13 @@ Let \(K\) managers of equal size have errors \(e_j=c+u_j\), with \(u_j\)
 independent of each other and of \(c\), mean zero and covariance \(\Psi\).
 Then \(\E\dual{e_j}^2=\E\dual{c}^2+\operatorname{tr}(\Sigma^{-1}\Psi)\) for every
 \(K\), while \(\E\dual{\bar e}^2=\E\dual{c}^2+\operatorname{tr}(\Sigma^{-1}\Psi)/K\).
+If every adviser uses the average forecast with the same client information,
+clearing returns stay fixed. For client \(i\), the expected gain relative
+to random assignment to one manager is
+\begin{equation}\label{eq:b_pool}
+   \frac{\tau_i}{2}\left(1-\frac1K\right)
+     \operatorname{tr}(\Sigma^{-1}\Psi).
+\end{equation}
 \end{proposition}
 \begin{proof}
 By \eqref{eq:F}, \(F=T_2\sum_j p_j\dual{e_j-\bar e}^2\). The first and third
@@ -159,34 +143,47 @@ terms of \eqref{eq:loss} sum to
 \(\tfrac{\bar\tau}{2}\big(\sum_j p_j\dual{e_j-\bar e}^2+\dual{\bar e}^2\big)
 =\tfrac{\bar\tau}{2}\sum_j p_j\dual{e_j}^2\). The second statement follows
 from independence and \(\bar e=c+\sum_j u_j/K\).
+
+By \eqref{eq:choice}, averaging forecasts gives each client the average
+of the \(K\) portfolios. Aggregate demand is unchanged. The linear part
+of \eqref{eq:client} averages
+exactly, so the gain comes from the quadratic term. With
+\(\bar w_i=K^{-1}\sum_j w_{ij}\), it is
+\[
+  \frac{1}{2\tau_i K}\sum_j\norm{w_{ij}-\bar w_i}^2
+  =\frac{\tau_i}{2K}\sum_j\dual{e_j-\bar e}^2 .
+\]
+Taking expectations gives \eqref{eq:b_pool}.
 \end{proof}
 
-A client's decision loss depends only on how wrong its own manager is. Whether
-other managers share the mistake does not matter to the client. The split of
-\eqref{eq:loss} into disagreement and common error is a split of mean squared
-individual error. Sharing matters through prices. The consensus error sets the
-market premium in \eqref{eq:premium}, the GOP in \eqref{eq:gop} and the
-opportunity of an informed outsider in \eqref{eq:outside}. \Cref{sec:b_pays}
-shows that it also sets the price at which later savers buy. In the script's
-example, the model-specific error per stock is twice the common one. Ten
-independent models then cut the squared error of the consensus by 72\% and
-leave every client's own error unchanged. A system as accurate as the popular
-one but with independent mistakes improves prices for everyone and does nothing
-for its own clients. Diversity of models is a public good, and no client pays for it.
-This parallels \citet{KleinbergRaghavan2021}, where each firm prefers the more
-accurate common ranking and all firms together select worse candidates. Here
-the mechanism runs through prices.
+In the two-stock example let \(c\) and \(u_j\) have independent, mean-zero
+components with standard deviations of 0.5 and 1 percentage point
+respectively. Moving from one model to ten reduces the
+expected squared error of the consensus by 72\%. If each client still
+receives one forecast, expected individual forecast loss at prevailing
+prices is unchanged. A client with \(\tau_i=1\) who can combine all ten
+instead gains 32.5 basis points per year in the objective before fees.
+Everyone still bears the common error \(c\).
 
-\subsection{How fast would the market correct a shared error?}\label{sec:b_clock}
+The distinction matters for incentives. A manager can sell the benefit
+of combining forecasts to a client. The effect of using a different model
+on the prices paid by other investors is harder to charge for. A similar
+gap between private and collective incentives arises in the hiring model
+of \citet{KleinbergRaghavan2021}. Whether the market supplies too little
+diversity depends in part on who can buy and combine the forecasts.
 
-In case C every manager makes the same error, and nothing inside the model
-removes it. Two forces could. Wealth could move to better systems, and outcomes
-could reveal the error. Both run on the same clock.
+\subsection{How fast do evidence and wealth accumulate?}\label{sec:b_clock}
+
+Suppose a manager discovers the mistake in case~C. She can publish a
+forecast that others can test, trade on it, or do both. The time it
+takes to find the mistake lies outside the next experiment. We start
+when the manager already knows it and has capital to invest.
 
 \begin{proposition}[The selection clock]\label{prop:b_clock}
 Hold \(m\) and \(\Sigma\) fixed. Two log-growth mandates, \((\tau,h)=(1,0)\),
-share the market without flows. An informed mandate with \(e=0\) has wealth
-share \(x_t\). A biased mandate has error \(e\). Then
+share the market without flows. An informed mandate forecasts \(\mu_t\)
+and has wealth share \(x_t\), with \(0<x_0<1\). A biased mandate
+forecasts \(\mu_t+e\) for a constant \(e\ne0\). Then
 \(\mu_t=\Sigma m-(1-x_t)e\), and the log-odds \(\ell_t=\log\{x_t/(1-x_t)\}\)
 satisfy
 \begin{equation}\label{eq:b_clock}
@@ -206,32 +203,30 @@ formula, \(d\log(W^I_t/W^B_t)\) has drift
 \(\ell_t=\log(W^I_t/W^B_t)\).
 \end{proof}
 
-The rate \(\kappa\) is the error expressed as a Sharpe ratio: the Sharpe ratio
-of the portfolio that bets against the error. In case C, \(\kappa=1/15\), one
-percentage point on a market with 15\% volatility. The drift
-\(\tfrac12\kappa^2\) equals 22.2 basis points, the decision loss \(L_C\) in
-\eqref{eq:biascase}. For log-growth mandates, a client's decision loss and its
-loss of relative wealth are the same number.
+At the calibration of case~C, \(\kappa=1/15\), one percentage point on a
+market with 15\% volatility. The informed manager gains 22.2 basis points
+per year in expected log wealth relative to her rival. This is precisely
+the decision loss \(L_C\) in \eqref{eq:biascase}. Her advantage over the
+rival stays constant even as her success makes the consensus more accurate.
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{How long a shared error survives.} The error \(\kappa\) is
-measured as a Sharpe ratio. The second column expresses it as an error in
-the premium of a market with 15\% volatility. ``1\% to one half'' is the
-horizon after which an informed entrant starting with 1\% of wealth holds
-more than half with probability one half. Detection times are the horizons
-at which the expected \(z\)-statistic reaches two: \(4/\kappa^2\) for a test of the
-consensus along \(e\) with known \(\Sigma\), and \(16/\kappa^2\) for relative
-wealth.}
+\caption{\textbf{Wealth selection and evidence against a persistent error.}
+The market error assumes 15\% volatility. The next three columns give
+annual log-odds drift, years for median wealth odds to double and years
+for an entrant starting at 1\% to reach a median share of one half.
+The last two columns give years to an expected statistic of two for the
+biased forecast in the known error direction and for the change in log
+wealth odds.}
 \label{tab:b_clock}
 \small
 \renewcommand{\arraystretch}{1.13}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
 \toprule
 \(\kappa\) & \textbf{Market error} & \textbf{Drift} & \textbf{Odds double} &
-\textbf{1\% to one half} & \multicolumn{2}{c}{\textbf{Detection (years)}}\\
+\textbf{1\% to one half} & \multicolumn{2}{c}{\(\E Z_T=2\) \textbf{(years)}}\\
 \cmidrule(l){6-7}
-& & & \textbf{(years)} & \textbf{(years)} & \textbf{Returns} & \textbf{Wealth}\\
+& & & \textbf{(years)} & \textbf{(years)} & \textbf{Forecast} & \textbf{Wealth}\\
 \midrule
 \(1/15\) (C) & 1.0 pp & 22.2 bp & 312 & 2{,}068 & 900 & 3{,}600\\
 0.10 & 1.5 pp & 50.0 bp & 139 & 919 & 400 & 1{,}600\\
@@ -241,47 +236,74 @@ wealth.}
 \end{tabular*}
 \end{table}
 
-\Cref{tab:b_clock} shows the result. In case C the odds of the informed
-mandate double every 312 years. Returns reveal the error at two standard
-errors after 900 years, relative wealth after 3{,}600. Errors spread over many
-independent sources of risk add up in \(\kappa^2\) and disappear fast. An error
-about the market's own premium is one Sharpe ratio on one asset and can last
-for centuries. Published calibrations span this range, and
-\eqref{eq:b_clock} accounts for both ends. Both papers use power utility with
-a common risk aversion \(\gamma\). The log-odds of consumption shares are then
-\(\ell_t/\gamma\) and move \(\gamma\) times more slowly than the log-odds of
-wealth in \Cref{prop:b_clock}.
+\paragraph{How long does each comparison take?} The median wealth odds double after
+\(2\log 2/\kappa^2\) years. Starting at 1\%, the informed mandate reaches a
+median share of one half after \(2\log 99/\kappa^2\) years. For case~C
+these horizons are 312 and 2,068 years (\Cref{tab:b_clock}). Neither is a
+deadline for the market to correct the error.
+
+An observer who knows the direction \(e\) and covariance \(\Sigma\) can
+test the biased manager's forecast as in \eqref{eq:a_test}. Its expected
+statistic is \(\kappa\sqrt T\), reaching two after \(4/\kappa^2\) years.
+The expected change in log wealth odds divided by its standard deviation
+is \(\kappa\sqrt T/2\), reaching two after \(16/\kappa^2\) years. In case~C
+the two figures are 900 and 3,600 years.
+
+\paragraph{Whose forecast is being tested?} A survey of the market gives
+a different answer. The biased manager keeps making the same error \(e\),
+but the consensus error is \((1-x_t)e\). Put \(w=\Sigma^{-1}e\). For the
+cumulative forecast residual scaled by its noise under a correct forecast,
+\begin{equation}\label{eq:b_test}
+  Z_T^{\rm con}=\frac{\int_0^T w^\top(\bar f_t\,dt-dR_t)}{\kappa\sqrt T},
+  \qquad
+  \E Z_T^{\rm con}=\frac{\kappa}{\sqrt T}
+                 \int_0^T \big(1-\E x_t\big)\,dt .
+\end{equation}
+Indeed, \(w^\top e=\kappa^2\) and the Brownian integral has mean zero.
+With an initial informed share of 1\%, integrating over the normal law
+of \(\ell_t\) gives an expected statistic of 1.87 for the consensus after
+900 years, against 2 for the biased manager. As wealth moves toward the
+informed manager, each new observation supplies less evidence of the
+original consensus error.
+
+\paragraph{Why published estimates differ.} Two calibrations illustrate
+how much the number of independent risks matters. Both use power utility
+with common risk aversion \(\gamma\). The change in log consumption odds
+is the change in the log likelihood ratio divided by \(\gamma\). For
+comparison we scale the log-odds change in \eqref{eq:b_clock} by the
+same factor.
 
 \citet[Figure~2B]{Yan2008} reports nearly 400 years for an expected wealth
 share to halve. His investor overstates the market's Sharpe ratio of 0.277 by
 half, so \(\kappa=0.139\), and \(\gamma=3\). The clock gives 403 years for the
 expected consumption share to halve. Yan plots the wealth share, which differs
-from the consumption share unless \(\gamma=1\), so the match is approximate. In
-the calibration of
-\citet{FedykHeyerdahlLarsenWalden2013}, an investor who mistakes expected
-returns by 20\% loses almost 95\% of consumption and wealth in about 25 years.
-The error overstates dividend growth for half of 100 Lucas trees and
-understates it for the other half. It is orthogonal to the market, and their
-transfer index is \(\kappa^2=\dual{e}^2\), which grows with the number of
-trees. With \(\gamma=6\), the clock gives their times for the consumption share
-to reach 90\%: 1{,}706 years with one tree, 569 with two, 17 with 100 and 3.4
-with 500. Per tree the error is about as large as Yan's, 0.124 in Sharpe
-units. What separates the two papers is the number of independent sources of
-risk. Their trees also have only 3.2\% idiosyncratic volatility, the
-volatility of aggregate dividends. With 30\%, as for single stocks, the same
-error in growth would take about 1{,}500 years instead of 17.
+from the consumption share unless \(\gamma=1\), so the match is approximate.
 
-The shared error most likely to survive a superintelligent market is
-therefore the error about the market as a whole. It is the hardest to learn
-(\Cref{prop:b_floor}), the slowest to be selected away (\Cref{prop:b_clock})
-and invisible in holdings and forecasts \eqref{eq:b_consensus}. If every
-system shares it, no informed wealth exists to grow. Correction then requires
-entry from outside the monoculture.
+In the calibration of \citet{FedykHeyerdahlLarsenWalden2013}, an investor
+overstates dividend growth by 20\% on half of 100 Lucas trees and
+understates it by as much on the other half. The investor's consumption
+share falls from 50\% to 3.7\% in 25 years on the median path.
+The error is orthogonal to the market, and their
+transfer index is \(\kappa^2=\dual{e}^2\), which grows with the number of
+trees. With \(\gamma=6\), the median consumption share of the informed
+investor rises from 50\% to 90\% in 1{,}706 years with one tree, 569 with
+two, 17 with 100 and 3.4 with 500. The error per tree, 0.124 in Sharpe
+units, is close to Yan's. Here many independent errors accumulate, and
+each tree has only 3.2\% idiosyncratic volatility. Raising it to 30\%
+would stretch the 17 years to about 1,483.
+
+An error about a single common risk can therefore survive even in a
+market with thousands of stocks. A mistake in one isolated stock can be
+harder still to detect (\Cref{tab:a_where}). If everyone shares the error,
+wealth selection cannot even begin. Someone must first revise a forecast
+or enter with a different one. \Cref{sec:b_wealth} asks whether that
+person can keep enough capital invested to change the consensus.
 
 \subsection{Who owns the machine?}\label{sec:b_supply}
 
-The body fixes the supply weights \(m\). A superintelligent economy would
-change both what is supplied and who needs which hedge. Reinterpret the two
+What changes when everyone delegates? Even a manager with perfect
+forecasts must know how a client's livelihood depends on the firms in
+the portfolio. Keep the supply weights \(m\) fixed and reinterpret the two
 stocks of \Cref{sec:example}. Stock~1 is the firms that own AI capital and
 stock~2 is the rest. Half of all wealth belongs to workers whose future earnings
 fall when stock~1 outperforms stock~2. An income exposure enters \(h_i\)
@@ -300,13 +322,14 @@ premium 60 basis points below the rest, and the GOP underweights it by 15
 percentage points. A superintelligent capital market could be dominated by AI
 firms in capitalization and still pay a low premium on them.
 
-Insurance outside markets changes this demand. A transfer that exactly offsets
-displacement sets \(h_W=0\), and both premia return to 2.25\%. A transfer
-financed by AI profits that more than offsets it, say \(h_W=-d\), reverses
-the tilt: 2.55\% on AI capital and 1.95\% on the rest. The design of
-redistribution thus sets the portfolio demand for AI capital and its price of
-risk. The conditional equilibrium cannot say how \(m\) and \(\Sigma\)
-themselves evolve. Uneven data may matter here.
+Insurance outside markets changes that demand. Hold owners' exposures
+fixed. A transfer that exactly offsets displacement sets \(h_W=0\), and
+both premia return to 2.25\%. A transfer that more than offsets it, say
+\(h_W=-d\), reverses the tilt. AI capital then earns 2.55\% and the rest
+1.95\%. This calculation isolates workers' demand. Financing the transfer
+by taxing owners could change their hedges too. The conditional equilibrium
+also leaves the evolution of \(m\) and \(\Sigma\) open.
+
 \citet{FarboodiMatrayVeldkampVenkateswaran2022} find that stock prices became
 more informative mainly for large growth firms, for which data became more
 abundant. A superintelligent market could be efficient where it is large and
@@ -345,52 +368,57 @@ and zero net supply gives \(\mu_\eta\). Substituting yields client \(i\)'s gain
 Weighting by \(s_i\) gives the average.
 \end{proof}
 
-When exposures offset in aggregate, as for the worker and the pension plan,
-the contract carries no premium and every client hedges fully. The market
-portfolio, its premium and the GOP over the original securities do not move.
-The whole gain comes from deviations from the average exposure. Aggregate risk
-\(\bar h_\eta\) can only be moved to someone else, at a price. Suppose
-clients A and B of case B also carry opposite orthogonal wage risk with 6\%
-volatility. A wage contract between them gains each 18 basis points per year.
-Root mean squared tracking error against total supply, in which the contract
-has zero weight, rises from 6\% to 8.49\%. Completing markets thus makes the
-capitalization-weighted index a smaller part of what investors hold. Measured
-active risk rises although no one bets against the market.
+When exposures offset in aggregate, the contract carries no premium and
+every client hedges fully. Suppose clients A and B of case~B also bear
+opposite orthogonal wage risk with 6\% volatility. A wage contract gains
+each 18 basis points per year. Root mean squared tracking error against
+total supply rises from 6\% to 8.49\%. Both clients move further from the
+index because they can now insure their wages.
+
+Now let the same system that designs the contract predict wages perfectly
+before the clients can sign. By \Cref{prop:a_insurance} they lose all 18
+basis points. Better contract design expands the risks people can share.
+Earlier public information shortens the time they have to share them.
 
 \subsection{Who pays for a shared error?}\label{sec:b_pays}
 
-The decision loss in \eqref{eq:loss} is of second order in the error: 22.2
-basis points for an error of 100 basis points in case C. \Cref{cor:monoculture} adds the
-first-order fall in the forward premium, \(m^\top z\). Neither counts the
-moment at which the error arrives. With fixed supply, a common bullish error
-raises prices at once. Holders at that moment gain at the expense of everyone
-who buys later.
+Three people can give different answers about the cost of the same
+mistake. A client choosing a portfolio at prevailing prices loses 22.2
+basis points a year in case~C (\Cref{sec:example}). A saver asking what
+the market will earn faces a forward premium lower by 100 basis points
+(\Cref{cor:monoculture}). A buyer who trades with an existing shareholder
+also cares about the price at which they exchange the shares.
 
-A Gordon calculation, outside the model, shows the size. Take a claim on
-dividends growing at a constant rate, priced at a required return 4
-percentage points above that rate. Its price is 25 times the dividend. A
-shared error that lowers the required return by one percentage point raises
-the multiple to 33.3, a rise of one third. The forward return falls by the
-100 basis points of case C. A buyer at the new price pays 33.3 for dividends
-worth 25 at the true rate and so loses a quarter of the price, \(z\) divided
-by the spread of 4 points. The loss is of first order in \(z\). It transfers
-wealth between cohorts of savers. Whoever holds when the error appears gains,
-and later buyers such as young savers and new pension contributions lose.
+Take the first stock of \Cref{sec:a_duration}. Before the error its
+dividend yield is 4\%. At a fixed required return, a one-point overestimate
+of growth raises the price from 25 to \(33\frac13\) times the dividend.
+A shareholder who sells at that price receives a third more. The buyer
+pays a quarter of the purchase price above the valuation under correct
+beliefs. An immediate correction would cost the buyer that quarter.
+If the error persists, the buyer earns a lower expected return and may
+resell at the same inflated multiple.
 
-Prices also steer capital \citep{Hayek1945}. Firms can sell overpriced equity
-and invest the proceeds. Managers and lenders read prices as signals
-\citep{BondEdmansGoldstein2012}. A shared error therefore moves real
-investment toward the sectors it flatters. The conditional equilibrium shuts
-this channel by fixing supply, and we do not quantify it. We conjecture that
-it is the largest cost of a monoculture in a superintelligent capital market.
-The portfolio measures of this paper cannot see it.
+The transfer depends on who trades. A young saver contributing to a
+pension fund buys at the inflated price. A retiree selling to finance
+consumption realizes the gain. A shareholder who holds through both the
+rise and its reversal makes no such sale. The three measures above answer
+different questions and cannot be added.
 
-\subsection{Learning preferences moves prices, learning hedges does not}\label{sec:b_prefs}
+There may also be a cost beyond the transfer. Firms can issue overpriced
+equity to finance investment, and managers and lenders use prices as
+signals \citep{Hayek1945,BondEdmansGoldstein2012}. We conjecture that
+investment directed toward firms whose prospects the common model
+overstates could be the largest cost of a monoculture. Fixed supply
+excludes this response from our calculation.
 
-In the body, disclosure refines the estimate of \(h_i\) and preserves
-\(\bar h\). Drift and GOP stay fixed (\Cref{tab:parameters}). Risk tolerance
-is known. Suppose instead that an adviser must give one portfolio to a
-category whose risk tolerances it cannot see.
+\subsection{When does better advice lower the market premium?}\label{sec:b_prefs}
+
+In the body the adviser knows risk tolerance. Learning more about hedges
+preserves \(\bar h\), so the drift and GOP stay fixed
+(\Cref{tab:parameters}). An adviser might also learn about risk tolerance
+through the outcome-based choices of \citet{GoldsteinJohnsonSharpe2008}.
+Suppose the adviser must give one portfolio to everyone in a category
+until clients disclose their types.
 
 \begin{proposition}[Hidden risk tolerance]\label{prop:b_prefs}
 Maximizing the wealth-weighted average of \eqref{eq:client} over category
@@ -413,41 +441,39 @@ shares \(\omega_1,\omega_2\) and harmonic means \(T_1,T_2\), then
 harmonic mean never exceeds an arithmetic mean.
 \end{proof}
 
-Take the two stocks with zero hedges, equal wealth and risk tolerances 0.5 and
-1.5. Pooled, the effective tolerance is 0.75 and the clearing premium is 3.00\%
-per stock. Once each tolerance is known, the premium falls to 2.25\%. One
-client then holds half its wealth in the market and the other 150\%. With one
-portfolio for both, the cautious client's preferences dominate. An adviser that elicits
-risk tolerance precisely, for example through the outcome-based choices of
-\citet{GoldsteinJohnsonSharpe2008}, therefore lowers the market premium in this
-model. By the reasoning of \Cref{sec:b_pays}, it also raises prices once. If hedges correlate with tolerance, refinement
-also moves the aggregate hedging term \(\sum_C s_C T_C\E_s[h/\tau\mid C]\).
-Learning about hedges leaves prices unchanged, while learning about
-preferences changes them.
+The market premium is the compensation for the risk left after hedging,
+divided by effective risk tolerance. Define
+\[
+  \tilde h=\sum_C s_C T_C\E_s[h/\tau\mid C],
+  \qquad m^\top\mu=\frac{v_M-m^\top\Sigma\tilde h}{\tilde\tau}.
+\]
+Within a category, a cautious client's hedge receives greater weight.
+Disclosure can therefore move the numerator as well as the denominator.
 
-\subsection{Who holds the wealth in the long run?}\label{sec:b_wealth}
+\paragraph{No hedges.} Take the two stocks of case~C, correct forecasts,
+equal wealth and risk tolerances 0.5 and 1.5. When pooled, effective
+tolerance is 0.75. With disclosure it rises to one. The premium falls
+from 3.00\% to 2.25\%. The cautious client then holds half its wealth in
+the market and the other client holds 150\%.
 
-The body fixes wealth shares and keeps a human principal behind each mandate.
-Over time, wealth shares move. Without flows, a log-growth mandate gains
-financial wealth on a hedger at the rate \(\tfrac12\norm{h}^2\), 18 basis
-points per year in the example. The hedger need not be losing anything. Its
-liability moves with its assets, and surplus is what it targets. With
-consumption and complete markets, survival depends on beliefs and discount
-factors rather than on risk preferences \citep{Sandroni2000,BlumeEasley2006}.
-Whether log growth inherits the market therefore depends on who pays out.
+\paragraph{The cautious client needs the market as a hedge.} Change only
+the hedges to \(h_1=m\) and \(h_2=0\). The pooled adviser gives the
+cautious client's hedge three quarters of the weight. Once clients
+disclose their types, its weight falls to one half. The market premium
+now \emph{rises},
+\[
+  \frac{(1-0.75)v_M}{0.75}=0.75\%
+  \quad\longrightarrow\quad
+  \frac{(1-0.5)v_M}{1}=1.125\%.
+\]
+Investors can bear more risk in both examples. In the second, the risk
+they must bear beyond what they want for hedging has doubled.
 
-Payouts can decide the matter. Suppose some capital is held by systems that
-retain all earnings, while human wealth pays out 4\% per year. With identical
-portfolios, the odds of the retained capital double every 17.3 years. Payout
-policy, not intelligence, would then decide who owns the market. Whose
-objective that capital pursues, and who may change it, becomes the governance
-question of a superintelligent capital market. The answer of the body, that the
-principal keeps the authority, presupposes a principal.
+\subsection{How does concentration affect prices?}\label{sec:b_few}
 
-\subsection{Few systems, price impact and what remains scarce}\label{sec:b_few}
-
-The managers of the body take prices as given. If a handful of systems
-manage most wealth, each one moves prices. In \citet{Kyle1985}, an informed
+A few managers could trade for millions
+of owners. Their size may give them influence over prices even if their
+clients can move the assets elsewhere. In \citet{Kyle1985}, an informed
 trader restrains its orders to limit price impact, and prices absorb the
 information gradually. With several informed traders who share the same
 information, competition makes them trade aggressively and prices reveal it
@@ -458,44 +484,159 @@ systems that learn against each other could likewise restrain their trading.
 A concentrated superintelligent market might then be less informative than a
 competitive market of weaker systems. Which force prevails is open.
 
-If intelligence becomes cheap, what remains scarce? Differences between systems
-would then come from data and from control rather than from reasoning, and \(F\)
-would measure differences in data. Someone must still be paid to collect
-information that prices then reveal \citep{GrossmanStiglitz1980}. In private
-markets, the boundary drawn at the end of \Cref{sec:design} sits where a buyer
-can change the dividend itself.
+Even if reasoning becomes cheap, someone must still be paid to collect
+information that prices reveal \citep{GrossmanStiglitz1980}. Managers
+can differ in data, models and incentives to trade. Once they act
+strategically, the dispersion of their holdings on a common mandate
+can reflect their price impact as well as their forecasts. And a buyer
+who acquires control of a firm may change the dividend itself
+(\Cref{sec:design}).
+
+\subsection{Who ultimately owns the market?}\label{sec:b_wealth}
+
+Return to the retirement fund. To isolate the effect of payouts, let
+both managers take prices as given. Each maximizes expected log growth before
+paying out a fixed fraction of wealth per unit of time. We follow the
+wealth left under each mandate. Retirees consume their benefits, so those
+payments leave the two accounts.
+
+\begin{proposition}[Selection with payouts]\label{prop:b_payout}
+Keep the assumptions of \Cref{prop:b_clock} except that the informed
+and biased mandates pay out at constant rates \(c_I\) and \(c_B\).
+There are no other flows, changes of manager or revisions of the error.
+With \(\delta=c_I-c_B\), the log wealth odds of the informed mandate obey
+\begin{equation}\label{eq:b_payout}
+   d\ell_t=\left(\tfrac12\kappa^2-\delta\right)dt+\kappa\,dB_t.
+\end{equation}
+If \(\delta<\kappa^2/2\), the informed share \(x_t\) tends to one almost
+surely and the consensus error tends to zero. If \(\delta>\kappa^2/2\),
+\(x_t\) tends to zero almost surely and the consensus error tends to \(e\).
+At equality neither mandate gains permanent dominance.
+\end{proposition}
+\begin{proof}
+A payout \(c_jW_t^j\,dt\) subtracts \(c_j\,dt\) from \(d\log W_t^j\).
+It leaves the optimal portfolio at a given drift unchanged. Subtract
+the two log wealth changes and apply \eqref{eq:b_clock}. Since
+\(B_t/t\to0\) almost surely, \(\ell_t/t\to\kappa^2/2-\delta\).
+The sign determines the limit of \(x_t=(1+\exp(-\ell_t))^{-1}\) and
+hence of \(\bar e_t=(1-x_t)e\). At equality \(\ell_t-\ell_0\) is a
+nondegenerate driftless Brownian motion. It visits arbitrarily large
+positive and negative values almost surely.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{When payouts reverse selection.} The informed manager's
+expected log growth advantage before payouts is 22.2 basis points per year.
+The payout gap is \(c_I-c_B\). The net drift and median odds refer to
+the log ratio and the ratio of informed to biased wealth, respectively.}
+\label{tab:b_payout}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+\textbf{Payout gap} & \textbf{Net drift (bp/year)} & \textbf{Long-run leader} &
+\textbf{Median wealth odds}\\
+\midrule
+0 & \(+22.2\) & Informed & Double in 312 years\\
+\(\kappa^2/2\) & \(0\) & Neither & Unchanged\\
+25 bp & \(-2.8\) & Biased & Halve in 2{,}495 years\\
+400 bp & \(-377.8\) & Biased & Halve in 18.3 years\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{How long is the long run?} A gap of 25 basis points reverses
+the direction of selection in case~C. Yet the median odds take nearly
+2,500 years to halve. If the retirement fund pays out 4\% a year and
+its rival reinvests everything, the same halving takes 18.3 years.
+With identical portfolios it would take 17.3 years (\Cref{tab:b_payout}).
+
+Over an investor's lifetime, luck matters. Let \(\Phi\) be the standard
+normal distribution function. By \eqref{eq:b_payout}, the probability
+that the informed fund has gained wealth share after \(T\) years is
+\[
+  \Pr(x_T>x_0)=\Phi\!\left(\frac{(\kappa^2/2-\delta)\sqrt T}{\kappa}\right).
+\]
+After 50 years that probability is 59.3\% at equal payouts and 48.8\%
+with the extra 25 basis points. The two payout rules lead to opposite
+limits, yet a single lifetime offers little evidence about which manager
+forecasts better.
+
+\paragraph{How large an advantage would suffice?} Write \(T_z=4/\kappa^2\)
+for the years needed to reach an expected statistic of two against the
+biased forecast in \Cref{tab:b_clock}. For a positive payout gap, the
+informed fund eventually dominates exactly when
+\begin{equation}\label{eq:b_cutoff}
+    \frac{\kappa^2}{2}>\delta
+    \qquad\Longleftrightarrow\qquad
+    T_z<\frac{2}{\delta}.
+\end{equation}
+At a gap of 4\% the cutoff is 50 years. On a market with 15\% volatility,
+the rival's error must exceed \(0.15\sqrt{2(0.04)}\), or 4.24 percentage
+points. This is precisely the 50-year threshold in \Cref{sec:a_dictum}.
+An error too small to reach that statistical threshold in 50 years can
+survive wealth selection indefinitely under these payout rules.
+
+\paragraph{Evidence and ownership.} Return to the observer who surveys
+the managers. In the two-stock example, \eqref{eq:b_consensus} and
+\Cref{prop:b_clock} give
+\[
+   m^\top\bar f_t=2.25\%,\qquad
+   m^\top\mu_t=2.25\%-(1-x_t)\,1\%.
+\]
+If the informed fund comes to hold almost all the wealth, the true
+premium tends to 2.25\%. If the biased fund dominates, it tends to
+1.25\%. The wealth-weighted forecast stays the same in both cases.
+
+In the latter case the error becomes easier to see in the consensus.
+In \eqref{eq:b_test} the expected statistic divided by \(\kappa\sqrt T\)
+then tends to one, since \(0\le x_t\le1\) and \(x_t\to0\) almost surely.
+The evidence against the consensus can grow indefinitely while the
+wealth of the manager who was right shrinks relative to her rival's.
+Learning, new contributions or a decision to replace that rival could
+all break this link.
+
+\paragraph{Whose objective prevails?} The retirement fund can lose market
+share precisely because it has paid the benefits it promised. The same
+distinction applies to a client who hedges a liability.
+At unit risk tolerance and with correct forecasts, holding \(\gop+h\)
+instead of \(\gop\) costs \(\tfrac12\norm{h}^2\) in expected financial
+log growth, 18 basis points a year for the hedge in \Cref{sec:example}.
+The client accepts that cost to protect surplus. In complete-market
+models with consumption, survival also depends on beliefs and discount
+factors \citep{Sandroni2000,BlumeEasley2006}. Here payout rules are given.
+
+The wealth share measures assets under a mandate. Legal ownership and
+the right to change the mandate can lie elsewhere. A pension plan can
+replace its manager. A fund that reinvests indefinitely
+under an autonomous mandate raises a different question. Who can change
+its objective when the people who wrote the mandate are gone?
 
 \subsection{Open questions}\label{sec:b_open}
 
-The superintelligent portfolio describes one account at given prices. The
-superintelligent capital market adds the effect of all accounts on prices,
-supply and contracts. It also adds the slow movement of wealth between
-mandates. Eight questions remain open.
-\begin{enumerate}\setlength{\itemsep}{1pt}
-  \item \emph{An endogenous price level.} A dividend model in which a common
-    error has a fundamental source, so that the transfer in \Cref{sec:b_pays}
-    follows from the model. \Cref{prop:a_duration} does this for a shared
-    growth error with constant growth. A version in which the systems learn
-    remains open.
-  \item \emph{Learning in equilibrium.} How large is the shared error left by
-    systems with different priors that learn from prices their learning sets?
-  \item \emph{The clock with flows and entry.} How long would a new entrant
-    need to correct a shared error about the market premium once consumption,
-    contributions and fees are included?
-  \item \emph{Real effects.} What does a shared error cost once supply and
-    investment respond?
-  \item \emph{Evolving supply.} How do the market share of AI capital and the
-    displacement exposure of human capital evolve together, and what premium
-    does AI capital then earn?
-  \item \emph{Market design.} Given the cross-section of orthogonal exposures,
-    which contracts in \Cref{prop:b_new} are worth the most, and how far do they
-    shrink the share of the capitalization-weighted index in portfolios?
-  \item \emph{Concentration.} Do a few systems with price impact reveal
-    information faster or slower than many price takers?
-  \item \emph{Principals.} Who governs capital that never consumes, and under
-    which rules may its objective change?
-\end{enumerate}
-Question~2 connects this paper to \emph{On the Growth-Optimal Portfolio},
-which asks how much growth a learner can attain. Question~3 connects it to
-\emph{Skill and Luck in Financial Portfolios}: how long luck can disguise an
-error is the problem of measuring skill.
+\paragraph{What can intelligence overcome?} How much can systems with
+different priors learn from prices that reflect their own forecasts?
+Who pays to develop an independent model when competitors can combine
+its forecasts with their own? The first question connects this paper to
+\emph{On the Growth-Optimal Portfolio}, which asks how much growth a
+learner can attain.
+
+\paragraph{What changes when everyone delegates?} As the supply of AI
+capital grows, how does workers' exposure to displacement change with
+it? Which new contracts are worth creating before the underlying risks
+become predictable? If managers revise their growth forecasts gradually,
+how much wealth moves between cohorts and how much real investment goes
+to the wrong firms?
+
+\paragraph{Who ultimately owns the market?} A client deciding whether to
+replace a manager sees a noisy record. How long luck can disguise an
+error is the question of \emph{Skill and Luck in Financial Portfolios}.
+How quickly would contributions, fees and withdrawals respond to that
+record? Would a few large managers reveal their information quickly
+enough for clients to act on it?
+
+The paper began with a client who can delegate every trade and still
+change the goal. The retirement fund shows why that right matters.
+A forecaster can be right, serve its clients well and lose almost all
+influence over prices. Who sets the goal for the capital that remains?
