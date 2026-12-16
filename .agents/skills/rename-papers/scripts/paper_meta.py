@@ -6,8 +6,8 @@
       cues, the Crossref or arXiv record and a proposed name. --plan writes
       old_path<TAB>new_name<TAB>notes; a file that needs review gets a line
       commented out with "# ".
-  apply PLAN.tsv            rename, never overwrite, log to .rename-log.tsv per folder
-  apply --undo LOG.tsv      reverse the renames recorded in a log
+  apply PLAN.tsv [--dest DIR]  rename (optionally moving into DIR), never overwrite, log to .rename-log.tsv
+  apply --undo LOG.tsv         reverse the renames recorded in a log
 
 Standard library only. PDF text comes from pypdf when installed, else from
 Ghostscript (-dSAFER). Network: api.crossref.org and export.arxiv.org.
@@ -537,23 +537,27 @@ def collect(paths, recursive):
 
 
 # ------------------------------------------------------------------ renaming
-def apply_plan(plan_path, undo):
+def apply_plan(plan_path, undo, dest=None):
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     moves = []
+    if dest:
+        os.makedirs(dest, exist_ok=True)
     with open(plan_path, encoding="utf-8") as fh:
         for line in fh:
             line = line.rstrip("\n")
             if not line.strip() or line.startswith("#"):
                 continue
             parts = line.split("\t")
-            if undo:                        # log: stamp, folder, old, new
-                moves.append((os.path.join(parts[1], parts[3]), os.path.join(parts[1], parts[2])))
+            if undo:                        # log: stamp, folder, old, new[, src_folder]
+                orig_dir = parts[4] if len(parts) > 4 and parts[4] else parts[1]
+                moves.append((os.path.join(parts[1], parts[3]), os.path.join(orig_dir, parts[2])))
                 continue
             src, new = parts[0], parts[1].strip()
             if "/" in new or os.sep in new or not new.lower().endswith(".pdf"):
                 print(f"skip (new name must be a bare .pdf file name): {new}")
                 continue
-            moves.append((src, os.path.join(os.path.dirname(src), new)))
+            dst_dir = dest if dest else os.path.dirname(src)
+            moves.append((src, os.path.join(dst_dir, new)))
     if undo:
         moves.reverse()
     done = skipped = 0
@@ -566,11 +570,16 @@ def apply_plan(plan_path, undo):
             print(f"skip (target exists): {dst}")
             skipped += 1
             continue
+        src_folder = os.path.dirname(os.path.abspath(src))
+        dst_folder = os.path.dirname(os.path.abspath(dst))
+        os.makedirs(dst_folder, exist_ok=True)
         os.rename(src, dst)
         if not undo:
-            folder = os.path.dirname(os.path.abspath(dst))
-            with open(os.path.join(folder, ".rename-log.tsv"), "a", encoding="utf-8") as log:
-                log.write(f"{stamp}\t{folder}\t{os.path.basename(src)}\t{os.path.basename(dst)}\n")
+            with open(os.path.join(dst_folder, ".rename-log.tsv"), "a", encoding="utf-8") as log:
+                if src_folder != dst_folder:
+                    log.write(f"{stamp}\t{dst_folder}\t{os.path.basename(src)}\t{os.path.basename(dst)}\t{src_folder}\n")
+                else:
+                    log.write(f"{stamp}\t{dst_folder}\t{os.path.basename(src)}\t{os.path.basename(dst)}\n")
         print(f"{os.path.basename(src)}  ->  {os.path.basename(dst)}")
         done += 1
     print(f"{done} renamed, {skipped} skipped.")
@@ -588,9 +597,10 @@ def main():
     a = sub.add_parser("apply")
     a.add_argument("plan")
     a.add_argument("--undo", action="store_true")
+    a.add_argument("--dest")
     args = parser.parse_args()
     if args.cmd == "apply":
-        apply_plan(args.plan, args.undo)
+        apply_plan(args.plan, args.undo, args.dest)
         return
     results = [scan_one(f, args.chars, args.pages) for f in collect(args.paths, args.recursive)]
     print(json.dumps(results, ensure_ascii=False, indent=1))

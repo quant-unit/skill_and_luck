@@ -98,25 +98,25 @@ Labs surveys \emph{On the Growth-Optimal Portfolio} (Section~7) and
 \section{Introduction}\label{sec:intro}
 
 If every investor could delegate portfolio management to an equally capable
-artificial intelligence system---one that recovers the true conditional
-return distribution from public data and solves any assigned optimization
-problem exactly, while leaving future shocks unknown---would all portfolios
-collapse to the market? A common intuition answers yes: once forecasting
-ability equalizes, active bets vanish and every account holds the index. We
-show that this intuition conflates three distinct economic forces:
-convergence of return forecasts, heterogeneity in client objectives and
-liabilities, and forecast errors shared across systems. Even when a single
-system both advises and trades, the client sets the objective and decides
-what to disclose. Separating those three forces shows that forecast
-convergence, client heterogeneity, and algorithmic monoculture can produce
-the exact same cross-sectional distribution of holdings while carrying
-opposite consequences for client welfare and market prices.
+artificial intelligence system (one that recovers the true conditional return
+distribution from public data and solves any assigned optimization problem
+exactly, while leaving future shocks unknown), would all portfolios collapse
+to the market? A common intuition answers yes: once forecasting ability
+equalizes, active bets vanish and every account holds the index. We show
+that this intuition conflates three distinct economic forces: convergence of
+return forecasts, heterogeneity in client objectives and liabilities, and
+forecast errors shared across systems. Even when a single system both
+advises and trades, the client sets the objective and decides what to
+disclose. Separating those three forces shows that forecast convergence,
+client heterogeneity and algorithmic monoculture can produce the exact same
+cross-sectional distribution of holdings while carrying opposite
+consequences for client welfare and market prices.
 
 Delegated asset management separates into three distinct authorities: the
 client or asset owner chooses the objective, the financial adviser maps the
-client's outside income, assets, and obligations into an investment policy,
+client's outside income, assets and obligations into an investment policy,
 and the asset manager implements that policy. Large institutions often
-codify this separation explicitly---for Norway's Government Pension Fund
+codify this separation explicitly. For Norway's Government Pension Fund
 Global, the Ministry of Finance sets the strategic benchmark while Norges
 Bank invests independently within the mandate and advises on revisions
 \citep[Sections 1-3 to 1-5]{NorwayMandate2026}. Even when an individual
@@ -131,15 +131,15 @@ stock, whereas a pension plan owing wage-linked benefits in the same
 industry uses the stock as a hedge and overweights it. If an adviser
 inadvertently swaps the two mandates, both managers can track their assigned
 targets with zero tracking error and identical expected returns, yet both
-clients hold the wrong hedge---imposing a welfare loss equivalent to 72
-basis points of annual return in our benchmark calibration
+clients hold the wrong hedge. In our benchmark calibration, that extra risk
+costs each client the equivalent of 72 basis points of annual return
 (\Cref{sec:swap}).
 
 To analyze all three forces in a unified setting, \Cref{sec:model} builds a
 conditional equilibrium model of delegated arithmetic-surplus mandates
 \citep{SharpeTint1990,Sharpe1990} with heterogeneous risk tolerances,
 client-specific liability exposures, partial disclosure of client
-categories, and manager-specific drift forecast errors. Under unconstrained
+categories and manager-specific drift forecast errors. Under unconstrained
 market clearing (\Cref{prop:clearing}), each account's active portfolio
 relative to the market decomposes additively into a client component, driven
 by disclosed hedges and relative risk tolerance, and a manager component
@@ -173,8 +173,8 @@ decision loss drops to zero, and the cross-sectional distribution of
 holdings (80\% versus 20\% in stock~1) is unchanged. In Panel~C, both
 managers share a one-percentage-point annual overestimate on each stock.
 True expected excess returns fall by 100 basis points to clear the market,
-leaving holdings, stated forecasts, and tracking error identical to Panel~B
-while decision loss rises to 22.2 basis points per year---the gain an
+leaving holdings, stated forecasts and tracking error identical to Panel~B
+while decision loss rises to 22.2 basis points per year, the gain an
 informed client could recover at prevailing prices by shifting four-ninths
 of wealth into cash.
 
@@ -219,7 +219,7 @@ tracking error while still raising client welfare (\Cref{sec:constraint}).
 Second, delegating every account to the same superintelligent system does
 not make the market growth-optimal (\Cref{sec:beat}); market
 growth-optimality holds only when aggregate hedging demand, average risk
-tolerance, and consensus bias satisfy the exact condition
+tolerance and consensus bias satisfy the exact condition
 \eqref{eq:condition}, and an informed outsider trading against a biased
 monoculture improves expected log growth without arbitrage. Third, holding
 fundamental dividend variance fixed, earlier public news shifts return
@@ -249,7 +249,7 @@ every expected return spread exact while distorting relative stock prices by
 shared errors from finite common data, an exact wealth-selection clock
 unifying prior survival calibrations, workers hedging AI displacement by
 overweighting AI capital, new zero-net-supply risk-sharing contracts, the
-distinction between portfolio loss, buyer--seller transfers, and
+distinction between portfolio loss, buyer--seller transfers and
 real-investment distortion, hidden risk tolerances, strategic concentration,
 and how modest payout gaps can cause the better forecaster to lose market
 share. The script
@@ -280,12 +280,14 @@ client welfare.
 
 Third, models of costly information acquisition relate price informativeness
 to private incentives to gather signals \citep{GrossmanStiglitz1980}, while
-\citet[slides 14--16]{DouEtAl2026} study learning dynamics under which
-price-based trading rules converge in expectation to uninformed rational
-expectations benchmarks. Taking forecast errors as primitives in the main
-text lets us vary manager agreement, client disclosure, and shared bias
-independently; \Cref{sec:b_info} connects the shared-error term back to
-finite-sample Bayesian updating from a common history.
+\citet[Proposition~1]{DouEtAl2026} establish algorithmic herding among
+atomistic Q-learning traders whose population-average demand schedule
+converges to the informed rational-expectations benchmark even under
+heterogeneous learning rates and exploration intensities. Taking forecast
+errors as primitives in the main text lets us vary manager agreement, client
+disclosure and shared bias independently; \Cref{sec:b_info} connects the
+shared-error term back to finite-sample Bayesian updating from a common
+history and out-of-sample training mismatch.
 
 Fourth, our analysis of shared errors relates to algorithmic monoculture in
 \citet{KleinbergRaghavan2021}, where firms individually prefer a more
@@ -858,8 +860,8 @@ simulated zero-alpha distribution. Our \(F\) measures active variance
 within a client type. It measures neither the dispersion of true alpha nor
 the precision of an estimated alpha. A claim about the difficulty of skill
 attribution would need a model for both. Even so, as forecast convergence
-compresses within-client active risk \(F\)---driving the relative return
-variance \(q\) above toward zero---manager comparisons lose power and
+compresses within-client active risk \(F\) (driving the relative return
+variance \(q\) above toward zero), manager comparisons lose power and
 evaluation shifts toward client matching and consensus calibration
 (\Cref{sec:design}).
 

@@ -116,6 +116,17 @@ as assets, in-sample tests often reject efficiency even under optimal
 updating. Out-of-sample tests retain their meaning. Here we hold the
 return law fixed to isolate the cost of estimation.
 
+\citet{DouEtAl2026} identify two further limits on competitive AI traders
+that learn from realized profits through Q-learning. Without private signals,
+even AI algorithms that converge to rational price inference earn lower
+expected profits than naive humans who ignore prices whenever supply
+volatility is high or human signal precision lies outside an intermediate
+range (Propositions~3--5). Moreover, algorithms trained against less
+sophisticated humans learn a mismatched price function and incur a quadratic
+out-of-sample loss when deployed against more sophisticated counterparts
+(Lemma~3 and Proposition~6). Superior optimization does not substitute for
+independent information or a stationary training environment.
+
 \paragraph{Who gains from model diversity?} Ten managers can each advise
 a tenth of every client type, or every client can use the average of all
 ten forecasts. The market sees the same consensus. What does the client gain?
@@ -335,8 +346,12 @@ also leaves the evolution of \(m\) and \(\Sigma\) open.
 
 \citet{FarboodiMatrayVeldkampVenkateswaran2022} find that stock prices became
 more informative mainly for large growth firms, for which data became more
-abundant. A superintelligent market could be efficient where it is large and
-opaque where it is small.
+abundant. By contrast, in the counterfactual data-technology advance of
+\citet[Section~7]{Li2026}, price informativeness rises more for small stocks
+(4.4 percentage points in the smallest quintile versus 2.3 in the largest)
+because adopters already supply a larger share of small stocks' information.
+A superintelligent market need not distribute informativeness evenly across
+firm sizes.
 
 \subsection{Markets that superintelligence could complete}\label{sec:b_complete}
 
@@ -483,9 +498,12 @@ information, competition makes them trade aggressively and prices reveal it
 quickly \citep{HoldenSubrahmanyam1992}. \citet{CalvanoEtAl2020} find that
 Q-learning pricing algorithms in a repeated oligopoly learn to charge
 supracompetitive prices without communicating. We conjecture that trading
-systems that learn against each other could likewise restrain their trading.
-A concentrated superintelligent market might then be less informative than a
-competitive market of weaker systems. Which force prevails is open.
+systems that learn against each other could likewise restrain their trading
+when market power is concentrated, in contrast to the atomistic limit of
+\citet[Proposition~1]{DouEtAl2026}, where competitive Q-learning traders
+herd onto the rational-expectations rule. A concentrated superintelligent
+market might then be less informative than a competitive market of weaker
+systems. Which force prevails is open.
 
 Even if reasoning becomes cheap, someone must still be paid to collect
 information that prices reveal \citep{GrossmanStiglitz1980}. Managers

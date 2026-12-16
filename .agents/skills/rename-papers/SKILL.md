@@ -29,7 +29,7 @@ Examples from this repository:
 
 ## Steps
 
-The helper is `.claude/skills/rename-papers/scripts/paper_meta.py` (run it with `python3 -I`; `--help` lists its options). Keep its plan and output in the scratchpad.
+The helper script is [scripts/paper_meta.py](./scripts/paper_meta.py) next to this `SKILL.md` (run it with `python3 -I`; `--help` lists its options). Keep its plan and scan output in your scratch directory rather than the repository.
 
 1. **Scan.** Run `paper_meta.py scan <files or folders> --plan <scratchpad>/plan.tsv > <scratchpad>/scan.json`. Add `--recursive` to include subfolders. For each PDF it reports:
    - the text excerpt and PDF metadata;
@@ -45,5 +45,5 @@ The helper is `.claude/skills/rename-papers/scripts/paper_meta.py` (run it with 
 
    Then edit the plan: correct names, and uncomment the lines you have settled. This step is done when every scanned PDF has an uncommented line, or a reason to keep its name that you will report. Ask the user only about cases that page 1 cannot settle, such as an arXiv copy set in the journal's layout.
 3. **Look for references.** For each file to be renamed, run `grep -rlF "<old name>"` over the repository, leaving out `literature/`. If code or notes cite a file by name, tell the user before renaming it.
-4. **Rename.** If the user asked for a preview, show the plan and stop here. Otherwise run `paper_meta.py apply <scratchpad>/plan.tsv`. It never overwrites a file. Each rename is logged to `.rename-log.tsv` in the PDF's folder, and `paper_meta.py apply --undo <folder>/.rename-log.tsv` reverses every rename in that log.
+4. **Rename.** If the user asked for a preview, show the plan and stop here. Otherwise run `paper_meta.py apply <scratch>/plan.tsv` (pass `--dest <target-folder>` if filing renamed PDFs into another directory). It never overwrites a file. Each rename is logged to `.rename-log.tsv` in the destination folder, and `paper_meta.py apply --undo <folder>/.rename-log.tsv` reverses every rename in that log.
 5. **Report** a table of old name → new name, with the version and where the year came from. List skipped files (for example, two copies that got the same name) and unresolved files with their reasons, and give the undo command.

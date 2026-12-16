@@ -10,15 +10,13 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
 
 1. **Appendices A and B are first drafts (2026-12-16).** Their open questions are listed in
    Sections A.8 and B.10.
-2. **Sources read only from abstracts or bibliographic records:**
-   Farboodi et al. (2022), Athanasoulis and Shiller (2000), Calvano et al. (2020),
-   Bond, Edmans and Goldstein (2012), McLean and Pontiff (2016),
-   van Binsbergen, Brandt and Koijen (2012), Cochrane (2011), Shleifer (1986),
-   Lewellen and Shanken (2002), Greenwood and Shleifer (2014), Jung and Shiller (2005),
-   Ball and Mankiw (2007). Veronesi (2000) only as reported by Ai (2010, Section IV).
-   Campbell (1991), Campbell and Shiller (1988), Shiller (1981), Ross (1976) and
-   Chamberlain and Rothschild (1983) are cited for standard results only. Hirshleifer (1971)
-   was read on pp. 563-571 of a scan. The sources read in the original are listed in entry 3.
+2. **Classic / partial-scan sources:**
+   Campbell (1991), Campbell and Shiller (1988), Shiller (1981), Ross (1976),
+   Chamberlain and Rothschild (1983), Kyle (1985), Holden and Subrahmanyam (1992),
+   Hayek (1945) and Shiller (1993) are cited for standard results only. Hirshleifer (1971)
+   was read on pp. 563-571 of a scan. All other Appendix A and B sources have been checked
+   against local PDFs (entries 3 and 6); Farboodi et al. (2022) was read in NBER Working
+   Paper 26927 (April 2020) and Koijen and Yogo (2019) in the 2018 working paper.
 3. **The Gabaix-Koijen comparison in Section A.5 is our own mapping.** Their Proposition 7
    is read in the December 2023 version; that it equals 1/M when C = D is our derivation,
    checked only as an identity in the script.
@@ -182,3 +180,42 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   error at 15% volatility is 4.24 percentage points, also the threshold in A.3
   for an expected statistic of two over 50 years. These are fixed-mandate results
   with no other flows. The calculation leaves changes in legal ownership open.
+
+## 6. Second literature verification pass and 2026 working-paper upgrades (2026-12-16)
+
+- **Question:** Do the 13 previously abstract-only Appendix A/B sources confirm the paper's
+  claims in full text, and what do the full 2026 working papers of Dou et al. (SSRN 5866104,
+  December 14, 2026) and Li (November 29, 2026) add?
+- **Read in the original (text extracted from local PDFs in `literature/superintelligence/`):**
+  McLean and Pontiff (2016, p. 5: 97 predictors, 26% lower out-of-sample, 58% lower
+  post-publication), Cochrane (2011, pp. 1047 and 1054: all price-dividend variation
+  corresponds to discount-rate variation), Greenwood and Shleifer (2014, p. 714: strong
+  negative correlation with model-based expected returns), van Binsbergen, Brandt and Koijen
+  (2012, p. 1597: higher expected returns, volatilities and Sharpe ratios on short-term
+  dividend strips), Farboodi, Matray, Veldkamp and Venkateswaran (NBER Working Paper 26927,
+  April 2020; cited in the 2022 RFS edition: rising informativeness mainly in large growth
+  firms), Calvano et al. (2020, p. 3267: Q-learning supracompetitive pricing without
+  communication), Veronesi (2000, Proposition 3(a), p. 817: higher uncertainty lowers the
+  risk premium when gamma > 1), Bond, Edmans and Goldstein (2012, pp. 339-341: managers and
+  capital providers learning from prices), Ball and Mankiw (2007, p. 524: no risk-sharing
+  trades with generations not yet born), Lewellen and Shanken (2002, p. 1113: apparent
+  predictability that rational investors can neither perceive nor exploit), Jung and Shiller
+  (2005, p. 221: Samuelson's micro-efficient / macro-inefficient dictum), Shleifer (1986,
+  p. 579 and Table I p. 582: 2.79% announcement abnormal return tied to index-fund buying),
+  Athanasoulis and Shiller (2000, pp. 301-304: market designers choosing optimal macro
+  contracts), Dou, Goldstein, Li and Yang (December 14, 2026, SSRN 5866104, Propositions 1
+  and 3-6, Lemma 3), and Li (November 29, 2026, Proposition 6 and Sections 6-7).
+- **Results and updates:**
+  - All 13 previously abstract-only claims matched the primary PDFs without correction.
+  - `DouEtAl2026` updated from July 2026 NBER SI slides to the December 14, 2026 working
+    paper (`main.tex` Section 1.1: Proposition 1 algorithmic herding to informed REE;
+    `appendix_market.tex` Section B.2: Propositions 3-5 private-information limits and
+    Lemma 3 / Proposition 6 training-sophistication loss; Section B.8: contrast between
+    atomistic herding and concentrated strategic restraint).
+  - `Li2026` extended to `appendix_stock.tex` Section A.5 (Proposition 6 and Sections 6-7:
+    learning from prices cuts uninformed elasticity by 60.6% at the median informative stock;
+    technology advance makes aggregate demand less elastic for 46.5% of stocks) and
+    `appendix_market.tex` Section B.4 (Section 7 counterfactual: +4.4 pp informativeness in
+    the smallest quintile versus +2.3 pp in the largest).
+  - Two additional working papers filed in `literature/superintelligence/` (Massa, Zhang
+    and Zhou 2024; Qin and Zhu 2025) were reviewed and left uncited to keep scope tight.
