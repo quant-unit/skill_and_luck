@@ -155,6 +155,60 @@ def selection_clock(paths=20_000, years=600, steps_per_year=4):
     return rows
 
 
+def published_calibrations():
+    """B.3: Yan (2008) and Fedyk, Heyerdahl-Larsen and Walden (2013) on the clock.
+
+    Both papers use power utility with the same risk aversion gamma for both investors.
+    The log-odds of consumption shares are then ell/gamma, with ell the log likelihood
+    ratio, which is the ell of Proposition B.3. Fedyk et al. (Section 3.1): N Lucas trees
+    with dividend covariance k_N sigma^2 (I + 11'), k_N = N/(N+1); the irrational
+    investor overstates the growth rate g by the fraction q for half of the trees and
+    understates it for the other half. Yan (Section 4): one tree, error of half the
+    Sharpe ratio 0.277, gamma = 3, expected wealth share halves in "almost 400 years".
+    """
+    g, q, sig, gam = 0.02, 0.2, 0.03218, 6
+    published = {1: 1706, 2: 569, 100: 17, 500: 3.4}      # years to a 90% share (their Fig. 1)
+    print("B.3  published calibrations on the clock: Fedyk et al. (gamma = 6, from 50% to 90%)")
+    print("        N   kappa^2 = d'R^-1 d   their K   years   published")
+    for n, pub in published.items():
+        cov = n / (n + 1) * sig**2 * (np.eye(n) + np.ones((n, n)))
+        d = np.where(np.arange(n) < max(n // 2, 1), q * g, -q * g)
+        k2 = d @ np.linalg.solve(cov, d)
+        their = (g / sig)**2 * q**2 * ((n + 1) if n % 2 == 0 else (n + 1 - 1 / n))  # eqs. (20)-(21)
+        check(k2, their)
+        years = gam * np.log(9) / (k2 / 2)
+        assert abs(years / pub - 1) < 0.01
+        print(f"     {n:4d}   {k2:18.5f}   {their:7.5f}   {years:6.1f}   {pub}")
+        if n == 100:
+            h25 = k2 * 25 / (2 * gam)
+            check(round(h25, 2), 3.25)                      # their E[h_25], p. 1194
+            share25 = 1 / (1 + np.exp(h25))
+            idio = sig * np.sqrt(n / (n + 1))
+            slow = years * (0.30 / idio)**2
+            per_tree = q * g / sig
+    print(f"     N = 100: E[h_25] = {h25:.2f}, irrational consumption share after 25 years "
+          f"{100 * share25:.1f}% (published 3.7%); error per tree {per_tree:.3f} in Sharpe units; "
+          f"with 30% instead of {100 * idio:.1f}% idiosyncratic volatility: {slow:,.0f} years.")
+
+    k2 = (0.5 * 0.277)**2
+    gam = 3
+    nodes, weights = np.polynomial.hermite_e.hermegauss(120)
+    weights = weights / weights.sum()
+
+    def share(t):                                           # expected share of the biased investor
+        h = k2 * t / (2 * gam) + np.sqrt(k2 * t) / gam * nodes
+        return weights @ (1 / (1 + np.exp(h)))
+
+    lo, hi = 1.0, 2000.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if share(mid) > 0.25 else (lo, mid)
+    median = gam * np.log(3) / (k2 / 2)
+    assert abs(lo / 400 - 1) < 0.05
+    print(f"     Yan: error {np.sqrt(k2):.3f} in Sharpe units, gamma = 3: expected consumption share "
+          f"halves after {lo:.0f} years (median path {median:.0f}); Yan reports almost 400 years.")
+
+
 def ai_capital():
     """B.4: workers hedge displacement by holding the stock of AI capital."""
     s = np.array([0.5, 0.5])
@@ -286,6 +340,7 @@ if __name__ == "__main__":
     independent_models()
     statistical_floor()
     selection_clock()
+    published_calibrations()
     ai_capital()
     new_markets()
     price_level()

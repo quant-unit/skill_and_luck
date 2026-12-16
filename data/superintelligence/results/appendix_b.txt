@@ -12,6 +12,14 @@ B.3  selection clock: simulated mean log-odds change over 600 years 1.3294 (exac
          0.1000        50.0       138.6       919.0       400.0      1600.0
          0.2000       200.0        34.7       229.8       100.0       400.0
          0.5000      1250.0         5.5        36.8        16.0        64.0
+B.3  published calibrations on the clock: Fedyk et al. (gamma = 6, from 50% to 90%)
+        N   kappa^2 = d'R^-1 d   their K   years   published
+        1              0.01545   0.01545   1706.5   1706
+        2              0.04635   0.04635    568.8   569
+      100              1.56052   1.56052     16.9   17
+      500              7.74080   7.74080      3.4   3.4
+     N = 100: E[h_25] = 3.25, irrational consumption share after 25 years 3.7% (published 3.7%); error per tree 0.124 in Sharpe units; with 30% instead of 3.2% idiosyncratic volatility: 1,483 years.
+     Yan: error 0.139 in Sharpe units, gamma = 3: expected consumption share halves after 403 years (median path 344); Yan reports almost 400 years.
 B.4  AI capital: premia 1.95% / 2.55%, GOP (0.35, 0.65), workers hold (0.65, 0.35), owners (0.35, 0.65).
 B.5  new market: premium 0, gain 18 bp each, root mean squared tracking error vs all supply 8.49% (was 6%).
 B.6  Gordon: price-dividend ratio 25.0 -> 33.33 (+33.3%); a later buyer overpays 25% of the price.

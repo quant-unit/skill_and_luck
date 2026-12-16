@@ -25,7 +25,8 @@ Prop A.4  foresight: E[R] = R and Var_t(R) = exact formula in random states (2,0
      limit h -> infinity: premium 0, P/D 97.2
 Prop A.5  revelation before trading: each side of the B.4 wage contract loses 18 bp a year; average 18 bp.
 Prop A.6  market multiplier D f/(1-beta_H): 0.75 with no inelastic demand; a multiplier of 5 needs beta_H = 0.85.
-     stock with weight 0.03%, variance ratio 5.0: M_k/M = 0.0015, M_k = 0.0075 when M = 5; a flow of 10% of its shares moves its price by 0.075%.
+     Gabaix-Koijen Prop. 7 with C = D: elasticity 1.333 = 1/M0; with their C/W_E = 0.8 and pi = 4%: elasticity 20, multiplier 0.05, and a multiplier of 5 needs 99% inelastic demand.
+     stock with weight 0.03%, variance ratio 5.0: M_k/M = 0.0015, M_k = 0.0075 when M = 5; a flow of 7.5% of its shares moves its price by 0.056%.
      exact Gordon market, 40 stocks of weight 2.5%: market multiplier 0.7500 (formula 0.7500); stock multiplier 0.08098 vs first order 0.08523 (-4.98%; 1/(1+M_k) would give -7.85%).
 Prop A.7  shared growth error e = 1 pp:
        true P/D   market P/D   overvalued   loss at correction

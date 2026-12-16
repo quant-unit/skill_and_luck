@@ -10,21 +10,18 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
 
 1. **Appendices A and B are first drafts (2026-12-16).** Their open questions are listed in
    Sections A.8 and B.10.
-2. **Not checked:** whether the selection clock (Proposition B.3) explains the gap between
-   Yan (2008, about 400 years) and Fedyk, Heyerdahl-Larsen and Walden (2013, about 25 years).
-   Only the abstract of the latter was read.
-3. **Sources read only from abstracts or bibliographic records:** Fedyk et al. (2013),
+2. **Sources read only from abstracts or bibliographic records:**
    Farboodi et al. (2022), Athanasoulis and Shiller (2000), Calvano et al. (2020),
-   Bond, Edmans and Goldstein (2012), Vuolteenaho (2002), McLean and Pontiff (2016),
-   Greenwood and Sammon (2025), van Binsbergen, Brandt and Koijen (2012), Cochrane (2011),
-   Shleifer (1986), Lewellen and Shanken (2002), Greenwood and Shleifer (2014),
-   Allen, Morris and Shin (2006), Jung and Shiller (2005), Ball and Mankiw (2007).
-   Gabaix and Koijen (2021) only from the NBER page and summaries (multiplier about 5); no
-   journal version was found. Campbell (1991), Campbell and Shiller (1988), Shiller (1981),
-   Ross (1976) and Chamberlain and Rothschild (1983) are cited for standard results only.
-   Hirshleifer (1971) was read on pp. 563-571 of a scan. Martin and Nagel (2022) was read in
-   the abstract and the statements of Propositions 1, 2 and 4 (PDF in
-   `literature/superintelligence/`).
+   Bond, Edmans and Goldstein (2012), McLean and Pontiff (2016),
+   van Binsbergen, Brandt and Koijen (2012), Cochrane (2011), Shleifer (1986),
+   Lewellen and Shanken (2002), Greenwood and Shleifer (2014), Jung and Shiller (2005),
+   Ball and Mankiw (2007). Veronesi (2000) only as reported by Ai (2010, Section IV).
+   Campbell (1991), Campbell and Shiller (1988), Shiller (1981), Ross (1976) and
+   Chamberlain and Rothschild (1983) are cited for standard results only. Hirshleifer (1971)
+   was read on pp. 563-571 of a scan. The sources read in the original are listed in entry 3.
+3. **The Gabaix-Koijen comparison in Section A.5 is our own mapping.** Their Proposition 7
+   is read in the December 2023 version; that it equals 1/M when C = D is our derivation,
+   checked only as an identity in the script.
 4. **Proposition A.4 valuation effect** (Table A.2, Panel B) holds the cash rate and risk
    tolerance fixed. It is not a general-equilibrium result; see open question 2 of Section A.8.
 
@@ -96,3 +93,43 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   replaced by the exact 450 log 2. (2) The elasticity check first set risk tolerance from the
   factor variance alone, ignoring the residual variance in the equal-weighted market; the
   premium came out 3.3% instead of 3%. Fixed before any output was saved.
+
+## 3. Literature check of Appendices A and B (2026-12-16)
+
+- **Question:** Do the 11 papers downloaded to `literature/superintelligence/` confirm the
+  claims of Appendices A and B? Does the selection clock (Proposition B.3) explain the gap
+  between Yan (2008) and Fedyk, Heyerdahl-Larsen and Walden (2013)?
+- **Read in the original (text extracted from the PDFs):** Fedyk et al. (2013, Sections 2-3),
+  Yan (2008, Section 4), Gabaix and Koijen (SSRN version of December 23, 2023: Sections 2-3,
+  Propositions 3 and 7, Appendix F.3), Greenwood and Sammon (2025), Vuolteenaho (2002),
+  Allen, Morris and Shin (2006), Martin and Nagel (2022), Petajisto (2009),
+  Haddad, Huebner and Loualiche (2025), Koijen and Yogo (working paper of 2018; the
+  paper cites the JPE version of 2019), Ai (2010),
+  Dugast and Foucault (2018), Bai, Philippon and Savov (2016). Bibliographic data and DOIs
+  checked on Crossref.
+- **Repeat:** both scripts, as in entries 1 and 2. New functions:
+  `published_calibrations()` in `check_market_future.py` and the Gabaix-Koijen lines in
+  `elasticity()` of `check_stock_pricing.py`.
+- **Results:**
+  - Every claim of A and B that cites these papers matches the text.
+  - B.3: Fedyk et al.'s transfer index equals kappa^2 = d'R^-1 d for their covariance
+    k_N sigma^2 (I + 11') and their long-short error (their eqs. for even and odd N, checked
+    to 1e-9). With consumption log-odds ell/gamma and gamma = 6, the clock gives 1,706.5,
+    568.8, 16.9 and 3.4 years to a 90% share for N = 1, 2, 100, 500 (published 1,706, 569,
+    17, 3.4) and E[h_25] = 3.25 with a 3.7% consumption share after 25 years (published).
+    Error per tree 0.124 Sharpe units; with 30% instead of 3.2% idiosyncratic volatility
+    the N = 100 case takes 1,483 years. Yan: kappa = 0.139, gamma = 3, expected consumption
+    share halves after 403 years (Gauss-Hermite, 120 nodes), median path 344 years; Yan
+    reports almost 400 for the expected wealth share, which differs from the consumption
+    share when gamma is not 1; the match is approximate.
+  - A.6: Gabaix-Koijen Proposition 7 with C = D gives elasticity 1.333 = 1/M0. With their
+    C/W_E = 0.8 and pi = 4%: elasticity 20, multiplier 0.05; a multiplier of 5 then needs
+    99% inelastic demand (aggregate elasticity = equity-weighted average, their eq. 6).
+    Index buying changed from 10% to 7.5% of shares (Greenwood-Sammon: trackers buy 7-8%):
+    price effect 0.056% instead of 0.075%.
+- **Used in:** `appendix_market.tex` Section B.3; `appendix_stock.tex` Sections A.2
+  (Koijen-Yogo), A.4 (Bai-Philippon-Savov), A.5 (Gabaix-Koijen, Petajisto,
+  Greenwood-Sammon, Haddad-Huebner-Loualiche) and A.8 (Ai and Veronesi, Dugast-Foucault,
+  new question on strategic systems).
+- **Wrong turns:** the DOI first noted for Veronesi (2000), 10.1111/0022-1082.00221, belongs to
+  Gomes (2000); Crossref gives 10.1111/0022-1082.00227. Fixed before the bib entry was written.

@@ -161,7 +161,14 @@ price-dividend ratios corresponds to discount-rate variation.
 \Cref{prop:a_news} predicts what superintelligence would keep. Firm-specific
 discount-rate news would vanish. Aggregate discount-rate news would remain,
 with as many factors as clients have independent sources of change in risk
-tolerance and hedging needs.
+tolerance and hedging needs. \citet{KoijenYogo2019} attribute 81\% of the
+cross-sectional variance of stock returns to changes in latent demand, the
+part of institutions' demand that observed characteristics do not explain.
+Changes in shares outstanding, characteristics and dividend yields explain
+12\%. In a superintelligent market, the part of latent demand that reflects
+beliefs about cash flows would be replaced by the common model, and its
+revisions would be cash-flow news. The part that reflects hedging needs and
+risk tolerance would remain, with few factors.
 
 The proposition also separates two readings of the excess volatility of
 \citet{Shiller1981}. If discount rates vary because risk prices vary, the
@@ -388,6 +395,15 @@ volatilities than the index. Under foresight \(h\), strips shorter than
 \(h\) years become bonds, and the term structure of equity premia starts at
 zero.
 
+\citet{BaiPhilipponSavov2016} measure foresight directly, as the variation in
+future cash flows that current prices predict. For S\&P~500 firms, this
+measure has risen since 1960 at horizons of three to five years and only
+modestly at one year. The rise is concentrated among firms with high
+institutional ownership and turnover, firms with traded options, and growth
+firms. \Cref{prop:a_foresight} adds a prediction: where the measure rose at
+horizon \(h\), return volatility per unit of dividend risk should have fallen
+by about \(\rho^h\).
+
 Foresight also has a cost. Information that is public before trading cannot
 be insured against.
 
@@ -461,21 +477,56 @@ multiplier is \(\mathcal M=0.75\). \citet{GabaixKoijen2021} estimate a
 multiplier of about 5 for the US stock market: a dollar flowing into stocks
 raises their value by about five dollars. In (i), that requires
 \(\beta_H=0.85\). Mandates and hedges would then absorb 85\% of market risk, and
-demand driven by risk tolerance would bear the rest. Superintelligence leaves
-\(\beta_H\) to clients. The multiplier of the market is set by humans.
+demand driven by risk tolerance would bear the rest. They reach a multiplier
+of 5 in a similar way: a fund that must keep 80\% of its assets in equities
+has a demand elasticity of 0.2.
+
+How much inelastic demand the estimate implies depends on the frictionless
+benchmark. In their Proposition~7, the frictionless elasticity of demand for
+equities is \(C/(W^E\pi)\), where \(C\) is aggregate consumption, \(W^E\) the
+value of the stock market and \(\pi\) the equity premium. Our benchmark,
+\(1/\mathcal M=1/(\Pi\pi)\), is the case \(C/W^E=D/P\), an economy whose
+consumption is the dividends of the stock market. With their calibration,
+\(C/W^E=0.8\) and \(\pi=4\%\), the frictionless elasticity is 20 and the
+multiplier 0.05. Elasticities average across investors, so a multiplier of 5
+then needs 99\% of demand to be inelastic. Either way, superintelligence
+leaves \(\beta_H\) to clients. The multiplier of the market is set by humans.
 
 The ratio in (ii) is free of preferences. Take a stock with 0.03\% of the
 market and five times the market's variance. Then
 \(\mathcal M_k/\mathcal M=0.0015\). Even with \(\mathcal M=5\), index funds
-buying 10\% of its shares raise its price by 0.075\%.
+buying 7.5\% of its shares, about what S\&P~500 trackers buy today
+\citep{GreenwoodSammon2025}, raise its price by 0.056\%. This is the micro
+multiplier of standard models. \citet{Petajisto2009} shows that their
+elasticities for single stocks are in the hundreds, and that demand is
+steeper for stocks with more idiosyncratic risk, as in (ii). Measured
+elasticities are close to one. In his model, active managers price stocks
+in the cross section, and their fee must equal the alpha they earn before
+fees. This limits the capital they manage and makes demand steep. A system
+that manages money at negligible cost would bring the frictionless case
+back.
+
 \citet{Shleifer1986} found positive abnormal returns when stocks were added to
 the S\&P~500, related to buying by index funds. \citet{GreenwoodSammon2025}
 find that the effect fell from an average of 7.4\% in the 1990s to less than
-1\% over the past decade. A superintelligent market predicts the end point:
-almost no price impact for single stocks and an unchanged multiplier for the
-market. Letting capitalization weights respond lowers \(\mathcal M_k\) further. In
-the script's market of 40 equal stocks the reduction is 5\%, and it shrinks
-with the stock's weight.
+1\% over the past decade. Part of the decline is a smaller net demand shock:
+more additions now move up from the S\&P MidCap index, whose trackers sell
+what S\&P~500 trackers buy. The rest is a multiplier about 20 times smaller,
+as other institutions now stand ready to sell to index funds. A
+superintelligent market predicts the end point: almost no price impact for
+single stocks and an unchanged multiplier for the market. Letting
+capitalization weights respond lowers \(\mathcal M_k\) further. In the script's
+market of 40 equal stocks the reduction is 5\%, and it shrinks with the
+stock's weight.
+
+\Cref{prop:a_impact} treats the elastic part as competitive: each client's
+elasticity is the same whatever others do. \citet{HaddadHuebnerLoualiche2025}
+find that investors respond strategically and trade more aggressively when
+the investors around them become less aggressive. The response offsets two
+thirds of the direct effect, and the rise of passive investing over the last
+20 years has made demand for single stocks 11\% more inelastic. With such
+responses, a given share of inelastic demand raises the multiplier less than
+(i) implies.
 
 \subsection{Duration: where shared errors grow}\label{sec:a_duration}
 
@@ -562,8 +613,14 @@ the market as clients' mandates make it.
     prices?
   \item \emph{The valuation effect of foresight.} \Cref{tab:a_foresight}
     holds the cash rate fixed. With time-separable utility and foreseen
-    consumption, all one-year premia over cash vanish instead. Which way does
-    the effect go when preferences depend on when uncertainty is resolved?
+    consumption, all one-year premia over cash vanish instead. Models of
+    learning disagree on the sign. In an exchange economy, poorer
+    information lowers the equity premium when risk aversion exceeds one
+    \citep{Veronesi2000}. \citet{Ai2010} shows that the elasticity of
+    intertemporal substitution, not risk aversion, drives this result, and
+    that in a production economy poorer information raises the premium.
+    Which way does foresight move valuations when preferences depend on
+    when uncertainty is resolved?
   \item \emph{Learning and measured predictability.} When investors learn
     about cash flows, returns can look predictable to an econometrician
     although investors can neither perceive nor exploit the pattern
@@ -575,10 +632,18 @@ the market as clients' mandates make it.
   \item \emph{Who pays for foresight?} Extending the foresight horizon
     requires data. Does the insurance lost under \Cref{prop:a_insurance}
     exceed what better allocation gains, and who would pay for the data
-    \citep{GrossmanStiglitz1980}?
+    \citep{GrossmanStiglitz1980}? Cheaper data need not lengthen the
+    horizon. When imprecise signals become cheap, prices reflect them early,
+    demand for precise signals falls, and long-run price informativeness can
+    fall \citep{DugastFoucault2018}.
   \item \emph{The price of model news.} Revisions of the common model move
     every stock it misprices together. Would clients demand a premium for
     this risk, and would that premium reward diversity of models?
+  \item \emph{Strategic systems.} \Cref{prop:a_impact} assumes that each
+    elastic investor ignores the others. If a few large systems set prices
+    (\Cref{sec:b_few}), do they respond strategically to passive investors,
+    as \citet{HaddadHuebnerLoualiche2025} find for today's institutions, and
+    does the market's multiplier then stay below what \(\beta_H\) implies?
 \end{enumerate}
 
 \Cref{app:market} turns from the price of a stock to the market as a whole:

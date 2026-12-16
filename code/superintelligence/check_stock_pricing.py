@@ -317,14 +317,24 @@ def elasticity():
     check(M0, 0.75)
     need = 1 - pd * prem / 5
     check(need, 0.85)
+    # Gabaix and Koijen (2021, Prop. 7): frictionless elasticity zeta_r = (C/W_E)/pi.
+    # Clients who consume only dividends have C/W_E = D/P = 1/pd, so zeta_r = 1/M0.
+    check(1 / M0, (1 / pd) / prem)
+    zeta_gk = 0.8 / 0.04                             # their calibration C/W_E = 0.8, pi = 4%
+    need_gk = 1 - (1 / 5) / zeta_gk                  # elasticity = share-weighted average
+    check(need_gk, 0.99)
     w, var_k, vm = 0.0003, 0.15**2 + 0.30**2, 0.15**2
     ratio = w * var_k / vm
     Mk = 5 * ratio
+    flow = 0.075                                     # index trackers buy 7-8% (Greenwood-Sammon)
     print(f"Prop A.6  market multiplier D f/(1-beta_H): {M0:.2f} with no inelastic demand; "
           f"a multiplier of 5 needs beta_H = {need:.2f}.")
+    print(f"     Gabaix-Koijen Prop. 7 with C = D: elasticity {1 / M0:.3f} = 1/M0; with their "
+          f"C/W_E = 0.8 and pi = 4%: elasticity {zeta_gk:.0f}, multiplier {1 / zeta_gk:.2f}, "
+          f"and a multiplier of 5 needs {100 * need_gk:.0f}% inelastic demand.")
     print(f"     stock with weight {100 * w:.2f}%, variance ratio {var_k / vm:.1f}: "
-          f"M_k/M = {ratio:.4f}, M_k = {Mk:.4f} when M = 5; a flow of 10% of its shares "
-          f"moves its price by {100 * Mk * 0.10:.3f}%.")
+          f"M_k/M = {ratio:.4f}, M_k = {Mk:.4f} when M = 5; a flow of {100 * flow:.1f}% of its "
+          f"shares moves its price by {100 * Mk * flow:.3f}%.")
     # Exact check with endogenous capitalization weights (Gordon prices).
     n = 40
     beta = np.ones(n)

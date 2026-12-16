@@ -246,12 +246,30 @@ mandate double every 312 years. Returns reveal the error at two standard
 errors after 900 years, relative wealth after 3{,}600. Errors spread over many
 independent sources of risk add up in \(\kappa^2\) and disappear fast. An error
 about the market's own premium is one Sharpe ratio on one asset and can last
-for centuries. Published calibrations span this range.
+for centuries. Published calibrations span this range, and
+\eqref{eq:b_clock} accounts for both ends. Both papers use power utility with
+a common risk aversion \(\gamma\). The log-odds of consumption shares are then
+\(\ell_t/\gamma\) and move \(\gamma\) times more slowly than the log-odds of
+wealth in \Cref{prop:b_clock}.
+
 \citet[Figure~2B]{Yan2008} reports nearly 400 years for an expected wealth
-share to halve. In the multi-asset calibration of
+share to halve. His investor overstates the market's Sharpe ratio of 0.277 by
+half, so \(\kappa=0.139\), and \(\gamma=3\). The clock gives 403 years for the
+expected consumption share to halve. Yan plots the wealth share, which differs
+from the consumption share unless \(\gamma=1\), so the match is approximate. In
+the calibration of
 \citet{FedykHeyerdahlLarsenWalden2013}, an investor who mistakes expected
 returns by 20\% loses almost 95\% of consumption and wealth in about 25 years.
-We have not checked whether \eqref{eq:b_clock} explains the difference.
+The error overstates dividend growth for half of 100 Lucas trees and
+understates it for the other half. It is orthogonal to the market, and their
+transfer index is \(\kappa^2=\dual{e}^2\), which grows with the number of
+trees. With \(\gamma=6\), the clock gives their times for the consumption share
+to reach 90\%: 1{,}706 years with one tree, 569 with two, 17 with 100 and 3.4
+with 500. Per tree the error is about as large as Yan's, 0.124 in Sharpe
+units. What separates the two papers is the number of independent sources of
+risk. Their trees also have only 3.2\% idiosyncratic volatility, the
+volatility of aggregate dividends. With 30\%, as for single stocks, the same
+error in growth would take about 1{,}500 years instead of 17.
 
 The shared error most likely to survive a superintelligent market is
 therefore the error about the market as a whole. It is the hardest to learn
