@@ -257,7 +257,11 @@ estimates. A shared risk model is as invisible in holdings as a shared
 forecast error but far easier to detect. A common model that learns from
 returns its own trades have moved amplifies news, most when many small
 managers run it, and a shared revision of risk moves prices by an amount
-that depends on the diversity of risk models. The script
+that depends on the diversity of risk models. Even exact expected returns
+pick the better of two stocks barely more than half the time over a year,
+and once every investor uses the same system, the maximal Sharpe ratio
+exceeds the market's only through hedging demand uncorrelated with the
+market. The script
 \texttt{code/\allowbreak superintelligence/\allowbreak check\_superintelligence.py}
 checks the identities and numbers in the main text.
 
@@ -899,7 +903,8 @@ attribution would need a model for both. Even so, as forecast convergence
 compresses within-client active risk \(F\) (driving the relative return
 variance \(q\) above toward zero), manager comparisons lose power and
 evaluation shifts toward client matching and consensus calibration
-(\Cref{sec:design}).
+(\Cref{sec:design}). \Cref{prop:c_pick} shows how little even exact
+expected returns reveal about which of two stocks will do better.
 
 \section{Market returns and the timing of volatility}\label{sec:volatility}
 

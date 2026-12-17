@@ -30,7 +30,8 @@ corresponding test in case~C needs 900 years.
 Why then worry about risk models? The main text holds \(\Sigma\) fixed. It
 closes the loop from forecasts to expected returns, through market
 clearing, but not the loop from prices back to forecasts and risk
-estimates. Three questions arise once that second loop is open.
+estimates. Opening that loop raises three questions, and a fourth asks
+what a superintelligent system can predict at all.
 
 \begin{enumerate}\setlength{\itemsep}{1pt}
   \item \emph{What does a shared risk model hide?} At the decision date, a
@@ -42,12 +43,13 @@ estimates. Three questions arise once that second loop is open.
   \item \emph{How does a shared revision of risk move prices?} By an amount
     set by the premium, the duration and the diversity of risk models, not
     by the share of inelastic demand (\Cref{sec:c_risk}).
+  \item \emph{What can a superintelligent system predict?} Not the better of
+    two stocks, even with exact expected returns. Once every investor uses
+    it, the maximal Sharpe ratio exceeds the market's only through hedging
+    demand uncorrelated with the market (\Cref{sec:c_boundary}).
 \end{enumerate}
 
-\Cref{sec:c_chaos} explains why we take one result from the literature on
-chaotic asset prices and leave the rest.
-
-\paragraph{Status of the results.} \Cref{prop:c_cov,prop:c_echo,prop:c_revision}
+\paragraph{Status of the results.} \Cref{prop:c_cov,prop:c_echo,prop:c_revision,prop:c_pick,prop:c_ceiling}
 hold under the stated assumptions. The loop between risk estimates and
 realized risk in \Cref{sec:c_risk} is a conjecture. The script
 \texttt{code/\allowbreak superintelligence/\allowbreak check\_feedback.py}
@@ -367,20 +369,172 @@ of who stands on the other side. The main text supplies one candidate for
 the other side: the hedging demand of clients. Whether that demand
 stabilizes the market is open (\Cref{sec:c_open}).
 
-\subsection{Why not chaos?}\label{sec:c_chaos}
+\subsection{The boundary of predictability}\label{sec:c_boundary}
 
 Models with heterogeneous expectations can produce deterministic chaos in
-asset prices \citep{BrockHommes1998}. We do not model it, for two reasons.
-The evidence for low-dimensional chaos in stock returns is weak.
-\citet{Hsieh1991} attributes the nonlinear dependence in returns mainly to
-changing volatility rather than to chaos. And the economic point does not
-need chaos. What we take from that literature is the route, not the
-attractor: a stronger response to realized performance can destabilize a
-rational steady state. \Cref{prop:c_echo} isolates one such route in a
-single number. A loop gain near one makes a market fragile whether or not
-its dynamics are chaotic.
+asset prices \citep{BrockHommes1998}. Tests find little evidence of
+low-dimensional chaos in stock returns \citep{Hsieh1991}, but that settles
+little. The low ratio of signal to noise that would hide chaos also hides
+predictable differences in expected returns. And beyond the horizon over
+which anyone can forecast, a chaotic market and a random one look the same
+to a forecaster. What matters for a superintelligent system is where that
+boundary lies and how it moves once every investor uses the same system.
+Two questions that asset managers ask locate it. How well can a system
+forecast the return of one stock over several years? And what is left to
+predict when everyone has the system?
 
-The broader view from complexity economics treats trading strategies as
+\paragraph{Can a perfect forecaster pick the better stock?}
+
+\begin{proposition}[Perfect forecasts, noisy outcomes]\label{prop:c_pick}
+Over a horizon of \(Y\) years let the excess return of stock \(k\) be
+\(R_k=\mu_kY+\beta_kQ+\sigma\sqrt Y\zeta_k\), where \(Q\) is a common shock,
+the \(\zeta_k\) are independent standard normal variables, and the expected
+return per year \(\mu_k\) is known exactly.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] For two stocks with equal \(\beta_k\), the one whose expected
+    return is higher by \(\Delta\) per year earns more with probability
+    \(\Phi\big(\Delta\sqrt Y/(\sigma\sqrt2)\big)\).
+  \item[(ii)] If all \(\beta_k\) are equal and \(\mu_k\) varies across stocks
+    with standard deviation \(s\), independently of the \(\zeta_k\), the
+    cross-sectional correlation of \(\mu_k\) with \(R_k\) is
+    \(s\sqrt Y/\sqrt{s^2Y+\sigma^2}\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+With equal betas the common shock cancels. In (i), \(R_1-R_2\) is normal
+with mean \(\Delta Y\) and variance \(2\sigma^2Y\). In (ii), the
+cross-sectional covariance of \(\mu_k\) and \(R_k\) is \(s^2Y\), and the
+cross-sectional variance of \(R_k\) is \(s^2Y^2+\sigma^2Y\).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{What a perfect forecast delivers.} Probability that the
+stock with the higher expected return earns more, and the correlation
+across stocks of exact expected returns with realized returns
+(\Cref{prop:c_pick}). Residual volatility is 30\% a year, as in
+\Cref{tab:a_where}. Expected returns vary across stocks with a standard
+deviation of 3 percentage points a year.}
+\label{tab:c_pick}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Horizon (years)} & 1 & 5 & 10 & 30\\
+\midrule
+Gap of 2 pp: probability of earning more & 51.9\% & 54.2\% & 55.9\% & 60.2\%\\
+Gap of 5 pp: probability of earning more & 54.7\% & 60.4\% & 64.5\% & 74.1\%\\
+Correlation with realized returns & 0.10 & 0.22 & 0.30 & 0.48\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A system that knows every expected return exactly wins barely more than
+half of its one-year bets on pairs of stocks (\Cref{tab:c_pick}). Ranking
+improves with the horizon only if expected returns persist, and each test
+of a ten-year forecast takes ten years. For an asset manager, conviction in
+a single stock remains mostly luck, the subject of the companion survey
+\emph{Skill and Luck in Financial Portfolios}. Nor can the system learn one
+stock's expected return from that stock's returns. At 30\% residual
+volatility, a standard error of one percentage point takes 900 years. Its
+edge must come from cash flows, text and the cross-section, where evidence
+adds up across independent stocks (\Cref{prop:a_dictum}).
+
+There is evidence that much remains to be found there.
+\citet[pp.~32--33]{ChernovEtAl2026} estimate the maximal Sharpe ratio of US
+stocks from 1963 to 2025 at 7.4, or 5.0 without micro-caps, against 1.0 to
+4.0 for existing portfolio benchmarks. The estimate falls with firm size,
+to 2.2 among the largest stocks, and declines broadly after 2004.
+\citet{ChenKellyMalamud2025} argue that finite samples make machine-learning
+fits understate true predictability, and \citet{DidisheimEtAl2026} find that
+models with very many factors describe returns out of sample far better
+than models with few. Against prices set by today's investors, a
+superintelligent system can probably build better portfolios. It cannot
+reliably name the best stock.
+
+\paragraph{What is left when everyone has the system?} Clearing pins the
+consensus forecast \eqref{eq:b_consensus}, so whatever the system can
+predict is priced. By \Cref{prop:a_anomaly}, every alpha then consists of a
+hedge premium and the residual shared error. The same logic caps the
+Sharpe ratio.
+
+\begin{proposition}[The ceiling on the Sharpe ratio]\label{prop:c_ceiling}
+In the equilibrium of \Cref{prop:clearing}, decompose \(m-\bar h=am+u\) with
+\(m^\top\Sigma u=0\). Let \(S^*\) be the maximal Sharpe ratio and \(S_M\) the
+market's.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] With correct forecasts, \(S_M=a\sqrt{v_M}/\bar\tau\) and
+    \begin{equation}\label{eq:c_ceiling}
+      S^{*2}=S_M^2+\frac{\norm{u}^2}{\bar\tau^2}.
+    \end{equation}
+  \item[(ii)] With a mean error \(\bar e\),
+    \(S^{*2}=\norm{(m-\bar h)/\bar\tau-\Sigma^{-1}\bar e}^2\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The maximal Sharpe ratio satisfies \(S^{*2}=\dual{\mu}^2\), attained by the
+growth-optimal portfolio \(\Sigma^{-1}\mu\). By \eqref{eq:clearing},
+\(\Sigma^{-1}\mu=(m-\bar h)/\bar\tau-\Sigma^{-1}\bar e\), and
+\(\dual{\mu}^2=\norm{\Sigma^{-1}\mu}^2\) gives (ii). With \(\bar e=0\),
+orthogonality gives \(\norm{m-\bar h}^2=a^2v_M+\norm{u}^2\), and
+\(m^\top\mu=av_M/\bar\tau\).
+\end{proof}
+
+With correct forecasts, the efficient portfolio beats the market only
+through hedging demand that is uncorrelated with the market, the part
+\(u\). Risk tolerance and hedges along the market move both ratios
+together. In the AI-capital economy of \Cref{sec:b_supply}, half of all
+wealth hedges displacement, yet the maximal Sharpe ratio is 0.153 against
+0.150 for the market. Take the market Sharpe ratio of 0.2 and the risk
+tolerance of 0.75 in \Cref{tab:a_foresight}. A maximal Sharpe ratio of 5
+would then require \(\norm{u}=3.75\): an aggregate hedge position
+uncorrelated with the market whose annual volatility is 375\% of wealth.
+Even the 2.2 estimated among the largest stocks would require 164\%.
+
+Within the model, then, a maximal Sharpe ratio far above the market's
+measures consensus error, frictions or estimation error, not compensation
+for risk. Universal adoption competes the first part away, as publication
+of return predictors already does in part \citep{McLeanPontiff2016}.
+Intertemporal hedging demand \citep{Merton1973}, which the model omits,
+could raise the ceiling. Trading costs, also omitted, can keep
+predictability above the ceiling from being traded away. Either would have
+to be large to close a gap from 0.2 to 5. \Cref{prop:c_ceiling} therefore
+predicts that the maximal Sharpe ratio of the cross-section falls toward
+the market's as adoption spreads. The decline after 2004 in
+\citet{ChernovEtAl2026} is consistent with this prediction but does not
+establish it. Once every investor has the system, the best stocks in the
+sense of alpha disappear. What remains predictable is compensation for
+risk and for hedging, and ranking stocks by expected return becomes
+ranking them by the risk they carry.
+
+\paragraph{What stays unpredictable?} Under universal adoption three things
+remain beyond the system's forecasts.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Cash-flow news beyond its foresight horizon \(h\)}
+    (\Cref{prop:a_foresight}). The complexity of the real economy sets this
+    limit: innovation, competition, and firms that use the same systems to
+    react to one another. The paper takes \(h\) as given.
+  \item \emph{News about human preferences and hedging needs.} With risk
+    and supply fixed, discount-rate news under one model comes only from
+    clients' risk tolerance and hedges (\Cref{prop:a_news}).
+  \item \emph{The system itself.} Its echo (\Cref{prop:c_echo}) and its
+    shared errors, which by construction it cannot see
+    (\Cref{cor:monoculture,prop:c_cov}).
+\end{enumerate}
+Superintelligence pushes the first limit outward and drives exploitable
+predictability toward zero. The third then becomes a larger share of the
+surprises that remain. In this sense complexity marks the boundary of the
+predictable, and beyond it a forecaster cannot tell chaos from chance.
+What we take from the literature on chaos is therefore the route, not the
+attractor: a stronger response to realized performance can destabilize a
+rational steady state, and \Cref{prop:c_echo} isolates one such route in a
+single number.
+
+The word complexity has a second use in this literature.
+\citet{KellyMalamudZhou2024} and \citet{DidisheimEtAl2026} use it for the
+size of a forecasting model, which lies on the predictable side of the
+boundary. Here it refers to the market, which sets where the boundary
+lies. The view from complexity economics treats trading strategies as
 species whose returns depend on the wealth invested in the others
 \citep{Farmer2002,Lo2004}. In \citet{SchollCalinescuFarmer2021}, such a market
 moves toward efficiency slowly and noisily, with bursts of volatility and
@@ -423,6 +577,15 @@ fixed.
     \Cref{prop:b_clock} is linear because risk is fixed. With price feedback,
     wealth shares can oscillate \citep{BottazziDindoGiachini2018}. Does an
     informed entrant still prevail, and on what clock?
+  \item \emph{Endogenous foresight.} \Cref{prop:a_foresight} takes the
+    foresight horizon \(h\) as given. When firms use the same systems to
+    forecast demand and to react to their competitors, do their cash flows
+    become more predictable or less?
+  \item \emph{Does the maximal Sharpe ratio fall?} Estimates such as those
+    of \citet{ChernovEtAl2026}, repeated over time and across markets with
+    different rates of adoption, would test \Cref{prop:c_ceiling}. How much
+    of today's maximal Sharpe ratio survives trading costs, and how much
+    would universal adoption remove?
 \end{enumerate}
 
 The main text asks who holds the risk and what it insures. In a market run

@@ -12,3 +12,14 @@ C.3  shared risk revision: clearing premium c(1+x)/(1+x-phi x) in 500 markets pa
      phi = 1.0, x = 10%: premium 3.00% -> 3.300%, log price change -7.23% (first order -7.50%).
      phi = 0.5, x = 10%: premium 3.00% -> 3.143%, log price change -3.51% (first order -3.75%).
      Pi c = 0.75 = M (1 - beta_H) with M = 5, beta_H = 0.85.
+C.4  perfect forecasts: hit rates and correlations match simulation (400,000 pairs; 200 cross-sections of 2,000 stocks).
+     horizon (years)                   1       5      10      30
+     P(win), gap 2 pp, 30% vol    51.9%   54.2%   55.9%   60.2%
+     P(win), gap 5 pp, 30% vol    54.7%   60.4%   64.5%   74.1%
+     corr, sd(mu) 3 pp, 30% vol      0.10    0.22    0.30    0.48
+     years for a 1 pp standard error of one stock's mean at 30% vol: 900
+C.5  Sharpe ceiling: identity with and without mean errors in 500 markets passed.
+     B.4 AI capital: market Sharpe 0.150, maximal Sharpe 0.153, orthogonal hedge ||d/2|| = 3%.
+     maximal Sharpe 2.2 with market Sharpe 0.2 and taubar 0.75: needs ||u|| = 1.64 (164% annual volatility per dollar of wealth).
+     maximal Sharpe 5.0 with market Sharpe 0.2 and taubar 0.75: needs ||u|| = 3.75 (375% annual volatility per dollar of wealth).
+     maximal Sharpe 7.4 with market Sharpe 0.2 and taubar 0.75: needs ||u|| = 5.55 (555% annual volatility per dollar of wealth).

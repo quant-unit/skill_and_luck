@@ -27,7 +27,7 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
    confirmed their bibliographic data, and abstracts confirmed the claims for Wagner (2011),
    Beale et al. (2011), Brunnermeier and Sannikov (2014) and Scholl, Calinescu and Farmer
    (2021) only. Check against the PDFs before submission, in particular: Hsieh (1991, the
-   nonlinearity is conditional heteroskedasticity rather than chaos), Hardiman, Bercot and
+   little evidence of low-dimensional chaos; Section C.4 now claims only that), Hardiman, Bercot and
    Bouchaud (2013, branching ratio near criticality), Filimonov and Sornette (2012),
    Danielsson, Valenzuela and Zer (2018, low volatility predicts crises), Heemeijer et al.
    (2009, negative feedback converges, positive feedback does not), Khandani and Lo (2011)
@@ -271,4 +271,40 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   the simulation gives 27.
 - **Layout:** the contents page overflowed with Appendix C; line spacing of the contents
   reduced from 12.3 pt to 11.6 pt (font unchanged) to keep it on one page.
+
+## 8. Section C.4 rewritten: the boundary of predictability (2026-12-17)
+
+- **Question:** Chris objected that weak evidence for chaos says little, because individual
+  stock returns are barely predictable at almost any horizon. Can a superintelligent system
+  pick the better stocks, how well can it forecast one stock over Y years, and what is left to
+  predict once everyone has it?
+- **Repeat:** `python3 code/superintelligence/check_feedback.py` (new functions
+  `perfect_forecasts()` and `sharpe_ceiling()`). Output appended to `appendix_c.txt`.
+- **Results:**
+  - C.4: with exact expected returns, equal betas and 30% residual volatility, the stock with
+    a 2 pp higher expected return earns more with probability 51.9% / 54.2% / 55.9% / 60.2%
+    over 1 / 5 / 10 / 30 years (5 pp: 54.7% / 60.4% / 64.5% / 74.1%). With a 3 pp
+    cross-sectional sd of expected returns, the correlation of exact expected returns with
+    realized returns is 0.10 / 0.22 / 0.30 / 0.48. Simulated with a common shock that cancels
+    (400,000 pairs; 200 cross-sections of 2,000 stocks). Table C.2.
+  - C.5: with correct forecasts, max Sharpe^2 = market Sharpe^2 + ||u||^2_Sigma / taubar^2,
+    u the Sigma-orthogonal part of m - hbar; with a mean error, max Sharpe^2 =
+    ||(m - hbar)/taubar - Sigma^-1 ebar||^2_Sigma. 500 markets. B.4 AI capital: 0.150 -> 0.153.
+    At market Sharpe 0.2 and taubar 0.75 (Table A.2), a max Sharpe of 2.2 / 5.0 / 7.4 needs
+    ||u|| = 1.64 / 3.75 / 5.55, i.e. an orthogonal aggregate hedge with 164% / 375% / 555%
+    annual volatility per dollar of wealth.
+- **Sources read for this entry (local PDFs, abstracts unless stated):** Chernov, Kelly,
+  Malamud and Schwab (October 28, 2026; pp. 32-33: maximal Sharpe ratio 7.4 for all US stocks
+  1963-2025, 5.0 above the 20th NYSE percentile, 7.6 micro / 4.9 small / 3.6 large / 2.2 mega,
+  broad decline after 2004; abstract: existing benchmarks 1.0-4.0), Chen, Kelly and Malamud
+  (December 16, 2025: finite samples make ML understate true predictability), Didisheim, Ke,
+  Kelly and Malamud (November 16, 2026: many-factor models dominate out of sample; earlier
+  title "Complexity in Factor Pricing Models"). Kelly, Malamud and Zhou (2024) copied from the
+  GOP bibliography. DOIs from Crossref (NBER 35988, SSRN 5909844, NBER 33012).
+- **Used in:** `appendix_feedback.tex` Section C.4 (replaces "Why not chaos?"), Appendix C
+  introduction and open questions 7-8; `main.tex` extensions paragraph and the paradox-of-skill
+  paragraph of Section 5.3.
+- **Wrong turn:** the first calibration of the required hedge used a market Sharpe ratio of
+  0.4 with taubar = 0.75, which the model does not allow (no hedges: Sharpe = 0.15/0.75 = 0.2).
+  The paper uses 0.2, consistent with Table A.2.
 

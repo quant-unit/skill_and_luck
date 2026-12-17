@@ -7,6 +7,8 @@ Uses the Market class of check_superintelligence.py (same folder). Rates are dec
 unless printed in percent or bp. Seeds are fixed.
 """
 
+from math import erf
+
 import numpy as np
 
 from check_superintelligence import Market, check, squared, within_group
@@ -217,8 +219,90 @@ def risk_revision(count=500):
     print(f"     Pi c = {pd * premium:.2f} = M (1 - beta_H) with M = 5, beta_H = 0.85.")
 
 
+def normal_cdf(x):
+    return 0.5 * (1 + erf(x / np.sqrt(2)))
+
+
+def perfect_forecasts(draws=400_000, stocks=2_000, sections=200):
+    """C.4: what an exact forecast of expected returns delivers over Y years."""
+    rng = np.random.default_rng(20261221)
+    sigma, spread = 0.30, 0.03
+    horizons = (1, 5, 10, 30)
+    rows = {}
+    for gap in (0.02, 0.05):
+        rows[gap] = []
+        for years in horizons:
+            exact = normal_cdf(gap * np.sqrt(years) / (sigma * np.sqrt(2)))
+            common = rng.normal(0, 0.15 * np.sqrt(years), draws)       # cancels in the pair
+            r1 = 0.05 * years + gap * years + common + sigma * np.sqrt(years) * rng.standard_normal(draws)
+            r2 = 0.05 * years + common + sigma * np.sqrt(years) * rng.standard_normal(draws)
+            assert abs((r1 > r2).mean() - exact) < 0.003, (gap, years)
+            rows[gap].append(exact)
+    corr = []
+    for years in horizons:
+        exact = spread * np.sqrt(years) / np.sqrt(spread**2 * years + sigma**2)
+        mu = rng.normal(0.05, spread, (sections, stocks))
+        common = rng.normal(0, 0.15 * np.sqrt(years), (sections, 1))
+        r = mu * years + common + sigma * np.sqrt(years) * rng.standard_normal((sections, stocks))
+        simulated = np.mean([np.corrcoef(a, b)[0, 1] for a, b in zip(mu, r)])
+        assert abs(simulated - exact) < 0.005, (years, simulated, exact)
+        corr.append(exact)
+    print(f"C.4  perfect forecasts: hit rates and correlations match simulation "
+          f"({draws:,} pairs; {sections} cross-sections of {stocks:,} stocks).")
+    print("     horizon (years)            " + "".join(f"{y:>8d}" for y in horizons))
+    for gap in rows:
+        print(f"     P(win), gap {100 * gap:.0f} pp, 30% vol " + "".join(f"{100 * p:7.1f}%" for p in rows[gap]))
+    print(f"     corr, sd(mu) 3 pp, 30% vol  " + "".join(f"{c:8.2f}" for c in corr))
+    print(f"     years for a 1 pp standard error of one stock's mean at 30% vol: {(sigma / 0.01) ** 2:.0f}")
+
+
+def sharpe_ceiling(count=500):
+    """C.5: with correct forecasts the maximal Sharpe ratio exceeds the market's
+    only through hedging demand orthogonal (in Sigma) to the market."""
+    rng = np.random.default_rng(20261222)
+    for _ in range(count):
+        market, groups = random_market(rng)
+        s, p, tau, cov, m = market.s, market.p, market.tau, market.cov, market.market
+        n = len(m)
+        target = within_group(s, groups) @ market.hedge
+        hbar, taubar = s @ target, s @ tau
+        mu = market.solve(np.zeros((len(p), n)), groups)["mu"]
+        check(mu, cov @ (m - hbar) / taubar)
+        vm = m @ cov @ m
+        a = m @ cov @ (m - hbar) / vm
+        u = (m - hbar) - a * m
+        check(m @ cov @ u, 0)
+        max_sr2 = mu @ np.linalg.solve(cov, mu)
+        market_sr = (m @ mu) / np.sqrt(vm)
+        check(market_sr, a * np.sqrt(vm) / taubar)
+        check(max_sr2, market_sr**2 + u @ cov @ u / taubar**2)
+        # With a mean error the ceiling is the Sigma-norm of (m - hbar)/taubar - Sigma^-1 ebar.
+        errors = rng.normal(0, 0.02, (len(p), n))
+        mu_e = market.solve(errors, groups)["mu"]
+        x = (m - hbar) / taubar - np.linalg.solve(cov, p @ errors)
+        check(mu_e @ np.linalg.solve(cov, mu_e), x @ cov @ x)
+    # AI capital economy of Section B.4: workers (half of wealth) hedge d.
+    hbar = D / 2
+    mu = COV @ (HALF - hbar)
+    max_sr = np.sqrt(mu @ np.linalg.solve(COV, mu))
+    market_sr = HALF @ mu / np.sqrt(HALF @ COV @ HALF)
+    check(HALF @ COV @ hbar, 0)
+    print(f"C.5  Sharpe ceiling: identity with and without mean errors in {count} markets passed.")
+    print(f"     B.4 AI capital: market Sharpe {market_sr:.3f}, maximal Sharpe {max_sr:.3f}, "
+          f"orthogonal hedge ||d/2|| = {np.sqrt(hbar @ COV @ hbar):.0%}.")
+    taubar, vol, premium = 0.75, 0.15, 0.03
+    check(vol**2 / taubar, premium)                      # Table A.2 calibration, no hedges
+    sm = premium / vol
+    for target in (2.2, 5.0, 7.4):
+        print(f"     maximal Sharpe {target:.1f} with market Sharpe {sm:.1f} and taubar {taubar}: "
+              f"needs ||u|| = {taubar * np.sqrt(target**2 - sm**2):.2f} "
+              f"({100 * taubar * np.sqrt(target**2 - sm**2):.0f}% annual volatility per dollar of wealth).")
+
+
 if __name__ == "__main__":
     shared_covariance()
     case_c_sigma()
     learning_echo()
     risk_revision()
+    perfect_forecasts()
+    sharpe_ceiling()
