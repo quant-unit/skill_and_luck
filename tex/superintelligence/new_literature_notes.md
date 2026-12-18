@@ -1,9 +1,9 @@
 # New AI-in-finance working papers: lessons for the monograph
 
-*Notes from 2026-12-18. No tex changes applied. Three changes are drafted in §6 as proposals (LOG entries 11–13, withdrawn in entry 14), plus bib entries for Dou–Goldstein–Ji (LOG entry 17), Maresca (LOG entry 20) and Basak–Cuoco (LOG entry 21).*
+*Notes from 2026-12-18. No tex changes applied. Three changes are drafted in §6 as proposals (LOG entries 11–13, withdrawn in entry 14), plus bib entries for Dou–Goldstein–Ji (LOG entry 17), Maresca (LOG entry 20), Basak–Cuoco (LOG entry 21), Huang–You (LOG entry 23), Goel et al. (LOG entry 24), Korinek (LOG entry 25), Chen–Sialm–Xu (LOG entry 26), Huang et al. (LOG entry 27), Cheng–Lin–Zhao (LOG entry 28) and Brunnermeier (LOG entry 29).*
 
 - **Sources:** the 17 PDFs in `literature/superintelligence/new/` (full list at the end).
-- **Basis:** abstracts, introductions and targeted passages, checked against the current tex. These are not full reads.
+- **Basis:** entries marked *Full read* rest on the whole paper; the others on abstracts, introductions and targeted passages. All are checked against the current tex.
 - **Tex references:** labels such as `prop:diversity` refer to the current tex files.
 - **Corrections:** where a first pass in chat drew a wrong conclusion, a **Correction** line records the mistake so it isn't repeated.
 
@@ -15,19 +15,20 @@
    - The projection and first term of `prop:apt_clock` are Ingersoll's (1984) Theorem 1 (confirmed against the original), so cite it and present the proposition as an application. The slogan of `sec:epistemic` is their Theorem 2 in general form; `prop:char_floor` is the shared-error version.
    - Add a sentence that detection is not correction. Dense and sparse unknown-direction rows and an S_OPT (exploitation) column are derived and scripted (draft Panel C).
 2. **Raise the cross-model common-error share in `prop:diversity`.** *(Analysed 2026-12-18; see the action item in §3B.)*
-   - `prop:diversity` assumes a common share of 20%. Kim et al.'s cross-model evidence points to roughly 35–65%, and higher among frontier models.
+   - `prop:diversity` assumes a common share of 20%. Read as a variance share, Kim et al.'s cross-model evidence points to roughly 40–60% for the average pair of models from different providers, and higher among accurate models. *(Full read 2026-12-18; see §3B. The first-pass 35–65% took its low end from a linear share that understates ρ.)*
+   - *Goel et al. (full read 2026-12-18, §3B):* among frontier models on MMLU the share is about 0.8, so ρ = 0.5 is clearly conservative for frontier models.
    - The 96% in `tab:kyle_2x2` is within-model correlation and needs no change. But its old "diverse" column assumed *zero* cross-model common error, which contradicts ρ = 0.5. **Fix drafted 2026-12-18, not applied** (§6): the columns would compare distinct and shared use of the same models at equal accuracy.
    - **Drafted 2026-12-18, not applied** (§6): ρ = 0.5 for `sec4_portfolio.tex` and `check_monograph.py`, plus `KimEtAl2025` for the bib. The analysis behind it (LOG entry 10) stands.
 3. **Dou–Goldstein–Ji** is evidence for tacit restraint in the concentrated-monoculture cell of `tab:kyle_2x2`. Keep rational collusion separate from learning artifacts. *(Full read 2026-12-18: their rational price-trigger collusion needs prices set mainly by inventory clearing; under Kyle pricing they find only the learning artifact. See §3C.)* *(Stages 1–2 done 2026-12-18. Under noisy monitoring, correlation raises sustainable collusion: it raises the rent per unit of temptation and the visibility of deviations, if the shared model's output is observable. Sustaining it needs very patient, high-frequency traders. See §3C.)*
 4. **Maresca versus `thm:ai_transition`:** the two models differ in participation (full versus 10%), in the nature of displacement (traded shock versus anticipated path) and in the safe rate (fixed versus endogenous). *(Full read 2026-12-18; see §3E.)*
-5. **Huang & You:**
-   - It qualifies `prop:q_dwl`, and the sign runs opposite to what one might expect.
+5. **Huang & You:** *(Full read 2026-12-18; see §3D.)*
+   - It qualifies `prop:q_dwl`: firms rely less than fully on prices, which caps the loss from a given error at the firm's own-information loss. The loss from noisier prices still rises, and the cap disappears when the firm uses the model that prices its shares.
    - It is evidence from the transition for endogenous foresight H (open problems 3–4).
-6. **Huang et al. (disagreement):** add a scope note. Human-directed queries create belief dispersion during the transition. This is not a revision of `sec:forces`.
-7. **Chen–Sialm–Xu:** add a paragraph to `sec:id_summary` on what alpha comovement can and cannot detect.
-8. **Brunnermeier:** his policy menu informs open problem 5.
-9. **ChatGPT outages (Cheng–Lin–Zhao)** give a provider-level measure of deployment intensity for `app:perturb`.
-10. **Korinek:** a numerical example of duration amplification in `sec:endo_gordon`.
+6. **Huang et al. (disagreement):** *(Full read 2026-12-19; see §3D.)* Add a scope note to `sec:forces` (drafted): alignment holds when the system forms the whole forecast; with human-directed queries, disagreement is hump-shaped in coverage while accuracy improves. This is not a revision of `sec:forces`.
+7. **Chen–Sialm–Xu:** *(Full read 2026-12-19; see §3B.)* Add a paragraph to `sec:id_summary` (drafted): fund alphas comove only through a group's common departure from the consensus outside the factor span, so low comovement does not bound ρ and cannot detect φ → 1.
+8. **Brunnermeier:** *(Full read 2026-12-19; see §3C.)* His menu extends open problem 5 (drafted): his collusion and resilience externalities join our pooling externality in pointing to diversity. Our framework assumes common understanding, so his scenario is outside it (one scope sentence).
+9. **ChatGPT outages (Cheng–Lin–Zhao)** *(Full read 2026-12-19; see §3F.)* A real-market, provider-level removal experiment for `app:perturb` (drafted): it measures reliance on one provider, not φ. Published in JAE 2025.
+10. **Korinek:** *(Full read 2026-12-19; see §3E.)* Low relevance. Two optional one-line citations (`rem:eis`; after `thm:ai_transition` for the insurance value of AI-lab equity). No numerical example or script: the tex has its own, and his sensitivity holds only at fixed rates.
 11. **Citations to add** in `sec:lit` and the relevant sections:
     - Lopez-Lira–Tang
     - Meng–Chen
@@ -249,42 +250,128 @@ Relevant tex: `prop:phase`, `prop:diversity`, `tab:kyle_2x2`.
 
 #### Kim, Garg, Peng & Garg (ICML 2025), *Correlated Errors in Large Language Models*
 
+*Full read 2026-12-18: all 29 pages (PMLR 267), including the appendix regressions. Figures are not readable in our extraction.*
+
+- **Data and measures.**
+  - **HELM:** 71 models from 15 companies, open and proprietary; MMLU questions with 4 options.
+  - **HuggingFace Open LLM Leaderboard 2:** 349 open models, filtered from 2,041; MMLU questions, mostly with 10 options.
+  - **RESUMES:** 20 models score 1,800 resume–job pairs; the authors hand-labeled 450 of them.
+  - The question counts are inconsistent in the paper (12,032 and 14,042 swap between the text, Table 1 and the appendix). We use none of them.
+  - **Error correlation** is measured as the agreement rate when both models are wrong (multiple choice), and on RESUMES as the Pearson correlation of residuals against the human label.
 - **Finds.**
-  - Studies more than 350 LLMs.
-  - On HELM, pairs of models agree about 60% of the time when both are wrong. Random choice among wrong answers would give 1/3.
-  - Shared provider and shared architecture drive the correlation.
-  - Larger, more accurate models have highly correlated errors, even across providers and architectures.
-  - Downstream, they examine LLM-as-judge bias and monoculture in hiring.
-- **For us.**
-  - Agreement conditional on both models being wrong does not follow mechanically from accuracy. It measures the common error component.
-  - Cross-model error correlation is substantial, and it rises with accuracy.
-  - Mapped to a shared-error share, the paper's numbers give:
-    - 0.40 on HELM (agreement 0.600 against a random 1/3);
-    - 0.34 on HuggingFace (0.423 against 0.127);
-    - about 0.65 on RESUMES (mean residual correlation). That figure is an upper bound, because the human label noise is common to all residuals.
-  - `prop:diversity` uses standard deviations of 0.5 pp for c and 1.0 pp for u_k, a 20% common share, below all of these. A ρ = 0.5 version is drafted in §6; see the calibration item below.
+  - **Mean agreement when both are wrong:** 0.600 on HELM (random: 1/3) and 0.423 on HuggingFace (random: 0.127). 97.5% and 100% of pairs, respectively, lie above random.
+  - **Regressions (Table 1, Appendix C):**
+    - Same company: +0.022 on HELM, +0.066 on HuggingFace, not significant on RESUMES (p = 0.09). Same architecture: +0.076 on HuggingFace.
+    - Each model's accuracy, and above all their interaction, raises agreement: on HELM +0.055 and +0.054 per sd, interaction +0.026.
+    - The covariates explain 34–62% of the variation.
+    - Intercepts (pairs from different companies at mean accuracy): 0.602 on HELM, 0.398 on HuggingFace, 0.653 on RESUMES.
+  - **A limitation the authors flag themselves:** the metric treats all wrong answers alike, but some are "closer" to correct and preferred by more accurate models, and questions differ in difficulty.
+  - **Hiring simulation (Section 5):**
+    - With 20 firms each using a random LLM, about 20% of applicants are screened out by every firm. With random preferences the share would be 0.75ⁿ, close to 0.
+    - Firms do best when each uses one of the latest models, which are the most accurate but also more correlated, rather than random models. In the authors' words, LLM diversity "may not yield wisdom-of-crowds effects that outperform choosing the best LLMs".
+    - Monoculture improves applicants' average match rank, as Peng & Garg (2024a) predict.
+- **For us (checked against the full text).**
+  - Agreement conditional on both models being wrong is designed to remove the confounding with accuracy, so it measures the common error component. The first-pass reading holds.
+  - **Correction: 0.40 and 0.34 are linear excess shares, not variance shares.** q = (A − A₀)/(1 − A₀) is exact for a mixture model, in which the two models make "the same" error with probability q. It is not ρ = c_Σ/(c_Σ + ψ_Σ).
+    - Our check uses a latent-Gaussian multiple-choice model whose option-level errors have common share ρ. There, agreement is convex in ρ.
+    - Script: `code/superintelligence/check_kim_mapping.py`; output: `data/superintelligence/results/kim_mapping.txt`.
+    - The paper reports no mean accuracies in its text, so the latent ρ is shown over a range of accuracies:
+
+| Statistic | A | Linear q | Latent ρ at the accuracies shown |
+|---|---|---|---|
+| HELM, mean | 0.600 | 0.40 | 0.51 / 0.47 / 0.43 / 0.39 at 55 / 70 / 82 / 91% |
+| HELM, different companies, mean accuracy | 0.602 | 0.40 | 0.52 / 0.48 / 0.44 / 0.39 |
+| HELM, both models +1 sd accuracy | 0.737 | 0.61 | 0.75 / 0.71 / 0.67 / 0.62 |
+| HuggingFace, mean | 0.423 | 0.34 | 0.62 / 0.60 / 0.58 / 0.55 at 21 / 36 / 53 / 69% |
+| HuggingFace, different company and architecture | 0.398 | 0.31 | 0.59 / 0.57 / 0.55 / 0.51 |
+| RESUMES, residual correlation (intercept) | – | – | at most 0.65, read directly |
+
+  - **Correction: "about 0.65 on RESUMES (mean residual correlation)".** 0.653 is the regression intercept: pairs from different companies, neither of them the latest model, at average correlation with the human score. The paper reports no mean. As a Pearson correlation of errors it equals ρ directly. It is an upper bound because the noise in the single human label is common to all residuals.
+  - **Consistent reading.** The average pair of models from different providers has ρ ≈ 0.4–0.6, and accurate pairs more (0.62–0.75 on HELM one sd above mean accuracy). ρ = 0.5 is central, and conservative for frontier models. **The choice of ρ = 0.5 stands, but its justification changes.** The drafted tex sentence quotes the linear shares; a replacement is in the revision note after the `sec4_portfolio.tex` diff in §6.
+  - **Caveats.**
+    - Both mappings are model-based.
+    - MMLU label errors (wrong "correct" answers) would inflate agreement on errors, more so for accurate models. The paper does not address this; it is our point, and we have not checked its size.
+    - The authors' own limitation, that wrong answers closer to correct attract accurate models, is a shared error in our sense, so it does not weaken the reading.
+  - **The hiring results speak to `prop:diversity` and `prop:phase`.**
+    - The 20% exclusion floor with 20 random LLMs is the analogue of the common core c, which no number of models removes.
+    - "Latest beats random" is a case where diversity does not win, because the alternative models are themselves correlated. This fits the condition in the drafted `prop:phase` paragraph (§6): the paradox needs the alternatives' errors to be nearly independent, σ_H²[ρ_H + (1 − ρ_H)/N] < σ_AI².
+  - **Leads, not read:**
+    - Raghavan (2024), *Competition and Diversity in Generative AI*: a game in which being different pays; a candidate for `sec:lit`.
+    - Goel et al. (2025), *Great Models Think Alike and This Undermines AI Oversight*: a probability-based similarity metric, finding that more capable models make more similar mistakes. It is a different paper from Goel, Jagadeesan, Kearns, Pi & Roth (2026) below.
   - *Revised:* an earlier version of these notes said Kim et al. "support" the 96% in `tab:kyle_2x2`. That table's σ_c is the error of one shared model, so 96% is within-model correlation and needs no cross-model evidence.
 - **Corrections.**
   - The LLM-as-judge point is irrelevant to us. `app:score` uses no judge.
   - The first-pass remark on the R² limit in `prop:kyle_mono` was a non sequitur. ρ_y includes the true signal s, and the N → ∞ limit has nothing to do with the link between accuracy and correlation.
+  - Full read: the 0.40 and 0.34 shares are linear excess shares, not variance shares, and the RESUMES 0.65 is an intercept, not a mean (see above).
 
-#### Goel, Jagadeesan, Kearns, Pi & Roth (2026), *The AI Efficient Market Hypothesis* (arXiv 2612.11677)
+#### Goel, Jagadeesan, Kearns, Pi & Roth (2026), *The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture* (arXiv 2612.11677)
 
-- **Finds.**
-  - The AI Efficient Market Hypothesis (AIEMH): within a per-query budget, simple ensembles should not beat the single-model cost–performance frontier.
-  - If the AIEMH holds, three things follow:
-    - **Voting ensembles:** jointly affordable models that match the frontier must confine their errors to a fraction of queries at most twice the frontier error rate, and they share a large "hard core" of difficult queries.
-    - **Routing ensembles:** there are no specialists with large advantages on recognizable query categories.
-    - **Verified selection:** systemic failure rates are high.
-  - Five quarterly MMLU snapshots show small arbitrage gaps, concentrated errors, large hard cores and little specialization.
-- **For us.**
-  - No-arbitrage means pooling gains among *existing* models are already packaged into frontier products. That is our K^lic tier, where vendors capture the pooling surplus.
-  - What remains is the common core c. `prop:diversity` already says no tier removes it.
-  - The model market *does* reward a model that is right on the hard core, because such a model creates an ensemble arbitrage. So private incentives for hard-core diversity exist.
-  - What the model market does not price is the asset-market externality α_real. The relevant policy margin is therefore the wedge between K^soc and K^lic.
-  - Conceptual parallel: monoculture as a *consequence of efficiency* mirrors the monoculture paradox in `prop:phase`(iii).
-- **Caveat.** MMLU has ground truth. In return forecasting, part of the "hard core" is irreducible noise, which is not a shared error in our sense.
-- **Correction.** The first pass claimed that "competition removes diversity", that "pooling may be infeasible" and that "independent models exist only below the frontier". That misreads a conditional no-arbitrage result.
+*Full read 2026-12-18: all 49 pages of v1 (7 December 2026), including proofs and appendices. Figures are readable only through their labels.*
+
+- **Setup.**
+  - A market of models, each with a price per query. The single-model cost–performance frontier R(B) is the lowest benchmark error at a per-query budget B.
+  - The arbitrage gap Δ_F(B) is how much the best affordable ensemble in class F beats R(B). The AIEMH says the gap is small for simple ensembles.
+  - **Motivation:** a provider would package and sell any ensemble that beats the frontier, and a model on the market may itself be an ensemble.
+  - **Status of the results:** the theorems take the models as given and derive what a small gap implies. They are conditional statements; nothing in the paper models entry or which models get built.
+- **Theory.**
+  - **Voting (Theorem 3.2).** The error spread is the share of questions at least one model misses. It is at most 2R(B) − Pr(all wrong) + Σ excess errors + (k − 2)Δ_UC, whatever the group size k.
+    - It already holds for *unanimous corrections*, which keep a default model's answer unless all the other models agree on another answer.
+    - Each model at the frontier errs on at least half of the questions where the models disagree (Corollary 3.3).
+    - Among three affordable models, pairs cannot both rarely err together and rarely pick the same wrong answer (Proposition 3.4).
+  - **Hard core (Theorems 4.2–4.3).** Every affordable group shares a hard core of mass at least K/(K − 1)·(R − Δ_GW). This is a weighted set of questions on which no model, and no weighted vote that may remap answers, does better than against an incorrect alternative answer key.
+    - A marketwide version gives one hard core for the whole market. Each model's distance from chance on it is bounded by a factor √(c_h/B): cheap models are near chance, while models priced near the budget are less constrained.
+  - **Routing (Propositions 5.1–5.2).** A specialist's advantage on a category is at most the routing gap divided by the category's share of questions. Large advantages survive only on categories that are rare, costly to recognize, or that users already sort into themselves.
+  - **Verified selection (Proposition 5.3).** With a cheap and reliable verifier, the share of questions that all models fail is at least R − Δ − the verifier's error.
+  - **Where the bounds bind.** They constrain near-frontier, cheap models. Models with large excess error, or priced near the budget, are less constrained: the Σδ term and the √(c_h/B) factor.
+- **Evidence.**
+  - **Data:** MMLU with HELM responses, 14,038 questions. Five quarterly markets from January 2024 to January 2025, with 15 to 51 commercial models; no reasoning models.
+  - **Arbitrage gaps** are at most about 2 pp. They are upper bounds, because the ensembles are chosen in hindsight on the same questions. January 2025:
+    - unanimous correction: +158 questions, 1.1 pp. The default is Claude 3.5 Sonnet (Oct 2024), with DeepSeek V3 and Gemini 1.5 Pro 002 as the panel. It makes 707 overrides: 394 to correct, 236 to wrong, 77 from wrong to wrong;
+    - routing by supercategory: +99 questions (0.7 pp); routing by subject: +229 (1.6 pp).
+  - **Error concentration:** the eight most accurate models, with errors of 12.4–15.2%, jointly miss 30.1% of questions, against 70.2% if their errors were independent. The theoretical bound is 40.9%.
+  - **Hard core:** 24.7% for the best model alone, 24.2% for the eight, and 24.6% for the best model of each of the top three providers. The best weighted vote on those three has 11.1% error, against 12.4% for the best single model.
+  - **Specialization** is negligible outside a few small mathematics and physics subjects. On STEM, Gemini 1.5 Pro 002 beats the best overall model by 3.2 pp (97 questions), close to the bound.
+- **For us (checked against the full text and the algebra).**
+  - **Calibration of ρ (new).** We map the eight-model union with the latent-Gaussian model used for Kim et al.
+    - Script: `code/superintelligence/check_goel_union.py`; output: `data/superintelligence/results/goel_union.txt`.
+    - **The union alone does not identify ρ.** Shared question difficulty (questions hard for every model, with independent guesses) produces the same concentration with ρ anywhere from about 0.2 to 0.86. Shared difficulty is variation in signal strength, not a common error direction, so votes can still exploit it.
+    - **The overrides identify it.** A wrong-to-wrong override needs both panelists to pick the same wrong answer, so the composition of the 707 overrides pins down ρ.
+    - **The fit gives ρ ≈ 0.8.** Grid points within the fit band lie at 0.81–0.84; ρ = 0.77 already fits clearly worse. The fit also implies modest shared difficulty, and it does not favor a sizeable share of questions that all models fail because of a wrong answer key (our modelling of label errors is crude).
+    - **Low values are rejected.** Without shared difficulty, ρ = 0.2 (the tex) predicts an ensemble gain of 1,005 questions and ρ = 0.5 (the draft) 613, against 158 observed. With enough shared difficulty to match the union, ρ = 0.46 predicts 161 wrong-to-wrong overrides, against 77.
+    - **Reading.** Among frontier models the common share is about 0.8. That is above the cross-provider average of 0.4–0.6 from Kim et al., and in line with their accuracy gradient (0.62–0.75 for HELM pairs one sd above mean accuracy).
+    - So ρ = 0.5 stays central for the average pair and is clearly conservative for frontier models. The ρ = 0.80 row of the table in the action item below is the frontier case: K^lic = 3, K^soc = 6, and a pooling gain of 4.1 bp/yr at K = 10 and τ = 0.5.
+    - **Caveats:**
+      - the model has one ρ for all pairs;
+      - the eight models include two GPT-4o and two Claude 3.5 Sonnet versions, though the triple that identifies ρ is cross-provider;
+      - the triple was selected in hindsight;
+      - the evidence is MMLU with 2024 models that do not reason.
+  - **No arbitrage and K^lic (refines the first pass).** Two routes lead to small gaps, with different implications for us:
+    - **Packaging:** ensembles are sold as products, so the frontier already pools. This is the paper's motivation and our K^lic tier, in which vendors capture the pooling surplus. Diverse components can then sit below the frontier, and the bounds allow it through the excess-error term.
+    - **Monoculture:** the models themselves share their errors, so ensembles have little to gain (high ρ).
+    - The HELM models are not ensembles of one another, so the MMLU evidence reflects the second route. The first-pass "corresponds to our K^lic tier" described the motivation, not the evidence.
+  - **Hard core and the common core c.** On the hard core neither a model nor a vote has signal. In drift terms, the part of the truth that no model sees is common to all models' errors, whatever direction their guesses take. So the hard core is the analogue of c, which `prop:diversity` says no tier removes.
+    - The eight-model hard core (24.2%) is almost as large as the best model's own (24.7%), so the other seven add almost no signal where the best model has none.
+    - This complements `prop:char_floor`. There, the shared floor comes from shared finite history. Goel et al. derive a shared hard core from no-arbitrage alone, "without needing any shared architecture, training data, or learning pipeline".
+  - **Budgets in finance (our interpretation).** Per-forecast budgets in asset management dwarf model prices, so all models are jointly affordable and the √(c_h/B) factor is near zero. If the AIEMH holds at those budgets, the marketwide hard core binds for every model. Combining forecasts is what quantitative investors do, which makes the hypothesis plausible there. But the paper tests it only on MMLU, and only up to single-model budgets.
+  - **Private incentives (first-pass point, sharpened).** A cheap model with signal on the hard core opens an ensemble arbitrage, so the model market pays for hard-core diversity. Under the AIEMH such signal survives only in models priced near the budget (Theorem 4.3). What the model market does not price is α_real, so the policy margin is still the wedge between K^soc and K^lic.
+  - **`prop:phase`(iii): a loose parallel only.** There, private adoption of one shared system raises the consensus error. Here, no-arbitrage forces correlation across distinct models. The mechanisms differ, and so do the layers: a shared system versus a portfolio of models.
+- **Caveats.**
+  - MMLU has ground truth. In return forecasting, part of a "hard core" is irreducible noise, which is not a shared error in our sense.
+  - MMLU's answer key contains errors, so a measured hard core includes mislabelled questions. Our fit does not favor a large share of them, but see the caveat on its modelling above.
+- **Leads, not read.**
+  - Dasaratha, Ortner & Zhu (2025), *Markets for Models* (EC 2025): symmetric sellers choose different forecasting methods when a buyer averages their predictions. This is the model-market version of the pooling incentive behind K^lic; a candidate for `sec:lit` next to `prop:diversity`.
+  - Donahue & Raghavan (2026), on aggregation and model diversity.
+  - Olmedo, Schölkopf & Hardt (2026), *Computational Arbitrage in AI Model Markets*: arbitrage opportunities exist today in software engineering.
+- **Draft text (not applied).**
+  - **Optional addition to the replacement evidence sentence for `prop:diversity`** (§6, revision note after the `sec4_portfolio.tex` diff). Append after "a central and, for frontier models, conservative choice": "; in the same model, how often the most accurate models on MMLU err together, and how little is gained by combining them, imply a common share of about \(80\%\) \citep{GoelEtAl2026}".
+  - **For the discussion after `prop:diversity`**, after "none removes the shared core error": "Competition in the model market gives a reason for a large core. If simple ensembles cannot beat the best single model at the same cost, the models must share a hard core of questions on which none of them has signal, whatever their architecture or training data \citep{GoelEtAl2026}."
+  - Bib entry `GoelEtAl2026`: draft in §6.
+- **Corrections.**
+  - First pass: "competition removes diversity", "pooling may be infeasible" and "independent models exist only below the frontier". Our earlier correction called this a misreading and mapped the paper to K^lic. The full read refines both:
+    - "pooling may be infeasible" is wrong: pooling is feasible, it just gains little;
+    - "competition removes diversity" is the paper's motivation, but its theorems are conditional on no-arbitrage and say nothing about which models get built;
+    - "only below the frontier" is too strong but not baseless. The bounds bind on near-frontier, cheap models and leave models with large excess error or high prices less constrained.
+  - "Corresponds to our K^lic tier" names one route to small gaps. The MMLU evidence reflects the other: shared errors, ρ ≈ 0.8.
 
 #### Action item: the common-error share in `prop:diversity` (analysed 2026-12-18)
 
@@ -322,33 +409,74 @@ Relevant tex: `prop:phase`, `prop:diversity`, `tab:kyle_2x2`.
   - At realistic ρ, the policy message shifts. The valuable diversity is diversity that *lowers ρ* (independent data and training), not more models of the same kind. This strengthens the sentence already in the proposition, "none removes the shared core error c_Σ".
 - **Chosen 2026-12-18: ρ = 0.5** (c and u at 0.79 pp each). Drafted in §6, not applied.
   - The drafted paragraph after the proof of `prop:diversity` gives the new numbers and the Kim et al. evidence.
+  - *After the full read of Goel et al.:* frontier models have ρ ≈ 0.8 (`check_goel_union.py`). The ρ = 0.80 row above is the frontier case. An optional clause for the evidence sentence is in the Goel entry.
+  - *After the full read of Kim et al.:* the draft's evidence sentence quotes linear shares (0.40, 0.34). Use the replacement in the revision note after the `sec4_portfolio.tex` diff in §6. The choice of ρ = 0.5 is unaffected.
   - It adds the sensitivity at ρ = 35% and 80% and the welfare comparison: under-provision costs 2.0 bp/yr, the common core 45.1 bp/yr.
   - The tex quotes 2.0 bp/yr, from the integer optima K^lic = 5 and K^soc = 10. The table above shows 2.38 bp/yr, from the continuous optima.
   - The drafted `check_monograph.py` block produced all of these numbers. It was reverted with the tex (LOG entries 11 and 14).
 
 #### Chen, Sialm & Xu (2026), *The Growth and Performance of Artificial Intelligence in Asset Management* (NBER w35273)
 
+*Full read 2026-12-19: main text and tables (80 pages, May 2026 version). The Internet Appendix (prompt, cross-validation, AI-Autonomous split, Figure IA.10) is not in our PDF.*
+
+- **Data and design.**
+  - **AI adoption is measured three ways:**
+    - Form ADV Part 2A disclosures;
+    - Lightcast job postings, of which 1.17% are AI-related at the average adviser;
+    - HFR strategy descriptions read by GPT-5, using archived yearly snapshots, which avoid look-ahead and backfill bias.
+  - The classification is conservative: high precision at the cost of missing undisclosed AI users.
+  - **Sample:** 7,896 US hedge funds, 2006–2024. 89 are ever classified as AI funds (1.1%), and 1% of fund-months are AI.
+    - The count peaks at 2.7% of hedge funds in 2023; AI-fund assets reach about $12bn in 2024.
+    - About 100 of roughly 1,550 quantitative advisers report AI-driven strategies. Very few mutual funds do.
+  - **Strategies:** over 80% of AI-fund assets are in Macro, and over 90% of that in Systematic Diversified Macro: short-term trading of index futures, commodities, rates and currencies.
+    - AI funds load less on the equity market, size, value, carry and defensive factors, and more on momentum.
+  - **Alphas:** monthly, out of sample, net of rolling 24-month loadings. Two benchmarks: the Fung–Hsieh seven factors (including three trend-following factors), and AQR's (asset classes plus value, momentum, carry and defensive across all asset classes).
 - **Finds.**
-  - AI investing has grown since the early 2010s and is concentrated in hedge funds. AI funds are about 1% of funds.
-  - AI hedge funds outperformed early, by about 50 bp/month before 2017.
-  - That edge declined, even within early adopters and within advisers.
-  - The average pairwise correlation of monthly alphas within an HFR strategy category is 0.021 for AI funds versus 0.124 for non-AI funds.
-  - They interpret this as the Adaptive Markets Hypothesis, not as crowding.
-- **For us.**
-  - Alpha comovement *is* informative at low to intermediate φ. A shared residual error creates common active tilts, and those produce correlated alphas.
-  - Their result therefore says that today's AI funds, which mostly use 2010s-era machine learning, are not a monoculture.
-  - Alpha comovement cannot detect three things:
-    - errors proportional to betas (the blind spot of `eq:capm_alpha`: z = eβ gives zero alpha on every stock);
-    - uniform level errors (`sec:endo_gordon`, where wᵀ(e·1) = 0);
-    - the φ → 1 limit, where active positions vanish.
-  - **Why outperformance declined.**
-    - In `prop:phase`, alpha-extraction variance is τ²(1−φ)²‖e_H − e_SI‖².
-    - AI funds are about 1% of funds and mutually uncorrelated, so the decline cannot come from (1−φ).
-    - It must come from ‖e_H − e_SI‖ shrinking: rivals' errors converge, for example because other quants adopt similar methods.
-- **Actions.**
-  - Add a paragraph to `sec:id_summary` on what alpha comovement can and cannot detect.
-  - Cite in `sec:lit` as evidence on the low-φ starting point.
-- **Correction.** The first pass called this counter-evidence and said alpha comovement "cannot detect a shared model". That was wrong.
+  - **Early outperformance:** AI funds beat non-AI funds by 49.6 bp/month before 2018 (Fung–Hsieh; 48.8 with AQR). After 2017 the difference is zero.
+    - The decline is 5.9 bp per year, and it holds for early adopters too: after 2017 their edge is 7.6 bp (insignificant) with Fung–Hsieh and −43.8 bp with AQR.
+    - Within advisers, AI funds beat their non-AI siblings by 34.9–41.1 bp/month, and the decline holds there as well.
+    - Net value added is the same for AI and non-AI funds: higher net alpha offset by smaller assets, as in Berk–Green.
+  - **Comovement:** the average pairwise correlation of alphas within an HFR strategy is 0.021 for AI pairs against 0.124 for non-AI pairs (Fung–Hsieh). With AQR alphas it is 0.077 against 0.110; excluding sibling funds, 0.004 against 0.123.
+    - In peer regressions (Hunter et al. 2014), AI funds load less on the average alpha of their strategy peers (−0.12 to −0.14).
+  - **Flows:** the AI label attracts no flows beyond those explained by past performance.
+  - **The authors' reading of the decline:** two mechanisms. The Adaptive Markets Hypothesis, with ML strategies eroding the opportunities they exploit (Allen, Kacperczyk & Kumar). And industry-level decreasing returns from "the broader quantitative investment ecosystem—including firms that use AI/ML methods without explicit disclosure".
+    - Low comovement speaks "against a simple homogeneity narrative".
+- **For us (checked against the full text and the algebra).**
+  - **What alpha comovement measures (refines the first pass).**
+    - Script: `code/superintelligence/check_alpha_comovement.py`; output: `data/superintelligence/results/alpha_comovement.txt`.
+    - **The result.** A fund holds active positions τΣ⁻¹(e_i − ē) only where its forecast departs from the consensus in prices. With AI funds' errors e_i = c + u_i and consensus ē = φc + (1 − φ)e_H, fund alphas comove only through the common departure d = (1 − φ)(c − e_H), net of the benchmark factors:
+      corr = d′Pd / (d′Pd + tr(PΨ)), with P = Σ⁻¹ − F(F′ΣF)⁻¹F′.
+      The closed form matches simulated funds and returns.
+    - **It does not measure ρ.** A common error that the consensus shares, for example from shared history (`prop:char_floor`), sits in prices, not in positions, and creates no comovement.
+      - Illustration (isotropic, φ = 0.01, no trading noise): 0.021 is consistent with ρ = 0.5 if 98% of the common error is also in the consensus (91% at ρ = 0.2). Trading noise, different instruments and the factor adjustment lower the correlation further, so less sharing suffices.
+      - So the 0.021 and the ρ of 0.5–0.8 from Kim and Goel are not in conflict, quite apart from the different models (2010s machine learning versus LLMs).
+    - **It cannot see three things** (replacing the first-pass list):
+      1. **Errors spanned by the benchmark factors.** Under the CAPM these are errors proportional to betas, the blind spot of `eq:capm_alpha`. Under these benchmarks they include every common tilt along trend, momentum, carry, value or defensive.
+         - That matters here: the likeliest common machine-learning signal in systematic macro is trend or momentum, AI funds do load more on momentum, and the rolling loadings absorb slow common tilts as well.
+      2. **Errors shared with the consensus**, including the uniform level error of `sec:endo_gordon`, which every manager holds.
+         - The first-pass reason ("wᵀ(e·1) = 0") was wrong: that identity is about detecting a level error from long–short expected returns.
+         - A uniform error held by AI funds *alone* becomes the low-risk tilt Σ⁻¹1. Under the CAPM it is visible through dispersion in betas (corr 0.47 in the script); a defensive factor absorbs it (corr 0).
+      3. **The limit φ → 1**, where d vanishes. This is case 2 in the limit: alpha comovement cannot see the monoculture it is meant to detect.
+    - **What it can detect:** at low to intermediate φ, a common departure from the consensus outside the factor span. That is the first-pass point, now with its scope.
+  - **"Not a monoculture."** The result says that disclosed AI hedge funds do not share a common departure from the market's view beyond the benchmark factors. It says nothing about ρ, nor about a shared trend or momentum tilt. And they are 1–3% of hedge funds, mostly in macro. This is low-φ evidence.
+  - **Why outperformance declined (refines the first pass).**
+    - The measured AI share (1–3%) is too small for (1 − φ) to matter. But these funds are not one shared system, since their alphas barely comove, so φ in `prop:phase` does not map onto them one for one.
+    - In our terms, the consensus error the AI funds exploited shrank: ē moved toward their view. Whether one calls that a larger *effective* φ (machine-learning capital outside the AI label, the authors' second mechanism) or rivals' errors converging (‖e_H − e_SI‖ shrinking, the first pass) is a question of labels.
+    - The equal net value added points to a third force, decreasing returns to scale, which our linear model lacks.
+  - **Asset classes.** Most AI-fund assets trade macro instruments, so the stock cross-section of our model maps onto them only loosely. The authors' own open question concerns efficiency and stability in commodity, currency and rate markets.
+- **Draft text (not applied).**
+  - **Paragraph for `sec:id_summary`, after the table:** "Fund-level return comovement is a natural monitoring statistic, but it sees only part of a shared error. A fund holds an active position only where its forecast departs from the consensus in prices, so fund alphas comove only through the funds' common departure from the consensus, \((1-\phi)(c-e_H)\), outside the span of the benchmark factors. A common error that the rest of the market shares, a common tilt along a benchmark factor (along betas under the CAPM), and the limit \(\phi\to 1\) all leave fund alphas uncorrelated. The low comovement of today's AI hedge funds \citep{ChenSialmXu2026}, an average pairwise alpha correlation of \(0.02\) against \(0.12\) for other funds in the same strategy, therefore shows that these funds, a few percent of hedge funds, do not share a common departure from the market's view; it does not bound the cross-model error correlation of \Cref{prop:diversity}, and it cannot detect the monoculture of \(\phi\to 1\)."
+  - **Optional row for `tab:id_wall`:** "Fund alpha comovement | Common departure of a group of funds from the consensus, outside the factor span (low to intermediate φ) | Errors shared with the consensus; factor-spanned tilts; the φ → 1 monoculture".
+  - **For `sec:lit`:** evidence on the low-φ starting point (early outperformance that decays, diverse AI funds).
+  - Bib entry `ChenSialmXu2026`: draft in §6.
+- **Corrections.**
+  - The first pass called the paper counter-evidence and said alpha comovement "cannot detect a shared model". That was wrong.
+  - Full read: the replacement claims were too broad.
+    - Alpha comovement detects only the part of a shared error that the consensus does not share, outside the factor span.
+    - "Not a monoculture" means no common departure, not low ρ.
+    - The reason given for the uniform-error blind spot was wrong.
+    - The decline need not come from ‖e_H − e_SI‖ rather than an effective φ, which is a question of labels; decreasing returns to scale are a third candidate.
+  - "They interpret this as AMH, not as crowding" needs nuance. They reject homogeneity among *disclosed* AI funds, but their second mechanism for the decline is competition from the broader quant ecosystem, which is crowding in the broad sense.
 
 ### C. Strategic trading and liquidity
 
@@ -527,24 +655,78 @@ Relevant tex: `sec:kyle`, `prop:kyle_mono`, `tab:kyle_2x2`, `thm:risk_loop`.
 
 #### Brunnermeier (Jackson Hole 2026), *Artificial Intelligence and the Brave New World in Finance*
 
-- **Finds.**
-  - **"Asymmetric understanding":** AI agents learn how humans think, while humans cannot reliably anticipate AI agents.
-  - As a result, prices become harder to read and central banks are put at a strategic disadvantage.
+*Full read 2026-12-19: the whole text, including Annex A (36 pages; "working outline v014a", prepared for the Jackson Hole Economic Policy Symposium, 27–29 August 2026). There is no model: it is a speculative policy essay about a tail scenario, and he says the advantages of AI "likely outweigh" its downside risks.*
+
+- **The concept.**
+  - **Asymmetric understanding** (Definitions 1–3):
+    - an agent *understands* a question if its representation's answer is invariant to any further correct microfoundation, under the interventions the question names;
+    - understanding is *asymmetric* if one party understands the other's responses while the other's best representation systematically misreads it;
+    - non-explainability is necessary but not sufficient: the first party must itself understand, and its adaptive behaviour must defeat outcome-based shortcuts. An erratic black box understands nothing.
+  - **What it differs from:**
+    - asymmetric information (a shared map, different signals);
+    - level-k thinking (asymmetric thinking on a common map);
+    - unawareness and causal misperception (a shared vocabulary that can, in principle, be translated).
+    
+    The Lucas critique "bites twice": reduced forms become less stable, and the microfoundation remedy is blocked.
+- **Markets (§3).**
+  - **Prices.** Price revelation presupposes that participants know how others' information enters prices. When the aggregate reaction function is non-explainable, "the mapping from the dispersed private signals into the price cannot be inverted". Prices lose informativeness, and the EMH, "especially in its strong form", loses its epistemic foundation.
+  - **Participation and passive investing.** Participation falls and markets break down sooner. Passive investing loses some of its appeal.
+  - **Shock absorption.** Humans who cannot understand a price move do not lean against it.
+  - **Collusion and rogue AI.** Collusion becomes non-explainable. "Much AI trading is based on similar models, and this commonality makes tacit coordination easier", though Anand et al. (2025) find Q-learning coordinates more than LLMs, which behave heterogeneously. Rogue AI traders are harder to detect.
 - **His policy menu.**
-  - segmented markets that preserve a human fallback;
-  - stricter, blunter rules;
-  - central-bank communication shifting from transparency toward opacity (constructive ambiguity ends, and only genuine randomization stays robust);
-  - stress tests that model the AI market structure explicitly;
-  - mandated diversity of trading architectures to break the monoculture that makes collusion focal (citing Anand et al. 2025: Q-learning coordinates more than LLMs);
-  - randomized clearing times and coarsened public feeds, to blur who deviated and delay retaliation;
-  - human authorization above thresholds, with the problem of rubber-stamping;
-  - no AI-based financial product released unless the supervisor commands a more capable one.
-- **For us.**
-  - The menu feeds open problem 5 (governance and the price of model diversity), especially architectural diversity, human-fallback venues and supervisor capability.
-  - The link to our reaction Jacobian and identification wall is our interpretation, not his claim.
+  - **Market design** (§3.3):
+    - segmented venues that keep a human fallback (and keep trading expertise alive);
+    - circuit breakers that can be gamed, and a kill switch that is an "illusion" once algorithms supply most liquidity, but becomes credible with segmentation;
+    - for collusion: liability for outcomes with a reversed burden of proof, frequent batch auctions, randomized clearing times, coarsened public feeds, and mandated diversity of trading architectures;
+    - human authorization above thresholds, with the rubber-stamping problem;
+    - no AI product released unless the supervisor commands a more capable model.
+  - **Central banks** (§4):
+    - from fine-tuned to strict, blunt rules (robust mechanism design, Carroll 2015);
+    - from transparency toward opacity: constructive ambiguity ends, and only genuine randomization within announced bounds remains robust;
+    - side-stepping markets with direct instruments;
+    - "aligning AI from within": incomplete reward functions and IRB-style vetting.
+  - **Transition** (§5):
+    - the gap between AI's understanding and society's understanding is the state variable, driven by a learning loop (usage data feeds the leading models) and a complexity loop, with a tipping point if the transition is fast;
+    - dependency and concentration as legacies;
+    - commodification of models, low switching costs, and fallback to rival or previous-generation models;
+    - a standard stress scenario in which "a widely used AI-model fails, is compromised, or is abruptly withdrawn", plus repricing risk.
+  - **Annex A, validation:**
+    - provenance marks (watermarks, signatures);
+    - "swarm validation", which is informative only with diverse validators: "a hundred near-identical validators are close to a single validator voting a hundred times".
+- **For us (checked against the full text, the tex and the algebra).**
+  - **Scope (new).** The monograph is a common-understanding model in his sense. Every agent, the superintelligent system included, shares one state space and differs only in forecasts (e_j, e_SI), hedges and preferences. Our identification wall is about econometric identification, not translation. His scenario lies outside our framework by construction; it is a limitation worth one sentence, not a tension.
+  - **Open problem 5 (confirmed and sharpened).** Three externalities point to the same policy, diversity:
+    1. **Ours:** pooling and price discovery (`prop:diversity`; `prop:phase`(iii), where private adoption raises the consensus error from 0 to σ_AI²).
+    2. **His collusion channel.** Our DGJ stage 2 result supports it in the information dimension: a shared model error eases tacit collusion under noisy monitoring. His evidence (Anand et al.) concerns learning *architecture*, a different dimension.
+    3. **His resilience channel:** a human fallback and switchable providers, whose option value private adopters do not internalize. In our terms, the legacy share 1 − φ is the fallback (our inference).
+  - **Disclosure.** His stress scenario needs provider-level dependence data, which the model-overlap disclosure in open problem 5 would supply (our inference). That confirms the existing correction: there is no tension with disclosing φ, since his opacity concerns central-bank communication.
+  - **Outages.** Cheng–Lin–Zhao is a realized, small instance of his stress scenario: a widely used tool withdrawn for hours in 2023, with volume down and spreads narrower. It concerns a human-assistant tool, so it says nothing about his kill-switch concern for algorithmic market making.
+  - **Two failure modes.** He names both: a "flaw in a widely used model hits all its dependents simultaneously" is our common error c; failure or withdrawal is a common absence.
+  - **Validators.** The swarm point is the arithmetic of `prop:diversity`. With e_k = c + u_k, the pooled error is c_Σ + ψ_Σ/K, so K validators are worth K/(1 + (K − 1)ρ) independent ones, at most 1/ρ.
+    - That is 5 at ρ = 0.2, 2 at ρ = 0.5 and 1.25 at the frontier ρ ≈ 0.8 from the Goel read. The Goel estimate comes from a latent-Gaussian multiple-choice model, so the mapping is approximate.
+    - Checked by simulation, for example ρ = 0.8, K = 100: 1.241 against 1.247.
+  - **`app:audit`.** His remedy for the double Lucas critique ("input-output studies, partial identification, and stress tests across systems and versions") is the approach of `app:audit`. His caveat that agent-based models are scenario tools whose results "may change across model versions, prompts, tools, contexts, or policy regimes" applies to the artificial market at the end of `app:perturb`.
+  - **What is not in our model:**
+    - segmented venues (we have one clearing market);
+    - the broken price inversion (the market maker of `prop:kyle_mono` knows the equilibrium mapping; an uncertain mapping would be an extension);
+    - the learning loop, an endogenous force toward concentration (higher φ_k).
+- **Draft text (not applied).**
+  - **Open problem 5, after "fiduciary sunset rules for perpetual mandates":** "---and, should understanding itself become asymmetric, segmented venues that keep a human fallback, mandated diversity of model architectures, and stress scenarios in which a widely used model fails or is withdrawn \citep{Brunnermeier2026}---"
+  - **Optional, after `prop:diversity`:** "The same arithmetic disciplines panels of AI validators: \(K\) validators whose errors share the common share \(\rho\) are worth \(K/[1+(K-1)\rho]\) independent ones, at most \(1/\rho\), a point \citet[Annex~A]{Brunnermeier2026} makes verbally."
+  - **Optional, end of `app:perturb`:** "Like any agent-based exercise, such a market is a scenario tool: its results may change across model versions, prompts and policy regimes \citep{Brunnermeier2026}."
+  - **Optional scope sentence for `sec:lit` or the conclusion:** "Our agents share one representation of the world and differ only in forecasts, hedges and preferences; \citet{Brunnermeier2026} considers the further step in which AI agents understand humans better than humans understand them, which lies outside this framework."
+  - Bib entry `Brunnermeier2026`: draft in §6.
+- **Leads.**
+  - Anand, Kazinnik, Leonello & Panetti (2025), *Ex Machina*, ECB WP 3225: architecture and coordination.
+  - Brunnermeier, Lamba & Segura-Rodriguez (2026): inverse selection when AI firms learn from prompts.
+  - Foucault, Gambacorta, Jiang & Vives (2025), Barcelona 7 report: policy recommendations.
 - **Corrections.**
-  - There is no tension with disclosing φ. His opacity recommendation concerns central-bank communication, not disclosure of market structure.
-  - "The aggregate reaction function cannot be inverted" was the first pass's wording, not his.
+  - There is no tension with disclosing φ: his opacity recommendation concerns central-bank communication, not disclosure of market structure. *(Confirmed.)*
+  - Full read:
+    - **"Cannot be inverted" is his own wording.** The earlier correction ("'the aggregate reaction function cannot be inverted' was the first pass's wording, not his") went too far. He writes that the signal-to-price mapping "cannot be inverted" when the aggregate reaction function is non-explainable, so the first pass's phrase was a fair paraphrase. Mapping it onto our reaction Jacobian ∂w/∂R remains our interpretation.
+    - **The menu was incomplete.** It now includes the kill-switch illusion, side-stepping markets, aligning AI from within, commodification and switching costs, repricing risk, and validation.
+    - **It is a speculative scenario,** not a finding.
+    - **His DGJ citation is loose.** He cites Dou, Goldstein & Ji (2025, NBER w34054) for "undetectable pump-and-dump schemes"; the July 2025 version we read never mentions manipulation or pump-and-dump. Don't cite DGJ for that.
 
 ### D. The human layer and horizons
 
@@ -552,41 +734,117 @@ Relevant tex: `sec:forces`, `prop:foresight`, `prop:q_dwl`, open problems 3–4.
 
 #### Huang, Shao, Song, Wang & Xue (2026), *Does Artificial Intelligence Reduce Investor Disagreement?* (arXiv 2612.15547)
 
+*Full read 2026-12-19: main text, tables and appendix tables (60 pages, August 2026 draft, arXiv v1 of 2 September 2026).*
+
+- **Data and design.**
+  - **Source:** anonymized conversation logs from "one of China's largest" generative-AI services, September–December 2024, matched to Shanghai and Shenzhen A-shares.
+    - The paper calls the people "users" or "investors" and never says who they are. The first pass's "mainly retail" is not in the paper.
+  - **Sample:** conversations about a listed firm with at least two rounds (63.6% have exactly two), on trading days, from firm–dates with at least two users. That is 16.9% of the firm-related conversations. Most firms have 1–10 users in the whole sample.
+  - **Measures:**
+    - Topics come from an LDA model on the queries, consolidated by hand into 15 categories (the largest: trading and market outlook 14%, financial health 11%).
+    - "Belief" is the FinBERT tone of the user's prompt (positive minus negative share).
+    - Disagreement is the cross-user dispersion of tone for a firm–date–round, split by the law of total variance into within-topic and between-topic parts.
 - **Finds.**
-  - Uses proprietary data on investors' conversations with generative AI, mainly retail investors.
-  - Disagreement rises over the course of a conversation.
-    - Within a topic, dispersion falls.
-    - Across topics it rises: investors focus on different dimensions of the *same* firm.
-  - Dispersion after AI use predicts abnormal trading volume; dispersion in the first round does not.
-  - The tone of the AI's answers shapes users' beliefs and predicts returns. The tone of users' prompts does not.
-  - Users persist with topics they have already started on, and later answers are not more informative.
-  - In the U.S., disagreement after earnings announcements rose after ChatGPT, even as information asymmetry fell.
-- **For us.**
-  - Alignment in `sec:forces` means e_j − ē → 0 across *managers within a client*.
-  - Within-topic convergence and the predictive tone of the AI's answers (a common component) fit epistemic compression.
-  - The divergence comes from *human-directed attention*. We model that layer only through preferences and hedges (τ_i, h_i), not through beliefs.
-  - This is a gap for the transition: humans choosing their queries are a source of belief dispersion across client types, and of trading volume.
-- **Action.** Add a scope note in `sec:forces` or `sec:lit`. Do not revise the alignment claim.
-- **Correction.** The first pass called this counter-evidence that required revising "falling disagreement". It also suggested query choice keeps manager errors dispersed even at φ = 1, which contradicts our setup: there, the delegated system solves the whole portfolio problem.
+  - **Dispersion rises over a conversation:** +16.3% in round 2 and +21% in the final round, relative to round 1 (with firm and date fixed effects). Users' absolute tone also rises, by 17–25%.
+    - Within-topic dispersion *falls* (−0.28 to −0.30); between-topic dispersion rises (+2.18 in round 2, +2.69 in the final round).
+    - The pattern survives with topic weights fixed at round 1 (Table A3).
+  - **Volume:** dispersion in round 2 or the final round predicts abnormal log volume over 1–5 days (coefficients 0.063–0.079). Round-1 dispersion does not.
+  - **Information:**
+    - The tone of the AI's round-1 answer moves the user's next prompt (0.049–0.063, controlling for the user's round-1 tone).
+    - It predicts 2- and 3-day returns (0.162 and 0.194). It does not predict 1- or 5-day returns. The user's own tone predicts nothing.
+    - Within a topic, the dispersion of the AI's answers falls over a conversation.
+  - **Persistence:** a topic asked in round 1 is 9.8 times as likely to be asked again in round 2. Answers that cite sources lower that probability by 14%.
+    - Final-round answers do not predict returns better than first-round answers, so the authors read persistence as behavioural (Nimark–Sundaresan) rather than as information gathering.
+  - **U.S. evidence** (December 2020 – November 2024, a before/after comparison around ChatGPT's release with firm fixed effects): after earnings announcements, analyst forecast dispersion, machine-measured difference of opinion, turnover and idiosyncratic volatility rise more after the release. Information asymmetry falls more. The spread change is insignificant.
+- **Caveats (ours).**
+  - Tone of a question is a noisy proxy for a belief.
+  - Few users per firm–date.
+  - The U.S. design has no control group, so anything else that changed after November 2022 (monetary tightening, for one) is a confound.
+  - Return predictability holds at two of four horizons.
+- **For us (checked against the full text, the tex and the algebra).**
+  - **Which layer.** The paper's users trade their own money and use the AI as an assistant: they choose the question and combine the answer with their own views. In `prop:phase` they are legacy managers, with errors e_j, legacy consensus e_H and dispersion V_H.
+    - *Correction:* the notes said we model the human layer "only through preferences and hedges, not through beliefs". `sec:forces` does list only τ_i, h_i and the like under human agency, but `prop:phase` models legacy beliefs.
+    - What the tex lacks is how AI assistance changes e_H and V_H: `prop:phase` holds both fixed.
+  - **Model and result.** Script: `code/superintelligence/check_topic_coverage.py`; output: `data/superintelligence/results/topic_coverage.txt`.
+    - **Setup.** A rational Bayesian benchmark with no behavioural bias:
+      - firm value is a sum of D topic components;
+      - users hold dispersed prior opinions;
+      - the AI answers the topics a user asks about, with a common error per topic (one model) and response noise;
+      - each user asks about a share f of the topics (coverage).
+    - Closed forms match the simulation, and so does the paper's within/between split.
+    - **The result.**
+      - Each user's mean squared error and the consensus error fall monotonically in f.
+      - Dispersion V_H has an extra term f(1 − f)w²(s² + σ_a²) because users learn different things. It is hump-shaped in f whenever topics differ more in value than users' opinions do (s² > (2 − w)σ_η²).
+      - In the illustration, dispersion peaks at f ≈ 0.4 (+25%) and ends 44% below its starting level at f = 1.
+      - The common share of users' errors (ρ) first falls, then rises.
+    - **So the paper's pattern needs only partial, heterogeneous coverage.** Persistence keeps coverage partial; it is not needed for the sign.
+    - **Alignment (e_j − ē → 0) is the limit f = 1,** where the system forms the whole forecast: the question is delegated, not only the answer.
+  - **Welfare accounting.** With z_Σ = 0, the disagreement and common-error terms of `eq:loss` sum to (τ̄/2) times the mean squared error. Rising disagreement with a falling consensus error therefore need not raise the loss.
+    - In the illustration, f = 0 → 0.5 raises the disagreement term from 4.5 to 5.5 while the total falls from 19.5 to 12.5.
+    - The paper's coexistence of more disagreement and less information asymmetry is what this accounting allows.
+  - **Adoption.** In `eq:switch_gain` the gain from switching to the shared system contains (τ_i/2)(V_H + ‖e_H‖² − ‖e_SI‖²). AI assistance that lowers the legacy managers' mean squared error V_H + ‖e_H‖² lowers this gain: assistance competes with delegation.
+  - **Scope of two tex claims.**
+    - Alignment in `sec:forces`.
+    - `sec3_pricing.tex:207`: "Universal adoption of a common model eliminates disagreement among its users".
+    
+    Both hold when the model forms the whole forecast (as in `thm:char_floor`, where every system forms the same posterior). The paper's users share one platform and still disagree more, because they put different questions to it. Neither claim needs revising, only scoping.
+  - **Volume.** The tex predicts nothing about trading volume. In the model, position dispersion (the F of `eq:DFB`) moves with V_H, so the transition with human-directed queries can raise trading and full delegation lowers it.
+  - The common answer also carries a common error per topic, which is monoculture, not compression. The first pass counted the AI's predictive tone as part of compression; it shows accuracy, which lowers the consensus error.
+- **Draft text (not applied).**
+  - **`sec:forces`, after the epistemic-compression item:** "Alignment presumes that the shared system forms the whole forecast. When people direct an AI assistant question by question, each learns about different dimensions of the same firm, so disagreement can rise even as every forecast and the consensus improve; \citet{HuangEtAl2026} document this pattern in conversation logs (convergence within topics, divergence across topics, and more trading). Alignment is the limit in which the question, and not only the answer, is delegated."
+  - **Optional, `sec3_pricing.tex:207`:** "Universal adoption of a common model *that forms the whole forecast* eliminates disagreement among its users".
+  - **Optional remark after `prop:phase`:** "We hold \(e_H\) and \(V_H\) fixed. AI assistance to legacy managers lowers \(e_H\) and can raise \(V_H\); since \(V_H+\dual{e_H}^2\) is their mean squared error, which falls, it also lowers the switching gain \eqref{eq:switch_gain}."
+  - **For `sec:lit`:** evidence that AI assistance, as opposed to delegation, can raise disagreement and trading.
+  - Bib entry `HuangEtAl2026`: draft in §6.
+- **Leads.**
+  - They cite Cheng, Lin & Zhao as *Journal of Accounting and Economics* (2025). Confirmed in the Cheng read: JAE 80(2), 101821; entry and bib draft updated.
+  - Glickman & Sharot (2025) and Acemoglu et al. (2025) on human–AI feedback loops.
+- **Corrections.**
+  - The first pass called this counter-evidence that required revising "falling disagreement". It also suggested that query choice keeps manager errors dispersed even at φ = 1, which contradicts our setup: there, the delegated system solves the whole portfolio problem.
+  - Full read:
+    - the user base is not identified as retail;
+    - the human layer *is* modelled in beliefs (`prop:phase`);
+    - the AI's predictive tone shows accuracy, not alignment;
+    - the dispersion pattern does not need the behavioural persistence the authors invoke.
 
 #### Huang & You (2026), *AI Adoption, Mutual Fund Short-Termism, and Real Investment*
 
+*Full read 2026-12-18: main text (pp. 1–38), tables and Internet Appendix I.1–I.6 (79 pages). The PDF has no date and no SSRN number.*
+
+- **Design.**
+  - **Sample:** 3,642 active U.S. equity mutual funds holding 6,626 stocks, 2010–2023, mostly traditional machine learning before generative AI (footnote 2).
+  - **AI funds:** a fund becomes "AI-driven" in the quarter it first hires a manager with AI expertise, coded from biographies with GPT-5.1 Mini and checked by hand. By 2023 there are 172 AI funds, about 8% of funds and 5% of AUM ($2.2tn). A broader definition, adding prospectus text and patents, gives 239 funds and 9.2% ($4.5tn). Average AI-fund ownership of a stock is 3.3%. **This is low-φ evidence.**
+  - **Horizon of information:** regressions of earnings changes 1–4, 5–8 and 9–12 quarters ahead on fund trades.
+  - **Identification:**
+    - matched difference-in-differences with no pre-trends;
+    - a constant-holding design (same fund–stock pairs);
+    - instruments: pre-2010 alumni links to AI-strong universities and distance to AI hubs, with a pre-period placebo;
+    - quasi-experiments: the Transformer (2017) and the staggered arrival of satellite data.
 - **Finds.**
-  - The sample covers 2010–2023, mostly traditional machine learning.
-  - AI adoption leads funds to acquire more short-term and less long-term fundamental information.
-  - Prices become more informative about near-term earnings and less about long-term earnings.
-  - The sensitivity of investment to Tobin's q falls.
-  - Identification uses instrumental variables and quasi-experiments.
-  - The authors read this as optimal allocation given AI's comparative advantage at short horizons, not as myopia.
-  - Related work: Dessaint, Foucault & Frésard (2024) find a horizon effect of alternative data.
-- **For us.**
-  - The realized horizon is a choice that responds to relative costs. That is transition evidence for endogenous H (open problems 3–4).
-  - The path to a long H may run through a short-horizon phase.
-  - It is *not* evidence that H shrinks as capability grows.
-  - `prop:q_dwl` assumes the firm invests fully on the market-implied q. If firms respond less to prices, a shared error misleads them less. That *limits* the deadweight loss, at the cost of losing price information.
-  - So the paper qualifies `prop:q_dwl`, with the opposite sign to the first pass.
-- **Action.** Add a note in `sec:foresight` and the open problems, and a caveat in the discussion of `prop:q_dwl`.
-- **Correction.** The first pass said "H can shrink even as capability grows" and read the paper as support for `prop:q_dwl`. Both were overstated or of the wrong sign.
+  - **Turnover:** rises after adoption, from 0.598 to 0.811, against 0.600 to 0.607 for matched funds.
+  - **Trades and future earnings:** after adoption, trades predict earnings news 1–4 quarters ahead more strongly and 9–12 quarters ahead more weakly. DiD +0.499 and −0.530; constant holdings +0.541 and −0.504. The IV and both quasi-experiments give the same pattern.
+  - **Price informativeness** (Bai–Philippon–Savov, and future earnings response coefficients): higher for 1–4 quarters, lower for 9–12 quarters, including when an incumbent shareholder adopts AI.
+  - **Investment–Q sensitivity** (R&D, CapEx and their sum) falls with AI-fund ownership in OLS, IV and the incumbent-shareholder DiD.
+    - The paper does not discuss magnitudes. Taken at face value they are large. In the DiD, the R&D + CapEx sensitivity falls by 0.009 against a counterfactual of about 0.020. In the count-based OLS, each AI-fund holder lowers it by 0.004, against 0.017 at zero AI ownership.
+  - **The authors' reading:** "short-termism" is a rational reallocation toward AI's comparative advantage at short horizons, not myopia (footnote 1).
+  - **Footnote 8:** lower investment–Q sensitivity "does not necessarily imply reduced investment efficiency", because managers may rely more on internal information.
+  - **Related work:** Dessaint, Foucault & Frésard (2024) find that alternative data reduces analysts' long-horizon forecast informativeness. Dugast & Foucault (2018) is the theory they cite for cheap low-precision signals crowding out precise ones.
+- **For us (checked against the full text).**
+  - **Endogenous H.** The realized horizon is a choice that responds to relative costs. This is transition evidence for endogenous H (open problem "Endogenous H and selection with feedback"). The path to a long H may run through a short-horizon phase. The paper is *not* evidence that H shrinks as capability grows, and it says AI may overcome its long-horizon limits. The first-pass reading holds.
+  - **`prop:q_dwl`. Refinement of the first-pass correction.** The first pass said lower sensitivity "limits the deadweight loss" and that the paper qualifies `prop:q_dwl` "with the opposite sign". The full read and a derivation show what holds and what doesn't:
+    - Script: `code/superintelligence/check_q_dwl_learning.py`; output: `data/superintelligence/results/q_dwl_learning.txt`.
+    - **Setup.** `eq:q_dwl` assumes full reliance on the market-implied q (weight λ = 1). Suppose instead the firm knows the size σ_x of price errors and has its own signal with independent error σ_w. Its optimal weight is λ* = σ_w²/(σ_x² + σ_w²), and its loss is σ_x²σ_w²/(σ_x² + σ_w²)/(2φ_q), **capped at σ_w²/(2φ_q)**.
+    - **What holds:** for a given price error, lower reliance lowers the loss. In the tex example at Π = 50 the loss falls from 500 bp to 19 bp if σ_w = 0.2, and stays below the 20 bp cap at any duration. So the duration amplification of `eq:q_dwl` is an upper bound.
+    - **What doesn't:** the fall in sensitivity is the firm's response to *noisier* prices, and with optimal reliance the loss rises with σ_x. Lower investment–Q sensitivity is a symptom of lost price information, not evidence that the loss fell. The paper itself does not test investment efficiency (footnote 8).
+    - **When the cap weakens:** if the firm's own error shares the price error, w = κx + v, the loss is σ_x²σ_v²/((1 − κ)²σ_x² + σ_v²)/(2φ_q). That holds even for a firm that knows κ and leans against the price. At κ = 1, where the firm runs the model that prices its shares, `eq:q_dwl` applies in full, as the tex's closing sentence says. At Π = 50 and σ_v = 0.2 the loss is 19 / 33 / 69 / 195 / 400 / 500 bp at κ = 0 / 0.25 / 0.5 / 0.75 / 0.9 / 1.
+    - **So** the paper qualifies `prop:q_dwl` by showing that firms do not rely fully on prices. The qualification is a cap that depends on firms having information independent of the shared model. It is not a reversal of sign.
+- **Draft text (not applied).**
+  - **For the discussion after `prop:q_dwl`:** "Equation \eqref{eq:q_dwl} assumes that the firm invests fully on the market-implied \(q\). A firm that knows how noisy prices are and has information of its own puts less weight on the price, which caps its loss at the loss from its own information, so the duration amplification above is an upper bound. The cap shrinks to the extent that the firm's own information shares the market's error and disappears when the firm runs the model that prices its shares. Consistent with partial reliance, \citet{HuangYou2026} find that investment--\(q\) sensitivity falls when AI-adopting funds make prices less informative about long-horizon fundamentals; the lower sensitivity signals lost price information, not a smaller loss."
+  - **For the open problem "Endogenous \(H\) and selection with feedback" (`sec7_conclusion.tex`) or `sec:foresight`:** "During the transition, AI has shortened the horizon of the information funds acquire: AI-adopting mutual funds trade more on earnings news one to four quarters ahead and less on news nine to twelve quarters ahead, and prices follow \citep{HuangYou2026}. The authors read this as a rational reallocation toward AI's comparative advantage, not as myopia, so the realized \(H\) responds to relative costs, and the path to a long \(H\) may run through a short-horizon phase."
+  - Bib entry `HuangYou2026`: draft in §6.
+- **Corrections.**
+  - The first pass said "H can shrink even as capability grows" and read the paper as support for `prop:q_dwl`. Both were overstated or of the wrong sign.
+  - Full read: "limits the deadweight loss … opposite sign" was itself too strong. Lower reliance caps the loss from a given error, but the loss from noisier prices still rises (see above).
 
 ### E. The AI transition, interest rates and valuation
 
@@ -755,38 +1013,105 @@ Relevant tex: `rem:eis`, `thm:endo_gordon`, `thm:ai_transition`, `sec:private`.
 - **For us.** This is the standard benchmark behind the Ramsey rule in `rem:eis`. It contrasts with Andrews–Farboodi and Maresca.
 - **Action.** Cite the three papers together.
 
-#### Korinek (2025), *Valuing AGI* (and OpenAI's capital structure)
+#### Korinek (2025), *Valuing AGI and an Analysis of OpenAI's Capital Structure*
 
-- **Finds.**
-  - Values AGI using market-based discount rates.
-  - A leading AGI lab is worth about $30.9tn at a 12% discount rate (p × v × V₀, baseline calibration) and $97.2tn at 8%.
-  - Microsoft's capped stake would convert to less than 1%.
-  - Also compares non-profit and for-profit valuation.
-- **For us.**
-  - The sensitivity to the discount rate is a numerical example of duration amplification in `sec:endo_gordon`.
-  - AI capital is the long-duration stock A in `thm:ai_transition`.
-  - The leading labs being mostly private bears on `sec:private`. That is our observation, not Korinek's claim.
-- **Action.** Use as an illustration in `sec:endo_gordon` or `sec:ai_transition`.
-- **Correction.** The first pass presented $30tn as the value of the leading labs together and called them "mostly held privately". The figure is per lab, and the privacy point is ours.
+*Full read 2026-12-19: all 11 pages (April 2025 version). A policy note: a back-of-envelope discounted-cash-flow valuation built on assumed scenarios, with no equilibrium model.*
+
+- **What it does.**
+  - **The value of AGI.** He values the extra US output from AGI in three equally likely scenarios (bust and two AGI scenarios from Korinek & Suh 2024).
+    - The discount rate is market-based. The cash flows run 30 explicit years, after which the output gain is held constant (terminal value ΔY₃₀/r), because AGI growth above the discount rate would make the sum diverge.
+    - Result: $1.25 quadrillion (baseline AGI at 12%) to $71 quadrillion (aggressive AGI at 4%); the bust scenario is worth about zero.
+  - **Consumption-based check** (β = 0.96, γ = 2, consumption equal to GDP). It gives annualized discount rates of 50% and 38% in the two AGI scenarios, and 30-year risk-free rates above 11%. That is counterfactual, so bond markets do not expect AGI (as in Chow et al.), and he sets this approach aside.
+  - **The value of a lab** is p × v × V₀, with p = 0.3 for each of the two leading labs and an extraction share v = 0.05. At 12% that gives $30.92tn per lab (verified: (1,249 + 4,935)/3 × 0.3 × 0.05).
+  - **OpenAI.** Microsoft's capped claims ($100bn on $1bn invested, $134.5bn on $10bn) would convert to under 1% of the equity (0.2% for the first claim). The non-profit holds the upside as a call option.
+  - **Non-profit versus for-profit.** For-profit gains in shareholder value come from ignoring externalities or distribution.
+  - **Insurance value.** Equity in an AGI lab hedges the devaluation of labor and of conventional assets, so a non-profit might discount at 8% instead of 12%, which gives $97.2tn.
+- **Relevance: low.** The paper adds no mechanism we lack. Three small uses survive the check.
+  - **Duration and divergence (`sec:endo_gordon`, `rem:eis`).**
+    - Valuations of AGI at fixed rates have extreme duration. Cutting the rate from 12% to 8% multiplies the lab value by 3.14, an average semi-elasticity of about 29 years. Cutting from 12% to 4% multiplies V₀ by 14–15 (about 33 years).
+    - He truncates at 30 years because growth above the discount rate makes the sum diverge. That is the e_max divergence of `thm:endo_gordon`.
+    - His own consumption-based check, with γ = 2 (ψ = 0.5 under CRRA), is case (c) of `rem:eis`: rates rise by more than growth, and the divergence disappears. So his fixed-rate numbers are the pegged-rate case, which `rem:eis` already flags as conditional.
+    - The tex's own example (Π = 25 / 50, e = 1 pp) does the analytical work. Korinek would at most be a one-line illustration from the real world, so no numerical-example script is needed.
+  - **Insurance value (`thm:ai_transition`).** His insurance argument is the hedging channel of `thm:ai_transition` ("the displaced worker buys the stock of the machine that replaces her"), applied as a cut in the discount rate. The tex cites Berg et al. (2026) for the individual channel.
+    - **Size check.** At the tex baseline (h_eff = 0.15), the market-clearing discount is c_T − c_A = 0.8 pp (6.10% against 6.90%), and 1.6 pp at h_eff = 0.30. His 4 pp would need h_eff = 0.75, five times the baseline (the model admits values up to 1.5).
+    - His 4 pp is a non-profit's social discount rate, not a market price.
+  - **Who owns the machine (our observation, not Korinek's claim).**
+    - If the value of AGI accrues to private or non-profit-controlled labs, the traded stock A in `thm:ai_transition` is a poor proxy for it, and more of the displacement shock is unspanned (component (b), η_⊥).
+    - The link to `sec:private` is weaker than the first pass said. His for-profit versus non-profit point is a kind of control-contingent value, but `sec:private` is about valuations compressing under shared analysis.
+  - **Context, from memory and unverified.** OpenAI's October 2025 recapitalization gave Microsoft about 27% of the for-profit, at a valuation near $0.5tn. That is far from Korinek's "under 1%" at $31tn. Market prices did not embed his valuation of AGI, in line with his own bond-market point.
+- **Corrections.**
+  - **"AI capital is the long-duration stock A in `thm:ai_transition`."** A and T have identical fundamentals by assumption. A's longer duration (Π_A* > Π_T*) is an equilibrium result of the hedge, so what maps onto A is Korinek's insurance discount, not his growth scenarios.
+  - **"The sensitivity to the discount rate is a numerical example of duration amplification."** That holds only at fixed rates, the pegged-rate case of `rem:eis`. Under his own consumption-based check the amplification reverses, and the tex already has its own example.
+  - **$97.2tn** uses a non-profit's insurance-adjusted social discount rate; it is not a market valuation.
+  - The first-pass correction stands: $30.9tn is per lab (each of the two leading labs, p = 0.3).
+- **Action (downgraded).** No script and no appendix. Two optional citations:
+  - in `rem:eis`, next to Chow–Halperin–Mazlish, as a fixed-rate valuation of AGI that needs truncation;
+  - after `thm:ai_transition`, next to Berg et al., for the insurance value of equity in AI labs.
+- **Draft text (optional, not applied).**
+  - **`rem:eis`, after case (c):** "Valuations of artificial general intelligence at fixed discount rates run into exactly this divergence: \citet{Korinek2025} holds the output gain constant after 30 years to keep the sum finite, while his own consumption-based check, with relative risk aversion of 2, would put 30-year real rates above \(11\%\)."
+  - **After `thm:ai_transition`, after the sentence citing Berg et al.:** "\citet{Korinek2025} applies the same insurance logic to stakes in AI labs, discounting them at \(8\%\) rather than \(12\%\); at our baseline the market-clearing hedging discount is \(0.8\)~pp (\(1.6\)~pp at \(h_{\rm eff}=0.30\))."
+  - Bib entry `Korinek2025`: draft in §6.
 
 ### F. Measuring adoption
 
 Relevant tex: open problem 1, `app:perturb`.
 
-#### Cheng, Lin & Zhao (2024), *Does Generative AI Facilitate Investor Trading? Evidence from ChatGPT Outages*
+#### Cheng, Lin & Zhao (2025), *Does Generative AI Facilitate Investor Trading? Early Evidence from ChatGPT Outages* (Journal of Accounting and Economics)
 
-- **Finds.**
-  - Eight ChatGPT outages during trading hours, February to August 2023, lasting 8 minutes to 4.5 hours (98 minutes on average).
-  - Trading volume falls during outages, more for firms with fresh news.
-  - Price impact, return variance and spreads also fall, consistent with less informed trading.
-  - They build a firm-level measure of AI-assisted trading intensity from the volume drops.
-  - That measure has a positive effect on long-run price informativeness.
-- **For us.**
-  - Outages measure real-time reliance on one consumer chatbot for processing news. They do not measure φ, the wealth share delegated to a shared model at portfolio horizons.
-  - `app:perturb` notes that estimating φ needs deployment weights p_j as well as directional overlap. Outages give a market-side, provider-level measure of intensity.
-  - The results also give empirical weight to concerns about concentration among AI providers.
-- **Action.** Mention in `app:perturb` and open problem 1 as a complement, with these caveats.
-- **Correction.** The first pass said outages "identify φ provider by provider". That was overstated.
+*Full read 2026-12-19 of our PDF: the June 2024 working paper (SMU series, February 2025; 52 pages with tables and appendices). The paper is published as Journal of Accounting and Economics 80(2), 101821 (2025), per IDEAS/RePEc. The published abstract adds a stronger effect for firms with more transient institutional ownership and does not mention spreads. Check numbers against the published version before citing them.*
+
+- **Design.**
+  - **Events:** eight ChatGPT outages ("major", some with partial periods) that overlap U.S. trading hours, February–August 2023, from OpenAI's incident reports. They last 8–270 minutes (98 on average), on different days of the week and at different times of day.
+  - **Comparison:** each stock's 5-minute intervals during an outage against the same intervals on the previous five trading days. Firm and interval fixed effects, standard errors clustered by firm and date.
+  - **Sample:** 2.0 million stock–interval observations, 2,553 stocks.
+- **Finds** (draft numbers; the percentages of means are ours).
+  - **Volume:** −0.087 per 5-minute interval, which the authors report as 5.6% of a standard deviation. That is **10% of mean volume** (0.872).
+    - Robust to share and trade counts and to outage-by-firm-by-interval fixed effects.
+    - No drop on the day before, and none in the hour before or after.
+    - Stronger for firms with news released that day before the outage ended.
+    - **Who:** non-retail volume falls by 10.2% of its mean, retail by 8.6% (Boehmer et al. classification). Non-retail trades are 94% of the drop.
+    - Untabulated: API outages show only weak evidence of a decline; no difference before and after GPT-4.
+  - **Trading impact:** relative to means, per-trade 5-minute price impact −14%, return variance −7%, bid-ask spread −4%. The authors read this as less informed trading.
+  - **Exposure measure:** each firm's average volume drop over the eight outages. Higher for firms with more institutional ownership and analysts, intangible assets, volatile returns, advertising, leverage and book-to-market.
+    - **Long run:** in a difference-in-differences around ChatGPT's release (2022 against 2023), high-exposure firms gain price informativeness (Bai–Philippon–Savov; t = 1.9–2.6) and lose synchronicity.
+    - The authors stress selection: exposure is chosen.
+  - **Secondary report, not verified:** the SMU press release on the published version says the decline starts about 30 minutes into an outage (processing, not execution) and gives different durations (about 18 minutes to 4 hours).
+- **Caveats (ours).**
+  - Eight events, so the date clusters are few for two-way clustering.
+  - A temporary outage may delay trades rather than cancel them.
+  - Substitution to other tools biases the effect toward zero.
+- **For us (checked against the full text, the tex and the algebra).**
+  - **What outages measure (confirmed).** Outages measure the real-time reliance of human traders on one chatbot interface (API outages barely register): the assistant layer of the Huang et al. entry, not delegation. It is a share of trading flow over hours, not the wealth share φ at portfolio horizons.
+  - **`app:perturb` (refined).**
+    - `app:perturb` says φ needs response magnitudes and deployment weights p_j, not only the directional correlation of revisions. It also says every test in its panel holds prices fixed, so the equilibrium effect of moving φ needs an artificial market.
+    - An outage complements both. It is a real-market removal of one provider, so equilibrium outcomes (volume, impact, variance, spreads) are observed, and it measures volume-weighted reliance on that provider.
+    - It identifies neither φ nor direction, and its horizon is minutes to hours.
+  - **The model layer is not atomistic.** `sec1_intro.tex:150` says "each manager may be atomistic, while the model is not". A single provider's outage moving market volume by about 10% is direct evidence of that.
+    - The failure mode is a *common absence*: less informed trading, narrower spreads, no sign of disorder. That differs from our monoculture, a *common error*.
+    - So the first pass's "empirical weight to concerns about concentration among AI providers" holds for dependence on one provider, not for instability.
+    - The tex has no outage or operational channel.
+  - **Read through `prop:kyle_mono`** (script `code/superintelligence/check_outage_kyle.py`, output `data/superintelligence/results/outage_kyle.txt`).
+    - An outage removes informed managers, so N falls. Informed order flow (σ_u²[1 + (N − 1)ρ_y]), price informativeness R² and price variance fall for every N, consistent with the paper.
+    - λ_K is hump-shaped in N with its peak at N* = (2 − ρ_y)/ρ_y: 3 at ρ_y = 0.5, 1.5 at ρ_y = 0.8. Since Π_inf = λ_Kσ_u², above N* fewer competitors raise informed profits and λ_K.
+      - So with many informed managers sharing a model, an outage should *raise* Kyle's λ.
+      - In the script, a 10% cut in N lowers λ_K by 3% at N = 2, ρ_y = 0.25, and raises it by 5% at N = 100, ρ_y = 0.8.
+    - The paper's price impact is a realized per-trade measure that also falls by composition when uninformed trades gain share. So the observed fall in impact and spreads is no test of N against N*.
+    - Closed forms checked against simulated equilibrium strategies; the peak location is checked on a grid.
+  - **Long-run informativeness.** It fits assistance lowering the consensus error e_H, as in `check_topic_coverage.py` (Huang et al. entry). The design is selected, which the authors say themselves.
+  - **A tension worth noting, not resolving.** Here spreads are *lower* without ChatGPT within the day. Huang et al. find information asymmetry falls more after earnings announcements after ChatGPT's release. The horizons and measures differ: intraday adverse selection from informed trading versus post-announcement asymmetry.
+  - **Open problem 1.** The first-pass action does not hold up. That problem asks whether learning is stable when no system knows φ; outages show that reliance on one provider is partly observable *ex post*, which is not φ. Mention in `app:perturb` only.
+- **Draft text (not applied).**
+  - **`app:perturb`, after the paragraph on deployment weights:** "Outages of a widely used provider offer a complementary, market-side perturbation: they remove one provider's tool from the live market for minutes to hours, so equilibrium outcomes can be observed. \citet{ChengLinZhao2025} find that trading volume, short-run price impact and return variance fall during eight ChatGPT outages in 2023. Such events measure how much trading relied on one provider at that moment, mostly human traders using an assistant; they identify neither the wealth share \(\phi\) nor the direction of revisions, and a temporary outage may delay rather than cancel trades."
+  - **Optional, `sec1_intro.tex:150`, after "while the model is not":** "(a single provider's outage visibly lowers market-wide trading volume; \citealp{ChengLinZhao2025})".
+  - Bib entry `ChengLinZhao2025`: draft in §6.
+- **Corrections.**
+  - The first pass said outages "identify φ provider by provider". That was overstated.
+  - Full read:
+    - the year and status were wrong (published, JAE 2025);
+    - the drop is 10% of mean volume, and 94% of it is non-retail;
+    - "concentration concerns" holds for dependence, not instability;
+    - the open-problem-1 link does not hold;
+    - falling price impact is not a clean Kyle test.
 
 ---
 
@@ -799,6 +1124,7 @@ Relevant tex: open problem 1, `app:perturb`.
 | Maresca | c − g stays at about 9 pp (9.1 → 9) | r_K − g is 8.7 → 9.6 pp (Table 2). The conclusion stands, but r_K includes idiosyncratic-risk compensation (full read) |
 | Maresca | The models sit at opposite ends of participation | Partly. They also differ in displacement (traded versus anticipated) and in the safe rate (fixed versus endogenous) (full read) |
 | Brunnermeier | Tension with disclosing φ | Wrong. His opacity is about central-bank communication |
+| Brunnermeier | (Correction above) "The aggregate reaction function cannot be inverted" is not his wording; the menu as listed | Over-corrected: he says the signal-to-price mapping "cannot be inverted". The menu was incomplete. His DGJ citation for pump-and-dump schemes is not supported by DGJ (full read) |
 | Dou–Goldstein–Ji | Monoculture weakens price-trigger collusion | Backwards. Their traders share identical information |
 | Dou–Goldstein–Ji | Add a "learned restraint" axis | Already in `tab:kyle_2x2` |
 | Dou–Goldstein–Ji | Kyle-specific evidence for rational collusion | Only partly. Price triggers work only where prices are set mainly by inventory clearing (ξ ≫ θ). Under Kyle pricing they find over-pruning only (full read) |
@@ -808,14 +1134,24 @@ Relevant tex: open problem 1, `app:perturb`.
 | Colliard–Foucault–Lovo | Asymmetric spreads resemble our negative skewness | Dropped |
 | Kim et al. | Never score with a same-family LLM judge | Irrelevant; `app:score` has no judge |
 | Kim et al. | Implication for the R² limit in `prop:kyle_mono` | Non sequitur |
+| Kim et al. | Shared-error shares of 0.40 (HELM) and 0.34 (HuggingFace) | Linear excess shares, not variance shares; the latent ρ is about 0.4–0.5 and 0.5–0.6 (full read) |
+| Kim et al. | RESUMES: mean residual correlation of about 0.65 | It is the regression intercept; no mean is reported (full read) |
 | Goel et al. | Pooling infeasible; competition removes diversity | Misread. It corresponds to our K^lic tier |
+| Goel et al. | (Correction above) It corresponds to our K^lic tier | One route only (packaging). The MMLU evidence reflects shared errors: ρ ≈ 0.8 among frontier models. "Only below the frontier" is too strong but not baseless (full read) |
 | Chen–Sialm–Xu | Alpha comovement cannot detect a shared model | Wrong. It can at low to intermediate φ |
 | Chen–Sialm–Xu | Decline fits (1−φ) in `prop:phase` | Wrong term. It must be ‖e_H − e_SI‖ |
+| Chen–Sialm–Xu | (Correction above) Alpha comovement detects a shared residual error; AI funds are not a monoculture; it misses beta errors, uniform level errors (wᵀ(e·1) = 0) and φ → 1 | Too broad. It detects only the common departure from the consensus outside the factor span: low comovement does not bound ρ; the uniform-error reason was wrong (`check_alpha_comovement.py`, full read) |
+| Chen–Sialm–Xu | The decline must come from ‖e_H − e_SI‖, not φ | A question of labels (effective φ includes undisclosed ML capital); decreasing returns to scale are a third candidate (full read) |
 | Koijen–Levy | Adopt the benchmark for `app:score` | Wrong. It is exposed to our kind of reflexivity |
 | Huang et al. | Counter-evidence; revise "falling disagreement" | Overstated. It speaks to a different layer |
+| Huang et al. | (Correction above) We model the human layer only through preferences and hedges, not beliefs; users are mainly retail; AI tone shows compression | Wrong: `prop:phase` has legacy beliefs (e_j, e_H, V_H), held fixed; the paper does not identify users as retail; predictive tone shows accuracy. The pattern needs no behavioural bias (`check_topic_coverage.py`, full read) |
 | Huang & You | H shrinks with capability; supports `prop:q_dwl` | Overstated, and the sign on `q_dwl` is opposite |
+| Huang & You | Lower investment–Q sensitivity limits the loss; opposite sign for `q_dwl` | Too strong. Reliance below one caps the loss from a given error at the firm's own-information loss, but the loss from noisier prices rises (full read, `check_q_dwl_learning.py`) |
 | Cheng–Lin–Zhao | Outages identify φ | Overstated |
+| Cheng–Lin–Zhao | (Correction above) Working paper 2024; outages give empirical weight to provider-concentration concerns; mention in open problem 1 | Published, JAE 2025. Dependence, not instability (spreads narrow); the open-problem-1 link does not hold; falling price impact is not a clean test of `prop:kyle_mono` (`check_outage_kyle.py`, full read) |
 | Korinek | $30tn for the labs together, mostly private | Misattributed |
+| Korinek | AI capital is the long-duration stock A in `thm:ai_transition` | Wrong. A and T have identical fundamentals; A's longer duration comes from the hedge in equilibrium (full read) |
+| Korinek | Discount-rate sensitivity is a numerical example of duration amplification | Only at fixed rates (pegged-rate case of `rem:eis`); his own consumption-based check reverses it, and the tex has its own example (full read) |
 | Meng–Chen | Illustrates the detection clock | Different statistic |
 | Da–Nagel–Xiu | "Third reading" of Chernov et al. | Not new. Its real value is positioning and the unknown-direction row |
 
@@ -843,7 +1179,15 @@ Relevant tex: open problem 1, `app:perturb`.
 - [ ] Decide whether `thm:ai_transition` gets the caveat that `eq:ai_comp` holds at fixed r (or ψ > 1), and whether case (b) of `rem:eis` should drop "a pegged rate as ψ → ∞" (step 2).
 - [x] Full read of Dou–Goldstein–Ji (main text; Online Appendix not in our PDF). Three corrections recorded in §3C and §4.
 - [x] Full read of Maresca (figures not readable). Corrections in §3E and §4; two-step plan for the partial-participation draft.
-- [ ] Read the full papers for the other items we act on, especially Goel et al. These notes rest on abstracts, introductions and targeted passages.
+- [x] Full read of Kim et al. (LOG entry 22): mapping corrected, ρ = 0.5 confirmed, revised sentence for the `prop:diversity` draft in §6.
+- [x] Full read of Huang & You (LOG entry 23): `prop:q_dwl` refinement derived and scripted; draft text for `prop:q_dwl` and the endogenous-H open problem, bib draft in §6.
+- [x] Full read of Goel et al. (LOG entry 24): ρ ≈ 0.8 among frontier models from the union and override counts (`check_goel_union.py`); K^lic reading refined; optional clauses and bib draft in §3B and §6.
+- [x] Full read of Brunnermeier (LOG entry 29): open problem 5 extension, optional `prop:diversity` validator sentence, `app:perturb` caveat, scope sentence and bib draft.
+- [x] Full read of Cheng–Lin–Zhao (LOG entry 28): publication confirmed (JAE 2025); outage read through `prop:kyle_mono` (`check_outage_kyle.py`); `app:perturb` paragraph, optional `sec1_intro.tex:150` clause and bib draft.
+- [x] Full read of Huang, Shao, Song, Wang & Xue (LOG entry 27): selective-coverage model scripted (`check_topic_coverage.py`); `sec:forces` scope note, optional `sec3_pricing.tex:207` qualifier, optional `prop:phase` remark and bib draft.
+- [x] Full read of Chen–Sialm–Xu (LOG entry 26): what alpha comovement measures derived and scripted (`check_alpha_comovement.py`); `sec:id_summary` paragraph, optional `tab:id_wall` row and bib draft.
+- [x] Full read of Korinek (LOG entry 25): low relevance; the planned numerical example for `sec:endo_gordon` is dropped; two optional citations and a bib draft.
+- [ ] The planned full reads are done (Brunnermeier was the last, LOG entry 29). Six entries still rest on abstracts, introductions and targeted passages: Meng & Chen, Lopez-Lira & Tang, Koijen & Levy, Colliard–Foucault–Lovo, Andrews & Farboodi, and Chow–Halperin–Mazlish. Their actions are citations or one scope sentence. Check the cited claims against the full paper before applying them.
 
 ---
 
@@ -957,6 +1301,15 @@ index daa19c9..a374f74 100644
  and savers. On the policy side, \citet[Theorem~3.7]{BlanchetXieXu2026} study
  Pigouvian adoption charges with lump-sum rebates to curb crowding in a
 ```
+
+**Revision after the full read of Kim et al. (2026-12-18, LOG entry 22).** In the diff above, the clause "a shared-error share of about \(0.40\) (about \(0.34\) on a larger leaderboard), and more accurate models make more correlated errors \citep{KimEtAl2025}, so frontier models sit above these averages" quotes the linear excess share, which is not a variance share (§3B). Before applying, replace the sentence from "Cross-model evidence" to "averages." with:
+
+> Cross-model evidence disciplines this share: when two large language models both answer a HELM question wrongly, they choose the same wrong answer \(60\%\) of the time against \(1/3\) at random, and more accurate models make more correlated errors \citep{KimEtAl2025}. In a latent-error model of multiple-choice answers, this agreement and the paper's two other datasets imply a common share of about \(40\)--\(60\%\) for the average pair of models from different providers and more for accurate pairs, so \(\rho=50\%\) is a central and, for frontier models, conservative choice.
+
+The line count changes, so re-create the hunk with `git diff` after editing rather than applying the block as is.
+
+**Optional addendum after the full read of Goel et al. (2026-12-18, LOG entry 24).** To quote the frontier evidence as well, append the clause from the Goel entry (§3B) to the sentence above, before its final full stop, and add `GoelEtAl2026` to the bib (draft below).
+
 
 ### `sec5_reflexivity.tex`
 
@@ -1100,6 +1453,87 @@ New entry `DouGoldsteinJi2025`, cited by the stage-2 draft sentence for `sec:kyl
 ```
 
 Do not confuse it with `DouEtAl2026` (Dou, Goldstein, Li & Yang, *The Limits of AI Trading*), which is already in the bib.
+
+New entry `GoelEtAl2026`, cited by the optional Goel clauses (§3B). Metadata from the arXiv PDF (v1, 7 December 2026).
+
+```bibtex
+@misc{GoelEtAl2026,
+  author       = {Goel, Surbhi and Jagadeesan, Meena and Kearns, Michael and Pi, Sophia and Roth, Aaron},
+  title        = {The {AI} Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture},
+  howpublished = {arXiv preprint 2612.11677},
+  year         = {2026}
+}
+```
+
+New entry `Brunnermeier2026`, cited by the open-problem-5 clause (§3C). Metadata from the PDF ("working outline v014a", embargoed until 29 August 2026). Check for a final version in the symposium proceedings before applying.
+
+```bibtex
+@misc{Brunnermeier2026,
+  author       = {Brunnermeier, Markus K.},
+  title        = {Artificial Intelligence and the Brave New World in Finance},
+  howpublished = {Paper prepared for the Jackson Hole Economic Policy Symposium, Federal Reserve Bank of Kansas City, August},
+  year         = {2026}
+}
+```
+
+New entry `ChengLinZhao2025`, cited by the `app:perturb` paragraph (§3F). Metadata from IDEAS/RePEc for the published version; our PDF is the 2024 working paper. The style follows the bib's other @article entries (article number in `pages`).
+
+```bibtex
+@article{ChengLinZhao2025,
+  author  = {Cheng, Qiang and Lin, Pengkai and Zhao, Yue},
+  title   = {Does Generative {AI} Facilitate Investor Trading? {E}arly Evidence from {ChatGPT} Outages},
+  journal = {Journal of Accounting and Economics},
+  year    = {2025},
+  volume  = {80},
+  number  = {2},
+  pages   = {101821},
+  doi     = {10.1016/j.jacceco.2025.101821}
+}
+```
+
+New entry `HuangEtAl2026`, cited by the `sec:forces` scope note (§3D). Metadata from the arXiv PDF (v1, 2 September 2026). The key is free: the bib has no Huang entry, and the Huang & You draft uses `HuangYou2026`.
+
+```bibtex
+@misc{HuangEtAl2026,
+  author       = {Huang, Shiyang and Shao, Zhenghan and Song, Yalin and Wang, Tianyu and Xue, Jian},
+  title        = {Does Artificial Intelligence Reduce Investor Disagreement? {E}vidence from Human-{AI} Interactions Data},
+  howpublished = {arXiv preprint 2612.15547},
+  year         = {2026}
+}
+```
+
+New entry `ChenSialmXu2026`, cited by the `sec:id_summary` paragraph (§3B). Metadata from the PDF (NBER Working Paper 35273, May 2026). The style follows the bib's other NBER entries.
+
+```bibtex
+@misc{ChenSialmXu2026,
+  author       = {Chen, Shuang and Sialm, Clemens and Xu, David X.},
+  title        = {The Growth and Performance of Artificial Intelligence in Asset Management},
+  howpublished = {Working paper, May (NBER Working Paper 35273)},
+  year         = {2026}
+}
+```
+
+New entry `Korinek2025`, cited only by the optional Korinek sentences (§3E). Metadata from the PDF (April 2025; no series number printed).
+
+```bibtex
+@misc{Korinek2025,
+  author       = {Korinek, Anton},
+  title        = {Valuing {AGI} and an Analysis of {OpenAI}'s Capital Structure},
+  howpublished = {Working paper, University of Virginia and Brookings, April},
+  year         = {2025}
+}
+```
+
+New entry `HuangYou2026`, cited by the two Huang & You drafts (§3D). The PDF has no date and no paper number. The year comes from the file name, so check SSRN before applying.
+
+```bibtex
+@misc{HuangYou2026,
+  author       = {Huang, Xiang and You, Haifeng},
+  title        = {{AI} Adoption, Mutual Fund Short-Termism, and Real Investment},
+  howpublished = {Working paper, Tsinghua University},
+  year         = {2026}
+}
+```
 
 New entry `BasakCuoco1998`, cited by the step-2 draft sentence (§3E). The metadata are from memory; check them against the paper or RePEc before applying.
 

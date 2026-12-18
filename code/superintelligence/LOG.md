@@ -673,3 +673,144 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   finite-difference derivative; monotonicity on a phi grid for every psi.
 - Tex not changed. Draft sentence for sec:ai_transition and a `BasakCuoco1998` bib entry (from
   memory, to verify) in the notes.
+
+## 22. Full read of Kim, Garg, Peng & Garg (2025) and the rho mapping (2026-12-18)
+
+- Read all 29 pages (PMLR 267) incl. appendix regressions; figures not readable. Notes entry (3B)
+  rewritten; tex not changed.
+- Corrections: the first-pass shares 0.40 (HELM) and 0.34 (HuggingFace) are linear excess shares
+  q = (A - A0)/(1 - A0), not variance shares; RESUMES 0.653 is the regression intercept, not a mean.
+- New `check_kim_mapping.py` (output `kim_mapping.txt`): latent-Gaussian multiple-choice model with
+  option-level common share rho; agreement is convex in rho. Implied rho: HELM 0.39-0.52 (by accuracy
+  55-91%), HuggingFace 0.51-0.62, RESUMES <= 0.65; HELM pairs +1 sd accuracy 0.62-0.75. Checks:
+  random baselines at rho = 0, agreement -> 1 at rho -> 1, accuracy vs quadrature, error correlation
+  = rho, monotonicity; HuggingFace option mix proxy matches the 0.127 baseline exactly.
+- rho = 0.5 confirmed as central (conservative for frontier models). Revision note for the drafted
+  prop:diversity sentence added after the sec4 diff in notes section 6.
+
+## 23. Full read of Huang & You (2026) and prop:q_dwl with partial reliance on prices (2026-12-18)
+
+- Read the main text, tables and Internet Appendix (79 pages; no date or SSRN number in the PDF).
+  Notes entry (3D) rewritten; tex not changed. Low-phi evidence: 172 AI funds, about 5% of AUM, by 2023.
+- Confirmed: horizon shift of fund trades (1-4 quarters up, 9-12 down) with DiD, constant holdings,
+  IV and two quasi-experiments; price informativeness shifts the same way; investment-Q sensitivity
+  falls. Authors: rational reallocation, not myopia; lower sensitivity need not mean lower efficiency
+  (footnote 8). Magnitudes are not discussed and look large at face value.
+- Refinement: the first-pass "limits the deadweight loss ... opposite sign" was too strong. New
+  `check_q_dwl_learning.py` (output `q_dwl_learning.txt`): with own information of error sd sigma_w,
+  the optimal price weight is lambda* = sigma_w^2/(sigma_x^2 + sigma_w^2) and the loss is capped at
+  sigma_w^2/(2 phi_q) (500 -> 19 bp at Pi = 50, sigma_w = 0.2); noisier prices lower lambda* and raise
+  the loss; with own error w = kappa x + v the loss is sigma_x^2 sigma_v^2/((1-kappa)^2 sigma_x^2 +
+  sigma_v^2)/(2 phi_q), full eq:q_dwl at kappa = 1. Checks: tex numbers at lambda = 1, Monte Carlo,
+  grid minimiser, closed form with correlation, monotonicity.
+- Draft text for the discussion after prop:q_dwl and for the endogenous-H open problem, and a
+  `HuangYou2026` bib draft, in the notes.
+
+## 24. Full read of Goel, Jagadeesan, Kearns, Pi & Roth (2026) and rho from the union of errors (2026-12-18)
+
+- Read all 49 pages (arXiv 2612.11677v1, proofs and appendices). Notes entry (3B) rewritten; tex not
+  changed. Theorems are conditional on no-arbitrage and bind on near-frontier, cheap models.
+- New `check_goel_union.py` (output `goel_union.txt`): the latent-Gaussian model of the Kim mapping,
+  fitted to the union of errors of the eight most accurate MMLU models (30.1% vs 70.2% independent),
+  with shared question difficulty s_d and a share m of mislabelled questions. The union alone allows
+  rho from about 0.2 to 0.86; the composition of the 707 unanimous-correction overrides (394 / 236 /
+  77) identifies it: best fit rho = 0.81 (grid points in the fit band 0.81-0.84; 0.77 fits clearly
+  worse), modest s_d, m = 0 preferred. rho = 0.2 / 0.5 without s_d predict ensemble gains of
+  1,005 / 613 questions against 158. Checks: independence baseline, error rates reproduced with and
+  without s_d, monotone union, unanimous correction = plurality with ties to the default.
+- Reading: rho = 0.5 stays central for the average cross-provider pair (Kim) and is clearly
+  conservative for frontier models (about 0.8). The first-pass "corresponds to K^lic" is one route
+  to small gaps (packaging); the MMLU evidence reflects the other (shared errors).
+- Optional clauses for the prop:diversity evidence sentence and discussion, and a `GoelEtAl2026` bib
+  draft, in the notes. Notes header basis line updated (full reads are marked per entry).
+
+## 25. Full read of Korinek (2025), "Valuing AGI" (2026-12-19)
+
+- Read all 11 pages (April 2025 policy note; scenario DCF, no equilibrium model). Notes entry (3E)
+  rewritten; tex not changed. Verdict: low relevance.
+- Verified: lab value p v V0 = 0.3 x 0.05 x (1,249 + 4,935)/3 = $30.92tn at 12%; 8% gives x3.14
+  (average semi-elasticity about 29 years; 4% vs 12% gives x14-15, about 33 years); Microsoft's $100bn
+  cap = 0.3% of $30.92tn.
+- Corrections: A in thm:ai_transition is not long-duration by assumption (identical fundamentals);
+  its longer duration comes from the hedge. Discount-rate sensitivity illustrates duration
+  amplification only at fixed rates; his own consumption-based check (gamma = 2) is case (c) of
+  rem:eis. His 8% "insurance" rate is our hedging channel: the tex baseline gives c_T - c_A = 0.8 pp
+  (h_eff = 0.15); 4 pp would need h_eff = 0.75 (arithmetic checked inline, no script).
+- Planned numerical-example script for sec:endo_gordon dropped. Two optional citation sentences and
+  a `Korinek2025` bib draft in the notes.
+- Housekeeping: restored the "### E." heading and its "Relevant tex" line, which the entry-23 rewrite
+  of Huang & You had deleted by mistake; entry headings checked against the committed notes.
+
+## 26. Full read of Chen, Sialm & Xu (2026) and what alpha comovement measures (2026-12-19)
+
+- Read the main text and tables (80 pages, NBER w35273, May 2026; Internet Appendix not in the PDF).
+  Notes entry (3B) rewritten; tex not changed. Confirmed: 49.6 bp/month AI outperformance before
+  2018, none after, also for early adopters and within advisers; alpha correlation 0.021 vs 0.124
+  (FH), 0.077 vs 0.110 (AQR). New facts: over 80% of AI-fund AUM in systematic macro; alphas net of
+  rolling loadings on FH (with trend-following) or AQR (with momentum, carry, defensive) factors;
+  equal net value added; authors' second mechanism is competition from undisclosed ML capital.
+- New `check_alpha_comovement.py` (output `alpha_comovement.txt`): with active positions
+  tau Sigma^-1 (e_i - e_bar), corr(alpha_i, alpha_j) = d'Pd/(d'Pd + tr(P Psi)), d = (1 - phi)(c - e_H)
+  the common departure from consensus, P the factor-residual projector. Checks: closed form vs
+  simulated funds and returns (0.375 vs 0.373-0.378), P Sigma P = P. Blind spots: errors shared with
+  the consensus, factor-spanned tilts (beta errors under CAPM; a uniform AI-only error is a low-risk
+  tilt absorbed by a defensive factor), phi -> 1. 0.021 is consistent with rho = 0.5 if 98% of the
+  common error is also in the consensus (no trading noise); low comovement does not bound rho.
+- Corrections: the first-pass blind-spot list had the wrong reason for uniform errors; "not a
+  monoculture" means no common departure, not low rho; the decline's attribution to |e_H - e_SI|
+  rather than an effective phi is a matter of labels, with decreasing returns as a third candidate.
+- Drafted: sec:id_summary paragraph, optional tab:id_wall row, `ChenSialmXu2026` bib draft.
+
+## 27. Full read of Huang, Shao, Song, Wang & Xue (2026) and selective AI queries (2026-12-19)
+
+- Read the main text, tables and appendix tables (60 pages, arXiv 2612.15547 v1, August 2026 draft).
+  Notes entry (3D) rewritten; tex not changed. Confirmed: dispersion of prompt tone +16-21% over a
+  conversation, within-topic down, between-topic up (robust to fixed topic weights); post-interaction
+  dispersion predicts abnormal volume; AI-answer tone moves users (0.05-0.06) and predicts 2-3 day
+  returns; topic persistence 9.8x; U.S. before/after ChatGPT: more dispersion, less asymmetry.
+  New: the paper does not identify users as retail; the U.S. design has no control group.
+- New `check_topic_coverage.py` (output `topic_coverage.txt`): rational Bayesian users with dispersed
+  priors ask the AI about a share f of D topics (common AI error per topic, response noise). Closed
+  forms for V_H, e_H^2 and MSE match simulation (4 s.e.); the paper's within/between split also
+  matches. MSE and e_H^2 fall monotonically; V_H gains f(1-f)w^2(s2 + sig_a2) and is hump-shaped if
+  s2 > (2 - w) sig_eta2 (peak at f = 0.38, +25%; -44% at f = 1); rho falls then rises.
+- Implications: prop:phase holds e_H, V_H fixed (so the human layer is modelled in beliefs, correcting
+  the notes); eq:loss disagreement + common error = (tau/2) mean MSE, so rising disagreement need not
+  raise the loss; assistance lowers the switching gain eq:switch_gain; alignment and
+  sec3_pricing.tex:207 hold when the model forms the whole forecast (scope, not revision).
+- Drafted: sec:forces scope note, optional sec3_pricing.tex:207 qualifier, optional prop:phase remark,
+  `HuangEtAl2026` bib draft. Lead: Cheng, Lin & Zhao cited as JAE 2025 (our entry says 2024).
+
+## 28. Full read of Cheng, Lin & Zhao and an outage in the Kyle model (2026-12-19)
+
+- Read our PDF in full (June 2024 working paper, SMU series February 2025, 52 pages). Publication
+  confirmed via IDEAS/RePEc: Journal of Accounting and Economics 80(2), 101821 (2025), title "...Early
+  Evidence from ChatGPT Outages"; published abstract adds transient institutional ownership and does not
+  mention spreads. A press release reports a ~30-minute lag (not verified). Notes entry (3F) rewritten;
+  tex not changed.
+- Magnitudes (ours, from Tables 2, 3, 7, 8): volume -10% of mean per 5-minute interval (authors: 5.6% of
+  an SD); non-retail 94% of the drop; price impact -14%, return variance -7%, spread -4% of means.
+- New `check_outage_kyle.py` (output `outage_kyle.txt`): an outage cuts N in prop:kyle_mono. Informed
+  order variance sigma_u^2[1 + (N-1)rho_y], R^2 and Var(P) fall for every N; lambda_K peaks at
+  N* = (2 - rho_y)/rho_y (grid check), so it falls only below N*. Closed forms match simulated
+  equilibrium strategies. The paper's per-trade impact falls by composition too: no test of N vs N*.
+- Corrections: year and status; concentration concern holds for dependence, not instability; the open
+  problem 1 link does not hold. Drafted: app:perturb paragraph, optional sec1_intro.tex:150 clause,
+  `ChengLinZhao2025` bib draft (@article). Huang et al. lead resolved.
+
+## 29. Full read of Brunnermeier (Jackson Hole 2026) (2026-12-19)
+
+- Read the whole text including Annex A (36 pages, "working outline v014a", Jackson Hole symposium,
+  August 2026). A speculative policy essay without a model. Notes entry (3C) rewritten; tex not changed.
+- Checks: his opacity concerns central-bank communication (no tension with disclosing phi; confirmed);
+  he does write that the signal-to-price mapping "cannot be inverted" (the earlier correction went too
+  far); his citation of Dou-Goldstein-Ji (NBER w34054) for "undetectable pump-and-dump schemes" is not
+  supported: our July 2025 DGJ text has no mention of manipulation or pump-and-dump (grep, 0 hits).
+- Algebra: his swarm-validation point equals prop:diversity's pooled error c + psi/K: K validators are
+  worth K/(1 + (K-1)rho) independent ones, at most 1/rho (1.25 at rho = 0.8). Inline simulation matches
+  (e.g. rho = 0.8, K = 100: 1.241 vs 1.247); no script saved, since the identity is one line.
+- For us: our framework assumes common understanding in his sense (scope sentence); his collusion and
+  resilience externalities join our pooling externality behind diversity (open problem 5); his stress
+  scenario needs provider-level dependence data (our inference); his ABM caveat applies to app:perturb.
+- Drafted: open problem 5 clause, optional prop:diversity validator sentence, app:perturb caveat, scope
+  sentence, `Brunnermeier2026` bib draft. Open-items line updated: six entries remain first-pass only.

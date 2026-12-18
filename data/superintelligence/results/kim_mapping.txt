@@ -1,0 +1,60 @@
+Kim et al. (2025): from agreement on errors to the common-error share rho of prop:diversity
+================================================================================================
+Checks
+  rho = 0 gives the random baselines 1/(K-1) and rho -> 1 gives agreement 1; simulated accuracy
+  matches the quadrature formula and does not depend on rho; option-level error correlation = rho;
+  HuggingFace K-mix proxy: 88.6% of questions with 10 options, the rest with 5
+  (baseline 0.127 exactly); agreement rises monotonically in rho.
+
+A. Paper numbers and the first-pass linear excess share q = (A - A0)/(1 - A0)
+  statistic                                                  A      q
+  HELM mean agreement (all pairs)                        0.600  0.400
+  HELM intercept (different companies, mean acc.)        0.602  0.403
+  HELM, both models +1 sd accuracy (Table 5)             0.737  0.606
+  HELM, both models +2 sd accuracy (extrapolated)        0.926  0.889
+  HuggingFace mean agreement                             0.423  0.339
+  HuggingFace intercept (diff. company+arch., mean)      0.398  0.311
+  HuggingFace, both +1 sd accuracy (Table 2)             0.448  0.368
+  HuggingFace, both +2 sd accuracy (extrapolated)        0.543  0.477
+  RESUMES residual correlation, intercept (Table 8): 0.653 = rho directly (upper bound: common
+  human-label noise). The paper reports no mean; Figure 9b's scale runs from 0.5 to 1.
+
+B. Latent-Gaussian model: agreement when both wrong, by rho and accuracy
+  HELM (K = 4)
+     acc rho=0.0 rho=0.2 rho=0.3 rho=0.4 rho=0.5 rho=0.6 rho=0.7 rho=0.8
+    0.55   0.334   0.435   0.486   0.539   0.593   0.649   0.709   0.774
+    0.70   0.335   0.445   0.502   0.559   0.615   0.672   0.732   0.794
+    0.82   0.337   0.463   0.523   0.581   0.638   0.696   0.755   0.814
+    0.91   0.346   0.475   0.540   0.605   0.668   0.727   0.779   0.837
+  HuggingFace (K-mix)
+     acc rho=0.0 rho=0.2 rho=0.3 rho=0.4 rho=0.5 rho=0.6 rho=0.7 rho=0.8
+    0.21   0.123   0.195   0.238   0.286   0.342   0.406   0.480   0.572
+    0.36   0.121   0.197   0.244   0.294   0.353   0.420   0.496   0.589
+    0.53   0.120   0.201   0.251   0.306   0.368   0.438   0.517   0.611
+    0.69   0.117   0.210   0.263   0.323   0.391   0.463   0.545   0.640
+
+C. Implied latent rho (inverting B), against the linear q
+  statistic                                                 q  implied rho at accuracy:
+  HELM accuracies                                              0.55  0.70  0.82  0.91
+  HELM mean agreement (all pairs)                       0.400  0.51  0.47  0.43  0.39
+  HELM intercept (different companies, mean acc.)       0.403  0.52  0.48  0.44  0.39
+  HELM, both models +1 sd accuracy (Table 5)            0.606  0.75  0.71  0.67  0.62
+  HELM, both models +2 sd accuracy (extrapolated)       0.889  0.97  0.96  0.95  0.94
+  HuggingFace accuracies                                       0.21  0.36  0.53  0.69
+  HuggingFace mean agreement                            0.339  0.62  0.60  0.58  0.55
+  HuggingFace intercept (diff. company+arch., mean)     0.311  0.59  0.57  0.55  0.51
+  HuggingFace, both +1 sd accuracy (Table 2)            0.368  0.66  0.64  0.61  0.58
+  HuggingFace, both +2 sd accuracy (extrapolated)       0.477  0.77  0.75  0.73  0.70
+
+Reading
+  - q is not a variance share: agreement on one of several wrong options is convex in rho. It
+    understates the latent share by about 0.25 on HuggingFace (mostly 10 options); on HELM (4
+    options) by up to 0.1 at moderate accuracy, and not at all at about 90% accuracy.
+  - Read consistently as rho, the average cross-provider pair gives about 0.4-0.6: HELM 0.39-0.52
+    (depending on accuracy), HuggingFace 0.51-0.62, RESUMES at most 0.65. HELM pairs one sd above
+    mean accuracy give 0.62-0.75.
+  - rho = 0.5 sits in the middle of the average-pair range and below the range for accurate pairs:
+    a reasonable baseline, conservative for frontier models. The first-pass range 0.35-0.65 was
+    about right, but its low end came from HuggingFace's linear q, which is the most biased.
+  - Both mappings are model-based. Label errors in the benchmark (wrong 'correct' answers) inflate
+    agreement on errors, more so for accurate models; the paper does not address this.

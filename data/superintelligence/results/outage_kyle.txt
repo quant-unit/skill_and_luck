@@ -1,0 +1,36 @@
+A provider outage in the Kyle-monoculture model (prop:kyle_mono)
+========================================================================================
+sigma_s^2 + sigma_c^2 + sigma_eps^2 = sigma_y^2 = 1, sigma_u = 1, a = 0.2.
+
+Checks (simulated equilibrium strategies, 400,000 draws)
+  N =  3, rho_y = 0.5: lambda 0.1155 vs 0.1147; R^2 0.2000 vs 0.1969; informed var 2.000 vs 1.988
+  N = 10, rho_y = 0.8: lambda 0.0687 vs 0.0685; R^2 0.2174 vs 0.2164; informed var 8.200 vs 8.225
+  N = 25, rho_y = 0.3: lambda 0.1087 vs 0.1086; R^2 0.5435 vs 0.5416; informed var 8.200 vs 8.187
+  rho_y = 0.25: grid peak of lambda_K at N = 7.000; (2 - rho_y)/rho_y = 7.000
+  rho_y = 0.5: grid peak of lambda_K at N = 3.000; (2 - rho_y)/rho_y = 3.000
+  rho_y = 0.8: grid peak of lambda_K at N = 1.500; (2 - rho_y)/rho_y = 1.500
+
+A. An outage removes 10% of informed managers: percentage changes
+  rho_y    N    N* | informed order var order-flow SD R^2, Var(P)  lambda_K
+   0.25    2  7.00 |              -4.0%         -1.1%       -8.0%     -3.0%
+   0.25    5  7.00 |              -6.2%         -2.1%       -6.1%     -1.0%
+   0.25   20  7.00 |              -8.7%         -3.8%       -2.8%      2.5%
+   0.25  100  7.00 |              -9.7%         -4.8%       -0.7%      4.6%
+   0.50    2  3.00 |              -6.7%         -2.0%       -6.2%     -1.2%
+   0.50    5  3.00 |              -8.3%         -3.2%       -4.0%      1.2%
+   0.50   20  3.00 |              -9.5%         -4.4%       -1.4%      3.9%
+   0.50  100  3.00 |              -9.9%         -5.0%       -0.3%      5.1%
+   0.80    2  1.50 |              -8.9%         -2.9%       -4.5%      0.6%
+   0.80    5  1.50 |              -9.5%         -3.9%       -2.5%      2.8%
+   0.80   20  1.50 |              -9.9%         -4.8%       -0.8%      4.6%
+   0.80  100  1.50 |             -10.0%         -5.1%       -0.2%      5.2%
+  (Var(P) = R^2 sigma_s^2 moves with R^2. The continuous N is a device for a 10% cut.)
+
+Reading
+  - Lower volume, lower return variance and lower informativeness during an outage are what the model
+    predicts for any N.
+  - Lower price impact is predicted only if N < N* = (2 - rho_y)/rho_y: few informed managers or weakly
+    correlated signals. Since Pi_inf = lambda_K sigma_u^2, above N* fewer competitors means higher informed
+    profits and a higher lambda_K: with many informed managers sharing a model, an outage raises lambda_K.
+  - The paper's price impact is a realized per-trade 5-minute measure, which also falls when the share of
+    uninformed trades rises; it is not lambda_K. The observed fall is therefore no test of N against N*.

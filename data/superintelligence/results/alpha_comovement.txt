@@ -1,0 +1,44 @@
+Fund-alpha comovement and shared errors
+========================================================================================
+200 assets, one-factor covariance with betas 0.4-1.6; positions tau Sigma^-1 (e_i - e_bar).
+corr(alpha_i, alpha_j) = d'Pd/(d'Pd + tr(P Psi)), d = (1 - phi)(c - e_H) = common departure from consensus.
+
+Checks (closed form vs simulated funds and returns, 12 funds, 6,000 months)
+           no factor: closed form 0.375, simulation 0.378
+              market: closed form 0.375, simulation 0.373
+   market + low-risk: closed form 0.375, simulation 0.378
+  P Sigma P = P holds for every benchmark.
+
+A. Blind spots (12 AI funds, phi = 0.01, idiosyncratic error psi = 0.5, common error |c|^2 = 0.5)
+                                        case  no factor   market  mkt + low-risk
+     AI-only common error, generic direction      0.495    0.495           0.496
+    common error fully shared with consensus      0.000    0.000           0.000
+          AI-only error proportional to beta      0.495   -0.000           0.000
+                   AI-only uniform error e*1      0.495    0.472          -0.000
+         uniform error shared with consensus      0.000    0.000           0.000
+
+B. Alpha correlation implied by the common-error share rho and the share s of the common error that
+   the consensus also carries (isotropic errors, no factor, phi = 0.01; c = k + c_AI, e_H = k, |k|^2 = s|c|^2)
+    rho | s = 0.00  s = 0.50  s = 0.90  s = 0.98  s = 1.00 
+   0.20 |     0.197     0.109     0.024     0.005     0.000
+   0.50 |     0.495     0.329     0.089     0.019     0.000
+   0.80 |     0.797     0.662     0.282     0.073     0.000
+  Observed: 0.021 (AI, FH alpha), 0.077 (AI, AQR alpha), 0.124 / 0.110 (non-AI).
+  Matching 0.021 without trading noise or factor absorption needs s = 0.91 at rho = 0.2, 0.98 at rho = 0.5, 0.99 at rho = 0.8;
+  trading noise, different instruments and the factor adjustment all lower the alpha correlation,
+  so a lower s suffices in practice.
+
+C. Adoption: the departure shrinks with (1 - phi) (rho = 0.5, s = 0)
+  phi = 0.01: 0.495  phi = 0.50: 0.200  phi = 0.90: 0.010  phi = 0.99: 0.000
+
+Reading
+  - Alpha comovement measures the AI funds' common departure from the consensus outside the span of
+    the benchmark factors, relative to their idiosyncratic errors. It does not measure rho: a large
+    common error that the consensus shares (for example from shared history, prop:char_floor) is in
+    prices and creates no comovement. So Chen-Sialm-Xu's 0.021 and the rho of 0.5-0.8 from Kim and
+    Goel are not in conflict, quite apart from the different models.
+  - Errors spanned by the benchmark factors are removed: proportional to betas under CAPM; along
+    trend, momentum, carry, value and defensive factors under the AQR model. A uniform error held by
+    AI funds alone is a low-risk tilt that a defensive factor absorbs; one shared with the consensus
+    creates no positions at all.
+  - As phi -> 1 the departure vanishes: alpha comovement cannot see the monoculture it is meant to detect.
