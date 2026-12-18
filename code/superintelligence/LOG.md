@@ -814,3 +814,18 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   scenario needs provider-level dependence data (our inference); his ABM caveat applies to app:perturb.
 - Drafted: open problem 5 clause, optional prop:diversity validator sentence, app:perturb caveat, scope
   sentence, `Brunnermeier2026` bib draft. Open-items line updated: six entries remain first-pass only.
+
+## 30. Final check of the literature notes and placement section (2026-12-19)
+
+- Added a placement section at the top of `new_literature_notes.md`: main text (13 items, mostly
+  drafted), appendices (two new files recommended: partial participation from the Maresca steps,
+  tacit collusion from the DGJ stages; three subsections or paragraphs in existing appendices), and
+  notes only (Korinek, the coverage and outage models, formulas behind verbal sentences, corrections).
+- Checks: all tex labels named exist; tex unchanged since 3abe268; the three section-6 diffs pass
+  `git apply --check`. The reverted generator code of entries 11-13 existed only in the session
+  scratchpad; saved as `code/superintelligence/drafts/check_monograph_rho05.patch` (applies cleanly).
+- Fixes: header points to the placement section and lists the bib drafts actually present (no
+  Ingersoll draft); eight cited papers have no bib entry or draft yet (listed in the placement
+  section); two method lessons added (assistance versus delegation; check secondhand claims).
+- The author approved the placement on 2026-12-19, including the two new appendix files. Recorded
+  in the notes (placement section, Maresca action, section 5); nothing applied to the tex.

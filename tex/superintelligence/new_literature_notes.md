@@ -1,11 +1,82 @@
 # New AI-in-finance working papers: lessons for the monograph
 
-*Notes from 2026-12-18. No tex changes applied. Three changes are drafted in §6 as proposals (LOG entries 11–13, withdrawn in entry 14), plus bib entries for Dou–Goldstein–Ji (LOG entry 17), Maresca (LOG entry 20), Basak–Cuoco (LOG entry 21), Huang–You (LOG entry 23), Goel et al. (LOG entry 24), Korinek (LOG entry 25), Chen–Sialm–Xu (LOG entry 26), Huang et al. (LOG entry 27), Cheng–Lin–Zhao (LOG entry 28) and Brunnermeier (LOG entry 29).*
+*Notes from 2026-12-18 and 2026-12-19. No tex changes applied. **Start with the placement section below**: it says where each result goes. Draft sentences sit in each §3 entry under **Draft text**. §6 holds three diffs (LOG entries 11–13, withdrawn in entry 14) and bib drafts for Kim et al., Dou–Goldstein–Ji (LOG entry 17), Maresca (LOG entry 20), Basak–Cuoco (LOG entry 21), Huang–You (LOG entry 23), Goel et al. (LOG entry 24), Korinek (LOG entry 25), Chen–Sialm–Xu (LOG entry 26), Huang et al. (LOG entry 27), Cheng–Lin–Zhao (LOG entry 28) and Brunnermeier (LOG entry 29).*
 
 - **Sources:** the 17 PDFs in `literature/superintelligence/new/` (full list at the end).
 - **Basis:** entries marked *Full read* rest on the whole paper; the others on abstracts, introductions and targeted passages. All are checked against the current tex.
 - **Tex references:** labels such as `prop:diversity` refer to the current tex files.
 - **Corrections:** where a first pass in chat drew a wrong conclusion, a **Correction** line records the mistake so it isn't repeated.
+
+---
+
+## Placement: where each result goes (final check 2026-12-19)
+
+**Approved by the author on 2026-12-19,** including the two new appendix files. Nothing is applied to the tex yet.
+
+**Verdict on these notes.**
+- **As an audit trail they are complete.** Every paper has an entry checked against the tex, every first-pass mistake is recorded (§4), and 12 scripts in `code/superintelligence/` back the new numbers.
+- **As a to-do list they were hard to use.** The file runs to about 1,600 lines, draft sentences are spread over a dozen entries, and §1 ranks actions without saying where each result belongs.
+
+This section makes that decision. The rest of the file is the evidence behind it.
+
+*Checks 2026-12-19:*
+- every tex label named below exists;
+- the tex has not changed since commit `3abe268`;
+- the three diffs in §6 still apply cleanly (`git apply --check`);
+- the reverted generator code they need is saved as `code/superintelligence/drafts/check_monograph_rho05.patch`, which also applies cleanly.
+
+**Rule.**
+- **Main text** when a result changes a calibration number, the scope of a claim, or a citation the argument needs. Keep it to a sentence or a short paragraph.
+- **Appendix** for our own derivations that a main-text claim rests on and that are too long for the main text. A new line of work gets its own appendix file; spinning it out is decided only at the end.
+- **Notes only** for checks of a paper's claims, readings that change nothing in the tex, and low-relevance papers.
+
+**1. Main text** (all drafted unless marked)
+
+| # | Paper(s) | Result | Where | Draft |
+|---|---|---|---|---|
+| 1 | Kim; Goel | Baseline common-error share ρ = 0.5 instead of 0.2; frontier models near 0.8 as an optional clause | `prop:diversity` calibration paragraph; `check_monograph.py` | §6 diff, then the Kim revision, then the optional Goel addendum |
+| 2 | Kim | "Diverse" column of `tab:kyle_2x2` consistent with ρ = 0.5 | `tab:kyle_2x2` | §6 diff |
+| 3 | own (prompted by Kim) | With a common human error the paradox needs σ_H²[ρ_H + (1 − ρ_H)/N] < σ_AI² < σ_H² | after `prop:phase` | §6 diff |
+| 4 | Da–Nagel–Xiu; Ingersoll | `prop:apt_clock` as an application of Ingersoll's Theorem 1; DNX Theorem 2 as the general bound; "detection is not correction"; unknown-direction rows and an exploitation column | `prop:apt_clock`, `sec:epistemic`, `tab:detection` (new Panel C) | §3A |
+| 5 | Dou–Goldstein–Ji | Monoculture eases tacit collusion; keep rational collusion and learning artefacts apart | `sec:kyle`, `tab:kyle_2x2` | §3C |
+| 6 | Colliard–Foucault–Lovo | Limitation: the market maker is competitive | `sec:kyle` | one sentence, not drafted |
+| 7 | Chen–Sialm–Xu | Alpha comovement sees only a group's common departure from the consensus outside the factor span | `sec:id_summary` (optional `tab:id_wall` row) | §3B |
+| 8 | Huang et al.; Huang & You; Cheng–Lin–Zhao | **Assistance versus delegation.** Alignment holds when the system forms the whole forecast; AI that assists humans can raise disagreement while improving accuracy | `sec:forces` scope note; optional qualifier at `sec3_pricing.tex:207`; optional remark after `prop:phase` | §3D. Recommended: one paragraph citing all three papers (not drafted; each entry has its sentence) |
+| 9 | Huang & You | Partial reliance on prices caps the loss, so `eq:q_dwl` is an upper bound; evidence on endogenous H | after `prop:q_dwl`; open problem 4 | §3D |
+| 10 | Maresca; Basak–Cuoco | Participation and traded versus anticipated displacement as key assumptions; `eq:ai_comp` holds at a fixed rate | `sec:ai_transition`; `rem:eis` case (b) | §3E |
+| 11 | Brunnermeier | Open-problem-5 clause; scope sentence (our agents share one representation); optional validator sentence | `sec:conclusion`; `sec:lit`; after `prop:diversity` | §3C |
+| 12 | Meng–Chen, Lopez-Lira–Tang, Andrews–Farboodi, Chow–Halperin–Mazlish, Koijen–Levy | Citations only | next to McLean–Pontiff (after `prop:sharpe_ceiling`); `sec:phase`; `rem:eis` and `sec:ai_transition`; `sec:lit` | Check each against the full paper first (first-pass entries) |
+| 13 | own | Qualify "destroys the wisdom of crowds" (holds for errors that differ across people) | introduction, conclusion | Your decision (§5) |
+
+Also recommended for `sec:lit`, not drafted: one paragraph grouping the empirical papers (Chen–Sialm–Xu, Lopez-Lira–Tang, Meng–Chen, Cheng–Lin–Zhao, Huang et al.) as evidence on the *start* of the adoption path, with φ near zero.
+
+**2. Appendices**
+
+| Paper(s) | Result | Placement | Why |
+|---|---|---|---|
+| Maresca (steps 1–2) | Partial participation: substitution lemma (τ̄ → s_Pτ̄), comparative statics, endogenous safe rate with an Epstein–Zin closure | **New appendix file** (for example `app_participation.tex`) | Our own derivation with two scripts; the `sec:ai_transition` remark rests on it. Verify Basak–Cuoco first. Step 3 (human wealth) stays open |
+| Dou–Goldstein–Ji (stages 1–2) | Static collusion benchmark and repeated Kyle game with noisy public monitoring: a shared model raises sustainable collusion | **New appendix file** (for example `app_collusion.tex`) | Our own result; the `sec:kyle` sentence rests on it. It is a lower bound (single-round triggers, public monitoring) |
+| Da–Nagel–Xiu | Unknown-direction detection (χ² and maximum-t tests) and the exploitation formula behind Panel C | `app_proofs.tex`, new subsection next to `app:proofs_misc` | Supports the table; too long for the main text |
+| Kim; Goel | How ρ is read from cross-model data: from Kim's linear excess share to a latent ρ, and a latent-Gaussian fit to Goel's union and override counts | `app_proofs.tex`, short subsection, or a footnote | The 0.5 baseline and the 0.8 clause are *our* conversions, not numbers the papers report; the text must say how we got them |
+| Cheng–Lin–Zhao; Brunnermeier; Koijen–Levy | Outages as a real-market removal experiment; the agent-based-model caveat; optionally, R² tracking as a confounded proxy for reaction overlap | existing `app:perturb` | §3F, §3C, §3A |
+
+**3. Notes only**
+- **Korinek:** low relevance. Skip both optional citations; if one is kept, use the insurance sentence after `thm:ai_transition`.
+- **Selective-coverage model** (Huang et al., `check_topic_coverage.py`). The scope note needs only its conclusion. It becomes an appendix only if assistance versus delegation is developed further.
+- **The outage in `prop:kyle_mono`** (`check_outage_kyle.py`): it shows the paper cannot test N against N*; nothing to add to the tex.
+- **Formulas behind verbal sentences.** The alpha-comovement formula (`check_alpha_comovement.py`) and the optimal reliance λ* (`check_q_dwl_learning.py`) back sentences that are verbal. Each needs a footnote or a proof in `app_proofs.tex` only if the tex states the formula.
+- **Goel's theorems and the K^lic reading.** The hard-core sentence is an optional main-text clause (§3B); the rest stays here.
+- **Everything else:** paper details beyond the numbers cited, and the §4 table of first-pass corrections.
+
+**Order of application, when you decide to apply.**
+1. The `sec4_portfolio.tex` diff in §6, then the Kim revision and the optional Goel addendum, together with `drafts/check_monograph_rho05.patch` and the `KimEtAl2025` bib entry.
+2. The `sec5_reflexivity.tex` diff (`tab:kyle_2x2`).
+3. Each remaining bib entry together with the text that cites it. Eight cited papers have no bib entry and no draft yet: Ingersoll (1984), Da–Nagel–Xiu, Meng–Chen, Lopez-Lira–Tang, Koijen–Levy (the bib's only Koijen entry is `KoijenYogo2019`), Andrews–Farboodi, Chow–Halperin–Mazlish and Colliard–Foucault–Lovo.
+4. Before citing:
+   - verify Basak–Cuoco (no PDF);
+   - check the six first-pass papers;
+   - check `HuangYou2026`'s year;
+   - check for a final version of Brunnermeier.
 
 ---
 
@@ -27,7 +98,7 @@
 6. **Huang et al. (disagreement):** *(Full read 2026-12-19; see §3D.)* Add a scope note to `sec:forces` (drafted): alignment holds when the system forms the whole forecast; with human-directed queries, disagreement is hump-shaped in coverage while accuracy improves. This is not a revision of `sec:forces`.
 7. **Chen–Sialm–Xu:** *(Full read 2026-12-19; see §3B.)* Add a paragraph to `sec:id_summary` (drafted): fund alphas comove only through a group's common departure from the consensus outside the factor span, so low comovement does not bound ρ and cannot detect φ → 1.
 8. **Brunnermeier:** *(Full read 2026-12-19; see §3C.)* His menu extends open problem 5 (drafted): his collusion and resilience externalities join our pooling externality in pointing to diversity. Our framework assumes common understanding, so his scenario is outside it (one scope sentence).
-9. **ChatGPT outages (Cheng–Lin–Zhao)** *(Full read 2026-12-19; see §3F.)* A real-market, provider-level removal experiment for `app:perturb` (drafted): it measures reliance on one provider, not φ. Published in JAE 2025.
+9. **ChatGPT outages (Cheng–Lin–Zhao):** *(Full read 2026-12-19; see §3F.)* A real-market, provider-level removal experiment for `app:perturb` (drafted): it measures reliance on one provider, not φ. Published in JAE 2025.
 10. **Korinek:** *(Full read 2026-12-19; see §3E.)* Low relevance. Two optional one-line citations (`rem:eis`; after `thm:ai_transition` for the insurance value of AI-lab equity). No numerical example or script: the tex has its own, and his sensitivity holds only at fixed rates.
 11. **Citations to add** in `sec:lit` and the relevant sections:
     - Lopez-Lira–Tang
@@ -47,6 +118,8 @@
 - **Limited learners versus superintelligence.** Exploration failures and noisy feedback in Q-learning are features of today's learners. Separate them from mechanisms that survive superintelligence, such as rational tacit collusion.
 - **Low-φ evidence.** Most of the empirical papers observe φ ≈ 0. They describe the starting point of the adoption path. They cannot test claims about φ → 1.
 - **Do the algebra first.** Use the paper's own numbers, or derive the result, before claiming that an extension "strengthens" or "accelerates" one of our results.
+- **Assistance versus delegation.** Evidence on AI tools that humans consult (chat assistants, AI-assisted funds) speaks to the legacy segment, e_H and V_H in `prop:phase`, not to φ. Huang et al., Huang & You and Cheng–Lin–Zhao are all of this kind.
+- **Check secondhand claims and status.** Brunnermeier cites Dou–Goldstein–Ji for something they do not discuss. Huang et al. cite Cheng–Lin–Zhao as published, which was right while our entry said working paper. Read the cited paper, and look up publication status, before repeating a claim.
 
 ---
 
@@ -894,7 +967,7 @@ Relevant tex: `rem:eis`, `thm:endo_gordon`, `thm:ai_transition`, `sec:private`.
     - **Step 2, Maresca's channel:** endogenous r via non-participants' bond demand lowers r, and therefore a₀. That needs a bond market and human wealth, which is a much larger extension.
   - **Complementarity.** `eq:ai_comp` = 2Δ/(2a₀ + Δ)², with a₀ = r + v(1+ρ)/(2τ̄) − g − e. Endogenous r moves a₀ down. Limited participation (lower effective τ̄) moves the premium term, and Δ, up. Higher growth moves a₀ down. So the sign is ambiguous, as noted before.
   - **Link to part (iv) of `thm:ai_transition`.** His Zipf concentration is ownership drift by *participation*, while ours is drift by *payout and bias*. These are two different routes to concentrated ownership of AI capital.
-- **Action.** Discuss participation, and the traded versus anticipated nature of displacement, as the key assumptions of `thm:ai_transition`. The partial-participation extension is a candidate appendix; start with step 1.
+- **Action.** Discuss participation, and the traded versus anticipated nature of displacement, as the key assumptions of `thm:ai_transition`. The partial-participation extension becomes a new appendix (approved 2026-12-19; see the placement section).
 - **Partial participation, step 1 (fixed r): derived 2026-12-18** (LOG entry 20; not in the tex).
   - **Script and output:** `code/superintelligence/check_partial_participation.py` writes `data/superintelligence/results/partial_participation.txt`.
   - **Setting.** As `thm:ai_transition`, except that only a share φ of workers' wealth can hold stocks. Non-participants hold cash (Maresca's savers). Owners participate fully. The cash rate r stays fixed.
@@ -1164,7 +1237,7 @@ Relevant tex: open problem 1, `app:perturb`.
 - [x] Derive and script the unknown-direction rows for `tab:detection`, dense and sparse (LOG entry 15; draft Panel C in §3A, not applied).
 - [x] Compute an S_OPT (exploitation) column from DNX Corollary 2 (LOG entry 16).
 - [x] Dou–Goldstein–Ji stage 1: static collusion benchmark (LOG entry 16).
-- [x] Dou–Goldstein–Ji stage 2: repeated Kyle game with noisy public monitoring (LOG entry 17). Candidate appendix; open extensions: private monitoring, review strategies, Dou et al.'s market structure.
+- [x] Dou–Goldstein–Ji stage 2: repeated Kyle game with noisy public monitoring (LOG entry 17). Approved 2026-12-19 as a new appendix (placement section). Open extensions: private monitoring, review strategies, Dou et al.'s market structure.
 - [x] Literature check for the collusion benchmark (Holden–Subrahmanyam 1992, Foster–Viswanathan 1996): done.
 - [x] Rerun the `prop:diversity` calibration with a sensitivity range in ρ, using a script (`check_diversity_calibration.py`, LOG entry 10).
 - [x] Choose the baseline ρ for `prop:diversity`: ρ = 0.5.
@@ -1174,7 +1247,9 @@ Relevant tex: open problem 1, `app:perturb`.
 - [ ] Decide whether the intro and conclusion should qualify "destroys the wisdom of crowds" (holds for the errors that differ across people).
 - [x] Partial participation, step 1 (fixed r): substitution lemma and comparative statics, scripted (LOG entry 20).
 - [x] Partial participation, step 2 (endogenous safe rate, Epstein–Zin closure): scripted (LOG entry 21).
-- [ ] Decide whether the partial-participation version of `thm:ai_transition` (steps 1–2, bridging to Maresca) becomes an appendix. Step 3 (human-wealth level channel) is optional.
+- [x] Decide whether the partial-participation version of `thm:ai_transition` (steps 1–2, bridging to Maresca) becomes an appendix: yes, a new appendix file (approved 2026-12-19). Step 3 (human-wealth level channel) is optional.
+- [ ] Draft the two new appendices (partial participation; tacit collusion with a shared model) and the three additions to existing appendices listed in the placement section.
+- [ ] Apply the main-text items in the order of application given in the placement section.
 - [ ] Verify Basak–Cuoco (1998) against the paper: the bib metadata and the log-utility formulas r = δ + μ_c − σ_c²/λ and premium σ_c²/λ, which step 2 uses as a check (no PDF yet).
 - [ ] Decide whether `thm:ai_transition` gets the caveat that `eq:ai_comp` holds at fixed r (or ψ > 1), and whether case (b) of `rem:eis` should drop "a pegged rate as ψ → ∞" (step 2).
 - [x] Full read of Dou–Goldstein–Ji (main text; Online Appendix not in our PDF). Three corrections recorded in §3C and §4.
@@ -1196,7 +1271,7 @@ Relevant tex: open problem 1, `app:perturb`.
 These edits were made to the tex by mistake and then reverted. They are kept here as proposals only.
 
 - Each block is a unified diff against commit `3abe268`. To apply one later, save the block to a file and run `git apply` on it.
-- The matching generator code (ρ = 0.5 block, Kyle rows, common-human-error check) was reverted too. It must be restored together with the tex.
+- The matching generator code (ρ = 0.5 block, Kyle rows, common-human-error check) was reverted too. It must be restored together with the tex. It is saved as `code/superintelligence/drafts/check_monograph_rho05.patch` (copied from the session scratchpad on 2026-12-19; it changes `check_monograph.py` and `monograph.txt` and applies cleanly to the current tree).
 
 ### `sec4_portfolio.tex`
 
