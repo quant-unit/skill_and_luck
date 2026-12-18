@@ -40,7 +40,8 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
 | superintelligence | `code/superintelligence/check_stock_pricing.py` | Appendix A: propositions, Tables A.1 and A.2, all numbers | no |
 | superintelligence | `code/superintelligence/check_market_future.py` | Appendix B: propositions, Tables B.1–B.3, all numbers | no |
-| superintelligence | `code/superintelligence/check_feedback.py` | Appendix C: Propositions C.1–C.5, Tables C.1 and C.2, all numbers | no |
+| superintelligence | `code/superintelligence/check_feedback.py` | Appendix C (baseline): Propositions C.1–C.5, Tables C.1 and C.2 | no |
+| superintelligence | `code/superintelligence/check_monograph.py` | Rewritten monograph: `monograph.txt` and `fig_*.dat` tables | no |
 
 `skill_and_luck` is a literature review and has no code or data yet.
 

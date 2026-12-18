@@ -1,0 +1,124 @@
+Thm 2.1  Unified clearing (Sigma_hat + eta_i): 500 random markets passed (max clearing err 2.22e-14, max loss err 1.07e-14).
+Prop 3.3 Characteristic learning floor (n=20, p=5, T=40): exact=0.122215, eig=0.122215, MC=0.122447; diffuse p/T=0.1250, n/T=0.5000.
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post= 5 yr): E||e_bar||^2=0.08163 (kappa_rms=0.286, diffuse p/T=1.000).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=10 yr): E||e_bar||^2=0.07547 (kappa_rms=0.275, diffuse p/T=0.500).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=20 yr): E||e_bar||^2=0.06557 (kappa_rms=0.256, diffuse p/T=0.250).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=50 yr): E||e_bar||^2=0.04706 (kappa_rms=0.217, diffuse p/T=0.100).
+Sec 3.3  Scalar variance test E[z]=2: alpha=7/9 (vol 13.23% vs 15%) -> asymp=126.7, sim=135 obs; alpha=5/9 (vol 11.18% vs 15%) -> asymp=23.2, sim=27 obs.
+         Nagao check (n=10, N=5000): mean=54.98 (df=55.0), var=110.99 (2*df=110.0).
+         Nagao unknown-dir rank-1 (alpha=7/9, n= 10): exact N = 435 obs (leading-only 514).
+         Nagao unknown-dir rank-1 (alpha=7/9, n=100): exact N = 4216 obs (leading-only 4924).
+         Nagao unknown-dir rank-1 (alpha=7/9, n=500): exact N = 21016 obs (leading-only 24524).
+         Nagao unknown-dir rank-1 (alpha=5/9, n= 10): exact N = 37 obs (leading-only 66).
+         Nagao unknown-dir rank-1 (alpha=5/9, n=100): exact N = 374 obs (leading-only 628).
+         Nagao unknown-dir rank-1 (alpha=5/9, n=500): exact N = 1874 obs (leading-only 3128).
+         Nagao alt verify (n=10, c=9/5, N=200): MC E[z]=7.055, exact=7.002.
+         Nagao off-diag corr error (r=0.2, n= 10): exact N = 524 obs.
+         Nagao off-diag corr error (r=0.2, n=100): exact N = 5024 obs.
+         Nagao off-diag corr error (r=0.2, n=500): exact N = 25024 obs.
+         Nagao off-diag corr error (r=0.4, n= 10): exact N = 131 obs.
+         Nagao off-diag corr error (r=0.4, n=100): exact N = 1256 obs.
+         Nagao off-diag corr error (r=0.4, n=500): exact N = 6256 obs.
+         Nagao off-diag corr error (r=0.5, n= 10): exact N = 83 obs.
+         Nagao off-diag corr error (r=0.5, n=100): exact N = 803 obs.
+         Nagao off-diag corr error (r=0.5, n=500): exact N = 4003 obs.
+         Known-pair corr test (r=0.4): N ~ 29 obs (at r=0.2: 104 obs).
+Sec 3.4  Foresight data written: H=0 prem=3.00%, Pi=25.0; H=5 prem=2.16%, Pi=31.6; H=10 prem=1.71%, Pi=36.7; H=inf Pi=97.2.
+Thm 3.5  Endogenous-weight Gordon (v=0.0325, rho=0.3846, tau=0.5, r=2.00%, Delta=0.0400):
+         Base e=0: c1=5.8333%, c2=7.1667%, g1=1.8333%, g2=5.1667%, Pi1=25, Pi2=50, m2=66.67%.
+         Blow-up threshold: fixed-c e_max=2.0000%, endo e_max=3.0000% (m2_crit=91.67%).
+         d log(P2/P1)/de at e=0: fixed-c=25.00, endo=15.0000 (FD=15.0000, damping=0.6000); 4-stock Jacobian max err=9.78e-10.
+         e=0.0 pp: fixed P2/P1= 2.000, endo P2/P1= 2.000, P1=  25.00, P2=  50.00, m2=66.67%, c1= 5.83%, c2= 7.17%, spread= 1.33%.
+         e=0.5 pp: fixed P2/P1= 2.333, endo P2/P1= 2.176, P1=  29.19, P2=  63.53, m2=68.52%, c1= 5.76%, c2= 7.24%, spread= 1.48%.
+         e=1.0 pp: fixed P2/P1= 3.000, endo P2/P1= 2.429, P1=  35.29, P2=  85.71, m2=70.83%, c1= 5.67%, c2= 7.33%, spread= 1.67%.
+         e=1.5 pp: fixed P2/P1= 5.000, endo P2/P1= 2.818, P1=  45.16, P2= 127.27, m2=73.81%, c1= 5.55%, c2= 7.45%, spread= 1.90%.
+         e=2.0 pp: fixed P2/P1=   inf, endo P2/P1= 3.500, P1=  64.29, P2= 225.00, m2=77.78%, c1= 5.39%, c2= 7.61%, spread= 2.22%.
+         e=2.5 pp: fixed P2/P1=   inf, endo P2/P1= 5.000, P1= 120.00, P2= 600.00, m2=83.33%, c1= 5.17%, c2= 7.83%, spread= 2.67%.
+         e=2.9 pp: fixed P2/P1=   inf, endo P2/P1= 8.692, P1= 557.52, P2=4846.15, m2=89.68%, c1= 4.91%, c2= 8.09%, spread= 3.17%.
+Prop 4.1 Phase transition (S_M=0.3, kappa_H=2.0, ||b||=6%, tau=0.5):
+         phi=0.00: S*=2.022, alpha_vol=100.00%, hedge_share=  0.36%.
+         phi=0.50: S*=1.044, alpha_vol= 50.00%, hedge_share=  1.42%.
+         phi=0.90: S*=0.361, alpha_vol= 10.00%, hedge_share= 26.47%.
+         phi=0.95: S*=0.316, alpha_vol=  5.00%, hedge_share= 59.02%.
+         phi=0.99: S*=0.301, alpha_vol=  1.00%, hedge_share= 97.30%.
+         phi=1.00: S*=0.300, alpha_vol=  0.00%, hedge_share=100.00%.
+         KR paradox (sig_H^2=0.09, sig_AI^2=0.01, tau=0.5): private gain=200.0 bp; indiv loss 225.0 -> 25.0 bp; consensus loss 0.0 -> 25.0 bp.
+Sec 4.2  Four-regime table (tau=0.5, ||d||=6.0%, stock vol=18.03%, corr=0.3846):
+         Base prem=4.50%, S_M=0.30, g(m)-gbar=18.0 bp.
+         L_A=72.0 bp (dis 36.0 + hdg 36.0), L_agree=36.0 bp, L_B=0 bp, L_Cmu=L_Csig=11.11 bp (true prem 3.50%).
+         C_Sigma: alpha=7/9, mkt vol 13.23%, stock vol 15.90%, informed cash shift=2/9=22.2%, break-even z*=2.55 pp.
+         Matching value V_match (Regime B/C) = 72.0 bp; GOP in B = 2m, in C = (14/9)m.
+Sec 4.3  Hidden tolerance (tau=0.25, 0.75): harm=0.375, mean=0.500.
+         No hedges: prem 6.00% -> 4.50%.
+         h1=m, h2=0: eff h=0.75 -> 0.50; prem 1.50% -> 2.25%.
+Prop 4.4 Kim-Omberg intertemporal hedge (X_bar=0.3, k_X=0.2, sig_X=0.1, rho_X=-0.8, sig_M=0.15):
+         gamma=1 (tau=1.00), T= 1 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
+         gamma=1 (tau=1.00), T=10 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
+         gamma=1 (tau=1.00), T=30 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
+         gamma=2 (tau=0.50), T= 1 yr: myopic= 100.0%, hedge=  +3.8%, total= 103.8% (hedge/myopic= +3.8%).
+         gamma=2 (tau=0.50), T=10 yr: myopic= 100.0%, hedge= +21.2%, total= 121.2% (hedge/myopic=+21.2%).
+         gamma=2 (tau=0.50), T=30 yr: myopic= 100.0%, hedge= +26.2%, total= 126.2% (hedge/myopic=+26.2%).
+         gamma=4 (tau=0.25), T= 1 yr: myopic=  50.0%, hedge=  +2.9%, total=  52.9% (hedge/myopic= +5.7%).
+         gamma=4 (tau=0.25), T=10 yr: myopic=  50.0%, hedge= +17.9%, total=  67.9% (hedge/myopic=+35.8%).
+         gamma=4 (tau=0.25), T=30 yr: myopic=  50.0%, hedge= +23.3%, total=  73.3% (hedge/myopic=+46.6%).
+Prop 4.5 Model diversity (psi_Sigma=0.007222, c_Sigma=0.001806, tau_bar=0.5):
+         K= 1: pooling gain (tau=0.5)= 0.00 bp/yr, consensus MSE reduction=  0.0%.
+         K= 2: pooling gain (tau=0.5)= 9.03 bp/yr, consensus MSE reduction= 40.0%.
+         K= 5: pooling gain (tau=0.5)=14.44 bp/yr, consensus MSE reduction= 64.0%.
+         K=10: pooling gain (tau=0.5)=16.25 bp/yr, consensus MSE reduction= 72.0%.
+         At c_M=0.5 bp/yr, alpha_real=1.5: K_single=1, K_priv(s=10%)=1.90 (int 2), K_lic=6.01 (int 6), K_soc=12.02 (int 12).
+         At c_M=1.0 bp/yr, alpha_real=1.5: K_lic=4.25, K_soc=8.50.
+Thm 5.4  Closed-loop risk model (sig_0=15.00%, tau=0.5, rho=0.96, rho_v=0.85, lam=0.08, D_v=5.2174, theta_1=0.8348):
+         At fixed (v_0,0): phi_fold=0.9276; at phi=1.0: eps_fold=-31.83% (-2.12 sigma), u_fold=-59.90%.
+         lower phi=0.4000: vol*= 15.1214%, m_c=-0.000125670, min_gp=0.838846, skew=-0.2637, ex_kurt=+0.1262.
+         lower phi=0.6000: vol*= 15.3330%, m_c=-0.000147949, min_gp=0.707211, skew=-0.4369, ex_kurt=+0.3846.
+         lower phi=0.8000: vol*= 15.8496%, m_c=-0.000147214, min_gp=0.443172, skew=-0.7384, ex_kurt=+1.3096.
+         lower phi=0.8500: vol*= 16.1627%, m_c=-0.000153816, min_gp=0.307576, skew=-0.9239, ex_kurt=+2.2759.
+         lower phi=0.8800: vol*= 16.5779%, m_c=-0.000189567, min_gp=0.180923, skew=-1.2240, ex_kurt=+4.5331.
+         lower phi=0.8900: vol*= 16.9298%, m_c=-0.000245191, min_gp=0.117480, skew=-1.5343, ex_kurt=+7.5107.
+         lower phi=0.8950: vol*= 17.4062%, m_c=-0.000346813, min_gp=0.066643, skew=-2.0009, ex_kurt=+12.6318.
+         lower phi=0.8960: vol*= 17.7373%, m_c=-0.000429470, min_gp=0.043375, skew=-2.3344, ex_kurt=+16.5422.
+         upper phi=0.8960: vol*= 18.0676%, m_c=-0.000518988, min_gp=0.025562, skew=-2.6636, ex_kurt=+20.5108.
+         upper phi=0.8950: vol*= 18.5391%, m_c=-0.000656327, min_gp=0.005896, skew=-3.1174, ex_kurt=+26.0710.
+         Upper edge (min g'=0): phi=0.894453, vol*=18.7078%, m_c=-0.000707772, skew=-3.2738, ex_kurt=+27.9969.
+         Moment fold (turn):    phi=0.896095, vol*=17.8958%, min_gp=0.034297, m_c=-0.000471646, skew=-2.4932, ex_kurt=+18.4466.
+         phi=0.895 lower: shock-space verified; Picard dE[u^2]/dv* = 0.6309.
+         phi=0.895 upper: shock-space verified; Picard dE[u^2]/dv* = 1.5270.
+         Robustness (lam=0.12, rho_v=0.85): two-branch window [0.79536, 0.80999] (width 1.46 pp).
+         Robustness (lam=0.08, rho_v=0.90): two-branch window [0.79211, 0.80254] (width 1.04 pp).
+         B(phi) non-monotone check (lam=0.99): [0.0, 1.332, 0.669, 1.129].
+         Quadratic (lam->0) Taylor coeff at theta=0.001: Skew/(theta sig0)=-6.0000 (exact -6).
+         At phi=0.95, v*=v_0: upper turning point u=-76.17%, eps=-35.93% (-2.40 sigma).
+Prop 5.1 Two-tier echo (G=0.90):
+         Blind             : vol_ratio=2.294, ac1=0.900, long_run=10.00.
+         N=100 mgr-aware   : vol_ratio=2.220, ac1=0.893, long_run=9.26.
+         N=10 mgr-aware    : vol_ratio=1.832, ac1=0.837, long_run=5.74.
+         M=4 model-aware   : vol_ratio=1.577, ac1=0.765, long_run=3.77.
+         M=2 model-aware   : vol_ratio=1.420, ac1=0.673, long_run=2.64.
+         M=1 fully aware   : vol_ratio=1.345, ac1=0.497, long_run=1.90.
+Prop 5.4 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.
+         Concentrated diverse   (N=2,   sc=0,   se=1.0): R^2=40.00%, indiv_R^2=50.00%, lambda=0.4000.
+         Competitive diverse    (N=100, sc=0,   se=1.0): R^2=97.09%, indiv_R^2=50.00%, lambda=0.1373.
+         Concentrated monocult. (N=2,   sc=0.5, se=0.1): R^2=53.05%, indiv_R^2=79.37%, lambda=0.4211.
+         Competitive monocult.  (N=100, sc=0.5, se=0.1): R^2=79.20%, indiv_R^2=79.37%, lambda=0.0889.
+         Limit comp. monocult.  (N=inf, sc=0.5, se=0.1): R^2=80.00%, indiv_R^2=79.37%, lambda=0.0028.
+Thm 6.1  Unified AI-transition (r=2.00%, g=2.50%, tau=0.5, base Pi=25, c=6.50%, v=0.0325):
+         h_eff=0.00: [e=0] Pi_A=25.00, Pi_T=25.00, m_A=50.00%, c_A=6.50%, c_T=6.50%, alpha_A= +0.0 bp, w_W= 50.0%, w_K= 50.0%, gop_A=100.0% | [e=1pp] Pi_A=33.33, Pi_A/Pi_T=1.000, m_A=50.00% | vol_cut(H=5): AI=17.8%, T=17.8%.
+         h_eff=0.15: [e=0] Pi_A=27.78, Pi_T=22.73, m_A=55.00%, c_A=6.10%, c_T=6.90%, alpha_A=-53.8 bp, w_W= 70.0%, w_K= 40.0%, gop_A= 80.0% | [e=1pp] Pi_A=37.88, Pi_A/Pi_T=1.273, m_A=56.00% | vol_cut(H=5): AI=16.2%, T=19.4%.
+         h_eff=0.30: [e=0] Pi_A=31.25, Pi_T=20.83, m_A=60.00%, c_A=5.70%, c_T=7.30%, alpha_A=-94.3 bp, w_W= 90.0%, w_K= 30.0%, gop_A= 60.0% | [e=1pp] Pi_A=43.86, Pi_A/Pi_T=1.632, m_A=62.00% | vol_cut(H=5): AI=14.6%, T=20.9%.
+         h_eff=0.40: [e=0] Pi_A=34.09, Pi_T=19.74, m_A=63.33%, c_A=5.43%, c_T=7.57%, alpha_A=-113.7 bp, w_W=103.3%, w_K= 23.3%, gop_A= 46.7% | [e=1pp] Pi_A=49.02, Pi_A/Pi_T=1.941, m_A=66.00% | vol_cut(H=5): AI=13.5%, T=21.9%.
+Prop 6.2 q-theory real-investment DWL (q=1.0, phi_q=10.0, e=1.00%):
+         Pi=  10: overval=  11.1%, DWL=  0.06% of capital (    6.2 bp).
+         Pi=  25: overval=  33.3%, DWL=  0.56% of capital (   55.6 bp).
+         Pi=  50: overval= 100.0%, DWL=  5.00% of capital (  500.0 bp).
+         Pi=  80: overval= 400.0%, DWL= 80.00% of capital ( 8000.0 bp).
+Sec 6.3  Break-even error for delta=4% at 15% vol: 4.24 pp (T_z=50 yr).
+Sec 3.2  Sharpe ceiling (S_M=0.30, tau=0.50): S*=2.2 needs ||u||_Sigma=109%.
+Sec 3.2  Sharpe ceiling (S_M=0.30, tau=0.50): S*=5.0 needs ||u||_Sigma=250%.
+Sec 3.2  Sharpe ceiling (S_M=0.30, tau=0.50): S*=7.4 needs ||u||_Sigma=370%.
+Sec 3.3  Nagao off-diag MC (n=10, r=0.4, N=130): E[z]=1.993 (exact=1.998).
+Sec 4.6  Wage contract (6% orthog vol, tau=0.5): gain=36.0 bp/yr each; TE=6.00% -> 8.49%.
+App A    Short-sale constraint (tau=0.5): TE=8.00% -> 7.07%, gain=46.0 bp/yr (at tau=1: 23.0 bp/yr).
+Sec 6.1  AI-transition h_eff=0.15 (e=0, tau=0.5): S_M=0.2967, S*=0.3027, diff=0.0060.
+Thm 6.1  CAPM alpha reversal (r=6%, g=2%, e=8%, h_eff=0.15): alpha_A=+18.77 bp.
+Thm 3.7  n=5 equicorrelated knife-edge (p=2,q=2): delta*sqrt(T)=0.190783, exact s*=0.190754.

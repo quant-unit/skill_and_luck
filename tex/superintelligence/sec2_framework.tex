@@ -1,0 +1,478 @@
+% ==============================================================================
+% SECTION 2: FRAMEWORK AND DEFINITIONS
+% ==============================================================================
+\section{Framework and Definitions}\label{sec:framework}
+
+Before solving for prices or portfolios, we must specify who holds decision
+rights, what distinguishes a superintelligent system from a standard textbook
+optimizer, and which object deserves the name ``superintelligent portfolio.''
+
+\subsection{The four-layer market architecture}\label{sec:layers}
+
+Conventional institutional finance separates three authorities: the
+\emph{principal} who owns the capital and sets the goal, the \emph{adviser} who
+maps outside assets and obligations into an investment policy, and the
+\emph{asset manager} who trades under that policy. Large sovereign funds codify
+this split explicitly: for Norway's Government Pension Fund Global, the
+Ministry of Finance sets the strategic benchmark while Norges Bank invests
+independently within the mandate and advises on revisions
+\citep[Sections~1-3 to~1-5]{NorwayMandate2026}. Even when a single household
+delegates advice and execution to one software platform, elicitation of trade-offs
+\citep[pp.~442--443]{GoldsteinJohnsonSharpe2008} leaves authority to revise the
+goal with the principal.
+
+In a world of foundation-model investing, three layers are no longer enough.
+Many legally separate asset managers and advisers can license, fine-tune, or
+query the \emph{same} underlying intelligence engine. A superintelligent market
+therefore consists of \emph{four} distinct layers, illustrated in
+\Cref{fig:architecture}, each carrying its own economic variable and its own
+failure mode:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Principal (investor or asset owner), indexed by \(i\).} Holds
+    wealth share \(s_i>0\) (\(\sum_i s_i=1\)), risk tolerance \(\tau_i>0\) (with
+    risk aversion \(\gamma_i=1/\tau_i\)), outside liability or negative
+    human-capital exposure \(h_i\), payout or consumption rate \(c_i\ge 0\), and
+    the \emph{sovereign authority} to choose, disclose, and revise the objective
+    \(U_i\). Here we distinguish underlying \emph{preferences} (over risk, time
+    horizon, and consumption shortfalls---or, for institutions, the stakeholder
+    mandates and obligations behind them) from the formal \emph{objective}
+    \(U_i\) that encodes them: because those primitives and outside
+    circumstances differ across humans and institutions, completely different
+    objectives are equally rational under identical forecasts. An autonomous,
+    non-distributing fund (\(c_i=0\)) appears as a special case carrying a fixed
+    objective without living preferences of its own, whose governance---who can
+    alter its mandate once its creators are gone---becomes decisive in
+    \Cref{sec:selection}.
+  \item \textbf{Adviser (mandate translator and contract designer).} Elicits a
+    client's category \(C(i)\) covering liabilities \(h_i\) and possibly risk
+    tolerance \(\tau_i\), combines forecasts across \(K\) distinct models into a
+    single client policy (\Cref{sec:diversity}), designs or selects new
+    contingent claims to span orthogonal risks (\Cref{sec:completion}), and
+    assigns the target mandate. Notice that advice can fail even under perfect
+    execution: an asset manager can replicate an unsuitable mandate with zero
+    tracking error while leaving the client bearing the wrong risk.
+  \item \textbf{Asset manager (delegated executor), indexed by \(j\in\{1,\dots,N\}\).}
+    Aggregates wealth share \(p_j>0\) (\(\sum_j p_j=1\)) across principals,
+    implements the mandate under its forecasting and risk system, and executes
+    orders. Manager-layer concentration (small \(N\), large \(p_j\)) governs
+    trading scale, implementation costs, and strategic price impact
+    (\Cref{sec:kyle}).
+  \item \textbf{Superintelligent system (shared intelligence layer), indexed by
+    \(k\in\{1,\dots,M\}\).} Supplies the shared statistical model: prior
+    beliefs, feature representations, drift-error law, covariance estimator
+    \(\Shat_k\), foresight horizon \(H_k\), and return-reaction rule \(\psi_k\).
+    System \(k\) serves aggregate wealth share \(\phi_k\), with
+    \(\phi=\sum_{k}\phi_k\) denoting total adoption of a shared architecture or
+    model class. Crucially, \(N\) can be huge (atomistic managers,
+    \(p_j=1/N\to 0\)) while \(M=1\) and \(\phi=1\) (complete model-layer
+    monoculture).
+\end{enumerate}
+
+\noindent Two external actors define the boundary of this four-layer public
+market and enter in \Cref{sec:market}: \emph{issuers and operating firms}, which
+make real capital-investment decisions from market prices and (in private
+capital) submit to control changes that alter cash-flow distributions; and the
+\emph{state}, which supplies fiscal transfers when early revelation destroys
+private risk-sharing markets.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.65cm,
+  layer/.style={draw=labInk, line width=0.55pt, rounded corners=2pt,
+    fill=labPaperTwo, minimum width=12.8cm, minimum height=0.92cm,
+    align=left, font=\small},
+  sysbox/.style={draw=labIndigo, line width=0.9pt, rounded corners=2pt,
+    fill=labIndigoDim, minimum width=12.8cm, minimum height=0.95cm,
+    align=left, font=\small},
+  mini/.style={draw=labInk!65, fill=white, rounded corners=1.5pt,
+    font=\scriptsize, inner sep=2.5pt, minimum width=1.18cm, align=center},
+  minisys/.style={draw=labIndigo, fill=labIndigo, text=white, rounded corners=1.5pt,
+    font=\scriptsize\bfseries, inner sep=3pt, minimum width=2.9cm, align=center},
+  arr/.style={-{Stealth[length=4.5pt]}, labInk!75, line width=0.6pt},
+  iarr/.style={-{Stealth[length=4.5pt]}, labIndigo, line width=0.8pt},
+]
+  % Layer 1: Principals
+  \node[layer] (L1) {};
+  \node[anchor=west, font=\small\bfseries, text=labInk] at ([xshift=0.3cm,yshift=0.14cm]L1.west)
+    {1. Principals (Asset Owners)};
+  \node[anchor=west, font=\scriptsize, text=labMuted] at ([xshift=0.3cm,yshift=-0.22cm]L1.west)
+    {Objectives $U_i$, $\tau_i$, hedges $h_i$, payouts $c_i$, authority};
+  \node[mini] (p1) at ([xshift=-4.0cm]L1.east) {Household $1$};
+  \node[mini] (p2) at ([xshift=-2.5cm]L1.east) {Pension $2$};
+  \node[mini] (p3) at ([xshift=-1.0cm]L1.east) {Endow.\ $I$};
+
+  % Layer 2: Advisers
+  \node[layer, below=0.30cm of L1] (L2) {};
+  \node[anchor=west, font=\small\bfseries, text=labInk] at ([xshift=0.3cm,yshift=0.14cm]L2.west)
+    {2. Advisers (Translators)};
+  \node[anchor=west, font=\scriptsize, text=labMuted] at ([xshift=0.3cm,yshift=-0.22cm]L2.west)
+    {Elicitation $C(i)$, model pooling $K$, new contracts};
+  \node[mini, minimum width=1.9cm] (a1) at ([xshift=-3.6cm]L2.east) {Policy $q_i$, $\hh_i$};
+  \node[mini, minimum width=1.9cm] (a2) at ([xshift=-1.3cm]L2.east) {Pool / Contracts};
+
+  % Layer 3: Asset Managers
+  \node[layer, below=0.30cm of L2] (L3) {};
+  \node[anchor=west, font=\small\bfseries, text=labInk] at ([xshift=0.3cm,yshift=0.14cm]L3.west)
+    {3. Asset Managers ($j=1,\dots,N$)};
+  \node[anchor=west, font=\scriptsize, text=labMuted] at ([xshift=0.3cm,yshift=-0.22cm]L3.west)
+    {AUM share $p_j$, execution, price impact (atomistic if $N$ large)};
+  \node[mini, minimum width=0.88cm] (m1) at ([xshift=-4.25cm]L3.east) {Mgr 1};
+  \node[mini, minimum width=0.88cm] (m2) at ([xshift=-3.15cm]L3.east) {Mgr 2};
+  \node[font=\scriptsize, text=labMuted] at ([xshift=-2.35cm]L3.east) {$\cdots$};
+  \node[mini, minimum width=0.92cm] (m3) at ([xshift=-1.45cm]L3.east) {Mgr $N$};
+
+  % Layer 4: Shared Intelligence System
+  \node[sysbox, below=0.32cm of L3] (L4) {};
+  \node[anchor=west, font=\small\bfseries, text=labIndigo] at ([xshift=0.3cm,yshift=0.14cm]L4.west)
+    {4. Superintelligent System Layer ($k=1,\dots,M$)};
+  \node[anchor=west, font=\scriptsize, text=labInk] at ([xshift=0.3cm,yshift=-0.22cm]L4.west)
+    {Model share $\phi_k$, foresight $H$, shared $(\bar e,\Shat)$, reaction $\partial w/\partial R$};
+  \node[minisys] (s1) at ([xshift=-2.7cm]L4.east) {Shared Model(s) ($M \ll N$)};
+
+  % Vertical connectors (many-to-one collapse onto system layer)
+  \draw[arr] (p1.south) -- (a1.north);
+  \draw[arr] (p2.south) -- (a1.north);
+  \draw[arr] (p2.south) -- (a2.north);
+  \draw[arr] (p3.south) -- (a2.north);
+  \draw[arr] (a1.south) -- (m1.north);
+  \draw[arr] (a1.south) -- (m2.north);
+  \draw[arr] (a2.south) -- (m3.north);
+  \draw[iarr] (m1.south) -- (s1.north west);
+  \draw[iarr] (m2.south) -- (s1.north);
+  \draw[iarr] (m3.south) -- (s1.north east);
+
+  % Market clearing and reflexive feedback loop below
+  \node[draw=labInk, fill=white, line width=0.6pt, rounded corners=2pt,
+    below=0.34cm of L4, minimum width=9.4cm, minimum height=0.60cm,
+    font=\footnotesize\bfseries, text=labInk, align=center] (MKT)
+    {Market Clearing: Prices $P_t$, Weights $m(P_t)$, Premia $\mu_t$, Realized Risk $\Sigma_t$};
+  \draw[arr] ([xshift=-1.4cm]L4.south) -- node[left, font=\scriptsize, text=labMuted]{orders $w_{ij}$} ([xshift=-1.4cm]MKT.north);
+  \draw[iarr] ([xshift=1.4cm]MKT.north) -- node[right, font=\scriptsize, text=labIndigo]{reflexive feedback ($R_t,\hat v_t$)} ([xshift=1.4cm]L4.south);
+\end{tikzpicture}
+\caption{\textbf{The four-layer architecture of a superintelligent capital market.}
+Many principals delegate through advisers to \(N\) atomistic asset managers,
+who in turn collapse onto \(M\ll N\) shared foundation-model systems carrying
+model-layer share \(\phi_k\). Ownership concentration (\(p_j\)) and
+model-layer concentration (\(\phi_k\)) are distinct primitives. The upward
+arrow closes the reflexive loop analyzed in \Cref{sec:reflexivity}.}
+\label{fig:architecture}
+\end{figure}
+
+In the baseline clearing model of \Cref{sec:clearing}, we keep the algebra
+transparent by letting each manager \(j\) serve fraction \(p_j\) of every
+client type's wealth with aligned execution incentives (noting that
+benchmark-linked manager pay creates a separate agency wedge, as in
+\citealp[Section~2.4]{vanBinsbergenBrandtKoijen2006}), and we turn on each
+layer's distinct friction sequentially: elicitation in
+\Cref{sec:idwall,sec:hidden_tau}, model pooling in \Cref{sec:diversity},
+contract design in \Cref{sec:completion}, model-layer versus manager-layer
+concentration in \Cref{sec:echo}, and strategic price impact in
+\Cref{sec:kyle}.
+
+\subsection{Formal definitions}\label{sec:defs}
+
+To avoid equating superintelligence with omniscience, we define a
+superintelligent system as a bundle of four separable capabilities.
+
+\begin{definition}[Superintelligent investment system]\label{def:si_system}
+Fix a probability space \((\Omega,\calF,\Plaw)\), an expanding filtration
+\((\calF_t)_{t\ge 0}\) of available data, a set of investable securities and
+feasible constraints, and a family of principal objectives \(\{U_i\}\). An
+investment system \(\mathcal{S}\) is \emph{superintelligent} at parameter tuple
+\((H,\Mlaw,\mathcal{C},\mathcal{R})\) to the extent that it satisfies four
+conditions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Optimization saturation.} Given any assigned objective \(U_i\),
+    feasible set, and belief law \(\Mlaw\), \(\mathcal{S}\) computes the exact
+    dynamic maximizer without computational error.
+  \item \emph{Epistemic saturation (bounded by information).} Given a
+    filtration \(\calF_t^{(H)}\) enriched by foresight horizon \(H\ge 0\) over
+    future fundamental cash flows, \(\mathcal{S}\) performs exact Bayesian
+    updating from a specified prior and model class \(\Mlaw\). Crucially,
+    epistemic saturation eliminates \emph{processing} error, not the
+    irreducible uncertainty of finite histories, private signals held by
+    others, post-horizon shocks beyond \(H\), or structural breaks.
+  \item \emph{Elicitation and contract capacity \(\mathcal{C}\).}
+    \(\mathcal{S}\) extracts the finest disclosed client partition \(C(i)\)
+    permitted by the principal and, when enabled, prices and writes spanning
+    contingent claims on verifiable orthogonal shocks.
+  \item \emph{Reflexive awareness \(\mathcal{R}\).} \(\mathcal{S}\) is
+    \emph{price-taking} if it treats the return law as exogenous,
+    \emph{manager-aware} if it internalizes only the single manager's footprint
+    \(p_j\), \emph{model-aware} if it internalizes its own system's share
+    \(\phi_k\), and \emph{fully reflexive} if it solves the fixed point linking
+    the entire population's adoption vector \((\phi_k)\) to equilibrium prices
+    and volatility.
+\end{enumerate}
+\end{definition}
+
+Separating these four knobs prevents the common fallacy of jumping from
+``infinite compute'' to ``\(e_j=0\) and zero volatility.'' A system can be
+fully optimization-saturated and Bayes-optimal, yet still generate a nonzero
+shared error \(\bar e\) because every user conditions the same prior \(\Mlaw\)
+on the same finite history (\Cref{prop:char_floor}), or generate return
+amplification because each manager is only manager-aware while sharing model
+share \(\phi\) (\Cref{prop:echo}).
+
+With \Cref{def:si_system} in hand, we disambiguate three portfolios that
+informal discussions merge under a single label.
+
+\begin{definition}[Three superintelligent portfolios]\label{def:si_portfolios}
+Consider a market with adoption share \(\phi\in[0,1]\) of superintelligent
+systems, belief tuple \((\bar e,\Shat)\), disclosed client information
+\(C(i)\), and asset share supplies \(S=(S_1,\dots,S_n)^\top>0\).
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Individual superintelligent portfolio \(w_i^*(\phi)\).} The
+    equilibrium best-response portfolio selected by a superintelligent system
+    acting faithfully for principal \(i\) (given \(U_i\), \(C(i)\), and
+    \(\Mlaw\)) when asset prices clear the market at adoption \(\phi\). When
+    \(\Mlaw=\Plaw\) and disclosure is complete, we write \(w_i^{\circ}(\phi)\)
+    for the true-law informed optimum at prevailing prices; the difference
+    \(w_i^*(\phi)-w_i^{\circ}(\phi)\) is the \emph{monoculture wedge}.
+  \item \emph{Growth-optimal (num\'eraire) portfolio \(\gop(\phi)\).} The
+    unique strictly positive, self-financing portfolio maximizing the
+    instantaneous expected logarithmic growth rate
+    \(g(w)=r+w^\top\mu-\tfrac{1}{2}\norm{w}^2\) under the physical law \(\Plaw\)
+    at prevailing equilibrium prices---equivalently, \(w_i^{\circ}(\phi)\) for
+    a principal with logarithmic utility (\(\tau_i=1\)) and no liability
+    hedging demand (\(h_i=0\)).
+  \item \emph{Superintelligent market portfolio \(m^*(\phi)\).} The
+    \emph{endogenously weighted} aggregate portfolio of positive-net-supply
+    claims,
+    \[
+      m_k^*(\phi)=\frac{S_k P_k^*(\phi)}{\sum_{l=1}^n S_l P_l^*(\phi)},
+      \qquad k=1,\dots,n,
+    \]
+    together with the gross open interest of any zero-net-supply risk-sharing
+    contracts created under \(\mathcal{C}\), where \(P^*(\phi)\) is the vector
+    of equilibrium prices at adoption \(\phi\).
+\end{enumerate}
+\end{definition}
+
+Throughout the monograph, the centerpiece is \(w_i^*(\phi)\): it inherits
+prices from \(m^*(\phi)\) and equilibrium clearing (\Cref{sec:pricing}),
+diverges systematically from both \(m^*(\phi)\) and \(\gop(\phi)\)
+(\Cref{sec:portfolio}), and aggregates back into \(m^*(\phi)\) and market
+dynamics (\Cref{sec:reflexivity,sec:market}).
+
+\subsection{The four forces}\label{sec:forces}
+
+Four distinct forces act on the four-layer architecture of
+\Cref{fig:architecture}:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Epistemic compression.} Covers two mechanisms that must not be
+    conflated: \emph{alignment} across managers, which shrinks relative
+    forecast disagreement \(e_j-\bar e\to 0\), and \emph{foresight deepening},
+    which expands the horizon \(H\) over future dividends. Alignment removes
+    wasteful within-client dispersion; foresight advances the timing of
+    volatility, collapses short-dated risk premia, and destroys pre-trade
+    insurance (\Cref{thm:hirshleifer}).
+  \item \textbf{Human agency and governance.} Captures everything optimization
+    cannot manufacture: heterogeneous risk tolerances \(\tau_i\), outside
+    income and liabilities \(h_i\) (including AI displacement exposure), the
+    decision of what to disclose, the demand for market-completing contracts,
+    consumption payout rates \(c_i\), and the legal right to alter a mandate.
+  \item \textbf{Algorithmic monoculture.} Captures static, correlated blind
+    spots across accounts arising from shared priors, training data,
+    architectures, or risk estimators: a common drift error \(\bar e\), a
+    common covariance error \(\Shat\neq\Sigma\), or a common hedge-proxy bias
+    \(\bar\eta\). It measures alignment in the \emph{level} of beliefs and is
+    governed by model-layer concentration \(\phi\).
+  \item \textbf{Reflexivity and feedback.} Captures dynamic self-reference when
+    systems act on prices, returns, and volatility that their own trades shape:
+    alignment in the \emph{reaction Jacobian} \(\partial w/\partial R\),
+    price-learning echoes, closed-loop risk revisions, endogenous shifts in
+    \(m(P)\), and strategic oligopolistic restraint. Two systems can exhibit
+    zero monoculture today (or identical forecasts today) yet differ radically
+    in how they react to tomorrow's return; conversely, one massive system is
+    reflexive even without multiple managers.
+\end{enumerate}
+
+The first three forces suffice to classify any static equilibrium snapshot; the
+fourth determines whether that snapshot persists, amplifies, or breaks.
+
+\subsection{Common conditional clearing backbone}\label{sec:clearing}
+
+We now construct the common clearing benchmark shared across the monograph's
+subsequent models, adding dynamics, endogenous prices, and feedback as distinct
+modules on top of it. \Cref{tab:notation} fixes the core symbols used throughout
+the monograph.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Core notation used throughout the monograph.}}
+\label{tab:notation}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{0.18\linewidth}Y L{0.18\linewidth}Y@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\(n,\; N,\; M\) & Assets, managers, shared models &
+\(i,\; s_i\) & Client type, wealth share \\
+\(j,\; p_j\) & Manager, AUM share &
+\(\phi_k,\; \phi\) & Model-layer wealth share \\
+\(\tau_i,\; \gamma_i\) & Risk tolerance, \(\gamma_i=1/\tau_i\) &
+\(\bar\tau,\; T_2\) & \(\sum_i s_i\tau_i\), \(\sum_i s_i\tau_i^2\) \\
+\(h_i,\; \hh_i,\; \bar h\) & True, proxy, mean hedge &
+\(\eta_i,\; \bar\eta\) & Hedge-proxy bias \(\hh_i-\E_s[h\mid C(i)]\) \\
+\(m,\; S_k,\; P_k\) & Cap.\ weight, shares, price &
+\(\Pi_k,\; \rho_k\) & \(P_k/D_k\) (duration), \(\Pi_k/(1+\Pi_k)\) \\
+\(\mu,\; \Sigma,\; \Shat\) & Excess drift, true \& model cov. &
+\(e_j,\; \bar e\) & Manager drift error, mean error \\
+\(\kappa\) & Error Sharpe norm \(\dual{e}\) &
+\(H\) & Foresight horizon (years) \\
+\(x,\; \gop\) & Log-growth share, GOP &
+\(c_i,\; \delta\) & Payout rate, payout gap \\
+\(D,\; F,\; B\) & Total, within-, between-type var. &
+\(S_M,\; S^*\) & Market and maximal Sharpe ratio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Fix a date and state. There are \(n\) risky securities with share counts
+\(S_k>0\), prices \(P_k>0\), capitalization weights
+\(m_k=S_k P_k/\sum_l S_l P_l\) (\(\ones^\top m=1\)), and a riskless cash
+account in zero net supply earning rate \(r\). Under the physical law \(\Plaw\),
+instantaneous risky returns in excess of cash satisfy
+\begin{equation}\label{eq:returns}
+  dR = \mu\,dt + \sigma\,dZ, \qquad \Sigma=\sigma\sigma^\top \succ 0,
+  \qquad \norm{x}^2 = x^\top\Sigma x, \qquad \dual{z}^2 = z^\top\Sigma^{-1}z,
+\end{equation}
+where \(Z\) is a vector of standard Brownian motions. A portfolio \(w\in\R^n\)
+invests \(1-\ones^\top w\) in cash, with unrestricted borrowing and short sales
+unless stated otherwise (\Cref{app:shortsale} examines binding short-sale
+limits).
+
+Client type \(i\) carries a net liability shock per dollar of wealth whose
+traded projection is \(h_i^\top\sigma\,dZ\), where
+\(h_i=\Sigma^{-1}\Cov_t(dL_i,dR)/dt\); an outside labor-income exposure enters
+\(h_i\) with the opposite sign to a liability \citep{Viceira2001}. Any
+orthogonal liability shock \(dN_i\) adds a constant variance until a spanning
+contract is introduced in \Cref{sec:completion}. Treating the liability's drift
+as exogenous, the client's local \citet[pp.~6--7]{SharpeTint1990}
+\emph{arithmetic-surplus} objective, up to constants independent of \(w\), is
+\begin{equation}\label{eq:client}
+  U_i(w) = w^\top\mu - \frac{1}{2\tau_i}\norm{w-h_i}^2.
+\end{equation}
+
+An adviser observes a category \(C(i)\) (with risk tolerance \(\tau_i\)
+constant inside \(C(i)\) until \Cref{sec:hidden_tau}) and assigns proxy hedge
+\begin{equation}\label{eq:proxy}
+  \hh_i = \E_s[h\mid C(i)] + \eta_i, \qquad
+  \E_s[h\mid C(i)] = \frac{\sum_{l\in C(i)} s_l h_l}{\sum_{l\in C(i)} s_l},
+\end{equation}
+where \(\eta_i\) captures any systematic hedge-proxy error (for example,
+computing a regression hedge ratio \(\Shat^{-1}\widehat c_{L,i}\) using a
+mis-specified covariance matrix \(\Shat\)). When \(\eta_i=0\), refining the
+partition preserves the wealth-weighted mean \(\bar h=\sum_i s_i h_i=\sum_i s_i\hh_i\).
+Write \(\bar\eta=\sum_i s_i\eta_i\) and \(\bar\hh=\bar h+\bar\eta\).
+
+Manager \(j\) serves fraction \(p_j\) of each type's wealth, forms excess-drift
+forecast \(\mu+e_j\) (with consensus error \(\bar e=\sum_j p_j e_j\)), and uses
+a common positive definite covariance matrix \(\Shat\succ 0\) (unless models
+also differ in perceived risk, as in \Cref{sec:risk_loop}).
+
+\begin{theorem}[Conditional clearing and common-error equivalence]\label{thm:clearing}
+Suppose every manager maximizes the category average of \eqref{eq:client} using
+forecast \(\mu+e_j\), proxy hedge \(\hh_i\), and common covariance matrix
+\(\Shat\succ 0\). Define the covariance-bias vector and portfolio-wedge vector
+\begin{equation}\label{eq:z_defs}
+  z_\Sigma = \frac{(\Sigma-\Shat)(m-\bar h)}{\bar\tau}, \qquad
+  z_{\rm tot} = \bar e + z_\Sigma + \frac{\Shat\bar\eta}{\bar\tau}, \qquad
+  z_{\rm port} = \bar e + \frac{(\Sigma-\Shat)(m-\bar\hh)}{\bar\tau}.
+\end{equation}
+Then the unique optimal portfolios and market-clearing excess drift satisfy
+\begin{align}
+  w_{ij} &= \hh_i + \tau_i\Shat^{-1}(\mu + e_j), \label{eq:choice}\\
+  \mu &= \frac{\Shat(m-\bar\hh)}{\bar\tau} - \bar e
+       = \frac{\Sigma(m-\bar h)}{\bar\tau} - z_{\rm tot}, \label{eq:clearing}
+\end{align}
+with \(z_{\rm tot}=z_{\rm port}+\Sigma\bar\eta/\bar\tau\). The consensus
+forecast is pinned entirely by supply, preferences, and the shared model:
+\begin{equation}\label{eq:consensus}
+  \bar f = \sum_j p_j(\mu+e_j) = \mu+\bar e = \frac{\Shat(m-\bar\hh)}{\bar\tau}.
+\end{equation}
+Each account's active portfolio separates additively into a client component
+and a manager component,
+\begin{equation}\label{eq:active}
+  w_{ij}-m =
+  \underbrace{\hh_i-\bar\hh
+    +\left(\frac{\tau_i}{\bar\tau}-1\right)(m-\bar\hh)}_{b_i}
+  + \underbrace{\tau_i\Shat^{-1}(e_j-\bar e)}_{a_{ij}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The unobserved within-category variance of \(h_i\) is independent of \(w\), so
+the first-order condition is \(\Shat(w_{ij}-\hh_i)=\tau_i(\mu+e_j)\), with
+negative definite Hessian \(-\Shat/\tau_i\). Multiplying by \(s_i p_j\),
+summing over \((i,j)\) using \(\sum_i s_i\hh_i=\bar\hh\), and imposing
+\(\sum_{ij}s_i p_j w_{ij}=m\) gives \eqref{eq:clearing} and
+\eqref{eq:consensus}. Substituting \(\mu=\Shat(m-\bar\hh)/\bar\tau-\bar e\)
+into \eqref{eq:choice} gives \eqref{eq:active}. The identity
+\(z_{\rm tot}-z_{\rm port}=\Sigma\bar\eta/\bar\tau\) follows directly from
+\eqref{eq:z_defs}. Cash clears automatically because \(\ones^\top m=1\).
+\end{proof}
+
+Three consequences follow immediately. First, when \(\bar\eta=0\) (for
+instance, when \(h_i\) is a known weight vector, or when \(\Shat=\alpha\Sigma\)
+and estimated asset--liability covariances scale by the same factor \(\alpha\)
+so \(\alpha\) cancels in the regression hedge ratio), we have
+\(z_{\rm tot}=z_{\rm port}=\bar e+z_\Sigma\). A shared covariance error
+\(\Shat\neq\Sigma\) is then \emph{instantaneously isomorphic} to a shared drift
+error \(z_\Sigma\): understating risk acts identically to bullishness on
+expected returns, and overstating both expected returns and risk can cancel in
+\eqref{eq:clearing}. Second, whenever managers mis-specify the covariance
+matrix \emph{and} thereby mis-estimate regression hedges (\(\eta_i\neq 0\)), an
+additional distortion \(\Shat\bar\eta/\bar\tau\) enters clearing expected
+returns; we derive the exact four-term decision loss for \(\bar\eta\neq 0\) in
+\Cref{app:loss_proof}. Third, in the frictionless, myopic, fully informed limit
+(\(e_j=0\), \(\Shat=\Sigma\), \(\hh_i=h_i\)), the individual superintelligent
+portfolio collapses to
+\begin{equation}\label{eq:myopic_answer}
+  w_i^{\circ} = h_i + \frac{\tau_i}{\bar\tau}(m-\bar h).
+\end{equation}
+Each principal absorbs its own hedge and holds a risk-tolerance-weighted share
+of residual market risk. Equation~\eqref{eq:myopic_answer} is our
+\emph{starting benchmark}, not our conclusion: the rest of the monograph traces
+what happens when prices and \(m(P)\) are endogenous, forecasts are learned
+from finite data, investment opportunities move over time, adoption is partial,
+and the shared model reacts to its own echo.
+
+\begin{remark}[Arithmetic surplus versus CRRA funding-ratio utility]\label{rem:crra}
+Writing \(A_t\) for wealth and \(H_t>0\) for a continuous liability process
+with proportional shock \(\ell_i^\top\sigma\,dZ+dN_i\), a fully recognized
+liability maps to \eqref{eq:client} via \(h_i=(H_t/A_t)\ell_i\). Under local
+constant relative risk aversion (CRRA) over the funding ratio \(Y_i=A_t/H_t\)
+with \(\gamma_i=1/\tau_i\) and \(u'(Y)=Y^{-\gamma_i}\), It\^o's quotient rule
+adds \(-w^\top\Sigma\ell_i\) to the drift of \(dY/Y\) and variance rate
+\(\norm{w-\ell_i}^2\), yielding optimal demand
+\begin{equation}\label{eq:crra_choice}
+  w_{ij}^{\rm CRRA} = (1-\tau_i)\E_s[\ell\mid C(i)]
+    + \tau_i\Shat^{-1}(\mu+e_j)
+\end{equation}
+(assuming \(\Shat\) is also applied to the covariance drift adjustment). Every
+formula in \Cref{thm:clearing} therefore applies with effective hedge target
+\((1-\tau_i)\ell_i\). For logarithmic utility (\(\tau_i=1\)),
+\(\log Y_i=\log A_t-\log H_t\) eliminates the hedge altogether. To prevent any
+confusion between arithmetic-surplus mandates and logarithmic utility, our
+numerical calibrations adopt \(\tau_i=1/2\) (\(\gamma_i=2\)) as the baseline
+unless explicitly comparing logarithmic mandates (\(\tau_i=1\)).
+\end{remark}
+
+\begin{remark}[Conditional versus endogenous-weight equilibrium]\label{rem:endo}
+\Cref{thm:clearing} clears the local excess drift \(\mu\) taking
+capitalization weights \(m\) as given. Whenever prices \(P_k\) adjust to
+beliefs or hedging shifts at fixed share counts \(S_k\), the vector
+\(m=m(P)\) moves as well, turning \eqref{eq:clearing} into a fixed-point
+equation for \((P,m)\). \Cref{sec:endo_gordon,sec:ai_transition} solve that
+fixed point explicitly. Likewise, quadratic trading costs and impact
+\citep{GarleanuPedersen2013,JensenKellyMalamudPedersen2026} slow managers'
+adjustment toward \eqref{eq:choice} even when forecasts coincide, affecting
+implementation speed and net implementable frontiers while leaving the static
+clearing benchmark \eqref{eq:clearing} intact.
+\end{remark}

@@ -1,0 +1,702 @@
+% ==============================================================================
+% SECTION 4: THE SUPERINTELLIGENT PORTFOLIO
+% ==============================================================================
+\section{The Superintelligent Portfolio}\label{sec:portfolio}
+
+Equipped with the equilibrium pricing law, we step inside the portfolio itself.
+What does the individual superintelligent portfolio \(w_i^*(\phi)\) of
+\Cref{def:si_portfolios} actually look like, how does it evolve during the
+transition to universal adoption, and what replaces alpha once alpha vanishes?
+
+\subsection{The adoption rotation and the monoculture paradox}\label{sec:phase}
+
+Suppose a wealth fraction \(\phi\in[0,1]\) of every client type delegates to a
+shared superintelligent system with drift error \(e_{\rm SI}\) (possibly zero),
+true covariance \(\Shat=\Sigma\), and full disclosure \(\hh_i^{\rm SI}=h_i\),
+while the remaining fraction \(1-\phi\) uses legacy managers with mean drift
+error \(e_H\), within-legacy idiosyncratic error variance
+\(V_H=\sum_{j\in H}\tilde p_j\dual{e_j-e_H}^2\), and coarser hedge proxies
+\(\hh_i^H\) sharing the same mean \(\bar h\).
+
+\begin{proposition}[Late-stage adoption rotation and the pricing paradox]\label{prop:phase}
+In the unconstrained equilibrium of \Cref{thm:clearing} with \(\Shat=\Sigma\):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Clearing and portfolios.} The consensus error is
+    \(\bar e(\phi)=\phi e_{\rm SI}+(1-\phi)e_H\), yielding
+    \begin{equation}\label{eq:w_phi}
+      w_i^{\rm SI}(\phi) = h_i + \frac{\tau_i}{\bar\tau}(m-\bar h)
+        - \tau_i(1-\phi)\Sigma^{-1}(e_H - e_{\rm SI}),
+    \end{equation}
+    while legacy manager \(j\) holds
+    \(w_{ij}^H(\phi)=\hh_i^H+(\tau_i/\bar\tau)(m-\bar h)+\tau_i\Sigma^{-1}[(e_j-e_H)+\phi(e_H-e_{\rm SI})]\).
+    The equilibrium maximal Sharpe ratio satisfies
+    \(S^*(\phi)^2=\norm{(m-\bar h)/\bar\tau-\Sigma^{-1}\bar e(\phi)}^2\).
+  \item \emph{Active-risk rotation.} Decompose the active weight
+    \(w_i^{\rm SI}(\phi)-m = b_i^{\rm SI} + a_i^{\rm SI}(\phi)\). The
+    alpha-extraction variance
+    \(\norm{a_i^{\rm SI}(\phi)}^2=\tau_i^2(1-\phi)^2\dual{e_H-e_{\rm SI}}^2\)
+    shrinks quadratically to zero as \(\phi\to 1\), while the client-hedging
+    component \(b_i^{\rm SI}\) remains fixed. When \(a_i^{\rm SI}\) is
+    \(\Sigma\)-orthogonal to \(b_i^{\rm SI}\), the hedging share of active
+    variance equals
+    \(\norm{b_i^{\rm SI}}^2/[\norm{b_i^{\rm SI}}^2+\norm{a_i^{\rm SI}(\phi)}^2]\to 1\).
+  \item \emph{Private gain versus consensus error (pricing paradox).} Relative
+    to random assignment to a legacy manager at prevailing prices, switching
+    client \(i\) to the superintelligent system yields expected utility gain
+    \begin{equation}\label{eq:switch_gain}
+      \Delta U_i = \frac{1}{2\tau_i}\norm{h_i-\hh_i^H}^2
+        - (h_i-\hh_i^H)^\top e_H
+        + \frac{\tau_i}{2}\!\left(V_H + \dual{e_H}^2 - \dual{e_{\rm SI}}^2\right),
+    \end{equation}
+    independent of \(\phi\). The cross term \(-(h_i-\hh_i^H)^\top e_H\) can
+    reduce or even reverse the gain for an individual client whose legacy hedge
+    and drift errors happen to offset, while vanishing both at \(e_H=0\) and in
+    the wealth-weighted average across clients (since \(\sum_i s_i\hh_i^H=\bar h\)). In particular, suppose legacy managers make
+    independent, unbiased errors (\(e_H=0\), \(V_H=\sigma_H^2>0\)) while the
+    shared system is strictly more accurate individually
+    (\(\sigma_{\rm AI}^2=\dual{e_{\rm SI}}^2<\sigma_H^2\)), and charges a fee
+    below \(\Delta U_i\). Then every client privately adopts (\(\phi\to 1\)),
+    cutting average individual forecast loss from \(\tfrac{1}{2}\bar\tau\sigma_H^2\)
+    to \(\tfrac{1}{2}\bar\tau\sigma_{\rm AI}^2\), \emph{while raising the
+    equilibrium consensus pricing error \(\dual{\bar e(\phi)}^2\) from \(0\) to
+    \(\sigma_{\rm AI}^2\)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(i) and~(ii) follow by applying \Cref{thm:clearing} with
+\(\bar e(\phi)=\phi e_{\rm SI}+(1-\phi)e_H\) and
+\Cref{prop:sharpe_ceiling}(ii). For (iii), completing the square in
+\eqref{eq:client} gives
+\(U_i(w_i^{\circ})-U_i(w)=\norm{w_i^{\circ}-w}^2/(2\tau_i)\). Since
+\(w_i^{\circ}-w_i^{\rm SI}=-\tau_i\Sigma^{-1}e_{\rm SI}\) and
+\(w_i^{\circ}-w_{ij}^H=(h_i-\hh_i^H)-\tau_i\Sigma^{-1}e_j\), expanding the
+squared \(\Sigma\)-norm gives the cross term \(-(h_i-\hh_i^H)^\top e_j\) after
+dividing by \(\tau_i\); subtracting and averaging over legacy managers \(j\)
+(with \(\sum_{j\in H}\tilde p_j e_j=e_H\)) eliminates \(\mu\) and \(\phi\),
+yielding \eqref{eq:switch_gain}. The rest is immediate from
+\(\dual{\bar e(\phi)}^2=\phi^2\sigma_{\rm AI}^2\) when \(e_H=0\).
+\end{proof}
+
+\begin{corollary}[Finite-manager wisdom-of-crowds threshold]\label{cor:finite_N}
+Suppose \(N\ge 1\) legacy managers retain equal relative shares \(1/N\) of the
+non-adopting capital \(1-\phi\), with uncorrelated mean-zero drift errors
+satisfying \(\E[\dual{e_j}^2]=H>0\) (independent of \(h_i-\hh_i^H\)), while the
+shared system carries an independent mean-zero drift error with
+\(\E[\dual{e_{\rm SI}}^2]=A>0\). Then before fees, every client's expected
+switching gain is
+\(\E[\Delta U_i]=\tfrac{1}{2\tau_i}\norm{h_i-\hh_i^H}^2+\tfrac{\tau_i}{2}(H-A)>0\)
+whenever \(A<H\), whereas expected squared consensus error satisfies
+\begin{equation}\label{eq:finite_N_err}
+  \E\!\left[\dual{\bar e(\phi)}^2\right]
+  = (1-\phi)^2\frac{H}{N} + \phi^2 A.
+\end{equation}
+Hence full adoption (\(\phi=1\)) strictly worsens expected consensus pricing
+error relative to \(\phi=0\) if and only if \(H/N < A < H\). Within that range,
+consensus error initially \emph{falls}, reaching an interior minimum
+\(HA/(H+NA)\) at \(\phi^*=H/(H+NA)\), before rising to \(A\) at \(\phi=1\).
+\end{corollary}
+
+\begin{proof}
+Since \(V_H+\dual{e_H}^2=N^{-1}\sum_{j=1}^N\dual{e_j}^2\) identically and
+\(\E[e_H]=0\), taking expectations in \eqref{eq:switch_gain} gives
+\(\E[\Delta U_i]\). Independence and zero means give \(\E[\dual{e_H}^2]=H/N\)
+and \eqref{eq:finite_N_err} from \(\bar e(\phi)=(1-\phi)e_H+\phi e_{\rm SI}\).
+Minimizing the strictly convex quadratic \eqref{eq:finite_N_err} over
+\(\phi\in[0,1]\) yields \(\phi^*=H/(H+NA)\), and comparing \(\phi=1\) with
+\(\phi=0\) gives \(A>H/N\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.41\textwidth,
+  height=4.8cm,
+  title={(a) Portfolio rotation across $\phi$},
+  xlabel={Superintelligent adoption share $\phi$},
+  ylabel={Hedge share of active var.\ (\%)},
+  xmin=0, xmax=1, ymin=0, ymax=105,
+  axis y line*=left,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=phi, y=hedge_share_pct]{\datdir/fig_phase_sharpe.dat};
+  \node[font=\scriptsize, text=labIndigo, anchor=south] at (axis cs:0.55,10) {Hedge share (left)};
+\end{axis}
+\begin{axis}[
+  width=0.41\textwidth,
+  height=4.8cm,
+  xmin=0, xmax=1, ymin=0, ymax=2.25,
+  axis y line*=right,
+  axis x line=none,
+  ylabel={Maximal Sharpe $S^*(\phi)$},
+  ylabel style={font=\footnotesize, text=labMuted},
+  tick label style={font=\scriptsize, text=labMuted},
+  axis line style={labMuted, line width=0.5pt},
+]
+  \addplot[labMuted, line width=1.05pt, dashed] table[x=phi, y=S_star]{\datdir/fig_phase_sharpe.dat};
+  \node[font=\scriptsize, text=labMuted, anchor=south west] at (axis cs:0.20,1.72) {$S^*(\phi)$ (right)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.41\textwidth,
+  height=4.8cm,
+  title={(b) Individual vs.\ consensus loss},
+  xlabel={Shared-system adoption share $\phi$},
+  ylabel={Forecast loss (bp/year)},
+  xmin=0, xmax=1, ymin=0, ymax=240,
+  legend pos=north east,
+  legend style={font=\tiny},
+]
+  \addplot[labInk, line width=1.1pt, dashed] table[x=phi, y=indiv_bp]{\datdir/fig_phase_paradox.dat};
+  \addlegendentry{Avg.\ individual loss}
+  \addplot[labIndigo, line width=1.2pt] table[x=phi, y=cons_bp]{\datdir/fig_phase_paradox.dat};
+  \addlegendentry{Consensus error $\tfrac{\bar\tau}{2}\dual{\bar e(\phi)}^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Late-stage adoption rotation and the monoculture paradox.}
+Panel~(a): \(S_M=0.30\), \(\tau_i=0.5\), client hedge volatility
+\(\norm{b_i}=6\%\), and unbiased AI (\(e_{\rm SI}=0\)) against an orthogonal
+legacy bias \(\dual{e_H}=2.0\); alpha volatility falls from \(100\%\) to \(0\),
+while hedging stays below \(2\%\) of active variance at \(\phi=0.50\) before
+surging to \(59.0\%\) at \(\phi=0.95\) and \(97.3\%\) at \(\phi=0.99\).
+Panel~(b): independent unbiased humans (\(\sigma_H^2=0.09\), \(225\)~bp average
+loss) versus a shared system nine times more accurate
+(\(\sigma_{\rm AI}^2=0.01\), \(25\)~bp). Every switcher gains \(200\)~bp,
+driving \(\phi\to 1\) even as the consensus pricing error climbs from \(0\) to
+\(25\)~bp.}
+\label{fig:phase_transition}
+\end{figure}
+
+\Cref{fig:phase_transition}(a) reveals why the transition looks sudden near
+the end. With \(S_M=0.30\), \(\tau_i=0.5\), \(\norm{b_i}=6\%\), and an
+orthogonal legacy bias of Sharpe norm \(2.0\) (comparable to mega-cap
+predictability in \citealp{ChernovEtAl2026}),
+\(S^*(\phi)=\sqrt{0.09+4(1-\phi)^2}\) starts at \(2.022\) and declines convexly
+toward \(0.300\) (reaching \(1.044\) at \(\phi=0.50\) and \(0.361\) at
+\(\phi=0.90\)), while the alpha tilt \(\norm{a_i^{\rm SI}(\phi)}\) falls
+linearly from \(100\%\) to \(0\). Yet the \emph{composition} of
+\(w_i^{\rm SI}(\phi)\) undergoes a smooth but sharp late-stage rotation,
+crossing \(50\%\) of active variance at
+\(\phi=1-\norm{b_i}/(\tau_i\dual{e_H})=0.94\) (reflecting the large \(100\%\)
+initial alpha volatility against \(6\%\) hedge volatility): hedging accounts
+for only \(0.36\%\) of active variance at \(\phi=0\), \(1.42\%\) at
+\(\phi=0.50\), and \(26.5\%\) at \(\phi=0.90\), before leaping to \(59.0\%\) at
+\(\phi=0.95\) and \(97.3\%\) at \(\phi=0.99\). Conversely, by \eqref{eq:w_phi},
+the shrinking pool of stubborn legacy managers is pushed \emph{further} from
+the market as \(\phi\to 1\) because their smaller capital base must take the
+other side of the AI system's shrinking active tilt. (Notice that if \(e_H\) and
+\(e_{\rm SI}\) are distinct and nonzero, \(S^*(\phi)\) can even be non-monotone
+in \(\phi\), dipping below both endpoints when a partial mix of human and
+machine biases cancels out.)
+
+Part~(iii) and \Cref{fig:phase_transition}(b) deliver the asset-pricing
+counterpart of \citet{KleinbergRaghavan2021}. When humans hold noisy,
+\emph{independent} errors (\(\sigma_H^2=0.09\), \(e_H=0\)), aggregation cancels
+them into an exact consensus price. Suppose a shared AI model is nine times
+more accurate (\(\sigma_{\rm AI}^2=0.01\)), giving every investor a
+\(200\)~bp/year private incentive to switch at \(\bar\tau=0.5\). Adoption tips
+all the way to \(\phi=1\): individual loss drops from \(225\)~bp to \(25\)~bp,
+yet the consensus pricing-error component rises from \(0\) to \(25\)~bp.
+Individually rational adoption destroys the wisdom of crowds. (By
+\Cref{cor:finite_N}, this does not rely on exact continuum cancellation
+\(e_H=0\): with a fixed pool of \(N\) equal legacy managers whose capital
+shrinks proportionally, \(H=0.09\) and \(A=0.01\) trigger the paradox for every
+\(N>9\), with consensus error first dipping to a minimum at
+\(\phi^*=9/(9+N)\)---for instance \(\phi^*=0.310\) at \(N=20\)---before climbing
+back above \(H/N\).) Closely related,
+\citet[Theorems~2.4 and~3.3, Proposition~3.4]{BlanchetXieXu2026} independently
+establish an ``AI monoculture paradox'' in a two-stage Kyle-type market (both
+two-trader and continuum, plus LLM-agent experiments): privately optimal
+adoption of a more precise shared AI signal becomes the unique equilibrium yet
+lowers \emph{aggregate strategic-trader profits} via synchronized order-flow
+crowding, even while making prices \emph{more} informative and shrinking
+liquidity traders' expected losses in their continuum paradox regime.
+\Cref{prop:phase}(iii) isolates a different mechanism and outcome metric: in a
+\emph{competitive} price-taking delegation market, switching cuts \emph{client
+portfolio decision loss} while \emph{worsening} the consensus pricing error
+\(\dual{\bar e(\phi)}^2\) from \(0\) to \(\sigma_{\rm AI}^2\) as common bias
+replaces diversifying idiosyncratic errors.
+
+\subsection{The four-regime identification wall and welfare decomposition}\label{sec:idwall}
+
+Fixing any snapshot (say \(\phi=1\) or a mix of managers), return to
+\Cref{thm:clearing} with \(\bar\eta=0\) (see \Cref{app:loss_proof} for
+\(\bar\eta\neq 0\)). Let \(v_i=\sum_j p_j w_{ij}\) be the mean portfolio for
+client type \(i\), and decompose total active variance \(D\) against \(m\) into
+within-type (manager) dispersion \(F\) and between-type (client) dispersion \(B\):
+\begin{equation}\label{eq:DFB}
+  D = \sum_{ij} s_i p_j \norm{w_{ij}-m}^2 = F + B, \quad
+  F = \sum_{ij} s_i p_j \norm{w_{ij}-v_i}^2, \quad
+  B = \sum_i s_i \norm{b_i}^2,
+\end{equation}
+where \(F = T_2 \sum_j p_j \norm{\Shat^{-1}(e_j-\bar e)}^2\) (note that in a
+mixed-disclosure setting such as \Cref{sec:phase}, where \(\hh_i^{\rm SI}\neq\hh_i^H\),
+within-client dispersion conflates disclosure differences with forecast
+disagreement; attributing \(F\) purely to forecasts requires holding disclosure
+fixed across managers). Let
+\(\bar g=\sum_{ij}s_i p_j g(w_{ij})\) be average instantaneous expected
+financial log growth, and define aggregate \emph{decision loss} relative to
+individually informed price-taking optima \(w_i^{\circ}=h_i+\tau_i\Sigma^{-1}\mu\):
+\begin{equation}\label{eq:loss_def}
+  L = \sum_{ij} s_i p_j \big[U_i(w_i^{\circ}) - U_i(w_{ij})\big].
+\end{equation}
+
+\begin{theorem}[Welfare decomposition and static identification wall]\label{thm:welfare}
+In the unconstrained equilibrium of \Cref{thm:clearing} with \(\bar\eta=0\) and
+common-model wedge \(z=\bar e+z_\Sigma=\bar e+(\Sigma-\Shat)(m-\bar h)/\bar\tau\):
+\begin{align}
+  \bar g &= g(m) - \tfrac{1}{2}(F + B), \label{eq:gbar}\\
+  L &= \underbrace{\frac{\bar\tau}{2 T_2} F}_{\text{disagreement}}
+     + \underbrace{\frac{1}{2}\sum_i \frac{s_i}{\tau_i}\norm{h_i-\hh_i}^2}_{\text{unobserved hedges}}
+     + \underbrace{\frac{\bar\tau}{2}\dual{\bar e + z_\Sigma}^2}_{\text{common model error}}.
+     \label{eq:loss}
+\end{align}
+Suppose further that category proxies are unbiased in every cell before and
+after a refinement (\(\eta_i=\eta'_i=0\) for all \(i\), not merely
+\(\bar\eta=\bar\eta'=0\)), with \(\delta_i=\hh'_i-\hh_i\) and
+\(K_\delta=\sum_i s_i\norm{\delta_i}^2\), within-type variance falls by
+\(J=F-F'\), and the common wedge shifts by \(\Delta z=z'-z\). Writing
+\(G_{\rm inf}=\tfrac{\bar\tau}{2 T_2}J+\tfrac{1}{2}\sum_i\tfrac{s_i}{\tau_i}\norm{\delta_i}^2\)
+for the informational welfare gain (at unchanged \(\Shat\)),
+\begin{align}
+  D' - D &= K_\delta - J, \qquad
+  \bar g' - \bar g = -m^\top\Delta z + \tfrac{1}{2}(J - K_\delta), \label{eq:Dg_chg}\\
+  \bar U' - \bar U &= -m^\top\Delta z + G_{\rm inf}, \qquad
+  L' - L = \frac{\bar\tau}{2}\!\left(\dual{z'}^2 - \dual{z}^2\right) - G_{\rm inf}. \label{eq:UL_chg}
+\end{align}
+\emph{Identification wall:} Holding \((\hh_i,\tau_i,m)\) fixed, if both the
+initial and replacement markets satisfy forecast unanimity (\(e_j=\bar e\) and
+\(e'_j=\bar e'\) for all \(j\))---or, more generally,
+\(\Shat'^{-1}(e'_j-\bar e')=\Shat^{-1}(e_j-\bar e)\) for every manager
+\(j\)---then replacing \((\bar e,\Shat)\) by any \((\bar e',\Shat')\) preserves
+every account's portfolio weight \(w_{ij}\) identically. If in addition
+\(\Shat'=\Shat\) and \(\bar e'=\bar e+\Delta z\) under unanimity on both sides,
+every account's \emph{stated forecast} \(\bar f=\mu'+\bar e'\) is also
+preserved identically, while true expected returns shift by \(-\Delta z\).
+\end{theorem}
+
+The proof is in \Cref{app:loss_proof} (as the \(\bar\eta=0\) specialization of
+the general loss identity). Two sharp lessons emerge. First, when
+\(K_\delta>J>0\) at fixed \(z\), better advice on \emph{both} forecasts and
+client disclosure \emph{raises} aggregate tracking error \(\sqrt{D}\) and
+\emph{lowers} average financial log growth \(\bar g\), while strictly making
+clients better off: the new dispersion insures off-balance-sheet liabilities
+invisible to a financial return series. (Under binding short-sale limits,
+disclosure can instead reduce \(\sqrt{D}\) while still raising welfare; see
+\Cref{app:shortsale}.) Second, note the asymmetry in \(\bar U\) versus \(L\): a
+common bullish shift (\(m^\top\Delta z>0\)) lowers forward \(\mu\) and forward
+\(\bar U\), whereas a bearish shift raises forward \(\bar U\) (without booking
+the initial price drop); decision loss \(L\) rises symmetrically in \(\pm z\).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Baseline four-regime calibration (\(\tau=0.5\), \(\gamma=2\)).}
+Two symmetric stocks with \(\sigma_1=(0.15,0.10)\) and
+\(\sigma_2=(0.15,-0.10)\) (stock volatility \(18.03\%\), correlation
+\(0.3846\), market volatility \(15.00\%\), spread volatility \(20.00\%\)),
+\(m=(0.5,0.5)^\top\), and opposite hedges \(h_A=-h_B=(0.3,-0.3)^\top\)
+(\(\norm{d}=6\%\)). In C\(_\mu\), \(\bar e=1.00\)~pp per stock; in
+C\(_\Sigma\), \(\bar e=0\) and \(\Shat=\tfrac{7}{9}\Sigma\). All rates are
+annual; \(\calV_{\rm match}\) is the matching value of \Cref{app:audit}.}
+\label{tab:regimes}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& \textbf{A.\ Disagree} & \textbf{Agree} & \textbf{B.\ Tailor} & \textbf{C\(_\mu\).\ Mean} & \textbf{C\(_\Sigma\).\ Risk}\\
+\midrule
+Liabilities disclosed & No & No & Yes & Yes & Yes \\
+Stated excess forecast \(\bar f_k\) & 4.50\% & 4.50\% & 4.50\% & 4.50\% & 3.50\% \\
+True expected excess return \(\mu_k\) & 4.50\% & 4.50\% & 4.50\% & 3.50\% & 3.50\% \\
+Perceived market vol \(\hat\sigma_M\) & 15.00\% & 15.00\% & 15.00\% & 15.00\% & 13.23\% \\
+\midrule
+Within-client \(\sqrt{F}\) / Between \(\sqrt{B}\) & 6\% / 0\% & 0\% / 0\% & 0\% / 6\% & 0\% / 6\% & 0\% / 6\% \\
+Growth gap \(g(m)-\bar g\) (bp) & 18.0 & 0.0 & 18.0 & 18.0 & 18.0 \\
+Decision loss \(L\) (bp) & 72.0 & 36.0 & 0.0 & 11.1 & 11.1 \\
+Matching value \(\calV_{\rm match}\) (bp) & 0.0 & 0.0 & 72.0 & 72.0 & 72.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Cref{fig:regimes} (in \Cref{sec:intro}) and \Cref{tab:regimes} summarize the
+four observationally equivalent equilibria at our baseline \(\tau=0.5\)
+(\(\gamma=2\), clearing premium \(4.50\%\), \(S_M=0.30\)). Notice a classic
+real-world illustration: a pension plan owing wage-linked benefits overweights
+stock~1 (\(h_{A,1}=+0.3\), holding \(80\%\)), while a worker whose salary
+covaries with that industry underweights it (\(h_{B,1}=-0.3\), holding
+\(20\%\)). Moving from A (disagreement, \(e_1=-e_2=2\Sigma d\)) to B (exact
+forecasts and full disclosure) eliminates \(36\)~bp of disagreement loss and
+\(36\)~bp of hedge loss (\(72\)~bp total) without altering the \(80\%/20\%\)
+distribution of holdings. Adding a \(1\)~pp uniform overestimate (C\(_\mu\))
+leaves holdings, forecasts, and risk models unchanged while cutting true
+\(\mu\) from \(4.50\%\) to \(3.50\%\) and imposing \(L=11.1\)~bp/year---what an
+informed \(\tau=0.5\) client recovers by shifting \(2/9\) (\(22.2\%\)) of
+wealth into cash. (Offsetting the entire \(72\)~bp gain from A to B would
+require a uniform error of \(2.55\)~pp per stock.) Finally, replacing the mean
+error with \(\Shat=\tfrac{7}{9}\Sigma\) (C\(_\Sigma\), \(\hat\sigma_M=13.23\%\))
+produces the exact same holdings, the exact same true drift \(3.50\%\), and the
+exact same \(11.1\)~bp loss---while scoring \emph{perfectly} on any test of
+expected-return forecasts.
+
+\subsection{Human agency and hidden risk tolerance}\label{sec:hidden_tau}
+
+In \Cref{thm:clearing}, risk tolerance \(\tau_i\) is observed, so refining
+client disclosure preserves \(\bar h\) and leaves equilibrium drift \(\mu\)
+unchanged. What happens when an adviser must also elicit \emph{hidden} risk
+tolerances \citep{GoldsteinJohnsonSharpe2008}, pooling each category \(C\) into
+a single portfolio until clients disclose their types?
+
+\begin{proposition}[Hidden risk tolerance]\label{prop:hidden_tau}
+Maximizing the wealth-weighted average of \eqref{eq:client} over category \(C\)
+with common forecast \(\hat\mu\) and \(\Shat=\Sigma\) yields
+\begin{equation}\label{eq:hidden_tau}
+  w_C = T_C\,\E_s[h/\tau\mid C] + T_C\Sigma^{-1}\hat\mu, \qquad
+  T_C = \big(\E_s[1/\tau\mid C]\big)^{-1}.
+\end{equation}
+With unbiased forecasts (\(\bar e=0\)), the clearing drift is
+\(\mu=\Sigma(m-\tilde h)/\tilde\tau\), where
+\(\tilde\tau=\sum_C s_C T_C \le \bar\tau\) and
+\(\tilde h=\sum_C s_C T_C\E_s[h/\tau\mid C]\). Refining the categories weakly
+raises effective risk tolerance \(\tilde\tau\), and can either lower or raise
+the market premium \(m^\top\mu=(v_M-m^\top\Sigma\tilde h)/\tilde\tau\).
+\end{proposition}
+
+\begin{proof}
+The first-order condition is
+\(\hat\mu=\Sigma(w_C\E_s[1/\tau\mid C]-\E_s[h/\tau\mid C])\). Weighting by
+\(s_C=\sum_{i\in C}s_i\) and clearing gives \(\mu\). Splitting a category into
+subsets with relative shares \(\omega_1,\omega_2\) and harmonic means
+\(T_1,T_2\) gives \(T_C=(\omega_1/T_1+\omega_2/T_2)^{-1}\le\omega_1 T_1+\omega_2 T_2\)
+by the harmonic--arithmetic mean inequality.
+\end{proof}
+
+Eliciting hidden risk tolerance is therefore a macroeconomic event, not merely
+a personalization upgrade. Consider two equally wealthy types with
+\(\tau_1=0.25\) and \(\tau_2=0.75\) (harmonic mean \(0.375\), arithmetic mean
+\(0.500\)) at \(v_M=0.15^2\). With no hedges, disclosure raises \(\tilde\tau\)
+from \(0.375\) to \(0.500\) and \emph{lowers} the equity premium from
+\(6.00\%\) to \(4.50\%\) (the cautious investor shifts to \(50\%\) equity and
+the bolder one levers to \(150\%\)). Now give the cautious client a
+market-hedging liability, \(h_1=m\) and \(h_2=0\). Because a pooled adviser
+weights hedges by risk aversion \(1/\tau_i\), the cautious client receives
+\(75\%\) of the weight while pooled, and only \(50\%\) once disclosed.
+Disclosure reduces \(\tilde h\) from \(0.75 m\) to \(0.50 m\), doubling the
+residual risk the market must absorb, and \emph{raises} the equity premium from
+\(1.50\%\) to \(2.25\%\). Better AI elicitation has an ambiguous effect on the
+cost of capital.
+
+\subsection{Beyond myopia: intertemporal hedging of human-state risk}\label{sec:icapm}
+
+Equation~\eqref{eq:myopic_answer} omits \citet{Merton1973} intertemporal
+hedging demands. Yet \Cref{prop:dr_news}(ii) already revealed why a genuinely
+superintelligent system cannot ignore them: under a single coherent model with
+fixed \(\Sigma\) and \(m\), the sole stochastic state variables shifting future
+investment opportunities are the \((L+1)\)-dimensional human-preference and
+hedging states \(X_t=(1/\bar\tau_t,b_{1,t},\dots,b_{L,t})^\top\) (plus any
+slow-moving belief-revision state \(\xi_t\) when the model updates its own
+parameters).
+
+Embed our market in a continuous-time \citet{Merton1973} economy where each
+principal \(i\) has CRRA utility over terminal (or cumulative) funding ratio
+\(Y_{i,t}=A_{i,t}/H_{i,t}\) with risk aversion \(\gamma_i=1/\tau_i\) and
+indirect value function
+\(J_i(Y_i,X,t)=\tfrac{Y_i^{1-\gamma_i}}{1-\gamma_i}\varphi_i(X_t,t)\)
+(or \(\log Y_i+\psi_i(X_t,t)\) when \(\gamma_i=1\)), where \(H_{i,t}\) has
+traded loading \(\ell_i^\top\sigma\,dZ_t\) and the state vector \(X_t\in\R^d\)
+(encompassing the \(L+1\) human states and optional model-state \(\xi_t\)) obeys
+\(dX_t = a_X(X_t)\,dt + \Gamma(X_t)\,dZ_t + \Gamma_\perp(X_t)\,dZ_t^\perp\)
+under the shared model \(\Mlaw\) (with \(\Shat=\Sigma\) and common drift error
+\(\bar e_t\)).
+
+\begin{proposition}[Intertemporal human-state hedging and ICAPM clearing]\label{prop:icapm}
+Assume \(\varphi_i(X,t)>0\) is \(C^{2,1}\) and solves principal \(i\)'s
+Hamilton--Jacobi--Bellman equation.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item The dynamic individual superintelligent portfolio decomposes into three
+    terms:
+    \begin{equation}\label{eq:merton_w}
+      w_{i,t}^* = \underbrace{(1-\tau_i)\ell_i}_{\text{liability hedge}}
+        + \underbrace{\tau_i\Sigma^{-1}(\mu_t+\bar e_t)}_{\text{myopic demand}}
+        + \underbrace{\tau_i\Sigma^{-1}\sigma\Gamma_t^\top\nabla_X\log\varphi_i(X_t,t)}_{\text{intertemporal hedge }\eta_{i,t}^{\rm int}}.
+    \end{equation}
+    For logarithmic principals (\(\tau_i=1\)), \(\eta_{i,t}^{\rm int}=0\).
+  \item \emph{Clearing with human-state factors.} Writing
+    \(\bar h^{\rm eff}=\sum_i s_i(1-\tau_i)\ell_i\),
+    \(C_{RX,t}=\sigma\Gamma_t^\top=\Cov_t^{\Mlaw}(dR_t,dX_t^\top)/dt\), and
+    \(\bar\lambda_t=\sum_i s_i\tau_i\nabla_X\log\varphi_i(X_t,t)\), market
+    clearing yields
+    \begin{equation}\label{eq:icapm_clear}
+      \mu_t = \frac{\Sigma(m-\bar h^{\rm eff})}{\bar\tau_t}
+            - \frac{1}{\bar\tau_t}\,C_{RX,t}\,\bar\lambda_t - \bar e_t.
+    \end{equation}
+    Consequently, even at \(\bar e_t=0\), a stock carries a nonzero pricing
+    factor beyond \(m-\bar h^{\rm eff}\) whenever it covaries with future
+    shocks to aggregate human risk tolerance, aggregate hedging demand, or the
+    shared model's own state.
+\end{enumerate}
+\end{proposition}
+
+The HJB derivation is in \Cref{app:icapm_proof}. To gauge the magnitude of
+\(\eta_{i,t}^{\rm int}\), take a single-asset \citet{KimOmberg1996}
+specialization (\(\ell_i=0\)) in which the market's Sharpe ratio
+\(X_t=\sigma_M/\bar\tau_t\) follows a mean-reverting Ornstein--Uhlenbeck
+process \(dX_t=k_X(\bar X-X_t)\,dt+\sigma_X\,dB_t\) with long-run mean
+\(\bar X=0.30\) (\(\bar\tau=0.50\), \(\sigma_M=0.15\)), speed \(k_X=0.20\)
+(half-life \(3.47\)~years), volatility \(\sigma_X=0.10\), and correlation
+\(\rho_X=\Corr(dZ_t,dB_t)=-0.80\)---capturing the fact that when aggregate
+human risk aversion falls, equity prices jump upward even as future expected
+returns decline. Because stocks pay off precisely when future investment
+opportunities deteriorate, non-logarithmic investors (\(\gamma_i>1\)) hold a
+\emph{positive} intertemporal hedge, raising the effective Sharpe ceiling above
+\eqref{eq:sharpe_ceiling}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Intertemporal hedging of stochastic human risk aversion.}
+Exact \citet{KimOmberg1996} Riccati solution evaluated at \(X_t=\bar X=0.30\)
+(\(\sigma_M=15\%\), \(k_X=0.20\), \(\sigma_X=0.10\), \(\rho_X=-0.80\)) for
+remaining horizon \(T\) (years). Entries are portfolio weights as a share of
+wealth.}
+\label{tab:kim_omberg}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\(T=1\) year} & \multicolumn{2}{c}{\(T=10\) years} & \multicolumn{2}{c}{\(T=30\) years}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Risk aversion} & \textbf{Myopic} & \textbf{Hedge} & \textbf{Total} & \textbf{Hedge} & \textbf{Total} & \textbf{Hedge} & \textbf{Total}\\
+\midrule
+\(\gamma=1\) (\(\tau=1.00\)) & 200.0\% & 0.0\% & 200.0\% & 0.0\% & 200.0\% & 0.0\% & 200.0\% \\
+\(\gamma=2\) (\(\tau=0.50\)) & 100.0\% & \(+3.8\%\) & 103.8\% & \(+21.2\%\) & 121.2\% & \(+26.2\%\) & 126.2\% \\
+\(\gamma=4\) (\(\tau=0.25\)) & 50.0\% & \(+2.9\%\) & 52.9\% & \(+17.9\%\) & 67.9\% & \(+23.3\%\) & 73.3\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Cref{tab:kim_omberg} shows that even with zero alpha, a superintelligent
+10-year investor with \(\gamma=2\) tilts \(+21.2\%\) of wealth above its
+myopic weight (\(+26.2\%\) at \(30\)~years), while a conservative \(\gamma=4\)
+investor adds \(+17.9\%\) at \(10\)~years and \(+23.3\%\) at \(30\)~years
+(nearly half as large as its \(50\%\) myopic weight). In a market of
+superintelligent optimizers, predicting \emph{other humans' future appetite for
+risk}---and hedging against it---replaces predicting earnings surprises.
+
+\subsection{Portfolios of models: pooling and endogenous diversity}\label{sec:diversity}
+
+Because no single model eliminates finite-sample or architectural error, a
+superintelligent adviser manages a \emph{portfolio of models} alongside a
+portfolio of securities. Suppose \(K\ge 1\) equal-weighted models have drift
+errors \(e_k=c+u_k\), where \(c\) is a common error (from shared history or
+training corpus) with \(c_\Sigma=\E[\dual{c}^2]\), and \(u_1,\dots,u_K\) are
+independent of each other and of \(c\) with mean zero and covariance \(\Psi\),
+writing \(\psi_\Sigma=\tr(\Sigma^{-1}\Psi)\). Assume developing and
+maintaining each independent model carries a fixed annual flow cost \(c_M>0\)
+(normalized as a share of aggregate wealth), while querying an existing model
+is non-rival at zero marginal cost.
+
+\begin{proposition}[Model pooling and the under-provision of diversity]\label{prop:diversity}
+Hold \(\Shat=\Sigma\) and \(\bar\eta=0\) in \Cref{thm:clearing}.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Single-model assignment versus pooling.} Aggregate decision loss
+    in \eqref{eq:loss} rewrites as
+    \(L=\tfrac{1}{2}\sum_i(s_i/\tau_i)\norm{h_i-\hh_i}^2+\tfrac{1}{2}\bar\tau\sum_{k=1}^K p_k\dual{e_k}^2\).
+    With \(K\) equally weighted models, \(\E[\dual{e_k}^2]=c_\Sigma+\psi_\Sigma\)
+    is independent of \(K\), while the consensus error falls as
+    \(\E[\dual{\bar e}^2]=c_\Sigma+\psi_\Sigma/K\). If every adviser instead
+    pools all \(K\) forecasts into \(\bar e\), clearing returns are unchanged
+    and client \(i\) gains
+    \begin{equation}\label{eq:pool_gain}
+      \Delta U_i^{\rm pool}(K) = \frac{\tau_i}{2}\left(1-\frac{1}{K}\right)\psi_\Sigma
+    \end{equation}
+    relative to random assignment to one model.
+  \item \emph{Three-tier diversity failure.} Suppose equilibrium consensus
+    error also imposes a market-wide real-allocation penalty
+    \(\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]\) with
+    \(\alpha_{\rm real}>0\) (\Cref{sec:incidence}). Treating \(K\ge 1\) as
+    continuous, the optimal numbers of independent models satisfy
+    \begin{equation}\label{eq:K_hierarchy}
+    \begin{gathered}
+      K^{\rm single} = 1, \qquad
+      K^{\rm priv}(s_i) = \max\!\left\{1,\;\sqrt{\frac{s_i\tau_i\psi_\Sigma}{2 c_M}}\right\},\\[4pt]
+      K^{\rm lic} = \max\!\left\{1,\;\sqrt{\frac{\bar\tau\psi_\Sigma}{2 c_M}}\right\}, \qquad
+      K^{\rm soc} = \max\!\left\{1,\;\sqrt{\frac{(\bar\tau+\alpha_{\rm real})\psi_\Sigma}{2 c_M}}\right\},
+    \end{gathered}
+    \end{equation}
+    where \(K^{\rm single}\) holds when clients cannot pool across models,
+    \(K^{\rm priv}(s_i)\) is built by an exclusive pooler of share \(s_i\),
+    \(K^{\rm lic}\) is built by vendors extracting \(100\%\) of clients'
+    pooling surplus via non-rival licensing, and \(K^{\rm soc}\) minimizes
+    \(\E[L]+\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]+K c_M\) over
+    \(K\ge 1\). Hence \(K^{\rm priv}(s_i)\le K^{\rm lic}\le K^{\rm soc}\) (with
+    strict inequalities whenever the larger optimum lies strictly above the
+    \(K=1\) corner), while \emph{none} removes the shared core error \(c_\Sigma\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In (i), \(\sum_k p_k\dual{e_k-\bar e}^2+\dual{\bar e}^2=\sum_k p_k\dual{e_k}^2\)
+collapses the first and third terms of \eqref{eq:loss}. Pooling averages the
+portfolios \(w_{ik}\) to \(\bar w_i\); the linear return is unchanged, and the
+quadratic variance reduction is
+\((2\tau_i K)^{-1}\sum_k\norm{w_{ik}-\bar w_i}^2=\tau_i(2K)^{-1}\sum_k\dual{e_k-\bar e}^2\),
+whose expectation is \eqref{eq:pool_gain}. In (ii), minimizing
+\(\tfrac{1}{2}A\psi_\Sigma/K + K c_M\) over \(K\ge 1\) gives
+\(K^*=\max\{1,\sqrt{A\psi_\Sigma/(2 c_M)}\}\)
+for \(A=s_i\tau_i\), \(\bar\tau\), and \(\bar\tau+\alpha_{\rm real}\),
+respectively; without pooling, \(\E[\dual{e_k}^2]\) is independent of \(K\), so
+the marginal private benefit of a second equally accurate model is zero.
+\end{proof}
+
+In our baseline two-stock covariance with independent component standard
+deviations of \(0.5\)~pp for \(c\) and \(1.0\)~pp for \(u_k\)
+(\(\psi_\Sigma=0.007222\), \(c_\Sigma=0.001806\), \(\bar\tau=0.5\)), pooling
+\(K=10\) models cuts expected squared consensus error by \(72.0\%\) and delivers
+\(16.25\)~bp/year to a client (\(9.03\)~bp at \(K=2\), \(14.44\)~bp at \(K=5\);
+at \(\tau=1\) the \(K=10\) gain is \(32.5\)~bp). At a fixed annual
+development cost of \(c_M=0.5\)~bp of aggregate wealth per model and
+\(\alpha_{\rm real}=1.5\), single-model assignment yields a natural monopoly
+(\(K^{\rm single}=1\)), an exclusive \(10\%\) wealth pool builds only
+\(K^{\rm priv}=2\) models (\(1.90\)), perfect non-rival licensing supports
+\(K^{\rm lic}=6\) (\(6.01\)), and the social optimum calls for
+\(K^{\rm soc}=12\) (\(12.02\)). Even perfect licensing cannot charge
+non-clients for the cleaner prices that a diverse ecosystem supplies to firms
+and savers. On the policy side, \citet[Theorem~3.7]{BlanchetXieXu2026} study
+Pigouvian adoption charges with lump-sum rebates to curb crowding in a
+strategic Kyle-type market; on the information-acquisition side,
+\citet[Lemma~2, Propositions~9--10]{Park2026} show in a competitive
+CARA--Gaussian noisy rational-expectations model that higher common-error share
+at fixed individual error variance directly degrades price informativeness and
+that, when only subscribers can validate untried independent research,
+worst-case evaluation and turnover can further depress research participation.
+
+\subsection{Market completion versus early resolution: the Hirshleifer collision}\label{sec:completion}
+
+Recall that each liability contains an orthogonal shock \(dN_i\) unspanned by
+existing stocks. Designing, verifying, and pricing contracts on large macro
+risks---industry wages, regional housing, cohort longevity---has historically
+been prohibitively costly \citep{Shiller1993,AthanasoulisShiller2000}.
+Superintelligent systems can lower that cost. Yet the \emph{very same} system's
+foresight \(H\) pushes in the opposite direction \citep[p.~568]{Hirshleifer1971}.
+
+\begin{theorem}[Market completion versus Hirshleifer insurance destruction]\label{thm:hirshleifer}
+Add a zero-net-supply contract with excess return
+\(dR_\eta=\mu_\eta\,dt+v_\eta\,d\eta\), where \(\eta\) is a standard Brownian
+motion independent of \(Z\) and \(v_\eta>0\). Client \(i\)'s liability loads on
+\(\eta\) with disclosed loading \(h_{i,\eta}\) (in units of \(v_\eta\)), mean
+\(\bar h_\eta=\sum_i s_i h_{i,\eta}\), under unbiased beliefs
+(\(\bar e=0\), \(\Shat=\Sigma\)).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Pre-revelation trading.} Optimal positions and the clearing drift
+    of the new contract are
+    \begin{equation}\label{eq:new_contract}
+      w_{i,\eta} = h_{i,\eta} + \frac{\tau_i\mu_\eta}{v_\eta^2}, \qquad
+      \mu_\eta = -\frac{v_\eta^2\bar h_\eta}{\bar\tau},
+    \end{equation}
+    leaving all positions and drifts in the original \(n\) stocks unchanged.
+    Relative to the incomplete market, the average client objective rises by
+    \begin{equation}\label{eq:comp_gain}
+      \Delta\bar U_\eta = \frac{v_\eta^2}{2}
+        \!\left(\sum_i \frac{s_i h_{i,\eta}^2}{\tau_i}
+              - \frac{\bar h_\eta^2}{\bar\tau}\right) \ge 0.
+    \end{equation}
+  \item \emph{Foresight destroys insurance.} If a system with foresight horizon
+    \(H\) makes the realization of \(\eta\) public before exposed clients can
+    contract (for instance, before a cohort enters the labor market or before
+    an annual wage contract is signed), then measured prior to revelation those
+    clients lose the \emph{entire} risk-sharing gain \(\Delta\bar U_\eta\) for
+    every period inside the foresight window.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Independence of \(\eta\) and \(Z\) splits \eqref{eq:client} additively.
+Previously, \(v_\eta^2 h_{i,\eta}^2/(2\tau_i)\) entered as a constant penalty.
+The first-order condition in \(w_{i,\eta}\) and \(\sum_i s_i w_{i,\eta}=0\)
+yield \eqref{eq:new_contract}; substituting gives client \(i\)'s net gain
+\(h_{i,\eta}\mu_\eta+\tau_i\mu_\eta^2/(2 v_\eta^2)+v_\eta^2 h_{i,\eta}^2/(2\tau_i)\),
+and weighting by \(s_i\) yields \eqref{eq:comp_gain} (nonnegative by
+Cauchy--Schwarz). Once \(\eta\) is revealed before contracting, the contract
+becomes a deterministic transfer sharing zero risk, leaving each client bearing
+the full unhedged ex-ante penalty \(v_\eta^2 h_{i,\eta}^2/(2\tau_i)\) and
+erasing \eqref{eq:comp_gain}.
+\end{proof}
+
+In our baseline (\(\tau=0.5\)), if types A and B also face opposite orthogonal
+wage shocks with \(6\%\) annual volatility (\(\bar h_\eta=0\)), introducing a
+wage contract raises \emph{each} client's objective by \(36.0\)~bp/year
+(\(18.0\)~bp at \(\tau=1\)) while pushing root-mean-squared tracking error
+against total supply from \(6.00\%\) to \(8.49\%\)---clients move further from
+the index precisely because they can now insure their wages. If foresight
+reveals those shocks before contracting, both lose the entire \(36.0\)~bp/year.
+Who cannot trade before revelation? Workers not yet employed, and generations
+not yet born \citep{BallMankiw2007}. As \(H\) lengthens, superintelligence
+simultaneously builds better insurance contracts and shrinks the set of people
+still standing behind the veil of ignorance eligible to buy them.
+
+\subsection{Can a superintelligent portfolio beat the market?}\label{sec:beat}
+
+Finally, we connect \(w_i^*\) to the growth-optimal portfolio \(\gop\) and the
+market \(m\). Completing the square in \(g(w)=r+w^\top\mu-\tfrac{1}{2}\norm{w}^2\)
+and substituting \eqref{eq:clearing} (with \(\bar\eta=0\) and
+\(z=\bar e+z_\Sigma\)) yields
+\begin{equation}\label{eq:gop}
+  \gop = \Sigma^{-1}\mu = \frac{m-\bar h}{\bar\tau} - \Sigma^{-1}z,
+  \qquad
+  g(\gop) - g(m) = \tfrac{1}{2}\norm{\gop - m}^2.
+\end{equation}
+Thus the market is growth-optimal if and only if
+\begin{equation}\label{eq:gop_cond}
+  \bar h + \bar\tau\Sigma^{-1}z = (1-\bar\tau)m.
+\end{equation}
+Letting \(x\in[0,1]\) be the share of wealth explicitly assigned to maximizing
+expected financial log growth \((\tau,h)=(1,0)\), and \((\bar\tau_H,\bar h_H)\)
+the averages of the remaining mandates, we obtain
+\begin{equation}\label{eq:x_share}
+  \gop - m = \frac{1-x}{x + (1-x)\bar\tau_H}\big[(1-\bar\tau_H)m - \bar h_H\big]
+             - \Sigma^{-1}z.
+\end{equation}
+Delegating every account to the same superintelligent system does \emph{not}
+make the market growth-optimal: even at \(x=0\), universal AI management obeys
+whatever objectives principals set (at \(\bar\tau=0.5\) and \(\bar h=z=0\),
+\(\gop=2m\) in Regime~B of \Cref{tab:regimes}, financed by borrowing \(100\%\)
+of wealth, and \(\gop=\tfrac{14}{9}m\) in Regimes~C\(_\mu\) and~C\(_\Sigma\)).
+Conversely, even if \(x\to 1\) (every dollar pursues log growth), a shared
+error \(z\) keeps \(\gop-m=-\Sigma^{-1}z\neq 0\).
+
+Four distinct metrics govern whether a portfolio ``beats the market'' (noting
+that for any exogenous positive benchmark \(Q_T\), maximizing
+\(\E\log(W_T/Q_T)=\E\log W_T-\E\log Q_T\) gives the same rule as maximizing
+\(\E\log W_T\) over the same unconstrained set):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Arithmetic return:} Active expected excess return is
+    \((w_{ij}-m)^\top\mu\), which is trivially inflated by leverage or priced
+    hedging exposures (\(\alpha_k\) in \eqref{eq:capm_alpha}).
+  \item \emph{The average dollar:} Clearing enforces
+    \(\sum_{ij}s_i p_j(w_{ij}-m)^\top dR=0\) identically before fees and costs
+    \citep{Sharpe1991}.
+  \item \emph{Expected log growth:} For any \(w\),
+    \(g(w)-g(m)=\tfrac{1}{2}(\norm{m-\gop}^2-\norm{w-\gop}^2)\). An informed
+    outsider trading against a common-error shift \(z\) (starting from
+    \(a=\gop-m\)) changes its log-growth edge by
+    \(\tfrac{1}{2}\dual{z}^2-a^\top z\)---which can even \emph{shrink} if
+    \(z=\Sigma a\) happens to push \(m\) toward \(\gop\). Note also that an
+    outsider maximizing \(g\) against a bullish monoculture shifts
+    \emph{toward cash}, earning higher log growth with \emph{lower} expected
+    arithmetic return and no arbitrage.
+  \item \emph{Realized wealth:} Whenever \(m_t=\gop_t\) throughout \([0,T]\),
+    every admissible wealth ratio \(W_t^w/W_t^m\) is a nonnegative
+    supermartingale \citep[Definition~3.1]{KaratzasKardaras2007}, so Markov's
+    inequality yields \(\Plaw(W_T^w\ge c W_T^m)\le 1/c\) for all \(c>1\). If
+    the exposure gap \((w_t-m_t)^\top\sigma_t\) is deterministic with
+    integrated squared norm \(q>0\), the exact exceedance probability is
+    \(1-\Phi((\log c+q/2)/\sqrt{q})\to 0\) as \(q\downarrow 0\). As epistemic
+    compression drives within-client active risk \(F\) (and hence relative
+    variance \(q\)) toward zero, the paradox of skill
+    \citep{FamaFrench2010,GilbertWells2019,MauboussinCallahan2020} strips
+    return-based manager comparisons of power, forcing evaluation toward client
+    matching and consensus calibration (\Cref{sec:id_summary,app:audit}).
+\end{itemize}

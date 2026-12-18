@@ -308,3 +308,100 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   0.4 with taubar = 0.75, which the model does not allow (no hedges: Sharpe = 0.15/0.75 = 0.2).
   The paper uses 0.2, consistent with Table A.2.
 
+## 9. Monograph rewrite: six-section arc, four layers, four forces (2026-12-18)
+
+- **Question:** Restructure *On the Superintelligent Portfolio* from a short static body plus
+  three bolted-on appendices into a unified, ambitious Tausch Capital Labs monograph organized
+  around the arc: Introduction -> Framework & Definitions -> Superintelligent Asset Pricing ->
+  The Superintelligent Portfolio -> Reflexivity, Feedback & Fragility -> The Superintelligent
+  Capital Market -> Conclusion & Five Open Problems, with Appendices A (proofs and constraints)
+  and B (empirical audit protocol).
+- **Structural changes in `tex/superintelligence/`:**
+  - Updated `\labsPaper{otsip}{2026-12-18}` (preserving `otsip` slug) and subtitle
+    *Forecast Convergence, Human Agency, Monoculture, and Reflexivity*.
+  - Modularized into `main.tex`, `sec1_intro.tex` through `sec7_conclusion.tex`,
+    `app_proofs.tex`, and `app_audit.tex`; removed superseded `appendix_stock.tex`,
+    `appendix_market.tex`, and `appendix_feedback.tex` (preserved in git history at `bf1ce7c`).
+  - Added formal four-knob Definition 2.1 (superintelligent investment system) and
+    Definition 2.2 (three superintelligent portfolios: `w_i*(phi)`, `pi^G`, `m*(phi)`),
+    four-layer architecture (Figure 1, separating manager-layer `p_j` from model-layer `phi`),
+    and four forces (epistemic compression = alignment + foresight, human agency & governance,
+    algorithmic monoculture, and reflexivity).
+  - Shifted baseline numerical calibration from `tau = 1` to `tau = 0.5` (`gamma = 2`,
+    market premium `4.50%`, `S_M = 0.30`) to eliminate confusion with logarithmic utility
+    (retaining `tau = 1` explicitly in the wealth-selection clock).
+  - Demoted single-stock hit rates (formerly Prop C.4) to Remark 3.3, merged Section 6
+    volatility timing with multi-year foresight (Section 3.4), dropped the contrived
+    adviser-swap example and standalone Section 4 walkthrough, moved short-sale limits to
+    Appendix A.5, and moved the synthetic-mandate audit protocol to Appendix B.
+  - Added 7 vector TikZ/pgfplots figures fed directly from `data/superintelligence/results/fig_*.dat`.
+- **New theory & verification (`python3 code/superintelligence/check_monograph.py` -> `data/superintelligence/results/monograph.txt`):**
+  - **Theorem 2.3 / Prop A.1 (unified clearing with `Sigma_hat` and hedge-proxy error `eta_i`):**
+    500 random markets; max clearing error `2.22e-14`, max loss-decomposition error `1.07e-14`.
+    Separates `z_tot = e_bar + z_Sigma + Sigma_hat eta_bar / tau_bar` from
+    `z_port = e_bar + (Sigma - Sigma_hat)(m - h_hat_bar) / tau_bar` plus cross term `eta_bar' z_port`.
+  - **Proposition 3.4 (primitive characteristic-learning floor & structural breaks):**
+    `n=20, p=5, T=40`: exact `0.122215` vs MC `0.122447`; post-break (`p=5`, `sd_break=2 pp`,
+    `vol=15%`, `T_pre = inf`): `kappa_rms = 0.286` (5 yr), `0.275` (10 yr), `0.256` (20 yr),
+    `0.217` (50 yr).
+  - **Section 3.3 / Table 2B (scalar vs. Nagao 1973 matrix covariance detection):**
+    Scalar `E[z]=2`: `alpha=7/9` (`13.23%` vs `15%`) needs `135` obs (`126.7` asymp); `alpha=5/9`
+    needs `27` obs. Unknown-direction rank-1 Nagao (`alpha=7/9`): `514` (`n=10`), `4,924` (`n=100`),
+    `24,524` (`n=500`). Unknown single-pair correlation `r=0.4`: `130` (`n=10`), `1,255` (`n=100`),
+    `6,255` (`n=500`); MC verify at `n=10, N=130`: `E[z]=1.993` vs exact `1.998`.
+  - **Theorem 3.7 (endogenous-weight multi-asset Gordon equilibrium, Fig. 3):**
+    `n`-stock Jacobian verified against 4-stock central finite differences (`9.78e-10`). Two-stock
+    calibration (`Pi_1^0=25, Pi_2^0=50, m_2=66.67%, tau=0.5, r=2%, v=0.0325, rho=5/13, Delta=0.04`):
+    damping `0.60`, `P_2/P_1 = 2.429` at `e=1 pp` (vs `3.000` fixed-`c`), survives `e=2 pp`
+    (`P_2/P_1 = 3.500, m_2=77.78%`), and hits simultaneous value-and-growth blow-up at
+    `e_max = 3.00%`, `m_2^crit = 11/12 = 91.67%` (diversification contagion).
+  - **Proposition 4.1 (adoption phase transition & Kleinberg-Raghavan pricing paradox, Fig. 4):**
+    `S_M=0.30, kappa_H=2.0, ||b||=6%, tau=0.5`: hedge share rises from `0.36%` (`phi=0`) to
+    `59.02%` (`phi=0.95`) and `97.30%` (`phi=0.99`). KR paradox (`sig_H^2=0.09, sig_AI^2=0.01`):
+    private gain `200 bp`, individual loss `225 -> 25 bp`, consensus loss `0 -> 25 bp`.
+  - **Section 4.2 / Fig. 5 / Table 3 (four-regime calibration at `tau=0.5`):**
+    `L_A = 72.0 bp`, `L_agree = 36.0 bp`, `L_B = 0`, `L_Cmu = L_Csig = 11.11 bp` (true prem
+    `4.50% -> 3.50%`, `alpha=7/9`, cash shift `2/9`, break-even `z* = 2.55 pp`, `V_match = 72.0 bp`).
+  - **Proposition 4.4 / Table 4 (ICAPM intertemporal human-state hedging, Kim-Omberg 1996):**
+    `X_bar=0.30, k_X=0.20, sig_X=0.10, rho_X=-0.80, sig_M=0.15`: RK4 Riccati gives `+21.2%` (10 yr)
+    and `+26.2%` (30 yr) hedge at `gamma=2`, `+17.9%` / `+23.3%` at `gamma=4`, `0.0%` at `gamma=1`.
+  - **Proposition 4.5 (endogenous model diversity):**
+    At `c_M = 0.5 bp/yr, alpha_real = 1.5, tau=0.5`: `K_single=1`, `K_priv(s=10%)=2` (`1.90`),
+    `K_lic=6` (`6.01`), `K_soc=12` (`12.02`).
+  - **Proposition 5.1 / Table 5 (two-tier echo at `G=0.90`):**
+    `N=100` manager-aware (`2.220` vol ratio, `9.26x` long-run) vs `M=4` model-aware (`1.577`, `3.77x`)
+    vs `M=2` (`1.420`, `2.64x`) vs `M=1` fully aware (`1.345`, `1.90x`).
+  - **Theorem 5.4 / Fig. 6 (closed-loop risk-model equilibrium with finite persistence):**
+    `sig_0=15%, tau=0.5, rho=0.96, rho_v=0.85 (D_v=5.2174), lam=0.08`: exact `phi_fold(v_0)=0.9276`;
+    at `phi=1.0`, `eps_fold = -31.83% (-2.12 sigma), u_fold = -59.90%`. 120-node Gauss-Hermite
+    self-confirming fixed point: `phi=0.80 -> vol* 15.85%, skew -0.738, ex_kurt +1.310`;
+    `phi=0.89 -> vol* 16.93%, skew -1.535, ex_kurt +7.516`. Small-`theta` skew coeff verified at
+    `-6.0000`.
+  - **Proposition 5.6 / Table 6 (symmetric Kyle-monoculture equilibrium):**
+    100 random economies verified to `1e-12`. At `sig_s=sig_u=1`: diverse (`sc=0, se=1.0`, indiv `50.0%`)
+    reaches `R^2=40.0%` (`N=2`) and `97.1%` (`N=100`); monoculture (`sc=0.5, se=0.1`, indiv `79.4%`)
+    reaches `53.1%` (`N=2`), `79.2%` (`N=100`), capped at `80.0%`.
+  - **Theorem 6.1 / Fig. 7 (unified AI-transition equilibrium) & Prop 6.2 (`q`-theory DWL):**
+    Exact closed form `m_A* = 1/2 + [Delta/(2 a_0(e) + Delta)] h_eff` verified to `1e-12`. At `h_eff=0.15`,
+    `m_A*=55.0%, alpha_A=-53.8 bp, S_M=0.2967, S*=0.3027`; at `h_eff=0.30`, `Pi_A/Pi_T = 1.500` (`e=0`)
+    vs `1.632` (`e=1 pp`), `m_A* = 60.0% -> 62.0%`. `q`-theory DWL (`q=1, phi_q=10, e=1 pp`):
+    `0.06%` (`Pi=10`), `0.56%` (`Pi=25`), `5.00%` (`Pi=50`), `80.00%` (`Pi=80`) of capital.
+- **Wrong turns caught by the script:**
+  1. Initial loss check for Theorem 2.3 put `z_tot` instead of `z_port` in `Sigma^-1 mu - Sigma_hat^-1(mu+e_bar)`;
+     fixed to `z_port = z_tot - Sigma eta_bar / tau_bar` (error `0.215 -> 1.07e-14`).
+  2. Initial two-stock `e_max` in Theorem 3.7 only checked stock 2 (`r + v/tau - g_2 = 3.33%`),
+     missing stock 1's beta collapse when `m_2` grows; exact ceiling is `3.00%` at `m_2^crit = 11/12`
+     (both stocks diverge simultaneously).
+- **Citation checks (entry 7 follow-up & 3 additions):**
+  - Verified headline claims for `Hsieh1991`, `FilimonovSornette2012`, `HardimanBercotBouchaud2013`,
+    `HeemeijerEtAl2009`, `DanielssonValenzuelaZer2018` (banking crises), `KhandaniLo2011`,
+    `DanielssonShinZigrand2004`, `ThurnerFarmerGeanakoplos2012`, `GenslerBailey2020`, and
+    `DanielssonMacraeUthemann2022` via published web abstracts/summaries (not full local PDFs;
+    note remains open for full-PDF verification before external journal submission).
+  - Added `KimOmberg1996`, `Nagao1973`, and `Hayashi1982` to `references.bib` (verified volume/pages
+    for Kim-Omberg and Nagao via web search; classic citation for Hayashi; DOIs omitted pending
+    direct lookup).
+- **Layout:** `main.pdf` compiles cleanly with TeX Live 2017 (`latexmk -pdf`, zero warnings, zero
+  overfull hboxes, 59 pages total: p. 1 title/abstract, p. 2 TOC, pp. 3–48 main body [Sections 1–7],
+  pp. 49–54 Appendices A–B, pp. 55–59 References). Title page and all 7 figures visually inspected.
+

@@ -1,0 +1,491 @@
+% ==============================================================================
+% SECTION 6: THE SUPERINTELLIGENT CAPITAL MARKET
+% ==============================================================================
+\section{The Superintelligent Capital Market}\label{sec:market}
+
+We now zoom out from a single portfolio and its feedback loops to the
+macroeconomic capital market. Four questions govern the long run: who owns the
+machine when AI reshapes labor income; who actually pays when a shared model
+errs (including through real capital misallocation); which mandates survive
+wealth selection and payouts; and where this public-market logic ends in
+private capital.
+
+\subsection{Who owns the machine? The AI-transition equilibrium}\label{sec:ai_transition}
+
+Return to the endogenous-weight two-stock Gordon economy of
+\Cref{thm:endo_gordon} with symmetric covariance (\(\Sigma_{11}=\Sigma_{22}=v\),
+\(\Sigma_{12}=\rho v\), \(-1<\rho<1\)), risk tolerance \(\bar\tau\),
+\(\Delta=v(1-\rho)/\bar\tau>0\), cash rate \(r\), and initially identical
+fundamentals: traditional firms (stock~\(T\)) and AI-capital firms
+(stock~\(A\)) share normalized share counts \(S_A=S_T=1\), dividend flows
+\(D_A=D_T=1\), and true dividend growth \(g_A=g_T=g\). Let
+\(a_0(e)=r+v(1+\rho)/(2\bar\tau)-g-e\) denote the symmetric baseline dividend
+yield under a uniform shared growth overestimate \(e\ge 0\), assuming
+\(a_0(e)>0\).
+
+Suppose workers own wealth share \(s_W\in(0,1)\) and face two kinds of
+AI-displacement exposure per dollar of financial wealth: (a)~a traded shock in
+which future earnings fall when AI capital outperforms traditional firms,
+inducing an unsubsidized hedge target \(h_W=(-\eta,\eta)^\top\) (remembering
+income enters with the opposite sign to a liability), where a fiscal
+redistribution policy replaces fraction \(\theta_{\rm tr}\ge 0\) of that
+displacement; and (b)~an orthogonal, unspanned wage shock of volatility
+\(v_\eta\) with loading \(h_{W,\eta}=\eta_\perp(1-\theta_{\rm tr})\). Capital
+owners hold share \(1-s_W\) with \(h_K=0\) (and orthogonal loading
+\(h_{K,\eta}=0\)), isolating workers' demand before financing taxes on owners;
+both groups share common risk tolerance \(\tau_W=\tau_K=\bar\tau\) (needed for
+the group portfolio weights and Hirshleifer gain below, while aggregate clearing
+depends only on \(\bar\tau\)).
+Define the \emph{effective aggregate displacement hedge}
+\[
+  h_{\rm eff} = s_W(1-\theta_{\rm tr})\,\eta, \qquad
+  \bar h = (-h_{\rm eff},\; h_{\rm eff})^\top,
+\]
+and assume \(|h_{\rm eff}|<\tfrac{1}{2}+a_0(e)/\Delta\).
+
+\begin{theorem}[The AI-transition equilibrium]\label{thm:ai_transition}
+Combining \Cref{thm:clearing}, \Cref{prop:foresight}, \Cref{thm:endo_gordon},
+\Cref{thm:hirshleifer}, and \Cref{prop:payout} yields four linked effects
+(mixing endogenous-weight clearing, fixed-covariance foresight sensitivity, and
+the fixed-weight payout benchmark):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact endogenous weights, valuations, and required returns.} The
+    unique interior equilibrium has AI capitalization weight, relative price,
+    and required-return spread
+    \begin{equation}\label{eq:ai_closed}
+    \begin{gathered}
+      m_A^*(h_{\rm eff},e) = \frac{1}{2} + \frac{\Delta}{2 a_0(e)+\Delta}\,h_{\rm eff},
+      \qquad
+      \frac{P_A^*}{P_T^*} = \frac{2 a_0(e)+\Delta(1+2 h_{\rm eff})}{2 a_0(e)+\Delta(1-2 h_{\rm eff})},\\[4pt]
+      c_T^* - c_A^* = \frac{4 a_0(e)\Delta}{2 a_0(e)+\Delta}\,h_{\rm eff}.
+    \end{gathered}
+    \end{equation}
+    Whenever \(h_{\rm eff}>0\), AI capital commands a higher multiple
+    (\(\Pi_A^*>\Pi_T^*\)), a larger market weight (\(m_A^*>\tfrac{1}{2}\)), a
+    lower perceived and physical expected return (\(c_A^*<c_T^*\),
+    \(c_A^*-e<c_T^*-e\)), and a negative \emph{perceived} CAPM alpha; its
+    \emph{physical} CAPM alpha is
+    \(\alpha_A=\frac{v(1-\rho)(1-2\delta_m)}{v_M}\,h_{\rm eff}\big[\frac{e\Delta}{2a_0(e)+\Delta}-\frac{v(1+\rho)}{2\bar\tau}\big]\)
+    (where \(\delta_m=m_A^*-\tfrac{1}{2}\)), which includes the positive term
+    \(+e(\beta_A-1)\) from \eqref{eq:capm_alpha} and stays strictly negative
+    whenever \(\frac{e\Delta}{2a_0(e)+\Delta}<\frac{v(1+\rho)}{2\bar\tau}\)---in
+    particular at \(e=0\), and for every \(e\ge 0\) with \(a_0(e)>0\) whenever
+    \(r\le g\)---but can turn positive when \(r>g\) and \(e\) is sufficiently
+    large. Under \(\tau_W=\tau_K=\bar\tau\), workers overweight AI capital
+    (\(w_A^W=m_A^*+(1-s_W)(1-\theta_{\rm tr})\eta>m_A^*\)) and capital owners
+    underweight it (\(w_A^K=m_A^*-h_{\rm eff}<m_A^*\)); from \eqref{eq:gop},
+    the physical-law growth-optimal portfolio places wealth weight
+    \(\gop_A=(m_A^*-h_{\rm eff})/\bar\tau - e/[v(1+\rho)]\) in AI capital
+    (reducing to \((m_A^*-h_{\rm eff})/\bar\tau\) at \(e=0\)), so whenever
+    \(\ones^\top\gop=1/\bar\tau-2e/[v(1+\rho)]>0\) its risky-sleeve share
+    \(\gop_A/(\ones^\top\gop)\) lies strictly below \(m_A^*\) (and represents a
+    long-only risky-sleeve share when \(\gop_A,\gop_T>0\); for
+    \(e\ge v(1+\rho)/(2\bar\tau)\) the GOP is net short the risky market). Raising fiscal insurance \(\theta_{\rm tr}\) shrinks
+    \(h_{\rm eff}\), lowering \(P_A^*/P_T^*\) and raising \(c_A^*\) (and
+    reversing the tilt altogether if \(\theta_{\rm tr}>1\)).
+  \item \emph{Strict complementarity with shared optimism.} Because
+    \(a_0'(e)=-1<0\),
+    \begin{equation}\label{eq:ai_comp}
+      \frac{\partial^2 m_A^*}{\partial h_{\rm eff}\,\partial e}
+      = \frac{2\Delta}{\big[2 a_0(e)+\Delta\big]^2} > 0,
+    \end{equation}
+    and similarly \(\partial^2(P_A^*/P_T^*)/(\partial h_{\rm eff}\,\partial e)>0\).
+    Displacement hedging lengthens AI's duration \(\Pi_A^*\), which strictly
+    magnifies how strongly a uniform \(1\)~pp growth overestimate inflates AI's
+    relative price and market share.
+  \item \emph{Asymmetric foresight and the fiscal-insurance trap.} Because
+    \(\Pi_A^*>\Pi_T^*\) implies \(\rho_A=\Pi_A^*/(1+\Pi_A^*)>\rho_T\), adding
+    \(H\ge 1\) years of dividend foresight (evaluated as a sensitivity holding
+    the equilibrium multiples and covariance inputs fixed, since changing risk
+    would also alter \(\Sigma\)) lowers AI capital's return
+    volatility by a strictly smaller fraction than traditional firms'
+    (\(1-\rho_A^H < 1-\rho_T^H\)). Meanwhile, if foresight reveals the
+    orthogonal displacement shock \(\eta_\perp\) before workers enter the labor
+    market, it destroys the private risk-sharing gain
+    \(\tfrac{v_\eta^2}{2\bar\tau}s_W(1-s_W)(1-\theta_{\rm tr})^2\eta_\perp^2\)
+    per period, pushing the burden of displacement insurance onto fiscal policy
+    \(\theta_{\rm tr}\)---which in turn reprices AI capital through part~(i).
+  \item \emph{Payout-driven ownership drift.} In the logarithmic-mandate
+    selection benchmark (\Cref{prop:payout}, with fixed supply weights \(m\)
+    and no external flows other than payouts), if an informed human-serving fund
+    pays out consumption benefits at rate \(c_H\) while a rival pool holding
+    the shared bias \(e\) (\(\kappa=\dual{e\ones}\)) reinvests all wealth
+    (\(c_A=0\), \(\delta=c_H\)), the biased pool absorbs almost all wealth
+    (\(x_t\to 0\) a.s.) whenever \(\delta>\kappa^2/2\); if the human fund also
+    carries a traded displacement hedge \(h_W\) around \(\gop\) at unit
+    tolerance, its log-growth deficit widens by \(\tfrac{1}{2}\norm{h_W}^2\).
+\end{enumerate}
+\end{theorem}
+
+The proof is in \Cref{app:ai_proof}. The familiar intuition says a worker
+should \emph{underweight} her employer's stock; \Cref{thm:ai_transition} embeds
+into equilibrium the companion hedging motive of the AI era: \emph{the displaced
+worker buys the stock of the machine that replaces her}. That individual
+hedging channel is already modeled by \citet{BergEtAl2026}, who show that
+workers facing higher occupational AI exposure hold more equity (especially
+when human capital is large relative to financial wealth, such as for younger
+workers) and report supporting empirical evidence from linked Norwegian
+administrative data alongside post-ChatGPT labor-market shifts. The distinctive
+contribution of \Cref{thm:ai_transition} is closing that hedging demand inside
+endogenous-weight market clearing---linking it to strict complementarity with
+uniform shared growth optimism \eqref{eq:ai_comp}, asymmetric foresight, the
+Hirshleifer fiscal-insurance trap, and payout-driven ownership drift. \Cref{fig:ai_transition}(a) evaluates the exact
+formula at our baseline (\(r=2\%\), \(g=2.5\%\), \(\bar\tau=0.5\),
+\(v=0.0325\), \(\rho=5/13\), so \(a_0(0)=0.04\), \(\Delta=0.04\), and
+\(\Pi_A=\Pi_T=25\) at \(h_{\rm eff}=0\)). With \(s_W=0.5\), \(\theta_{\rm tr}=0\),
+and \(\eta=0.30\) (\(6\%\) annual displacement volatility per dollar of worker
+wealth, so \(h_{\rm eff}=0.15\)):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item At \(e=0\), AI's multiple rises from \(25.00\) to \(27.78\) while
+    traditional firms fall to \(22.73\); \(m_A^*\) climbs from \(50.0\%\) to
+    \(55.0\%\); required returns diverge from \(6.50\%\) to \(6.10\%\) (AI) vs.\
+    \(6.90\%\) (traditional), giving AI a CAPM alpha of \(-53.8\)~bp; workers
+    hold \(70.0\%\) in AI, capital owners hold \(40.0\%\), and \(\gop\) holds
+    \(80.0\%\) of wealth in AI (out of \(200\%\) gross risky exposure, i.e., a
+    \(40\%\) risky-sleeve share, \(15\)~pp below \(m_A^*\)). Note the Sharpe
+    ceiling barely budges: \(S_M=0.2967\) versus \(S^*=0.3027\).
+  \item At \(h_{\rm eff}=0.30\) (stronger displacement exposure), \(e=0\) gives
+    \(\Pi_A^*=31.25\) vs.\ \(\Pi_T^*=20.83\) (a \(1.500\) price ratio),
+    \(m_A^*=60.0\%\), \(\alpha_A=-94.3\)~bp, and \(w_A^W=90.0\%\) vs.\
+    \(w_A^K=30.0\%\). Adding a \(1\)~pp uniform overestimate \(e=0.01\) lifts
+    \(\Pi_A^*\) to \(43.86\), widens \(P_A^*/P_T^*\) from \(1.500\) to
+    \(1.632\), and pushes \(m_A^*\) to \(62.0\%\) (at \(h_{\rm eff}=0.40\),
+    \(P_A^*/P_T^*\) jumps to \(1.941\) and \(m_A^*=66.0\%\)).
+  \item Meanwhile, \(H=5\) years of foresight cuts traditional-firm volatility
+    by \(20.9\%\) at \(h_{\rm eff}=0.30\), versus only \(14.6\%\) for AI
+    capital (\(21.9\%\) vs.\ \(13.5\%\) at \(h_{\rm eff}=0.40\)).
+\end{itemize}
+A superintelligent capital market can therefore be dominated in market
+capitalization by AI firms and simultaneously offer a \emph{lower} expected
+return on them---while making them fragile both to small uniform growth errors
+and to shifts in fiscal redistribution \(\theta_{\rm tr}\). (As a side note on
+cross-sectional informativeness across firm sizes, the empirical literature
+diverges: \citealp{FarboodiMatrayVeldkampVenkateswaran2022} find historical
+gains concentrated in data-rich large growth firms, whereas
+\citealp[Section~7]{Li2026} finds a counterfactual data-technology advance lifts
+price informativeness by \(4.4\)~pp in the smallest quintile versus \(2.3\)~pp
+in the largest.)
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.47\textwidth,
+  height=4.8cm,
+  title={(a) AI-capital weight and holdings},
+  xlabel={Effective displacement hedge $h_{\rm eff}$},
+  ylabel={Portfolio or market weight in AI (\%)},
+  xmin=0, xmax=0.40, ymin=15, ymax=122,
+  legend pos=north west,
+  legend style={font=\tiny},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=he, y=wW0]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Workers $w_A^W$ ($e=0$)}
+  \addplot[labIndigo!65, line width=1.1pt, dashed] table[x=he, y=mA1]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Market $m_A^*$ ($e=1$~pp)}
+  \addplot[labInk, line width=1.1pt] table[x=he, y=mA0]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Market $m_A^*$ ($e=0$)}
+  \addplot[labMuted, line width=1.05pt, dotted] table[x=he, y=wK0]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Owners $w_A^K$ ($e=0$)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.47\textwidth,
+  height=4.8cm,
+  title={(b) Long-run survival boundary},
+  xlabel={Rival's error Sharpe norm $\kappa=\dual{e}$},
+  ylabel={Payout gap $\delta=c_I-c_B$ (bp/year)},
+  xmin=0, xmax=0.45, ymin=0, ymax=650,
+  legend pos=north west,
+  legend style={font=\tiny},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=kappa, y=delta_bp]{\datdir/fig_survival.dat};
+  \addlegendentry{$\delta = \kappa^2/2$ (unhedged)}
+  \addplot[labMuted, line width=1.05pt, dashed] table[x=kappa, y=delta_hdg_bp]{\datdir/fig_survival.dat};
+  \addlegendentry{$\delta = \kappa^2/2 - 18$~bp (hedged)}
+  \draw[labRule, dotted, line width=0.8pt] (axis cs:0,400) -- (axis cs:0.45,400);
+  \node[font=\tiny, text=labMuted, anchor=north east] at (axis cs:0.445,392) {$4\%$ payout ($\kappa^*=0.283$)};
+  \node[font=\scriptsize, text=labInk, align=center] at (axis cs:0.105,270) {Biased / low-payout\\dominates};
+  \node[font=\scriptsize, text=labIndigo, align=center] at (axis cs:0.355,155) {Informed\\dominates};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The AI-transition equilibrium and wealth-selection boundary.}
+Panel~(a) evaluates \Cref{thm:ai_transition} at \(r=2\%\), \(g=2.5\%\),
+\(\bar\tau=0.5\), \(v=0.0325\), \(\rho=5/13\), \(s_W=0.5\): displacement
+hedging lifts AI's market weight \(m_A^*\) linearly (and faster under uniform
+optimism \(e=1\)~pp, from \(50\%\) to \(66\%\) at \(h_{\rm eff}=0.40\)), while
+workers load up on AI capital and owners (and the GOP's risky sleeve) tilt away.
+Panel~(b) maps the survival cutoff \(\delta=\kappa^2/2\) (\Cref{prop:payout}):
+above the curve, even a fully informed fund vanishes against a zero-payout
+biased rival.}
+\label{fig:ai_transition}
+\end{figure}
+
+\subsection{Incidence: who pays for a shared error?}\label{sec:incidence}
+
+Four distinct quantities measure the cost of the same \(1\)~pp shared error,
+and they answer different questions and must never be added together:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Portfolio decision loss} (\(\tfrac{1}{2}\bar\tau\kappa^2\)):
+    \(11.1\)~bp/year at \(\bar\tau=0.5\) (or \(22.2\)~bp/year at
+    \(\bar\tau=1\)) in \Cref{tab:regimes}---what a client gives up by not
+    moving \(2/9\) of wealth into cash at prevailing inflated prices.
+  \item \emph{Forward market-premium shift} (\(-m^\top z\)): a \(100\)~bp/year
+    reduction in the true expected excess return earned while the error
+    persists.
+  \item \emph{Buyer--seller cohort transfer}: at fixed required return, a
+    \(1\)~pp growth overestimate lifts a stock with \(\Pi^0=25\) (\(4\%\)
+    yield) to \(\Pi^e=33\tfrac{1}{3}\) (\(3\%\) yield). A retiree selling
+    receives a third more; a young worker contributing to a pension pays a
+    quarter of the purchase price above unbiased value, losing that quarter if
+    the error immediately corrects. A buy-and-hold owner who never trades
+    through the cycle experiences neither transfer.
+  \item \emph{Deadweight real-investment misallocation}: when corporate
+    managers, lenders, and boards read prices as investment signals
+    \citep{Hayek1945,BondEdmansGoldstein2012}---or issue overpriced equity to
+    fund expansion---a shared error moves physical capital into the wrong
+    firms, producing a true social loss rather than a zero-sum transfer.
+\end{enumerate}
+
+A simple neoclassical \(q\)-theory calculation \citep{Hayashi1982} illustrates
+the fourth cost and motivates (rather than directly pinning down the units of)
+the \(\alpha_{\rm real}\) externality in \Cref{prop:diversity}.
+
+\begin{proposition}[Real-investment deadweight loss under a shared error]\label{prop:q_dwl}
+Consider a firm with existing capital \(K_0>0\) and true marginal Tobin's
+\(q_k\ge 1\), choosing investment \(I\) subject to quadratic adjustment cost
+\(\tfrac{1}{2}\phi_q (I/K_0)^2 K_0\) (\(\phi_q>0\)). If the firm invests using
+the market-implied \(\hat q_k = q_k(P_k^e/P_k^0) = q_k/(1-e\Pi_k^0)\) under a
+uniform shared growth error \(e\in(0,1/\Pi_k^0)\) (maximizing
+\(\hat q_k I - I - \tfrac{1}{2}\phi_q(I/K_0)^2 K_0\)), then the deadweight loss
+in true firm value per unit of capital relative to the informed optimum
+\(I^*/K_0=(q_k-1)/\phi_q\) is
+\begin{equation}\label{eq:q_dwl}
+  \mathrm{DWL}_k = \frac{(\hat q_k - q_k)^2}{2\phi_q}
+                 = \frac{q_k^2}{2\phi_q}\left(\frac{e\Pi_k^0}{1 - e\Pi_k^0}\right)^{\!2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Optimal investment is \(\hat I/K_0=(\hat q_k-1)/\phi_q\). True net surplus per
+unit of capital is \(S(i)=(q_k-1)i-\tfrac{1}{2}\phi_q i^2\), which is quadratic
+with maximum at \(i^*=(q_k-1)/\phi_q\). Completing the square gives
+\(S(i^*)-S(\hat i)=\tfrac{1}{2}\phi_q(\hat i-i^*)^2=(\hat q_k-q_k)^2/(2\phi_q)\).
+\end{proof}
+
+Because \eqref{eq:q_dwl} scales with the \emph{square} of
+\(e\Pi_k^0/(1-e\Pi_k^0)\), real-investment waste grows sharply with duration.
+Note the units: \eqref{eq:q_dwl} measures deadweight loss \emph{per unit of
+physical capital} \(K_0\) at a single investment decision, whereas static
+portfolio loss \(L\) is annual and per dollar of \emph{financial wealth} \(W\);
+comparing them directly---or calibrating \(\alpha_{\rm real}\) multiplying
+\(\E[\dual{\bar e}^2]\) in \eqref{eq:K_hierarchy}---therefore requires
+specifying the investment frequency, the capital-to-wealth ratio \(K_0/W\), and
+the mapping from vector forecast errors \(\bar e\) to firms' marginal \(q\).
+Taking \(q_k=1\) (around the margin) and
+\(\phi_q=10\) under a \(1\)~pp uniform error: at \(\Pi_k^0=10\), overvaluation
+is \(11.1\%\) and \(\mathrm{DWL}_k=0.06\%\) of capital (\(6.2\)~bp); at
+\(\Pi_k^0=25\), overvaluation is \(33.3\%\) and \(\mathrm{DWL}_k=0.56\%\)
+(\(55.6\)~bp); at \(\Pi_k^0=50\), overvaluation is \(100.0\%\) and
+\(\mathrm{DWL}_k=5.00\%\) of capital (\(500\)~bp---nine times the loss at
+\(\Pi=25\)); and at \(\Pi_k^0=80\), overvaluation reaches \(400\%\) and
+\(\mathrm{DWL}_k=80.0\%\) of capital. If firms themselves adopt the exact same
+foundation model that prices their shares, market prices teach corporate
+managers nothing new, leaving \eqref{eq:q_dwl} unopposed.
+
+\subsection{The wealth-selection clock and payout reversal}\label{sec:selection}
+
+Even if someone discovers a shared error \(e\neq 0\) and trades against it, how
+fast does capital selection drive the biased mandate out of the market?
+
+\begin{proposition}[The wealth-selection clock]\label{prop:clock}
+Hold \(m\) and \(\Sigma\) fixed. Two logarithmic-growth mandates,
+\((\tau,h)=(1,0)\), share the market without flows: an informed mandate
+forecasting \(\mu_t\) holds wealth share \(x_t\in(0,1)\), and a biased mandate
+forecasting \(\mu_t+e\) (\(e\neq 0\) constant) holds \(1-x_t\). Then
+\(\mu_t=\Sigma m-(1-x_t)e\), and the log wealth odds
+\(\ell_t=\log\{x_t/(1-x_t)\}\) follow
+\begin{equation}\label{eq:clock}
+  d\ell_t = \tfrac{1}{2}\kappa^2\,dt + \kappa\,dB_t, \qquad \kappa^2 = \dual{e}^2,
+\end{equation}
+for a standard Brownian motion \(B\), independent of the current share \(x_t\).
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:clearing} with \(\bar h=0\), \(\bar\tau=1\), and
+\(\bar e=(1-x_t)e\), \(\mu_t=\Sigma m-(1-x_t)e\). Portfolio difference
+\(w^I-w^B=-\Sigma^{-1}e\) is independent of \(\mu_t\). By It\^o's formula,
+\(d\log(W_t^I/W_t^B)\) has drift
+\(-e^\top\Sigma^{-1}\mu_t+\tfrac{1}{2}[(\mu_t+e)^\top\Sigma^{-1}(\mu_t+e)-\mu_t^\top\Sigma^{-1}\mu_t]=\tfrac{1}{2}\kappa^2\)
+and diffusion \(-e^\top\Sigma^{-1}\sigma\,dZ_t\) of variance rate \(\kappa^2\).
+\end{proof}
+
+Equation~\eqref{eq:clock} places wealth selection, return testing, and the
+divergent calibrations of the survival literature on a single clock
+(\Cref{tab:selection}). Median wealth odds double in \(2\log 2/\kappa^2\)
+years, and climb from \(1\%\) to \(50\%\) in \(2\log 99/\kappa^2\) years.
+Meanwhile, testing the \emph{biased} manager's forecast in the known direction
+\(e\) reaches \(\E Z_T=2\) in \(4/\kappa^2\) years, while testing the change in
+log wealth odds itself has expected statistic \(\kappa\sqrt{T}/2\), reaching
+two in \(16/\kappa^2\) years---four times slower. Moreover, testing the
+\emph{consensus} forecast \(\bar f_t\) using \(w=\Sigma^{-1}e\) yields
+\(\E Z_T^{\rm con}=(\kappa/\sqrt{T})\int_0^T(1-\E x_t)\,dt\): starting from
+\(x_0=1\%\) at \(\kappa=1/15\), after \(900\)~years \(\E Z_{900}^{\rm con}=1.87\)
+versus \(2.00\) for the biased manager alone, because as the informed fund
+grows, the consensus error fades.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The wealth-selection clock and payout reversal.} Panel~A gives
+exact horizons from \Cref{prop:clock} (market error at \(15\%\) volatility).
+Panel~B gives net drift and limits for \(\kappa=1/15\) (\(22.2\)~bp/yr gross
+log-growth advantage) under payout gap \(\delta=c_I-c_B\)
+(\Cref{prop:payout}), together with the 50-year probability \(\Plaw(x_{50}>x_0)\).}
+\label{tab:selection}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{A. Selection and evidence without payouts (\(\delta=0\))}}\\
+\midrule
+\(\kappa\) & \textbf{Mkt.\ error} & \textbf{Drift} & \textbf{Odds \(\times 2\)} &
+\textbf{\(1\%\to 50\%\)} & \multicolumn{2}{c}{\(\E Z_T=2\) \textbf{(years)}}\\
+\cmidrule(l){6-7}
+& & \textbf{(bp/yr)} & \textbf{(years)} & \textbf{(years)} & \textbf{Forecast} & \textbf{Wealth}\\
+\midrule
+\(1/15\) & 1.0 pp & 22.2 & 312 & 2{,}068 & 900 & 3{,}600 \\
+0.10 & 1.5 pp & 50.0 & 139 & 919 & 400 & 1{,}600 \\
+0.20 & 3.0 pp & 200.0 & 34.7 & 230 & 100 & 400 \\
+0.50 & 7.5 pp & 1{,}250.0 & 5.5 & 36.8 & 16 & 64 \\
+\bottomrule
+\end{tabular*}
+\vspace{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrllr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{B. Payout reversal at \(\kappa=1/15\) (\(22.2\)~bp/yr gross advantage)}}\\
+\midrule
+\textbf{Payout gap \(\delta\)} & \textbf{Net drift (bp/yr)} & \textbf{Long-run leader} &
+\textbf{Median odds} & \(\Plaw(x_{50}>x_0)\)\\
+\midrule
+0 bp & \(+22.2\) & Informed (\(x_t\to 1\)) & Double in 312 yr & 59.3\% \\
+22.2 bp (\(=\kappa^2/2\)) & \(0.0\) & Neither (recurrent) & Unchanged & 50.0\% \\
+25.0 bp & \(-2.8\) & Biased (\(x_t\to 0\)) & Halve in 2{,}495 yr & 48.8\% \\
+400 bp (\(4\%\)) & \(-377.8\) & Biased (\(x_t\to 0\)) & Halve in 18.3 yr & 0.003\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Reconciling published survival calibrations.}
+Under power utility with common risk aversion \(\gamma\), log consumption odds
+evolve like the log likelihood ratio divided by \(\gamma\). In
+\citet[Figure~2B]{Yan2008}, an investor overstates a market Sharpe ratio of
+\(0.277\) by half (\(\kappa=0.139\)) at \(\gamma=3\): our clock predicts
+\(403\)~years for the expected consumption share to halve (median \(344\)),
+matching Yan's nearly \(400\)~years (reported for wealth share, which coincides
+with consumption share at \(\gamma=1\)). By contrast, in
+\citet{FedykHeyerdahlLarsenWalden2013}, an investor overstates dividend growth
+by \(20\%\) on half of \(100\) Lucas trees and understates it by \(20\%\) on
+the other half at \(\gamma=6\); their transfer index equals
+\(\kappa^2=\dual{e}^2\), scaling as \(N_{\rm tree}+1\) for even \(N_{\rm tree}\).
+The clock reproduces their published times from \(50\%\) to \(90\%\) median
+consumption share to the year: \(1{,}706.5\)~years (\(N_{\rm tree}=1\)),
+\(568.8\) (\(2\)), \(16.9\) (\(100\), hitting \(3.7\%\) biased share at
+\(25\)~years), and \(3.4\) (\(500\)). The error per tree (\(0.124\) in Sharpe
+units) resembles Yan's; survival is fast solely because \(100\) independent
+errors stack up \emph{and} each tree has only \(3.2\%\) idiosyncratic
+volatility (raising it to \(30\%\) stretches \(17\)~years to \(1{,}483\)). An
+error about a \emph{single} common factor can survive indefinitely in a market
+of thousands of stocks. (See also \citealp{Sandroni2000,BlumeEasley2006,
+KoganRossWangWesterfield2006,KoganRossWangWesterfield2017} for general
+complete-market selection, where even vanishingly small irrational traders can
+still affect prices, and
+\citealp{EvstigneevHensSchenkHoppe2008,BottazziDindoGiachini2018} for fixed-mix
+evolutionary rules.)
+
+\paragraph{When payouts reverse selection.}
+Now suppose the informed fund pays out benefits to consume (e.g., a retirement
+fund) at constant rate \(c_I\), while the biased fund reinvests at rate
+\(c_B\) (say \(c_B=0\)), with no other flows, mandate switches, or error
+revisions.
+
+\begin{proposition}[Selection with payouts]\label{prop:payout}
+In \Cref{prop:clock}, let the informed and biased mandates pay out at constant
+rates \(c_I\) and \(c_B\), with \(\delta=c_I-c_B\). Then
+\begin{equation}\label{eq:payout_clock}
+  d\ell_t = \left(\tfrac{1}{2}\kappa^2 - \delta\right)dt + \kappa\,dB_t.
+\end{equation}
+If \(\delta<\kappa^2/2\), then \(x_t\to 1\) a.s.\ and \(\bar e_t\to 0\). If
+\(\delta>\kappa^2/2\), then \(x_t\to 0\) a.s.\ and \(\bar e_t\to e\). At
+\(\delta=\kappa^2/2\), \(\ell_t\) is a driftless Brownian motion and neither
+mandate dominates permanently. Writing \(T_z=4/\kappa^2\) for the forecast
+detection time, the informed fund dominates iff
+\begin{equation}\label{eq:payout_cutoff}
+  \frac{\kappa^2}{2} > \delta \qquad\Longleftrightarrow\qquad T_z < \frac{2}{\delta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Continuous payout \(c_j W_t^j\,dt\) subtracts \(c_j\,dt\) from \(d\log W_t^j\)
+without altering the optimal logarithmic portfolio. Subtracting in
+\eqref{eq:clock} gives \eqref{eq:payout_clock}; since \(B_t/t\to 0\) a.s.,
+\(\ell_t/t\to\tfrac{1}{2}\kappa^2-\delta\), determining the limit of
+\(x_t=(1+e^{-\ell_t})^{-1}\) and \(\bar e_t=(1-x_t)e\).
+\end{proof}
+
+As \Cref{tab:selection}(B) and \Cref{fig:ai_transition}(b) demonstrate,
+\emph{consumption destroys pricing power}. At \(\kappa=1/15\) (\(22.2\)~bp/yr
+advantage), a mere \(25\)~bp payout gap reverses the limit (and over a
+\(50\)-year career, \(\Plaw(x_{50}>x_0)=48.8\%\), versus \(59.3\%\) even at
+\(\delta=0\)). At a realistic \(4\%\) retirement withdrawal rate
+(\(\delta=400\)~bp) against a zero-payout compounding fund, the informed fund's
+median wealth odds halve every \(18.3\)~years (versus \(17.3\)~years with
+identical portfolios), and the cutoff \eqref{eq:payout_cutoff} requires
+\(T_z<50\)~years---a rival market-premium error exceeding \(4.24\)~pp at \(15\%\)
+volatility. Any common bias smaller than \(4.24\)~pp survives wealth selection
+forever against a \(4\%\)-distributing rival! Even more ironically, as
+\(x_t\to 0\), the statistical evidence against the consensus forecast grows
+without bound while the wealth of the manager who was right collapses toward
+zero.
+
+This brings us back to the first layer of \Cref{sec:layers} and the deepest
+governance question in finance: \emph{whose objective prevails?} A retirement
+fund loses market share not because it failed, but because it fulfilled its
+purpose of feeding retirees. A liability-hedging client surrenders
+\(\tfrac{1}{2}\norm{h}^2\) of expected log growth (at \(\tau=1\)) to protect
+surplus. By contrast, a sovereign fund, corporate treasury, foundation, or
+autonomous AI-managed endowment that reinvests perpetually (\(c=0\)) expands
+asymptotically toward \(100\%\) of investable capital. Legal ownership and
+voting rights need not match asset-weighted mandates---so long as living
+principals can reclaim assets and rewrite the mandate. For capital compounding
+indefinitely under an autonomous mandate, the decisive question is not which
+model forecasts best, but \emph{who retains the authority to change the
+objective once the people who wrote it are gone}.
+
+\subsection{The private-capital and control boundary}\label{sec:private}
+
+Our entire model assumes that investors take each firm's cash-flow distribution
+as given. Private capital marks the sharp boundary where that assumption
+breaks. Two control bidders in a buyout auction can share the exact same
+superintelligent valuation of a target's \emph{existing} cash flows and still
+disagree violently on what the firm is worth, because each bidder alters the
+dividend distribution itself after taking control---through sourcing, board
+appointments, operational restructuring, and management replacement
+\citep[Tables~15--16 and~19--20]{GompersKaplanMukharlyamov2015}. None of those
+activities is immune to automation, yet control-contingent value breaks the
+one-price law: sealed valuations collected under a common status-quo operating
+plan should compress under superintelligent analysis of a shared data room,
+while valuations under each bidder's \emph{own} control plan can remain wide
+(provided invitations and withdrawals are tracked to separate narrower beliefs
+from narrower bidder pools).
+
+The same boundary opens in public equities whenever \emph{operating firms}
+themselves deploy superintelligent systems to set prices, allocate R\&D, and
+react to competitors. In that regime, the foresight horizon \(H\) and cash-flow
+covariance \(\Sigma_d\) cease to be exogenous parameters: faster automated
+reaction among competing firms can shorten the effective predictability of any
+single firm's cash flows even as every firm's analytical capability rises.

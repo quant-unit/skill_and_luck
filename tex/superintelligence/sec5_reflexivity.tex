@@ -1,0 +1,817 @@
+% ==============================================================================
+% SECTION 5: REFLEXIVITY, FEEDBACK, AND FRAGILITY
+% ==============================================================================
+\section{Reflexivity, Feedback, and Fragility}\label{sec:reflexivity}
+
+Sections~\ref{sec:pricing} and~\ref{sec:portfolio} closed the loop from
+forecasts to expected returns and asset prices, but left the reverse loop
+open---treating drift errors \(e_j\) and perceived covariance \(\Shat\) as
+inputs independent of realized prices. Once a shared system manages a large
+fraction \(\phi\) of capital, that simplification fails. This section opens the
+reverse loop and analyzes the fourth force: \emph{reflexivity}.
+
+\subsection{Level agreement versus reaction-function agreement}\label{sec:jacobian}
+
+Why does clearing alone stay stable while price feedback can destabilize? In
+\Cref{thm:clearing}, raising every manager's expected-return forecast by
+\(z>0\) lowers the true expected return by \(-z\), a one-for-one \emph{negative}
+feedback between expectations and subsequent outcomes. In laboratory markets
+with negative expectations feedback, prices converge rapidly to the rational
+benchmark \citep{HeemeijerEtAl2009}. When systems instead update \emph{growth}
+forecasts or \emph{risk} estimates from realized returns, feedback runs through
+prices and turns \emph{positive}: a higher growth forecast lifts today's price,
+the resulting positive return lifts tomorrow's forecast, and the same
+experiments exhibit persistent deviations and bubbles. Likewise, in
+evolutionary asset-pricing models where traders switch among forecasting rules
+by realized performance, raising the intensity of choice destabilizes the
+rational steady state \citep{BrockHommes1997,BrockHommes1998}, and in the
+Santa~Fe artificial stock market prices settle near the rational benchmark only
+when agents update slowly \citep{ArthurEtAl1997,LeBaron2006}.
+
+The crucial distinction is between agreement in \emph{levels} and agreement in
+\emph{derivatives}. Two models can announce the exact same expected return
+today (\(\bar f_1=\bar f_2\)) yet possess entirely different \emph{reaction
+Jacobians}
+\[
+  J_k(t) = \frac{\partial w_k}{\partial R_{t-1}}, \qquad
+  J_{\Sigma,k}(t) = \frac{\partial \Shat_k}{\partial (R_{t-1}R_{t-1}^\top)}.
+\]
+At a single date, holdings and stated forecasts cannot tell whether two systems
+share a reaction Jacobian. Yet aggregate amplification is governed by the
+wealth-weighted covariance of reaction Jacobians across the system layer
+\(k=1,\dots,M\)---and thus by model-layer concentration \(\phi\).
+
+\subsection{Atomistic managers, non-atomistic models: the echo equilibrium}\label{sec:echo}
+
+A superintelligent system has a compelling reason to read market returns:
+prices aggregate private information held by other investors
+\citep{GrossmanStiglitz1980,BaiPhilipponSavov2016}. A system calibrated while
+its user base was tiny (\(\phi\approx 0\)) learns to revise its fundamental
+growth forecast whenever a return surprise arrives. Once it scales to a
+non-negligible share \(\phi\) of capital, its own trades move the returns from
+which it reads.
+
+To derive the exact echo from market clearing, hold the required return and
+duration \(\Pi\) of an asset or portfolio fixed as in \Cref{sec:endo_gordon}.
+To first order, a revision \(\Delta\hat g_{t+1}\) in the wealth-weighted
+consensus growth forecast moves the log price by \(\Pi\,\Delta\hat g_{t+1}\).
+Suppose a share \(\phi\in(0,1]\) of every client type's wealth runs a
+return-learning rule, split across \(M\) foundation-model providers (each
+serving share \(\phi_k=\phi/M\)) and \(N\) equal-sized asset managers (so each
+provider serves \(N/M\) managers, each holding share \(\phi/N\)). Let
+\(\varepsilon_t\) denote the exogenous return surprise from fundamental news
+and non-model investors, i.i.d.\ with mean zero and variance \(V\). Because of
+a one-period observation or rebalancing lag (discussed below), manager
+\((k,n)\) extracts an innovation signal \(x_{k,n,t}\) from period-\(t\)
+returns, revises its growth forecast by \(k_{\rm rev} x_{k,n,t}\), and trades
+on it at \(t+1\). Writing \(\psi=\Pi k_{\rm rev}\in[0,1]\) for the share of a
+return surprise that forecast cash flows in the small-\(\phi\) calibration data
+and \(G=\phi\psi\) for the aggregate \emph{loop gain}, summing across managers
+gives the log-return surprise
+\begin{equation}\label{eq:echo}
+  s_{t+1} = \varepsilon_{t+1} + \frac{G}{N}\sum_{k,n} x_{k,n,t}.
+\end{equation}
+Compare three degrees of reflexive awareness from \Cref{def:si_system}:
+\emph{echo-blind} (\(x_t=s_t\), subtracting nothing); \emph{manager-aware}
+(each of the \(N\) managers subtracts only its own past price impact,
+\(x_{k,n,t}=s_t-(G/N)x_{k,n,t-1}\)); and \emph{model-aware} (each of the \(M\)
+foundation-model providers knows its own total client AUM \(\phi/M\) and
+subtracts it, \(x_{k,n,t}=s_t-(G/M)x_{k,t-1}\), without observing the
+footprints of the other \(M-1\) providers running the same calibrated rule).
+
+\begin{proposition}[Two-tier echo amplification]\label{prop:echo}
+Let returns obey \eqref{eq:echo} with \(0\le G=\phi\psi<1\). Under symmetric
+initialization, every manager extracts the same signal \(x_t=s_t-\alpha x_{t-1}\),
+where \(\alpha=0\) (echo-blind), \(\alpha=G/N\) (manager-aware), or
+\(\alpha=G/M\) (model-aware). Putting \(G_{\rm eff}=G-\alpha\in[0,G]\),
+\begin{equation}\label{eq:echo_closed}
+  \frac{\Var(s_t)}{V} = 1 + \frac{G^2}{1 - G_{\rm eff}^2}, \qquad
+  \Corr(s_{t+1},s_t) = \frac{G(1 - G_{\rm eff}^2 + G G_{\rm eff})}{1 - G_{\rm eff}^2 + G^2},
+\end{equation}
+and a unit exogenous shock \(\varepsilon_0=1\) ultimately shifts the log price
+by \(1 + G/(1 - G_{\rm eff})\). In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item At \(G_{\rm eff}=G\) (echo-blind, or manager-aware as \(N\to\infty\)),
+    \(s_{t+1}=\varepsilon_{t+1}+G s_t\) is AR(1) with variance \(V/(1-G^2)\),
+    autocorrelation \(G^h\) at lag \(h\), and long-run response \(1/(1-G)\).
+  \item At \(G_{\rm eff}=0\) (\(M=1\) fully aware provider knowing total
+    \(\phi\)), \(s_{t+1}=\varepsilon_{t+1}+G\varepsilon_t\) is MA(1) with
+    variance \((1+G^2)V\), lag-1 autocorrelation \(G/(1+G^2)\le\tfrac{1}{2}\),
+    zero autocorrelation beyond lag~1, and long-run response \(1+G\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By symmetry, \(x_t\) is identical across all \((k,n)\), so
+\(s_t=\varepsilon_t+G x_{t-1}\) and \(x_t=\varepsilon_t+(G-\alpha)x_{t-1}=\varepsilon_t+G_{\rm eff}x_{t-1}\).
+Since \(0\le G_{\rm eff}<1\), the stationary variance of \(x_t\) is
+\(V/(1-G_{\rm eff}^2)\), giving \(\Var(s_t)=V+G^2 V/(1-G_{\rm eff}^2)\).
+Moreover, \(\Cov(s_{t+1},s_t)=G\Cov(x_t,s_t)=G[V+G G_{\rm eff}\Var(x_t)]\);
+dividing by \(\Var(s_t)\) yields \eqref{eq:echo_closed}. Impulse responses to
+\(\varepsilon_0=1\) are \(1\) at \(t=0\) and \(G G_{\rm eff}^{t-1}\) for
+\(t\ge 1\), summing to \(1+G/(1-G_{\rm eff})\). Setting \(\alpha=0\) and
+\(\alpha=G\) gives (i) and (ii).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Two-tier echo amplification at loop gain \(G=0.90\) (and
+sensitivity to \(G\)).} Panel~A compares degrees of reflexive awareness at
+\(G=\phi\psi=0.90\) (\Cref{prop:echo}). Panel~B shows the echo-blind
+(\(N\to\infty\)), \(N=10\) manager-aware, and fully aware (\(M=1\)) regimes
+across loop gains \(G\).}
+\label{tab:echo}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{A. Two-tier awareness hierarchy at \(G=0.90\)}}\\
+\midrule
+\textbf{Awareness regime} & \textbf{Vol.\ ratio \(\sqrt{\Var(s)/V}\)} & \textbf{Lag-1 autocorr.} & \textbf{Long-run response} \\
+\midrule
+Echo-blind (\(G_{\rm eff}=0.90\)) & 2.294 & 0.900 & 10.00 \\
+\(N=100\) manager-aware (\(G_{\rm eff}=0.891\)) & 2.220 & 0.893 & 9.26 \\
+\(N=10\) manager-aware (\(G_{\rm eff}=0.810\)) & 1.832 & 0.837 & 5.74 \\
+\(M=4\) model-aware (\(G_{\rm eff}=0.675\)) & 1.577 & 0.765 & 3.77 \\
+\(M=2\) model-aware (\(G_{\rm eff}=0.450\)) & 1.420 & 0.673 & 2.64 \\
+\(M=1\) fully aware (\(G_{\rm eff}=0\)) & 1.345 & 0.497 & 1.90 \\
+\bottomrule
+\end{tabular*}
+\vspace{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrrr@{}}
+\toprule
+\multicolumn{10}{@{}l}{\textbf{B. Sensitivity across loop gain \(G=\phi\psi\)}}\\
+\midrule
+& \multicolumn{3}{c}{\textbf{Volatility ratio}} &
+  \multicolumn{3}{c}{\textbf{Lag-1 autocorrelation}} &
+  \multicolumn{3}{c}{\textbf{Long-run response}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\(G\) & Blind & \(N=10\) & Aware & Blind & \(N=10\) & Aware & Blind & \(N=10\) & Aware\\
+\midrule
+0.30 & 1.048 & 1.047 & 1.044 & 0.300 & 0.297 & 0.275 & 1.43 & 1.41 & 1.30 \\
+0.60 & 1.250 & 1.228 & 1.166 & 0.600 & 0.580 & 0.441 & 2.50 & 2.30 & 1.60 \\
+0.90 & 2.294 & 1.832 & 1.345 & 0.900 & 0.837 & 0.497 & 10.00 & 5.74 & 1.90 \\
+0.99 & 7.089 & 2.399 & 1.407 & 0.990 & 0.908 & 0.500 & 100.00 & 10.08 & 1.99 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Cref{tab:echo} exposes two structural insights. First, \emph{each manager is
+atomistic, while the model is not} (contrasting with the atomistic Q-learning
+herding limit of \citealp[Proposition~1]{DouEtAl2026}). Even if every one of
+\(N=100\) managers diligently subtracts its own price impact, at \(G=0.90\)
+volatility is still \(2.22\) times fundamental news and a unit shock pushes
+prices \(9.26\times\) (nearly identical to the echo-blind \(10.00\times\)).
+Knowing how much capital shares your model is information about \emph{who
+trades}, not about cash flows, and no atomistic manager observes it. Second,
+model-level awareness creates a sharp nuance: \(M=4\) competing providers who
+share the \emph{same} calibrated rule \(\psi\) while hiding their AUM from one
+another still produce a \(3.77\times\) long-run response---worse than a single
+transparent provider (\(1.90\times\)). Diversity dampens the echo only when
+models use genuinely distinct, less return-reactive signals (lowering
+\(\bar\psi\)), not when identical models obscure their aggregate share.
+
+\begin{remark}[Rebalancing lag, arbitrage, and critical reflexivity]\label{rem:echo_lag}
+Note that even the fully aware MA(1) rule in \Cref{prop:echo}(ii) leaves
+\(\E_t[s_{t+1}]=G\varepsilon_t\neq 0\). That predictability is purely an
+artifact of the one-period execution or rebalancing lag: if a superintelligent
+system or an unconstrained outside arbitrageur trades instantaneously at \(t\)
+on the predictable part \(G x_t\), the lag collapses and returns revert to a
+martingale \(s_{t+1}=\varepsilon_{t+1}\) (with an instantaneous jump
+\((1+G)\varepsilon_t\)). Over longer horizons, because a non-fundamental growth
+revision generates a shared error \(e\), \Cref{thm:endo_gordon} implies that it
+depresses subsequent expected returns until dividends correct it---producing
+short-run momentum at the trading frequency and long-run reversal (and pushing
+long-duration stocks toward \(e_{\max}\) when \(G\to 1\)). Empirically,
+\citet{FilimonovSornette2012} used self-exciting Hawkes processes on E-mini
+S\&P futures to estimate a branching ratio---the high-frequency counterpart of
+\(G\)---arguing that endogeneity rose substantially with automated trading,
+whereas \citet{HardimanBercotBouchaud2013}, using a power-law kernel, argued
+that futures markets have persistently hovered near criticality (branching
+ratio near unity) throughout 1998--2011; subsequent debate shows that
+estimating the exact branching ratio is sensitive to kernel choice and
+non-stationarity.
+\end{remark}
+
+\subsection{Closed-loop risk models and the volatility bifurcation}\label{sec:risk_loop}
+
+Now replace drift forecasts with a shared estimate of \emph{risk}. First
+establish the static price impact of a partial-adoption covariance revision,
+holding expected \emph{dividend growth} (not the clearing return!), hedges, and
+risk tolerances fixed.
+
+\begin{proposition}[Price of a shared risk revision]\label{prop:risk_rev}
+Let managers serving share \(\phi\in[0,1]\) of every client type's wealth
+revise their perceived covariance from \(\Shat\) to \((1+x)\Shat\) with
+\(x>-1\), while the remaining share \(1-\phi\) retains \(\Shat\). All managers
+share a common forecast, and \(c=\Shat(m-\bar h)/\bar\tau\) is the pre-revision
+clearing premium (with \(\bar\eta=0\)). Then the new clearing premium is
+\begin{equation}\label{eq:c_rev}
+  c' = \frac{1+x}{1 + (1-\phi)x}\,c
+     = c + \frac{\phi x}{1 + (1-\phi)x}\,c.
+\end{equation}
+If the revision is permanent and expected dividend growth stays fixed, the
+first-order log price change of stock \(k\) is
+\(\Delta p_k=-\Pi_k\phi x c_k\); with equal durations \(\Pi\) and
+\(\Shat=\Sigma\), the market moves by \(-\Pi\phi x\,m^\top c=-\calM(1-\beta_H)\phi x\),
+where \(\calM\) and \(\beta_H\) are the macro multiplier and hedge beta of
+\Cref{prop:multipliers}.
+\end{proposition}
+
+\begin{proof}
+Aggregate demand is
+\(\bar h+[\phi/(1+x)+(1-\phi)]\bar\tau\Shat^{-1}c'\). Equating to \(m\) and
+solving for \(c'\) yields \eqref{eq:c_rev}. For permanent \(\Delta c_k\),
+\(\Delta p_k=-\Pi_k\Delta c_k\), and expanding \eqref{eq:c_rev} to first order
+in \(x\) gives \(c'-c=\phi x c\); substituting \(\Pi m^\top c=\calM(1-\beta_H)\)
+completes the proof.
+\end{proof}
+
+Notice a striking cancellation: at a given observed equity premium (say
+\(3\%\) with \(\Pi=25\)), a persistent \(10\%\) jump in perceived variance at
+\(\phi=1\) drops the market by \(7.50\%\) to first order (\(7.23\%\) exact
+Gordon), and by \(3.75\%\) (\(3.51\%\) exact) at \(\phi=0.5\)---completely
+\emph{independent} of the inelastic hedge share \(\beta_H\), because
+\(1-\beta_H\) multiplies \(\calM\) by \(1/(1-\beta_H)\) while shrinking the
+elastic holdings sold by \(1-\beta_H\). Only risk-model diversity (\(\phi<1\))
+dampens the drop. (Even more importantly, notice from \eqref{eq:c_rev} that for
+any \(\phi<1\), as \(x\to\infty\) the clearing premium stays \emph{bounded} at
+\(c/(1-\phi)\): the adaptive managers retreat to cash, and the \(1-\phi\)
+static-model managers absorb the market.)
+
+Next, \emph{close the loop} rigorously---with \emph{finite} volatility
+persistence rather than treating transitory shocks as permanent. Consider an
+aggregate market with expansion factor \(\rho=\Pi/(1+\Pi)\in(0,1)\), effective
+risk tolerance \(\bar\tau\) (\(\bar h=0\); see below for \(\beta_H>0\)), and
+i.i.d.\ fundamental cash-flow return surprise \(\varepsilon_t\sim N(0,v_0)\).
+Around a stationary self-confirming variance \(v^*>0\) (evaluating a one-period
+pricing perturbation from \(\hat v_t=v^*\)), share \(\phi\) of managers updates
+its next-period variance forecast via
+\begin{equation}\label{eq:garch_rule}
+  \hat v_{t+1} = v^* + \lambda\big(u_t^2 - v^*\big),
+  \qquad x(u_t) = \frac{\hat v_{t+1} - v^*}{v^*} = \lambda\!\left(\frac{u_t^2}{v^*}-1\right),
+\end{equation}
+where \(u_t\) is the date-\(t\) realized return surprise, while share
+\(1-\phi\) keeps \(\hat v=v^*\). (Since \(u_t^2\ge 0\) and \(\lambda\in(0,1)\),
+\(x(u_t)\ge -\lambda>-1\) everywhere.) By \eqref{eq:c_rev}, the resulting
+one-step-ahead clearing-premium revision is
+\(\Delta c(u;v^*,\phi)=\tfrac{v^*}{\bar\tau}\tfrac{\phi x(u)}{1+(1-\phi)x(u)}\).
+Because \(x\mapsto \phi x/[1+(1-\phi)x]\) is strictly concave for
+\(0<\phi<1\), variance beliefs are heterogeneous across the \(\phi\) and
+\(1-\phi\) groups (so the single-model assumption~(S1) of \Cref{prop:dr_news}
+does not hold verbatim), and \eqref{eq:cs_pinned} also carries a
+\(-\tfrac{1}{2}\Shat\) log-return adjustment, geometric decay of expected
+variance revisions does \emph{not} automatically imply geometric decay of
+expected log-return revisions (except in the linear \(\phi=1\) limit up to the
+half-variance term). As a tractable reduced-form closure around steady state
+\(v^*\), we therefore posit directly that the date-\(t\) market revision in
+expected future log returns at horizon \(j\ge 1\) decays geometrically with the
+date-\(t\) clearing-premium surprise at rate \(\rho_v\in[0,1)\), i.e., equals
+\(\rho_v^{j-1}[\Delta c(u_t;v^*,\phi)-m_c]\), leaving the full stateful,
+heterogeneous-belief dynamic derivation to \Cref{sec:conclusion} (Open
+Problem~2). Writing the volatility-news duration
+\(D_v=\sum_{j\ge 1}\rho^j\rho_v^{j-1}=\rho/(1-\rho\rho_v)\), the
+Campbell--Shiller identity \eqref{eq:cf_dr} gives the one-period clearing
+return surprise as a solution to
+\begin{equation}\label{eq:risk_fixed}
+  g(u;v^*,\phi) := u + D_v\!\big(\Delta c(u;v^*,\phi) - m_c\big) = \varepsilon_t,
+\end{equation}
+where a self-confirming steady state \((v^*,m_c)\) satisfies
+\(m_c=\E[\Delta c(u_t;v^*,\phi)]\) (guaranteeing \(\E[u_t]=0\) identically) and
+\(v^*=\E[u_t^2]\) (so realized variance equals the risk model's steady-state
+belief).
+
+\begin{theorem}[Closed-loop risk equilibrium, skewness, and fold bifurcation]\label{thm:risk_loop}
+Consider \eqref{eq:risk_fixed} with \(\lambda,\rho,\rho_v\in(0,1)\) and
+\(D_v=\rho/(1-\rho\rho_v)\), and define the feedback intensity
+\(\theta(\phi)=\phi\lambda D_v/\bar\tau\).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Exact global-uniqueness criterion and threshold.} For fixed
+    \(v^*>0\) and \(\phi\in[0,1)\), define
+    \begin{equation}\label{eq:phi_fold}
+      B(\phi;v^*) := \frac{3\sqrt{3}}{8}\,
+      \frac{\phi\,\sqrt{\lambda v^*}\,D_v}
+           {\bar\tau\,\sqrt{1-\phi}\,\big[1-(1-\phi)\lambda\big]^{3/2}}.
+    \end{equation}
+    The map \(u\mapsto g(u;v^*,\phi)\) is strictly increasing on all of
+    \(\R\)---so a unique, continuous clearing return surprise
+    \(u_t(\varepsilon_t)\) exists for every shock \(\varepsilon_t\in\R\)---if
+    and only if \(B(\phi;v^*)\le 1\) (with \(g'>0\) everywhere and a \(C^1\)
+    inverse iff \(B(\phi;v^*)<1\); at equality \(B=1\), \(g'\) vanishes only at
+    a single isolated horizontal tangent \(u_{\inf}=-\sqrt{a/(3b)}\), where
+    \(a=1-(1-\phi)\lambda\) and \(b=(1-\phi)\lambda/v^*\)). Whenever
+    \(B(\phi;v^*)>1\), \(g(\cdot;v^*,\phi)\) develops an S-shaped fold on
+    \(u<0\), yielding three equilibria in an intermediate shock band (requiring
+    a selection rule to define a discontinuous jump between the normal and
+    saturated branches). Moreover, whenever
+    \(0<\lambda\le (2+\sqrt{3})/4\approx 0.9330\), \(\phi\mapsto B(\phi;v^*)\)
+    is strictly increasing from \(0\) to \(+\infty\) on \([0,1)\), so
+    \(B(\phi;v^*)=1\) admits a \emph{unique} threshold
+    \(\phi_{\rm fold}(v^*)\in(0,1)\) and strict monotonicity holds iff
+    \(\phi\le\phi_{\rm fold}(v^*)\). (For \(\lambda>(2+\sqrt{3})/4\),
+    \(B(\cdot;v^*)\) can cross \(1\) up to three times.) At \(\phi=1\) (pure
+    risk-model monoculture), \eqref{eq:risk_fixed} reduces to the quadratic
+    \(\theta(1)u^2+u=\varepsilon_t+D_v m_c+\theta(1)v^*\), and \emph{no} real
+    clearing return exists on the positive-probability event
+    \(\varepsilon_t<\varepsilon_{\rm fold}=-1/(4\theta(1))-\theta(1)v^*-D_v m_c\),
+    so an unconditional self-confirming distribution at \(\phi=1\) requires an
+    auxiliary clearing rule in that tail.
+  \item \emph{Exact global negative skewness.} Because \(\Delta c(u;v^*,\phi)\)
+    rises for large shocks of \emph{either} sign and \(g''(u)\) has the sign of
+    \(a-3 b u^2\) for \(\phi\in(0,1)\), \(u(\varepsilon)\) is locally concave
+    on \(0<u<\sqrt{a/(3b)}\) (upside dampening, before turning convex back
+    toward unit slope as \(\Delta c\) saturates in the extreme right tail) and
+    steep on \(u<0\) (downside amplification). Globally, for \emph{every}
+    \(\phi\in(0,1)\), \(v^*>0\), and centered \(m_c\) (so \(\E[u_t]=0\))
+    satisfying \(B(\phi;v^*)\le 1\), if \(\varepsilon_t\) has a symmetric,
+    strictly increasing continuous CDF \(F_\varepsilon\) on \(\R\) with
+    \(\E[|\varepsilon_t|^3]<\infty\) (in particular \(\varepsilon_t\sim N(0,v_0)\)),
+    then the unique clearing return surprise is strictly negatively skewed:
+    \(\E[u_t^3]<0\) (moreover, \(\E[u_t^{2k+1}]<0\) for every integer \(k\ge 1\)
+    with \(\E[|\varepsilon_t|^{2k+1}]<\infty\)). In the small-\(\lambda\)
+    quadratic limit \(u_t=\varepsilon_t-\theta(u_t^2-v^*)\), as
+    \(\theta\sqrt{v_0}\to 0\), Gaussian shocks yield the leading-order benchmark
+    \begin{equation}\label{eq:risk_skew}
+      \Skew(u_t) = -6\,\theta(\phi)\sqrt{v_0} + O(\theta^2 v_0).
+    \end{equation}
+  \item \emph{Hedge-share invariance at fixed premium.} With \(\bar h=\beta_H m\)
+    (\(\beta_H<1\)), replacing \(v^*/\bar\tau\) by the observed clearing
+    premium \(c^*=(1-\beta_H)v^*/\bar\tau\) replaces \(1/\bar\tau\) in
+    \eqref{eq:phi_fold} and \eqref{eq:risk_skew} by \(c^*/v^*\), leaving the
+    bifurcation threshold independent of \(\beta_H\) at fixed \((c^*,v^*)\).
+\end{enumerate}
+\end{theorem}
+
+The full proof is in \Cref{app:risk_proof}. Equation~\eqref{eq:risk_fixed} poses
+\emph{two distinct uniqueness questions}: (a)~given \((v^*,m_c)\), does every
+shock \(\varepsilon_t\in\R\) admit a unique clearing return \(u_t\) (governed by
+\(B(\phi;v^*)\le 1\))? And (b)~how many self-confirming pairs \((v^*,m_c)\)
+reproduce their own moments (\(\E[u_t]=0\), \(\E[u_t^2]=v^*\))? To avoid
+inverting a steep response curve on coarse shock nodes, \Cref{fig:reflexivity}
+solves the self-confirming equations via change-of-variables quadrature directly
+in \(u\)-space (density \(f_\varepsilon(g(u))\,g'(u)\) on \(6{,}001\) points
+over \([-6,6]\), cross-checked at \(\phi=0.895\) by bisection in shock space on
+\(131{,}073\) Gaussian nodes over \([-10,10]\sigma_0\), with moment residuals
+below \(10^{-10}\); see \texttt{check\_monograph.py} and
+\texttt{check\_risk\_branches.py}) at \(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\),
+\(\rho=0.96\), \(\rho_v=0.85\) (\(D_v=5.22\)), and \(\lambda=0.08\)
+(\(\theta(1)=0.8348\)). At fixed \(v^*=v_0\), the clearing-map threshold is
+\(\phi_{\rm fold}(v_0)=0.9276\); at \(\phi=0.95\), the upper branch folds at
+\(u=-76.17\%\) (\(\varepsilon=-35.93\%\), or \(-2.40\sigma\)); at \(\phi=1.00\)
+evaluated at fixed \((v^*,m_c)=(v_0,0)\) (not a self-confirming steady state),
+no real clearing equilibrium exists past \(\varepsilon_{\rm fold}=-31.83\%\)
+(\(-2.12\sigma\), \(u_{\rm fold}=-59.90\%\)).
+
+Along the lower (Picard-stable) self-confirming branch
+(\Cref{fig:reflexivity}b), endogenous volatility \(\sqrt{v^*}\) rises above
+\(15\%\), turning purely Gaussian news violently asymmetric and strongly
+leptokurtic (exhibiting large excess kurtosis; because \(\Delta c\) is bounded
+for \(\phi<1\), \(|u_t-\varepsilon_t|\) is bounded, so \(u_t\) retains Gaussian
+asymptotic tail decay up to a bounded shift rather than heavy tails in the
+asymptotic sense):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item At \(\phi=0.40\): \(\sqrt{v^*}=15.12\%\), skewness \(-0.264\), excess
+    kurtosis \(+0.126\).
+  \item At \(\phi=0.60\): \(\sqrt{v^*}=15.33\%\), skewness \(-0.437\), excess
+    kurtosis \(+0.385\).
+  \item At \(\phi=0.80\): \(\sqrt{v^*}=15.85\%\), skewness \(-0.738\), excess
+    kurtosis \(+1.310\).
+  \item At \(\phi=0.85\): \(\sqrt{v^*}=16.16\%\), skewness \(-0.924\), excess
+    kurtosis \(+2.276\).
+  \item At \(\phi=0.89\): \(\sqrt{v^*}=16.93\%\), skewness \(-1.534\), excess
+    kurtosis \(+7.511\) (\(\min_u g'=0.117\)).
+\end{itemize}
+
+Crucially, numerical branch tracing reveals that \emph{uniqueness of the
+self-confirming moment pair fails before uniqueness of market clearing fails}
+(\Cref{fig:reflexivity}b, inset, and \Cref{tab:risk_branches}). Across the
+narrow band \(\phi\in[0.89445,0.89609]\) (width \(0.16\)~pp), the model admits
+\emph{two} distinct self-confirming equilibria \((v^*,m_c)\), both with strictly
+increasing clearing maps (\(\min_u g'>0\)). At \(\phi=0.895\), the lower branch
+(\(\sqrt{v^*}=17.41\%\)) is locally stable under adaptive Picard updating
+(\(d\E[u^2]/dv^*=0.631<1\)), whereas the upper branch (\(\sqrt{v^*}=18.54\%\))
+is unstable (\(d\E[u^2]/dv^*=1.527>1\)). The two branches meet and annihilate at
+a numerical fold turning point near \(\phi_{\rm turn}=0.896095\)
+(\(\sqrt{v^*}=17.8958\%\), \(\min_u g'=0.0343>0\)), while the upper branch hits
+the clearing-map boundary \(\min_u g'=0\) near \(\phi_{\rm edge}=0.894453\)
+(continuing it further would require a selection rule in the multi-root shock
+band). This is high-precision numerical evidence tracing local branches rather
+than a formal global root count or bifurcation proof, and a single-start
+Picard iteration naturally misses the unstable upper branch. The phenomenon is
+not restricted to a single calibration: raising feedback sensitivity or
+persistence widens the two-branch window substantially, to
+\([0.7954,0.8100]\) (\(1.46\)~pp wide) at \((\lambda=0.12,\rho_v=0.85)\) and to
+\([0.7921,0.8025]\) (\(1.04\)~pp wide) at \((\lambda=0.08,\rho_v=0.90)\).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Two self-confirming volatility equilibria near the moment fold
+(\Cref{thm:risk_loop}).} Baseline calibration (\(\sqrt{v_0}=15\%\),
+\(\bar\tau=0.5\), \(\rho=0.96\), \(\rho_v=0.85\), \(\lambda=0.08\)), computed by
+\(u\)-space change-of-variables quadrature (cross-checked at \(\phi=0.895\) by
+shock-space bisection to \(<10^{-10}\) moment residual). Every listed row has a
+strictly increasing clearing map (\(\min_u g'\ge 0\)).}
+\label{tab:risk_branches}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Adoption \(\phi\) / branch} & \(\sqrt{v^*}\) (\%) & \(m_c\) & \(\min_u g'\) & \textbf{Skewness} & \textbf{Ex.\ kurtosis} \\
+\midrule
+\(89.000\%\) (lower, unique) & 16.9298 & \(-0.000245\) & 0.117480 & \(-1.534\) & 7.511 \\
+\(89.500\%\) (lower, stable) & 17.4062 & \(-0.000347\) & 0.066643 & \(-2.001\) & 12.632 \\
+\(89.600\%\) (lower, stable) & 17.7373 & \(-0.000429\) & 0.043375 & \(-2.334\) & 16.542 \\
+\(89.609\%\) (moment-fold turn) & 17.8958 & \(-0.000472\) & 0.034297 & \(-2.493\) & 18.447 \\
+\(89.600\%\) (upper, unstable) & 18.0676 & \(-0.000519\) & 0.025562 & \(-2.664\) & 20.511 \\
+\(89.500\%\) (upper, unstable) & 18.5391 & \(-0.000656\) & 0.005896 & \(-3.117\) & 26.071 \\
+\(89.445\%\) (upper edge, \(\min g'=0\)) & 18.7078 & \(-0.000708\) & 0.000000 & \(-3.274\) & 27.997 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+Notice how treacherous the approach to the moment fold \(\phi_{\rm turn}\approx 0.896\) is: from \(\phi=0\)
+to \(\phi=0.80\), realized volatility barely moves (from \(15.00\%\) to
+\(15.85\%\), a \(5.7\%\) increase), lulling observers into seeing a calm
+market, while skewness has already reached \(-0.74\) and the system sits under
+ten percentage points from the loss of any strictly monotone self-confirming
+equilibrium! Two classic and modern strands of
+literature frame \Cref{thm:risk_loop}. First, in the volatility-feedback
+literature, \citet[eqs.~(11)--(12) and~(15)--(17), pp.~290--294]{CampbellHentschel1992}
+already derive first-order negative skewness (leading term \(-6\lambda\sigma\)
+in their notation when the QGARCH asymmetry parameter \(b=0\), bounded below by
+\(-2\sqrt{2}\)) alongside second-order excess variance and excess kurtosis
+(bounded by \(12\)) from conditionally Gaussian dividend news. The decisive
+structural difference is \emph{which variable is squared}: their QGARCH rule
+squares exogenous \emph{dividend news}, giving an explicit quadratic return
+formula, whereas \Cref{thm:risk_loop} squares the \emph{realized return
+surprise} \(u_t\)---which already incorporates the price impact of the
+\(\phi\)-share adaptive risk model---converting an explicit formula into the
+\emph{implicit} clearing equation \eqref{eq:risk_fixed} with endogenous
+variance amplification, an adoption-dependent fold boundary, and multiple roots
+or non-existence. Second, this formalizes within our exact
+monoculture framework the endogenous-risk mechanisms of
+\citet{DanielssonShinZigrand2004} (shared VaR limits raising volatility),
+\citet{ThurnerFarmerGeanakoplos2012} (leverage limits generating fat tails and
+clustered volatility), \citet{BrunnermeierSannikov2014} (the volatility
+paradox), \citet{DanielssonValenzuelaZer2018} (prolonged low volatility
+predicting banking crises), \citet{KhandaniLo2011} (the August~2007 quant
+unwind of crowded factor portfolios), \citet{Wagner2011} and
+\citet{BealeEtAl2011} (individually optimal diversification breeding joint
+liquidation risk), and policy concerns over deep-learning monoculture
+\citep{GenslerBailey2020,DanielssonMacraeUthemann2022}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.41\textwidth,
+  height=4.8cm,
+  title={(a) Return response $u(\varepsilon)$ at $v^*=v_0$},
+  xlabel={Fundamental shock $\varepsilon$ (\%)},
+  ylabel={Realized surprise $u$ (\%)},
+  xmin=-60, xmax=60, ymin=-90, ymax=60,
+  legend pos=south east,
+  legend style={font=\tiny},
+]
+  \addplot[labTrack, line width=0.9pt, dotted] table[x=eps, y=u0]{\datdir/fig_risk_response.dat};
+  \addlegendentry{$\phi=0$ (linear)}
+  \addplot[labInk, line width=1.0pt, dashed] table[x=eps, y=u70]{\datdir/fig_risk_response.dat};
+  \addlegendentry{$\phi=0.70$}
+  \addplot[labIndigo!60, line width=1.05pt] table[x=eps, y=u90]{\datdir/fig_risk_response.dat};
+  \addlegendentry{$\phi=0.90$}
+  \addplot[labIndigo, line width=1.3pt] table[x=eps, y=u100]{\datdir/fig_risk_response.dat};
+  \addlegendentry{$\phi=1.00$ (fold)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.41\textwidth,
+  height=4.8cm,
+  title={(b) Self-confirming vol.\ \& skewness},
+  xlabel={Adaptive risk-model share $\phi$},
+  ylabel={Self-confirming $\sqrt{v^*}$ (\%)},
+  xmin=0, xmax=0.95, ymin=14.8, ymax=19.0,
+  axis y line*=left,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=phi, y=vol_pct]{\datdir/fig_risk_sc.dat};
+  \addplot[labIndigo, line width=0.95pt, dotted] table[x=phi, y=vol_pct]{\datdir/fig_risk_sc_upper.dat};
+  \addplot[labIndigo, only marks, mark=*, mark size=1.1pt] coordinates {(0.896095,17.8958)};
+  \node[font=\scriptsize, text=labIndigo, anchor=south west] at (axis cs:0.06,15.32) {$\sqrt{v^*}$ (left)};
+  \draw[labRule, dotted, line width=0.8pt] (axis cs:0.896095,14.8) -- (axis cs:0.896095,19.0);
+  \node[font=\tiny, text=labMuted, anchor=south east] at (axis cs:0.88,18.42) {$\phi_{\rm turn}\!\approx\!0.896$};
+\end{axis}
+\begin{axis}[
+  width=0.41\textwidth,
+  height=4.8cm,
+  xmin=0, xmax=0.95, ymin=-3.5, ymax=0.2,
+  axis y line*=right,
+  axis x line=none,
+  ylabel={Skewness $\Skew(u_t)$},
+  ylabel style={font=\footnotesize, text=labMuted},
+  tick label style={font=\scriptsize, text=labMuted},
+  axis line style={labMuted, line width=0.5pt},
+]
+  \addplot[labMuted, line width=1.05pt, dashed] table[x=phi, y=skew]{\datdir/fig_risk_sc.dat};
+  \node[font=\scriptsize, text=labMuted, anchor=north east] at (axis cs:0.84,-0.88) {Skewness (right)};
+\end{axis}
+% Inset zooming into the two-branch moment fold (phi in %)
+\begin{axis}[
+  at={(0.68cm,1.12cm)},
+  scale only axis,
+  width=1.62cm,
+  height=1.08cm,
+  xmin=89.40, xmax=89.64,
+  ymin=17.0, ymax=18.9,
+  xtick={89.4,89.5,89.6},
+  xticklabels={89.4,89.5,89.6},
+  ytick={17.2,18.0,18.8},
+  scaled ticks=false,
+  tick label style={font=\fontsize{5.0}{5.3}\selectfont, text=labInk},
+  title={Fold zoom ($\phi$ in \%)},
+  title style={font=\fontsize{5.5}{5.8}\selectfont, text=labInk, yshift=-4pt},
+  axis background/.style={fill=white},
+  axis line style={labRule, line width=0.45pt},
+  tick style={labRule, line width=0.35pt},
+  grid=major,
+  major grid style={labRule!40, line width=0.25pt},
+  restrict x to domain=89.3:89.7,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x expr=\thisrow{phi}*100, y=vol_pct]{\datdir/fig_risk_sc.dat};
+  \addplot[labIndigo, line width=0.95pt, densely dotted] table[x expr=\thisrow{phi}*100, y=vol_pct]{\datdir/fig_risk_sc_upper.dat};
+  \addplot[labIndigo, only marks, mark=*, mark size=1.2pt] coordinates {(89.6095,17.8958)};
+  \addplot[labInk, only marks, mark=o, mark size=1.2pt] coordinates {(89.4453,18.7078)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Closed-loop risk-model equilibrium (\Cref{thm:risk_loop}).}
+Parameters: \(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\), \(\rho=0.96\),
+\(\rho_v=0.85\) (\(D_v=5.22\)), \(\lambda=0.08\). Panel~(a) plots the normal
+branch of \(u(\varepsilon)\) at fixed \((v^*,m_c)=(v_0,0)\): positive shocks are dampened,
+negative shocks are amplified, and at \(\phi=1.00\) the curve terminates at the
+fold \(\varepsilon_{\rm fold}=-31.83\%\) (\(-2.12\sigma\)). Panel~(b) traces
+the self-confirming equilibria \((v^*,m_c)\) via \(u\)-space
+change-of-variables quadrature: along the lower (Picard-stable) branch, skewness
+drops to \(-0.74\) at \(\phi=0.80\) and \(-1.53\) at \(\phi=0.89\) while
+\(\sqrt{v^*}\) rises only from \(15.00\%\) to \(16.93\%\). The inset zooms into
+the two-branch fold (\(\phi\in[0.89445,0.89609]\), \Cref{tab:risk_branches}),
+where the stable lower branch (solid) and unstable upper branch (dotted) meet at
+the filled circle (\(\phi_{\rm turn}=0.896095\), \(\sqrt{v^*}=17.90\%\),
+\(\min_u g'=0.034>0\)); the open circle marks the upper branch reaching
+\(\min_u g'=0\) at \(\phi_{\rm edge}=0.894453\).}
+\label{fig:reflexivity}
+\end{figure}
+
+\subsection{Micro-elastic stocks, macro-inelastic markets}\label{sec:elastic}
+
+In \eqref{eq:choice}, demand separates into an inelastic component \(\hh_i\)
+and an elastic component \(\tau_i\Shat^{-1}(\mu+e_j)\). Representing a fixed
+inelastic allocation shift by \(\Delta\bar h\) gives the price multipliers of
+our clearing model under continuous-time Gordon duration \(\Pi_k=1/(c_k-g_k)\).
+
+\begin{proposition}[Micro and macro price multipliers]\label{prop:multipliers}
+Hold expected dividends, capitalization weights \(m\), \(\Shat=\Sigma\),
+\(\bar\tau\), and forecast errors fixed. A permanent shift \(\Delta\bar h\) in
+aggregate inelastic demand changes expected returns by
+\(-\Sigma\Delta\bar h/\bar\tau\), shifting log prices to first order by
+\(\Delta p_k=\Pi_k(\Sigma\Delta\bar h)_k/\bar\tau\).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item For a proportional market flow \(\Delta\bar h=x_M m\) with equal
+    durations \(\Pi\), the market's log price rises by \(\calM x_M\), where
+    \begin{equation}\label{eq:macro_mult}
+      \calM = \frac{\Pi v_M}{\bar\tau} = \frac{\Pi\bar f_M}{1-\beta_H}, \qquad
+      \bar f_M = m^\top(\mu+\bar e), \qquad \beta_H = \frac{m^\top\Sigma\bar h}{v_M}.
+    \end{equation}
+  \item For a flow of fraction \(x_k\) of stock \(k\)'s shares
+    (\(\Delta\bar h_k=x_k m_k\)), its log price rises by \(\calM_k x_k\) with
+    \(\calM_k=\Pi_k\Sigma_{kk}m_k/\bar\tau\), so
+    \(\calM_k/\calM = m_k(\Pi_k/\Pi)(\Sigma_{kk}/v_M)\), independent of
+    preferences.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Immediate from \eqref{eq:clearing} and \(\Delta p_k=-\Pi_k\Delta\mu_k\); in
+(i), \(\sum_k m_k\beta_k=1\) and \(\bar f_M=v_M(1-\beta_H)/\bar\tau\).
+\end{proof}
+
+With \(\beta_H=0\), \(\bar f_M=3\%\), and \(\Pi=25\), \(\calM=0.75\). Reaching
+the empirical aggregate multiplier \(\calM\approx 5\) estimated by
+\citet{GabaixKoijen2021} requires \(\beta_H=0.85\) here---mandates and hedges
+absorbing \(85\%\) of market risk. (In their Proposition~7, frictionless
+elasticity is \(C/(W^E\pi)\), matching our \(1/(\Pi\bar f_M)\) when
+\(C/W^E=D/P\); at their calibration \(C/W^E=0.8\) and \(\pi=4\%\), frictionless
+\(\calM=0.05\), requiring \(99\%\) inelastic demand for \(\calM=5\).) By
+contrast, for a small stock with \(m_k=0.03\%\), \(\Pi_k=\Pi\), and
+\(\Sigma_{kk}=5 v_M\), we get \(\calM_k/\calM=0.0015\): even at \(\calM=5\),
+S\&P~500 index trackers buying \(7.5\%\) of its shares raise its price by only
+\(0.056\%\) (letting \(m\) adjust in an exact 40-stock Gordon market trims the
+micro multiplier by a further \(5.0\%\); \texttt{appendix\_a.txt}). That sharp
+micro--macro gap echoes \citet{Petajisto2009}---where active-manager fees limit
+arbitrage capital and steepen single-stock demand---and
+\citet{GreenwoodSammon2025}, who show that the S\&P~500 inclusion effect
+\citep{Shleifer1986} dropped from \(7.4\%\) in the 1990s to under \(1\%\) over
+the past decade as the micro multiplier fell roughly twentyfold. Yet two forces
+prevent elasticity from soaring unambiguously under superintelligence:
+\citet{HaddadHuebnerLoualiche2025} show strategic elasticity responses offset
+two-thirds of the direct rise in passive investing (leaving single-stock demand
+\(11\%\) more inelastic over 20~years), while
+\citet[Proposition~6, Sections~6--7]{Li2026} show that learning from prices
+cuts an uninformed investor's demand elasticity by \(60.6\%\) at the median
+informative stock, making aggregate demand less elastic for \(46.5\%\) of
+stocks after a data-technology advance.
+
+\subsection{Oligopoly versus competitive monoculture: a strategic synthesis}\label{sec:kyle}
+
+\Cref{sec:echo} fixed the model share \(\phi\) and took prices from a clearing
+rule; what if \(N\) \emph{strategic} asset managers trade knowing their own
+orders move prices \citep{Kyle1985,HoldenSubrahmanyam1992}, while sharing a
+common model error?
+
+Consider a single-auction \citet{Kyle1985} market for a risky payoff
+\(v_0+s\) with \(s\sim N(0,\sigma_s^2)\). Each of \(N\ge 1\) risk-neutral
+strategic managers observes a signal
+\[
+  y_j = s + c + \varepsilon_j, \qquad
+  c\sim N(0,\sigma_c^2), \qquad \varepsilon_j\stackrel{\rm i.i.d.}{\sim}N(0,\sigma_\varepsilon^2),
+\]
+all mutually independent, where \(c\) is the \emph{shared model error} and
+\(\varepsilon_j\) is manager-specific error. Write
+\(\sigma_y^2=\sigma_s^2+\sigma_c^2+\sigma_\varepsilon^2\), individual signal
+informativeness \(a=\sigma_s^2/\sigma_y^2\), and pairwise signal correlation
+\(\rho_y=(\sigma_s^2+\sigma_c^2)/\sigma_y^2\). Noise traders submit
+\(u\sim N(0,\sigma_u^2)\) independent of \((s,c,\{\varepsilon_j\})\), and a
+competitive market maker sets \(P=v_0+\lambda_K\big(\sum_{j=1}^N q_j+u\big)\),
+where \(q_j\) is manager \(j\)'s order.
+
+\begin{proposition}[Symmetric Kyle--monoculture equilibrium]\label{prop:kyle_mono}
+As a symmetric specialization of
+\citet[Theorem~1 and Section~3.2, pp.~1127--1128]{LambertOstrovskyPanov2018}
+(with no market-maker signal and independent noise order flow), there exists a
+unique symmetric linear equilibrium \(q_j=\beta_K y_j\) with
+\begin{equation}\label{eq:kyle_eq}
+  \lambda_K = \frac{a\,\sqrt{N}\,\sigma_y}{\sigma_u\,[2 + (N-1)\rho_y]},
+  \qquad
+  \beta_K = \frac{\sigma_u}{\sqrt{N}\,\sigma_y}.
+\end{equation}
+Price informativeness \(R^2=\Var(\E[s\mid P])/\sigma_s^2\) and aggregate
+expected informed profit \(\Pi_{\rm inf}\) satisfy
+\begin{equation}\label{eq:kyle_r2}
+  R^2(N,\sigma_c^2) = \frac{N\,a}{2 + (N-1)\rho_y}
+  = \frac{N\,\sigma_s^2}{2(\sigma_s^2+\sigma_c^2+\sigma_\varepsilon^2)
+                         + (N-1)(\sigma_s^2+\sigma_c^2)},
+  \qquad
+  \Pi_{\rm inf} = \lambda_K\sigma_u^2.
+\end{equation}
+As \(N\to\infty\), \(R^2\to \sigma_s^2/(\sigma_s^2+\sigma_c^2)\) and
+\(\Pi_{\rm inf}\to 0\). Whenever \(\sigma_c>0\), a competitive market of
+arbitrarily weak \emph{independent} managers (\(\sigma_c=0\),
+\(\sigma_\varepsilon>0\), \(N\to\infty\)) achieves strictly higher price
+informativeness (\(R^2\to 1\)) than any market of arbitrarily smart
+\emph{monoculture} managers sharing \(\sigma_c\).
+\end{proposition}
+
+\begin{proof}
+Given rivals play \(q_l=\beta_K y_l\), manager \(j\) maximizes
+\(q_j[a y_j - \lambda_K q_j - \lambda_K(N-1)\beta_K\rho_y y_j]\), giving
+\(\lambda_K\beta_K=a/[2+(N-1)\rho_y]\). With total order flow
+\(Q=\beta_K\sum_j y_j+u\), \(\Cov(s,Q)=N\beta_K a\sigma_y^2\) and
+\(\Var(Q)=N\beta_K^2\sigma_y^2[1+(N-1)\rho_y]+\sigma_u^2\). Imposing
+\(\lambda_K=\Cov(s,Q)/\Var(Q)\), multiplying by \(\lambda_K\), and substituting
+\(\lambda_K\beta_K\) gives
+\(\lambda_K^2\sigma_u^2=N a^2\sigma_y^2/[2+(N-1)\rho_y]^2\), yielding
+\eqref{eq:kyle_eq}. Then \(R^2=\lambda_K\Cov(s,Q)/\sigma_s^2=\lambda_K N\beta_K\),
+and \(\E[(s-P)Q]=0\) implies \(\Pi_{\rm inf}=\E[(s-P)(Q-u)]=\lambda_K\sigma_u^2\).
+(Equivalently, in \citealp[pp.~1127--1128]{LambertOstrovskyPanov2018},
+\(\Lambda=\Sigma_{\theta\theta}+\Sigma_{\rm diag}\) has diagonal \(2\sigma_y^2\)
+and off-diagonal \(\rho_y\sigma_y^2\), so
+\(A_v=\Lambda^{-1}\sigma_s^2\ones=a\ones/[2+(N-1)\rho_y]\),
+\(\beta_D=\sqrt{A_v^\top(\sigma_y^2 I_N)A_v}/\sigma_u=\lambda_K\), and
+\(\alpha=A_v/\beta_D=\beta_K\ones\).)
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The \(2\times 2\) market-structure synthesis: ownership
+concentration (\(N\)) versus model-layer concentration (\(\sigma_c,\phi\)).}
+Numerical entries evaluate \Cref{prop:kyle_mono} at \(\sigma_s=\sigma_u=1\),
+comparing \emph{diverse} noisy managers (\(\sigma_c=0\), \(\sigma_\varepsilon=1\),
+individual \(R^2=50.0\%\)) against \emph{monoculture} superintelligent managers
+(\(\sigma_c=0.5\), \(\sigma_\varepsilon=0.1\), individual \(R^2=79.4\%\)),
+alongside the \emph{manager-aware} echo amplification of \Cref{prop:echo} at
+\(G=0.90\) (\(\alpha=G/N\); if a single model-aware provider with \(M=1\)
+corrects for all its users via \(\alpha=G\), the long-run multiplier stays at
+\(1+G=1.90\times\) regardless of \(N\)).}
+\label{tab:kyle_2x2}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}YY@{}}
+\toprule
+& \textbf{Diverse models} (\(\sigma_c=0,\;\sigma_\varepsilon=1\)) & \textbf{Shared monoculture} (\(\sigma_c=0.5,\;\sigma_\varepsilon=0.1\)) \\
+\midrule
+\textbf{Concentrated} (small \(N=2\)) &
+\textbf{Oligopoly with diversity.} Strategic restraint limits \(R^2=40.0\%\),
+\(\lambda_K=0.400\) (high rents). Low echo; low shared bias. &
+\textbf{Concentrated monoculture.} Despite \(79.4\%\) individual \(R^2\), price
+\(R^2=53.1\%\) (\(\lambda_K=0.421\)). Internalizes most of its echo
+(\(2.64\times\) under manager-level awareness), but faces highest risk of tacit
+restraint \citep{CalvanoEtAl2020}. \\[6pt]
+\textbf{Competitive} (large \(N=100\)) &
+\textbf{Wisdom of crowds.} Highest informativeness: \(R^2=97.1\%\)
+(\(\to 100\%\) as \(N\to\infty\)), \(\lambda_K=0.137\). Low echo; rents
+competed away. &
+\textbf{Competitive monoculture.} Capped at \(R^2=79.2\%\) (\(\to 80.0\%\) as
+\(N\to\infty\)), \(\lambda_K=0.089\). Zero rents, yet \emph{maximum}
+uninternalized echo (\(9.26\times\) at \(G=0.90\) under manager-level awareness)
+and risk-loop fold fragility. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Combining \Cref{prop:echo,prop:kyle_mono} in \Cref{tab:kyle_2x2} reveals a
+fundamental policy trade-off. Moving from concentrated monoculture (\(N=2\)) to
+competitive monoculture (\(N=100\)) lifts price informativeness from \(53.1\%\)
+to \(79.2\%\), slashes rents (\(\lambda_K\) falls from \(0.421\) to \(0.089\)),
+and reduces the danger of tacit algorithmic restraint of the kind
+\citet{CalvanoEtAl2020} find in repeated Q-learning oligopolies---but
+simultaneously \emph{destroys} self-awareness of the echo when correction occurs
+only at the manager layer (pushing the long-run shock multiplier from
+\(2.64\times\) to \(9.26\times\), whereas a single model-aware provider keeps it
+at \(1.90\times\)) while leaving \(R^2\)
+strictly below the \(97.1\%\) achieved by \(100\) far weaker, \emph{diverse}
+managers! Antitrust focused solely on manager-layer concentration \(N\) misses
+the system layer completely. (In parallel competitive and strategic
+settings, \citealp[Lemma~2]{Park2026} shows that raising the common-error share
+at fixed individual error variance lowers price informativeness in a
+CARA--Gaussian noisy rational-expectations model, while
+\citealp{BlanchetXieXu2026} endogenize the choice between idiosyncratic and
+shared signals in a Kyle-type framework; our contribution here is the
+side-by-side synthesis of manager count \(N\) against shared error \(\sigma_c\)
+and uninternalized echo amplification in \Cref{tab:kyle_2x2}.)
+
+\subsection{The identification wall: what data can reveal}\label{sec:id_summary}
+
+Pulling together Sections~\ref{sec:pricing}--\ref{sec:reflexivity},
+\Cref{tab:id_wall} summarizes what an outside observer or regulator can and
+cannot identify from each class of observables. Holdings alone cannot separate
+disagreement, tailored hedging, mean bias, covariance bias, or hidden echo
+overlap. Even adding stated forecasts fails to separate Regimes~B and~C\(_\mu\)
+or detect a uniform duration-distorting growth error; even adding realized
+returns takes centuries on a scalar level error and tens of thousands of
+observations on an unknown-direction covariance error. (In a complementary
+outcome-level identification result,
+\citealp[Theorem~1, Propositions~5 and~7]{Park2026} shows that distinct
+CARA--Gaussian economies---even with identical cross-user error
+correlation---generate the exact same joint distribution of an investor's
+forecasts, prices, and realized payoffs, leaving the value of untried
+independent research only partially identified until historical research--price
+covariance is observed.) Only \emph{six}
+observables together break the wall---with the crucial addition from
+\Cref{sec:echo} of \emph{dynamic return-perturbation experiments} that measure
+the reaction Jacobian \(\partial w/\partial R\) directly. The full balanced
+synthetic-mandate audit protocol, within-category matching statistic
+\(\calV_{\rm match}\), and pre-archived mean-and-risk forecast scoring rules
+are laid out in \Cref{app:audit}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Breaking the identification wall: which observables identify
+which force?}}
+\label{tab:id_wall}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}L{0.25\linewidth}YY@{}}
+\toprule
+\textbf{Observable} & \textbf{What it identifies} & \textbf{What remains hidden} \\
+\midrule
+Cross-sectional holdings & Total active variance \(D=F+B\) & Whether \(D\) is disagreement or hedging; \(\bar e\); \(\Shat\); \(\partial w/\partial R\) \\
+Matched holdings + disclosed \((h_i,\tau_i)\) & Separates \(F\) from \(B\); matching value \(\calV_{\rm match}\) & Common mean bias \(\bar e\) and common risk bias \(z_\Sigma\) (Regimes B, C\(_\mu\), C\(_\Sigma\)) \\
+Stated mean forecasts \(\bar f\) & Exposes forecast dispersion and C\(_\Sigma\) vs.\ B & Uniform mean bias \(\bar e\) (B and C\(_\mu\) report identical \(\bar f\)) \\
+Archived risk forecasts \(\Shat\) + realized returns & Scalar \(\hat v_M\) fast (\(27\)--\(135\) obs); cross-sectional \(\alpha_k\) if direction known & Scalar level error \(\bar e\) (\(900\)~yr for \(1\)~pp); unknown-dir.\ \(n\times n\) \(\Shat\) (\(\sim n\)); crisis correlations \\
+Dividend strips \& \(S^*\) & Foresight horizon \(H\) (short strips become bonds); aggregate excess predictability & Whether residual \(S^*-S_M\) reflects \(z\), frictions, or intertemporal hedges \\
+Return-perturbation panel (\(\partial w/\partial R\)) & Reaction gain \(\psi\) and cross-system overlap \(\phi\) (echo and risk-loop fragility) & Equilibrium general-adoption shift (requires artificial-market simulation; \Cref{app:audit}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Chaos, complexity, and what stays permanently unpredictable]\label{rem:chaos}
+Although heterogeneous-belief models can exhibit deterministic chaos
+\citep{BrockHommes1998}, empirical diagnostics such as the BDS test find
+nonlinear-in-variance dependence (GARCH-type clustering) rather than strong
+evidence of low-dimensional deterministic chaos in stock returns
+\citep{Hsieh1991}. For a superintelligent system, the relevant boundary is not
+chaos versus randomness---beyond the predictability horizon the two are
+operationally indistinguishable---but the distinction between \emph{model
+complexity} (parameter count on the predictable side;
+\citealp{KellyMalamudZhou2024,DidisheimEtAl2026}) and \emph{market complexity}
+(an ecology of interacting strategies whose returns depend on rivals' wealth;
+\citealp{Farmer2002,Lo2004,SchollCalinescuFarmer2021}). Under universal
+adoption, exactly three sources of surprise remain forever outside the system's
+forecast: (1)~cash-flow innovations beyond horizon \(H\)
+(\Cref{prop:foresight}); (2)~innovations in human preferences, liabilities, and
+hedging states \(X_t\) (\Cref{prop:dr_news,prop:icapm}); and (3)~the system
+itself---its unobservable shared errors, its echo, and its endogenous risk
+revisions (\Cref{prop:echo,thm:risk_loop}). As superintelligence shrinks the
+first and compresses alpha, the second and third constitute a growing share of
+all market volatility.
+\end{remark}

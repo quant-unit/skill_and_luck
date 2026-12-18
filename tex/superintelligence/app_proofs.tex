@@ -1,0 +1,389 @@
+% ==============================================================================
+% APPENDIX A: PROOFS AND SUPPLEMENTARY DERIVATIONS
+% ==============================================================================
+\section{Proofs and Supplementary Derivations}\label{app:proofs}
+\renewcommand{\theequation}{A.\arabic{equation}}
+\def\theHequation{A.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\def\theHtable{A.\arabic{table}}
+\setcounter{table}{0}
+
+\subsection{General decision-loss decomposition with hedge-proxy bias}\label{app:loss_proof}
+
+We prove \Cref{thm:welfare} as the \(\bar\eta=0\) case of the general loss
+identity for \Cref{thm:clearing} allowing nonzero hedge-proxy errors
+\(\eta_i=\hh_i-\E_s[h\mid C(i)]\).
+
+\begin{proposition}[Loss decomposition with \(\bar\eta\neq 0\)]\label{prop:app_loss}
+In the equilibrium of \Cref{thm:clearing}, recall \(\bar\hh=\bar h+\bar\eta\),
+\(z_{\rm port}=\bar e+(\Sigma-\Shat)(m-\bar\hh)/\bar\tau\), and
+\(F=T_2\sum_j p_j\norm{\Shat^{-1}(e_j-\bar e)}^2\). Then
+\begin{equation}\label{eq:app_loss}
+  L = \frac{\bar\tau}{2 T_2} F
+    + \frac{1}{2}\sum_i \frac{s_i}{\tau_i}\norm{h_i-\hh_i}^2
+    + \frac{\bar\tau}{2}\dual{z_{\rm port}}^2
+    + \bar\eta^\top z_{\rm port}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since \(w_i^{\circ}=h_i+\tau_i\Sigma^{-1}\mu\) maximizes \eqref{eq:client},
+completing the square gives
+\(U_i(w_i^{\circ})-U_i(w_{ij})=(2\tau_i)^{-1}\norm{w_i^{\circ}-w_{ij}}^2\).
+From \eqref{eq:clearing}, \(\Shat^{-1}(\mu+\bar e)=(m-\bar\hh)/\bar\tau\) and
+\(\Sigma^{-1}\mu=\Sigma^{-1}[\Shat(m-\bar\hh)/\bar\tau-\bar e]=(m-\bar\hh)/\bar\tau-\Sigma^{-1}z_{\rm port}\),
+so \(\Sigma^{-1}\mu-\Shat^{-1}(\mu+\bar e)=-\Sigma^{-1}z_{\rm port}\).
+Subtracting \eqref{eq:choice} from \(w_i^{\circ}\) gives
+\[
+  w_i^{\circ}-w_{ij} = (h_i-\hh_i) - \tau_i\Sigma^{-1}z_{\rm port}
+                       - \tau_i\Shat^{-1}(e_j-\bar e).
+\]
+Expand \((2\tau_i)^{-1}\norm{\cdot}^2\) and sum over \(s_i p_j\). Because
+\(\sum_j p_j(e_j-\bar e)=0\) and assignment \(s_i p_j\) is independent, both
+cross terms involving \(e_j-\bar e\) vanish. The remaining cross term is
+\[
+  -\sum_{ij}\frac{s_i p_j}{\tau_i}(h_i-\hh_i)^\top\Sigma(\tau_i\Sigma^{-1}z_{\rm port})
+  = -\left(\sum_i s_i(h_i-\hh_i)\right)^{\!\top} z_{\rm port}
+  = \bar\eta^\top z_{\rm port},
+\]
+since \(\sum_i s_i(\hh_i-h_i)=\bar\eta\). The squared manager term sums to
+\(\tfrac{1}{2}\bar\tau\sum_j p_j\norm{\Shat^{-1}(e_j-\bar e)}^2=\bar\tau F/(2 T_2)\),
+giving \eqref{eq:app_loss}. (Note that when \(\eta_i\) arises from computing
+regression hedges \(\hh_i=\Shat^{-1}\widehat c_{L,i}\) with \(\Shat\neq\Sigma\),
+both the second term and the cross term \(\bar\eta^\top z_{\rm port}\) capture
+the resulting distortion, and \eqref{eq:app_loss} holds to machine precision in
+\(500\) random markets in \texttt{monograph.txt}.)
+
+Setting \(\bar\eta=0\) gives \(z_{\rm port}=z=\bar e+z_\Sigma\) and proves
+\eqref{eq:loss}. Clearing gives
+\(\sum_{ij}s_i p_j w_{ij}^\top\mu=m^\top\mu\) and
+\(\sum_{ij}s_i p_j\norm{w_{ij}}^2=\norm{m}^2+D\), proving \eqref{eq:gbar}.
+Under a refinement with cell-wise unbiased proxies \(\eta_i=\eta'_i=0\) for all
+\(i\), \(\delta_i=\hh'_i-\hh_i\) has zero wealth-weighted mean inside each old
+category (where \(b_i\) and \(\tau_i\) are constant), so \(b'_i=b_i+\delta_i\)
+gives \(B'-B=K_\delta\) and \(D'-D=K_\delta-J\). Likewise, \(h_i-\hh'_i\) has
+zero mean in each new category, so expanding \(h_i-\hh_i=(h_i-\hh'_i)+\delta_i\)
+yields the second term of \(G_{\rm inf}\). Shifting the common wedge by
+\(\Delta z\) shifts \(\mu\) by \(-\Delta z\); holding \((\hh_i,\tau_i,m)\) fixed
+in \eqref{eq:active}, \(w_{ij}\) is invariant iff
+\(\Shat'^{-1}(e'_j-\bar e')=\Shat^{-1}(e_j-\bar e)\) for all \(j\) (in
+particular, whenever both markets are unanimous, \(e_j=\bar e\) and
+\(e'_j=\bar e'\)), and if also \(\Shat'=\Shat\) under unanimity then
+\(\bar f=\mu'+\bar e'=\Shat(m-\bar h)/\bar\tau\) is unchanged while \(\bar g\)
+and \(\bar U\) shift by \(-m^\top\Delta z\), proving
+\eqref{eq:Dg_chg}--\eqref{eq:UL_chg} and the identification wall of
+\Cref{thm:welfare}.
+\end{proof}
+
+\subsection{Covariance-matrix detection derivations}\label{app:proofs_misc}
+
+For i.i.d.\ whitened Gaussian returns \(Y_1,\dots,Y_{N_r}\sim N(0,D)\) in
+\(\R^n\) with \(S_{N_r}=N_r^{-1}\sum_{t=1}^{N_r}Y_t Y_t^\top\),
+\citet{Nagao1973} considers \(Q_{N_r}=\tfrac{1}{2}N_r\tr[(S_{N_r}-I_n)^2]\).
+Since \(\E[S_{N_r}]=D\) and Isserlis's theorem yields
+\(\E[S_{N_r}^2]=D^2+N_r^{-1}(D^2+(\tr D)D)\), we have
+\[
+  \E\big[\tr[(S_{N_r}-I_n)^2]\big]
+  = \tr[(D-I_n)^2] + \frac{\tr(D^2)+(\tr D)^2}{N_r}.
+\]
+Under \(H_0: D=I_n\), \(\E[Q_{N_r}]=n(n+1)/2=:d_n\), and as \(N_r\to\infty\),
+\(Q_{N_r}\xrightarrow{d}\chi^2_{d_n}\) with standard deviation
+\(\sqrt{2 d_n}=\sqrt{n(n+1)}\). Under an off-diagonal correlation perturbation
+\(D=I_n+r(e_1 e_2^\top+e_2 e_1^\top)\) (\(|r|<1\)), \(\tr(D)=n\),
+\(\tr(D^2)=n+2 r^2\), and \(\tr[(D-I_n)^2]=2 r^2\), giving the exact mean shift
+\(\E[Q_{N_r}]-d_n=(N_r+1)r^2\); setting this at least \(2\sqrt{n(n+1)}\) gives
+\(N_r=\lceil 2\sqrt{n(n+1)}/r^2-1\rceil\). Under a rank-1 perturbation
+\(D=I_n+(c-1)v v^\top\) (\(\|v\|=1\)),
+\(\E[Q_{N_r}]-d_n=\tfrac{1}{2}N_r(c-1)^2+(n+c)(c-1)\). Note that the second
+term \((n+c)(c-1)\) also scales linearly in \(n\) at fixed \(c\); setting
+\(\E[Q_{N_r}]-d_n\ge 2\sqrt{n(n+1)}\) gives the exact mean-shift threshold
+\(N_r=\lceil[4\sqrt{n(n+1)}-2(n+c)(c-1)]/(c-1)^2\rceil\) (using the asymptotic
+null standard deviation). Both formulas are checked against Monte Carlo draws
+in \texttt{monograph.txt}.
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:endo_gordon}}{Theorem 3.7}}\label{app:endo_proof}
+
+\begin{proof}
+For (i), differentiating \(m_k=P_k/\sum_l P_l\) gives
+\(dm_k=m_k(d\log P_k-\sum_l m_l d\log P_l)\), i.e., \(dm=M(m)\,d\log P\).
+Differentiating \(\log P_k=\log D_k-\log(c_k(m)-g_k-e_k)\) yields
+\(d\log P_k=\Pi_k(de_k-dc_k)=\Pi_k[de_k-(\bar\tau^{-1}\Sigma\,dm)_k]\).
+Substituting \(dm\) and rearranging gives \eqref{eq:endo_jac}. For uniform \(e=\bar e_0\ones\), under the frozen-multiple convention the true
+expected return is \(D_k/P_k+g_k=c_k(m)-\bar e_0\), so \(\bar e_0\) cancels in
+every pairwise spread.
+
+For (ii), set \(m=(1-m_2,m_2)^\top\). Then
+\(c_1(m_2)=r+\tfrac{v}{\bar\tau}[1-(1-\rho)m_2]=c_1(0)-\Delta m_2\) and
+\(c_2(m_2)=r+\tfrac{v}{\bar\tau}[\rho+(1-\rho)m_2]=c_2(0)+\Delta m_2\), with
+\(c_2(m_2)-c_1(m_2)=\Delta(2 m_2-1)\). An interior equilibrium requires
+\(m_2\in(0,1)\) with both \(y_1(m_2):=c_1(m_2)-g_1-e>0\) and
+\(y_2(m_2):=c_2(m_2)-g_2-e>0\), which holds on the nonempty open interval
+\((m_{\rm lo},m_{\rm hi})\) with \(m_{\rm lo}=\max\{0,(g_2+e-c_2(0))/\Delta\}\)
+and \(m_{\rm hi}=\min\{1,(c_1(0)-g_1-e)/\Delta\}\) if and only if
+\(m_{\rm lo}<m_{\rm hi}\)---equivalently \(e<e_{\max}\) as stated. On
+\((m_{\rm lo},m_{\rm hi})\), clearing writes as
+\(m_2/(1-m_2)=(D_2/D_1)\,y_1(m_2)/y_2(m_2)\). The left-hand side is strictly
+increasing from \(m_{\rm lo}/(1-m_{\rm lo})\ge 0\) to
+\(m_{\rm hi}/(1-m_{\rm hi})\), while the right-hand side is strictly decreasing
+from \(+\infty\) (if \(m_{\rm lo}>0\), since \(y_2(m_{\rm lo})=0\)) or a
+strictly positive finite value (if \(m_{\rm lo}=0\)) down to \(0\) (if
+\(m_{\rm hi}<1\), since \(y_1(m_{\rm hi})=0\)) or a finite positive value (if
+\(m_{\rm hi}=1\), where the LHS hits \(+\infty\)). By continuity and strict
+monotonicity, a unique root \(m_2^*(e)\in(m_{\rm lo},m_{\rm hi})\) exists iff
+\(e<e_{\max}\). Taking logs,
+\(\log m_2-\log(1-m_2)=\log(D_2/D_1)+\log y_1(m_2)-\log y_2(m_2)\), and
+differentiating in \(e\) gives
+\[
+  \frac{1}{m_2(1-m_2)}\frac{dm_2}{de}
+  = -\Pi_1\!\left(\Delta\frac{dm_2}{de}+1\right)
+    + \Pi_2\!\left(1-\Delta\frac{dm_2}{de}\right)
+  = (\Pi_2-\Pi_1) - \Delta(\Pi_1+\Pi_2)\frac{dm_2}{de}.
+\]
+Solving for \(dm_2/de\) and noting \(d\log(P_2^*/P_1^*)/de=[m_2(1-m_2)]^{-1}dm_2/de\)
+and \(d(c_2-c_1)/de=2\Delta\,dm_2/de\) yields \eqref{eq:endo_damp}.
+
+For (iii), when \(0<g_2-g_1<\Delta\), as \(e\uparrow e_{\max}\) both endpoints
+\(m_{\rm lo}\) and \(m_{\rm hi}\) converge to the unique intersection
+\(m_2^{\rm crit}=\tfrac{1}{2}+(g_2-g_1)/(2\Delta)\in(\tfrac{1}{2},1)\), forcing
+\(m_2^*(e)\to m_2^{\rm crit}\) and \(y_1(m_2^*),y_2(m_2^*)\downarrow 0\)
+simultaneously. Hence \(P_1^*,P_2^*\to\infty\) while
+\(P_2^*/P_1^*=m_2^*/(1-m_2^*)\to m_2^{\rm crit}/(1-m_2^{\rm crit})\).
+
+For (iv), with \(\Sigma=v[(1-\rho)I_n+\rho\ones\ones^\top]\)
+(\(-1/(n-1)<\rho<1\), so \(\Sigma\succ 0\)) and \(\sum_{l=1}^n m_l=1\), we have
+\(c_k(m)-g_k-e=\Delta m_k-a_k(e)\). Substituting \(P_k=T m_k\) (\(T>0\)) into
+\(P_k=D_k/[\Delta m_k-a_k(e)]\) gives the quadratic
+\(\Delta m_k^2-a_k(e)m_k-D_k/T=0\), whose unique positive root is
+\eqref{eq:endo_nstock} (automatically satisfying
+\(\Delta m_k(T)-a_k(e)=D_k/[T m_k(T)]>0\)). As \(T\) increases from \(0\) to
+\(+\infty\), \(\sum_{k=1}^n m_k(T)\) decreases strictly and continuously from
+\(+\infty\) to \(\sum_{k=1}^n [a_k(e)+|a_k(e)|]/(2\Delta)=\sum_{k=1}^n (a_k(e))_+/\Delta\).
+Hence a unique \(T\in(0,\infty)\) solves \(\sum_k m_k(T)=1\) iff
+\(S(e):=\sum_{k=1}^n (a_k(e))_+<\Delta\). Because \(S(e)\) is continuous, equals
+\(0\) for \(e\le -\max_k a_k(0)\), increases strictly with slope at least \(1\)
+once positive, and tends to \(+\infty\) as \(e\to+\infty\), \(S(e)=\Delta\) has
+a unique root \(e_{\max}\in\R\), with \(p=|\{k:a_k^*>0\}|\ge 1\) (since
+\(S(e_{\max})=\Delta>0\)). As \(e\uparrow e_{\max}\), we must have
+\(T(e)\to\infty\): if \(T(e_j)\le\bar T<\infty\) along a subsequence,
+monotonicity in \(T\) yields
+\(1=\sum_k m_k(T(e_j);e_j)\ge\sum_k m_k(\bar T;e_j)\to\sum_k m_k(\bar T;e_{\max})>S(e_{\max})/\Delta=1\),
+a contradiction. Thus \(P_k/T=m_k(T)\to a_k^*/\Delta\) for \(a_k^*>0\), while
+for \(a_k^*<0\) rationalizing the numerator gives
+\(P_k=2 D_k/[\sqrt{a_k(e)^2+4\Delta D_k/T}-a_k(e)]\to D_k/(-a_k^*)\). Finally,
+suppose \(q=|\{k:a_k^*=0\}|\ge 1\) and put \(\delta=e_{\max}-e\downarrow 0\), so
+\(a_k(e)=a_k^*-\delta\). Stocks with \(a_k^*>0\) contribute
+\((a_k^*-\delta)/\Delta+O(1/T)\), summing to \(1-p\delta/\Delta+O(1/T)\); stocks
+with \(a_k^*<0\) contribute \(O(1/T)\); and stocks with \(a_k^*=0\) contribute
+\((2\Delta\sqrt{T})^{-1}[\sqrt{(\delta\sqrt{T})^2+4\Delta D_k}-\delta\sqrt{T}]\).
+Define \(F(s)=(2p+q)s-\sum_{l:\,a_l^*=0}\sqrt{s^2+4\Delta D_l}\) on
+\([0,\infty)\). Then \(F(0)<0\),
+\(F'(s)=2p+\sum_{l:\,a_l^*=0}[1-s/\sqrt{s^2+4\Delta D_l}]\ge 2p\ge 2\), and
+\(F(s)\to+\infty\), so \(F\) has a unique positive root \(s^*\) (which for
+\(q=1\) solves \((2p+1)s^*=\sqrt{s^{*2}+4\Delta D_0}\), yielding
+\(s^*=\sqrt{\Delta D_0/[p(p+1)]}\)). Subtracting \(1\) from \(\sum_k m_k(T)=1\)
+and multiplying by \(2\Delta\sqrt{T}\) gives \(F(\delta\sqrt{T})=O(1/\sqrt{T})\),
+whence \(2p|\delta\sqrt{T}-s^*|\le |F(\delta\sqrt{T})-F(s^*)|\to 0\), so
+\(\delta\sqrt{T}\to s^*\) and
+\(P_k/\sqrt{T}=2 D_k/[\sqrt{\delta^2 T+4\Delta D_k}+\delta\sqrt{T}]\to 2 D_k/[\sqrt{s^{*2}+4\Delta D_k}+s^*]\).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\Cref{prop:icapm}}{Proposition 4.5}}\label{app:icapm_proof}
+
+\begin{proof}
+For \(\gamma_i\neq 1\), write \(J_i=Y_i^{1-\gamma_i}(1-\gamma_i)^{-1}\varphi_i(X,t)\).
+Then \(J_{i,Y}=Y_i^{-\gamma_i}\varphi_i\),
+\(J_{i,YY}=-\gamma_i Y_i^{-\gamma_i-1}\varphi_i\), and
+\(J_{i,YX}=Y_i^{-\gamma_i}\nabla_X\varphi_i\). By It\^o's quotient rule under
+the shared model \(\Mlaw\) (where risky drift is \(\hat\mu_t=\mu_t+\bar e_t\)),
+the \(w\)-dependent drift of \(dY_i/Y_i\) is \(w^\top(\hat\mu_t-\Sigma\ell_i)\),
+its diffusion is \((w-\ell_i)^\top\sigma\,dZ_t\) (plus an orthogonal term
+\(dN_i\)), and its cross-variation with \(dX_t\) is
+\((w-\ell_i)^\top\sigma\Gamma_t^\top\,dt\). Isolating the \(w\)-dependent terms
+in the HJB equation and dividing by \(Y_i^{1-\gamma_i}\varphi_i>0\) yields
+\[
+  \max_w \left\{ w^\top(\hat\mu_t-\Sigma\ell_i)
+  - \frac{\gamma_i}{2}\norm{w-\ell_i}^2
+  + (w-\ell_i)^\top\sigma\Gamma_t^\top\nabla_X\log\varphi_i \right\}.
+\]
+The first-order condition is
+\(\hat\mu_t-\Sigma\ell_i-\gamma_i\Sigma(w-\ell_i)+\sigma\Gamma_t^\top\nabla_X\log\varphi_i=0\).
+Solving for \(w\) with \(\tau_i=1/\gamma_i\) gives \eqref{eq:merton_w}. For
+\(\gamma_i=1\), \(J_{i,YX}=0\), eliminating the third term. Multiplying
+\eqref{eq:merton_w} by \(s_i\), summing over \(i\), and setting equal to \(m\)
+yields \eqref{eq:icapm_clear}.
+\end{proof}
+
+\subsection{Binding short-sale constraints}\label{app:shortsale}
+
+The dispersion increase \(B'-B=K_\delta\ge 0\) in \Cref{thm:welfare} relies on
+unconstrained portfolios. Keep the two baseline stocks of \Cref{tab:regimes}
+(\(\tau=0.5\), correct forecasts), but require full investment without short
+sales: \(w=(0.5+q,0.5-q)^\top\) with \(-0.5\le q\le 0.5\), and
+\(h=(\zeta,-\zeta)^\top\). Since spread volatility is \(20\%\), the objective
+\eqref{eq:client} equals a constant minus \(0.20^2(q-\zeta)^2/(2\tau)\). Take
+four equal accounts grouped into two categories: \(\zeta\in\{0,0.8\}\) and
+\(\zeta\in\{0,-0.8\}\). Pooled managers choose the category means
+\(q=\pm 0.4\), yielding root-mean-squared tracking error
+\(0.20\times 0.4=8.00\%\). After full disclosure, optimal tilts hit the
+short-sale cap: \(q\in\{0,0.5,0,-0.5\}\), still clearing at the original drift
+by symmetry. Tracking error \emph{falls} from \(8.00\%\) to
+\(0.20\sqrt{0.125}=7.07\%\), while mean squared hedge error \((q-\zeta)^2\)
+drops from \(0.16\) to \(0.045\), raising the average client objective by
+\(46.0\)~bp/year at \(\tau=0.5\) (\(23.0\)~bp/year at \(\tau=1\)). Empirical
+tests of dispersion must therefore log binding portfolio constraints.
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:risk_loop}}{Theorem 5.4}}\label{app:risk_proof}
+
+\begin{proof}
+Write \(a=1-(1-\phi)\lambda>0\) and \(b=(1-\phi)\lambda/v^*\ge 0\) (strictly
+positive for \(\phi\in(0,1)\)). Since \(1+(1-\phi)x(u)=a+b u^2\) and
+\(x'(u)=2\lambda u/v^*\), differentiating \eqref{eq:risk_fixed} gives
+\[
+  g'(u;v^*,\phi) = 1 + \frac{2\phi\lambda D_v}{\bar\tau}\,\frac{u}{(a+b u^2)^2}.
+\]
+For \(u\ge 0\), \(g'(u)\ge 1\). For \(\phi\in(0,1)\), the function
+\(f(u)=u(a+b u^2)^{-2}\) has derivative \((a-3 b u^2)(a+b u^2)^{-3}\),
+attaining its unique global minimum on \((-\infty,0)\) at
+\(u_{\inf}=-\sqrt{a/(3b)}\), where
+\(f(u_{\inf})=-3\sqrt{3}/(16\,a^{3/2}\sqrt{b})\). Substituting yields
+\[
+  \min_{u\in\R} g'(u;v^*,\phi)
+  = 1 - \frac{3\sqrt{3}}{8}\,
+    \frac{\phi\sqrt{\lambda v^*}\,D_v}{\bar\tau\sqrt{1-\phi}\,[1-(1-\phi)\lambda]^{3/2}}
+  = 1 - B(\phi;v^*).
+\]
+(At \(\phi=0\), \(g'(u)\equiv 1\) and \(B(0;v^*)=0\).) If \(B(\phi;v^*)<1\),
+then \(g'>0\) everywhere and \(g(u)\to\pm\infty\) as \(u\to\pm\infty\), giving a
+unique \(C^1\) inverse. If \(B(\phi;v^*)=1\), then \(g'(u_{\inf})=0\) and
+\(g'(u)>0\) for all \(u\neq u_{\inf}\) (since \(u_{\inf}\) is the unique global
+minimum of \(f\)), so \(g\) remains strictly increasing on all of \(\R\) with a
+unique continuous (though non-differentiable at \(g(u_{\inf})\)) inverse. If
+\(B(\phi;v^*)>1\) (with \(\phi<1\)), then \(g'(u_{\inf})<0\) while
+\(g(\pm\infty)=\pm\infty\) (since \(\Delta c\) is bounded above by
+\(\tfrac{\phi}{1-\phi}\tfrac{v^*}{\bar\tau}\)), so \(g\) has a local maximum
+followed by a local minimum on \(u<0\), giving an S-shaped fold with three roots
+in an intermediate shock band.
+
+To test monotonicity of \(B(\phi;v^*)\) in \(\phi\in(0,1)\), differentiate:
+\[
+  \frac{\partial}{\partial\phi}\log B(\phi;v^*)
+  = \frac{1}{\phi} + \frac{1}{2(1-\phi)} - \frac{3\lambda}{2[1-(1-\phi)\lambda]}
+  = \frac{2\lambda\phi^2 - \phi + 2(1-\lambda)}{2\phi(1-\phi)[1-(1-\phi)\lambda]}.
+\]
+The denominator is strictly positive on \((0,1)\). The numerator
+\(q(\phi)=2\lambda\phi^2-\phi+2(1-\lambda)\) has vertex \(\phi_v=1/(4\lambda)\).
+If \(0<\lambda\le 1/4\), then \(\phi_v\ge 1\) and \(q(\phi)>q(1)=1>0\) on
+\((0,1)\). If \(\lambda>1/4\), then \(\phi_v\in(0,1)\) and
+\(q(\phi_v)=(16\lambda-16\lambda^2-1)/(8\lambda)\ge 0\) iff
+\(\lambda\le (2+\sqrt{3})/4\approx 0.9330\) (vanishing only at the isolated
+point \(\phi_v\) when equality holds). Since \(B(0;v^*)=0\) and
+\(\lim_{\phi\uparrow 1}B(\phi;v^*)=+\infty\), whenever
+\(0<\lambda\le (2+\sqrt{3})/4\), \(B(\cdot;v^*)\) is strictly increasing and
+crosses \(1\) at a unique \(\phi_{\rm fold}(v^*)\in(0,1)\). (For
+\(\lambda>(2+\sqrt{3})/4\), \(q\) has two roots in \((0,1)\), so \(B\) is
+non-monotone and can cross \(1\) up to three times; e.g.\ at \(\lambda=0.99\),
+\(\sqrt{v^*}=0.15\), and \(D_v/\bar\tau=3.5\), \(B\) takes values \(0, 1.33,
+0.67, 1.13\) at \(\phi=0, 0.02, 0.50, 0.90\).) At \(\phi=1\),
+\(\Delta c(u)=(\lambda/\bar\tau)(u^2-v^*)\), yielding the quadratic whose
+discriminant \(1+4\theta(1)(\varepsilon+D_v m_c+\theta(1)v^*)\) vanishes at
+\(\varepsilon_{\rm fold}\); below \(\varepsilon_{\rm fold}\) (an event of
+positive Gaussian probability), no real root exists.
+
+For (ii), for \(\phi\in(0,1)\) differentiating \(g'\) gives
+\(g''(u)=(2\phi\lambda D_v/\bar\tau)(a-3 b u^2)(a+b u^2)^{-3}\), which is
+positive for \(0<u<\sqrt{a/(3b)}\) (so \(u''(\varepsilon)=-g''/g'^3<0\)) and
+negative for \(u>\sqrt{a/(3b)}\). To prove global strict negative skewness for
+any \(\phi\in(0,1)\), \(v^*>0\), and centered \(m_c\) with \(B(\phi;v^*)\le 1\),
+write \(g(u)=u+q(|u|)\) with \(q(t)=D_v[\Delta c(t;v^*,\phi)-m_c]\) for
+\(t\ge 0\). Then \(q\) is continuous, bounded (taking values between
+\(D_v[-\tfrac{v^*}{\bar\tau}\tfrac{\phi\lambda}{1-(1-\phi)\lambda}-m_c]\) and
+\(D_v[\tfrac{v^*}{\bar\tau}\tfrac{\phi}{1-\phi}-m_c]\)), and strictly
+increasing on \([0,\infty)\) (since
+\(q'(t)=(2\phi\lambda D_v/\bar\tau)\,t(a+b t^2)^{-2}>0\) for \(t>0\)). Because
+\(|u_t|\le |\varepsilon_t|+\|q\|_\infty\), \(\E[|\varepsilon_t|^r]<\infty\)
+implies \(\E[|u_t|^r]<\infty\); taking expectations in \(u_t+q(|u_t|)=\varepsilon_t\)
+with \(\E[u_t]=\E[\varepsilon_t]=0\) yields \(\E[q(|u_t|)]=0\). Since \(g\) is a
+continuous strictly increasing bijection \(\R\to\R\) and \(F_\varepsilon\) is
+strictly increasing on \(\R\), \(u_t=g^{-1}(\varepsilon_t)\) is nondegenerate
+with full support on \(\R\), forcing \(q(0)<0<\lim_{t\to\infty}q(t)\) and hence
+a unique \(t_0\in(0,\infty)\) with \(q(t_0)=0\) (\(q(t)<0\) on \([0,t_0)\) and
+\(q(t)>0\) on \((t_0,\infty)\)). By strict monotonicity of \(g\) and continuity
+and symmetry of \(F_\varepsilon\), for every \(t\ge 0\),
+\begin{align*}
+  A(t) := \Plaw(u_t>t) - \Plaw(u_t<-t)
+       &= \Plaw(\varepsilon_t>t+q(t)) - \Plaw(\varepsilon_t<-t+q(t))\\
+       &= F_\varepsilon(-t-q(t)) - F_\varepsilon(-t+q(t)).
+\end{align*}
+Since \(F_\varepsilon\) is strictly increasing, \(A(t)>0\) for
+\(t\in[0,t_0)\), \(A(t_0)=0\), and \(A(t)<0\) for \(t>t_0\). For any integer
+\(k\ge 1\) with \(\E[|\varepsilon_t|^{2k+1}]<\infty\), Fubini's theorem gives
+\(\int_0^\infty A(t)\,dt=\E[u_t]=0\) and
+\(\E[u_t^{2k+1}]=(2k+1)\int_0^\infty t^{2k}A(t)\,dt\), so subtracting
+\((2k+1)t_0^{2k}\int_0^\infty A(t)\,dt=0\) yields
+\[
+  \E[u_t^{2k+1}] = (2k+1)\int_0^\infty \big(t^{2k}-t_0^{2k}\big)A(t)\,dt < 0,
+\]
+since the continuous integrand is strictly negative on \([0,\infty)\setminus\{t_0\}\).
+Taking \(k=1\) gives \(\E[u_t^3]<0\) (and \(\Var(u_t)>0\)). Solving the quadratic branch passing through \(u=0\) for small
+\(\theta\) gives \(u_t=\varepsilon_t-\theta(\varepsilon_t^2-v_0)+O(\theta^2)\)
+(since \(v^*=v_0+O(\theta^2)\)). For \(\varepsilon_t\sim N(0,v_0)\),
+\(\E[\varepsilon_t^3]=0\) and \(\E[\varepsilon_t^2(\varepsilon_t^2-v_0)]=3 v_0^2-v_0^2=2 v_0^2\),
+so \(\E[u_t^3]=-3\theta\E[\varepsilon_t^2(\varepsilon_t^2-v_0)]+O(\theta^2)=-6\theta v_0^2+O(\theta^2)\);
+dividing by \(v_0^{3/2}\) yields \eqref{eq:risk_skew}. Part~(iii) follows
+directly from \Cref{prop:risk_rev} because \(c=(1-\beta_H)v^*/\bar\tau\).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:ai_transition}}{Theorem 6.1}}\label{app:ai_proof}
+
+\begin{proof}
+Write \(m_A=\tfrac{1}{2}+\delta_m\). Since \(m-\bar h=(\tfrac{1}{2}-(\delta_m-h_{\rm eff}),\;\tfrac{1}{2}+(\delta_m-h_{\rm eff}))^\top\),
+the yields \(y_k=c_k-g-e\) satisfy
+\(y_A=a_0(e)+\Delta(\delta_m-h_{\rm eff})\) and
+\(y_T=a_0(e)-\Delta(\delta_m-h_{\rm eff})\). With \(D_A=D_T=1\), clearing
+\(m_A y_A=(1-m_A)y_T\) expands to
+\[
+  (\tfrac{1}{2}+\delta_m)\big[a_0(e)+\Delta(\delta_m-h_{\rm eff})\big]
+  = (\tfrac{1}{2}-\delta_m)\big[a_0(e)-\Delta(\delta_m-h_{\rm eff})\big].
+\]
+Both the \(a_0(e)/2\) and the quadratic \(\Delta\delta_m^2\) terms cancel
+identically, leaving \((2 a_0(e)+\Delta)\delta_m=\Delta h_{\rm eff}\), which
+gives \(m_A^*\) in \eqref{eq:ai_closed}. Substituting \(\delta_m\) into
+\(P_A^*/P_T^*=m_A^*/(1-m_A^*)\) and
+\(c_T^*-c_A^*=2\Delta(h_{\rm eff}-\delta_m)\) gives the remaining two formulas
+(and \(|h_{\rm eff}|<\tfrac{1}{2}+a_0(e)/\Delta\) ensures \(m_A^*\in(0,1)\)
+and \(y_A,y_T>0\)), with \(1-2\delta_m=2(1-m_A^*)>0\). Note that
+\((\Sigma m)_A=v[(1+\rho)/2+(1-\rho)\delta_m]\) and
+\(v_M=m^\top\Sigma m=v[(1+\rho)/2+2(1-\rho)\delta_m^2]\), so
+\(\beta_A-1=v(1-\rho)\delta_m(1-2\delta_m)/v_M\), while
+\(\Sigma\bar h=v(1-\rho)h_{\rm eff}(-1,1)^\top\) and
+\(m^\top\Sigma\bar h/\bar\tau=2\Delta h_{\rm eff}\delta_m\), giving
+\[
+  -\frac{(\Sigma\bar h)_A-\beta_A m^\top\Sigma\bar h}{\bar\tau}
+  = -\Delta h_{\rm eff}(1-2\delta_m\beta_A)
+  = -\frac{\Delta h_{\rm eff}\,v(1+\rho)(1-2\delta_m)}{2 v_M} < 0
+\]
+(the perceived CAPM alpha) whenever \(h_{\rm eff}>0\). By \eqref{eq:capm_alpha}
+with \(z=e\ones\), adding \(-(e-\beta_A e)=e(\beta_A-1)\) and substituting
+\(\Delta=v(1-\rho)/\bar\tau\) and \(\delta_m=\Delta h_{\rm eff}/[2 a_0(e)+\Delta]\)
+yields the exact physical CAPM alpha
+\(\alpha_A=\frac{v(1-\rho)(1-2\delta_m)}{v_M}h_{\rm eff}\big[\frac{e\Delta}{2 a_0(e)+\Delta}-\frac{v(1+\rho)}{2\bar\tau}\big]\).
+When \(r\le g\), \(a_0(e)>0\) implies \(e<v(1+\rho)/(2\bar\tau)\), and
+\(\Delta/[2 a_0(e)+\Delta]<1\) gives \(\alpha_A<0\); when \(r>g\) and \(e\) is
+large enough to reverse the bracket, \(\alpha_A>0\) (e.g.\ at \(r=6\%\),
+\(g=2\%\), \(e=8\%\), \(h_{\rm eff}=0.15\), and baseline \((v,\rho,\bar\tau)\),
+\(\alpha_A=+18.8\)~bp). Under unanimous beliefs and \(\tau_W=\tau_K=\bar\tau\),
+the group weights \(w_A^W\) and \(w_A^K\) follow from \eqref{eq:active} (since
+\(e\) cancels across managers). From \eqref{eq:gop} with \(z=e\ones\) and
+\(\Sigma^{-1}\ones=[v(1+\rho)]^{-1}\ones\),
+\(\gop=(m-\bar h)/\bar\tau - [e/(v(1+\rho))]\ones\), giving \(\gop_A\); since
+\(m_A^*-h_{\rm eff}=\tfrac{1}{2}-\tfrac{2 a_0(e)}{2 a_0(e)+\Delta}h_{\rm eff}<\tfrac{1}{2}<m_A^*\),
+subtracting the equal quantity \(q=e/[v(1+\rho)]\ge 0\) from both entries leaves
+\(\gop_A/(\ones^\top\gop)<m_A^*\) whenever \(\ones^\top\gop=1/\bar\tau-2q>0\). Part~(ii)
+follows by differentiating \(m_A^*\) first in \(h_{\rm eff}\) and then in \(e\)
+using \(a_0'(e)=-1\). Part~(iii) follows from \Cref{prop:foresight}(iii) (since
+\(\rho_A>\rho_T\)) and \Cref{thm:hirshleifer}(ii) applied to
+\(s_W h_{W,\eta}^2 - (s_W h_{W,\eta})^2 = s_W(1-s_W)(1-\theta_{\rm tr})^2\eta_\perp^2\)
+at common \(\tau_i=\bar\tau\). Part~(iv) combines \Cref{prop:payout} with
+\(g(\gop+h_W)=g(\gop)-\tfrac{1}{2}\norm{h_W}^2\).
+\end{proof}

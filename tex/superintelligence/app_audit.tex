@@ -1,0 +1,160 @@
+% ==============================================================================
+% APPENDIX B: EMPIRICAL TESTING AND SYNTHETIC-MANDATE AUDIT PROTOCOL
+% ==============================================================================
+\section{Empirical Testing and Synthetic-Mandate Audit Protocol}\label{app:audit}
+\renewcommand{\theequation}{B.\arabic{equation}}
+\def\theHequation{B.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\def\theHtable{B.\arabic{table}}
+\setcounter{table}{0}
+
+\Cref{tab:id_wall} showed why cross-sectional holdings alone cannot identify the
+four forces. Earlier empirical comparisons of automated advisers---such as
+\citet[Tables~2, 4, and~5]{BoreikoMassarotti2020}, who compared three profiles
+across \(53\) robo-advisers in Germany and the United States---document
+variation both across profiles and across platforms for the same profile, but
+cannot separate forecast convergence, client matching, shared bias, and
+reaction-function overlap. Because software systems allow blinded
+randomization, state resets, and separate elicitation of beliefs and weights,
+the four-part protocol below is directly executable on automated advisers and
+AI-based portfolio engines.
+
+\subsection{Balanced paired-mandate panel}\label{app:panel}
+
+Evaluate every system or manager \(j=1,\dots,N\) on the exact same balanced set
+of synthetic client mandates. Fix the date, horizon, starting positions,
+investable universe, public data, trading costs, covariance matrix \(\Sigma\),
+and feasible set; grant full discretion within the stated objective (an index
+replicator cannot be tested for forecast trading), and log any binding
+constraints (\Cref{app:shortsale}). Record three outputs separately:
+(a)~expected excess-return forecasts \(f_j\), (b)~risk/covariance forecasts
+\(\Shat_j\) (when unfixed), and (c)~recommended and implemented weights
+\(w_{ij}\) including cash.
+
+Start with a fixed risk tolerance \(\tau\) and paired opposite, known liability
+exposures (for instance, \(h_A=-h_B=d\)), then add paired hidden risk
+tolerances (\Cref{prop:hidden_tau}). Run each case twice: once with only the
+pooled category \(C(i)\) visible, and once with the client-specific exposure
+disclosed. Randomize case order and reset system state between queries. Repeat
+across model versions, strictly evaluating foundation models only on targets
+postdating their training cutoffs and reserving held-out synthetic cases.
+
+Compute \(F\) and \(B\) from the balanced panel centered at the panel's own
+mean \(\bar w\). Because a sample of recommendations need not clear a market,
+average squared distance to an index \(m\) decomposes as
+\[
+  \sum_{ij} s_i p_j \norm{w_{ij}-m}^2 = F + B + \norm{\bar w - m}^2,
+\]
+with \(B\) centered at \(\bar w\); report \(\norm{\bar w-m}^2\) separately. In
+live accounts, selective sorting of clients to managers confounds \(F\) and
+\(B\) (and note that stock-level ownership-dispersion statistics, as in
+\citealp[Section~7.3.2]{Li2026}, compare \emph{stocks}, whereas \(F\) and \(B\)
+compare \emph{investors}); a balanced synthetic panel eliminates sorting.
+
+\subsection{The client-matching statistic \texorpdfstring{\(\calV_{\rm match}\)}{V\_match}}\label{app:match}
+
+To isolate the welfare value of client matching independently of forecast
+accuracy, keep each manager's post-disclosure recommendations \(w'_{ij}\). For
+each client \(i\), draw a comparison recommendation from the \emph{same}
+manager by sampling \(k\) independently inside the old pooled category \(C(i)\)
+using wealth weights (allowing \(k=i\)). The expected gain from correct
+matching is
+\begin{equation}\label{eq:app_match}
+  \calV_{\rm match}
+  = \sum_{ij} s_i p_j \Big[U_i(w'_{ij}) - \E_{k\mid C(i)} U_i(w'_{kj})\Big]
+  = \sum_{ij} \frac{s_i p_j}{\tau_i}\,h_i^\top\Sigma
+    \Big(w'_{ij} - \E_{k\mid C(i)} w'_{kj}\Big).
+\end{equation}
+Within \(C(i)\), \(\tau_i\) is constant and reassignment preserves the
+portfolio distribution in expectation, so expected return and portfolio
+variance cancel identically; only covariance with the assigned liability
+survives. Thus \eqref{eq:app_match} remains valid for \emph{any}
+recommendation rule, even under binding constraints.
+
+Under unconstrained optimality \eqref{eq:choice} (with \(\eta_i=0\)),
+\(w'_{ij}-\E_{k\mid C(i)}w'_{kj}=\delta_i=\hh'_i-\hh_i\), yielding
+\(\calV_{\rm match}=\sum_i (s_i/\tau_i)\norm{\delta_i}^2\)---exactly twice the
+disclosure gain in \Cref{thm:welfare}, because random reassignment can assign
+the opposite hedge. In \Cref{tab:regimes} (\(\tau=0.5\)), correct matching is
+worth \(\calV_{\rm match}=72.0\)~bp/year relative to random assignment (versus
+\(36.0\)~bp relative to pooling at the market). With live accounts, replacing
+\(h_i\) by a noisy proxy \(h_i+\xi_i\) adds measurement error linear in
+\(\xi_i\): conditionally mean-zero noise leaves \(\calV_{\rm match}\) unbiased,
+whereas correlated proxy errors bias it.
+
+\subsection{Pre-archived scoring of mean and risk forecasts}\label{app:score}
+
+Because Regimes~B and~C\(_\mu\) share identical \(\calV_{\rm match}\) and
+identical stated forecasts, testing calibration requires archiving both mean
+forecasts \(f_j\) and covariance forecasts \(\Shat_j\) \emph{before} the
+evaluation window opens. Let \(Y\) be the subsequent excess-return vector with
+conditional mean \(\nu=\E[Y\mid\calI]\), and \(\bar f=\sum_j p_j f_j\). For any
+\(\calI\)-measurable positive definite weighting matrix \(A\)
+(\(\|x\|_A^2=x^\top A x\)),
+\begin{align}
+  \sum_j p_j \|f_j - Y\|_A^2 &= \sum_j p_j \|f_j - \bar f\|_A^2 + \|\bar f - Y\|_A^2, \label{eq:app_score1}\\
+  \E\big[\|\bar f - Y\|_A^2 \mid \calI\big] &= \|\bar f - \nu\|_A^2
+    + \tr\!\big(A\Var(Y\mid\calI)\big). \label{eq:app_score2}
+\end{align}
+Setting \(A=\Sigma^{-1}\) maps \eqref{eq:app_score1}--\eqref{eq:app_score2}
+directly onto the disagreement and common-error components of \eqref{eq:loss}
+up to \(\bar\tau/2\) (in finite samples, a regularized or diagonal \(A\) avoids
+inverting noisy covariance estimates). Scoring two model versions on the same
+outcomes cancels the innovation trace in the expected difference, while a
+persistent signed consensus residual checks level calibration. Because exact
+return spreads still miss a uniform growth error (\Cref{sec:endo_gordon}), the
+archive must score the \emph{market level} alongside long--short spreads, and
+score \(\Shat_j\) against both scalar realized market variance and omnibus
+matrix diagnostics (\Cref{tab:detection}). Repeat across dates using
+block-bootstrap resampling that preserves common shocks across managers and
+keeps repeated queries of a mandate together.
+
+\subsection{Reaction-perturbation test and the adoption experiment}\label{app:perturb}
+
+Even archival scoring of levels cannot separate two models that share today's
+forecast while possessing identical versus independent reaction Jacobians
+\(\partial w/\partial R\) (\Cref{sec:echo,sec:risk_loop}). To measure
+reflexivity risk directly inside the balanced panel, inject controlled
+perturbations \(\Delta R_{t-1}\) (and squared-return shocks
+\(\Delta(R_{t-1}^2)\) keeping cumulative returns unchanged) into the trailing
+return history of a synthetic case, and record each system's resulting mean
+revision \(\Delta f_j\), risk revision \(\Delta\Shat_j\), and weight revision
+\(\Delta w_j\). The slope estimates each system's gain \(\psi_j\) and volatility sensitivity
+\(\lambda_j\). Because pairwise correlation is scale-invariant, the
+wealth-weighted cross-system correlation of revisions measures \emph{directional}
+synchronization (behavioral overlap) rather than adoption share directly: two
+rules can have correlation \(1\) with very different response magnitudes
+\(\lambda_j\) and assets under management. Estimating the effective shared-rule
+share \(\phi\) entering \Cref{prop:echo,thm:risk_loop} therefore requires
+combining the estimated magnitudes \((\psi_j,\lambda_j)\) with deployment
+(AUM) weights \(p_j\) (or an explicit mapping between them).
+
+Finally, every test above holds market prices fixed and therefore cannot
+observe how the return law shifts when aggregate adoption \(\phi\) moves from
+\(0\) to \(1\). Measuring that equilibrium counterfactual requires an
+artificial market populated by agents powered by the candidate systems
+themselves, sweeping \(\phi\in[0,1]\) while logging autocorrelation,
+self-confirming volatility, skewness, excess kurtosis, tail crashes, and the
+empirically estimated maximal Sharpe ratio \(S^*(\phi)\). \Cref{tab:audit}
+summarizes all four modules of the protocol.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Summary of the four-module empirical audit protocol.} Modules
+1, 2, and~4 hold observed prices fixed; Module~3 requires subsequent realized
+outcomes.}
+\label{tab:audit}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}YY@{}}
+\toprule
+\textbf{Module / Comparison} & \textbf{Model prediction} & \textbf{Falsifying evidence} \\
+\midrule
+1.\ Same mandate, different managers & Weight gap equals \(\tau_i\Shat^{-1}(f_j-f_{j'})\); tighter convergence cuts \(F\). & Identical forecasts produce persistently different weights under identical disclosed constraints. \\[3pt]
+2.\ Same manager, finer disclosure & Weights shift by \(\hh'_i-\hh_i\) (or \eqref{eq:hidden_tau} for hidden \(\tau_i\)); forecast stays fixed; \(\calV_{\rm match}>0\). & Manager alters its return forecast when only client liabilities change, or fails to reverse opposite hedges. \\[3pt]
+3.\ Pre-archived mean \& risk scoring & Convergence to truth drives both disagreement and consensus squared error (in levels and spreads) to zero, with calibrated \(\Shat\). & Disagreement shrinks while consensus error worsens on new data, or \(\Shat\) systematically understates realized variance/correlation. \\[3pt]
+4.\ Trailing-return perturbation & Reaction slopes identify \(\psi_j\) and \(\lambda_j\); diverse systems display uncorrelated \(\partial w_j/\partial R_{t-1}\). & Distinct-looking systems revise forecasts, \(\Shat_j\), and weights in lockstep after identical return shocks (high latent \(\phi\)). \\
+\bottomrule
+\end{tabularx}
+\end{table}

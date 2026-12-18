@@ -1,0 +1,353 @@
+% ==============================================================================
+% SECTION 1: INTRODUCTION
+% ==============================================================================
+\section{Introduction}\label{sec:intro}
+
+When artificial intelligence masters chess, Go, or protein folding, the object
+of the problem stays still. The board does not change its rules when the
+program gets stronger, and a polypeptide does not fold differently because a
+rival laboratory is running the same neural network. Capital markets obey the
+opposite logic. Intelligence in finance is \emph{self-canceling} in one
+dimension, because prices absorb whatever every trader can infer;
+\emph{reflexive} in a second, because a system adopted at scale forecasts and
+reacts to returns that its own trades helped produce; and
+\emph{teleologically incomplete} in a third, because infinite inference and
+optimization cannot choose an investor's objective, pay a retiree's benefit, or
+eliminate shocks that have not yet occurred.
+
+To see why those differences matter immediately, compare the four markets in
+\Cref{fig:regimes}. Every panel yields the exact same \emph{marginal}
+distribution of portfolio weights in stock~1: half the accounts sit at \(80\%\)
+and half at \(20\%\). Picture two investors---a pension plan owing wage-linked
+benefits (Type~A, which hedges by overweighting stock~1) and a worker whose
+salary covaries with stock~1's industry (Type~B, which underweights
+it)---allocated across two asset managers. In Regime~A, managers simply
+disagree and clients lose \(72\)~bp/year to noise and missing hedges. In
+Regime~B, forecasts are exact and each client gets the tailored hedge it needs
+(\(0\)~bp loss). In Regimes~C\(_\mu\) and~C\(_\Sigma\), every manager shares
+the same \(1\)~pp return overestimate or risk-model underestimate, costing
+\(11.1\)~bp/year. Matching rows to clients and columns to managers separates A
+from B, yet B and C\(_\mu\) share identical cell-level holdings \emph{and}
+identical stated forecasts, while C\(_\Sigma\) forecasts the true expected
+return accurately. What must an auditor observe to tell these four markets
+apart---and what happens when every investor in them reacts to the same shock?
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\cellw}[3]{%
+  \ifnum#3>50 \def\ft{labIndigo}\def\it{white}\else\def\ft{labIndigoDim}\def\it{labInk}\fi
+  \node[fill=\ft,text=\it,minimum width=1.18cm,minimum height=.66cm,
+    font=\small\bfseries] at (#1,#2) {#3\%};}
+\newcommand{\regpanel}[8]{%
+  \begin{scope}[xshift=#1cm]
+    \node[font=\bfseries\footnotesize,text=labInk,align=center] at (0,1.32) {#2};
+    \node[font=\scriptsize,text=labMuted] at (-.62,.76) {M1};
+    \node[font=\scriptsize,text=labMuted] at (.62,.76) {M2};
+    \cellw{-.62}{.16}{#3}\cellw{.62}{.16}{#4}
+    \cellw{-.62}{-.54}{#5}\cellw{.62}{-.54}{#6}
+    \node[font=\scriptsize,text=labInk,align=center] at (0,-1.18) {#7};
+    \node[font=\scriptsize,text=labMuted,align=center] at (0,-1.52) {#8};
+  \end{scope}}
+\begin{tikzpicture}[font=\scriptsize,text=labMuted]
+  \node[anchor=east] at (-1.35,.16) {Type A};
+  \node[anchor=east] at (-1.35,-.54) {Type B};
+  \node[anchor=east] at (-1.35,-1.18) {Loss $L$};
+  \node[anchor=east] at (-1.35,-1.52) {$\bar f\,/\,\hat\sigma_M$};
+  \regpanel{0}{A.\ Disagree}{80}{20}{80}{20}{\textbf{72.0 bp}}{4.50\% / 15.0\%}
+  \regpanel{3.35}{B.\ Tailor}{80}{80}{20}{20}{\textbf{0.0 bp}}{4.50\% / 15.0\%}
+  \regpanel{6.70}{C$_\mu$.\ Mean bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{4.50\% / 15.0\%}
+  \regpanel{10.05}{C$_\Sigma$.\ Risk bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{3.50\% / 13.2\%}
+\end{tikzpicture}
+\caption{\textbf{The four-regime identification wall (\Cref{thm:welfare}).}
+Portfolio weight in stock~1 across two equal client types (Type~A: pension plan,
+\(h_A=(0.3,-0.3)^\top\); Type~B: worker, \(h_B=(-0.3,0.3)^\top\); \(\tau=0.5\))
+and two equal managers (M1, M2). All four equilibria produce the exact same
+\emph{marginal} distribution of holdings (\(80\%/20\%\), \(\sqrt{D}=6\%\)).
+Matching rows to clients and columns to managers separates A from B, while
+Regimes~B and~C\(_\mu\) also share identical cell-level holdings, stated excess
+forecasts (\(\bar f=4.50\%\)), and perceived volatility
+(\(\hat\sigma_M=15.0\%\)); Regime~C\(_\Sigma\) forecasts the true expected
+return (\(3.50\%\)) accurately while understating covariance
+(\(\Shat=\tfrac{7}{9}\Sigma\), \(\hat\sigma_M=13.23\%\)). Full calibration in
+\Cref{sec:idwall} and \Cref{tab:regimes}.}
+\label{fig:regimes}
+\end{figure}
+
+That puzzle also exposes the weakness of the standard question asked about
+artificial intelligence in investing: ``If every investor delegates to an
+equally capable system, will everyone simply hold the market?'' As a formal
+question, that is almost a strawman. Elementary asset pricing already implies
+that investors with heterogeneous liabilities or risk tolerances depart from
+the market portfolio even under identical, exact beliefs
+\citep{Merton1973,Sharpe1990,SharpeTint1990,Cochrane1999}. What makes
+superintelligence genuinely transformative for finance is not whether every
+account holds identical weights, but what happens to the \emph{entire
+equilibrium architecture} of capital markets once analytical intelligence ceases
+to be scarce.
+
+This monograph addresses that deeper question:
+\begin{quote}\itshape
+When intelligence ceases to be scarce---when investors can deploy
+superintelligent systems capable of extracting the maximal signal from
+available data, solving arbitrary portfolio problems, and designing bespoke
+mandates---what survives of the portfolio problem, and how does it jointly
+determine (1)~equilibrium asset pricing, (2)~an individual investor's optimal
+portfolio, and (3)~the stability, efficiency, and long-run ownership of the
+capital market?
+\end{quote}
+
+Our central thesis is that the abundance of intelligence rotates the entire
+axis of finance. The traditional discipline is organized around \emph{epistemic
+edge}: who predicts expected returns better than the crowd. As superintelligent
+systems saturate available information, epistemic edge competes itself into
+asset prices and stops being the primary determinant of portfolio outcomes. The
+center of gravity shifts to four harder problems: the \emph{boundary of
+predictability}, since even exact probabilities cannot remove the surprise of
+new firm-level and macro shocks, finite history and structural breaks limit how
+well those probabilities can be learned, and competitive pricing caps how much
+of what is learned survives as return predictability; \emph{human agency and
+governance}, where heterogeneous preferences and constraints determine
+objectives, liabilities, market completion, and payouts;
+\emph{algorithmic monoculture}, where shared priors, shared mean errors, and
+shared risk models survive behind invisible market clearing; and
+\emph{reflexivity}, where many atomistic managers running one underlying system
+amplify news, destabilize their own risk estimates, and convert static
+agreement into nonlinear fragility.
+
+\subsection{Architecture, definitions, and the four forces}\label{sec:intro_arch}
+
+Answering the big question requires precision about two things that informal
+discussions of AI investing routinely blur.
+
+First, \emph{what is a superintelligent portfolio?} Popular commentary treats
+it as a single mythical weight vector---either the omniscient stock-picker or
+an autonomous Kelly engine maximizing compound wealth. In fact, three distinct
+objects occupy that phrase (\Cref{sec:defs}): the \emph{individual
+superintelligent portfolio} \(w_i^*\), which is the equilibrium best response
+for principal \(i\) given its objective, disclosed liabilities, market-wide
+adoption \(\phi\), and the model ecosystem; the \emph{growth-optimal} (or
+num\'eraire) portfolio \(\gop\), the special case of an unconstrained
+logarithmic-wealth mandate; and the \emph{superintelligent market portfolio}
+\(m^*\), the \emph{endogenously weighted} aggregate supply of claims produced
+by superintelligent pricing. These three portfolios coincide only under knife-edge
+conditions. Even a single principal's \(w_i^*\) bears little resemblance to
+itself across regimes: when adoption \(\phi\approx 0\), it is an aggressive
+alpha-harvesting engine; when \(\phi\to 1\) under unbiased beliefs, it
+collapses into a pure hedging, risk-sharing, and intertemporal-allocation
+instrument; and when \(\phi\to 1\) under a shared model bias, it diverges from
+the true-law optimum while appearing optimal to every system in the market.
+
+Second, \emph{who sits in the market?} Standard delegated-management models
+recognize three authorities: the \emph{principal} (investor or asset owner), whose
+underlying preferences and outside risks shape the objective it sets; the \emph{adviser} who translates
+those circumstances into a mandate; and the \emph{asset manager} who executes
+under it. A superintelligent market adds a distinct fourth entity: the
+\emph{shared superintelligent system} (foundation-model layer). A thousand
+atomistic asset managers, each holding \(0.1\%\) of wealth and behaving as a
+competitive price taker, can all sit atop a single underlying model with share
+\(\phi=1\). Separating \emph{ownership concentration} at the manager layer from
+\emph{model-layer concentration} at the system layer is essential throughout
+the monograph: each manager may be atomistic, while the model is not.
+
+Across this four-layer playing field, \emph{four} economic forces operate
+(\Cref{sec:forces}). Three govern any static equilibrium snapshot:
+\emph{epistemic compression}, which we split carefully into falling
+disagreement across managers and lengthening \emph{foresight} \(H\) over future
+fundamentals; \emph{human agency and governance}, encompassing risk tolerance,
+outside liabilities, preference elicitation, market completion, payouts, and
+the authority to revise mandates; and \emph{algorithmic monoculture}, capturing
+shared errors in expected returns, covariances, and hedge proxies. Once prices
+and realized volatility feed back into the system's own beliefs, a fourth,
+dynamic force enters: \emph{reflexivity}, capturing reaction-function overlap,
+price-learning echoes, self-validating risk loops, endogenous capitalization
+weights, and strategic interaction.
+
+\subsection{Roadmap, four headline results, and model scope}\label{sec:intro_roadmap}
+
+Rather than claiming a single grand dynamic equilibrium, this monograph
+develops a \emph{family of interconnected equilibrium models} built around a
+common conditional clearing benchmark (\Cref{thm:clearing}). Individual modules
+adjust timing, state variables, and market structure---from a contemporaneous
+frozen-multiple Gordon fixed point to a lagged linear echo, a one-period
+self-confirming shock map, a single-auction Kyle model, and a continuous-time
+wealth-selection diffusion---so that each mechanism remains analytically
+transparent. Because the monograph spans 24 numbered results (23 in the main
+text plus \Cref{prop:app_loss}), \Cref{tab:roadmap}
+separates the \textbf{four headline contributions} from the clearing backbone
+and supporting benchmarks, specializations, and extensions.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Architecture of results and model scope.} The monograph
+combines four headline results with a common clearing backbone and supporting
+benchmarks, extensions, and specializations, each labeled with its setting and
+timing.}
+\label{tab:roadmap}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.25\linewidth}L{0.18\linewidth}Y@{}}
+\toprule
+\textbf{Result} & \textbf{Role / timing} & \textbf{Core finding} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Four headline contributions}}\\
+\midrule
+\Cref{thm:endo_gordon} (\S\ref{sec:endo_gordon}) & Core / static fixed pt. & Uniform optimism preserves spreads, damps relative prices, yet triggers simultaneous valuation divergence; 3-tier \(n\)-stock limit. \\
+\Cref{thm:welfare} (\S\ref{sec:idwall}) & Core / static clearing & Exact welfare/dispersion split and four-regime identification wall across mean and covariance errors (\Cref{fig:regimes}). \\
+\Cref{thm:risk_loop} (\S\ref{sec:risk_loop}) & Core / 1-period SC & Closed-loop risk models: exact monotonicity test, global strict negative skewness, and two-branch moment fold (\Cref{tab:risk_branches}). \\
+\Cref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Core / linked modules & AI-displacement hedging interacts strictly complementarily with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)). \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Backbone, benchmarks, specializations, and extensions}}\\
+\midrule
+\Cref{thm:clearing}, \Cref{prop:app_loss} & Backbone / static & Common conditional clearing with drift, covariance, and hedge-proxy errors; active-weight separation. \\
+Props.~\ref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\). \\
+\Cref{prop:phase}, \Cref{cor:finite_N} (\S\ref{sec:phase}) & Benchmark / ext. & Smooth late-stage adoption rotation and competitive monoculture paradox (finite-\(N\) threshold \(H/N<A<H\)). \\
+Props.~\ref{prop:hidden_tau}--\ref{prop:diversity}, \Cref{thm:hirshleifer} & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity under-provision, Hirshleifer collision. \\
+Props.~\ref{prop:echo}, \ref{prop:risk_rev}, \ref{prop:multipliers}, \ref{prop:kyle_mono} & Ext.\ \& spec.\ / dynamic--Kyle & Two-tier lagged echo, partial risk revision, demand multipliers, symmetric Kyle specialization \citep{LambertOstrovskyPanov2018}. \\
+Props.~\ref{prop:q_dwl}--\ref{prop:payout} (\S\ref{sec:market}) & Ext.\ / static--diffusion & \(q\)-theory investment DWL, wealth-selection clock, and payout-driven ownership reversal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across the monograph's roadmap (\Cref{tab:roadmap}), the sections progress as
+follows:
+
+\paragraph{\Cref{sec:framework}: Framework and definitions.}
+We formalize the four-layer market, parameterize a superintelligent system by
+four separable capacities (optimization saturation, epistemic saturation
+bounded by information, elicitation and contract design, and reflexive
+awareness), and define \(w_i^*(\phi)\), \(\gop(\phi)\), and \(m^*(\phi)\).
+\Cref{thm:clearing} establishes the common conditional clearing backbone, combining
+partial client disclosure, manager-specific drift errors \(e_j\), a shared
+covariance matrix \(\Shat\), and hedge-proxy biases \(\eta_i\): instantaneously,
+covariance error \(z_\Sigma=(\Sigma-\Shat)(m-\bar h)/\bar\tau\) and aggregate
+hedge bias enter expected returns additively alongside \(\bar e\), leaving the
+client component of holdings intact whenever forecasts agree.
+
+\paragraph{\Cref{sec:pricing}: Superintelligent asset pricing.}
+Moving to long-lived equities, we show that under a shared coherent model with
+fixed risk and supply, Campbell--Shiller discount-rate news collapses to the
+low-rank span of human risk tolerance and hedging states (\Cref{prop:dr_news}),
+and clearing caps the maximal Sharpe ratio at
+\(S^{*2}=S_M^2+\norm{u}^2/\bar\tau^2\) (\Cref{prop:sharpe_ceiling})---meaning
+empirical maximal Sharpe ratios of \(2.2\)--\(7.4\) \citep{ChernovEtAl2026}
+cannot reflect simple static risk premia. Finite histories and structural breaks
+still impose an irreducible Bayesian learning floor over primitive cash-flow
+characteristic loadings (\Cref{prop:char_floor}); arbitrage pricing theory sets
+a detection clock separating fast-to-expose cross-sectional residuals from
+century-long factor errors, while unknown-direction \citet{Nagao1973}
+covariance-matrix detection scales linearly in asset count \(n\), unlike
+fast scalar market-variance tests (\Cref{prop:apt_clock},
+\Cref{tab:detection}). Foresight \(H\) turns short-dated dividend strips into
+bonds and front-loads volatility by \(\rho^H\) (\Cref{prop:foresight}). Closing
+the fixed-weight simplification by making \(m_k(P)\propto S_k P_k\) endogenous
+(\Cref{thm:endo_gordon}) shows that endogenous-beta adjustment dampens
+relative-price distortion from uniform growth optimism yet drags value stocks
+into simultaneous divergence alongside growth stocks at a finite threshold
+\(e_{\max}\), extending cleanly to \(n\) equicorrelated stocks with a three-tier
+limit (jointly diverging, \(\sqrt{T}\)-diverging knife-edge, and finite-price
+stocks).
+
+\paragraph{\Cref{sec:portfolio}: The superintelligent portfolio.}
+Across adoption \(\phi\in[0,1]\), \(w_i^*(\phi)\) undergoes a sharp late-stage
+rotation from alpha extraction to hedging, while individually rational adoption
+of a superior shared system destroys the wisdom of crowds and raises consensus
+pricing error (\Cref{prop:phase}). \Cref{thm:welfare} unifies the welfare
+decomposition and four-regime identification wall (disagreement, tailored
+hedging, mean bias, and covariance bias sharing identical holdings). Beyond
+myopia, eliciting hidden risk tolerances can either lower or raise the market
+premium (\Cref{prop:hidden_tau}); non-logarithmic investors hold substantial
+\citet{Merton1973} intertemporal hedges against stochastic \emph{human-state}
+risk (\Cref{prop:icapm}, \Cref{tab:kim_omberg}); market forces chronically
+under-provide independent models when consensus errors carry real externalities
+(\Cref{prop:diversity}); and market completion collides directly with
+\citet{Hirshleifer1971} insurance destruction from foresight
+(\Cref{thm:hirshleifer}). \Cref{sec:beat} clarifies when \(w_i^*\) can beat the
+market or coincide with \(\gop\).
+
+\paragraph{\Cref{sec:reflexivity}: Reflexivity, feedback, and fragility.}
+Opening the reverse loop from prices and realized risk back into beliefs shifts
+attention from forecast levels to \emph{reaction Jacobians}
+\(\partial w/\partial R\). Under a two-tier hierarchy of \(N\) managers running
+\(M\) models, price-learning echoes survive atomistic self-correction as
+\(N\to\infty\) (\Cref{prop:echo}). Upgrading the shared risk-model loop from a
+conjecture to an exact closed-loop equilibrium with finite volatility
+persistence (\Cref{thm:risk_loop}), we derive the fold-bifurcation threshold
+\(\phi_{\rm fold}\): we prove strict negative skewness globally across the
+entire strictly increasing regime, and numerically show that Gaussian
+fundamental shocks turn into negatively skewed, strongly leptokurtic returns
+(skewness \(-0.74\) at \(\phi=0.80\), \(-1.53\) at \(\phi=0.89\)) while realized
+volatility barely rises, with two strictly-increasing self-confirming volatility
+equilibria coexisting in a narrow fold band (\(\phi\in[0.8945,0.8961]\)) before
+disappearing at \(\phi_{\rm turn}\approx 0.896\); at \(\phi=1\) and fixed
+baseline \((v_0,0)\), clearing breaks down past a \(-2.12\sigma\) shock. We integrate
+micro--macro price multipliers (\Cref{prop:multipliers}), a closed-form
+symmetric \citet{Kyle1985}--monoculture model contrasting ownership
+concentration \(N\) with shared error \(\sigma_c^2\) (\Cref{prop:kyle_mono}),
+and a summary of the six observables needed to break the identification wall
+(\Cref{tab:id_wall}, with the full synthetic-mandate audit protocol in
+\Cref{app:audit}).
+
+\paragraph{\Cref{sec:market}: The superintelligent capital market.}
+\Cref{thm:ai_transition} links four exact effects in a closed-form
+AI-transition model combining worker displacement hedging, endogenous AI market weight,
+strict complementarity with uniform growth optimism, asymmetric foresight, and
+the fiscal-insurance trap. A \(q\)-theory adjustment-cost calculation
+(\Cref{prop:q_dwl}) separates portfolio loss, premium shifts, and cohort
+transfers from real-investment deadweight loss, which scales with the square of
+overvaluation per unit of physical capital and grows rapidly with duration
+(subject to investment frequency and capital-to-wealth scaling). Finally, the
+wealth-selection clock and payout reversal (\Cref{prop:clock,prop:payout}) show
+why consuming mandates surrender long-run pricing power to zero-payout
+compounding pools whenever \(\delta>\kappa^2/2\), and \Cref{sec:private} marks
+the private-capital boundary where control alters cash flows directly.
+\Cref{sec:conclusion} synthesizes the answers and poses five open problems.
+
+\subsection{Positioning in the literature}\label{sec:lit}
+
+This monograph intersects six bodies of research. First, it embeds partial-
+information log-growth optimization \citep{Kelly1956,PlatenRunggaldier2007,
+KaratzasKardaras2007} and non-logarithmic preferences \citep{Samuelson1971}
+inside multi-agent market clearing, linking directly to the selection
+literature on belief survival \citep{Sandroni2000,BlumeEasley2006,
+KoganRossWangWesterfield2006,KoganRossWangWesterfield2017,Yan2008,
+FedykHeyerdahlLarsenWalden2013,EvstigneevHensSchenkHoppe2008,
+BottazziDindoGiachini2018}. Second, it builds on delegated liability-driven
+allocation, risk-tolerance aggregation, and intertemporal hedging
+\citep{Merton1971,Merton1973,Sharpe1990,SharpeTint1990,KimOmberg1996,
+Cochrane1999,Viceira2001,vanBinsbergenBrandtKoijen2006,
+GoldsteinJohnsonSharpe2008,PastorStambaughTaylor2020}, including
+\citet{BergEtAl2026} on hedging AI-driven labor-displacement risk with equity,
+extending partial observability to both liabilities and risk tolerances alongside endogenous
+market completion \citep{Shiller1993,AthanasoulisShiller2000}.
+
+Third, it engages models of information acquisition, big-data learning, and AI
+trading \citep{GrossmanStiglitz1980,Kyle1985,HoldenSubrahmanyam1992,
+Veronesi2000,LewellenShanken2002,AllenMorrisShin2006,Ai2010,
+DugastFoucault2018,LambertOstrovskyPanov2018,FarboodiVeldkamp2020,
+MartinNagel2022,FarboodiMatrayVeldkampVenkateswaran2022,KellyMalamudZhou2024,
+ChenKellyMalamud2025,DidisheimEtAl2026,ChernovEtAl2026,DouEtAl2026,Li2026,
+Park2026,BlanchetXieXu2026}, as
+well as the social-value critique of early information \citep{Hirshleifer1971,
+BallMankiw2007}. Fourth, it connects to present-value decompositions,
+cross-sectional return predictability, endogenous-share asset pricing, and
+demand-system asset pricing
+\citep{Ross1976,Shiller1981,ChamberlainRothschild1983,Shleifer1986,
+CampbellShiller1988,Campbell1991,Vuolteenaho2002,JungShiller2005,
+CochraneLongstaffSantaClara2008,Petajisto2009,
+Cochrane2011,vanBinsbergenBrandtKoijen2012,GreenwoodShleifer2014,
+BaiPhilipponSavov2016,McLeanPontiff2016,KoijenYogo2019,GabaixKoijen2021,
+GreenwoodSammon2025,HaddadHuebnerLoualiche2025}, plus real effects of prices
+\citep{Hayek1945,Hayashi1982,BondEdmansGoldstein2012}. Fifth, it adapts
+algorithmic monoculture \citep{KleinbergRaghavan2021} from screening games to
+equilibrium asset pricing---complementing concurrent analyses of shared-signal
+crowding \citep{BlanchetXieXu2026} and shared-error opacity
+\citep{Park2026}---and translates algorithmic-collusion concerns
+\citep{CalvanoEtAl2020} into strategic trading. Sixth, it bridges equilibrium
+asset pricing with volatility feedback, endogenous risk, adaptive markets, and
+reflexivity \citep{Hsieh1991,CampbellHentschel1992,ArthurEtAl1997,BrockHommes1997,BrockHommes1998,
+EvansHonkapohja2001,Farmer2002,DanielssonShinZigrand2004,Lo2004,LeBaron2006,
+HeemeijerEtAl2009,KhandaniLo2011,Wagner2011,BealeEtAl2011,
+FilimonovSornette2012,ThurnerFarmerGeanakoplos2012,
+HardimanBercotBouchaud2013,BrunnermeierSannikov2014,
+DanielssonValenzuelaZer2018,GenslerBailey2020,SchollCalinescuFarmer2021,
+DanielssonMacraeUthemann2022}.
