@@ -198,7 +198,7 @@ annual volatility \(\norm{u}\) equal to \(109\%\), \(250\%\), or \(370\%\) of
 total wealth, respectively. At \(S_M=0.20\) and \(\bar\tau=0.75\) (matching
 \Cref{sec:foresight}), the figures are \(164\%\), \(375\%\), and \(555\%\).
 Thus, any maximal Sharpe ratio far above the market's must reflect consensus
-error \(z\), trading frictions, or finite-sample estimation error---not simple
+error \(z\), trading frictions, rare-disaster jump premia (\Cref{rem:jumps}), or finite-sample estimation error---not simple
 static risk compensation (and keeping \(S^*\) near \(S_M\) requires a separate
 bound on \(\norm{u}\)). Adding intertemporal hedging (\Cref{sec:icapm}) offers
 no easy escape: it lifts \(S^*\) above \(S_M\) \emph{only} through the
@@ -445,7 +445,9 @@ observations at \(\alpha=5/9\)). Worse still, if a
 shared risk model mis-prices correlations that trigger only during rare crisis
 regimes arriving at Poisson rate \(\lambda_{\rm cr}\), high-frequency sampling
 inside calm regimes supplies almost no evidence; detection reverts to calendar
-time, just like the mean.
+time, just like the mean---so understated crash-jump risk behaves as a
+calendar-time, peso-problem twin behind the identification wall
+(\Cref{rem:jumps}).
 
 \subsection{Foresight, volatility timing, and dividend strips}\label{sec:foresight}
 

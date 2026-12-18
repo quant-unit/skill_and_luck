@@ -341,7 +341,12 @@ two in \(16/\kappa^2\) years---four times slower. Moreover, testing the
 \(\E Z_T^{\rm con}=(\kappa/\sqrt{T})\int_0^T(1-\E x_t)\,dt\): starting from
 \(x_0=1\%\) at \(\kappa=1/15\), after \(900\)~years \(\E Z_{900}^{\rm con}=1.87\)
 versus \(2.00\) for the biased manager alone, because as the informed fund
-grows, the consensus error fades.
+grows, the consensus error fades. (If returns also include random jumps as in
+\Cref{rem:jumps}, the smooth \(\tfrac{1}{2}\kappa^2\) drift generalizes to an
+expected log-growth gap bounded above by the relative-entropy rate
+\(\mathrm{KL}(\Plaw\|\Mlaw)\), so a crash-blind model can drift upward in
+wealth share during calm stretches before suffering an abrupt discrete
+drop---or hitting ruin if over-levered---when a jump arrives.)
 
 \begin{table}[htbp]
 \centering

@@ -476,3 +476,24 @@ adjustment toward \eqref{eq:choice} even when forecasts coincide, affecting
 implementation speed and net implementable frontiers while leaving the static
 clearing benchmark \eqref{eq:clearing} intact.
 \end{remark}
+
+\begin{remark}[Diffusive benchmark, market completeness, and jump risk]\label{rem:jumps}
+The economy here is not globally complete: client liabilities already carry the
+unspanned shock \(dN_i\) (addressed in \Cref{sec:completion}), and later
+modules introduce state variables that need not be spanned by traded assets.
+What \eqref{eq:returns} keeps locally complete (when the Brownian dimension
+equals \(n\) and \(\Sigma\succ 0\)) is the \emph{traded-return subspace}:
+continuous paths exclude overnight or weekend gaps, making options dynamically
+redundant. Under the quadratic objective \eqref{eq:client}, adding
+finite-variance compensated jumps with arrival rate \(\lambda_J\) and size
+\(J\) merely folds \(\lambda_J\E[JJ^\top]\) into \(\Sigma\), leaving
+\Cref{thm:clearing} unchanged. Under CRRA or logarithmic utility
+(\Cref{rem:crra}), however, random-sized jumps make the traded market
+incomplete as well: for \(h_i=0\), first-order conditions acquire a nonlinear
+term \(\lambda_J\E[J(1-(1+w^\top J)^{-\gamma_i})]\) that breaks linear
+aggregation into \(\bar\tau\), renders options non-redundant, and enforces a
+gap-solvency cap \(1+w^\top J>0\) almost surely. We retain the diffusive
+benchmark both for closed-form clearing and so that the negative skewness and
+excess kurtosis in \Cref{thm:risk_loop} arise \emph{strictly endogenously} from
+Gaussian news; see Open Problem~\ref{op:jumps} in \Cref{sec:conclusion}.
+\end{remark}
