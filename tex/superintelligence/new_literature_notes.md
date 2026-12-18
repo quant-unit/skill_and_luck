@@ -1,6 +1,6 @@
 # New AI-in-finance working papers: lessons for the monograph
 
-*Notes from 2026-12-18. No tex changes applied. Three changes are drafted in §6 as proposals (LOG entries 11–13, withdrawn in entry 14), plus a bib entry for Dou–Goldstein–Ji (LOG entry 17).*
+*Notes from 2026-12-18. No tex changes applied. Three changes are drafted in §6 as proposals (LOG entries 11–13, withdrawn in entry 14), plus bib entries for Dou–Goldstein–Ji (LOG entry 17), Maresca (LOG entry 20) and Basak–Cuoco (LOG entry 21).*
 
 - **Sources:** the 17 PDFs in `literature/superintelligence/new/` (full list at the end).
 - **Basis:** abstracts, introductions and targeted passages, checked against the current tex. These are not full reads.
@@ -18,8 +18,8 @@
    - `prop:diversity` assumes a common share of 20%. Kim et al.'s cross-model evidence points to roughly 35–65%, and higher among frontier models.
    - The 96% in `tab:kyle_2x2` is within-model correlation and needs no change. But its old "diverse" column assumed *zero* cross-model common error, which contradicts ρ = 0.5. **Fix drafted 2026-12-18, not applied** (§6): the columns would compare distinct and shared use of the same models at equal accuracy.
    - **Drafted 2026-12-18, not applied** (§6): ρ = 0.5 for `sec4_portfolio.tex` and `check_monograph.py`, plus `KimEtAl2025` for the bib. The analysis behind it (LOG entry 10) stands.
-3. **Dou–Goldstein–Ji** is Kyle-specific evidence for the concentrated-monoculture cell of `tab:kyle_2x2`. Keep rational collusion separate from learning artifacts. *(Stages 1–2 done 2026-12-18. Under noisy monitoring, correlation raises sustainable collusion: it raises the rent per unit of temptation and the visibility of deviations, if the shared model's output is observable. Sustaining it needs very patient, high-frequency traders. See §3C.)*
-4. **Maresca versus `thm:ai_transition`:** the two models sit at opposite ends of the participation assumption.
+3. **Dou–Goldstein–Ji** is evidence for tacit restraint in the concentrated-monoculture cell of `tab:kyle_2x2`. Keep rational collusion separate from learning artifacts. *(Full read 2026-12-18: their rational price-trigger collusion needs prices set mainly by inventory clearing; under Kyle pricing they find only the learning artifact. See §3C.)* *(Stages 1–2 done 2026-12-18. Under noisy monitoring, correlation raises sustainable collusion: it raises the rent per unit of temptation and the visibility of deviations, if the shared model's output is observable. Sustaining it needs very patient, high-frequency traders. See §3C.)*
+4. **Maresca versus `thm:ai_transition`:** the two models differ in participation (full versus 10%), in the nature of displacement (traded shock versus anticipated path) and in the safe rate (fixed versus endogenous). *(Full read 2026-12-18; see §3E.)*
 5. **Huang & You:**
    - It qualifies `prop:q_dwl`, and the sign runs opposite to what one might expect.
    - It is evidence from the transition for endogenous foresight H (open problems 3–4).
@@ -356,27 +356,50 @@ Relevant tex: `sec:kyle`, `prop:kyle_mono`, `tab:kyle_2x2`, `thm:risk_loop`.
 
 #### Dou, Goldstein & Ji (2025), *AI-Powered Trading, Algorithmic Collusion, and Price Efficiency* (NBER w34054)
 
-- **Setup.**
-  - A repeated Kyle model with I ≥ 2 risk-neutral informed speculators. **Each knows v_t perfectly.**
-  - Other participants: a noise trader, an information-insensitive investor and an inventory-averse market maker.
-  - Simulations use Q-learning agents.
-- **Two collusion mechanisms.**
-  - **Price-trigger collusion.** A subgame-perfect equilibrium that needs high price informativeness: low noise-trading risk and a strong presence of information-insensitive investors.
-  - **Over-pruning.** An experience-based equilibrium. A learning bias leaves off-path actions insufficiently revisited.
-  - Both reduce liquidity and informativeness and raise mispricing.
-  - Collusion capacity rises as I falls; they test I = 2 to 9.
-- **For us.**
-  - Identical information is the corner of `prop:kyle_mono` with σ_c = σ_ε = 0, so ρ_y = 1. Collusion is shown under *maximal* information overlap.
-  - Our conjecture, which they do not study:
+*Full read 2026-12-18: main text, pp. 1–43 of the July 14, 2025 version. The Online Appendix with the proofs of Propositions 3.1–3.4 and the robustness experiments is not in our PDF.*
+
+- **Setup (§3.1).**
+  - An infinitely repeated market. Each period a new short-lived asset is traded and expires at the end of the period with value v_t ~ N(1, 1).
+  - I ≥ 2 risk-neutral informed speculators, discount factor ρ. **Each knows v_t perfectly**, so information is identical. (The introduction speaks of "a private signal", but the model is perfect knowledge.)
+  - Also a noise trader u_t ~ N(0, σ_u²) and information-insensitive investors with demand z_t = −ξ(p_t − v̄) (Kyle–Xiong style).
+  - The market maker minimizes E[(y_t + z_t)² + θ(p_t − v_t)² | y_t], an inventory cost plus a pricing-error term. That gives p_t = ξ/(ξ²+θ)·y_t + ξ²/(ξ²+θ)·v̄ + θ/(ξ²+θ)·E[v_t | y_t].
+  - **Two limits.** ξ → 0 is Kyle pricing (p = E[v | y]). ξ → ∞ is market clearing against the information-insensitive investors (p = v̄ + y/ξ).
+  - **Benchmarks:** stage Nash (χ^N), perfect cartel (χ^M), and collusive equilibria in between. Collusion capacity is Δ^C = (π^C − π^N)/(π^M − π^N). Informativeness is measured as var(informed flow)/var(u), not as our R².
+- **Price-trigger collusion (Definition 3.2, Proposition 3.1).**
+  - A subgame-perfect equilibrium with a collusive and a punishment regime (Green–Porter; Abreu–Pearce–Stacchetti).
+  - Trigger: if v_t > v̄ and p_t > E[p | v_t] + λσ_u ω (mirror image for v_t < v̄), the speculators switch to stage Nash with probability η, for up to T periods. The value v_t is the anchor, as in our stage 2 with identical information.
+  - They restrict thresholds to ω ≤ ω̄ = 8, citing Sannikov–Skrzypacz (2007) on bang-bang tail tests.
+  - **Proposition 3.1:** infeasible if ξ is small relative to θ, *regardless of σ_u*, or if σ_u is large. It exists only if ξ is large relative to θ and σ_u is small. The reason they give for the Kyle limit: speculators trade cautiously to protect their rents, so prices are too uninformative to monitor with. Their statement holds "all other parameters" fixed, including ρ.
+- **Over-pruning (Definition 3.3, Proposition 3.2).**
+  - An experience-based equilibrium (Fershtman–Pakes 2012). Q-values fall sharply after adverse noise shocks, and exploitation then stops revisiting those actions. After favourable shocks the inflated Q-values get corrected by reuse.
+  - Aggressive strategies are more exposed to noise shocks, so they are pruned. The algorithm behaves as if it were averse to noise-trading risk. Formally: an over-perceived aversion −(ς/2)χ²σ_u².
+  - It exists for all ξ and σ_u (Proposition 3.2). Its capacity rises with σ_u and is insensitive to the discount factor.
+- **Simulation design and results (§§4–6).**
+  - Q-learning with state (p_{t−1}, v_{t−1}, v_t). The market maker learns its pricing rule by rolling regressions. Baseline: I = 2, ξ = 500, θ = 0.1, ρ = 0.95 ("to reflect the high-frequency trading environment"), σ_u ∈ {0.1, 100}. Convergence takes 20 million to 50 billion periods.
+  - High ξ, low σ_u: price-trigger collusion, Δ^C ≈ 0.75, profits about 10% above Nash. Punishment lasts about two periods after a deviation. The equilibrium is approximately but not fully subgame perfect.
+  - High ξ, high σ_u, or low ξ at any σ_u: over-pruning only. Δ^C is U-shaped in σ_u.
+  - **Number of speculators (Figure 7):** in the price-trigger regime Δ falls *only for I ≥ 4*. In the over-pruning regime Δ falls throughout.
+  - **Discount factor (Figure 8):** Δ rises with ρ in the price-trigger regime and barely moves in the over-pruning regime.
+  - Winners and losers: in the price-trigger regime the speculators profit mainly at the expense of the information-insensitive investors.
+- **For us (checked against the full text).**
+  - Identical information is the corner of `prop:kyle_mono` with σ_c = σ_ε = 0, so ρ_y = 1. Collusion is shown under *maximal* information overlap. They never vary that overlap, so our monoculture conjecture is not something they study.
+  - Our conjecture:
     - With shared signals, each colluder can predict the collusive price from its own signal, so deviations are easier to detect.
     - Independent errors add noise to that monitoring.
     - Monoculture therefore plausibly *facilitates* price-trigger collusion. **Revised 2026-12-18:** the static benchmark (stage 1) found opposing incentive and monitoring effects. The repeated game with noisy monitoring (stage 2) supports the conjecture, provided colluders can observe the shared model's output, and only for very patient (high-frequency) traders.
-  - `tab:kyle_2x2` already flags tacit restraint in the concentrated-monoculture cell, citing Calvano et al. (2020), which studies Bertrand pricing. Dou et al. is the Kyle-specific evidence for that cell.
-  - Collusion weakening as I rises fits our competitive row.
+  - **Correction (full read): "Kyle-specific evidence" holds only in part.** `tab:kyle_2x2` flags tacit restraint in the concentrated-monoculture cell, citing Calvano et al. (2020). Dou et al. do show it in a Kyle-type *information* structure. But their *rational* (price-trigger) collusion arises only where prices are set mainly by inventory clearing against information-insensitive investors (ξ ≫ θ). Under Kyle pricing, which is `prop:kyle_mono`'s, Proposition 3.1 rules it out at their ρ = 0.95, and their algorithms collude only through over-pruning.
+  - **Reconciliation with our stage 2.**
+    - Our model is their ξ → 0 limit with fresh information each round. There we also find nothing sustainable at ρ = 0.95, indeed for any 1 − δ ≥ 10⁻⁴. That is consistent with Proposition 3.1.
+    - We find collusion becomes sustainable for 1 − δ ≤ 10⁻⁵, with false-alarm rates of 3–7·10⁻⁶ per round (a normal-tail equivalent ω of about 4.5, inside their ω ≤ 8). So their Kyle-limit impossibility is a statement at fixed patience, not for all δ < 1.
+    - Their proof is in the Online Appendix, which we do not have, so we cannot check whether they claim more.
+    - Their reason for the Kyle limit, cautious trading that keeps prices uninformative, is the same mechanism as our "a deviator hides in noise trading".
+  - **Correction (full read): "collusion weakens as I rises" holds for I ≥ 4 only.** That is what their price-trigger simulations show, and Proposition 3.4(i) says "when I is sufficiently large". Below I = 4 their text reports no decline (Figure 7 is not readable in our extraction), which fits our stage 2 (collusion easiest at N = 5). For over-pruning, Δ falls in I throughout.
   - **Rational channel versus learning artifact.**
-    - Over-pruning comes from too little exploration; a superintelligent learner would not do it.
-    - Price-trigger collusion is the rational channel that survives superintelligence.
-    - Contrast with `thm:risk_loop`: our self-confirming loop does not depend on poor exploration. It comes from estimating risk from returns the system itself moves.
+    - **Correction (full read):** we wrote that over-pruning comes from too little exploration and that a superintelligent learner would not do it. They instead call it "a generic feature of RL that persists even in sophisticated settings". It comes from the asymmetric effect of exploitation, not merely from too little exploration.
+    - That a superintelligent learner avoids it is *our* assumption: a learner that models the market evaluates off-path payoffs correctly, and the experience-based equilibrium then collapses. State it as an assumption.
+    - Under Kyle pricing the rational price-trigger channel needs extreme patience (our stage 2). So for `prop:kyle_mono`'s market the case that tacit restraint "survives superintelligence" rests on high trading frequency.
+    - Contrast with `thm:risk_loop`: our self-confirming loop does not depend on poor exploration. It comes from estimating risk from returns the system itself moves. Their over-pruning is also self-confirming (Fudenberg–Levine), but about off-path payoffs rather than risk.
+  - **Their policy point** (conclusion): limiting algorithmic complexity or memory may deter price-trigger collusion but worsen over-pruning. This is relevant to open problem 5.
 - **Stage 1, static benchmark: computed 2026-12-18** (LOG entry 16; not in the tex).
   - **Script and output:** `code/superintelligence/check_kyle_collusion.py` writes `data/superintelligence/results/kyle_collusion.txt`.
   - **Model.** It is `prop:kyle_mono`'s model, not Dou et al.'s, which adds an information-insensitive investor and an inventory-averse market maker. Write m = (N−1)ρ_y, R = 1 + m, D = 2 + m.
@@ -408,7 +431,7 @@ Relevant tex: `sec:kyle`, `prop:kyle_mono`, `tab:kyle_2x2`, `thm:risk_loop`.
 
   - **What it says: a real tension.**
     - **The prize rises with ρ_y.** Gains from tacit collusion exist only through signal correlation. Monoculture raises them, and collusion cuts informativeness to about 40–50%.
-    - **Under perfect monitoring, sustaining collusion gets harder as ρ_y rises.** δ* increases with x, because the one-shot deviation gain (x² − 1) grows faster than the loss from punishment (1 − 1/x). At ρ_y = 1, δ* rises with N, consistent with Dou et al.'s finding that collusion weakens as I grows.
+    - **Under perfect monitoring, sustaining collusion gets harder as ρ_y rises.** δ* increases with x, because the one-shot deviation gain (x² − 1) grows faster than the loss from punishment (1 − 1/x). At ρ_y = 1, δ* rises with N, consistent with Dou et al.'s finding that collusion weakens as I grows (in their price-trigger simulations, for I ≥ 4).
     - **Monitoring works the other way.** Rivals' unpredictable orders make up 20–31% of a colluder's price noise with independent errors, 5–9% with distinct models and under 1% with a shared model.
     - Diversity therefore acts like *fewer rivals* for incentives but like *more noise trading* for monitoring. The net effect needs the imperfect-monitoring game. **Resolved in stage 2 below:** under noisy monitoring correlation helps on both margins that matter.
   - **Correction to the first-pass conjecture above.** "Monoculture plausibly facilitates price-trigger collusion" is not established by stage 1. Monoculture raises the prize and improves monitoring, but it raises the critical discount factor. (Stage 2 restores the conjecture for noisy monitoring, with the qualifiers stated there.)
@@ -471,13 +494,13 @@ Relevant tex: `sec:kyle`, `prop:kyle_mono`, `tab:kyle_2x2`, `thm:risk_loop`.
     - **Under noisy monitoring the stage-1 tension resolves in favour of the conjecture.** Correlation helps on both margins that matter, rent per unit of temptation and detectability. Stage 1's opposite effect (δ* rising with ρ_y) concerns *full* collusion under *perfect* monitoring, which noisy monitoring never approaches: g stays at or below 0.30.
     - **Like for like** (shared model in M against distinct models in P), monoculture sustains roughly twice the collusion at N = 5. At N = 2 and N = 9 it is the only one of the two that sustains any at 1 − δ = 10⁻⁶.
     - **The qualifier.** Monoculture helps monitoring only if colluders can see the shared model's output. If its common error is hidden (P), it adds noise that grows with N, and at N = 9 the shared model is no better than distinct models.
-    - **N is non-monotone.** Temptation per rent falls with N, while detectability falls like 1/√N, so collusion is easiest at intermediate N (5 here). Dou et al. find collusion weakening in I. That matches our N = 5 → 9 step, not N = 2 → 5, where the prize is small (x = 1.06).
+    - **N is non-monotone.** Temptation per rent falls with N, while detectability falls like 1/√N, so collusion is easiest at intermediate N (5 here). Dou et al.'s price-trigger simulations fit this: Δ falls only for I ≥ 4 (their Figure 7; Proposition 3.4 says "when I is sufficiently large"). In our model, at N = 2 the prize is small (x = 1.06).
     - **Price informativeness on the collusive path** falls by 1–9 percentage points. Examples: shared model N = 5 (M) 66.5% → 59.5%; identical information N = 5 83.3% → 74.4%. With T = ∞ collusion ends for good at the first false alarm, after about 1/p₀ ≈ 3–4·10⁵ rounds on average.
   - **Limits.**
     - Lower bound on collusion: single-round triggers and Nash reversion only. Review strategies that pool rounds (Abreu–Milgrom–Pearce 1991) or stick-and-carrot penal codes (Abreu–Pearce–Stacchetti 1986) sustain more. The ranking across cases should survive, since both ratios favour correlation, but that is not shown.
     - Private monitoring is not modelled. With distinct models each colluder's residual differs, so a common trigger is itself harder to agree on. That probably strengthens the case for monoculture, but is not shown.
-    - No information-insensitive investor or inventory-averse market maker (Dou et al.'s ingredients). In our model noise-trading volume alone does not make monitoring harder (σ_u drops out).
-  - **Draft sentence for `sec:kyle`** (not applied): "Monoculture also eases tacit collusion. In a repeated version of the model with noisy public monitoring, the share of the collusive gain that trigger strategies can sustain rises with signal correlation, because correlation raises both the rent from collusion relative to the temptation to deviate and the visibility of a deviation, provided colluders can observe the shared model's output. Such collusion needs very patient traders, which at high trading frequency means algorithms \citep{DouGoldsteinJi2025}." (Bib entry `DouGoldsteinJi2025` drafted in §6. `DouEtAl2026` in the bib is a different paper, Dou, Goldstein, Li & Yang, "The Limits of AI Trading".)
+    - No information-insensitive investor or inventory-averse market maker (Dou et al.'s ingredients). In our model noise-trading volume alone does not make monitoring harder (σ_u drops out). Our model is their ξ → 0 limit, where their Proposition 3.1 rules out price-trigger collusion at ρ = 0.95. That is consistent with our result that nothing is sustainable for 1 − δ ≥ 10⁻⁴.
+  - **Draft sentence for `sec:kyle`** (not applied): "Monoculture also eases tacit collusion. In a repeated version of the model with noisy public monitoring, the share of the collusive gain that trigger strategies can sustain rises with signal correlation, because correlation raises both the rent from collusion relative to the temptation to deviate and the visibility of a deviation, provided colluders can observe the shared model's output. Such collusion needs very patient traders, which at high trading frequency means algorithms. In simulations, \citet{DouGoldsteinJi2025} find that reinforcement-learning traders with identical information collude through price triggers only where prices are set mainly by inventory clearing; under Kyle pricing they collude through a learning bias instead." (Bib entry `DouGoldsteinJi2025` drafted in §6. `DouEtAl2026` in the bib is a different paper, Dou, Goldstein, Li & Yang, "The Limits of AI Trading".)
 - **Action.** Cite in `tab:kyle_2x2` and `sec:kyle`, next to or instead of Calvano et al. Discuss the two channels separately.
 - **Corrections.**
   - The first pass said monoculture *weakens* price-trigger collusion. That is backwards.
@@ -571,26 +594,143 @@ Relevant tex: `rem:eis`, `thm:endo_gordon`, `thm:ai_transition`, `sec:private`.
 
 #### Maresca (2026), *AGI Could Lower Interest Rates*
 
-- **Finds.**
-  - A heterogeneous-agent model with limited capital-market participation, building on Moll et al. (2022).
-  - Under transformative AI:
-    - the risk-free rate falls from about 5.1% to near 0;
-    - growth rises from 2% to over 11%;
-    - the equity premium rises from 6% to over 20%.
-  - The effect on yields is negative and muted at all maturities.
-  - The paper warns against reading long yields as a signal of transformative-AI expectations.
-- **For us.**
-  - The equity discount rate minus growth is about 5.1 + 6 − 2 = 9.1 pp before and about 0 + 20 − 11 ≈ 9 pp after. The Gordon denominator is roughly unchanged, so divergence does not arrive sooner.
-  - In `thm:endo_gordon`, e is a shared *error* in perceived growth. The yield papers concern true expected growth and risk, so they do not identify dr/de for a shared error.
-  - **Real lesson:** participation sets the bounds of `thm:ai_transition`.
-    - In our model, workers hold equity (wealth share s_W) and hedge displacement by overweighting AI capital. The AI multiple rises and c_A falls.
-    - In Maresca, workers cannot hold equity. They save in bonds as a precaution, so r falls and the premium rises.
-    - Partial participation would combine both channels.
-  - Complementarity in `eq:ai_comp` is ∂²m_A/∂h_eff∂e = 2Δ/(2a₀ + Δ)², with a₀ = r + v(1+ρ)/(2τ̄) − g − e.
-    - Endogenizing r through displacement moves a₀ both ways: r falls while the premium rises.
-    - The sign of the effect on complementarity is therefore ambiguous.
-- **Action.** Discuss participation as the key assumption of `thm:ai_transition`. A partial-participation extension is a candidate appendix.
-- **Corrections.**
+*Full read 2026-12-18: main text (pp. 1–27) of the June 6, 2026 version; of the literature review only §2.3 (limited participation) was read. Figures are not readable in our extraction, so transition-path numbers are taken from the text only.*
+
+- **Model (§3).** Continuous time, built on Moll et al. (2022).
+  - **Production:** Y = A[αK^η + (1−α)L^η]^(α̃/η) W̄^(1−α̃). The fixed factor W̄ rules out a growth singularity.
+  - **Transformative AI** raises the capital–labor substitutability η from 0 (Cobb–Douglas) to 1 along a deterministic S-curve over 50 years, *fully anticipated* by agents. The labor share goes to 0, so aggregate human wealth H = (1 − α_gross)Y/(r_B − g) evaporates.
+  - **Assets:** risky business equity (supply K + W̄) with return dR = r_K dt + ν dW. The risk is *idiosyncratic* creative destruction with ν = θ√r_K, so it rises with returns. Also zero-net-supply bonds and cash, which puts a floor of 0 on r_B.
+  - **Agents:** a share χ are "Investors" who hold equity and bonds; 1 − χ are "Savers" restricted to bonds and cash. Both groups receive labor income (shares χ H and (1 − χ) H). Preferences are Epstein–Zin (γ = σ = 2, ρ = 0.01), with wealth-dissipation shocks at rate p = 0.06.
+  - **Calibration:** χ = 0.10, about the share of households that actively trade equities. There is no aggregate risk and nothing to hedge with.
+- **Results.**
+  - **Balanced growth paths (Table 2):**
+
+    | | Growth | r_K | r_B | Equity premium | Pareto tail |
+    |---|---|---|---|---|---|
+    | Before TAI | 2.1% | 10.8% | 5.1% | 5.7% | 1.62 |
+    | After TAI | 11.5% | 21.1% | about 0.05% | 20.8% | 1.00 |
+
+    After TAI the wealth distribution follows Zipf's law: wealth concentrates permanently among investors. He notes the 5.1% pre-TAI rate exceeds actual US real rates, since the model is stylized.
+  - **Transition:**
+    - r_B jumps to 3.4%, rises to 5.7% around year 15, then hits the zero bound around year 20 and stays there for most of the transition.
+    - r_K peaks above 100% and growth above 70% near year 25.
+    - Two channels: in the transition, savers buy bonds as a precaution while their human wealth evaporates; on the new growth path savers become negligible, and r_B is set by investors' growth and risk premium.
+  - **Yields:** at year 0 they lie below 5.1% at every maturity, and the effect is muted. A 100-year transition gives yields 10–90 bp below the pre-TAI rate.
+  - **TFP shocks (§5):** a permanent 25% rise in TFP growth raises r_B from 5.1% to 6.0% (+95 bp, in line with Chow et al.). The *source* of growth decides the sign: automation destroys human wealth, while TFP growth raises it.
+- **For us (checked against the full text).**
+  - **Gordon denominator.** r_K − g is 8.7 pp before and 9.6 pp after (Table 2). **Correction:** the first pass said about 9.1 → 9, from rounded numbers. The conclusion stands that divergence does not arrive sooner. But r_K includes compensation for undiversifiable idiosyncratic risk on one's own business, so it maps only loosely to the discount rate of our diversified Gordon market. Transition values of r_K − g are only in his figures.
+  - In `thm:endo_gordon`, e is a shared *error* in perceived growth. Maresca assumes perfect foresight of the automation path (e = 0). So his yields do not identify dr/de for a shared error.
+  - **Correction: "the two models sit at opposite ends of the participation assumption" holds only in part.** They differ in three ways:
+    1. **Participation:** ours has full participation (workers with wealth share s_W hold stocks); his has 10% investors and 90% bond-only savers.
+    2. **Displacement:** ours is a *traded* shock (AI capital outperforms when earnings fall), which creates the hedging tilt; his is deterministic and anticipated, so there is no hedging motive even for investors.
+    3. **The safe rate:** ours is a fixed cash rate r; his is set in a bond market fed by human wealth.
+
+    "Partial participation combines both channels" therefore needs all three changes, not participation alone.
+  - **"Who owns the machine?"** This is the sharpest contrast. In ours, the displaced worker buys the stock of the machine that replaces her. In his, 90% of households cannot, so they become asymptotically negligible and wealth concentrates among investors (Zipf). Participation decides whether displacement hedging can happen at all.
+  - **Two-step plan for the partial-participation draft.**
+    - **Step 1, fixed r:** let a share φ of workers participate. Two inputs of `thm:ai_transition` change:
+      - the hedge h_eff, carried only by participating workers;
+      - the market's risk-bearing capacity (the Basak–Cuoco channel: non-participants absorb no equity risk), which acts on Δ and on the premium term in a₀.
+
+      How exactly τ̄ enters `thm:clearing` under non-participation still has to be checked, and the signs derived.
+    - **Step 2, Maresca's channel:** endogenous r via non-participants' bond demand lowers r, and therefore a₀. That needs a bond market and human wealth, which is a much larger extension.
+  - **Complementarity.** `eq:ai_comp` = 2Δ/(2a₀ + Δ)², with a₀ = r + v(1+ρ)/(2τ̄) − g − e. Endogenous r moves a₀ down. Limited participation (lower effective τ̄) moves the premium term, and Δ, up. Higher growth moves a₀ down. So the sign is ambiguous, as noted before.
+  - **Link to part (iv) of `thm:ai_transition`.** His Zipf concentration is ownership drift by *participation*, while ours is drift by *payout and bias*. These are two different routes to concentrated ownership of AI capital.
+- **Action.** Discuss participation, and the traded versus anticipated nature of displacement, as the key assumptions of `thm:ai_transition`. The partial-participation extension is a candidate appendix; start with step 1.
+- **Partial participation, step 1 (fixed r): derived 2026-12-18** (LOG entry 20; not in the tex).
+  - **Script and output:** `code/superintelligence/check_partial_participation.py` writes `data/superintelligence/results/partial_participation.txt`.
+  - **Setting.** As `thm:ai_transition`, except that only a share φ of workers' wealth can hold stocks. Non-participants hold cash (Maresca's savers). Owners participate fully. The cash rate r stays fixed.
+  - **Substitution lemma.** `thm:clearing` aggregates first-order conditions over stockholders only, so μ = Σ(m − h̄_P)/τ̄_P with:
+    - τ̄_P = s_P·τ̄, where s_P = 1 − s_W(1 − φ) is the participating wealth share;
+    - h_P = φ·s_W(1 − θ_tr)·η, the hedge that participants carry.
+
+    Every closed form in parts (i)–(ii) holds with τ̄ → s_Pτ̄ and h_eff → h_P. The proof in `app:ai_proof` uses nothing else. Participants are levered 1/s_P, since they borrow the non-participants' cash.
+  - **Closed forms.** Write y = r − g − e.
+    - m_A* − ½ = Δ·h_P/(2s_P·y + 2v/τ̄).
+    - Symmetric premium v(1+ρ)/(2s_Pτ̄).
+    - e_max = r − g + v(1+ρ)/(2s_Pτ̄).
+    - d²m_A/(dh_P de) = 2s_PΔ/(2s_P·y + 2v/τ̄)².
+    - Cost of exclusion for a non-participant at e = 0: L = h'μ + τ̄·μ'Σ⁻¹μ/2 + ‖h‖²/(2τ̄), with the hedging part ‖h‖²/(2τ̄) = Δ(1 − θ_tr)²η².
+  - **Results, with proofs.**
+    - **(a) The AI tilt rises strictly with φ.** Write T(φ) = m_A* − ½ ∝ φ/(2s_P·y + V), with V = 2v/τ̄. Then dT/dφ has the sign of 2y(1 − s_W) + V. Existence at φ = 1 needs y > −v(1+ρ)/(2τ̄) > −V/2, so that sign is positive. Existence at φ = 1 also implies existence for every φ ∈ [0, 1]: a₀ rises, and the bound on h_P is linear in φ.
+    - **(b) Complementarity per unit of displacement exposure, d²m_A/(dη de) ∝ φ·s_P/(2s_P·y + V)², rises strictly with φ.** d ln/dφ = 1/φ + (s_W/s_P)(V − 2s_P·y)/(V + 2s_P·y) ≥ 1/φ − s_W/s_P > 0, because s_P > φ·s_W.
+    - **(c) Basak–Cuoco at fixed r.** As φ falls the premium rises, multiples fall and e_max rises.
+    - Asserted on 99 parameter sets (r 0–8%, g 0–5%, s_W 0.2–0.8, η 0.1–0.6) with φ on a 201-point grid.
+  - **Checks (passed).**
+    - φ = 1 reproduces every number in `sec6_market.tex`: multiples 27.78/22.73, m_A 55%, c 6.10/6.90%, α −53.8 and −94.3 bp, holdings 70/40% and 90/30%, GOP 80%, and the e = 1 pp cases 43.86, 1.632 and 1.941.
+    - An independent solver that clears each group's dollar demands, without the lemma, matches it to 9·10⁻¹⁶ on a 90-point grid.
+    - The physical-alpha closed form equals its definition, and complementarity equals its finite difference.
+  - **Results at the tex baseline** (r = 2%, g = 2.5%, τ̄ = 0.5, s_W = 0.5, θ_tr = 0, e = 0):
+
+| φ | s_P | Premium | Π_A / Π_T (η = 0.3) | m_A | α_A | Workers' share of AI capital | e_max | m_A at e = 0 → 1 pp (η = 0.6) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1.00 | 4.50% | 27.78 / 22.73 | 55.0% | −53.8 bp | 63.6% | 4.0% | 60.0 → 62.0% |
+| 0.5 | 0.75 | 6.00% | 19.12 / 17.33 | 52.4% | −38.0 bp | 42.9% | 5.5% | 54.9 → 55.6% |
+| 0.25 | 0.625 | 7.20% | 15.30 / 14.57 | 51.2% | −23.4 bp | 25.9% | 6.7% | 52.4 → 52.7% |
+| 0.1 | 0.55 | 8.18% | 13.14 / 12.89 | 50.5% | −10.8 bp | 11.8% | 7.7% | 51.0 → 51.1% |
+| 0 | 0.50 | 9.00% | 11.76 / 11.76 | 50.0% | 0 | 0% | 8.5% | 50.0 → 50.0% |
+
+  - **What it says.**
+    - **The displacement channel needs participants.** AI's extra weight, its multiple premium, its negative alpha and workers' ownership of AI capital all shrink with φ and vanish in Maresca's corner (φ = 0). "The displaced worker buys the stock of the machine that replaces her" holds only for the workers who can buy stocks.
+    - **Complementarity with shared optimism shrinks too.** At η = 0.6 a 1 pp shared error raises m_A by 2.0 pp at φ = 1 but only 0.1 pp at φ = 0.1. Per unit of the hedge participants actually carry, it falls roughly in proportion to s_P (5.56 → 2.84): a thinner risk-bearing base raises required returns and shortens duration.
+    - **Fragility moves the other way at fixed r.** Valuation divergence needs a larger shared error (e_max 4.0% → 7.7% at φ = 0.1), because limited participation raises the premium. This is the step-1 result that step 2 can overturn: with an endogenous safe rate, non-participants' bond demand lowers r (Maresca), which lowers a₀ and e_max again.
+    - **Excluded workers carry displacement unhedged:** Δ(1 − θ_tr)²η² a year, which is 36 bp at η = 0.3 and 144 bp at η = 0.6. The total cost of exclusion at fixed r (241–1044 bp) is dominated by forgone equity exposure, which grows as the premium rises. Fiscal insurance shrinks the hedging part by the factor (1 − θ_tr)².
+  - **Draft remark for `sec:ai_transition`** (not applied): "If only a share φ of workers' wealth can hold stocks, the proposition holds with τ̄ replaced by s_Pτ̄, where s_P = 1 − s_W(1 − φ), and h_eff by φ s_W(1 − θ_tr)η. The AI tilt and its complementarity with shared optimism then shrink strictly with φ and vanish when displaced workers cannot buy equity, the limited-participation case studied by \citet{Maresca2026}. At a fixed cash rate the smaller risk-bearing base raises the equity premium; with an endogenous safe rate, non-participants' demand for safe assets would instead push r down."
+- **Partial participation, step 2 (endogenous safe rate): derived 2026-12-18** (LOG entry 21; not in the tex).
+  - **Script and output:** `code/superintelligence/check_participation_safe_rate.py` writes `data/superintelligence/results/participation_safe_rate.txt`.
+  - **Safe-rate block.** Every agent has Epstein–Zin preferences: risk aversion 1/τ̄, EIS ψ, time preference δ. With constant perceived investment opportunities, the consumption–wealth ratio is κ_i = ψδ + (1 − ψ)(r + U_i*), where U_i* is the agent's optimized Sharpe–Tint value.
+    - Labor income is consumed as it arrives, so the goods market reads D/P_tot = c̄ − g − e = Σ s_iκ_i.
+    - Wealth shares stay fixed, as in the contemporaneous convention of sec3/sec6.
+    - Non-participants earn r and carry their displacement exposure unhedged.
+    - δ(ψ) is calibrated so that r = 2% at φ = 1, η = 0, e = 0, the tex baseline.
+  - **It nests two known results:**
+    - **The Ramsey rule in `rem:eis`:** at φ = 1, η = 0, r(e) = r₀ + e/ψ exactly, with r₀ = δ + g/ψ − (1 + 1/ψ)σ_M²/(2τ̄).
+    - **Basak–Cuoco (1998), log case:** at ψ = 1, τ = 1, r = δ + g − σ_M²/s_P, with premium σ_M²/s_P.
+  - **Closed forms.** Write χ = 1/ψ, π_s = v(1+ρ)/(2s_Pτ̄) for the symmetric premium, and N = (1 − φ)s_WΔ(1 − θ_tr)²η² for non-participants' unhedged displacement risk.
+    - a₀ = A(e) + B(δm), with A(e) = δ − (1 − χ)(g + e − π_s/2 − N) and B(δm) = −2χΔ_Pδm(δm − h_P) + (χ − 1)Δ_P(δm² − h_P²).
+    - δm = Δ_Ph_P/(2a₀ + Δ_P), as in `thm:ai_transition`; it holds for any r.
+    - An equilibrium exists iff A(e) > 0, with a unique root for δm.
+    - For ψ > 1, e_max = δψ/(ψ − 1) − g + v(1+ρ)/(4s_Pτ̄) + N. For ψ ≤ 1 there is no divergence under optimism.
+  - **Checks (all passed).**
+    - An independent solver uses each group's demand and its own consumption rule, with no aggregation algebra. It matches the closed form to 2·10⁻¹⁵ on 240 points.
+    - At e_max: A = 0, a₀ → 0 and m_A → ½ + h_P just below it, and there is no equilibrium above it.
+    - At ψ = 1, a₀ does not depend on e.
+    - ψ = ∞ equals ψ = 10¹².
+    - The implicit derivative matches finite differences.
+    - The monotonicity claims hold on a φ grid for every ψ.
+  - **Results** (η = 0.3, e = 0; Π_A / Π_T; e_max in brackets):
+
+| φ | Step 1 (r = 2%) | ψ = 0.5 (Maresca's EIS) | ψ = 1 | ψ = 1.5 | ψ = 3 | ψ = ∞ |
+|---|---|---|---|---|---|---|
+| 1 | r 2.00%: 27.8 / 22.7 [4.0%] | r 2.00%: 27.8 / 22.7 [none] | r 2.04%: 27.5 / 22.5 [none] | r 2.05%: 27.4 / 22.5 [12.0%] | r 2.07%: 27.3 / 22.4 [6.0%] | r 2.08%: 27.2 / 22.3 [4.0%] |
+| 0.5 | r 2.00%: 19.1 / 17.3 [5.5%] | r −0.33%: 33.9 / 29.6 [none] | r 0.51%: 26.5 / 23.5 [none] | r 0.80%: 24.7 / 22.0 [12.8%] | r 1.08%: 23.1 / 20.7 [6.8%] | r 1.37%: 21.7 / 19.5 [4.8%] |
+| 0.1 | r 2.00%: 13.1 / 12.9 [7.7%] | r −3.68%: 51.1 / 49.1 [none] | r −1.68%: 25.4 / 24.6 [none] | r −1.01%: 21.7 / 21.1 [14.0%] | r −0.35%: 19.0 / 18.5 [8.0%] | r 0.32%: 16.9 / 16.5 [6.0%] |
+
+  - **What it says.**
+    - **The safe rate falls with limited participation for every EIS.** This is the Basak–Cuoco channel: when the premium rises by dπ (at η = 0), r falls by (1 + 1/ψ)/2·dπ. It is Maresca's sign. r turns negative at low φ because our model has no zero lower bound.
+    - **Whether valuations rise or fall depends on the EIS.** The required return, and with it a₀, moves by (1 − 1/ψ)/2·dπ:
+      - ψ > 1: multiples fall, in step 1's direction but damped;
+      - ψ = 1: unchanged;
+      - ψ < 1: multiples rise. At Maresca's EIS of 0.5, Π_A goes from 27.8 to 51.1 at φ = 0.1.
+
+      So the step-1 statement "multiples fall" needs ψ > 1.
+    - **Fragility to shared optimism, the step-1 question.**
+      - Divergence under optimism exists only for ψ > 1, as in `rem:eis`.
+      - There, limited participation raises e_max by **half** the step-1 amount, for every ψ (2.00 against 3.68 pp from φ = 1 to 0.1 at η = 0.3), plus N.
+      - So the falling-r channel halves step 1's result but does not overturn it. Limited participation still makes the AI market less fragile to shared optimism.
+    - **The AI tilt still needs participants.** It is zero at φ = 0 and rises with φ for every ψ.
+    - **New caveat for `thm:ai_transition`, which applies at full participation too.**
+      - Complementarity with shared optimism (`eq:ai_comp`) has the sign of net optimism, 1 − 1/ψ: it vanishes exactly at ψ = 1 and reverses at ψ < 1.
+      - Its size is about (1 − 1/ψ) times the fixed-r value at the same a₀, damped a further 10–26% for ψ > 1 by the tilt's feedback on r.
+      - At φ = 1, η = 0.6: −2.47 (ψ = 0.5), 0 (ψ = 1), 0.73 (ψ = 1.5), 1.42 (ψ = 3), 2.05 (ψ = ∞), against 2.78 with r fixed.
+      - So `eq:ai_comp` is a fixed-r (or ψ > 1) result, exactly like simultaneous divergence in `rem:eis`.
+    - **Refinement for case (b) of `rem:eis`.** "A pegged rate as ψ → ∞" holds for the reduced-form Ramsey rule. In the Epstein–Zin closure, ψ → ∞ pins the aggregate certainty-equivalent return r + Ū = δ, not r. Once participation or hedges matter, r still moves (e_max is 4.84% at φ = 0.5, against 5.50% with r pegged). A pegged rate (monetary policy, storage) is step 1.
+    - **The AI transition itself moves r little.** At fixed φ, raising η lowers r only if ψ < 1 and φ < 1 (−33 bp at φ = 0.5 for η from 0 to 0.6). Otherwise it raises r slightly (+16 to +32 bp at φ = 1). The large falls in r above are a level effect of participation, not of the transition. Maresca's big transition effect comes from the human-wealth channel, which is not modeled here.
+    - **N raises r if ψ > 1 and lowers it if ψ < 1.** The monograph's exposure is per dollar of wealth, so it acts like return risk. Additive labor-income risk would bring precautionary saving, and a lower r, for any ψ.
+  - **Draft sentence for `sec:ai_transition`** (not applied): "The complementarity in \eqref{eq:ai_comp} holds at a fixed cash rate. If r follows the Ramsey rule of \Cref{rem:eis}, shared optimism enters through net optimism (1 − ψ_EIS⁻¹)e, so the complementarity vanishes under log utility and reverses sign when ψ_EIS < 1. Limited stock-market participation lowers the safe rate for every ψ_EIS \citep{BasakCuoco1998}. It raises valuations only if ψ_EIS < 1; when ψ_EIS > 1 it still delays valuation divergence, by half as much as at a fixed cash rate."
+    - `BasakCuoco1998` is not in the bib; a draft entry is in §6. Its metadata and the log-case formula used as a check come from memory, because we have no PDF, so verify both against the paper before applying.
+  - **Not included (a possible step 3):** Maresca's human-wealth level channel, where the labor share falls and human wealth evaporates. It concerns the labor share rather than participation, and needs a block for human wealth (for example perpetual youth).
+- **Corrections (first pass).**
   - The proposed "case (d)" for `rem:eis` with earlier divergence was wrong.
   - "Strengthens complementarity" was never derived.
 
@@ -656,9 +796,14 @@ Relevant tex: open problem 1, `app:perturb`.
 |---|---|---|
 | Maresca | New case (d) in `rem:eis`: falling r brings divergence sooner | Wrong. The premium rises, and c − g stays at about 9 pp |
 | Maresca | Endogenous r strengthens complementarity in `thm:ai_transition` | Not derived; sign ambiguous |
+| Maresca | c − g stays at about 9 pp (9.1 → 9) | r_K − g is 8.7 → 9.6 pp (Table 2). The conclusion stands, but r_K includes idiosyncratic-risk compensation (full read) |
+| Maresca | The models sit at opposite ends of participation | Partly. They also differ in displacement (traded versus anticipated) and in the safe rate (fixed versus endogenous) (full read) |
 | Brunnermeier | Tension with disclosing φ | Wrong. His opacity is about central-bank communication |
 | Dou–Goldstein–Ji | Monoculture weakens price-trigger collusion | Backwards. Their traders share identical information |
 | Dou–Goldstein–Ji | Add a "learned restraint" axis | Already in `tab:kyle_2x2` |
+| Dou–Goldstein–Ji | Kyle-specific evidence for rational collusion | Only partly. Price triggers work only where prices are set mainly by inventory clearing (ξ ≫ θ). Under Kyle pricing they find over-pruning only (full read) |
+| Dou–Goldstein–Ji | Collusion falls as I rises | Only for I ≥ 4 in their price-trigger simulations; no decline is reported below I = 4, which fits our stage 2 (full read) |
+| Dou–Goldstein–Ji | Over-pruning is an exploration failure a superintelligent learner avoids | They call it generic to RL. That a model-based learner avoids it is our assumption (full read) |
 | Colliard–Foucault–Lovo | AI market maker raises λ_K and lowers informativeness | Not in the paper |
 | Colliard–Foucault–Lovo | Asymmetric spreads resemble our negative skewness | Dropped |
 | Kim et al. | Never score with a same-family LLM judge | Irrelevant; `app:score` has no judge |
@@ -691,8 +836,14 @@ Relevant tex: open problem 1, `app:perturb`.
 - [ ] Make `tab:kyle_2x2` consistent with ρ = 0.5 (§6; drafted, not applied).
 - [x] Check the example after `prop:phase` and `cor:finite_N`. A paragraph is drafted in §6, not applied. With a common human share ρ_H, the paradox needs σ_H²[ρ_H + (1−ρ_H)/N] < σ_AI² < σ_H². In the figure's example it fails once ρ_H > 11% unless the shared system inherits the human core.
 - [ ] Decide whether the intro and conclusion should qualify "destroys the wisdom of crowds" (holds for the errors that differ across people).
-- [ ] Decide whether a partial-participation version of `thm:ai_transition` (bridging to Maresca) becomes an appendix.
-- [ ] Read the full papers for the items we act on, especially Goel et al., Dou–Goldstein–Ji and Maresca. These notes rest on abstracts, introductions and targeted passages.
+- [x] Partial participation, step 1 (fixed r): substitution lemma and comparative statics, scripted (LOG entry 20).
+- [x] Partial participation, step 2 (endogenous safe rate, Epstein–Zin closure): scripted (LOG entry 21).
+- [ ] Decide whether the partial-participation version of `thm:ai_transition` (steps 1–2, bridging to Maresca) becomes an appendix. Step 3 (human-wealth level channel) is optional.
+- [ ] Verify Basak–Cuoco (1998) against the paper: the bib metadata and the log-utility formulas r = δ + μ_c − σ_c²/λ and premium σ_c²/λ, which step 2 uses as a check (no PDF yet).
+- [ ] Decide whether `thm:ai_transition` gets the caveat that `eq:ai_comp` holds at fixed r (or ψ > 1), and whether case (b) of `rem:eis` should drop "a pegged rate as ψ → ∞" (step 2).
+- [x] Full read of Dou–Goldstein–Ji (main text; Online Appendix not in our PDF). Three corrections recorded in §3C and §4.
+- [x] Full read of Maresca (figures not readable). Corrections in §3E and §4; two-step plan for the partial-participation draft.
+- [ ] Read the full papers for the other items we act on, especially Goel et al. These notes rest on abstracts, introductions and targeted passages.
 
 ---
 
@@ -949,6 +1100,32 @@ New entry `DouGoldsteinJi2025`, cited by the stage-2 draft sentence for `sec:kyl
 ```
 
 Do not confuse it with `DouEtAl2026` (Dou, Goldstein, Li & Yang, *The Limits of AI Trading*), which is already in the bib.
+
+New entry `BasakCuoco1998`, cited by the step-2 draft sentence (§3E). The metadata are from memory; check them against the paper or RePEc before applying.
+
+```bibtex
+@article{BasakCuoco1998,
+  author  = {Basak, Suleyman and Cuoco, Domenico},
+  title   = {An Equilibrium Model with Restricted Stock Market Participation},
+  journal = {Review of Financial Studies},
+  year    = {1998},
+  volume  = {11},
+  number  = {2},
+  pages   = {309--341},
+  doi     = {10.1093/rfs/11.2.309}
+}
+```
+
+New entry `Maresca2026`, cited by the partial-participation draft remark for `sec:ai_transition` (§3E). Metadata come from the PDF's title page (author, title, affiliation, June 6, 2026). The PDF gives no SSRN or arXiv number; add one if it exists before applying.
+
+```bibtex
+@misc{Maresca2026,
+  author       = {Maresca, Caleb},
+  title        = {{AGI} Could Lower Interest Rates},
+  howpublished = {Working paper, New York University, June 6},
+  year         = {2026}
+}
+```
 
 ## Sources (`literature/superintelligence/new/`)
 

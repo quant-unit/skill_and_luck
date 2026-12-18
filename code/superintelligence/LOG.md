@@ -606,3 +606,70 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
 - **Tex:** not changed. Results and a draft sentence in `tex/superintelligence/new_literature_notes.md`
   (bib entry `DouGoldsteinJi2025` drafted in the notes' section 6, NBER number checked on RePEc;
   not added to references.bib; `DouEtAl2026` in the bib is a different paper).
+
+## 18. Full read of Dou-Goldstein-Ji (2025) (2026-12-18)
+
+- Read the main text (pp. 1-43, July 14, 2025 version); the Online Appendix with the proofs is not
+  in our PDF. Notes entry in `tex/superintelligence/new_literature_notes.md` (section 3C) rewritten.
+- Corrections to earlier notes (all recorded in sections 3C and 4):
+  - Their rational price-trigger collusion exists only where prices are set mainly by inventory
+    clearing against information-insensitive investors (xi >> theta; baseline xi = 500, theta = 0.1).
+    Under Kyle pricing (xi -> 0), their Proposition 3.1 rules it out at rho = 0.95 and their
+    algorithms collude only through over-pruning. So they are only partly "Kyle-specific evidence".
+  - Collusion falls with I only for I >= 4 in their price-trigger simulations (no decline reported
+    below I = 4, which fits our stage 2).
+  - They call over-pruning generic to RL; that a superintelligent (model-based) learner avoids it is
+    our assumption.
+- Consistency with stage 2 (LOG entry 17): our model is their xi -> 0 limit; nothing sustainable at
+  rho = 0.95 in both. Our sustainable schemes (1 - delta <= 1e-5, false alarms ~3-7e-6) lie inside
+  their threshold set (omega <= 8), so their Kyle-limit impossibility holds at fixed patience only.
+- Draft sentence for sec:kyle revised accordingly. Tex not changed.
+
+## 19. Full read of Maresca (2026) (2026-12-18)
+
+- Read the main text (pp. 1-27, June 6, 2026 version; literature review only section 2.3; figures
+  not readable in the extraction). Notes entry (section 3E) rewritten; tex not changed.
+- Corrections: r_K - g is 8.7 -> 9.6 pp (Table 2), not 9.1 -> 9 (conclusion unchanged: no earlier
+  divergence), and r_K includes idiosyncratic-risk compensation, so the mapping to our Gordon
+  denominator is loose. The contrast with thm:ai_transition is three-fold, not participation alone:
+  full vs 10% participation, traded vs deterministic anticipated displacement, fixed vs endogenous r.
+- Two-step plan for a partial-participation draft: step 1 at fixed r (hedge carried by
+  participating workers; Basak-Cuoco risk-bearing channel on Delta and a_0); step 2 endogenous r.
+
+## 20. Partial participation in thm:ai_transition, step 1 at fixed r (2026-12-18)
+
+- New `check_partial_participation.py` (output `partial_participation.txt`). Only a share phi of
+  workers' wealth can hold stocks; owners participate; cash rate fixed.
+- Substitution lemma: clearing aggregates stockholders only, so every closed form of
+  thm:ai_transition (i)-(ii) holds with tau -> s_P tau (s_P = 1 - s_W (1 - phi)) and
+  h_eff -> phi s_W (1 - theta) eta. Proved results: AI tilt and complementarity per unit of
+  displacement exposure rise strictly with phi; premium v(1+rho)/(2 s_P tau) and e_max rise as phi
+  falls (Basak-Cuoco at fixed r); excluded workers' unhedged displacement costs Delta (1-theta)^2 eta^2.
+- Baseline (eta = 0.3): m_A 55.0% -> 50.5% and workers' share of AI capital 63.6% -> 11.8% as phi
+  goes 1 -> 0.1; e_max 4.0% -> 7.7%.
+- Checks: phi = 1 reproduces every number in sec6_market.tex; an independent group-demand clearing
+  solver matches the lemma (max error 9e-16, 90 points); alpha and complementarity closed forms vs
+  definition and finite differences; monotonicity on 99 parameter sets.
+- Tex not changed. Draft remark and a `Maresca2026` bib entry in the notes (section 6).
+
+## 21. Partial participation in thm:ai_transition, step 2: endogenous safe rate (2026-12-18)
+
+- New `check_participation_safe_rate.py` (output `participation_safe_rate.txt`; imports step 1's
+  closed form for comparison). Safe rate from Epstein-Zin consumption-wealth rules
+  kappa_i = psi delta + (1 - psi)(r + U_i*) (U_i* = optimised Sharpe-Tint value) and goods-market
+  clearing D/P_tot = sum s_i kappa_i at fixed wealth shares; delta(psi) calibrated to r = 2% at
+  phi = 1, eta = 0. Nests rem:eis's Ramsey rule (phi = 1, eta = 0) and Basak-Cuoco's log case.
+- Closed-form reduction: a0 = A(e) + B(dm), dm from thm:ai_transition; equilibrium iff A > 0;
+  e_max (psi > 1) = delta psi/(psi-1) - g + v(1+rho)/(4 s_P tau) + N.
+- Results: r falls with limited participation for every psi, by (1 + 1/psi)/2 of the premium rise;
+  multiples fall only if psi > 1 (rise at Maresca's EIS 0.5); for psi > 1 limited participation
+  raises e_max by half the step-1 amount (2.00 vs 3.68 pp, phi 1 -> 0.1), so step 1's fragility
+  result is halved, not overturned. Complementarity eq:ai_comp has the sign of 1 - 1/psi (zero at
+  psi = 1) even at full participation: a fixed-r result like divergence in rem:eis. psi -> inf pins
+  the aggregate CE return, not r (refines rem:eis case (b)). The transition itself (eta) moves r by
+  at most a few tens of bp; Maresca's human-wealth channel is not modelled (possible step 3).
+- Checks: independent group-level solver vs reduction (max error 2e-15, 240 points); rem:eis and
+  Basak-Cuoco nesting; e_max boundary; psi = 1 zero complementarity; psi = inf limit; implicit vs
+  finite-difference derivative; monotonicity on a phi grid for every psi.
+- Tex not changed. Draft sentence for sec:ai_transition and a `BasakCuoco1998` bib entry (from
+  memory, to verify) in the notes.

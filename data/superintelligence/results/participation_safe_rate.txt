@@ -1,0 +1,143 @@
+Partial participation in thm:ai_transition with an endogenous safe rate (step 2)
+================================================================================================
+Baseline as in sec6_market.tex: g = 2.5%, tau = 0.5, v = 0.0325, rho = 5/13, s_W = 0.5, theta = 0.
+Safe rate from Epstein-Zin consumption-wealth rules and goods-market clearing; delta(psi) set so that
+r = 2% at phi = 1, eta = 0, e = 0. Step 1 = fixed r = 2%.
+delta(psi): psi = 0.5: 3.750%, psi = 1: 4.000%, psi = 1.5: 4.083%, psi = 3: 4.167%, psi = inf: 4.250%
+
+Checks
+  phi = 1, eta = 0: r = 2% and a0 = 4% at e = 0, and r(e) - r(0) = e/psi exactly (rem:eis's Ramsey rule).
+  psi = 1, tau = 1, eta = 0 (direct solver): r = delta + g - sigma_M^2/s_P and D/P = delta, as in
+  Basak-Cuoco (1998) with log utility.
+  direct clearing (group demands + group consumption rules) matches the closed-form reduction
+  on 240 points (max error 1.8e-15); the dm root is unique on every point.
+  e_max closed form: A(e_max) = 0, a0 -> 0 and m_A -> 1/2 + h_P just below it, no equilibrium above;
+  its participation effect is half the step-1 premium effect plus N.
+  psi = 1: a0 does not depend on e and d2 m_A/(d eta d e) = 0; psi = inf equals psi = 1e12.
+  d m_A/de: implicit-differentiation formula = finite differences.
+  on a 101-point phi grid, eta in {0, 0.3, 0.6}, every psi: r rises with phi; the AI tilt rises with phi;
+  e_max falls with phi (psi > 1); at eta = 0, a0 falls with phi iff psi > 1 and is flat at psi = 1.
+
+A. eta = 0.30, e = 0. r = safe rate, prem = symmetric premium pi_s, Pi = price-dividend ratios
+  Step 1 (fixed r)
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.00%  4.50%   27.78   22.73  55.0%   4.00%
+   0.50   2.00%  6.00%   19.12   17.33  52.4%   5.50%
+   0.25   2.00%  7.20%   15.30   14.57  51.2%   6.70%
+   0.10   2.00%  8.18%   13.14   12.89  50.5%   7.68%
+   0.00   2.00%  9.00%   11.76   11.76  50.0%   8.50%
+
+  psi = 0.5
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.00%  4.50%   27.78   22.73  55.0%   none
+   0.50  -0.33%  6.00%   33.91   29.56  53.4%   none
+   0.25  -2.18%  7.20%   41.46   38.12  52.1%   none
+   0.10  -3.68%  8.18%   51.05   49.11  51.0%   none
+   0.00  -4.93%  9.00%   63.69   63.69  50.0%   none
+
+  psi = 1
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.04%  4.50%   27.48   22.52  55.0%   none
+   0.50   0.51%  6.00%   26.50   23.50  53.0%   none
+   0.25  -0.70%  7.20%   25.83   24.17  51.7%   none
+   0.10  -1.68%  8.18%   25.36   24.64  50.7%   none
+   0.00  -2.50%  9.00%   25.00   25.00  50.0%   none
+
+  psi = 1.5
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.05%  4.50%   27.39   22.45  55.0%  12.00%
+   0.50   0.80%  6.00%   24.68   22.00  52.9%  12.84%
+   0.25  -0.20%  7.20%   22.94   21.55  51.6%  13.48%
+   0.10  -1.01%  8.18%   21.70   21.14  50.7%  14.00%
+   0.00  -1.69%  9.00%   20.79   20.79  50.0%  14.43%
+
+  psi = 3
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.07%  4.50%   27.29   22.38  54.9%   6.00%
+   0.50   1.08%  6.00%   23.10   20.68  52.8%   6.84%
+   0.25   0.30%  7.20%   20.62   19.44  51.5%   7.49%
+   0.10  -0.35%  8.18%   18.97   18.51  50.6%   8.00%
+   0.00  -0.88%  9.00%   17.79   17.79  50.0%   8.43%
+
+  psi = inf
+    phi       r   prem    Pi_A    Pi_T    m_A   e_max
+   1.00   2.08%  4.50%   27.19   22.31  54.9%   4.00%
+   0.50   1.37%  6.00%   21.70   19.51  52.7%   4.84%
+   0.25   0.79%  7.20%   18.72   17.72  51.4%   5.48%
+   0.10   0.32%  8.18%   16.85   16.47  50.6%   6.00%
+   0.00  -0.07%  9.00%   15.55   15.55  50.0%   6.43%
+
+B. phi = 1 -> 0.1 at eta = 0.30: decomposition of the change in r and in e_max (pp)
+    psi      dr  premium ch.  unhedged ch.    d a0  d e_max  step-1 d e_max
+    0.5   -5.68        -5.52         -0.16   -2.00      n/a            3.68
+      1   -3.72        -3.68          0.00   -0.04      n/a            3.68
+    1.5   -3.07        -3.07          0.05    0.62     2.00            3.68
+      3   -2.41        -2.45          0.11    1.27     2.00            3.68
+    inf   -1.76        -1.84          0.16    1.92     2.00            3.68
+  premium ch. = -(1 + 1/psi)/2 x rise in pi_s; unhedged ch. = (1 - 1/psi) x rise in N; the rest of dr
+  comes from the hedge terms (dm, h_P), which are small.
+
+C. The AI transition (eta = 0 -> 0.3 -> 0.6) and the safe rate, e = 0
+    psi   phi  r eta=0  r eta=.3  r eta=.6  m_A eta=.3  m_A eta=.6
+    0.5  1.00   2.000%    2.000%    2.000%      55.00%      60.00%
+    0.5  0.50  -0.250%   -0.334%   -0.583%      53.43%      57.16%
+    0.5  0.10  -3.523%   -3.684%   -4.169%      50.97%      52.12%
+      1  1.00   2.000%    2.040%    2.158%      54.97%      59.74%
+      1  0.50   0.500%    0.514%    0.557%      52.99%      55.95%
+      1  0.10  -1.682%   -1.681%   -1.679%      50.71%      51.43%
+    1.5  1.00   2.000%    2.053%    2.212%      54.96%      59.66%
+    1.5  0.50   0.750%    0.798%    0.942%      52.87%      55.63%
+    1.5  0.10  -1.068%   -1.013%   -0.848%      50.66%      51.29%
+      3  1.00   2.000%    2.067%    2.268%      54.94%      59.57%
+      3  0.50   1.000%    1.082%    1.328%      52.76%      55.34%
+      3  0.10  -0.455%   -0.345%   -0.018%      50.61%      51.17%
+    inf  1.00   2.000%    2.080%    2.324%      54.93%      59.49%
+    inf  0.50   1.250%    1.366%    1.716%      52.66%      55.07%
+    inf  0.10   0.159%    0.322%    0.813%      50.57%      51.08%
+
+D. Complementarity with shared optimism, d2 m_A/(d eta d e) at eta = 0.6, e = 0
+  fixed-r value = s_W (1-theta) phi 2 Delta_P/(2 a0 + Delta_P)^2 at the same equilibrium a0
+    psi  1-1/psi   phi  endogenous r  fixed r, same a0   ratio  step 1 (r = 2%)
+    0.5   -1.000  1.00        -2.465             2.778  -0.888            2.778
+    0.5   -1.000  0.50        -2.565             2.138  -1.199            1.000
+    0.5   -1.000  0.10        -1.031             0.686  -1.504            0.142
+      1    0.000  1.00         0.000             2.637   0.000            2.778
+      1    0.000  0.50         0.000             1.474   0.000            1.000
+      1    0.000  0.10         0.000             0.312   0.000            0.142
+    1.5    0.333  1.00         0.734             2.591   0.283            2.778
+    1.5    0.333  0.50         0.391             1.319   0.297            1.000
+    1.5    0.333  0.10         0.076             0.253   0.299            0.142
+      3    0.667  1.00         1.419             2.546   0.558            2.778
+      3    0.667  0.50         0.655             1.187   0.552            1.000
+      3    0.667  0.10         0.114             0.210   0.542            0.142
+    inf    1.000  1.00         2.054             2.500   0.822            2.778
+    inf    1.000  0.50         0.827             1.073   0.771            1.000
+    inf    1.000  0.10         0.131             0.177   0.742            0.142
+
+Reading
+  - The safe rate falls with limited participation for every EIS (Basak-Cuoco): the premium rises
+    and r absorbs (1 + 1/psi)/2 of the rise. This is Maresca's sign; r can turn negative here because
+    the model has no zero lower bound.
+  - Whether valuations rise or fall depends on the EIS. The required return moves by (1 - 1/psi)/2 of
+    the premium rise: multiples fall if psi > 1 (step 1's direction, damped), stay put at psi = 1 and
+    rise if psi < 1 (Maresca's EIS of 0.5).
+  - Fragility to shared optimism exists only for psi > 1 (rem:eis). There, limited participation
+    raises e_max by half of the step-1 amount, for every psi, plus the unhedged-risk term N: the
+    falling-r channel halves step 1's result but does not overturn it.
+  - The AI tilt still needs participants (zero at phi = 0) and rises with phi for every psi.
+  - Complementarity with shared optimism has the sign of net optimism (1 - 1/psi): it vanishes
+    exactly at psi = 1 and reverses at psi < 1. Its size is about (1 - 1/psi) times the fixed-r value
+    at the same a0, damped a further 10-26% for psi > 1 by the tilt's feedback on r. This holds at
+    full participation too, so eq:ai_comp is a fixed-r (or psi > 1) result, like simultaneous
+    divergence in rem:eis.
+  - psi -> inf is not a pegged rate here: it pins the aggregate certainty-equivalent return, so r
+    still moves with participation and the tilt (e_max 4.84% at phi = 0.5 vs 5.50% with r pegged).
+  - The AI transition itself (eta up at fixed phi) moves r little: it lowers r only if psi < 1 and
+    phi < 1 (-33 bp at phi = 0.5, eta 0 -> 0.6) and raises it slightly otherwise. The large fall in
+    r here is a level effect of participation, not of the transition.
+  - N (non-participants' unhedged displacement risk) raises r if psi > 1 and lowers it if psi < 1,
+    because the exposure is per dollar of wealth and acts like return risk. Additive labor-income
+    risk would give precautionary saving (lower r) for any psi; that is not modelled here.
+  - Not included: Maresca's human-wealth level channel (the labor share falls, human wealth
+    evaporates). It concerns the labor share rather than participation and needs a block for
+    human wealth (e.g. perpetual youth).

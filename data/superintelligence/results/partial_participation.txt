@@ -1,0 +1,67 @@
+Partial participation in thm:ai_transition at a fixed cash rate (step 1)
+====================================================================================
+Baseline as in sec6_market.tex: r = 2%, g = 2.5%, tau = 0.5, v = 0.0325, rho = 5/13, s_W = 0.5,
+theta = 0. phi = share of workers' wealth that can hold stocks; owners always participate.
+
+Checks
+  phi = 1 reproduces every number in sec6_market.tex (multiples, weights, required returns,
+  alpha -53.8 / -94.3 bp, holdings, GOP 80%, e = 1 pp cases).
+  direct clearing of group dollar demands matches the substitution lemma on a 90-point grid
+  (max relative price error 8.9e-16).
+  physical CAPM alpha: closed form = definition; d2 m_A/(d eta d e): closed form = finite differences.
+  tilt and complementarity per unit eta rise strictly with phi, the premium falls (99 parameter
+  sets: r in 0-8%, g in 0-5%, s_W in 0.2-0.8, eta in 0.1-0.6, phi on a 201-point grid).
+  exclusion cost: hedging part = Delta (1 - theta)^2 eta^2.
+
+A. eta = 0.30 (full-participation h_eff = 0.15), e = 0
+  phi   s_P    h_P   prem    Pi_A    Pi_T  P_A/P_T    m_A    c_A    c_T   alpha  w_A^W  w_A^K  AI own  e_max
+ 1.00 1.000  0.150  4.50%   27.78   22.73    1.222  55.0%  6.10%  6.90%  -53.8bp    70%    40%   63.6%  4.00%
+ 0.75 0.875  0.112  5.14%   23.27   20.05    1.160  53.7%  6.80%  7.49%  -47.5bp    79%    49%   54.8%  4.64%
+ 0.50 0.750  0.075  6.00%   19.12   17.33    1.103  52.4%  7.73%  8.27%  -38.0bp    90%    60%   42.9%  5.50%
+ 0.25 0.625  0.037  7.20%   15.30   14.57    1.050  51.2%  9.04%  9.36%  -23.4bp   106%    76%   25.9%  6.70%
+ 0.10 0.550  0.015  8.18%   13.14   12.89    1.019  50.5% 10.11% 10.26%  -10.8bp   119%    89%   11.8%  7.68%
+ 0.00 0.500  0.000  9.00%   11.76   11.76    1.000  50.0% 11.00% 11.00%   -0.0bp   130%   100%    0.0%  8.50%
+
+A. eta = 0.60 (full-participation h_eff = 0.30), e = 0
+  phi   s_P    h_P   prem    Pi_A    Pi_T  P_A/P_T    m_A    c_A    c_T   alpha  w_A^W  w_A^K  AI own  e_max
+ 1.00 1.000  0.300  4.50%   31.25   20.83    1.500  60.0%  5.70%  7.30%  -94.3bp    90%    30%   75.0%  4.00%
+ 0.75 0.875  0.225  5.14%   25.29   18.75    1.349  57.4%  6.45%  7.83%  -86.7bp   100%    40%   65.2%  4.64%
+ 0.50 0.750  0.150  6.00%   20.16   16.56    1.217  54.9%  7.46%  8.54%  -71.9bp   113%    53%   51.5%  5.50%
+ 0.25 0.625  0.075  7.20%   15.69   14.24    1.102  52.4%  8.88%  9.52%  -45.6bp   132%    72%   31.4%  6.70%
+ 0.10 0.550  0.030  8.18%   13.27   12.77    1.039  51.0% 10.03% 10.33%  -21.4bp   147%    87%   14.4%  7.68%
+ 0.00 0.500  0.000  9.00%   11.76   11.76    1.000  50.0% 11.00% 11.00%   -0.0bp   160%   100%    0.0%  8.50%
+
+B. Complementarity with shared optimism (eta = 0.60): effect of e = 0 -> 1 pp
+  phi  d2m/(dh_P de)  d2m/(deta de)  m_A e=0  m_A e=1pp  ratio e=0  ratio e=1pp  Pi_A e=0  Pi_A e=1pp
+ 1.00           5.56           2.78    60.0%      62.0%      1.500        1.632     31.25       43.86
+ 0.75           4.76           1.79    57.4%      58.7%      1.349        1.420     25.29       33.21
+ 0.50           4.00           1.00    54.9%      55.6%      1.217        1.251     20.16       25.01
+ 0.25           3.26           0.41    52.4%      52.7%      1.102        1.114     15.69       18.54
+ 0.10           2.84           0.14    51.0%      51.1%      1.039        1.043     13.27       15.29
+
+C. Cost of exclusion for a non-participating worker (e = 0), per year, in bp of wealth
+  phi  eta=0.30 total  hedging part  eta=0.60 total  hedging part
+ 1.00           241.0          36.0           289.0         144.0
+ 0.50           421.7          36.0           486.6         144.0
+ 0.10           775.5          36.0           870.6         144.0
+ 0.00           936.0          36.0          1044.0         144.0
+
+Columns: prem = symmetric equity premium v(1+rho)/(2 s_P tau); alpha = physical CAPM alpha of AI;
+w_A^W, w_A^K = AI weight of a participating worker and of an owner (per dollar of own wealth;
+participants are levered 1/s_P); AI own = workers' share of AI market capitalisation;
+e_max = shared error at which valuations diverge. Exclusion cost = certainty-equivalent gain a
+non-participant would get from trading at current prices (hedging part = Delta (1-theta)^2 eta^2).
+
+Reading
+  - At a fixed cash rate, partial participation is the full-participation model with tau -> s_P tau
+    and h_eff -> phi s_W (1 - theta) eta. Every closed form of thm:ai_transition (i)-(ii) carries over.
+  - The displacement tilt needs participants: AI's weight, multiple premium, negative alpha and
+    workers' ownership of AI capital all shrink with phi and vanish at phi = 0 (Maresca's corner).
+  - Complementarity with shared optimism per unit of displacement exposure also shrinks with phi.
+    Per unit of the hedge that participants actually carry it falls too, roughly in proportion to
+    s_P: a smaller risk-bearing base raises required returns and shortens duration.
+  - Basak-Cuoco at fixed r: the premium rises to v(1+rho)/(2 s_P tau), multiples fall and valuation
+    divergence needs a larger shared error (e_max rises). With an endogenous safe rate (step 2),
+    non-participants' bond demand would lower r instead, working against this.
+  - Excluded workers carry their displacement risk unhedged: Delta (1-theta)^2 eta^2 per year
+    (36 bp at eta = 0.3, 144 bp at eta = 0.6 with theta = 0), plus forgone equity exposure.
