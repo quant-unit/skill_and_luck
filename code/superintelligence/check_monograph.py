@@ -53,7 +53,7 @@ def random_spd(rng: np.random.Generator, n: int, scale: float = 0.08) -> np.ndar
 
 
 # ==============================================================================
-# 1. Section 2: Unified clearing with Sigma_hat and hedge-proxy error eta_i
+# 1. Section 2: Conditional clearing with Sigma_hat and hedge-proxy error eta_i
 # ==============================================================================
 def check_unified_clearing(rng: np.random.Generator) -> None:
     max_err_mu = 0.0
@@ -134,7 +134,7 @@ def check_unified_clearing(rng: np.random.Generator) -> None:
 
     assert max_err_mu < 1e-12, max_err_mu
     assert max_err_loss < 1e-12, max_err_loss
-    log(f"Thm 2.1  Unified clearing (Sigma_hat + eta_i): 500 random markets passed "
+    log(f"Thm 2.3  Conditional clearing (Sigma_hat + eta_i): 500 random markets passed "
         f"(max clearing err {max_err_mu:.2e}, max loss err {max_err_loss:.2e}).")
 
 
@@ -171,7 +171,7 @@ def check_learning_and_cov_detection(rng: np.random.Generator) -> None:
     err = theta_hat - thetas
     e_bar = err @ X.T
     mc_floor = float(np.mean(np.einsum("mi,ij,mj->m", e_bar, Sig_inv, e_bar)))
-    log(f"Prop 3.3 Characteristic learning floor (n={n}, p={p}, T={T}): "
+    log(f"Prop 3.4 Characteristic learning floor (n={n}, p={p}, T={T}): "
         f"exact={exact_floor:.6f}, eig={eig_floor:.6f}, MC={mc_floor:.6f}; "
         f"diffuse p/T={p/T:.4f}, n/T={n/T:.4f}.")
     # Structural break with T_pre = inf, Sigma_Delta = 0.02^2 I, X orthonormal in Sig^-1 (G_X = I/0.15^2)
@@ -179,7 +179,7 @@ def check_learning_and_cov_detection(rng: np.random.Generator) -> None:
         lam_break = (0.02 ** 2) / (0.15 ** 2)
         fl = p * lam_break / (1.0 + T_post * lam_break)
         log(f"         Post-break (p={p}, sd_break=2pp, vol=15%, T_post={T_post:2d} yr): "
-            f"E||e_bar||^2={fl:.5f} (kappa_rms={math.sqrt(fl):.3f}, diffuse p/T={p/T_post:.3f}).")
+            f"E||e_bar||^2={fl:.5f} (kappa_rms={math.sqrt(fl):.3f}, diffuse rms={math.sqrt(p/T_post):.3f}, p/T={p/T_post:.3f}).")
 
     # (b) Scalar variance vs. unknown-direction n x n matrix covariance test (Nagao 1973)
     # Scalar log-variance test: Z_N = (log S_N^2 - log v_hat) / sqrt(2/N), v_hat = alpha * v_true
@@ -255,7 +255,8 @@ def check_learning_and_cov_detection(rng: np.random.Generator) -> None:
             N_corr = math.ceil(2.0 * math.sqrt(n_mat * (n_mat + 1)) / (r_corr ** 2) - 1.0)
             log(f"         Nagao off-diag corr error (r={r_corr:.1f}, n={n_mat:3d}): exact N = {N_corr} obs.")
     # Compare scalar vs known-pair vs Nagao: for a pair of correlated unit-var normals, cov test N = 4*(1+r^2)/r^2
-    log(f"         Known-pair corr test (r=0.4): N ~ {4*(1+0.16)/0.16:.0f} obs (at r=0.2: {4*(1+0.04)/0.04:.0f} obs).")
+    log(f"         Known-pair corr test (r=0.4): null-SD N ~ {4/0.16:.0f} obs "
+        f"(alt-SD {4*(1+0.16)/0.16:.0f}); at r=0.2: {4/0.04:.0f} obs (alt-SD {4*(1+0.04)/0.04:.0f}).")
 
 
 # ==============================================================================
@@ -410,7 +411,7 @@ def check_endogenous_gordon() -> None:
     fd4 = (np.log(solve4(1e-7)) - np.log(solve4(-1e-7))) / 2e-7
     assert np.max(np.abs(J4 - fd4)) < 1e-6
 
-    log(f"Thm 3.5  Endogenous-weight Gordon (v={v:.4f}, rho={rho:.4f}, tau={tau_bar}, r={r:.2%}, Delta={Delta:.4f}):")
+    log(f"Thm 3.7  Endogenous-weight Gordon (v={v:.4f}, rho={rho:.4f}, tau={tau_bar}, r={r:.2%}, Delta={Delta:.4f}):")
     log(f"         Base e=0: c1={c1_0:.4%}, c2={c2_0:.4%}, g1={g1:.4%}, g2={g2:.4%}, Pi1=25, Pi2=50, m2=66.67%.")
     log(f"         Blow-up threshold: fixed-c e_max={e_max_fixed:.4%}, endo e_max={e_max_endo:.4%} (m2_crit={m2_crit*100:.2f}%).")
     log(f"         d log(P2/P1)/de at e=0: fixed-c=25.00, endo={exact_deriv:.4f} (FD={fd:.4f}, damping={damp_0:.4f}); "
@@ -440,7 +441,7 @@ def check_endogenous_gordon() -> None:
 
 
 # ==============================================================================
-# 5. Section 4.1 & 4.2: Phase transition in phi + Four-regime calibration
+# 5. Section 4.1 & 4.2: Adoption rotation in phi + Four-regime calibration
 # ==============================================================================
 def check_portfolio_regimes() -> None:
     # Phase transition in phi:
@@ -458,7 +459,7 @@ def check_portfolio_regimes() -> None:
         hedge_share = (b_vol ** 2) / (b_vol ** 2 + alpha_vol ** 2) * 100.0
         rows_pt.append((phi, S_star, alpha_vol * 100.0, hedge_share))
     write_dat("fig_phase_sharpe.dat", ["phi", "S_star", "alpha_vol_pct", "hedge_share_pct"], rows_pt)
-    log(f"Prop 4.1 Phase transition (S_M={S_M}, kappa_H={kappa_H}, ||b||=6%, tau=0.5):")
+    log(f"Prop 4.1 Adoption rotation (S_M={S_M}, kappa_H={kappa_H}, ||b||=6%, tau=0.5):")
     for idx in [0, 50, 90, 95, 99, 100]:
         phi, ss, av, hs = rows_pt[idx]
         log(f"         phi={phi:4.2f}: S*={ss:.3f}, alpha_vol={av:6.2f}%, hedge_share={hs:6.2f}%.")
@@ -570,7 +571,7 @@ def check_kim_omberg() -> None:
     k_X = 0.20    # half-life ~ 3.47 years
     sig_X = 0.10
     rho_X = -0.80  # when aggregate risk aversion X rises, market falls (discount-rate news!)
-    log(f"Prop 4.4 Kim-Omberg intertemporal hedge (X_bar={X_bar}, k_X={k_X}, sig_X={sig_X}, rho_X={rho_X}, sig_M={sig_M}):")
+    log(f"Prop 4.5 Kim-Omberg intertemporal hedge (partial eq., X_bar={X_bar}, k_X={k_X}, sig_X={sig_X}, rho_X={rho_X}, sig_M={sig_M}):")
     for gamma in [1.0, 2.0, 4.0]:
         tau_i = 1.0 / gamma
         myopic = X_bar / (gamma * sig_M)
@@ -593,7 +594,7 @@ def check_model_diversity() -> None:
     psi_sig = float(np.trace(Sig_inv)) * (0.01 ** 2)
     c_sig = float(np.trace(Sig_inv)) * (0.005 ** 2)
     tau_bar = 0.5
-    log(f"Prop 4.5 Model diversity (psi_Sigma={psi_sig:.6f}, c_Sigma={c_sig:.6f}, tau_bar={tau_bar}):")
+    log(f"Prop 4.6 Model diversity (psi_Sigma={psi_sig:.6f}, c_Sigma={c_sig:.6f}, tau_bar={tau_bar}):")
     for K in [1, 2, 5, 10]:
         pool_bp = 0.5 * tau_bar * (1.0 - 1.0 / K) * psi_sig * 1e4
         red = (psi_sig * (1.0 - 1.0 / K)) / (c_sig + psi_sig) * 100.0
@@ -626,7 +627,7 @@ def check_risk_loop() -> None:
     Exact nonlinear within-period pricing with share phi of adaptive risk managers:
       v_hat_{t+1} = (1 - rho_v) v_bar + rho_v v* + lambda * (u_t^2 - v*)  [around steady state v_bar = v*]
       Wait: enforce positivity v_hat_{t+1} = max(v_min, v* + lambda (u_t^2 - v*))
-      Using exact Prop 5.2 clearing multiplier:
+      Using exact Prop 5.3 clearing multiplier:
         Delta c(u^2; v*, phi) = (v*/tau_bar) * [ phi * x / (1 + (1 - phi) * x) ],  x = lambda * (u^2 - v*) / v*
       Note x > -1 iff lambda < 1 (since u^2 >= 0 => x >= -lambda > -1 automatically!).
       Return surprise equation:
@@ -960,7 +961,7 @@ def check_echo_and_kyle(rng: np.random.Generator) -> None:
         prof = N * beta * sig_s2 - lam * (N * (beta ** 2) * var_y * (1.0 + (N - 1) * rho_y))
         assert abs(prof - lam * sig_u2) < 1e-12
 
-    log("Prop 5.4 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.")
+    log("Prop 5.6 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.")
     # Illustrative 2x2 table: sig_s = 1, sig_u = 1
     # Diverse: sig_c = 0.0, sig_e = 1.0 (SNR=1 each); Monoculture: sig_c = 0.5, sig_e = 0.1 (much smarter individually!)
     # Concentrated: N = 2; Competitive: N = 100
@@ -980,7 +981,7 @@ def check_echo_and_kyle(rng: np.random.Generator) -> None:
 
 
 # ==============================================================================
-# 10. Section 6.1 & 6.2: Unified AI-Transition Theorem & q-theory DWL
+# 10. Section 6.1 & 6.2: AI-Transition Proposition & q-theory DWL
 # ==============================================================================
 def check_ai_transition() -> None:
     # Two-stock economy: AI capital (A) and traditional (T)
@@ -992,7 +993,7 @@ def check_ai_transition() -> None:
     r = 0.02
     g = 0.025
     # Wait: in solve_endo_2stock, stock 2 is the high-growth/AI stock (index 2) so h2 = h_eff, h1 = -h_eff!
-    log(f"Thm 6.1  Unified AI-transition (r={r:.2%}, g={g:.2%}, tau={tau_bar}, base Pi=25, c=6.50%, v={v:.4f}):")
+    log(f"Prop 6.1 AI-transition (r={r:.2%}, g={g:.2%}, tau={tau_bar}, base Pi=25, c=6.50%, v={v:.4f}):")
     rows_ai = []
     for k in range(0, 41):
         he = k * 0.01  # 0 to 0.40
@@ -1096,7 +1097,7 @@ def check_ai_transition() -> None:
     beta_f = (Sig_ai @ m_f) / float(m_f @ Sig_ai @ m_f)
     alpha_f = float(mu_f[1] - beta_f[1] * (m_f @ mu_f))
     assert abs(alpha_f * 1e4 - 18.77) < 0.05
-    log(f"Thm 6.1  CAPM alpha reversal (r=6%, g=2%, e=8%, h_eff=0.15): alpha_A={alpha_f*1e4:+.2f} bp.")
+    log(f"Prop 6.1 CAPM alpha reversal (r=6%, g=2%, e=8%, h_eff=0.15): alpha_A={alpha_f*1e4:+.2f} bp.")
     # Check n-stock equicorrelated Theorem 3.7(iv) (n=5, p=2, q=2, r=1) and exact s* limit:
     Del_n = 0.04 * 0.75 / 0.5  # 0.06
     D_n = np.array([1.0, 2.5, 0.8, 1.7, 3.0])
@@ -1121,7 +1122,7 @@ def check_ai_transition() -> None:
             hi_s = ms
     s_star = 0.5 * (lo_s + hi_s)
     assert abs(delta_n * math.sqrt(Tv) - s_star) < 1e-4
-    log(f"Thm 3.7  n=5 equicorrelated knife-edge (p=2,q=2): delta*sqrt(T)={delta_n*math.sqrt(Tv):.6f}, exact s*={s_star:.6f}.")
+    log(f"Thm 3.7  n=5 equicorrelated knife-edge (p=2,q=2): delta*sqrt(P_tot)={delta_n*math.sqrt(Tv):.6f}, exact s*={s_star:.6f}.")
 
 
 def main() -> None:

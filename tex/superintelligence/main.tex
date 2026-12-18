@@ -119,43 +119,31 @@
 \maketitle
 
 \vspace{-0.5em}
-\begin{abstract}\fontsize{9.9}{11.7}\selectfont\noindent
+\begin{abstract}\fontsize{10.2}{12.2}\selectfont\noindent
 In games of fixed rules and static physics, abundant intelligence solves the
 problem. In capital markets, intelligence is self-canceling when prices absorb
 what everyone knows, reflexive when shared models react to returns their own
-trades moved, and incomplete because optimization cannot supply an objective or
-erase irreducible uncertainty. This monograph asks what survives of the
-portfolio problem when superintelligent systems become widely available, and
-how they jointly reshape asset pricing, individual portfolio choice, market
-stability, and long-run ownership of capital.
+trades moved, and incomplete because optimization cannot supply preferences or
+erase future shocks. This monograph asks what survives of the portfolio problem
+when superintelligent systems become widely available.
 
-We distinguish four layers---principals, advisers, asset managers, and the
-shared intelligence system itself---separating manager-layer ownership
-concentration from model-layer concentration, and formalize three objects
-commonly conflated as ``the superintelligent portfolio'': the individual
-best-response portfolio \(w_i^*(\phi)\), the growth-optimal portfolio \(\gop\),
-and the endogenously weighted market portfolio \(m^*(\phi)\). Across this
-architecture act four forces: epistemic compression (alignment and foresight),
-human agency and governance, algorithmic monoculture, and reflexivity. Across a family of interconnected equilibrium models sharing a common clearing
-benchmark, we show that: (i)~under a shared model, discount-rate news reduces
-to low-rank human preference and hedging news, capping the maximal Sharpe ratio
-near the market's unless orthogonal hedging is extreme; (ii)~shared mean,
-covariance, and hedge-proxy errors hide behind a four-regime identification
-wall of identical holdings, while endogenous capitalization weights both dampen
-relative-price distortion from uniform growth optimism and drive simultaneous
-valuation divergence across growth and value stocks (a three-tier limit in
-\(n\) equicorrelated stocks); (iii)~as adoption \(\phi\) sweeps from \(0\) to
-\(1\), \(w_i^*(\phi)\) rotates smoothly from alpha extraction to hedging, model
-pooling, and market completion, yet individually rational adoption of a
-superior shared model can worsen consensus pricing; (iv)~price-learning echoes
-and closed-loop risk models yield globally strictly negative skewness across
-the monotone regime, sharp excess kurtosis, and an adoption-dependent fold with
-two self-confirming volatility equilibria near the turning point; and (v)~in an
-AI labor transition, displacement hedging, endogenous duration (strictly
-complementary with uniform optimism), Hirshleifer insurance destruction,
-real-investment waste, and unequal payouts compound to shift long-run pricing
-power toward low-payout compounding mandates even when human-serving funds
-forecast more accurately.
+We separate four layers---principals, advisers, asset managers, and the shared
+intelligence layer---alongside three distinct objects: the individual best
+response \(w_i^*(\phi)\), the growth-optimal portfolio \(\gop\), and the
+endogenous market portfolio \(m^*(\phi)\). Across a family of interconnected
+equilibrium models built on a common clearing benchmark, four core findings
+emerge: (i)~under uniform growth optimism, endogenous capitalization weights
+leave return spreads forecast exactly, dampen relative-price distortion,
+and---whenever the risk-free rate adjusts less than one-for-one with optimism---drive
+simultaneous valuation divergence across growth and value stocks; (ii)~shared
+mean and covariance errors hide behind a four-regime identification wall of
+identical holdings; (iii)~separating model-layer from manager-layer
+concentration shows why competitive monoculture can worsen consensus pricing
+and leave price-learning echoes uninternalized; and (iv)~closed-loop risk
+models that square realized returns yield globally strictly negative skewness
+across the monotone clearing regime, sharp excess kurtosis, and an
+adoption-dependent fold. A concluding application links these forces to an AI
+labor transition and long-run ownership of capital.
 \end{abstract}
 
 {\small
@@ -173,7 +161,9 @@ and \emph{Skill and Luck in Financial Portfolios} (December 2026). Every new
 and recalibrated identity, numerical entry, and plotted curve is reproduced by
 \texttt{code/superintelligence/check\_monograph.py} alongside the baseline
 scripts documented in \texttt{code/superintelligence/LOG.md}; printed outputs
-and plot tables reside in \texttt{data/superintelligence/results/}.}
+and plot tables reside in \texttt{data/superintelligence/results/} (the legacy
+baseline logs \texttt{appendix\_a.txt}--\texttt{appendix\_c.txt} retain their
+pre-reorganization appendix numbering).}
 \clearpage
 
 % Contents on one clean page.

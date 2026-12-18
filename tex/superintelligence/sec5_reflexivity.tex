@@ -65,8 +65,8 @@ a one-period observation or rebalancing lag (discussed below), manager
 \((k,n)\) extracts an innovation signal \(x_{k,n,t}\) from period-\(t\)
 returns, revises its growth forecast by \(k_{\rm rev} x_{k,n,t}\), and trades
 on it at \(t+1\). Writing \(\psi=\Pi k_{\rm rev}\in[0,1]\) for the share of a
-return surprise that forecast cash flows in the small-\(\phi\) calibration data
-and \(G=\phi\psi\) for the aggregate \emph{loop gain}, summing across managers
+return surprise attributable to cash-flow news in the small-\(\phi\) calibration
+data and \(G=\phi\psi\) for the aggregate \emph{loop gain}, summing across managers
 gives the log-return surprise
 \begin{equation}\label{eq:echo}
   s_{t+1} = \varepsilon_{t+1} + \frac{G}{N}\sum_{k,n} x_{k,n,t}.
@@ -197,7 +197,7 @@ non-stationarity.
 
 Now replace drift forecasts with a shared estimate of \emph{risk}. First
 establish the static price impact of a partial-adoption covariance revision,
-holding expected \emph{dividend growth} (not the clearing return!), hedges, and
+holding expected \emph{dividend growth} (not the clearing return), hedges, and
 risk tolerances fixed.
 
 \begin{proposition}[Price of a shared risk revision]\label{prop:risk_rev}
@@ -229,8 +229,10 @@ completes the proof.
 
 Notice a striking cancellation: at a given observed equity premium (say
 \(3\%\) with \(\Pi=25\)), a persistent \(10\%\) jump in perceived variance at
-\(\phi=1\) drops the market by \(7.50\%\) to first order (\(7.23\%\) exact
-Gordon), and by \(3.75\%\) (\(3.51\%\) exact) at \(\phi=0.5\)---completely
+\(\phi=1\) produces a first-order log price drop of \(7.50\%\) (\(7.23\%\) log
+drop, or \(-6.98\%\) simple return, under exact Gordon), and \(3.75\%\) to first
+order (\(3.51\%\) log drop, or \(-3.45\%\) simple return, exact) at
+\(\phi=0.5\)---completely
 \emph{independent} of the inelastic hedge share \(\beta_H\), because
 \(1-\beta_H\) multiplies \(\calM\) by \(1/(1-\beta_H)\) while shrinking the
 elastic holdings sold by \(1-\beta_H\). Only risk-model diversity (\(\phi<1\))
@@ -364,8 +366,8 @@ no real clearing equilibrium exists past \(\varepsilon_{\rm fold}=-31.83\%\)
 
 Along the lower (Picard-stable) self-confirming branch
 (\Cref{fig:reflexivity}b), endogenous volatility \(\sqrt{v^*}\) rises above
-\(15\%\), turning purely Gaussian news violently asymmetric and strongly
-leptokurtic (exhibiting large excess kurtosis; because \(\Delta c\) is bounded
+\(15\%\), turning purely Gaussian news markedly asymmetric and increasingly
+leptokurtic at high adoption (exhibiting large excess kurtosis; because \(\Delta c\) is bounded
 for \(\phi<1\), \(|u_t-\varepsilon_t|\) is bounded, so \(u_t\) retains Gaussian
 asymptotic tail decay up to a bounded shift rather than heavy tails in the
 asymptotic sense):
@@ -428,12 +430,12 @@ strictly increasing clearing map (\(\min_u g'\ge 0\)).}
 \bottomrule
 \end{tabular*}
 \end{table}
-Notice how treacherous the approach to the moment fold \(\phi_{\rm turn}\approx 0.896\) is: from \(\phi=0\)
+Notice how deceptive the approach to the moment fold \(\phi_{\rm turn}\approx 0.896\) is: from \(\phi=0\)
 to \(\phi=0.80\), realized volatility barely moves (from \(15.00\%\) to
 \(15.85\%\), a \(5.7\%\) increase), lulling observers into seeing a calm
 market, while skewness has already reached \(-0.74\) and the system sits under
 ten percentage points from the loss of any strictly monotone self-confirming
-equilibrium! Two classic and modern strands of
+equilibrium. Two classic and modern strands of
 literature frame \Cref{thm:risk_loop}. First, in the volatility-feedback
 literature, \citet[eqs.~(11)--(12) and~(15)--(17), pp.~290--294]{CampbellHentschel1992}
 already derive first-order negative skewness (leading term \(-6\lambda\sigma\)
@@ -739,7 +741,7 @@ only at the manager layer (pushing the long-run shock multiplier from
 \(2.64\times\) to \(9.26\times\), whereas a single model-aware provider keeps it
 at \(1.90\times\)) while leaving \(R^2\)
 strictly below the \(97.1\%\) achieved by \(100\) far weaker, \emph{diverse}
-managers! Antitrust focused solely on manager-layer concentration \(N\) misses
+managers. Antitrust focused solely on manager-layer concentration \(N\) misses
 the system layer completely. (In parallel competitive and strategic
 settings, \citealp[Lemma~2]{Park2026} shows that raising the common-error share
 at fixed individual error variance lowers price informativeness in a

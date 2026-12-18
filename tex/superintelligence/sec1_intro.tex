@@ -191,19 +191,20 @@ timing.}
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Four headline contributions}}\\
 \midrule
-\Cref{thm:endo_gordon} (\S\ref{sec:endo_gordon}) & Core / static fixed pt. & Uniform optimism preserves spreads, damps relative prices, yet triggers simultaneous valuation divergence; 3-tier \(n\)-stock limit. \\
+\Cref{thm:endo_gordon} (\S\ref{sec:endo_gordon}) & Core / static fixed pt. & Uniform optimism preserves spreads, damps relative prices, and widens required-return spreads; conditional simultaneous divergence with 3-tier \(n\)-stock limit (plus EIS check). \\
 \Cref{thm:welfare} (\S\ref{sec:idwall}) & Core / static clearing & Exact welfare/dispersion split and four-regime identification wall across mean and covariance errors (\Cref{fig:regimes}). \\
 \Cref{thm:risk_loop} (\S\ref{sec:risk_loop}) & Core / 1-period SC & Closed-loop risk models: exact monotonicity test, global strict negative skewness, and two-branch moment fold (\Cref{tab:risk_branches}). \\
-\Cref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Core / linked modules & AI-displacement hedging interacts strictly complementarily with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)). \\
+\Cref{cor:finite_N}, Props.~\ref{prop:echo}, \ref{prop:kyle_mono} & Core / layer separation & Model-layer vs.\ manager-layer concentration: finite-\(N\) paradox (\(\sigma_H^2/N<\sigma_{\rm AI}^2<\sigma_H^2\)), uninternalized echoes, and Kyle \(2\times 2\) synthesis \citep{LambertOstrovskyPanov2018}. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Backbone, benchmarks, specializations, and extensions}}\\
+\multicolumn{3}{@{}l}{\textbf{Backbone, featured application, benchmarks, and extensions}}\\
 \midrule
 \Cref{thm:clearing}, \Cref{prop:app_loss} & Backbone / static & Common conditional clearing with drift, covariance, and hedge-proxy errors; active-weight separation. \\
+\Cref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Application / linked modules & AI-transition synthesis: displacement hedging strictly complementary with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)). \\
 Props.~\ref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\). \\
-\Cref{prop:phase}, \Cref{cor:finite_N} (\S\ref{sec:phase}) & Benchmark / ext. & Smooth late-stage adoption rotation and competitive monoculture paradox (finite-\(N\) threshold \(H/N<A<H\)). \\
-Props.~\ref{prop:hidden_tau}--\ref{prop:diversity}, \Cref{thm:hirshleifer} & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity under-provision, Hirshleifer collision. \\
-Props.~\ref{prop:echo}, \ref{prop:risk_rev}, \ref{prop:multipliers}, \ref{prop:kyle_mono} & Ext.\ \& spec.\ / dynamic--Kyle & Two-tier lagged echo, partial risk revision, demand multipliers, symmetric Kyle specialization \citep{LambertOstrovskyPanov2018}. \\
-Props.~\ref{prop:q_dwl}--\ref{prop:payout} (\S\ref{sec:market}) & Ext.\ / static--diffusion & \(q\)-theory investment DWL, wealth-selection clock, and payout-driven ownership reversal. \\
+\Cref{prop:phase} (\S\ref{sec:phase}) & Benchmark / static & Smooth late-stage adoption rotation and competitive monoculture paradox. \\
+Props.~\ref{prop:hidden_tau}--\ref{thm:hirshleifer} (\S\ref{sec:hidden_tau}--\S\ref{sec:completion}) & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity under-provision, Hirshleifer collision. \\
+Props.~\ref{prop:risk_rev}, \ref{prop:multipliers} (\S\ref{sec:risk_loop}--\S\ref{sec:elastic}) & Extensions / static & Partial-adoption risk revision and micro--macro demand multipliers. \\
+Props.~\ref{prop:q_dwl}--\ref{prop:payout} (\S\ref{sec:incidence}--\S\ref{sec:selection}) & Ext.\ / static--diffusion & \(q\)-theory investment DWL, wealth-selection clock, and payout-driven ownership reversal. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -241,11 +242,13 @@ fast scalar market-variance tests (\Cref{prop:apt_clock},
 bonds and front-loads volatility by \(\rho^H\) (\Cref{prop:foresight}). Closing
 the fixed-weight simplification by making \(m_k(P)\propto S_k P_k\) endogenous
 (\Cref{thm:endo_gordon}) shows that endogenous-beta adjustment dampens
-relative-price distortion from uniform growth optimism yet drags value stocks
-into simultaneous divergence alongside growth stocks at a finite threshold
-\(e_{\max}\), extending cleanly to \(n\) equicorrelated stocks with a three-tier
-limit (jointly diverging, \(\sqrt{T}\)-diverging knife-edge, and finite-price
-stocks).
+relative-price distortion and widens the exact-forecast required-return spread
+under uniform growth optimism, while driving simultaneous divergence across
+growth and value stocks at a finite threshold \(e_{\max}\) whenever the
+risk-free rate adjusts less than one-for-one with optimism (extending cleanly to \(n\)
+equicorrelated stocks with a three-tier limit: jointly diverging,
+\(\sqrt{P_{\rm tot}}\)-diverging knife-edge, and finite-price stocks, alongside
+an endogenous-rate check).
 
 \paragraph{\Cref{sec:portfolio}: The superintelligent portfolio.}
 Across adoption \(\phi\in[0,1]\), \(w_i^*(\phi)\) undergoes a sharp late-stage

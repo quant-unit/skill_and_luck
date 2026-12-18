@@ -1,9 +1,9 @@
-Thm 2.1  Unified clearing (Sigma_hat + eta_i): 500 random markets passed (max clearing err 2.22e-14, max loss err 1.07e-14).
-Prop 3.3 Characteristic learning floor (n=20, p=5, T=40): exact=0.122215, eig=0.122215, MC=0.122447; diffuse p/T=0.1250, n/T=0.5000.
-         Post-break (p=5, sd_break=2pp, vol=15%, T_post= 5 yr): E||e_bar||^2=0.08163 (kappa_rms=0.286, diffuse p/T=1.000).
-         Post-break (p=5, sd_break=2pp, vol=15%, T_post=10 yr): E||e_bar||^2=0.07547 (kappa_rms=0.275, diffuse p/T=0.500).
-         Post-break (p=5, sd_break=2pp, vol=15%, T_post=20 yr): E||e_bar||^2=0.06557 (kappa_rms=0.256, diffuse p/T=0.250).
-         Post-break (p=5, sd_break=2pp, vol=15%, T_post=50 yr): E||e_bar||^2=0.04706 (kappa_rms=0.217, diffuse p/T=0.100).
+Thm 2.3  Conditional clearing (Sigma_hat + eta_i): 500 random markets passed (max clearing err 2.22e-14, max loss err 1.07e-14).
+Prop 3.4 Characteristic learning floor (n=20, p=5, T=40): exact=0.122215, eig=0.122215, MC=0.122447; diffuse p/T=0.1250, n/T=0.5000.
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post= 5 yr): E||e_bar||^2=0.08163 (kappa_rms=0.286, diffuse rms=1.000, p/T=1.000).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=10 yr): E||e_bar||^2=0.07547 (kappa_rms=0.275, diffuse rms=0.707, p/T=0.500).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=20 yr): E||e_bar||^2=0.06557 (kappa_rms=0.256, diffuse rms=0.500, p/T=0.250).
+         Post-break (p=5, sd_break=2pp, vol=15%, T_post=50 yr): E||e_bar||^2=0.04706 (kappa_rms=0.217, diffuse rms=0.316, p/T=0.100).
 Sec 3.3  Scalar variance test E[z]=2: alpha=7/9 (vol 13.23% vs 15%) -> asymp=126.7, sim=135 obs; alpha=5/9 (vol 11.18% vs 15%) -> asymp=23.2, sim=27 obs.
          Nagao check (n=10, N=5000): mean=54.98 (df=55.0), var=110.99 (2*df=110.0).
          Nagao unknown-dir rank-1 (alpha=7/9, n= 10): exact N = 435 obs (leading-only 514).
@@ -22,9 +22,9 @@ Sec 3.3  Scalar variance test E[z]=2: alpha=7/9 (vol 13.23% vs 15%) -> asymp=126
          Nagao off-diag corr error (r=0.5, n= 10): exact N = 83 obs.
          Nagao off-diag corr error (r=0.5, n=100): exact N = 803 obs.
          Nagao off-diag corr error (r=0.5, n=500): exact N = 4003 obs.
-         Known-pair corr test (r=0.4): N ~ 29 obs (at r=0.2: 104 obs).
+         Known-pair corr test (r=0.4): null-SD N ~ 25 obs (alt-SD 29); at r=0.2: 100 obs (alt-SD 104).
 Sec 3.4  Foresight data written: H=0 prem=3.00%, Pi=25.0; H=5 prem=2.16%, Pi=31.6; H=10 prem=1.71%, Pi=36.7; H=inf Pi=97.2.
-Thm 3.5  Endogenous-weight Gordon (v=0.0325, rho=0.3846, tau=0.5, r=2.00%, Delta=0.0400):
+Thm 3.7  Endogenous-weight Gordon (v=0.0325, rho=0.3846, tau=0.5, r=2.00%, Delta=0.0400):
          Base e=0: c1=5.8333%, c2=7.1667%, g1=1.8333%, g2=5.1667%, Pi1=25, Pi2=50, m2=66.67%.
          Blow-up threshold: fixed-c e_max=2.0000%, endo e_max=3.0000% (m2_crit=91.67%).
          d log(P2/P1)/de at e=0: fixed-c=25.00, endo=15.0000 (FD=15.0000, damping=0.6000); 4-stock Jacobian max err=9.78e-10.
@@ -35,7 +35,7 @@ Thm 3.5  Endogenous-weight Gordon (v=0.0325, rho=0.3846, tau=0.5, r=2.00%, Delta
          e=2.0 pp: fixed P2/P1=   inf, endo P2/P1= 3.500, P1=  64.29, P2= 225.00, m2=77.78%, c1= 5.39%, c2= 7.61%, spread= 2.22%.
          e=2.5 pp: fixed P2/P1=   inf, endo P2/P1= 5.000, P1= 120.00, P2= 600.00, m2=83.33%, c1= 5.17%, c2= 7.83%, spread= 2.67%.
          e=2.9 pp: fixed P2/P1=   inf, endo P2/P1= 8.692, P1= 557.52, P2=4846.15, m2=89.68%, c1= 4.91%, c2= 8.09%, spread= 3.17%.
-Prop 4.1 Phase transition (S_M=0.3, kappa_H=2.0, ||b||=6%, tau=0.5):
+Prop 4.1 Adoption rotation (S_M=0.3, kappa_H=2.0, ||b||=6%, tau=0.5):
          phi=0.00: S*=2.022, alpha_vol=100.00%, hedge_share=  0.36%.
          phi=0.50: S*=1.044, alpha_vol= 50.00%, hedge_share=  1.42%.
          phi=0.90: S*=0.361, alpha_vol= 10.00%, hedge_share= 26.47%.
@@ -51,7 +51,7 @@ Sec 4.2  Four-regime table (tau=0.5, ||d||=6.0%, stock vol=18.03%, corr=0.3846):
 Sec 4.3  Hidden tolerance (tau=0.25, 0.75): harm=0.375, mean=0.500.
          No hedges: prem 6.00% -> 4.50%.
          h1=m, h2=0: eff h=0.75 -> 0.50; prem 1.50% -> 2.25%.
-Prop 4.4 Kim-Omberg intertemporal hedge (X_bar=0.3, k_X=0.2, sig_X=0.1, rho_X=-0.8, sig_M=0.15):
+Prop 4.5 Kim-Omberg intertemporal hedge (partial eq., X_bar=0.3, k_X=0.2, sig_X=0.1, rho_X=-0.8, sig_M=0.15):
          gamma=1 (tau=1.00), T= 1 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
          gamma=1 (tau=1.00), T=10 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
          gamma=1 (tau=1.00), T=30 yr: myopic= 200.0%, hedge=  -0.0%, total= 200.0% (hedge/myopic= -0.0%).
@@ -61,7 +61,7 @@ Prop 4.4 Kim-Omberg intertemporal hedge (X_bar=0.3, k_X=0.2, sig_X=0.1, rho_X=-0
          gamma=4 (tau=0.25), T= 1 yr: myopic=  50.0%, hedge=  +2.9%, total=  52.9% (hedge/myopic= +5.7%).
          gamma=4 (tau=0.25), T=10 yr: myopic=  50.0%, hedge= +17.9%, total=  67.9% (hedge/myopic=+35.8%).
          gamma=4 (tau=0.25), T=30 yr: myopic=  50.0%, hedge= +23.3%, total=  73.3% (hedge/myopic=+46.6%).
-Prop 4.5 Model diversity (psi_Sigma=0.007222, c_Sigma=0.001806, tau_bar=0.5):
+Prop 4.6 Model diversity (psi_Sigma=0.007222, c_Sigma=0.001806, tau_bar=0.5):
          K= 1: pooling gain (tau=0.5)= 0.00 bp/yr, consensus MSE reduction=  0.0%.
          K= 2: pooling gain (tau=0.5)= 9.03 bp/yr, consensus MSE reduction= 40.0%.
          K= 5: pooling gain (tau=0.5)=14.44 bp/yr, consensus MSE reduction= 64.0%.
@@ -96,13 +96,13 @@ Prop 5.1 Two-tier echo (G=0.90):
          M=4 model-aware   : vol_ratio=1.577, ac1=0.765, long_run=3.77.
          M=2 model-aware   : vol_ratio=1.420, ac1=0.673, long_run=2.64.
          M=1 fully aware   : vol_ratio=1.345, ac1=0.497, long_run=1.90.
-Prop 5.4 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.
+Prop 5.6 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.
          Concentrated diverse   (N=2,   sc=0,   se=1.0): R^2=40.00%, indiv_R^2=50.00%, lambda=0.4000.
          Competitive diverse    (N=100, sc=0,   se=1.0): R^2=97.09%, indiv_R^2=50.00%, lambda=0.1373.
          Concentrated monocult. (N=2,   sc=0.5, se=0.1): R^2=53.05%, indiv_R^2=79.37%, lambda=0.4211.
          Competitive monocult.  (N=100, sc=0.5, se=0.1): R^2=79.20%, indiv_R^2=79.37%, lambda=0.0889.
          Limit comp. monocult.  (N=inf, sc=0.5, se=0.1): R^2=80.00%, indiv_R^2=79.37%, lambda=0.0028.
-Thm 6.1  Unified AI-transition (r=2.00%, g=2.50%, tau=0.5, base Pi=25, c=6.50%, v=0.0325):
+Prop 6.1 AI-transition (r=2.00%, g=2.50%, tau=0.5, base Pi=25, c=6.50%, v=0.0325):
          h_eff=0.00: [e=0] Pi_A=25.00, Pi_T=25.00, m_A=50.00%, c_A=6.50%, c_T=6.50%, alpha_A= +0.0 bp, w_W= 50.0%, w_K= 50.0%, gop_A=100.0% | [e=1pp] Pi_A=33.33, Pi_A/Pi_T=1.000, m_A=50.00% | vol_cut(H=5): AI=17.8%, T=17.8%.
          h_eff=0.15: [e=0] Pi_A=27.78, Pi_T=22.73, m_A=55.00%, c_A=6.10%, c_T=6.90%, alpha_A=-53.8 bp, w_W= 70.0%, w_K= 40.0%, gop_A= 80.0% | [e=1pp] Pi_A=37.88, Pi_A/Pi_T=1.273, m_A=56.00% | vol_cut(H=5): AI=16.2%, T=19.4%.
          h_eff=0.30: [e=0] Pi_A=31.25, Pi_T=20.83, m_A=60.00%, c_A=5.70%, c_T=7.30%, alpha_A=-94.3 bp, w_W= 90.0%, w_K= 30.0%, gop_A= 60.0% | [e=1pp] Pi_A=43.86, Pi_A/Pi_T=1.632, m_A=62.00% | vol_cut(H=5): AI=14.6%, T=20.9%.
@@ -120,5 +120,5 @@ Sec 3.3  Nagao off-diag MC (n=10, r=0.4, N=130): E[z]=1.993 (exact=1.998).
 Sec 4.6  Wage contract (6% orthog vol, tau=0.5): gain=36.0 bp/yr each; TE=6.00% -> 8.49%.
 App A    Short-sale constraint (tau=0.5): TE=8.00% -> 7.07%, gain=46.0 bp/yr (at tau=1: 23.0 bp/yr).
 Sec 6.1  AI-transition h_eff=0.15 (e=0, tau=0.5): S_M=0.2967, S*=0.3027, diff=0.0060.
-Thm 6.1  CAPM alpha reversal (r=6%, g=2%, e=8%, h_eff=0.15): alpha_A=+18.77 bp.
-Thm 3.7  n=5 equicorrelated knife-edge (p=2,q=2): delta*sqrt(T)=0.190783, exact s*=0.190754.
+Prop 6.1 CAPM alpha reversal (r=6%, g=2%, e=8%, h_eff=0.15): alpha_A=+18.77 bp.
+Thm 3.7  n=5 equicorrelated knife-edge (p=2,q=2): delta*sqrt(P_tot)=0.190783, exact s*=0.190754.

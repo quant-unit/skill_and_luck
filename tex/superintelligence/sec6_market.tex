@@ -26,8 +26,9 @@ yield under a uniform shared growth overestimate \(e\ge 0\), assuming
 Suppose workers own wealth share \(s_W\in(0,1)\) and face two kinds of
 AI-displacement exposure per dollar of financial wealth: (a)~a traded shock in
 which future earnings fall when AI capital outperforms traditional firms,
-inducing an unsubsidized hedge target \(h_W=(-\eta,\eta)^\top\) (remembering
-income enters with the opposite sign to a liability), where a fiscal
+inducing an unsubsidized hedge target \(h_W=(-\eta,\eta)^\top\) (ordering
+asset vectors as \((T,A)^\top\), and remembering income enters with the opposite
+sign to a liability), where a fiscal
 redistribution policy replaces fraction \(\theta_{\rm tr}\ge 0\) of that
 displacement; and (b)~an orthogonal, unspanned wage shock of volatility
 \(v_\eta\) with loading \(h_{W,\eta}=\eta_\perp(1-\theta_{\rm tr})\). Capital
@@ -43,7 +44,7 @@ Define the \emph{effective aggregate displacement hedge}
 \]
 and assume \(|h_{\rm eff}|<\tfrac{1}{2}+a_0(e)/\Delta\).
 
-\begin{theorem}[The AI-transition equilibrium]\label{thm:ai_transition}
+\begin{proposition}[The AI-transition equilibrium]\label{thm:ai_transition}
 Combining \Cref{thm:clearing}, \Cref{prop:foresight}, \Cref{thm:endo_gordon},
 \Cref{thm:hirshleifer}, and \Cref{prop:payout} yields four linked effects
 (mixing endogenous-weight clearing, fixed-covariance foresight sensitivity, and
@@ -112,10 +113,12 @@ the fixed-weight payout benchmark):
     the shared bias \(e\) (\(\kappa=\dual{e\ones}\)) reinvests all wealth
     (\(c_A=0\), \(\delta=c_H\)), the biased pool absorbs almost all wealth
     (\(x_t\to 0\) a.s.) whenever \(\delta>\kappa^2/2\); if the human fund also
-    carries a traded displacement hedge \(h_W\) around \(\gop\) at unit
-    tolerance, its log-growth deficit widens by \(\tfrac{1}{2}\norm{h_W}^2\).
+    carries the after-transfer traded displacement hedge
+    \((1-\theta_{\rm tr})h_W\) around \(\gop\) at unit tolerance, its log-growth
+    deficit widens by \(\tfrac{1}{2}(1-\theta_{\rm tr})^2\norm{h_W}^2\)
+    (reducing to \(\tfrac{1}{2}\norm{h_W}^2\) when \(\theta_{\rm tr}=0\)).
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 The proof is in \Cref{app:ai_proof}. The familiar intuition says a worker
 should \emph{underweight} her employer's stock; \Cref{thm:ai_transition} embeds
@@ -234,7 +237,8 @@ and they answer different questions and must never be added together:
   \item \emph{Portfolio decision loss} (\(\tfrac{1}{2}\bar\tau\kappa^2\)):
     \(11.1\)~bp/year at \(\bar\tau=0.5\) (or \(22.2\)~bp/year at
     \(\bar\tau=1\)) in \Cref{tab:regimes}---what a client gives up by not
-    moving \(2/9\) of wealth into cash at prevailing inflated prices.
+    moving \(2/9\) of wealth into cash at prevailing inflated prices (or \(4/9\)
+    at \(\bar\tau=1\)).
   \item \emph{Forward market-premium shift} (\(-m^\top z\)): a \(100\)~bp/year
     reduction in the true expected excess return earned while the error
     persists.
@@ -447,7 +451,7 @@ median wealth odds halve every \(18.3\)~years (versus \(17.3\)~years with
 identical portfolios), and the cutoff \eqref{eq:payout_cutoff} requires
 \(T_z<50\)~years---a rival market-premium error exceeding \(4.24\)~pp at \(15\%\)
 volatility. Any common bias smaller than \(4.24\)~pp survives wealth selection
-forever against a \(4\%\)-distributing rival! Even more ironically, as
+forever against a \(4\%\)-distributing rival. Even more ironically, as
 \(x_t\to 0\), the statistical evidence against the consensus forecast grows
 without bound while the wealth of the manager who was right collapses toward
 zero.
@@ -472,7 +476,7 @@ Our entire model assumes that investors take each firm's cash-flow distribution
 as given. Private capital marks the sharp boundary where that assumption
 breaks. Two control bidders in a buyout auction can share the exact same
 superintelligent valuation of a target's \emph{existing} cash flows and still
-disagree violently on what the firm is worth, because each bidder alters the
+disagree sharply on what the firm is worth, because each bidder alters the
 dividend distribution itself after taking control---through sourcing, board
 appointments, operational restructuring, and management replacement
 \citep[Tables~15--16 and~19--20]{GompersKaplanMukharlyamov2015}. None of those

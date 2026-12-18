@@ -81,30 +81,35 @@ yielding \eqref{eq:switch_gain}. The rest is immediate from
 \begin{corollary}[Finite-manager wisdom-of-crowds threshold]\label{cor:finite_N}
 Suppose \(N\ge 1\) legacy managers retain equal relative shares \(1/N\) of the
 non-adopting capital \(1-\phi\), with uncorrelated mean-zero drift errors
-satisfying \(\E[\dual{e_j}^2]=H>0\) (independent of \(h_i-\hh_i^H\)), while the
-shared system carries an independent mean-zero drift error with
-\(\E[\dual{e_{\rm SI}}^2]=A>0\). Then before fees, every client's expected
-switching gain is
-\(\E[\Delta U_i]=\tfrac{1}{2\tau_i}\norm{h_i-\hh_i^H}^2+\tfrac{\tau_i}{2}(H-A)>0\)
-whenever \(A<H\), whereas expected squared consensus error satisfies
+satisfying \(\E[\dual{e_j}^2]=\sigma_H^2>0\) (independent of \(h_i-\hh_i^H\)),
+while the shared system carries an independent mean-zero drift error with
+\(\E[\dual{e_{\rm SI}}^2]=\sigma_{\rm AI}^2>0\). Then before fees, every
+client's expected switching gain is
+\(\E[\Delta U_i]=\tfrac{1}{2\tau_i}\norm{h_i-\hh_i^H}^2+\tfrac{\tau_i}{2}(\sigma_H^2-\sigma_{\rm AI}^2)>0\)
+whenever \(\sigma_{\rm AI}^2<\sigma_H^2\), whereas expected squared consensus
+error satisfies
 \begin{equation}\label{eq:finite_N_err}
   \E\!\left[\dual{\bar e(\phi)}^2\right]
-  = (1-\phi)^2\frac{H}{N} + \phi^2 A.
+  = (1-\phi)^2\frac{\sigma_H^2}{N} + \phi^2\sigma_{\rm AI}^2.
 \end{equation}
 Hence full adoption (\(\phi=1\)) strictly worsens expected consensus pricing
-error relative to \(\phi=0\) if and only if \(H/N < A < H\). Within that range,
-consensus error initially \emph{falls}, reaching an interior minimum
-\(HA/(H+NA)\) at \(\phi^*=H/(H+NA)\), before rising to \(A\) at \(\phi=1\).
+error relative to \(\phi=0\) if and only if
+\(\sigma_H^2/N < \sigma_{\rm AI}^2 < \sigma_H^2\). Within that range, consensus
+error initially \emph{falls}, reaching an interior minimum
+\(\sigma_H^2\sigma_{\rm AI}^2/(\sigma_H^2+N\sigma_{\rm AI}^2)\) at
+\(\phi^*=\sigma_H^2/(\sigma_H^2+N\sigma_{\rm AI}^2)\), before rising to
+\(\sigma_{\rm AI}^2\) at \(\phi=1\).
 \end{corollary}
 
 \begin{proof}
 Since \(V_H+\dual{e_H}^2=N^{-1}\sum_{j=1}^N\dual{e_j}^2\) identically and
 \(\E[e_H]=0\), taking expectations in \eqref{eq:switch_gain} gives
-\(\E[\Delta U_i]\). Independence and zero means give \(\E[\dual{e_H}^2]=H/N\)
-and \eqref{eq:finite_N_err} from \(\bar e(\phi)=(1-\phi)e_H+\phi e_{\rm SI}\).
-Minimizing the strictly convex quadratic \eqref{eq:finite_N_err} over
-\(\phi\in[0,1]\) yields \(\phi^*=H/(H+NA)\), and comparing \(\phi=1\) with
-\(\phi=0\) gives \(A>H/N\).
+\(\E[\Delta U_i]\). Independence and zero means give
+\(\E[\dual{e_H}^2]=\sigma_H^2/N\) and \eqref{eq:finite_N_err} from
+\(\bar e(\phi)=(1-\phi)e_H+\phi e_{\rm SI}\). Minimizing the strictly convex
+quadratic \eqref{eq:finite_N_err} over \(\phi\in[0,1]\) yields
+\(\phi^*=\sigma_H^2/(\sigma_H^2+N\sigma_{\rm AI}^2)\), and comparing \(\phi=1\)
+with \(\phi=0\) gives \(\sigma_{\rm AI}^2>\sigma_H^2/N\).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -204,10 +209,10 @@ yet the consensus pricing-error component rises from \(0\) to \(25\)~bp.
 Individually rational adoption destroys the wisdom of crowds. (By
 \Cref{cor:finite_N}, this does not rely on exact continuum cancellation
 \(e_H=0\): with a fixed pool of \(N\) equal legacy managers whose capital
-shrinks proportionally, \(H=0.09\) and \(A=0.01\) trigger the paradox for every
-\(N>9\), with consensus error first dipping to a minimum at
-\(\phi^*=9/(9+N)\)---for instance \(\phi^*=0.310\) at \(N=20\)---before climbing
-back above \(H/N\).) Closely related,
+shrinks proportionally, \(\sigma_H^2=0.09\) and \(\sigma_{\rm AI}^2=0.01\)
+trigger the paradox for every \(N>9\), with consensus error first dipping to a
+minimum at \(\phi^*=9/(9+N)\)---for instance \(\phi^*=0.310\) at \(N=20\)---before
+climbing back above \(\sigma_H^2/N\).) Closely related,
 \citet[Theorems~2.4 and~3.3, Proposition~3.4]{BlanchetXieXu2026} independently
 establish an ``AI monoculture paradox'' in a two-stage Kyle-type market (both
 two-trader and continuum, plus LLM-agent experiments): privately optimal
@@ -440,24 +445,42 @@ Hamilton--Jacobi--Bellman equation.
 \end{enumerate}
 \end{proposition}
 
-The HJB derivation is in \Cref{app:icapm_proof}. To gauge the magnitude of
-\(\eta_{i,t}^{\rm int}\), take a single-asset \citet{KimOmberg1996}
-specialization (\(\ell_i=0\)) in which the market's Sharpe ratio
-\(X_t=\sigma_M/\bar\tau_t\) follows a mean-reverting Ornstein--Uhlenbeck
-process \(dX_t=k_X(\bar X-X_t)\,dt+\sigma_X\,dB_t\) with long-run mean
-\(\bar X=0.30\) (\(\bar\tau=0.50\), \(\sigma_M=0.15\)), speed \(k_X=0.20\)
-(half-life \(3.47\)~years), volatility \(\sigma_X=0.10\), and correlation
-\(\rho_X=\Corr(dZ_t,dB_t)=-0.80\)---capturing the fact that when aggregate
-human risk aversion falls, equity prices jump upward even as future expected
-returns decline. Because stocks pay off precisely when future investment
-opportunities deteriorate, non-logarithmic investors (\(\gamma_i>1\)) hold a
-\emph{positive} intertemporal hedge, raising the effective Sharpe ceiling above
-\eqref{eq:sharpe_ceiling}.
+The HJB derivation is in \Cref{app:icapm_proof}. Note first how
+\eqref{eq:icapm_clear} enters the Sharpe ceiling of \Cref{prop:sharpe_ceiling}.
+Writing \(\bar\eta_t^{\rm int}=\sum_i s_i\eta_{i,t}^{\rm int}=\Sigma^{-1}C_{RX,t}\bar\lambda_t\)
+and decomposing \(m-\bar h^{\rm eff}-\bar\eta_t^{\rm int}=a_{\rm tot}m+u_{\rm tot}\)
+with \(m^\top\Sigma u_{\rm tot}=0\), unbiased clearing (\(\bar e_t=0\)) yields
+\(S^{*2}=S_M^2+\norm{u_{\rm tot}}^2/\bar\tau_t^2\). Thus a \emph{positive}
+aggregate intertemporal hedge collinear with the market
+(\(C_{RX,t}\bar\lambda_t>0\)) \emph{lowers} the equilibrium risk premium in
+\eqref{eq:icapm_clear} (and with a single asset, \(S^*=S_M\) identically);
+intertemporal hedging lifts \(S^*\) above \(S_M\) \emph{only} through the
+market-orthogonal component of \(\Sigma^{-1}C_{RX,t}\bar\lambda_t\), so the
+\(109\%\)--\(370\%\) volatility calibration of \Cref{sec:ceiling} applies to
+the \emph{combined} orthogonal hedge book \(u_{\rm tot}\).
+
+To gauge the \emph{partial-equilibrium} magnitude of \(\eta_{i,t}^{\rm int}\)
+for a single price-taking investor (holding the exogenous return process fixed
+rather than clearing the aggregate market), take a single-asset
+\citet{KimOmberg1996} specialization (\(\ell_i=0\)) in which an exogenous market
+Sharpe ratio \(X_t\) (reflecting fluctuating aggregate risk aversion) follows a
+mean-reverting Ornstein--Uhlenbeck process
+\(dX_t=k_X(\bar X-X_t)\,dt+\sigma_X\,dB_t\) with long-run mean \(\bar X=0.30\)
+(matching \(\sigma_M/\bar\tau\) at \(\bar\tau=0.50\), \(\sigma_M=0.15\)), speed
+\(k_X=0.20\) (half-life \(3.47\)~years), volatility \(\sigma_X=0.10\), and
+correlation \(\rho_X=\Corr(dZ_t,dB_t)=-0.80\)---capturing the fact that when
+aggregate human risk aversion falls, equity prices jump upward even as future
+expected returns decline. Because stocks pay off precisely when future
+investment opportunities deteriorate, non-logarithmic investors (\(\gamma_i>1\))
+hold a \emph{positive} intertemporal hedge (\(C_{RX,t}\bar\lambda_t>0\)); in
+general equilibrium with fixed supply, if every investor shared that hedge, the
+clearing equity premium would \emph{fall} so total demand sums back to \(100\%\).
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Intertemporal hedging of stochastic human risk aversion.}
-Exact \citet{KimOmberg1996} Riccati solution evaluated at \(X_t=\bar X=0.30\)
+\caption{\textbf{Partial-equilibrium intertemporal hedging of stochastic risk aversion.}
+Exact single-asset \citet{KimOmberg1996} Riccati solution for a price-taking
+investor, evaluated at \(X_t=\bar X=0.30\)
 (\(\sigma_M=15\%\), \(k_X=0.20\), \(\sigma_X=0.10\), \(\rho_X=-0.80\)) for
 remaining horizon \(T\) (years). Entries are portfolio weights as a share of
 wealth.}
@@ -582,7 +605,7 @@ been prohibitively costly \citep{Shiller1993,AthanasoulisShiller2000}.
 Superintelligent systems can lower that cost. Yet the \emph{very same} system's
 foresight \(H\) pushes in the opposite direction \citep[p.~568]{Hirshleifer1971}.
 
-\begin{theorem}[Market completion versus Hirshleifer insurance destruction]\label{thm:hirshleifer}
+\begin{proposition}[Market completion versus Hirshleifer insurance destruction]\label{thm:hirshleifer}
 Add a zero-net-supply contract with excess return
 \(dR_\eta=\mu_\eta\,dt+v_\eta\,d\eta\), where \(\eta\) is a standard Brownian
 motion independent of \(Z\) and \(v_\eta>0\). Client \(i\)'s liability loads on
@@ -610,7 +633,7 @@ motion independent of \(Z\) and \(v_\eta>0\). Client \(i\)'s liability loads on
     clients lose the \emph{entire} risk-sharing gain \(\Delta\bar U_\eta\) for
     every period inside the foresight window.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Independence of \(\eta\) and \(Z\) splits \eqref{eq:client} additively.
@@ -661,9 +684,10 @@ the averages of the remaining mandates, we obtain
 \end{equation}
 Delegating every account to the same superintelligent system does \emph{not}
 make the market growth-optimal: even at \(x=0\), universal AI management obeys
-whatever objectives principals set (at \(\bar\tau=0.5\) and \(\bar h=z=0\),
-\(\gop=2m\) in Regime~B of \Cref{tab:regimes}, financed by borrowing \(100\%\)
-of wealth, and \(\gop=\tfrac{14}{9}m\) in Regimes~C\(_\mu\) and~C\(_\Sigma\)).
+whatever objectives principals set (at \(\bar\tau=0.5\) and \(\bar h=0\),
+\(\gop=2m\) in Regime~B of \Cref{tab:regimes} where \(z=0\), financed by
+borrowing \(100\%\) of wealth, whereas \(\gop=\tfrac{14}{9}m\) in Regimes~C\(_\mu\)
+and~C\(_\Sigma\) where \(z=1\text{~pp}\cdot\ones\)).
 Conversely, even if \(x\to 1\) (every dollar pursues log growth), a shared
 error \(z\) keeps \(\gop-m=-\Sigma^{-1}z\neq 0\).
 

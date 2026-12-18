@@ -18,10 +18,10 @@ price--dividend ratio \(pd_{k,t}=\log(P_{k,t}/D_{k,t})\), and log dividend
 growth \(\Delta d_{k,t+1}=\log(D_{k,t+1}/D_{k,t})\). The
 \citet{CampbellShiller1988} log-linearization gives
 \begin{equation}\label{eq:cs}
-  r_{k,t+1} \approx \kappa_k + \rho_k\,pd_{k,t+1} + \Delta d_{k,t+1} - pd_{k,t},
+  r_{k,t+1} \approx \kappa_k^{\rm CS} + \rho_k\,pd_{k,t+1} + \Delta d_{k,t+1} - pd_{k,t},
   \qquad \rho_k = \frac{\Pi_k}{1+\Pi_k},
 \end{equation}
-where \(\Pi_k\) is the expansion-point price--dividend ratio and \(\kappa_k\) is
+where \(\Pi_k\) is the expansion-point price--dividend ratio and \(\kappa_k^{\rm CS}\) is
 a linearization constant. To isolate the effect of universal epistemic
 alignment, impose two assumptions:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -80,7 +80,7 @@ where
 \begin{proof}
 Iterate \eqref{eq:cs} forward, apply \(\E_t^{\Mlaw}\), and drop the terminal
 term via (S2) to obtain
-\(pd_{k,t}=\kappa_k/(1-\rho_k)+\E_t^{\Mlaw}\sum_{j\ge 0}\rho_k^j(\Delta d_{k,t+1+j}-r_{k,t+1+j})\).
+\(pd_{k,t}=\kappa_k^{\rm CS}/(1-\rho_k)+\E_t^{\Mlaw}\sum_{j\ge 0}\rho_k^j(\Delta d_{k,t+1+j}-r_{k,t+1+j})\).
 Substituting \(pd_{k,t+1}\) into \eqref{eq:cs}, subtracting
 \(\E_t^{\Mlaw}r_{k,t+1}\), and invoking iterated expectations with
 \eqref{eq:cs_pinned} cancels the constant \(r\) and yields \eqref{eq:cf_dr}.
@@ -124,7 +124,8 @@ carries discount-rate news even though the rank bound \(L+1\) holds. Even more
 importantly, if \(X_t\) drives future discount rates, then a \emph{non-myopic}
 superintelligent investor will actively hedge \(X_t\) itself---a feedback we
 solve in \Cref{sec:icapm}. (Verified numerically in a six-stock economy in
-\texttt{appendix\_a.txt}, with rank-2 discount-rate news, rank-6 cash-flow
+\texttt{appendix\_a.txt} (a legacy baseline log; internal labels reflect
+pre-reorganization numbering), with rank-2 discount-rate news, rank-6 cash-flow
 news, and surprise identity holding to \(10^{-9}\).)
 
 \subsection{The boundary of predictability and the Sharpe-ratio ceiling}\label{sec:ceiling}
@@ -197,17 +198,21 @@ annual volatility \(\norm{u}\) equal to \(109\%\), \(250\%\), or \(370\%\) of
 total wealth, respectively. At \(S_M=0.20\) and \(\bar\tau=0.75\) (matching
 \Cref{sec:foresight}), the figures are \(164\%\), \(375\%\), and \(555\%\).
 Thus, any maximal Sharpe ratio far above the market's must reflect consensus
-error \(z\), trading frictions, intertemporal hedging omitted from
-\eqref{eq:sharpe_ceiling} (which \Cref{sec:icapm} adds), or finite-sample
-estimation error---not simple static risk compensation (and keeping \(S^*\) near
-\(S_M\) requires a separate bound on \(\norm{u}\)). Universal adoption of a
+error \(z\), trading frictions, or finite-sample estimation error---not simple
+static risk compensation (and keeping \(S^*\) near \(S_M\) requires a separate
+bound on \(\norm{u}\)). Adding intertemporal hedging (\Cref{sec:icapm}) offers
+no easy escape: it lifts \(S^*\) above \(S_M\) \emph{only} through the
+market-orthogonal component of aggregate intertemporal hedging demand, so the
+same \(109\%\)--\(370\%\) volatility bound applies to the combined orthogonal
+hedge book. Universal adoption of a
 common model eliminates disagreement among its users (reducing consensus error
 only to the extent the shared model improves on the crowd's aggregate forecast),
 echoing the \(26\%\) out-of-sample and \(58\%\) post-publication decay documented across \(97\) predictors by
 \citet{McLeanPontiff2016}, while leaving the hedge-premium term in
 \eqref{eq:capm_alpha} untouched. Notice also a subtle blind spot of
 \eqref{eq:capm_alpha}: if a common error is proportional to market betas
-(\(z=e\ones\) with \(\beta_k=1\)), its alpha contribution vanishes identically
+(\(z=e\beta\) for any scalar \(e\), since \(m^\top\beta=1\); reducing to
+\(z=e\ones\) when \(\beta_k=1\)), its alpha contribution vanishes identically
 on every stock.
 
 \begin{remark}[Perfect expected returns versus noisy single-stock outcomes]\label{rem:stock_pick}
@@ -294,8 +299,10 @@ loadings and a \(2\)~pp structural-break standard deviation (at \(15\%\) annual
 volatility) after an infinite pre-break history, the root-mean-squared shared
 Sharpe error \(\sqrt{\E[\bar e^\top\Sigma_d^{-1}\bar e]}\) is still \(0.286\)
 after \(5\)~years, \(0.275\) after \(10\), \(0.256\) after \(20\), and
-\(0.217\) after \(50\)~years (versus diffuse \(p/T_{\rm post}\) falling from
-\(1.00\) to \(0.10\)). When AI itself transforms the real economy, it triggers
+\(0.217\) after \(50\)~years (versus diffuse RMS \(\sqrt{p/T_{\rm post}}\)
+falling from \(1.000\) at \(5\)~years to \(0.707\) at \(10\), \(0.500\) at
+\(20\), and \(0.316\) at \(50\)~years; in mean-squared units, \(p/T_{\rm post}\)
+falls from \(1.00\) to \(0.10\)). When AI itself transforms the real economy, it triggers
 precisely the structural break of part~(ii), discarding decades of pre-AI
 training data. This complements \citet{MartinNagel2022}---where high-dimensional
 characteristic learning causes in-sample efficiency rejections even under exact
@@ -430,8 +437,9 @@ single unknown pair (with exact diagonal variances), \(\tr(D)=n\) removes the
 (\Cref{app:proofs_misc}; these are expected-statistic benchmarks for Nagao's
 test, whereas finite-sample power at a fixed size requires a separate
 calculation). At \(n=500\), a hidden correlation of \(r=0.4\) takes
-\(6{,}256\) observations (versus roughly \(29\) if the pair is known in
-advance), and a hidden rank-1 underestimation of \(\alpha=7/9\) takes
+\(6{,}256\) observations (versus \(4/r^2=25\) if the pair is known in advance
+under the matching null standard deviation, or \(29\) using the alternative
+sample-covariance variance \(4(1+r^2)/r^2\)), and a hidden rank-1 underestimation of \(\alpha=7/9\) takes
 \(21{,}016\) observations---over eight decades of daily data (and \(1{,}874\)
 observations at \(\alpha=5/9\)). Worse still, if a
 shared risk model mis-prices correlations that trigger only during rare crisis
@@ -616,7 +624,7 @@ volatility market.
 That partial-equilibrium calculation leaves a major loop open: when
 \(P_2/P_1\) surges from \(2\) to \(3\), the capitalization weight \(m_2(P)\)
 changes too, which alters each stock's covariance with the market and shifts
-clearing required returns \(c_k(m)\) in \eqref{eq:clearing}! Closing that loop
+clearing required returns \(c_k(m)\) in \eqref{eq:clearing}. Closing that loop
 produces the exact endogenous \emph{superintelligent market portfolio}
 \(m^*(e)\).
 
@@ -683,7 +691,7 @@ Consider \eqref{eq:endo_gordon}.
     \(k\neq l\) (\(-1/(n-1)<\rho<1\), ensuring \(\Sigma\succ 0\)), arbitrary
     dividends \(D_k>0\) and growth rates \(g_k\), fixed aggregate hedge
     \(\bar h\in\R^n\), and uniform error \(e\ones\). Set
-    \(T=\sum_{k=1}^n P_k\), \(\Delta=v(1-\rho)/\bar\tau>0\), and
+    \(P_{\rm tot}=\sum_{k=1}^n P_k\), \(\Delta=v(1-\rho)/\bar\tau>0\), and
     \[
       a_k(e) = g_k + e - r - \frac{\rho v}{\bar\tau} + \frac{(\Sigma\bar h)_k}{\bar\tau}.
     \]
@@ -692,28 +700,30 @@ Consider \eqref{eq:endo_gordon}.
     \(e_{\max}\in\R\) is the unique root of \(\sum_{k=1}^n (a_k(e))_+=\Delta\).
     Its weights are
     \begin{equation}\label{eq:endo_nstock}
-      m_k(T) = \frac{a_k(e) + \sqrt{a_k(e)^2 + 4\Delta D_k/T}}{2\Delta},
-      \qquad P_k = T\,m_k(T),
+      m_k(P_{\rm tot}) = \frac{a_k(e) + \sqrt{a_k(e)^2 + 4\Delta D_k/P_{\rm tot}}}{2\Delta},
+      \qquad P_k = P_{\rm tot}\,m_k(P_{\rm tot}),
     \end{equation}
-    at the unique \(T\in(0,\infty)\) solving \(\sum_{k=1}^n m_k(T)=1\). As
-    \(e\uparrow e_{\max}\), writing \(a_k^*=a_k(e_{\max})\),
-    \(\delta=e_{\max}-e\downarrow 0\), \(p=|\{k:a_k^*>0\}|\ge 1\), and
-    \(q=|\{k:a_k^*=0\}|\), we have \(T\to\infty\) and a three-tier limit:
-    stocks with \(a_k^*>0\) diverge together in fixed proportions
-    \(P_k/T\to a_k^*/\Delta\); stocks with \(a_k^*<0\) converge to finite prices
-    \(P_k\to D_k/(-a_k^*)\); and, whenever \(q\ge 1\), \(\delta\sqrt{T}\to s^*\)
-    (the unique positive root of
+    at the unique \(P_{\rm tot}\in(0,\infty)\) solving
+    \(\sum_{k=1}^n m_k(P_{\rm tot})=1\). As \(e\uparrow e_{\max}\), writing
+    \(a_k^*=a_k(e_{\max})\), \(\delta=e_{\max}-e\downarrow 0\),
+    \(p=|\{k:a_k^*>0\}|\ge 1\), and \(q=|\{k:a_k^*=0\}|\), we have
+    \(P_{\rm tot}\to\infty\) and a three-tier limit: stocks with \(a_k^*>0\)
+    diverge together in fixed proportions \(P_k/P_{\rm tot}\to a_k^*/\Delta\);
+    stocks with \(a_k^*<0\) converge to finite prices \(P_k\to D_k/(-a_k^*)\);
+    and, whenever \(q\ge 1\), \(\delta\sqrt{P_{\rm tot}}\to s^*\) (the unique
+    positive root of
     \((2p+q)s=\sum_{l:\,a_l^*=0}\sqrt{s^2+4\Delta D_l}\), giving
     \(s^*=\sqrt{\Delta D_0/[p(p+1)]}\) when \(q=1\) with dividend \(D_0\)), so
-    every knife-edge stock with \(a_k^*=0\) diverges at order \(\sqrt{T}\),
+    every knife-edge stock with \(a_k^*=0\) diverges at order
+    \(\sqrt{P_{\rm tot}}\),
     \[
-      \frac{P_k}{\sqrt{T}} \longrightarrow
+      \frac{P_k}{\sqrt{P_{\rm tot}}} \longrightarrow
       \frac{2 D_k}{\sqrt{s^{*2}+4\Delta D_k}+s^*} \in (0,\infty),
     \]
     while its market weight \(m_k\to 0\). (For \(n=2\) and \(\bar h=0\), this
     recovers parts~(ii)--(iii) and settles the knife edge \(g_2-g_1=\Delta\),
-    where \(P_1/\sqrt{T}\to\sqrt{D_1/(2\Delta)}\) so both prices diverge at
-    different rates.)
+    where \(P_1/\sqrt{P_{\rm tot}}\to\sqrt{D_1/(2\Delta)}\) so both prices
+    diverge at different rates.)
 \end{enumerate}
 \end{theorem}
 
@@ -743,6 +753,31 @@ contemporaneous, fixed-covariance Gordon calculation with exogenous cash rate
 \(r\) omits those dynamic valuation-beta and covariance-shift channels to
 isolate the distinct combination of exact spread forecasting, relative-price
 damping, and simultaneous valuation divergence under uniform shared optimism.
+
+\begin{remark}[Endogenous risk-free rate and aggregate-wealth anchoring]\label{rem:eis}
+To test sensitivity to the exogenous cash rate \(r\), suppose \(r\) adjusts to
+perceived growth via a Ramsey rule \(r(e)=r_0+\psi_{\rm EIS}^{-1}e\), where
+\(\psi_{\rm EIS}>0\) is the elasticity of intertemporal substitution. Because \(e\) enters the denominator of \eqref{eq:endo_gordon} (and \(a_k(e)\)
+in part~(iv)) strictly through \(e-r(e)\), every identity in
+\Cref{thm:endo_gordon} holds verbatim with \(r_0\) in place of \(r\) and
+\(e\) replaced by \emph{net optimism}
+\(\tilde e=(1-\psi_{\rm EIS}^{-1})e\). Three cases follow: (a)~at
+\(\psi_{\rm EIS}=1\) (log utility, equivalently an endogenous \(r\) pinning
+total capitalization \(P_{\rm tot}\) to a fixed aggregate-wealth anchor),
+\(\tilde e=0\) and prices, weights, and spreads stay unchanged, matching
+\citet{CochraneLongstaffSantaClara2008}; (b)~at \(\psi_{\rm EIS}>1\)
+(long-run-risk preferences, or a pegged rate as \(\psi_{\rm EIS}\to\infty\)),
+\(\tilde e>0\) and simultaneous divergence persists at the rescaled threshold
+\(e_{\max}/(1-\psi_{\rm EIS}^{-1})\); (c)~at \(\psi_{\rm EIS}<1\),
+\(\tilde e<0\), so \(r\) rises more than \(e\), eliminating divergence for all
+\(e\ge 0\) and tilting weight toward shorter-duration stocks, while the damping
+and exact-spread identities \eqref{eq:endo_jac}--\eqref{eq:endo_damp} still
+hold. (A fully dynamic Epstein--Zin model would also introduce endogenous
+covariance shifts and intertemporal hedging.) Accordingly, the damping factor
+and the exact, widening required-return spread are the robust core of
+\Cref{thm:endo_gordon}, whereas simultaneous divergence is conditional on
+\(\tilde e>0\) under frozen multiples and constant \(\Sigma\).
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
@@ -819,7 +854,7 @@ breaks down---the endogenous equilibrium stays finite at \(P_1^*=64.29\),
 \(P_2^*=225.00\), \(P_2^*/P_1^*=3.500\), and \(m_2^*=77.78\%\). At \(e=2.5\)~pp,
 \(P_1^*=120\), \(P_2^*=600\), and \(m_2^*=83.33\%\); by \(e=2.9\)~pp,
 \(P_1^*=557.52\), \(P_2^*=4{,}846.15\), and \(m_2^*=89.68\%\), approaching the
-joint valuation divergence at \(e_{\max}=3.00\%\) and \(m_2^{\rm crit}=11/12=91.67\%\).
+joint valuation divergence at \(e_{\max}=3.00\)~pp and \(m_2^{\rm crit}=11/12=91.67\%\).
 Throughout, stock~2 looks ever riskier relative to stock~1: the required-return
 spread \(c_2-c_1\) widens from \(1.33\)~pp at \(e=0\) to \(1.67\)~pp at
 \(e=1\)~pp and \(3.17\)~pp at \(e=2.9\)~pp, \emph{purely} because uniform

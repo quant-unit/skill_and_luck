@@ -102,7 +102,7 @@ term \((n+c)(c-1)\) also scales linearly in \(n\) at fixed \(c\); setting
 null standard deviation). Both formulas are checked against Monte Carlo draws
 in \texttt{monograph.txt}.
 
-\subsection{Proof of \texorpdfstring{\Cref{thm:endo_gordon}}{Theorem 3.7}}\label{app:endo_proof}
+\subsection{Proof of \texorpdfstring{\Cref{thm:endo_gordon}}{the endogenous-weight Gordon theorem}}\label{app:endo_proof}
 
 \begin{proof}
 For (i), differentiating \(m_k=P_k/\sum_l P_l\) gives
@@ -152,43 +152,47 @@ simultaneously. Hence \(P_1^*,P_2^*\to\infty\) while
 
 For (iv), with \(\Sigma=v[(1-\rho)I_n+\rho\ones\ones^\top]\)
 (\(-1/(n-1)<\rho<1\), so \(\Sigma\succ 0\)) and \(\sum_{l=1}^n m_l=1\), we have
-\(c_k(m)-g_k-e=\Delta m_k-a_k(e)\). Substituting \(P_k=T m_k\) (\(T>0\)) into
-\(P_k=D_k/[\Delta m_k-a_k(e)]\) gives the quadratic
-\(\Delta m_k^2-a_k(e)m_k-D_k/T=0\), whose unique positive root is
+\(c_k(m)-g_k-e=\Delta m_k-a_k(e)\). Substituting \(P_k=P_{\rm tot} m_k\)
+(\(P_{\rm tot}>0\)) into \(P_k=D_k/[\Delta m_k-a_k(e)]\) gives the quadratic
+\(\Delta m_k^2-a_k(e)m_k-D_k/P_{\rm tot}=0\), whose unique positive root is
 \eqref{eq:endo_nstock} (automatically satisfying
-\(\Delta m_k(T)-a_k(e)=D_k/[T m_k(T)]>0\)). As \(T\) increases from \(0\) to
-\(+\infty\), \(\sum_{k=1}^n m_k(T)\) decreases strictly and continuously from
+\(\Delta m_k(P_{\rm tot})-a_k(e)=D_k/[P_{\rm tot} m_k(P_{\rm tot})]>0\)). As
+\(P_{\rm tot}\) increases from \(0\) to \(+\infty\),
+\(\sum_{k=1}^n m_k(P_{\rm tot})\) decreases strictly and continuously from
 \(+\infty\) to \(\sum_{k=1}^n [a_k(e)+|a_k(e)|]/(2\Delta)=\sum_{k=1}^n (a_k(e))_+/\Delta\).
-Hence a unique \(T\in(0,\infty)\) solves \(\sum_k m_k(T)=1\) iff
-\(S(e):=\sum_{k=1}^n (a_k(e))_+<\Delta\). Because \(S(e)\) is continuous, equals
-\(0\) for \(e\le -\max_k a_k(0)\), increases strictly with slope at least \(1\)
-once positive, and tends to \(+\infty\) as \(e\to+\infty\), \(S(e)=\Delta\) has
-a unique root \(e_{\max}\in\R\), with \(p=|\{k:a_k^*>0\}|\ge 1\) (since
+Hence a unique \(P_{\rm tot}\in(0,\infty)\) solves
+\(\sum_k m_k(P_{\rm tot})=1\) iff \(S(e):=\sum_{k=1}^n (a_k(e))_+<\Delta\).
+Because \(S(e)\) is continuous, equals \(0\) for \(e\le -\max_k a_k(0)\),
+increases strictly with slope at least \(1\) once positive, and tends to
+\(+\infty\) as \(e\to+\infty\), \(S(e)=\Delta\) has a unique root
+\(e_{\max}\in\R\), with \(p=|\{k:a_k^*>0\}|\ge 1\) (since
 \(S(e_{\max})=\Delta>0\)). As \(e\uparrow e_{\max}\), we must have
-\(T(e)\to\infty\): if \(T(e_j)\le\bar T<\infty\) along a subsequence,
-monotonicity in \(T\) yields
-\(1=\sum_k m_k(T(e_j);e_j)\ge\sum_k m_k(\bar T;e_j)\to\sum_k m_k(\bar T;e_{\max})>S(e_{\max})/\Delta=1\),
-a contradiction. Thus \(P_k/T=m_k(T)\to a_k^*/\Delta\) for \(a_k^*>0\), while
-for \(a_k^*<0\) rationalizing the numerator gives
-\(P_k=2 D_k/[\sqrt{a_k(e)^2+4\Delta D_k/T}-a_k(e)]\to D_k/(-a_k^*)\). Finally,
-suppose \(q=|\{k:a_k^*=0\}|\ge 1\) and put \(\delta=e_{\max}-e\downarrow 0\), so
-\(a_k(e)=a_k^*-\delta\). Stocks with \(a_k^*>0\) contribute
-\((a_k^*-\delta)/\Delta+O(1/T)\), summing to \(1-p\delta/\Delta+O(1/T)\); stocks
-with \(a_k^*<0\) contribute \(O(1/T)\); and stocks with \(a_k^*=0\) contribute
-\((2\Delta\sqrt{T})^{-1}[\sqrt{(\delta\sqrt{T})^2+4\Delta D_k}-\delta\sqrt{T}]\).
+\(P_{\rm tot}(e)\to\infty\): if \(P_{\rm tot}(e_j)\le\bar P<\infty\) along a
+subsequence, monotonicity in \(P_{\rm tot}\) yields
+\(1=\sum_k m_k(P_{\rm tot}(e_j);e_j)\ge\sum_k m_k(\bar P;e_j)\to\sum_k m_k(\bar P;e_{\max})>S(e_{\max})/\Delta=1\),
+a contradiction. Thus \(P_k/P_{\rm tot}=m_k(P_{\rm tot})\to a_k^*/\Delta\) for
+\(a_k^*>0\), while for \(a_k^*<0\) rationalizing the numerator gives
+\(P_k=2 D_k/[\sqrt{a_k(e)^2+4\Delta D_k/P_{\rm tot}}-a_k(e)]\to D_k/(-a_k^*)\).
+Finally, suppose \(q=|\{k:a_k^*=0\}|\ge 1\) and put
+\(\delta=e_{\max}-e\downarrow 0\), so \(a_k(e)=a_k^*-\delta\). Stocks with
+\(a_k^*>0\) contribute \((a_k^*-\delta)/\Delta+O(1/P_{\rm tot})\), summing to
+\(1-p\delta/\Delta+O(1/P_{\rm tot})\); stocks with \(a_k^*<0\) contribute
+\(O(1/P_{\rm tot})\); and stocks with \(a_k^*=0\) contribute
+\((2\Delta\sqrt{P_{\rm tot}})^{-1}[\sqrt{(\delta\sqrt{P_{\rm tot}})^2+4\Delta D_k}-\delta\sqrt{P_{\rm tot}}]\).
 Define \(F(s)=(2p+q)s-\sum_{l:\,a_l^*=0}\sqrt{s^2+4\Delta D_l}\) on
 \([0,\infty)\). Then \(F(0)<0\),
 \(F'(s)=2p+\sum_{l:\,a_l^*=0}[1-s/\sqrt{s^2+4\Delta D_l}]\ge 2p\ge 2\), and
 \(F(s)\to+\infty\), so \(F\) has a unique positive root \(s^*\) (which for
 \(q=1\) solves \((2p+1)s^*=\sqrt{s^{*2}+4\Delta D_0}\), yielding
-\(s^*=\sqrt{\Delta D_0/[p(p+1)]}\)). Subtracting \(1\) from \(\sum_k m_k(T)=1\)
-and multiplying by \(2\Delta\sqrt{T}\) gives \(F(\delta\sqrt{T})=O(1/\sqrt{T})\),
-whence \(2p|\delta\sqrt{T}-s^*|\le |F(\delta\sqrt{T})-F(s^*)|\to 0\), so
-\(\delta\sqrt{T}\to s^*\) and
-\(P_k/\sqrt{T}=2 D_k/[\sqrt{\delta^2 T+4\Delta D_k}+\delta\sqrt{T}]\to 2 D_k/[\sqrt{s^{*2}+4\Delta D_k}+s^*]\).
+\(s^*=\sqrt{\Delta D_0/[p(p+1)]}\)). Subtracting \(1\) from
+\(\sum_k m_k(P_{\rm tot})=1\) and multiplying by \(2\Delta\sqrt{P_{\rm tot}}\)
+gives \(F(\delta\sqrt{P_{\rm tot}})=O(1/\sqrt{P_{\rm tot}})\), whence
+\(2p|\delta\sqrt{P_{\rm tot}}-s^*|\le |F(\delta\sqrt{P_{\rm tot}})-F(s^*)|\to 0\),
+so \(\delta\sqrt{P_{\rm tot}}\to s^*\) and
+\(P_k/\sqrt{P_{\rm tot}}=2 D_k/[\sqrt{\delta^2 P_{\rm tot}+4\Delta D_k}+\delta\sqrt{P_{\rm tot}}]\to 2 D_k/[\sqrt{s^{*2}+4\Delta D_k}+s^*]\).
 \end{proof}
 
-\subsection{Proof of \texorpdfstring{\Cref{prop:icapm}}{Proposition 4.5}}\label{app:icapm_proof}
+\subsection{Proof of \texorpdfstring{\Cref{prop:icapm}}{the ICAPM clearing proposition}}\label{app:icapm_proof}
 
 \begin{proof}
 For \(\gamma_i\neq 1\), write \(J_i=Y_i^{1-\gamma_i}(1-\gamma_i)^{-1}\varphi_i(X,t)\).
@@ -233,7 +237,7 @@ drops from \(0.16\) to \(0.045\), raising the average client objective by
 \(46.0\)~bp/year at \(\tau=0.5\) (\(23.0\)~bp/year at \(\tau=1\)). Empirical
 tests of dispersion must therefore log binding portfolio constraints.
 
-\subsection{Proof of \texorpdfstring{\Cref{thm:risk_loop}}{Theorem 5.4}}\label{app:risk_proof}
+\subsection{Proof of \texorpdfstring{\Cref{thm:risk_loop}}{the closed-loop risk theorem}}\label{app:risk_proof}
 
 \begin{proof}
 Write \(a=1-(1-\phi)\lambda>0\) and \(b=(1-\phi)\lambda/v^*\ge 0\) (strictly
@@ -334,7 +338,7 @@ dividing by \(v_0^{3/2}\) yields \eqref{eq:risk_skew}. Part~(iii) follows
 directly from \Cref{prop:risk_rev} because \(c=(1-\beta_H)v^*/\bar\tau\).
 \end{proof}
 
-\subsection{Proof of \texorpdfstring{\Cref{thm:ai_transition}}{Theorem 6.1}}\label{app:ai_proof}
+\subsection{Proof of \texorpdfstring{\Cref{thm:ai_transition}}{the AI-transition proposition}}\label{app:ai_proof}
 
 \begin{proof}
 Write \(m_A=\tfrac{1}{2}+\delta_m\). Since \(m-\bar h=(\tfrac{1}{2}-(\delta_m-h_{\rm eff}),\;\tfrac{1}{2}+(\delta_m-h_{\rm eff}))^\top\),
@@ -385,5 +389,5 @@ using \(a_0'(e)=-1\). Part~(iii) follows from \Cref{prop:foresight}(iii) (since
 \(\rho_A>\rho_T\)) and \Cref{thm:hirshleifer}(ii) applied to
 \(s_W h_{W,\eta}^2 - (s_W h_{W,\eta})^2 = s_W(1-s_W)(1-\theta_{\rm tr})^2\eta_\perp^2\)
 at common \(\tau_i=\bar\tau\). Part~(iv) combines \Cref{prop:payout} with
-\(g(\gop+h_W)=g(\gop)-\tfrac{1}{2}\norm{h_W}^2\).
+\(g(\gop+(1-\theta_{\rm tr})h_W)=g(\gop)-\tfrac{1}{2}(1-\theta_{\rm tr})^2\norm{h_W}^2\).
 \end{proof}
