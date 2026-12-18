@@ -1,0 +1,94 @@
+Unknown-direction detection of a shared drift error (1 pp per affected stock, 30% residual vol)
+================================================================================================
+
+Checks of the distribution code (no SciPy):
+  chi2 0.95-quantile, df=  1: 3.841459 (table 3.841459)
+  chi2 0.95-quantile, df= 10: 18.307038 (table 18.307038)
+  chi2 0.95-quantile, df=100: 124.342113 (table 124.342113)
+  ncx2 power, df=10, lambda=8.0: exact 0.4349, Monte Carlo 0.4356 (100,000 draws)
+  ncx2 power, df=500, lambda=52.0: exact 0.4788, Monte Carlo 0.4781 (100,000 draws)
+  max|t| null, n=500: mean 3.2416 / sd 0.3512; Monte Carlo 3.2401 / 0.3495
+
+Panel A reproduced (known direction, E Z_T = 2): 1 stock 3,600; 100 stocks 36; 500 stocks 7.2; 3,000 stocks 1.2 years.
+
+Convention A: E[stat] - null mean = 2 null sd (as in tab:detection)
+-------------------------------------------------------------------
+  affected k  universe n   kappa     known       chi2     max|t|       best  best/known
+           1         100   0.033     3,600     25,456     10,127     10,127       2.8x (max)
+           1         500   0.033     3,600     56,921     12,431     12,431       3.5x (max)
+           1        3000   0.033     3,600    139,427     15,048     15,048       4.2x (max)
+          10         100   0.105       360      2,546      3,468      2,546       7.1x (chi2)
+          10         500   0.105       360      5,692      4,958      4,958      13.8x (max)
+          10        3000   0.105       360     13,943      6,769      6,769      18.8x (max)
+         all         100   0.333      36.0        255        972        255       7.1x (chi2)
+         all         500   0.745      7.20        114        741        114      15.8x (chi2)
+         all        3000   1.826      1.20       46.5        584       46.5      38.7x (chi2)
+
+Asserted: chi2 / known = sqrt(n/2) for every k under convention A (n=100: 7.1, n=500: 15.8, n=3000: 38.7).
+
+Convention B: a 5%-size test rejects with probability 50%
+---------------------------------------------------------
+  affected k  universe n   kappa     known       chi2     max|t|       best  best/known
+           1         100   0.033     2,435     22,608     10,457     10,457       4.3x (max)
+           1         500   0.033     2,435     48,467     13,123     13,123       5.4x (max)
+           1        3000   0.033     2,435    116,307     16,132     16,132       6.6x (max)
+          10         100   0.105       243      2,261      3,391      2,261       9.3x (chi2)
+          10         500   0.105       243      4,847      4,963      4,847      19.9x (chi2)
+          10        3000   0.105       243     11,631      6,871      6,871      28.2x (max)
+         all         100   0.333      24.3        226        921        226       9.3x (chi2)
+         all         500   0.745      4.87       96.9        716       96.9      19.9x (chi2)
+         all        3000   1.826      0.81       38.8        573       38.8      47.8x (chi2)
+
+Convention B critical values: n=100: chi2 124.3, max|t| 3.474, lambda* 25.12; n=500: chi2 553.1, max|t| 3.884, lambda* 53.85; n=3000: chi2 3128.5, max|t| 4.300, lambda* 129.23
+
+Crossover: smallest number of affected stocks k* at which the chi^2 test beats the max test
+  Convention A: n=100: k*=6 (sqrt(n)=10.0); n=500: k*=13 (sqrt(n)=22.4); n=3000: k*=31 (sqrt(n)=54.8)
+  Convention B: n=100: k*=5 (sqrt(n)=10.0); n=500: k*=10 (sqrt(n)=22.4); n=3000: k*=23 (sqrt(n)=54.8)
+
+Monte Carlo verification at the computed horizons (40,000 draws each):
+  n= 500, k=500, conv A, chi2: T=    114 years -> E-stat shift 1.999 null sd (target 2)
+  n= 500, k=500, conv A, max : T=    741 years -> E-stat shift 1.993 null sd (target 2)
+  n= 500, k=500, conv B, chi2: T=   96.9 years -> power 0.496 (target 0.5)
+  n= 500, k=500, conv B, max : T=    716 years -> power 0.498 (target 0.5)
+  n= 500, k= 10, conv A, chi2: T=  5,692 years -> E-stat shift 2.005 null sd (target 2)
+  n= 500, k= 10, conv A, max : T=  4,958 years -> E-stat shift 2.005 null sd (target 2)
+  n= 500, k= 10, conv B, chi2: T=  4,847 years -> power 0.501 (target 0.5)
+  n= 500, k= 10, conv B, max : T=  4,963 years -> power 0.497 (target 0.5)
+  n= 500, k=  1, conv A, chi2: T= 56,921 years -> E-stat shift 2.004 null sd (target 2)
+  n= 500, k=  1, conv A, max : T= 12,431 years -> E-stat shift 1.970 null sd (target 2)
+  n= 500, k=  1, conv B, chi2: T= 48,467 years -> power 0.502 (target 0.5)
+  n= 500, k=  1, conv B, max : T= 13,123 years -> power 0.500 (target 0.5)
+  n= 100, k= 10, conv A, chi2: T=  2,546 years -> E-stat shift 2.001 null sd (target 2)
+  n= 100, k= 10, conv A, max : T=  3,468 years -> E-stat shift 1.989 null sd (target 2)
+  n= 100, k= 10, conv B, chi2: T=  2,261 years -> power 0.503 (target 0.5)
+  n= 100, k= 10, conv B, max : T=  3,391 years -> power 0.499 (target 0.5)
+
+Exploitation: DNX feasible Sharpe ratio S_OPT for the same rows (learner knows the prior)
+------------------------------------------------------------------------------------------
+  Checks: dense ratio -> theta as theta -> 0 and -> 1 for large theta (asserted).
+  Monte Carlo n=500, k=500, T=114: S_OPT exact 0.2508, realized mean 0.2504 (4,000 draws); E[sum s g]/E[sum g^2] = 0.998
+  Monte Carlo n=500, k=10, T=4958: S_OPT exact 0.0543, realized mean 0.0533 (4,000 draws); E[sum s g]/E[sum g^2] = 1.002
+  Monte Carlo n=3000, k=3000, T=46.5: S_OPT exact 0.4050, realized mean 0.4048 (4,000 draws); E[sum s g]/E[sum g^2] = 1.000
+
+  affected k  universe n   kappa  S_OPT/kappa  detect (A)  S_OPT/kappa   years to   years to
+                                      at T=50       years    at detect  50% kappa  90% kappa
+           1         100   0.033        0.024      10,127        0.732      5,781     16,931
+           1         500   0.033        0.011      12,431        0.707      8,190     20,482
+           1        3000   0.033        0.004      15,048        0.685     10,916     24,353
+          10         100   0.105        0.074       2,546        0.516      2,386     11,513
+          10         500   0.105        0.033       4,958        0.515      4,754     15,364
+          10        3000   0.105        0.014       6,769        0.458      7,421     19,365
+         all         100   0.333        0.230         255        0.475        289      2,079
+         all         500   0.745        0.230         114        0.336        289      2,079
+         all        3000   1.826        0.230        46.5        0.222        289      2,079
+
+Reading
+  - Dense error, direction unknown: detection time falls like 1/sqrt(n), not 1/n; it is slower than
+    the known-direction clock by sqrt(n/2) (convention A): 7.1x at n=100, 15.8x at 500, 38.7x at 3,000.
+  - Sparse error: the max test wins below the crossover k*, roughly half of sqrt(n). For a single
+    stock the horizon grows with the universe searched (to leading order 2 log(n) / c^2), so more
+    stocks make a lone error harder to find.
+  - 'best' assumes the outsider knows which regime applies; an adaptive test (higher criticism,
+    Donoho-Jin 2004) or a Bonferroni combination costs a little more.
+  - Exploitation (S_OPT) is a matter of degree, not a date: a learner earns a share of kappa that
+    rises with the per-stock t-ratio sqrt(T) c and falls with sparsity. See the exploitation table.

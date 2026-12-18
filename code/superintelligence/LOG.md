@@ -405,3 +405,204 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   overfull hboxes, 59 pages total: p. 1 title/abstract, p. 2 TOC, pp. 3–48 main body [Sections 1–7],
   pp. 49–54 Appendices A–B, pp. 55–59 References). Title page and all 7 figures visually inspected.
 
+
+## 10. Common-error share in the model-diversity calibration (2026-12-18)
+
+- **Question:** `prop:diversity` (`sec4_portfolio.tex`) splits each model's drift error into a
+  common part c (sd 0.5 pp per stock) and a model-specific part u_k (sd 1.0 pp). That is a
+  common share rho = 20% of individual error variance. Kim, Garg, Peng and Garg (ICML 2025)
+  find much higher cross-model error correlation among LLMs, rising with accuracy. How do the
+  printed numbers depend on rho?
+- **Repeat:** `python3 code/superintelligence/check_diversity_calibration.py` (about 1 second).
+- **Output:** `diversity_calibration.txt`.
+- **Design:** hold individual error variance fixed at 1.25 pp^2 per stock (individual accuracy
+  unchanged) and vary only rho = c_Sigma / (c_Sigma + psi_Sigma).
+- **Results:**
+  - The script reproduces every number currently printed in `sec4_portfolio.tex`
+    (psi_Sigma = 0.007222, 72.0%, 9.03 / 14.44 / 16.25 / 32.5 bp, K = 2 / 6 / 12); asserted.
+  - Evidence (Kim et al.): agreement when both models are wrong is 0.600 on HELM (random 1/3)
+    and 0.423 on HuggingFace (random 0.127). Read as a mixture of shared and independent errors,
+    the shared share is 0.40 and 0.34. On RESUMES the mean residual correlation is about 0.65
+    (Table 8 intercept), an upper bound because the human label noise is common to all
+    residuals. Frontier models sit above the averages.
+  - At rho = 0.5: K = 10 cuts consensus squared error by 45.0% (not 72.0%); pooling gains are
+    5.64 / 9.03 / 10.16 bp at K = 2 / 5 / 10 (20.31 bp at tau = 1, K = 10); K_priv = 1.50 (int 2),
+    K_lic = 4.75 (int 5), K_soc = 9.50 (int 10).
+  - At rho = 0.8 (the swap in `tex/superintelligence/new_literature_notes.md`): 18.0%; 2.26 /
+    3.61 / 4.06 bp (8.12 at tau = 1); K_priv at the corner 1, K_lic = 3.00, K_soc = 6.01.
+  - The ordering K_priv <= K_lic <= K_soc holds for every rho; levels scale with sqrt(1 - rho)
+    and pooling gains with (1 - rho). The exclusive pooler hits the K = 1 corner from rho = 0.65.
+  - Welfare stakes (continuous optima): stopping at K_lic instead of K_soc costs 3.00 bp/yr at
+    rho = 0.2 and 2.38 bp/yr at rho = 0.5. The common core, which no K removes, costs
+    (tau_bar + alpha_real) c_Sigma / 2 = 18.06 bp/yr at rho = 0.2 and 45.14 bp/yr at rho = 0.5.
+    At K_soc the core is 75.0% (rho = 0.2) and 90.9% (rho = 0.5) of the remaining consensus error.
+  - Monte Carlo (400,000 draws) matches E||e_bar||^2 = c_Sigma + psi_Sigma / K within 0.3%.
+- **Correction to the notes file:** `new_literature_notes.md` called this a conflict with
+  `tab:kyle_2x2` (96% common share). It is not: there, sigma_c is the error of one shared model
+  and sigma_eps is manager noise on top of it, so 96% is within-model correlation across users.
+  `prop:diversity` needs cross-model correlation, which is what Kim et al. measure.
+- **Not yet in the paper:** the tex still prints the rho = 20% numbers; no tex file changed.
+  `check_monograph.py` (Prop 4.6 block) still uses sd 0.5 / 1.0 and must change with the tex.
+
+## 11. rho = 0.5 adopted in prop:diversity (2026-12-18)
+
+- **Decision:** the user chose rho = 0.5 as the baseline common-error share (entry 10).
+- **Repeat:** `python3 code/superintelligence/check_monograph.py` (Prop 4.6 block).
+- **Changes:**
+  - `check_monograph.py` now draws c and u_k with variance rho x 1.25 pp^2 and (1 - rho) x 1.25 pp^2
+    per stock (sd 0.791 pp each). It also prints the under-provision cost, the common-core cost and
+    the rho = 0.35 / 0.80 sensitivity. In `monograph.txt` only the Prop 4.6 block changed; all
+    other lines and every `fig_*.dat` file are identical.
+  - `sec4_portfolio.tex`, paragraph after the proof of `prop:diversity`: new numbers (45.0%;
+    5.64 / 9.03 / 10.16 bp; 20.3 bp at tau = 1; K = 2 / 5 / 10 from 1.50 / 4.75 / 9.50), the Kim et
+    al. evidence for rho, the rho = 35% / 80% sensitivity (58.5%, K_soc = 11; 18.0%, K_soc = 6), and
+    the welfare comparison: K_lic = 5 instead of K_soc = 10 costs 2.0 bp/yr (integer optima),
+    the common core costs 45.1 bp/yr and is 90.9% of the consensus error left at K_soc = 10.
+  - `references.bib`: added `KimEtAl2025` (ICML 2025, PMLR 267; checked against the PDF's first page).
+- **Build:** `latexmk -pdf` clean, no warnings or overfull boxes; 70 pages. Text and reference
+  entry checked in the PDF (p. 34 and p. 68).
+- **Not changed:** `check_market_future.py` and `appendix_a.txt` (entry 1) still report the old
+  0.5 / 1.0 pp split. No current tex file cites those numbers.
+
+## 12. Kyle 2x2 table made consistent with rho = 0.5 (2026-12-18)
+
+- **Problem:** after entry 11, `prop:diversity` says distinct models share half their error
+  variance (Kim et al. 2025). The "diverse models" column of `tab:kyle_2x2` assumed zero common
+  error across distinct models (sigma_c = 0, sigma_eps = 1). With a cross-model common share rho
+  of their error variance, 100 such weak managers reach R^2 = 97.1% only at rho = 0; 81.4% at 0.20;
+  78.3% at 0.25; 65.6% at 0.50, below competitive monoculture (79.2%). The table mixed accuracy
+  (weak vs smart) with diversity (shared vs distinct).
+- **Repeat:** `python3 code/superintelligence/check_monograph.py` (Prop 5.6 block).
+- **Fix:** columns now compare the same pool of models used separately or jointly, at equal
+  individual accuracy (individual R^2 = 79.37%). Model error variance 0.25 with cross-model share
+  0.5; manager noise 0.01. Distinct: sigma_c^2 = 0.125, sigma_eps^2 = 0.135. Shared: sigma_c = 0.5,
+  sigma_eps = 0.1 (unchanged).
+  - Distinct models: R^2 = 54.87% (N = 2, lambda = 0.4355), 87.80% (N = 100, lambda = 0.0986),
+    limit 88.89%. Monoculture cells unchanged (53.05%, 79.20%, limit 80.00%).
+  - `prop:kyle_mono` gains one sentence and one proof line: the N -> infinity limit depends on the
+    common variance only, so a market sharing sigma_x^2 beats one sharing sigma_c^2 iff
+    sigma_x^2 < sigma_c^2, whatever individual accuracy (asserted in the script).
+  - Text after the table: 87.8% replaces 97.1% as the benchmark; new sentences give the weak
+    independent case (97.1%), the rho = 0.5 case (65.6%) and the 25% threshold.
+  - The old weak-independent rows (40.0% / 97.1%) stay in `monograph.txt` as a sensitivity.
+- **Build:** clean; 71 pages. The only underfull boxes are in the existing code-repository
+  paragraph of `main.tex` (lines 158-167), not in the changed text. Changed passages checked
+  in the PDF (pp. 45-46).
+- **Related, not changed:** the example after `prop:phase` (sec4, "When humans hold noisy,
+  independent errors") and `cor:finite_N` also assume legacy errors with no common part
+  (e_H = 0). With a common legacy error the paradox needs sigma_AI^2 above that common error.
+  Open item in `tex/superintelligence/new_literature_notes.md`.
+
+## 13. Common human error in the monoculture paradox (2026-12-18)
+
+- **Problem:** the example after `prop:phase` and `cor:finite_N` assume legacy errors with no
+  common part (e_H = 0, or uncorrelated e_j). Both statements are correct under that assumption,
+  but survey expectations are highly correlated across sources and extrapolative
+  (Greenwood and Shleifer 2014), so legacy errors likely share a common part.
+- **Algebra:** e_j = e_c + u_j, common share rho_H of sigma_H^2. The private gain is unchanged.
+  E||e_H||^2 = sigma_H^2 [rho_H + (1 - rho_H)/N]; with E<e_c, e_SI> = kappa,
+  E||e_bar(phi)||^2 = (1-phi)^2 A_N + 2 phi (1-phi) kappa + phi^2 sigma_AI^2.
+  Full adoption worsens consensus error iff sigma_H^2 [rho_H + (1-rho_H)/N] < sigma_AI^2 < sigma_H^2.
+  - Independent AI error (kappa = 0): in the Fig. (b) example (ratio 1/9, large crowd) the paradox
+    fails once rho_H > 1/9; at rho_H = 0.25 full adoption cuts consensus loss 56.25 -> 25 bp.
+  - Inherited core (e_SI = e_c + a): the core is a constant floor and cor:finite_N holds verbatim
+    for the parts beyond it: paradox iff (1-rho_H) sigma_H^2 / N < E||a||^2 < (1-rho_H) sigma_H^2.
+- **Repeat:** `python3 code/superintelligence/check_monograph.py` (new block "Cor 4.2 (common
+  human error)": Monte Carlo with 200,000 draws in 3 cases, within 1%; threshold table; the
+  inherited-core condition asserted for N = 5, 9, 10, 100). No figure data changed.
+- **Tex:** new unnumbered paragraph "When humans share errors" at the end of `sec:phase` in
+  `sec4_portfolio.tex` (PDF p. 29). The proposition, corollary, figure and their numbers are
+  unchanged; no theorem or equation numbers move.
+- **Build:** clean; 71 pages; the only underfull boxes are the existing ones in `main.tex`
+  lines 158-167.
+- **Not changed:** the intro (`sec1_intro.tex`, "destroys the wisdom of crowds") and the
+  conclusion (`sec7_conclusion.tex`) still state the paradox without the idiosyncratic-error
+  qualifier.
+
+## 14. Entries 11-13 withdrawn: tex changes reverted (2026-12-18)
+
+- **Why:** the author had asked for notes in `tex/superintelligence/new_literature_notes.md` only,
+  with no tex edits yet. The tex edits of entries 11-13 were made without that approval.
+- **Reverted to commit 3abe268:** `sec4_portfolio.tex`, `sec5_reflexivity.tex`, `references.bib`,
+  `main.pdf`, `check_monograph.py`, `data/superintelligence/results/monograph.txt`.
+- **Check:** the committed `check_monograph.py` regenerates `monograph.txt` and all `fig_*.dat`
+  files with no difference from the commit.
+- **Kept:** entry 10's analysis (`check_diversity_calibration.py`, `diversity_calibration.txt`).
+  Its asserts reproduce the rho = 0.2 numbers in the committed tex.
+- **Drafts:** the three tex changes are kept as unified diffs against 3abe268 in section 6 of
+  `new_literature_notes.md`. The matching generator code from entries 11-13 must be restored with them.
+
+## 15. Unknown-direction detection rows for tab:detection (2026-12-18)
+
+- **Question:** Panel A of `tab:detection` assumes the outsider knows the direction of the shared
+  drift error. How long does detection take without that knowledge, for dense and sparse errors?
+- **Repeat:** `python3 code/superintelligence/check_detection_unknown.py`
+  (output `data/superintelligence/results/detection_unknown.txt`; NumPy only, seed 20261218).
+- **Setting:** 1 pp per affected stock, 30% residual vol, independent residuals, known covariance;
+  k of n stocks affected, location and signs unknown. Tests: known direction (reproduces Panel A),
+  chi^2 = sum t_i^2 (dense), max |t_i| (sparse). Convention A as Panel B (E[stat] - null mean =
+  2 null sd); convention B (50% power at 5% size) as robustness.
+- **Results (convention A, years, n = 100 / 500 / 3,000):**
+  - All n affected: known 36 / 7.2 / 1.2; chi^2 255 / 114 / 46.5. Ratio sqrt(n/2) for any k
+    (asserted); dense horizon falls like n^(-1/2) instead of n^(-1).
+  - 10 affected: known 360; better of chi^2 and max 2,546 (chi^2) / 4,958 (max) / 6,769 (max).
+  - 1 affected: known 3,600; max test 10,127 / 12,431 / 15,048 (grows with n, ~2 log(n) x 900).
+  - Crossover k* where chi^2 beats max: 6 / 13 / 31 (A), 5 / 10 / 23 (B), about sqrt(n)/2.
+- **Checks:** chi^2 quantiles vs tables (1e-4); noncentral chi^2 power and max|t| null moments vs
+  Monte Carlo; at every computed horizon the simulated tests hit their targets (E-stat within 0.03
+  of 2 null sd; power within 0.004 of 0.5). Bug fixed during the run: 0 x log(0) = NaN in the
+  dense max-test case.
+- **Tex:** not changed. A draft Panel C and draft sentences are in
+  `tex/superintelligence/new_literature_notes.md` (Da-Nagel-Xiu entry). The S_OPT (exploitation)
+  column is still open.
+
+## 16. Exploitation column (DNX S_OPT) and static Kyle collusion benchmark (2026-12-18)
+
+- **Exploitation.** `check_detection_unknown.py` now also computes Da-Nagel-Xiu's feasible Sharpe
+  ratio for each detection row (three-point prior, share rho = k/n at +-1/30; learner knows the
+  prior). S_OPT/kappa = sqrt(E[g^2]/rho), g the posterior sign; dense case g = tanh(theta z).
+  - Dense: share depends only on T: 23% of kappa at 50 years, 50% at 289, 90% at 2,079 years, for
+    any n. At the chi^2 detection horizon only 48% / 34% / 22% is exploitable (n = 100/500/3,000).
+  - Sparse: 0.4-7% of kappa at 50 years; 46-73% at the detection horizon.
+  - Checks: small/large-theta limits; Monte Carlo tower identity and realized Sharpe (dense within
+    0.2%; k = 10 of 500 2% below, finite n).
+- **Collusion benchmark.** New `code/superintelligence/check_kyle_collusion.py`
+  (output `data/superintelligence/results/kyle_collusion.txt`): Nash, tacit cartel (own-signal
+  trading, joint-profit beta, consistent lambda) and one-shot deviation in prop:kyle_mono's model.
+  - Closed forms with m = (N-1) rho_y, x = (2+m)/(2 sqrt(1+m)): pi_N/pi_C = 1/x, pi_d/pi_C = x^2,
+    grim-trigger delta* = 1 - 1/(x^2+x+1). Depends only on N_eff = 1 + (N-1) rho_y.
+  - Collusion gain zero at rho_y = 0; rises with rho_y; delta* also rises with rho_y (harder to
+    sustain under perfect monitoring); monitoring noise falls with rho_y. Net effect needs stage 2.
+  - Checks: identities, grid best responses, market-maker consistency, Monte Carlo profits
+    (400,000 draws), Nash R^2 reproduces tab:kyle_2x2.
+- **Tex:** not changed. Results and draft sentences in `tex/superintelligence/new_literature_notes.md`.
+
+## 17. Literature check and repeated-game collusion (Dou-Goldstein-Ji stage 2) (2026-12-18)
+
+- **Literature check** (Holden-Subrahmanyam 1992, Foster-Viswanathan 1996, in
+  `literature/superintelligence/check/`, read in full). Identical-information collusion ratio and
+  one-period Nash with correlated signals are known. Holden-Subrahmanyam: with a finite horizon the
+  unique outcome is stage Nash each auction, so collusion needs an infinite horizon.
+- **Stage-1 corrections** (`check_kyle_collusion.py`): in prop:kyle_mono's structure rho_y >= a, so
+  the zero-gain point rho_y -> 0 is degenerate (worthless signals); genuine only in a
+  Foster-Viswanathan structure (v = sum of signals), now checked with their M = 3 cases. Closed forms
+  generalized to exchangeable signals. New identity, asserted: tacit cartel profit = informed
+  monopolist seeing all N signals = Foster-Viswanathan's monopolist benchmark.
+- **Stage 2.** New `check_kyle_greenporter.py` (output `kyle_greenporter.txt`): infinitely repeated
+  Kyle game, fresh signals each round, Green-Porter public trigger on the score statistic R A,
+  Nash reversion for T rounds, two monitoring regimes (P: price and value; M: also the shared
+  model's output). Collusive beta solves the Green-Porter first-order condition; global IC checked.
+  - First solver attempt imposed only inequality ICs on a threshold grid and found nothing: with a
+    smooth trigger and two-sided deviations the collusive beta must be the deviator's own optimum
+    (FOC equality). Fixed by solving the FOC for the threshold.
+  - Nothing sustainable for 1 - delta >= 1e-4 per round; false alarms cap the deterrent at
+    (pi - pi_N)/p0. sigma_u drops out (scale invariance), so only delta per round matters.
+  - g at N = 5, 1 - delta = 1e-6: independent errors 0, distinct models P 0.072 / M 0.097, shared
+    model P 0.088 / M 0.137, identical 0.140. Closed forms near Nash: temptation per rent 2 + 4/m;
+    detectability M sqrt((1+s_c^2)/(N(s_y^2+s_e^2))), P 1/sqrt(N(s_y^2+N s_c^2+s_e^2)).
+  - Checks: erfc, quadrature incl. deep tails, Monte Carlo trigger probabilities (1e6 draws), value
+    recursion vs simulated chain, sigma_u invariance, perfect-monitoring benchmark = stage-1 delta*,
+    closed forms of the decomposition.
+- **Tex:** not changed. Results and a draft sentence in `tex/superintelligence/new_literature_notes.md`
+  (bib entry `DouGoldsteinJi2025` drafted in the notes' section 6, NBER number checked on RePEc;
+  not added to references.bib; `DouEtAl2026` in the bib is a different paper).

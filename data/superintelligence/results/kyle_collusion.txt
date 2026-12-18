@@ -1,0 +1,63 @@
+Static collusion benchmark in the Kyle-monoculture model (sigma_s = sigma_u = 1)
+====================================================================================
+
+Checks
+  N=2, rho_y=0.992: Monte Carlo (400,000 draws) Nash 0.2097 vs 0.2105; cartel 0.2227 vs 0.2232; deviation 0.2498 vs 0.2507
+  N=5, rho_y=0.893: Monte Carlo (400,000 draws) Nash 0.0714 vs 0.0715; cartel 0.0931 vs 0.0932; deviation 0.1579 vs 0.1582
+  N=9, rho_y=0.500: Monte Carlo (400,000 draws) Nash 0.0390 vs 0.0393; cartel 0.0526 vs 0.0527; deviation 0.0945 vs 0.0949
+  N=3, rho_y=1.000: Monte Carlo (400,000 draws) Nash 0.1442 vs 0.1443; cartel 0.1667 vs 0.1667; deviation 0.2221 vs 0.2222
+  Asserted: profit identities, delta* formula, best responses on a grid, lambda = Cov(s,Q)/Var(Q),
+  cartel profit = monopolist seeing all N signals.
+
+signals                                        N  rho_y  N_eff  x=pi_C/pi_N  pi_d/pi_C  delta*  R2 Nash  R2 cartel  monitor
+                                                                                                                      noise
+independent errors (old 'diverse' column)      2  0.500   1.50       1.0206     1.0417   0.673    40.0%      33.3%    20.0%
+independent errors (old 'diverse' column)      3  0.500   2.00       1.0607     1.1250   0.686    50.0%      37.5%    25.0%
+independent errors (old 'diverse' column)      5  0.500   3.00       1.1547     1.3333   0.713    62.5%      41.7%    28.6%
+independent errors (old 'diverse' column)      9  0.500   5.00       1.3416     1.8000   0.759    75.0%      45.0%    30.8%
+
+distinct models, rho = 0.5 (draft column)      2  0.893   1.89       1.0513     1.1053   0.683    54.9%      41.9%     5.1%
+distinct models, rho = 0.5 (draft column)      3  0.893   2.79       1.1341     1.2862   0.708    62.9%      42.7%     6.7%
+distinct models, rho = 0.5 (draft column)      5  0.893   4.57       1.3029     1.6975   0.750    71.2%      43.4%     7.9%
+distinct models, rho = 0.5 (draft column)      9  0.893   8.14       1.6020     2.5664   0.807    78.1%      43.9%     8.7%
+
+shared model (monoculture column)              2  0.992   1.99       1.0600     1.1235   0.686    53.1%      39.8%     0.4%
+shared model (monoculture column)              3  0.992   2.98       1.1532     1.3298   0.713    59.8%      39.9%     0.5%
+shared model (monoculture column)              5  0.992   4.97       1.3388     1.7924   0.758    66.5%      39.9%     0.6%
+shared model (monoculture column)              9  0.992   8.94       1.6620     2.7621   0.816    71.9%      40.0%     0.7%
+
+identical information (Dou et al. corner)      2  1.000   2.00       1.0607     1.1250   0.686    66.7%      50.0%     0.0%
+identical information (Dou et al. corner)      3  1.000   3.00       1.1547     1.3333   0.713    75.0%      50.0%     0.0%
+identical information (Dou et al. corner)      5  1.000   5.00       1.3416     1.8000   0.759    83.3%      50.0%     0.0%
+identical information (Dou et al. corner)      9  1.000   9.00       1.6667     2.7778   0.816    90.0%      50.0%     0.0%
+
+Columns: N_eff = 1 + (N-1) rho_y; x = cartel/Nash profit; pi_d/pi_C = one-shot deviation gain;
+delta* = critical discount factor for grim-trigger collusion under perfect monitoring;
+R2 = price informativeness; monitor noise = share of others' unpredictable orders in the price
+noise a colluder faces (vs noise trading), under the cartel strategy.
+
+Limits: rho_y = 1 gives x = (N+1)/(2 sqrt(N)), the classic Kyle oligopoly-vs-monopoly ratio
+(Holden-Subrahmanyam 1992, last auction; Admati-Pfleiderer 1988). rho = 0 gives x = 1, but in
+prop:kyle_mono's structure rho_y >= a, so rho_y -> 0 forces a -> 0 (worthless signals). The
+zero-gain point is genuine only in a Foster-Viswanathan (1996) structure, below.
+
+Foster-Viswanathan (1996) structure, one period (M = 3, v = s_1 + s_2 + s_3, Var(v) = 1)
+  independent           rho = +0.0000: x = pi_C/pi_N = 1.0000, total cartel profit 0.5000 = monopolist knowing v (0.5000); Nash MC 0.1662 vs 0.1667
+  low correlation       rho = +0.1818: x = pi_C/pi_N = 1.0120, total cartel profit 0.5000 = monopolist knowing v (0.5000); Nash MC 0.1642 vs 0.1647
+  negative correlation  rho = -0.2857: x = pi_C/pi_N = 1.0911, total cartel profit 0.5000 = monopolist knowing v (0.5000); Nash MC 0.1520 vs 0.1528
+  Independent pieces: Nash = cartel = monopolist (x = 1). Negative correlation also gives x > 1:
+  then Nash traders under-trade relative to the cartel.
+
+Reading
+  - Gains from tacit collusion exist only through signal correlation: the price-impact externality
+    a manager imposes on the others is proportional to rho_y. Monoculture raises the prize (x).
+    The tacit cartel needs no communication: symmetric own-signal trading replicates the informed
+    monopolist who sees all N signals.
+  - Under perfect monitoring, the same rise makes collusion harder to sustain: delta* = 1 - 1/(x^2+x+1)
+    increases with x, because the one-shot deviation gain (x^2) grows faster than the punishment loss.
+    At rho_y = 1, delta* rises with N, matching Dou et al.'s finding that collusion weakens as I grows.
+  - Monitoring works the other way: shared signals remove the unpredictable part of rivals' orders,
+    so deviations are easier to see. With noisy monitoring (Green-Porter), the net effect of rho_y
+    on sustainability is a race between these two forces; stage 2 needs that repeated game.
+  - Diversity acts like fewer rivals for incentives (N_eff = 1 + (N-1) rho_y) but like more noise
+    trading for monitoring.

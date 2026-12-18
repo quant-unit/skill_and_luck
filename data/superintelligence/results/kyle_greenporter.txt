@@ -1,0 +1,120 @@
+Repeated Kyle game with noisy public monitoring (Green-Porter), prop:kyle_mono signals
+============================================================================================
+
+Checks
+  erfc vs math.erfc (rel. error < 2e-7); trigger quadrature vs a 10x finer grid (< 2e-5);
+  deep tails (k = 8..20): p0 and dp/p0 within 0.1% of a finer, longer grid.
+  regime P, beta'/beta = 1.0, k = 1.0: trigger prob exact 0.1045, Monte Carlo 0.1050 (1,000,000 draws)
+  regime P, beta'/beta = 1.5, k = 1.0: trigger prob exact 0.1316, Monte Carlo 0.1311 (1,000,000 draws)
+  regime P, beta'/beta = 0.7, k = 0.3: trigger prob exact 0.2540, Monte Carlo 0.2534 (1,000,000 draws)
+  regime M, beta'/beta = 1.0, k = 1.0: trigger prob exact 0.1045, Monte Carlo 0.1046 (1,000,000 draws)
+  regime M, beta'/beta = 1.5, k = 1.0: trigger prob exact 0.1338, Monte Carlo 0.1339 (1,000,000 draws)
+  regime M, beta'/beta = 0.7, k = 0.3: trigger prob exact 0.2520, Monte Carlo 0.2516 (1,000,000 draws)
+  value recursion 1.1590 vs simulated phase chain 1.1587 (20,000 paths)
+  sigma_u invariance: g = 0.1371 at sigma_u^2 = 1 and 0.1371 at sigma_u^2 = 4.
+  perfect-monitoring benchmark reaches full collusion exactly at stage 1's delta*.
+  table C closed forms: temptation per rent = 2 + 4/m, m = (N-1) rho_y;
+    detectability M = sqrt((1 + s_c^2) / (N (s_y^2 + s_e^2))), P = 1 / sqrt(N (s_y^2 + N s_c^2 + s_e^2)).
+
+A. Share of the full-collusion gain captured, g, by 1 - delta (per trading round)
+   delta* = full collusion under perfect monitoring (stage 1); every delta here exceeds it,
+   so with perfect monitoring g = 1 in every cell.
+
+N = 2
+signals                         rho_y  monitor  delta*   g at 1-delta =   1e-04   1e-05   1e-06   1e-07   1e-08
+independent errors              0.500      P=M   0.673                    0.000   0.000   0.000   0.000   0.000
+distinct models (rho = 0.5)     0.893        P   0.683                    0.000   0.000   0.000   0.069   0.151
+distinct models (rho = 0.5)     0.893        M   0.683                    0.000   0.000   0.000   0.080   0.162
+shared model                    0.992        P   0.686                    0.000   0.000   0.018   0.113   0.198
+shared model                    0.992        M   0.686                    0.000   0.000   0.041   0.135   0.217
+identical information           1.000      P=M   0.686                    0.000   0.000   0.044   0.139   0.221
+
+N = 5
+signals                         rho_y  monitor  delta*   g at 1-delta =   1e-04   1e-05   1e-06   1e-07   1e-08
+independent errors              0.500      P=M   0.713                    0.000   0.000   0.000   0.000   0.030
+distinct models (rho = 0.5)     0.893        P   0.750                    0.000   0.000   0.072   0.168   0.250
+distinct models (rho = 0.5)     0.893        M   0.750                    0.000   0.000   0.097   0.187   0.264
+shared model                    0.992        P   0.758                    0.000   0.000   0.088   0.190   0.273
+shared model                    0.992        M   0.758                    0.000   0.036   0.137   0.226   0.302
+identical information           1.000      P=M   0.759                    0.000   0.038   0.140   0.229   0.304
+
+N = 9
+signals                         rho_y  monitor  delta*   g at 1-delta =   1e-04   1e-05   1e-06   1e-07   1e-08
+independent errors              0.500      P=M   0.759                    0.000   0.000   0.000   0.000   0.008
+distinct models (rho = 0.5)     0.893        P   0.807                    0.000   0.000   0.000   0.073   0.150
+distinct models (rho = 0.5)     0.893        M   0.807                    0.000   0.000   0.038   0.109   0.178
+shared model                    0.992        P   0.816                    0.000   0.000   0.000   0.069   0.154
+shared model                    0.992        M   0.816                    0.000   0.000   0.065   0.139   0.206
+identical information           1.000      P=M   0.816                    0.000   0.000   0.067   0.141   0.208
+
+B. Best noisy-monitoring scheme at 1 - delta = 1e-06
+signals                         N  monitor      g  on-path      k     T     false     R2     R2
+                                                      iota                  alarm   Nash   path
+independent errors              2      P=M  0.000   (no collusion sustainable)
+independent errors              5      P=M  0.000   (no collusion sustainable)
+independent errors              9      P=M  0.000   (no collusion sustainable)
+distinct models (rho = 0.5)     2        P  0.000   (no collusion sustainable)
+distinct models (rho = 0.5)     2        M  0.000   (no collusion sustainable)
+distinct models (rho = 0.5)     5        P  0.072    0.364  10.27   inf  4.08e-06  71.2%  66.1%
+distinct models (rho = 0.5)     5        M  0.097    0.415  10.48   inf  3.27e-06  71.2%  65.2%
+distinct models (rho = 0.5)     9        P  0.000   (no collusion sustainable)
+distinct models (rho = 0.5)     9        M  0.038    0.215  10.14   inf  4.68e-06  78.1%  75.0%
+shared model                    2        P  0.018    0.145   9.77   inf  6.90e-06  53.1%  52.1%
+shared model                    2        M  0.041    0.256  10.02   inf  5.30e-06  53.1%  51.3%
+shared model                    5        P  0.088    0.423  10.34   inf  3.79e-06  66.5%  60.7%
+shared model                    5        M  0.137    0.494  10.70   inf  2.60e-06  66.5%  59.5%
+shared model                    9        P  0.000   (no collusion sustainable)
+shared model                    9        M  0.065    0.299  10.40   inf  3.58e-06  71.9%  67.7%
+identical information           2      P=M  0.044    0.271  10.06   inf  5.10e-06  66.7%  64.3%
+identical information           5      P=M  0.140    0.499  10.72   inf  2.56e-06  83.3%  74.4%
+identical information           9      P=M  0.067    0.303  10.42   inf  3.50e-06  90.0%  84.6%
+
+C. Why: the two ratios that decide sustainability near the Nash point
+signals                         N  monitor  temptation  detect-   noise   ratio
+                                              per rent  ability   share        
+independent errors              2      P=M       10.00    0.408   33.3%    24.5
+independent errors              5      P=M        4.00    0.258   33.3%    15.5
+independent errors              9      P=M        3.00    0.192   33.3%    15.6
+distinct models (rho = 0.5)     2        P        6.48    0.551   23.4%    11.8
+distinct models (rho = 0.5)     2        M        6.48    0.635    9.7%    10.2
+distinct models (rho = 0.5)     5        P        3.12    0.315   37.6%     9.9
+distinct models (rho = 0.5)     5        M        3.12    0.402    9.7%     7.8
+distinct models (rho = 0.5)     9        P        2.56    0.210   50.0%    12.2
+distinct models (rho = 0.5)     9        M        2.56    0.299    9.7%     8.6
+shared model                    2        P        6.03    0.531   28.8%    11.3
+shared model                    2        M        6.03    0.702    0.8%     8.6
+shared model                    5        P        3.01    0.282   50.0%    10.7
+shared model                    5        M        3.01    0.444    0.8%     6.8
+shared model                    9        P        2.50    0.178   64.2%    14.1
+shared model                    9        M        2.50    0.331    0.8%     7.6
+identical information           2      P=M        6.00    0.707    0.0%     8.5
+identical information           5      P=M        3.00    0.447    0.0%     6.7
+identical information           9      P=M        2.50    0.333    0.0%     7.5
+
+Columns (A, B): g = share of the full-collusion gain captured net of punishment (0 = Nash,
+1 = cartel); iota = collusion intensity on the collusive path; k = trigger threshold (sd of R A
+on path); T = punishment length; false alarm = trigger probability per round on path.
+Columns (C), at beta just below Nash: temptation per rent = (dpi/dbeta') / (pi - pi_N), times
+beta_K (scale-free); detectability = beta_K sd(A) / sd(R), the shift in the trigger statistic
+per unit relative deviation; noise share = part of sd(R)^2 from signal errors; ratio =
+temptation / detectability (lower = collusion sustainable at a lower 1 - delta).
+
+Reading
+  - Within one round a deviator is nearly invisible: Kyle orders are sized to hide in noise
+    trading. Single-round triggers with Nash reversion sustain collusion only for 1 - delta of
+    order 1e-5 or smaller per round, with rare triggers (false alarm ~1e-5) and permanent reversion.
+  - If each round's signal and noise both scale with the round length, the stage game is scale-
+    invariant (sigma_u drops out), so only delta per round matters. Shorter rounds raise delta:
+    the patience needed is a matter of trading frequency, which favours algorithms.
+  - Where collusion is sustainable, correlation helps on both margins that matter: the rent per
+    unit of marginal temptation rises with rho_y, and so does detectability. Stage 1's opposite
+    incentive effect (delta* rising with rho_y) concerns full collusion under perfect monitoring,
+    which noisy monitoring never reaches.
+  - Monoculture helps monitoring only if colluders can see the shared model's output (regime M).
+    If its common error stays hidden (regime P), it adds noise that grows with N: at N = 9 the
+    shared model then does no better than distinct models.
+  - N is non-monotone: temptation per rent (2 + 4/m) falls with N, detectability falls like
+    1/sqrt(N). Collusion is easiest at intermediate N (5 here); at N = 2 the prize is small.
+  - T = inf: collusion ends for good at the first false alarm, after about 1/p0 rounds on average.
+  - Lower bound: single-round triggers and Nash reversion only. Review strategies that pool rounds
+    (Abreu-Milgrom-Pearce 1991) or harsher penal codes (Abreu-Pearce-Stacchetti 1986) sustain more.
