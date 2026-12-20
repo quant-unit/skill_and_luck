@@ -1,0 +1,251 @@
+% ==============================================================================
+% APPENDIX D: TACIT COLLUSION AND MARKET-MAKER MARKUPS IN KYLE--MONOCULTURE
+% ==============================================================================
+\section{Tacit Collusion and Market-Maker Markups in Kyle--Monoculture}\label{app:collusion}
+\renewcommand{\theequation}{D.\arabic{equation}}
+\def\theHequation{D.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{D.\arabic{table}}
+\def\theHtable{D.\arabic{table}}
+\setcounter{table}{0}
+
+\Cref{prop:kyle_mono} solves the static Nash equilibrium among \(N\) informed
+managers sharing a common error \(\sigma_c^2\) against a competitive market
+maker. This appendix develops three extensions cited in \Cref{sec:kyle}:
+(i)~the static cartel and one-shot deviation benchmark
+(\texttt{check\_kyle\_collusion.py}, \texttt{kyle\_collusion.txt});
+(ii)~the infinitely repeated game under \citet{GreenPorter1984} noisy public
+monitoring (\texttt{check\_kyle\_greenporter.py}, \texttt{kyle\_greenporter.txt});
+and (iii)~a reduced-form non-competitive market-maker markup motivated by
+\citet{ColliardFoucaultLovo2026} (\texttt{check\_new\_extensions.py},
+\texttt{new\_extensions.txt}).
+
+\subsection{Static cartel benchmark and perfect-monitoring tension}\label{app:coll_static}
+
+Keep the signal structure of \Cref{prop:kyle_mono}: \(y_j=s+c+\varepsilon_j\)
+with \(\sigma_y^2=\sigma_s^2+\sigma_c^2+\sigma_\varepsilon^2\),
+\(a=\sigma_s^2/\sigma_y^2\), and pairwise signal correlation
+\(\rho_y=(\sigma_s^2+\sigma_c^2)/\sigma_y^2\). Write
+\(m=(N-1)\rho_y\), effective rival count \(N_{\rm eff}=1+m\), and
+\(K_N=2+m\). In a \emph{tacit cartel} (without signal communication), every
+manager trades \(q_j=\beta_C y_j\) maximizing joint informed profit taking
+\(\lambda_C\) as given, with \(\lambda_C=\Cov(s,Q)/\Var(Q)\) consistent with
+\(\beta_C\).
+
+\begin{proposition}[Static collusion benchmark in Kyle--monoculture]\label{prop:app_cartel}
+In \Cref{prop:kyle_mono}, let \(x=K_N/(2\sqrt{N_{\rm eff}})\ge 1\).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item The unique symmetric tacit cartel satisfies
+    \(\lambda_C\beta_C=a/(2 N_{\rm eff})\),
+    \(\lambda_C=a\sqrt{N}\sigma_y/(2\sigma_u\sqrt{N_{\rm eff}})\), and total
+    profit \(\Pi_C=\lambda_C\sigma_u^2=(\sigma_u/2)\sqrt{\Var(\E[s\mid y_1,\dots,y_N])}\)---replicating
+    an informed monopolist who observes all \(N\) signals without communication
+    \citep[cf.][]{FosterViswanathan1996}.
+  \item Relative to stage Nash profit \(\pi_N=\Pi_{\rm inf}/N\) and cartel
+    profit \(\pi_C=\Pi_C/N\), a manager's optimal one-shot deviation against
+    the cartel at \(\lambda_C\) chooses \(\lambda_C\beta_d=a K_N/(4 N_{\rm eff})\)
+    and earns \(\pi_d\), satisfying the exact identities
+    \begin{equation}\label{eq:cartel_ratios}
+      \frac{\pi_C}{\pi_N} = x, \qquad
+      \frac{\pi_d}{\pi_C} = x^2, \qquad
+      \delta^* = \frac{\pi_d-\pi_C}{\pi_d-\pi_N} = 1 - \frac{1}{x^2+x+1},
+    \end{equation}
+    where \(\delta^*\) is the critical discount factor for grim-trigger full
+    collusion under perfect monitoring. Every ratio in \eqref{eq:cartel_ratios}
+    depends on \((N,\rho_y)\) solely through \(N_{\rm eff}=1+(N-1)\rho_y\).
+  \item At \(\rho_y=1\), \(x=(N+1)/(2\sqrt{N})\) recovers the identical-signal
+    oligopoly--monopoly ratio \citep[cf.][]{HoldenSubrahmanyam1992}. Across
+    fixed \(N\), higher signal correlation \(\rho_y\) strictly increases the
+    collusive prize \(x\) and lowers monitoring noise (the share of rivals'
+    unpredictable orders in price noise), yet \emph{raises} \(\delta^*\) under
+    perfect monitoring because \(\pi_d/\pi_C=x^2\) grows faster than
+    \(\pi_C/\pi_N=x\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Joint expected profit given \(\lambda\) is
+\(N\beta(a-\lambda\beta N_{\rm eff})\sigma_y^2\), maximized at
+\(\lambda_C\beta_C=a/(2 N_{\rm eff})\). Imposing
+\(\lambda_C=\Cov(s,Q)/\Var(Q)\) yields \(N\beta_C^2\sigma_y^2 N_{\rm eff}=\sigma_u^2\),
+hence \(\lambda_C\) and \(\Pi_C=\lambda_C\sigma_u^2\); computing
+\(\Var(\E[s\mid y_1,\dots,y_N])=N a^2\sigma_y^2/N_{\rm eff}\) verifies the
+monopolist identity. Comparing \(\lambda_C\) with
+\(\lambda_K=a\sqrt{N}\sigma_y/(\sigma_u K_N)\) gives \(\pi_C/\pi_N=x\). Given
+rivals play \(\beta_C\) at \(\lambda_C\), manager \(j\) maximizes
+\(\beta'(a-\lambda_C\beta'-\lambda_C m\beta_C)\sigma_y^2\), yielding
+\(\lambda_C\beta_d=(a-\lambda_C m\beta_C)/2=a K_N/(4 N_{\rm eff})\) and
+\(\pi_d=\lambda_C\beta_d^2\sigma_y^2=x^2\pi_C\); substituting into
+\(\delta^*=(\pi_d-\pi_C)/(\pi_d-\pi_N)\) yields \eqref{eq:cartel_ratios}.
+\end{proof}
+
+Note that in \Cref{prop:kyle_mono}'s additive signal structure,
+\(\rho_y\ge a>0\), so strictly independent signals (\(\rho_y=0\), where
+\(x=1\)) require a \citet{FosterViswanathan1996} decomposition
+\(s=\sum_j y_j\) (verified in \texttt{kyle\_collusion.txt}, where \(x=1.000\)
+at \(\rho=0\)). Meanwhile, \citet{HoldenSubrahmanyam1992} show that in a
+finitely repeated Kyle auction, unique backward induction collapses to stage
+Nash; sustaining collusion therefore requires an infinite horizon.
+
+\subsection{Infinitely repeated Kyle game with noisy public monitoring}\label{app:coll_gp}
+
+Consider an infinitely repeated version of \Cref{prop:kyle_mono} with fresh
+independent signals each round, common per-round discount factor \(\delta\in(0,1)\),
+and competitive market-maker pricing conditional on the current phase. In the
+collusive phase, all managers play \(\beta\in[\beta_C,\beta_K]\). After each
+round, public realizations reveal an anchor \(A\) and residual order flow
+\(R=Q-N\beta A\): in \textbf{Regime~P} (price and fundamental only), \(A=s\);
+in \textbf{Regime~M} (shared model output also observable after the fact),
+\(A=s+c\). Following \citet{GreenPorter1984}, the cartel triggers \(T\) rounds
+of stage-Nash reversion (\(T=\infty\) allowed) whenever the score statistic
+\(R\cdot A\) exceeds threshold \(\kappa>0\) (indicating that order flow ran
+ahead of the anchor). An equilibrium requires \(\beta\) to satisfy each
+manager's exact first-order condition balancing marginal one-round deviation
+profit against marginal trigger risk, plus global incentive compatibility over
+all \(\beta'\in\R\).
+
+\begin{proposition}[Noisy-monitoring collusion and monoculture]\label{prop:app_gp}
+In the infinitely repeated \citet{GreenPorter1984} Kyle--monoculture game:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Scale invariance in noise trading.} Rescaling \(\sigma_u\) leaves
+    the entire set of sustainable equilibria and the net share
+    \(g=(V_{\rm coll}-V_{\rm Nash})/(V_{\rm cartel}-V_{\rm Nash})\in[0,1]\) of
+    the full-collusion gain captured invariant; only per-round patience
+    \(1-\delta\) matters.
+  \item \emph{Near-Nash sustainability ratios.} Writing \(m=(N-1)\rho_y\),
+    near the Nash boundary (\(\beta\uparrow\beta_K\)) the scale-free marginal
+    temptation per unit of collusive rent and the detectability of a unit
+    relative deviation (shift in \(\E[R A]/\mathrm{sd}(R A)\) per unit
+    \(\Delta\beta/\beta_K\)) have exact closed forms
+    \begin{equation}\label{eq:gp_ratios}
+      \frac{\beta_K\,\partial\pi/\partial\beta'}{\pi-\pi_N}
+        \longrightarrow 2 + \frac{4}{m}, \qquad
+      \mathrm{Det}_{\rm M} = \sqrt{\frac{1+\sigma_c^2}{N(\sigma_y^2+\sigma_\varepsilon^2)}}, \qquad
+      \mathrm{Det}_{\rm P} = \frac{1}{\sqrt{N(\sigma_y^2+N\sigma_c^2+\sigma_\varepsilon^2)}}
+    \end{equation}
+    (normalized at \(\sigma_s=1\)). Consequently, higher signal correlation
+    helps on \emph{both} margins in Regime~M---lowering temptation per rent and
+    raising detectability---whereas an unobservable common error in Regime~P
+    adds monitoring noise that grows with \(N\). Because temptation per rent
+    declines in \(N\) while detectability falls as \(N^{-1/2}\), sustainable
+    collusion is non-monotone in \(N\), peaking at intermediate oligopoly
+    counts.
+\end{enumerate}
+\end{proposition}
+
+\Cref{tab:coll_summary} reports the static benchmark and exact numerical
+solutions of the Green--Porter recursion (\texttt{kyle\_greenporter.txt},
+verified against \(10^6\)-draw Monte Carlo trigger probabilities and
+\(20{,}000\)-path phase simulations). Three lessons follow. First, because Kyle
+orders hide inside noise trading, single-round triggers cannot sustain any
+collusion for \(1-\delta\ge 10^{-4}\) per round; positive collusion requires
+high-frequency patience (\(1-\delta\lesssim 10^{-5}\), i.e., rounds of minutes
+at a \(5\%\) annual rate), rare triggers (false-alarm rates
+\(3\text{--}7\times 10^{-6}\)), and permanent Nash reversion (\(T=\infty\)).
+This reconciles directly with \citet[Proposition~3.1]{DouGoldsteinJi2025}, who
+rule out price-trigger collusion in the pure Kyle limit at fixed \(\rho=0.95\)
+(finding Q-learning over-pruning instead), and matches their non-monotone
+concentration finding (price-trigger collusion declines only for \(I\ge 4\)).
+Second, comparing like for like---a shared model in Regime~M against distinct
+models in Regime~P at \(1-\delta=10^{-6}\)---monoculture roughly doubles
+sustainable collusion at \(N=5\) (\(g=0.137\) versus \(0.072\), cutting
+on-path \(R^2\) from \(66.5\%\) to \(59.5\%\)) and is the only regime
+sustaining collusion at \(N=2\) (\(0.041\)) or \(N=9\) (\(0.065\)). Third,
+single-round triggers with Nash reversion are a \emph{lower bound}: pooling
+multiple rounds via review strategies \citep{AbreuMilgromPearce1991} or
+harsher penal codes can sustain larger gains, while private monitoring across
+distinct models would make common triggers harder still.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Static and noisy-monitoring collusion in Kyle--monoculture
+(\(\sigma_s=\sigma_u=1\)).} Signal parameterizations match \Cref{tab:kyle_2x2}
+plus independent errors (\(\sigma_c=0,\sigma_\varepsilon=1\)) and identical
+information (\(\sigma_c=\sigma_\varepsilon=0\)). Entries show static cartel/Nash ratio \(x_5\), perfect-monitoring \(\delta^*_5\),
+near-Nash ratio (temptation/detectability from \eqref{eq:gp_ratios}) at \(N=5\),
+and net Green--Porter collusion share \(g_N\) at \(1-\delta=10^{-6}\) for
+\(N\in\{2,5,9\}\) (\texttt{kyle\_collusion.txt}, \texttt{kyle\_greenporter.txt}).}
+\label{tab:coll_summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\textbf{Signal structure (mon.)} & \(\rho_y\) & \(x_5\) & \(\delta^*_5\) & \textbf{Ratio}\(_5\) & \(g_2\) & \(g_5\) & \(g_9\) \\
+\midrule
+Independent errors (P\(=\)M) & 0.500 & 1.155 & 0.713 & 15.5 & 0.000 & 0.000 & 0.000 \\
+Distinct, \(\rho=0.5\) (P) & 0.893 & 1.303 & 0.750 & 9.9 & 0.000 & 0.072 & 0.000 \\
+Distinct, \(\rho=0.5\) (M) & 0.893 & 1.303 & 0.750 & 7.8 & 0.000 & 0.097 & 0.038 \\
+Shared model (P) & 0.992 & 1.339 & 0.758 & 10.7 & 0.018 & 0.088 & 0.000 \\
+Shared model (M) & 0.992 & 1.339 & 0.758 & 6.8 & 0.041 & 0.137 & 0.065 \\
+Identical info (P\(=\)M) & 1.000 & 1.342 & 0.759 & 6.7 & 0.044 & 0.140 & 0.067 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Reduced-form market-maker markups}\label{app:coll_markup}
+
+\Cref{prop:kyle_mono} assumes a zero-profit market maker.
+\citet{ColliardFoucaultLovo2026} demonstrate that Q-learning market makers
+charge persistent markups above competitive quotes---and show in their
+Section~6.2 and Online Appendix~6 that even an \emph{omniscient}
+(superintelligent) market maker facing a Q-learning rival optimally
+accommodates its markup at the monopoly spread rather than undercutting it.
+To see how a market-maker markup interacts with monoculture and informed
+competition \(N\), replace competitive pricing in \Cref{prop:kyle_mono} with
+the reduced-form markup rule \(\lambda=\eta\,\Cov(s,Q)/\Var(Q)\) for
+\(\eta\ge 1\) (\(\eta=1\) recovers \Cref{prop:kyle_mono}).
+
+\begin{proposition}[Kyle--monoculture with a market-maker markup]\label{prop:app_markup}
+In \Cref{prop:kyle_mono}, suppose the market maker sets \(P=\lambda Q\) with
+\(\lambda=\eta\,\Cov(s,Q)/\Var(Q)\) (\(\eta\ge 1\)). Let
+\(K_N=2+(N-1)\rho_y\) and \(F_N=1+(\eta-1)K_N\). In the unique symmetric linear
+Nash equilibrium among the \(N\) informed managers,
+\begin{equation}\label{eq:kyle_markup}
+\begin{gathered}
+  \beta = \frac{\beta_K}{\sqrt{F_N}}, \qquad
+  \lambda = \lambda_K\sqrt{F_N}, \qquad
+  \Corr(s,P)^2 = \frac{R_K^2}{\eta}, \\[3pt]
+  \Pi_{\rm inf} = \frac{\lambda_K\sigma_u^2}{\sqrt{F_N}}, \qquad
+  \Pi_{\rm MM} = \frac{(\eta-1)K_N}{F_N}\,\lambda\sigma_u^2,
+\end{gathered}
+\end{equation}
+where \((\beta_K,\lambda_K,R_K^2)\) are the competitive values of
+\eqref{eq:kyle_eq}--\eqref{eq:kyle_r2}, and \(\Pi_{\rm inf}+\Pi_{\rm MM}=\lambda\sigma_u^2\).
+For any \(\eta>1\), as \(N\to\infty\) informed profits vanish
+(\(\Pi_{\rm inf}\to 0\)), yet price impact and market-maker rents remain
+strictly positive while price informativeness stays bounded below the
+competitive monoculture ceiling:
+\begin{equation}\label{eq:kyle_markup_lim}
+  \lambda \longrightarrow \frac{\sigma_s^2}{\sigma_u\sqrt{\sigma_s^2+\sigma_c^2}}\sqrt{\eta-1} > 0,
+  \qquad
+  \Pi_{\rm MM} \longrightarrow \lambda_\infty\sigma_u^2 > 0,
+  \qquad
+  \Corr(s,P)^2 \longrightarrow \frac{\sigma_s^2}{\eta(\sigma_s^2+\sigma_c^2)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Each informed manager's best response taking \(\lambda\) as given is unchanged:
+\(\lambda\beta=a/K_N\). Multiplying
+\(\lambda=\eta N\beta a\sigma_y^2/[N\beta^2\sigma_y^2(K_N-1)+\sigma_u^2]\) by
+\(\beta\) and substituting \(\lambda\beta=a/K_N\) gives
+\(N\beta^2\sigma_y^2[\eta K_N-(K_N-1)]=\sigma_u^2\), i.e.,
+\(N\beta^2\sigma_y^2=\sigma_u^2/F_N\), yielding \(\beta\) and \(\lambda\).
+Then \(\Var(Q)=\sigma_u^2\eta K_N/F_N\) gives
+\(\Corr(s,P)^2=\Cov(s,Q)^2/[\sigma_s^2\Var(Q)]=N a/(\eta K_N)=R_K^2/\eta\);
+\(\Pi_{\rm inf}=N\beta(a/K_N)\sigma_y^2=\lambda_K\sigma_u^2/\sqrt{F_N}\); and
+\(\Pi_{\rm MM}=\lambda\Var(Q)-\Cov(s,Q)=(\eta-1)\Cov(s,Q)=(\eta-1)K_N\Pi_{\rm inf}\).
+Taking \(N\to\infty\) with \(K_N\sim N\rho_y\) and
+\(a/\sqrt{\rho_y}=\sigma_s^2/(\sigma_y\sqrt{\sigma_s^2+\sigma_c^2})\) yields
+\eqref{eq:kyle_markup_lim}.
+\end{proof}
+
+Numerically (\texttt{new\_extensions.txt}, verified by \(400{,}000\)-draw Monte
+Carlo), a \(50\%\) markup (\(\eta=1.50\)) in the shared-monoculture column of
+\Cref{tab:kyle_2x2} (\(\sigma_c=0.5,\sigma_\varepsilon=0.1\)) drives informed
+profits from \(0.267\) at \(N=2\) down to \(0.012\) at \(N=100\), yet lifts
+market-maker rents from \(0.399\) to \(0.623\) (limit \(0.632\)) while holding
+price impact near \(0.636\) (limit \(0.632\)) and capping \(R^2\) at \(52.8\%\)
+(limit \(53.3\%\), versus \(80.0\%\) competitively). Increasing informed
+competition \(N\) therefore transfers rents from informed traders to a
+non-competitive market maker rather than to noise traders.

@@ -391,3 +391,182 @@ using \(a_0'(e)=-1\). Part~(iii) follows from \Cref{prop:foresight}(iii) (since
 at common \(\tau_i=\bar\tau\). Part~(iv) combines \Cref{prop:payout} with
 \(g(\gop+(1-\theta_{\rm tr})h_W)=g(\gop)-\tfrac{1}{2}(1-\theta_{\rm tr})^2\norm{h_W}^2\).
 \end{proof}
+
+
+\subsection{Proof of \texorpdfstring{\Cref{cor:horizon_tilt}}{Corollary~\ref{cor:horizon_tilt}} and the Gaussian \texorpdfstring{\(\varepsilon\)}{epsilon}-AIEMH bound}\label{app:proofs_new}
+
+\begin{proof}[Proof of \Cref{cor:horizon_tilt}]
+At date~\(t\), conditional on \(\calF_t\), the shocks
+\(\varepsilon_{t+1},\dots,\varepsilon_{t+j}\) are independent Gaussian random
+variables with conditional means
+\(\hat\varepsilon_{t,m}=\sum_{k=m}^\infty \eta_{t+m-k,k}\) and conditional
+variances \((1-\psi_m)s^2\), since
+\(\sum_{k=0}^{m-1}(\psi_k-\psi_{k+1})=\psi_0-\psi_m=1-\psi_m\). Hence
+\[
+  \E_t[D_{t+j}] = D_t \exp\!\left(jg + \sum_{m=1}^j \hat\varepsilon_{t,m}
+    + \frac{s^2}{2}\sum_{m=1}^j(1-\psi_m)\right).
+\]
+At date~\(t+1\), observing the independent news vector
+\(\{\eta_{t+1,k}\}_{k\ge 0}\) updates each \(\hat\varepsilon_{t+1,m-1}=\hat\varepsilon_{t,m}+\eta_{t+1,m-1}\)
+and reduces the remaining variance of \(\varepsilon_{t+m}\) by
+\(v_m=(\psi_{m-1}-\psi_m)s^2=\Var(\eta_{t+1,m-1})\). Thus
+\[
+  \frac{\E_{t+1}[D_{t+j}]}{\E_t[D_{t+j}]}
+  = \prod_{m=1}^j M_m =: Z_j,
+  \qquad
+  M_m = \exp\!\left(\eta_{t+1,m-1} - \tfrac{1}{2}v_m\right),
+\]
+where the factors \(M_m\) are independent unit-mean lognormal random variables
+with \(\E_t[M_m^2]=e^{v_m}\). For any \(1\le j\le \ell\), independence of
+\(\{M_m\}\) yields
+\[
+  \Cov_t(Z_j,Z_\ell) = \E_t[Z_j Z_\ell]-1
+  = \prod_{m=1}^j \E_t[M_m^2] - 1
+  = \exp\!\left(\sum_{m=1}^j v_m\right)-1
+  = e^{(1-\psi_{\min(j,\ell)})s^2}-1.
+\]
+For an \(m\)-period dividend strip, \(P_t^{(m)}=R^{-m}\E_t[D_{t+m}]\) and
+\(P_{t+1}^{(m)}=R^{-(m-1)}\E_{t+1}[D_{t+m}]=R\,P_t^{(m)}Z_m\) (with
+\(P_{t+1}^{(1)}=D_{t+1}\)), so \(R_{t+1}^{(m)}=R Z_m\) has mean \(R\) and
+variance \(\Var_t(R_{t+1}^{(m)})=R^2(e^{(1-\psi_m)s^2}-1)\). Along the expected
+dividend path \(\E_t[D_{t+j}]=D_t G^j\), \(P_t=\Pi D_t=\frac{\rho}{1-\rho}D_t\)
+and \(R_{t+1}=R(1-\rho)\sum_{j=1}^\infty \rho^{j-1}Z_j\). Grouping terms in
+\(\Var_t(R_{t+1})=R^2(1-\rho)^2\sum_{j,\ell\ge 1}\rho^{j+\ell-2}\Cov_t(Z_j,Z_\ell)\)
+by \(m=\min(j,\ell)\) yields total weight
+\[
+  (1-\rho)^2\left(\rho^{2(m-1)} + 2\rho^{m-1}\sum_{\ell=m+1}^\infty \rho^{\ell-1}\right)
+  = (1-\rho)^2\rho^{2(m-1)}\left(1+\frac{2\rho}{1-\rho}\right)
+  = (1-\rho^2)\rho^{2(m-1)},
+\]
+proving \eqref{eq:horizon_profile}. Setting \(\psi_1=\dots=\psi_H=1\) and
+\(\psi_{m>H}=0\) gives
+\(\Var_t(R_{t+1})=R^2(1-\rho^2)(e^{s^2}-1)\sum_{m=H+1}^\infty\rho^{2(m-1)}=\rho^{2H}R^2(e^{s^2}-1)\),
+recovering \Cref{prop:foresight}(iii).
+
+For part~(ii), let \(f(\psi)=e^{(1-\psi)s^2}-1\), which is strictly decreasing
+and strictly convex in \(\psi\) with \(f'(\psi)=-s^2 e^{(1-\psi)s^2}\). For any
+monotone profile \(\psi_1\ge\psi_2\ge\dots\ge\psi_H\) and any feasible shift
+raising \(\psi_1\) by \(\Delta\psi_S>0\) and lowering \(\psi_2,\dots,\psi_H\)
+by \(\Delta\psi_L>0\), convexity and monotonicity give
+\[
+  f(\psi_1+\Delta\psi_S)-f(\psi_1) > f'(\psi_1)\Delta\psi_S, \qquad
+  f(\psi_m-\Delta\psi_L)-f(\psi_m) > -f'(\psi_m)\Delta\psi_L \ge -f'(\psi_1)\Delta\psi_L
+\]
+for every \(m=2,\dots,H\). Weighting by \((1-\rho^2)\rho^{2(m-1)}\) and summing
+gives
+\[
+  \Delta\Var_t(R_{t+1}) > R^2 s^2 e^{(1-\psi_1)s^2}
+  \Big[(\rho^2-\rho^{2H})\Delta\psi_L - (1-\rho^2)\Delta\psi_S\Big],
+\]
+which is strictly positive whenever \eqref{eq:tilt_cutoff} holds; expanding
+\(f(\psi)=(1-\psi)s^2+O(s^4)\) shows \eqref{eq:tilt_cutoff} is exact to
+leading order \(O(s^2)\) (and exact for infinitesimal changes around any flat
+baseline).
+\end{proof}
+
+\begin{proof}[Proof of the Gaussian \(\varepsilon\)-AIEMH bound \eqref{eq:aiemh_rho}]
+Consider \(k\ge 2\) symmetric models with drift errors \(e_j=c+u_j\) satisfying
+\(\E[\dual{c}^2]=c_\Sigma\), \(\E[\dual{u_j}^2]=\psi_\Sigma\), total
+individual squared error \(\sigma^2=c_\Sigma+\psi_\Sigma\), and common share
+\(\rho=c_\Sigma/\sigma^2\). The equal-weight \(k\)-model ensemble has error
+\(\bar e_{(k)}=c+k^{-1}\sum_{j=1}^k u_j\), whose expected squared error is
+\(\sigma^2[\rho+(1-\rho)/k]\). If no \(k\)-model ensemble improves on the
+single-model scaling frontier \(\sigma^2-\Delta_{\rm scale}(k)\) by more than
+\(\varepsilon\ge 0\), then
+\[
+  \sigma^2\!\left(\rho+\frac{1-\rho}{k}\right) \ge \sigma^2 - \Delta_{\rm scale}(k) - \varepsilon.
+\]
+Rearranging \((1-\rho)(k-1)/k \le [\Delta_{\rm scale}(k)+\varepsilon]/\sigma^2\)
+gives \eqref{eq:aiemh_rho} directly, and taking \(k\to\infty\) yields the
+limiting bound.
+\end{proof}
+
+\subsection{Unknown-direction drift detection and feasible exploitation}\label{app:proofs_detection}
+
+This subsection records the formulas behind \Cref{tab:detection} Panel~C
+(\texttt{check\_detection\_unknown.py}, \texttt{detection\_unknown.txt}).
+Consider \(n\) stocks with known independent residual volatility \(\sigma=30\%\),
+of which \(k\in\{1,\dots,n\}\) carry a shared drift error of magnitude
+\(\pm 1\)~pp (\(c=0.01/0.30=1/30\), so \(\kappa^2=k c^2\)) with unknown
+locations and signs. Over \(T\) calendar years, the standardized residual-mean
+statistics satisfy \(t_i\sim N(\pm\theta,1)\) on the \(k\) affected stocks
+(\(\theta=\sqrt{T}c\)) and \(t_i\sim N(0,1)\) on the remaining \(n-k\)
+stocks, independently across \(i=1,\dots,n\).
+
+\paragraph{Dense (\(\chi^2\)) and sparse (\(\max|t|\)) detection.}
+The omnibus quadratic statistic \(S_\chi=\sum_{i=1}^n t_i^2\) follows a
+noncentral \(\chi_n^2(T\kappa^2)\) distribution with null mean \(n\), null
+standard deviation \(\sqrt{2n}\), and expected shift \(\E[S_\chi]-n=T\kappa^2\)
+\citep[cf.][]{GibbonsRossShanken1989}. Reaching a two-null-standard-deviation
+expected shift (Convention~A, matching Panel~B of \Cref{tab:detection})
+requires
+\begin{equation}\label{eq:chi2_horizon}
+  T_{\chi^2} = \frac{2\sqrt{2n}}{\kappa^2}
+  = \sqrt{\frac{n}{2}}\,\frac{4}{\kappa^2}
+  = \sqrt{\frac{n}{2}}\,T_{\rm known},
+\end{equation}
+slower than the known-direction horizon by \(\sqrt{n/2}\) for every \(k\). In
+the dense case \(k=n\), \(T_{\chi^2}=2\sqrt{2}/(c^2\sqrt{n})\) declines like
+\(n^{-1/2}\) rather than \(n^{-1}\) (\(255\), \(114\), and \(46.5\)~years at
+\(n=100,500,3{,}000\)). For sparse errors, the extreme-value statistic
+\(M_n=\max_{1\le i\le n}|t_i|\) has survival function
+\(\Plaw(M_n>x)=1-[\Phi(x)-\Phi(-x)]^{n-k}[\Phi(x-\theta)-\Phi(-x-\theta)]^k\),
+from which \(\E[M_n]\) and its null moments are integrated numerically. Under
+Convention~A, \(\chi^2\) beats \(\max|t|\) once \(k\ge k^*=6,13,31\) for
+\(n=100,500,3{,}000\) (roughly \(\sqrt{n}/2\), the sparse--dense boundary of
+\citealp{DonohoJin2004}); at \(k=1\), \(T_{\max}\approx (2\log n)/c^2\) grows
+with \(n\) (\(10{,}127\), \(12{,}431\), and \(15{,}048\)~years). Convention~B
+(\(50\%\) power at \(5\%\) size) yields the same qualitative pattern
+(\(226\), \(96.9\), and \(38.8\)~years dense; crossover \(k^*=5,10,23\)).
+
+\paragraph{Feasible exploitation \(S_{\rm OPT}\) and selection slowdown.}
+Following \citet[Theorem~3, Corollary~2]{DaNagelXiu2024}, place a three-point
+symmetric prior assigning probability \(\rho_{\rm sp}=k/n\) to \(\alpha_i=\pm c\)
+(equally likely) and \(1-\rho_{\rm sp}\) to \(\alpha_i=0\). Given \(t_i=z\),
+the Bayes-optimal posterior sign is
+\begin{equation}\label{eq:dnx_gpost}
+  g(z;\theta,\rho_{\rm sp})
+  = \frac{\rho_{\rm sp}e^{-\theta^2/2}\sinh(\theta z)}
+         {(1-\rho_{\rm sp})+\rho_{\rm sp}e^{-\theta^2/2}\cosh(\theta z)},
+\end{equation}
+reducing to \(g(z)=\tanh(\theta z)\) in the dense case \(\rho_{\rm sp}=1\). By
+the tower property, the maximal out-of-sample Sharpe ratio attainable from \(T\)
+years of returns satisfies
+\(S_{\rm OPT}/\kappa = \sqrt{\E[g(Z;\theta,\rho_{\rm sp})^2]/\rho_{\rm sp}}\),
+where \(Z\) is drawn from the marginal mixture
+\((1-\rho_{\rm sp})N(0,1)+\tfrac{1}{2}\rho_{\rm sp}[N(\theta,1)+N(-\theta,1)]\).
+In the dense case, \(S_{\rm OPT}/\kappa\) depends only on \(T\) (\(0.230\) at
+\(T=50\)~years, \(0.50\) at \(289\)~years, and \(0.90\) at \(2{,}079\)~years
+for any \(n\)). Plugging \(S_{\rm OPT}\) into \Cref{prop:clock,prop:payout}
+scales the entrant's optimal log-growth drift from \(\tfrac{1}{2}\kappa^2\) to
+\(\tfrac{1}{2}S_{\rm OPT}^2\) (verified by Monte Carlo in
+\texttt{new\_extensions.txt}), slowing selection by \((\kappa/S_{\rm OPT})^2=19.0\times\)
+at \(T=50\)~years in the dense case and \(900.6\times\) for \(k=10\) of \(500\).
+
+\subsection{Mapping cross-model agreement to the common-error share \texorpdfstring{\(\rho\)}{rho}}\label{app:proofs_rho}
+
+The baseline \(\rho=50\%\) and frontier sensitivity \(\rho\approx 80\%\) in
+\Cref{sec:diversity} convert benchmark multiple-choice agreement from
+\citet{KimEtAl2025} and \citet{GoelEtAl2026} into the Gaussian variance share
+\(\rho=c_\Sigma/(c_\Sigma+\psi_\Sigma)\) (\texttt{check\_kim\_mapping.py},
+\texttt{check\_goel\_union.py}). On a \(K_{\rm opt}\)-option question, let
+model \(m\) assign latent score \(S_{m,1}=d_m+\sqrt{\rho}\,C_1+\sqrt{1-\rho}\,U_{m,1}\)
+to the correct option and \(S_{m,r}=\sqrt{\rho}\,C_r+\sqrt{1-\rho}\,U_{m,r}\)
+to each wrong option \(r=2,\dots,K_{\rm opt}\), with independent standard
+normal \(C_r,U_{m,r}\) and margin \(d_m\) calibrated to match model \(m\)'s
+accuracy (optionally adding shared question-difficulty dispersion \(s_d\)).
+Because choosing the same wrong option is convex in \(\rho\), a naive linear
+excess-agreement share \((A-A_0)/(1-A_0)\) understates \(\rho\) by up to
+\(0.25\) on 10-option benchmarks. Inverting the latent-Gaussian mapping on
+\citet{KimEtAl2025}'s cross-provider intercepts yields \(\rho\approx 0.39\)--\(0.52\)
+on HELM (\(K_{\rm opt}=4\)), \(0.51\)--\(0.62\) on HuggingFace (\(K_{\rm opt}\in\{5,10\}\)),
+and at most \(0.65\) directly from RESUMES residual correlations (an upper
+bound due to shared human-label noise), rising to \(0.62\)--\(0.75\) for HELM
+pairs one standard deviation above mean accuracy (\texttt{kim\_mapping.txt}).
+On \citet{GoelEtAl2026}'s January~2025 MMLU market, the eight-model error union
+(\(30.1\%\) versus \(70.2\%\) under independence) alone is confounded by shared
+question difficulty \(s_d\), but jointly fitting the composition of the \(707\)
+cross-provider unanimous-correction overrides (\(394\) to correct, \(236\) to
+wrong, and \(77\) wrong-to-wrong, which require both panelists to pick the same
+wrong option) pins down \(\rho\in[0.81,0.84]\) with modest shared difficulty
+(\(s_d\approx 0.75\); \texttt{goel\_union.txt}).

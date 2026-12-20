@@ -200,15 +200,21 @@ total wealth, respectively. At \(S_M=0.20\) and \(\bar\tau=0.75\) (matching
 Thus, any maximal Sharpe ratio far above the market's must reflect consensus
 error \(z\), trading frictions, rare-disaster jump premia (\Cref{rem:jumps}), or finite-sample estimation error---not simple
 static risk compensation (and keeping \(S^*\) near \(S_M\) requires a separate
-bound on \(\norm{u}\)). Adding intertemporal hedging (\Cref{sec:icapm}) offers
+bound on \(\norm{u}\)). Even among frictionless Bayes-optimal learners,
+\citet{DaNagelXiu2024} show that weak and rare residual alphas can leave the
+infeasible Sharpe ratio \(S^*\) large (\(4.8\)--\(20\) in-sample) while
+capping the feasible out-of-sample Sharpe ratio at \(0.61\)--\(0.82\). Adding intertemporal hedging (\Cref{sec:icapm}) offers
 no easy escape: it lifts \(S^*\) above \(S_M\) \emph{only} through the
 market-orthogonal component of aggregate intertemporal hedging demand, so the
 same \(109\%\)--\(370\%\) volatility bound applies to the combined orthogonal
 hedge book. Universal adoption of a
-common model eliminates disagreement among its users (reducing consensus error
+common model \emph{that forms the whole forecast} eliminates disagreement among its users (reducing consensus error
 only to the extent the shared model improves on the crowd's aggregate forecast),
 echoing the \(26\%\) out-of-sample and \(58\%\) post-publication decay documented across \(97\) predictors by
-\citet{McLeanPontiff2016}, while leaving the hedge-premium term in
+\citet{McLeanPontiff2016}---updated to a \(47\%\) pooled post-publication
+decline across \(210\) predictors through \(2024\) by \citet{MengChen2026}, who
+find that the \(2023\)--\(2024\) window has too little statistical power to
+isolate an AI-specific acceleration---while leaving the hedge-premium term in
 \eqref{eq:capm_alpha} untouched. Notice also a subtle blind spot of
 \eqref{eq:capm_alpha}: if a common error is proportional to market betas
 (\(z=e\beta\) for any scalar \(e\), since \(m^\top\beta=1\); reducing to
@@ -232,17 +238,33 @@ year and \(64.5\%\) at ten; with \(s=3\)~pp, the cross-sectional correlation is
 \(0.10\) at \(1\) year, \(0.22\) at \(5\), and \(0.30\) at \(10\)
 (\texttt{appendix\_c.txt}). Single-stock conviction remains dominated by luck;
 a system's epistemic edge comes from pooling weak signals across hundreds of
-independent stocks, not from declaring a single winner.
+independent stocks, not from declaring a single winner. Early LLM evidence
+matches this split: on post-knowledge-cutoff headlines,
+\citet{LopezLiraTang2026} find that GPT-4 reaches a \(93.3\%\) daily
+portfolio hit rate on the non-tradable initial reaction yet only \(58.1\%\) on
+the tradable subsequent drift (concentrated in small-cap negative news, with
+value-weighted Sharpe dropping from \(0.56\) before costs to \(-0.40\) at
+\(5\)~bp); likewise, on contemporaneous earnings-announcement rank returns,
+\citet{KoijenLevy2026} show that optimized agentic models more than double
+explained variance from \(5.0\%\)--\(7.5\%\) to \(17.1\%\), still leaving
+roughly \(83\%\) of single-event return variance uncaptured.
 \end{remark}
 
 \subsection{Epistemic limits: intelligence is not information}\label{sec:epistemic}
 
 Why should a superintelligent market ever suffer a shared error \(z\neq 0\)?
-Because \emph{infinite compute cannot create independent history}. Rather than
+Because \emph{infinite compute cannot create independent history}. In general
+form, \citet[Theorem~2]{DaNagelXiu2024} prove that the information set---not
+the sophistication of the statistical learner---bounds the attainable Sharpe
+ratio of any strategy (see also \citealp[Theorem~6]{Ingersoll1984}, where
+estimation error inflates effective residual covariance). Rather than
 assuming systems learn an exogenous constant drift \(\mu\) from returns (which
 would conflict with equilibrium \eqref{eq:clearing}, where \(\mu\) depends on
 \(\bar e\) itself), we place Bayesian learning on \emph{primitive cash-flow
-loadings} \citep[cf.][]{MartinNagel2022}.
+loadings} \citep[cf.][]{MartinNagel2022}: \Cref{prop:char_floor} gives the
+structural, shared-error floor \emph{within} a \(p\)-characteristic model,
+complementing \citet{DaNagelXiu2024}'s statistical limit on exploiting weak
+and rare residual alphas \emph{outside} it.
 
 \begin{proposition}[Characteristic-learning floor and structural breaks]\label{prop:char_floor}
 Suppose log dividend growth obeys \(\Delta d_{t+1}=X\theta+\varepsilon_{t+1}\)
@@ -304,7 +326,13 @@ falling from \(1.000\) at \(5\)~years to \(0.707\) at \(10\), \(0.500\) at
 \(20\), and \(0.316\) at \(50\)~years; in mean-squared units, \(p/T_{\rm post}\)
 falls from \(1.00\) to \(0.10\)). When AI itself transforms the real economy, it triggers
 precisely the structural break of part~(ii), discarding decades of pre-AI
-training data. This complements \citet{MartinNagel2022}---where high-dimensional
+training data. Moreover, over a fixed calendar span \(T_{\rm cal}\), an
+\(h\)-year cash-flow forecasting horizon yields only \(T_{\rm cal}/h\)
+non-overlapping observations, scaling the diffuse per-period floor to
+\(p h/T_{\rm cal}\)---a twelvefold increase moving from quarterly (\(h=0.25\))
+to three-year (\(h=3\)) horizons (\texttt{horizon\_tilt.txt})---which explains
+inside our epistemic framework why AI-adopting mutual funds disproportionately
+gain accuracy at short horizons \citep{HuangYou2026}. This complements \citet{MartinNagel2022}---where high-dimensional
 characteristic learning causes in-sample efficiency rejections even under exact
 Bayesian updating---and \citet[Propositions~3--6, Lemma~3]{DouEtAl2026}, who
 show that Q-learning AI traders without private signals can earn less than
@@ -320,17 +348,20 @@ mean \(e\) and covariance \(\Sigma\), the expected \(z\)-statistic satisfies
   \E Z_T(w) = \sqrt{T}\,\frac{w^\top e}{\norm{w}} \le \sqrt{T}\,\kappa,
   \qquad \kappa^2 = \dual{e}^2,
 \end{equation}
-attained by Cauchy--Schwarz at \(w=\Sigma^{-1}e\). Decomposing \(\Sigma\) into
-a factor structure turns the arbitrage pricing theory of \citet{Ross1976} and
-\citet{ChamberlainRothschild1983} into a quantitative version of Samuelson's
-dictum that markets are micro-efficient yet macro-inefficient
-\citep{JungShiller2005}.
+attained by Cauchy--Schwarz at \(w=\Sigma^{-1}e\). Decomposing \(\Sigma\) into a factor structure turns the arbitrage pricing
+theory of \citet{Ross1976}, \citet{ChamberlainRothschild1983}, and especially
+\citet[Theorem~1, eqs.~9--13]{Ingersoll1984}---who derives the factor-neutral
+projection and residual squared-Sharpe term below (see also
+\citealp[eq.~4]{DaNagelXiu2024})---into an exact finite-\(n\) decomposition
+read as a quantitative version of Samuelson's dictum that markets are
+micro-efficient yet macro-inefficient \citep{JungShiller2005}.
 
 \begin{proposition}[APT as a detection clock]\label{prop:apt_clock}
 Let \(\Sigma=B_F\Omega_F B_F^\top+\Psi_F\), with full-column-rank loadings
 \(B_F\), \(\Omega_F\succ 0\), and \(\Psi_F=\diag(\psi_1,\dots,\psi_n)\succ 0\).
 Project a shared drift error \(e=B_F\lambda+\alpha\) with
-\(\lambda=(B_F^\top\Psi_F^{-1}B_F)^{-1}B_F^\top\Psi_F^{-1}e\). Then
+\(\lambda=(B_F^\top\Psi_F^{-1}B_F)^{-1}B_F^\top\Psi_F^{-1}e\)
+\citep[Theorem~1]{Ingersoll1984}. Then
 \begin{equation}\label{eq:apt_kappa}
   \kappa^2 = \sum_{k=1}^n \frac{\alpha_k^2}{\psi_k}
            + \lambda^\top\!\left(\Omega_F + (B_F^\top\Psi_F^{-1}B_F)^{-1}\right)^{-1}\!\lambda,
@@ -357,7 +388,27 @@ corresponds to \(0.38\)~pp root-mean-squared residual error across \(500\)
 stocks versus \(4.24\)~pp on the market---a ratio of
 \(\sqrt{500}\times(0.15/0.30)=11.2\). Crucially, attaining \eqref{eq:z_bound}
 requires knowing the \emph{direction} \(e\) (including its signs) in advance;
-any portfolio with \(w^\top e=0\) stays at \(\E Z_T=0\) forever.
+any portfolio with \(w^\top e=0\) stays at \(\E Z_T=0\) forever. Without
+knowing the direction, an outsider must run an omnibus test
+(\Cref{tab:detection}, Panel~C; derived in \Cref{app:proofs_detection}). For a
+dense \(1\)~pp error spread over all \(n\) stocks, the \(\chi^2\) test
+\citep[cf.][]{GibbonsRossShanken1989} needs \(2\sqrt{2n}/\kappa^2\) years---slower
+than the known-direction clock by \(\sqrt{n/2}\), so \(114\)~years rather than
+\(7.2\) at \(n=500\), and \(46.5\) rather than \(1.2\) at \(n=3{,}000\). For a
+sparse error, the maximum-\(|t|\) statistic beats \(\chi^2\) below roughly
+\(\sqrt{n}/2\) affected stocks \citep[cf.][]{DonohoJin2004}, yet a single
+mispriced stock hidden among \(500\) takes \(12{,}431\)~years rather than
+\(3{,}600\): searching a larger universe makes a lone error \emph{harder} to
+find. Moreover, \emph{detection is not correction}. An entrant who must infer
+the direction of \(e\) from the same \(T\) years earns at most the feasible
+Sharpe ratio \(S_{\rm OPT}\) of \citet[Corollary~2]{DaNagelXiu2024}. For a
+dense error, the exploitable share \(S_{\rm OPT}/\kappa\) depends only on \(T\)
+(\(23.0\%\) after \(50\)~years and \(50\%\) after \(289\)~years, for any
+\(n\)): a larger universe speeds detection but not correction, so at
+\(n=3{,}000\) the \(\chi^2\) test fires at \(46.5\)~years when only \(22.2\%\)
+of \(\kappa\) can be traded. \citet{Ingersoll1984}'s bound disciplines traders
+who know \(\alpha\); \citet{DaNagelXiu2024} relax it for statistical learners;
+and a shared error \(z\) hides precisely in the gap between them.
 
 \paragraph{Scalar variance versus matrix covariance detection.}
 By \citet{Merton1980}, evidence about a scalar drift accumulates with
@@ -387,10 +438,15 @@ threshold \(\lceil[4\sqrt{n(n+1)}-2(n+c)(c-1)]/(c-1)^2\rceil\)) or a single
 off-diagonal correlation error \(r\) (exact
 \(\lceil 2\sqrt{n(n+1)}/r^2-1\rceil\)), rounded up to the smallest integer
 reaching \(\E Z\ge 2\) under the asymptotic null standard deviation (an
-expected-statistic benchmark, not finite-sample power at fixed size).}
+expected-statistic benchmark, not finite-sample power at fixed size). Panel~C
+drops knowledge of the error's location and signs, comparing the better of the
+\(\chi^2\) and \(\max|t|\) tests (under the same \(2\)~null-sd convention)
+with the \citet{DaNagelXiu2024} feasible exploitation ratio \(S_{\rm OPT}/\kappa\)
+at \(T=50\)~years and at the detection date (\texttt{detection\_unknown.txt},
+\Cref{app:proofs_detection}).}
 \label{tab:detection}
-\small
-\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 \multicolumn{4}{@{}l}{\textbf{A. Shared drift error of \(1\)~pp per exposure (calendar years, known direction)}}\\
@@ -414,6 +470,24 @@ Unknown rank-1 direction, \(\alpha=7/9\) (Nagao) & 435 & 4{,}216 & 21{,}016 \\
 Unknown rank-1 direction, \(\alpha=5/9\) (Nagao) & 37 & 374 & 1{,}874 \\
 Unknown single pair, correlation error \(r=0.4\) (Nagao) & 131 & 1{,}256 & 6{,}256 \\
 Unknown single pair, correlation error \(r=0.2\) (Nagao) & 524 & 5{,}024 & 25{,}024 \\
+\bottomrule
+\end{tabular*}
+\vspace{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{C. Unknown-direction drift detection and feasible exploitation (\(1\)~pp per affected stock, \(30\%\) vol)}}\\
+\midrule
+\textbf{Affected \(k\) of \(n\)} & \(\kappa\) & \textbf{Known (yr)} & \textbf{Unknown best (yr)} & \(S_{\rm OPT}/\kappa\) \textbf{(\(50\)~yr)} & \(S_{\rm OPT}/\kappa\) \textbf{(at det.)} \\
+\midrule
+1 of 100 & 0.033 & 3{,}600 & 10{,}127 (\(\max\)) & 2.4\% & 73.2\% \\
+1 of 500 & 0.033 & 3{,}600 & 12{,}431 (\(\max\)) & 1.1\% & 70.7\% \\
+1 of 3{,}000 & 0.033 & 3{,}600 & 15{,}048 (\(\max\)) & 0.4\% & 68.5\% \\
+10 of 100 & 0.105 & 360 & 2{,}546 (\(\chi^2\)) & 7.4\% & 51.6\% \\
+10 of 500 & 0.105 & 360 & 4{,}958 (\(\max\)) & 3.3\% & 51.5\% \\
+10 of 3{,}000 & 0.105 & 360 & 6{,}769 (\(\max\)) & 1.4\% & 45.8\% \\
+All 100 (dense) & 0.333 & 36.0 & 255 (\(\chi^2\)) & 23.0\% & 47.5\% \\
+All 500 (dense) & 0.745 & 7.2 & 114 (\(\chi^2\)) & 23.0\% & 33.6\% \\
+All 3{,}000 (dense) & 1.826 & 1.2 & 46.5 (\(\chi^2\)) & 23.0\% & 22.2\% \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -515,6 +589,60 @@ with coefficient \(R^{-H}(1+\Pi)=R^{1-H}/(R-G)\) and variance
 \(\sum_{j=1}^H\rho^j=\Pi(1-\rho^H)\) implies \(P_t=\Pi D_t\), and substituting
 gives (iii).
 \end{proof}
+
+\Cref{prop:foresight} models foresight as an all-or-nothing step at horizon
+\(H\). During the AI transition, however, information processing improves
+unevenly across maturities---sharpening near-term forecasts while crowding out
+longer-horizon research \citep{HuangYou2026}. Replacing the step cutoff with a
+continuous horizon-precision profile yields an exact strip-variance identity
+and a sharp tilting paradox.
+
+\begin{corollary}[Horizon-precision profile and horizon-tilting paradox]\label{cor:horizon_tilt}
+In \Cref{prop:foresight}, suppose each future shock is revealed progressively
+as \(\varepsilon_u=\sum_{k=0}^\infty \eta_{u-k,k}\) with independent
+\(\eta_{t,k}\sim N(0,(\psi_k-\psi_{k+1})s^2)\) observed at date~\(t\), where
+\(1=\psi_0\ge\psi_1\ge\psi_2\ge\cdots\ge 0\) is a monotone precision profile
+(so \(\Var_t(\varepsilon_{t+m})=(1-\psi_m)s^2\)).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item Each \(m\)-period dividend strip has one-period return variance
+    \(\Var_t(R_{t+1}^{(m)})=R^2(e^{(1-\psi_m)s^2}-1)\). Along the expected
+    dividend path \(\E_t[D_{t+j}]=D_t G^j\) (\(P_t=\Pi D_t\)), the aggregate
+    stock's one-period return variance is the exact geometric average of its
+    strip variances,
+    \begin{equation}\label{eq:horizon_profile}
+      \Var_t(R_{t+1}) = (1-\rho^2)\sum_{m=1}^\infty \rho^{2(m-1)}\,\Var_t(R_{t+1}^{(m)})
+        = R^2(1-\rho^2)\sum_{m=1}^\infty \rho^{2(m-1)}\!\left(e^{(1-\psi_m)s^2}-1\right),
+    \end{equation}
+    which recovers \Cref{prop:foresight}(iii) for the step profile
+    \(\psi_1=\dots=\psi_H=1\), \(\psi_{m>H}=0\) and satisfies
+    \(\Var_t(R_{t+1})=R^2 s^2[1-(1-\rho^2)\sum_{m=1}^\infty \rho^{2(m-1)}\psi_m]+O(s^4)\).
+  \item \emph{Horizon-tilting paradox.} Starting from any monotone profile,
+    raising year-1 precision \(\psi_1\) by \(\Delta\psi_S>0\) while lowering
+    precisions \(\psi_2,\dots,\psi_H\) (\(H\ge 2\)) by \(\Delta\psi_L>0\)
+    strictly \emph{increases} aggregate stock return variance (and, under
+    fixed-rate clearing, the equity premium) whenever
+    \begin{equation}\label{eq:tilt_cutoff}
+      \frac{\Delta\psi_L}{\Delta\psi_S} > \frac{1-\rho^2}{\rho^2-\rho^{2H}},
+    \end{equation}
+    which is also exact to leading order \(O(s^2)\) (and for any flat baseline).
+\end{enumerate}
+\end{corollary}
+
+The proof is in \Cref{app:proofs_new} (verified by progressive Gaussian
+simulation in \texttt{horizon\_tilt.txt}). Because year~1 carries geometric
+weight \(1-\rho^2=7.54\%\) at our market baseline \(\Pi=25\) (\(\rho=25/26\)),
+whereas years \(2\)--\(3\) carry \(13.42\%\) and all maturities \(m\ge 2\)
+carry \(92.46\%\), the threshold \eqref{eq:tilt_cutoff} is already \(0.562\) at
+\(H=3\), \(0.303\) at \(H=5\), \(0.161\) at \(H=10\), and \(0.082\) at
+\(H=\infty\) (falling further at \(\Pi=50\) to \(0.531\), \(0.276\), \(0.135\),
+and \(0.040\)). Thus, if AI adoption raises 1--4~quarter price informativeness
+while reducing 9--12~quarter informativeness \citep{HuangYou2026}---note that
+\citet{ChengLinZhao2025}'s post-ChatGPT informativeness gain is measured one
+quarter ahead and agrees with that near-term improvement---losing just over
+half a unit of years 2--3 precision per unit gained in year~1 \emph{reverses}
+the volatility drop of \Cref{prop:foresight}, pushing aggregate stock
+volatility and equity premia upward even though near-term dividend strips
+become safer.
 
 \begin{figure}[htbp]
 \centering
@@ -756,29 +884,51 @@ contemporaneous, fixed-covariance Gordon calculation with exogenous cash rate
 isolate the distinct combination of exact spread forecasting, relative-price
 damping, and simultaneous valuation divergence under uniform shared optimism.
 
-\begin{remark}[Endogenous risk-free rate and aggregate-wealth anchoring]\label{rem:eis}
+\begin{remark}[Endogenous risk-free rate, existential risk, and aggregate-wealth anchoring]\label{rem:eis}
 To test sensitivity to the exogenous cash rate \(r\), suppose \(r\) adjusts to
-perceived growth via a Ramsey rule \(r(e)=r_0+\psi_{\rm EIS}^{-1}e\), where
-\(\psi_{\rm EIS}>0\) is the elasticity of intertemporal substitution. Because \(e\) enters the denominator of \eqref{eq:endo_gordon} (and \(a_k(e)\)
-in part~(iv)) strictly through \(e-r(e)\), every identity in
+perceived growth \(e\) and a constant subjective existential-risk hazard
+\(\lambda_x\ge 0\) (which wipes out stocks and bonds alike) via the Ramsey rule
+\(r(e,\lambda_x)=r_0+\psi_{\rm EIS}^{-1}e+\lambda_x\), where
+\(\psi_{\rm EIS}>0\) is the elasticity of intertemporal substitution
+\citep[cf.][]{ChowHalperinMazlish2026}. Because \(e\) and \(\lambda_x\) enter
+the denominator of \eqref{eq:endo_gordon} (and \(a_k(e)\) in part~(iv))
+strictly through \(e-r(e,\lambda_x)\), every identity in
 \Cref{thm:endo_gordon} holds verbatim with \(r_0\) in place of \(r\) and
 \(e\) replaced by \emph{net optimism}
-\(\tilde e=(1-\psi_{\rm EIS}^{-1})e\). Three cases follow: (a)~at
-\(\psi_{\rm EIS}=1\) (log utility, equivalently an endogenous \(r\) pinning
-total capitalization \(P_{\rm tot}\) to a fixed aggregate-wealth anchor),
-\(\tilde e=0\) and prices, weights, and spreads stay unchanged, matching
-\citet{CochraneLongstaffSantaClara2008}; (b)~at \(\psi_{\rm EIS}>1\)
-(long-run-risk preferences, or a pegged rate as \(\psi_{\rm EIS}\to\infty\)),
-\(\tilde e>0\) and simultaneous divergence persists at the rescaled threshold
-\(e_{\max}/(1-\psi_{\rm EIS}^{-1})\); (c)~at \(\psi_{\rm EIS}<1\),
-\(\tilde e<0\), so \(r\) rises more than \(e\), eliminating divergence for all
-\(e\ge 0\) and tilting weight toward shorter-duration stocks, while the damping
-and exact-spread identities \eqref{eq:endo_jac}--\eqref{eq:endo_damp} still
-hold. (A fully dynamic Epstein--Zin model would also introduce endogenous
-covariance shifts and intertemporal hedging.) Accordingly, the damping factor
-and the exact, widening required-return spread are the robust core of
-\Cref{thm:endo_gordon}, whereas simultaneous divergence is conditional on
-\(\tilde e>0\) under frozen multiples and constant \(\Sigma\).
+\(\tilde e=(1-\psi_{\rm EIS}^{-1})e-\lambda_x\). Three cases follow at
+\(\lambda_x=0\): (a)~at \(\psi_{\rm EIS}=1\) (log utility, equivalently an
+endogenous \(r\) pinning total capitalization \(P_{\rm tot}\) to a fixed
+aggregate-wealth anchor), \(\tilde e=0\) and prices, weights, and spreads stay
+unchanged, matching \citet{CochraneLongstaffSantaClara2008}; (b)~at
+\(\psi_{\rm EIS}>1\) (long-run-risk preferences; in a full Epstein--Zin closure
+with limited participation or hedges, \(\psi_{\rm EIS}\to\infty\) pins the
+aggregate certainty-equivalent return rather than pegging \(r\);
+\Cref{app:participation}), \(\tilde e>0\) and simultaneous divergence persists
+at the rescaled threshold \(e_{\max}/(1-\psi_{\rm EIS}^{-1})\); (c)~at
+\(\psi_{\rm EIS}<1\) (matching \citealp{ChowHalperinMazlish2026}'s empirical
+cross-country estimate \(\psi_{\rm EIS}\approx 0.74\)), \(\tilde e<0\), so
+\(r\) rises more than \(e\), eliminating divergence for all \(e\ge 0\) and
+tilting weight toward shorter-duration stocks, while the damping and
+exact-spread identities \eqref{eq:endo_jac}--\eqref{eq:endo_damp} still hold.
+Notice an immediate identification dividend for \(\lambda_x>0\): whereas
+\citet{ChowHalperinMazlish2026} show that aligned transformative growth
+(\(e>0\)) and existential risk (\(\lambda_x>0\)) both raise real interest
+rates, when \(\psi_{\rm EIS}>1\) they move long-duration equity multiples
+\(P_2^*/P_1^*\) in \emph{opposite} directions (\(\partial\tilde e/\partial e>0\)
+versus \(\partial\tilde e/\partial\lambda_x=-1<0\); at \(\psi_{\rm EIS}=1.5\)
+in our \(\Pi_1^0=25,\Pi_2^0=50\) baseline, \(+1\)~pp growth lifts \(P_2/P_1\)
+from \(2.00\) to \(2.20\) while \(+1\)~pp existential hazard compresses it to
+\(1.67\), \texttt{new\_extensions.txt}). Empirically, \citet{AndrewsFarboodi2026}
+find that long-term Treasury and TIPS yields \emph{fall} around frontier AI
+model releases judged to accelerate progress, while \citet{Maresca2026} shows
+that restricted equity participation can lower \(r\) even under rapid
+automation (\Cref{app:participation}); bond yields alone therefore face a
+macro identification wall across complete-market, limited-participation, and
+fiscal models. (A fully dynamic Epstein--Zin model would also introduce
+endogenous covariance shifts and intertemporal hedging.) Accordingly, the
+damping factor and the exact, widening required-return spread are the robust
+core of \Cref{thm:endo_gordon}, whereas simultaneous divergence is conditional
+on \(\tilde e>0\) under frozen multiples and constant \(\Sigma\).
 \end{remark}
 
 \begin{figure}[htbp]

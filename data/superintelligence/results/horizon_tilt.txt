@@ -1,0 +1,39 @@
+Horizon-precision profile, horizon-tilting paradox, and char-floor horizon scaling
+============================================================================================
+Checks (progressive Gaussian revelation, R=1.05, Pi=25, s=0.15, 300,000 draws)
+  E_t[R_{t+1}]: simulated 1.05006 vs exact 1.05000
+  Var_t(R_{t+1}): simulated 0.021466 vs exact 0.021432 (rel diff +0.16%); O(s^2) approx 0.021208
+  Strip m=1 (psi=0.85): simulated var 0.003724 vs exact 0.003727
+  Strip m=2 (psi=0.55): simulated var 0.011227 vs exact 0.011220
+  Strip m=3 (psi=0.35): simulated var 0.016251 vs exact 0.016243
+  Strip m=6 (psi=0.05): simulated var 0.023865 vs exact 0.023820
+  Step-profile identity (H=0,1,5,10): exact match to prop:foresight(iii) (< 1e-15).
+
+A. Geometric strip weights w_m = (1 - rho^2) rho^{2(m-1)} and tilting thresholds
+   Threshold = (1 - rho^2)/(rho^2 - rho^{2H}): if |dpsi_L|/dpsi_S > threshold,
+   raising psi_1 by dpsi_S while cutting psi_2..psi_H by dpsi_L RAISES aggregate stock vol.
+    Pi     rho     w_1      H=2      H=3      H=5     H=10    H=inf
+    10  0.9091  17.36%   1.2100   0.6625   0.3936   0.2561   0.2100
+    25  0.9615   7.54%   1.0816   0.5620   0.3030   0.1611   0.0816
+    50  0.9804   3.88%   1.0404   0.5305   0.2757   0.1347   0.0404
+   100  0.9901   1.97%   1.0201   0.5151   0.2627   0.1226   0.0201
+  Exact finite-change thresholds at Pi=25, s=0.1421, psi_base=0.50, dpsi_S=0.20:
+    H= 2: leading-order/sufficient 1.0816, exact finite-change 1.0771
+    H= 3: leading-order/sufficient 0.5620, exact finite-change 0.5602
+    H= 5: leading-order/sufficient 0.3030, exact finite-change 0.3022
+    H=10: leading-order/sufficient 0.1611, exact finite-change 0.1608
+
+B. Numerical illustration at baseline (Pi=25, R=1.05, H=0 vol=15.00%, prem=3.00%, tau_bar=0.75)
+  Zero foresight (psi=0)                     fixed-Pi vol=15.00% | eq vol=15.00%, prem=3.00%, Pi=25.00
+  Pre-AI 3y flat (0.25, 0.25, 0.25)          fixed-Pi vol=14.60% | eq vol=14.59%, prem=2.84%, Pi=26.04
+  Tilted 3y (+0.20 y1, -0.15 y2-3)           fixed-Pi vol=14.64% | eq vol=14.63%, prem=2.85%, Pi=25.94
+  Pre-AI 5y (0.30, 0.20, 0.20, 0.10, 0.10)   fixed-Pi vol=14.53% | eq vol=14.52%, prem=2.81%, Pi=26.21
+  Tilted 5y (0.50, 0.05, 0.05, 0.05, 0.05)   fixed-Pi vol=14.62% | eq vol=14.61%, prem=2.85%, Pi=26.00
+
+C. Calendar-span scaling of prop:char_floor (p features, calendar history T_cal = 50 yr)
+   Non-overlapping h-year windows: T_eff = T_cal / h => diffuse floor = p * h / T_cal.
+  p= 5: h=0.25y:  0.03 | h=1.00y:  0.10 | h=3.00y:  0.30 | h=5.00y:  0.50
+  p=10: h=0.25y:  0.05 | h=1.00y:  0.20 | h=3.00y:  0.60 | h=5.00y:  1.00
+  p=20: h=0.25y:  0.10 | h=1.00y:  0.40 | h=3.00y:  1.20 | h=5.00y:  2.00
+  Moving from quarterly (h=0.25 yr) to 3-year (h=3 yr) forecasting raises the
+  diffuse per-period estimation floor by 12x at fixed calendar history T_cal.

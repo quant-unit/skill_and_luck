@@ -147,7 +147,9 @@ atomistic asset managers, each holding \(0.1\%\) of wealth and behaving as a
 competitive price taker, can all sit atop a single underlying model with share
 \(\phi=1\). Separating \emph{ownership concentration} at the manager layer from
 \emph{model-layer concentration} at the system layer is essential throughout
-the monograph: each manager may be atomistic, while the model is not.
+the monograph: each manager may be atomistic, while the model is not
+(a single provider's outage already lowers market-wide trading volume;
+\citealp{ChengLinZhao2025}).
 
 Across this four-layer playing field, \emph{four} economic forces operate
 (\Cref{sec:forces}). Three govern any static equilibrium snapshot:
@@ -171,8 +173,9 @@ adjust timing, state variables, and market structure---from a contemporaneous
 frozen-multiple Gordon fixed point to a lagged linear echo, a one-period
 self-confirming shock map, a single-auction Kyle model, and a continuous-time
 wealth-selection diffusion---so that each mechanism remains analytically
-transparent. Because the monograph spans 24 numbered results (23 in the main
-text plus \Cref{prop:app_loss}), \Cref{tab:roadmap}
+transparent. Because the monograph spans 29 numbered results (24 in the main
+text plus \Cref{prop:app_loss} and the four extension propositions in
+Appendices~\ref{app:participation}--\ref{app:collusion}), \Cref{tab:roadmap}
 separates the \textbf{four headline contributions} from the clearing backbone
 and supporting benchmarks, specializations, and extensions.
 
@@ -200,7 +203,7 @@ timing.}
 \midrule
 \Cref{thm:clearing}, \Cref{prop:app_loss} & Backbone / static & Common conditional clearing with drift, covariance, and hedge-proxy errors; active-weight separation. \\
 \Cref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Application / linked modules & AI-transition synthesis: displacement hedging strictly complementary with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)). \\
-Props.~\ref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\). \\
+\Cref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight}, \Cref{cor:horizon_tilt} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\) and horizon-tilting paradox. \\
 \Cref{prop:phase} (\S\ref{sec:phase}) & Benchmark / static & Smooth late-stage adoption rotation and competitive monoculture paradox. \\
 Props.~\ref{prop:hidden_tau}--\ref{thm:hirshleifer} (\S\ref{sec:hidden_tau}--\S\ref{sec:completion}) & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity under-provision, Hirshleifer collision. \\
 Props.~\ref{prop:risk_rev}, \ref{prop:multipliers} (\S\ref{sec:risk_loop}--\S\ref{sec:elastic}) & Extensions / static & Partial-adoption risk revision and micro--macro demand multipliers. \\
@@ -238,8 +241,12 @@ a detection clock separating fast-to-expose cross-sectional residuals from
 century-long factor errors, while unknown-direction \citet{Nagao1973}
 covariance-matrix detection scales linearly in asset count \(n\), unlike
 fast scalar market-variance tests (\Cref{prop:apt_clock},
-\Cref{tab:detection}). Foresight \(H\) turns short-dated dividend strips into
-bonds and front-loads volatility by \(\rho^H\) (\Cref{prop:foresight}). Closing
+\Cref{tab:detection}, including unknown-direction detection and exploitation
+horizons). Foresight \(H\) turns short-dated dividend strips into
+bonds and front-loads volatility by \(\rho^H\) (\Cref{prop:foresight}), while
+a general horizon-precision profile reveals a horizon-tilting paradox in which
+sharper near-term forecasting paired with weaker multi-year precision raises
+aggregate stock volatility (\Cref{cor:horizon_tilt}). Closing
 the fixed-weight simplification by making \(m_k(P)\propto S_k P_k\) endogenous
 (\Cref{thm:endo_gordon}) shows that endogenous-beta adjustment dampens
 relative-price distortion and widens the exact-forecast required-return spread
@@ -253,8 +260,9 @@ an endogenous-rate check).
 \paragraph{\Cref{sec:portfolio}: The superintelligent portfolio.}
 Across adoption \(\phi\in[0,1]\), \(w_i^*(\phi)\) undergoes a sharp late-stage
 rotation from alpha extraction to hedging, while individually rational adoption
-of a superior shared system destroys the wisdom of crowds and raises consensus
-pricing error (\Cref{prop:phase}). \Cref{thm:welfare} unifies the welfare
+of a superior shared system destroys the wisdom of crowds---for the errors that
+differ across people, or whenever the shared system inherits a common human
+bias---and raises consensus pricing error (\Cref{prop:phase}). \Cref{thm:welfare} unifies the welfare
 decomposition and four-regime identification wall (disagreement, tailored
 hedging, mean bias, and covariance bias sharing identical holdings). Beyond
 myopia, eliciting hidden risk tolerances can either lower or raise the market
@@ -285,7 +293,9 @@ disappearing at \(\phi_{\rm turn}\approx 0.896\); at \(\phi=1\) and fixed
 baseline \((v_0,0)\), clearing breaks down past a \(-2.12\sigma\) shock. We integrate
 micro--macro price multipliers (\Cref{prop:multipliers}), a closed-form
 symmetric \citet{Kyle1985}--monoculture model contrasting ownership
-concentration \(N\) with shared error \(\sigma_c^2\) (\Cref{prop:kyle_mono}),
+concentration \(N\) with shared error \(\sigma_c^2\) (\Cref{prop:kyle_mono};
+extended in \Cref{app:collusion} to repeated noisy-monitoring collusion and
+market-maker markups),
 and a summary of the six observables needed to break the identification wall
 (\Cref{tab:id_wall}, with the full synthetic-mandate audit protocol in
 \Cref{app:audit}).
@@ -294,7 +304,8 @@ and a summary of the six observables needed to break the identification wall
 \Cref{thm:ai_transition} links four exact effects in a closed-form
 AI-transition model combining worker displacement hedging, endogenous AI market weight,
 strict complementarity with uniform growth optimism, asymmetric foresight, and
-the fiscal-insurance trap. A \(q\)-theory adjustment-cost calculation
+the fiscal-insurance trap (extended to partial stock-market participation and
+an endogenous safe rate in \Cref{app:participation}). A \(q\)-theory adjustment-cost calculation
 (\Cref{prop:q_dwl}) separates portfolio loss, premium shifts, and cohort
 transfers from real-investment deadweight loss, which scales with the square of
 overvaluation per unit of physical capital and grows rapidly with duration
@@ -319,33 +330,38 @@ allocation, risk-tolerance aggregation, and intertemporal hedging
 \citep{Merton1971,Merton1973,Sharpe1990,SharpeTint1990,KimOmberg1996,
 Cochrane1999,Viceira2001,vanBinsbergenBrandtKoijen2006,
 GoldsteinJohnsonSharpe2008,PastorStambaughTaylor2020}, including
-\citet{BergEtAl2026} on hedging AI-driven labor-displacement risk with equity,
+\citet{BergEtAl2026} on hedging AI-driven labor-displacement risk with equity
+and \citet{BasakCuoco1998,Maresca2026} on restricted equity participation,
 extending partial observability to both liabilities and risk tolerances alongside endogenous
 market completion \citep{Shiller1993,AthanasoulisShiller2000}.
 
 Third, it engages models of information acquisition, big-data learning, and AI
 trading \citep{GrossmanStiglitz1980,Kyle1985,HoldenSubrahmanyam1992,
-Veronesi2000,LewellenShanken2002,AllenMorrisShin2006,Ai2010,
+FosterViswanathan1996,Veronesi2000,LewellenShanken2002,AllenMorrisShin2006,Ai2010,
 DugastFoucault2018,LambertOstrovskyPanov2018,FarboodiVeldkamp2020,
-MartinNagel2022,FarboodiMatrayVeldkampVenkateswaran2022,KellyMalamudZhou2024,
-ChenKellyMalamud2025,DidisheimEtAl2026,ChernovEtAl2026,DouEtAl2026,Li2026,
-Park2026,BlanchetXieXu2026}, as
+MartinNagel2022,FarboodiMatrayVeldkampVenkateswaran2022,DaNagelXiu2024,
+KellyMalamudZhou2024,ChenKellyMalamud2025,DidisheimEtAl2026,ChernovEtAl2026,
+DouEtAl2026,Li2026,Park2026,BlanchetXieXu2026}, as
 well as the social-value critique of early information \citep{Hirshleifer1971,
 BallMankiw2007}. Fourth, it connects to present-value decompositions,
-cross-sectional return predictability, endogenous-share asset pricing, and
-demand-system asset pricing
-\citep{Ross1976,Shiller1981,ChamberlainRothschild1983,Shleifer1986,
+cross-sectional return predictability, endogenous-share asset pricing,
+demand-system asset pricing, and real-rate expectations around transformative AI
+\citep{Ross1976,Shiller1981,ChamberlainRothschild1983,Ingersoll1984,Shleifer1986,
 CampbellShiller1988,Campbell1991,Vuolteenaho2002,JungShiller2005,
 CochraneLongstaffSantaClara2008,Petajisto2009,
 Cochrane2011,vanBinsbergenBrandtKoijen2012,GreenwoodShleifer2014,
 BaiPhilipponSavov2016,McLeanPontiff2016,KoijenYogo2019,GabaixKoijen2021,
-GreenwoodSammon2025,HaddadHuebnerLoualiche2025}, plus real effects of prices
+GreenwoodSammon2025,HaddadHuebnerLoualiche2025,AndrewsFarboodi2026,
+ChowHalperinMazlish2026}, plus real effects of prices
 \citep{Hayek1945,Hayashi1982,BondEdmansGoldstein2012}. Fifth, it adapts
-algorithmic monoculture \citep{KleinbergRaghavan2021} from screening games to
-equilibrium asset pricing---complementing concurrent analyses of shared-signal
+algorithmic monoculture \citep{KleinbergRaghavan2021}---alongside empirical
+and theoretical evidence on cross-model error correlation
+\citep{KimEtAl2025,GoelEtAl2026}---from screening games to
+equilibrium asset pricing, complementing concurrent analyses of shared-signal
 crowding \citep{BlanchetXieXu2026} and shared-error opacity
-\citep{Park2026}---and translates algorithmic-collusion concerns
-\citep{CalvanoEtAl2020} into strategic trading. Sixth, it bridges equilibrium
+\citep{Park2026}, and engages the literature on algorithmic collusion and
+non-competitive algorithmic market making in strategic trading
+\citep{CalvanoEtAl2020,DouGoldsteinJi2025,ColliardFoucaultLovo2026}. Sixth, it bridges equilibrium
 asset pricing with volatility feedback, endogenous risk, adaptive markets, and
 reflexivity \citep{Hsieh1991,CampbellHentschel1992,ArthurEtAl1997,BrockHommes1997,BrockHommes1998,
 EvansHonkapohja2001,Farmer2002,DanielssonShinZigrand2004,Lo2004,LeBaron2006,
@@ -354,3 +370,21 @@ FilimonovSornette2012,ThurnerFarmerGeanakoplos2012,
 HardimanBercotBouchaud2013,BrunnermeierSannikov2014,
 DanielssonValenzuelaZer2018,GenslerBailey2020,SchollCalinescuFarmer2021,
 DanielssonMacraeUthemann2022}.
+
+A rapidly growing empirical literature studies AI's early footprint in asset
+management: decaying early outperformance and low alpha comovement among
+disclosed AI hedge funds \citep{ChenSialmXu2026}, LLM headline predictability
+that erodes with adoption \citep{LopezLiraTang2026}, updated post-publication
+decay across published return predictors \citep{MengChen2026}, real-time
+agentic benchmarks for earnings-announcement returns \citep{KoijenLevy2026},
+market-wide trading drops during ChatGPT outages \citep{ChengLinZhao2025},
+rising cross-topic investor disagreement in human--AI chat logs
+\citep{HuangEtAl2026}, and mutual-fund reallocation toward near-term earnings
+\citep{HuangYou2026}. These studies observe the \emph{beginning} of the
+adoption path---low \(\phi\), with AI largely assisting human managers---so
+they discipline our starting point rather than testing the \(\phi\to 1\)
+equilibrium limit. Finally, throughout this monograph all agents share one
+representation of the world and differ only in forecasts, hedges, and
+preferences; \citet{Brunnermeier2026} considers the further step in which
+agentic AI systems understand humans better than humans understand them, which
+lies outside our framework.

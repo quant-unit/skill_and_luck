@@ -829,3 +829,54 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   section); two method lessons added (assistance versus delegation; check secondhand claims).
 - The author approved the placement on 2026-12-19, including the two new appendix files. Recorded
   in the notes (placement section, Maresca action, section 5); nothing applied to the tex.
+
+## 31. Horizon-precision profile and horizon-tilting paradox (2026-12-20)
+
+- **Motivation:** Extend `prop:foresight` from a step cutoff $H$ to a monotone horizon-precision
+  profile $1 = \psi_0 \ge \psi_1 \ge \psi_2 \ge \cdots \ge 0$ (addressing Huang & You's evidence
+  that AI improves near-term $[1,4]$-quarter price informativeness while lowering long-term
+  $[9,12]$-quarter informativeness), and check how fixed calendar history $T_{\rm cal}$ scales
+  `prop:char_floor` across forecasting horizons $h$.
+- **Repeat:** `python3 code/superintelligence/check_horizon_tilt.py`
+  (output `data/superintelligence/results/horizon_tilt.txt`; NumPy only, seed 20261220).
+- **Closed forms:** Progressive Gaussian revelation $\varepsilon_u = \sum_{k\ge 0}\eta_{u-k,k}$
+  with $\Var(\eta_{t,k}) = (\psi_k - \psi_{k+1})s^2$ gives exact expected-path variance
+  $\Var_t(R_{t+1}) = (1-\rho^2)\sum_{m=1}^\infty \rho^{2(m-1)} \Var_t(R_{t+1}^{(m)})$, where
+  $\Var_t(R_{t+1}^{(m)}) = R^2(e^{(1-\psi_m)s^2}-1)$. Recovers `prop:foresight`(iii) identically
+  for step profiles ($< 10^{-15}$). Raising $\psi_1$ by $\Delta\psi_S>0$ while cutting
+  $\psi_2,\dots,\psi_H$ by $\Delta\psi_L>0$ raises aggregate stock volatility whenever
+  $\Delta\psi_L/\Delta\psi_S > (1-\rho^2)/(\rho^2-\rho^{2H})$ (exact sufficient condition for any
+  monotone profile and exact to $O(s^2)$): at $\Pi=25$ ($\rho=25/26$, $w_1=7.54\%$), threshold is
+  $0.5620$ ($H=3$), $0.3030$ ($H=5$), $0.1611$ ($H=10$), $0.0816$ ($H=\infty$).
+- **Checks:** Monte Carlo progressive Gaussian simulation (300,000 draws) matches exact
+  $\Var_t(R_{t+1})$ ($0.021466$ vs $0.021432$, $+0.16\%$) and individual strip variances
+  ($m=1,2,3,6$); exact finite-change thresholds lie strictly below the linear/sufficient bound;
+  calendar-span floor $p h / T_{\rm cal}$ rises $12\times$ from quarterly ($h=0.25$) to 3-year ($h=3$).
+
+## 32. New extensions and full-read integration scripts (2026-12-20)
+
+- **Patch applied:** `git apply code/superintelligence/drafts/check_monograph_rho05.patch`
+  restored the $\rho=0.5$ calibration, distinct-model Kyle rows, and common-human-error checks in
+  `check_monograph.py`; re-run reproduced `data/superintelligence/results/monograph.txt` byte-for-byte.
+- **Repeat:** `python3 code/superintelligence/check_new_extensions.py`
+  (output `data/superintelligence/results/new_extensions.txt`; NumPy only).
+- **Verified results:**
+  1. *Gaussian $\varepsilon$-AIEMH bound (`sec:diversity`):* $\rho \ge 1 - \frac{k}{k-1}\frac{\Delta_{\rm scale}(k)+\varepsilon}{\sigma^2}$
+     (MC-verified 300k draws); at $\Delta_{\rm scale}/\sigma^2 = 0.10, \varepsilon=0$, $k=3 \implies \rho \ge 0.85$
+     ($K=10$ cuts consensus MSE by at most $13.5\%$, client gain $3.05$ bp/yr at $\tau=0.5$).
+  2. *Existential risk $\lambda_x$ (`rem:eis` & `prop:payout`):* $r(e,\lambda_x)=r_0+\psi_{\rm EIS}^{-1}e+\lambda_x$,
+     $\tilde e=(1-\psi_{\rm EIS}^{-1})e-\lambda_x$ (for $\psi_{\rm EIS}>1$, $e$ and $\lambda_x$ move $r$ together
+     and $P_2/P_1$ oppositely); in `prop:payout`, living humans' payout gap rises to $\delta + \psi_{\rm EIS}\lambda_x$,
+     so at $\psi_{\rm EIS}=1$, $\lambda_x=1\%$ ($100$ bp/yr) alone exceeds a $1$ pp market edge ($22.2$ bp/yr)
+     by $4.50\times$, and added to $\delta=4\%$ raises the survival error cutoff from $4.24$ to $4.74$ pp ($T_z<40$ yr).
+  3. *Unknown-direction learning in selection (`prop:clock`/`prop:payout`):* plugging DNX $S_{\rm OPT}/\kappa$ at
+     $T=50$ yr into dense $n=500$ cuts drift $19.0\times$ ($2{,}777.8 \to 146.4$ bp/yr, MC $146.32$), stretches
+     median odds doubling from $2.50$ to $47.3$ yr, and flips the leader against $\delta=4\%$ from Informed
+     ($+2{,}377.8$ bp) to Biased ($-253.6$ bp, halving in $27.3$ yr); sparse $10/500$ slows $900.6\times$
+     ($55.6 \to 0.06$ bp/yr).
+  4. *Reduced-form MM markup $\lambda=\eta\Cov(s,Q)/\Var(Q)$ (`app_collusion`):* $F_N=1+(\eta-1)K_N$,
+     $\lambda=\lambda_K\sqrt{F_N}$, $\mathrm{Corr}(s,P)^2=R_K^2/\eta$, $\Pi_{\rm inf}=\lambda_K\sigma_u^2/\sqrt{F_N}\to 0$,
+     while $\lambda\to\frac{\sigma_s^2}{\sigma_u\sqrt{\sigma_s^2+\sigma_c^2}}\sqrt{\eta-1}>0$ and $\Pi_{\rm MM}>0$
+     (400k-draw MC and best-response verified; at $\eta=1.5$ monoculture, $N=2\to 100$ lifts $\Pi_{\rm MM}$
+     $0.399 \to 0.623$, limit $0.632$, capping $R^2$ at $52.8\%$, limit $53.3\%$).
+  5. *Active-tilt covariance (`eq:w_phi`, Chen-Sialm-Xu):* verified $(w_{\rm AI}-m)^\top\Sigma(w_H-m) = -\bar\tau^2\phi(1-\phi)\dual{e_{\rm SI}-e_H}^2 < 0$.

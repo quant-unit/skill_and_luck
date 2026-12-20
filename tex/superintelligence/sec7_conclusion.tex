@@ -21,7 +21,9 @@ levels governed by four interacting forces:
     Sharpe ratio is capped near the market's unless orthogonal hedging reaches
     implausible scale (\Cref{prop:sharpe_ceiling}). Foresight \(H\) turns
     short-dated dividend strips into bonds and front-loads volatility rather
-    than abolishing it (\Cref{prop:foresight}). Yet finite histories and
+    than abolishing it (\Cref{prop:foresight}), while reallocating precision
+    from multi-year to near-term horizons can paradoxically raise aggregate
+    stock volatility (\Cref{cor:horizon_tilt}). Yet finite histories and
     structural breaks preserve an irreducible shared-error floor
     (\Cref{prop:char_floor}), common-factor mean errors hide for centuries and
     unknown-direction covariance errors scale linearly in dimension \(n\)
@@ -44,7 +46,8 @@ levels governed by four interacting forces:
   \item \textbf{Stability and the superintelligent capital market} depend on
     model-layer concentration \(\phi\), not merely manager-layer concentration
     \(N\). Individually rational adoption of a superior shared system destroys
-    the wisdom of crowds (\Cref{prop:phase}), amplifies news through
+    the wisdom of crowds whenever legacy errors are predominantly idiosyncratic
+    or when the shared system inherits a common human bias (\Cref{prop:phase}), amplifies news through
     uninternalized echoes (\Cref{prop:echo}), turns symmetric shocks into
     globally negatively skewed returns across the entire monotone clearing
     regime with an adoption-dependent fold (and two self-confirming volatility
@@ -91,7 +94,13 @@ and empirical work will matter most:
     Both \Cref{prop:foresight} (exogenous \(H\)) and \Cref{prop:clock} (linear
     selection clock at fixed \(\Sigma\)) omit strategic real-economy
     co-evolution. When competing firms run superintelligent systems to react to
-    one another, does \(H\) lengthen or shrink? And when price feedback links
+    one another, does \(H\) lengthen or shrink? During the transition,
+    AI-adopting mutual funds have already reallocated attention toward earnings
+    one to four quarters ahead and away from nine to twelve quarters ahead,
+    and prices have followed \citep{HuangYou2026}---a rational response to
+    horizon-dependent estimation costs (\Cref{prop:char_floor,cor:horizon_tilt})
+    showing that the path toward long \(H\) may pass through a short-horizon
+    phase. And when price feedback links
     wealth shares directly to realized volatility and autocorrelation
     \citep{BottazziDindoGiachini2018,SchollCalinescuFarmer2021}, does an
     informed entrant still converge monotonically, or do regimes oscillate?
@@ -100,10 +109,16 @@ and empirical work will matter most:
     households (\Cref{prop:payout}), and if market prices fail to reward the
     public-good externality of independent models (\Cref{prop:diversity}), what
     institutional mechanisms---mandatory model-overlap disclosure (exposing
-    \(\phi\)), Pigouvian pricing of correlated reaction Jacobians
+    \(\phi\), since voluntary regulatory text disclosures remain too noisy for
+    reliable classification; \citealp{MengChen2026}), Pigouvian pricing of correlated reaction Jacobians
     \(\partial w/\partial R\) (analogous to the adoption charges in
-    \citealp[Theorem~3.7]{BlanchetXieXu2026}), or fiduciary sunset rules for perpetual
-    mandates---can preserve both price discovery and human sovereignty over the
+    \citealp[Theorem~3.7]{BlanchetXieXu2026}), fiduciary sunset rules for perpetual
+    mandates---and, should understanding itself become asymmetric, segmented
+    venues preserving a human fallback, mandated diversity of trading
+    architectures, and stress scenarios in which a widely used model fails or
+    is abruptly withdrawn \citep{Brunnermeier2026}, bearing in mind that blunt
+    limits on algorithmic memory can deter price-trigger collusion while
+    worsening over-pruning \citep{DouGoldsteinJi2025}---can preserve both price discovery and human sovereignty over the
     objectives that capital serves?
   \item\label{op:jumps} \textbf{Jump-risk incompleteness, non-redundant options, and endogenous discontinuities.}
     Our clearing backbone uses continuous Brownian returns, leaving the economy
@@ -112,7 +127,11 @@ and empirical work will matter most:
     discrete gaps, and fast, synchronized superintelligent inference can itself
     compress slow post-news drift into abrupt jumps and cross-asset
     co-jumps---pushing prices toward jump-dominated paths even as deeper
-    foresight \(H\) shrinks surprises on scheduled releases. Extending
+    foresight \(H\) shrinks surprises on scheduled releases (already in early
+    LLM news-reaction data, \citealp[Table~4]{LopezLiraTang2026} find that
+    \(93.3\%\) of GPT-4's headline predictability occurs in the immediate jump
+    rather than the subsequent drift, and under a shared model error \(c\)
+    instant reaction converts slow drift into jump-then-reversal dynamics). Extending
     clearing, the four-regime identification wall, and wealth selection to
     jump-diffusion or pure-jump processes under CRRA or logarithmic utility---where
     options become non-redundant (so \(w_i^*\) selects nonlinear tail payoffs),

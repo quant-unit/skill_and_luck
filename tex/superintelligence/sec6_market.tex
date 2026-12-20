@@ -169,6 +169,33 @@ gains concentrated in data-rich large growth firms, whereas
 price informativeness by \(4.4\)~pp in the smallest quintile versus \(2.3\)~pp
 in the largest.)
 
+\paragraph{Partial participation and the endogenous safe rate.}
+\Cref{thm:ai_transition} assumes full equity participation, traded displacement
+shocks, and a fixed cash rate \(r\). As shown in \Cref{app:participation}
+(\texttt{partial\_participation.txt}, \texttt{participation\_safe\_rate.txt}),
+if only a fraction \(\phi_P\in[0,1]\) of workers' wealth can hold stocks while
+excluded workers hold safe cash, parts~(i)--(ii) carry over verbatim at fixed
+\(r\) with \(\bar\tau\) replaced by \(s_P\bar\tau\) (where
+\(s_P=1-s_W(1-\phi_P)\) is participating wealth share) and \(h_{\rm eff}\)
+replaced by \(\phi_P s_W(1-\theta_{\rm tr})\eta\). Both AI's valuation tilt and
+its complementarity with shared optimism then shrink strictly with \(\phi_P\)
+and vanish at \(\phi_P=0\)---the limited-participation corner studied by
+\citet{Maresca2026}, where excluded workers cannot buy equity to hedge
+automation and displacement is anticipated rather than traded. Moreover, the
+positive complementarity \eqref{eq:ai_comp} holds at a fixed cash rate: under
+an Epstein--Zin endogenous-rate closure (\Cref{app:participation}), shared
+optimism enters through net optimism \((1-\psi_{\rm EIS}^{-1})e\) as in
+\Cref{rem:eis}, so complementarity vanishes under logarithmic utility
+(\(\psi_{\rm EIS}=1\)) and reverses sign when \(\psi_{\rm EIS}<1\). Limited
+participation lowers the safe rate for every \(\psi_{\rm EIS}\)
+\citep{BasakCuoco1998,Maresca2026}, raises equity multiples only if
+\(\psi_{\rm EIS}<1\), and when \(\psi_{\rm EIS}>1\) still delays valuation
+divergence by half as much as at a fixed rate (plus excluded workers' unhedged
+displacement risk). Together with \citet{ChowHalperinMazlish2026} and
+\citet{AndrewsFarboodi2026}, this underscores that the joint sign of bond yields
+and AI multiples depends critically on participation and intertemporal
+substitution.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -300,7 +327,20 @@ is \(11.1\%\) and \(\mathrm{DWL}_k=0.06\%\) of capital (\(6.2\)~bp); at
 \(\Pi=25\)); and at \(\Pi_k^0=80\), overvaluation reaches \(400\%\) and
 \(\mathrm{DWL}_k=80.0\%\) of capital. If firms themselves adopt the exact same
 foundation model that prices their shares, market prices teach corporate
-managers nothing new, leaving \eqref{eq:q_dwl} unopposed.
+managers nothing new, leaving \eqref{eq:q_dwl} unopposed. Conversely,
+\eqref{eq:q_dwl} assumes full reliance on the market-implied \(q\). A firm
+that knows how noisy prices are and holds independent internal information
+(error standard deviation \(\sigma_w\)) optimally places weight \(\lambda^*<1\)
+on the market price, capping its expected loss at its own-information loss
+\(\sigma_w^2/(2\phi_q)\)---for instance, lowering the \(\Pi_k^0=50\) loss from
+\(500\)~bp to \(19.2\)~bp at \(\sigma_w=0.2\) (\texttt{q\_dwl\_learning.txt})---so
+the duration amplification in \eqref{eq:q_dwl} is an upper bound. That cap
+shrinks to the extent the firm's internal signal shares the market's error and
+disappears entirely when the firm relies on the model that prices its shares.
+Consistent with partial reliance, \citet{HuangYou2026} find that
+investment--\(q\) sensitivity falls when AI-adopting mutual funds degrade
+long-horizon price informativeness; under optimal filtering, lower sensitivity
+is a symptom of noisier prices, not evidence that real misallocation fell.
 
 \subsection{The wealth-selection clock and payout reversal}\label{sec:selection}
 
@@ -460,6 +500,35 @@ forever against a \(4\%\)-distributing rival. Even more ironically, as
 \(x_t\to 0\), the statistical evidence against the consensus forecast grows
 without bound while the wealth of the manager who was right collapses toward
 zero.
+
+Two forces widen this survival barrier substantially. First,
+\Cref{prop:clock,prop:payout} grant the informed entrant oracle knowledge of
+the direction and signs of \(e\). If the entrant must instead learn unknown
+signs from \(T=50\)~years of returns, its maximal feasible log-growth drift
+drops from \(\tfrac{1}{2}\kappa^2\) to \(\tfrac{1}{2}S_{\rm OPT}(T)^2\)
+\citep{DaNagelXiu2024}. For a dense \(1\)~pp error across \(500\) stocks at
+\(30\%\) residual volatility (\(\kappa=0.745\), \(S_{\rm OPT}/\kappa=0.230\);
+\Cref{tab:detection} Panel~C and \texttt{new\_extensions.txt}), selection
+slows by a factor of \(19.0\): gross drift drops from \(2{,}778\) to
+\(146.4\)~bp/year, median odds doubling stretches from \(2.5\) to
+\(47.3\)~years, and the long-run winner against a \(4\%\) payout mandate
+\emph{flips} from Informed (\(+2{,}378\)~bp/year) to Biased
+(\(-253.6\)~bp/year, median odds halving every \(27.3\)~years); for a sparse
+error on \(10\) of \(500\) stocks (\(S_{\rm OPT}/\kappa=0.033\)), selection
+drift slows by a factor of \(901\) (\(55.6\) to \(0.06\)~bp/year). Second,
+subjective existential risk \citep{ChowHalperinMazlish2026} acts as an
+additional payout wedge: under Epstein--Zin preferences, a constant extinction
+hazard \(\lambda_x>0\) raises a living human principal's consumption-payout
+rate by \(\psi_{\rm EIS}\lambda_x\) (\(=\lambda_x\) under logarithmic
+utility), whereas a perpetual autonomous AI pool keeps \(c_A=0\). Conditional
+on survival, the informed human fund therefore loses pricing power whenever
+\(\delta+\psi_{\rm EIS}\lambda_x>\kappa^2/2\). At \(\psi_{\rm EIS}=1\), a
+\(1\%\) annual subjective hazard (\(100\)~bp/year) alone exceeds a \(1\)~pp
+market-forecasting edge (\(22.2\)~bp/year) by \(4.5\times\) (halving median
+wealth odds in \(89.1\)~years); added to a \(4\%\) retirement withdrawal rate,
+surviving requires a rival market error above \(4.74\)~pp rather than
+\(4.24\)~pp (\(T_z<40\)~years, or \(4.62\)~pp at \(\psi_{\rm EIS}=0.74\);
+\texttt{new\_extensions.txt}).
 
 This brings us back to the first layer of \Cref{sec:layers} and the deepest
 governance question in finance: \emph{whose objective prevails?} A retirement

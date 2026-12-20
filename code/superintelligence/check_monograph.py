@@ -440,6 +440,54 @@ def check_endogenous_gordon() -> None:
     write_dat("fig_endogenous_m.dat", ["e_pp", "ratio_fix", "ratio_endo", "m2_pct", "spread_pct"], rows)
 
 
+def check_common_human_error(rng_seed: int) -> None:
+    """Cor 4.2 generalized (2026-12-18, LOG entry 13): legacy errors e_j = e_c + u_j with a
+    common human part (variance s_c) and idiosyncratic parts (variance s_u); shared-system error
+    with variance s_ai and covariance kappa with e_c (uncorrelated with every u_j).
+    E||e_bar(phi)||^2 = (1-phi)^2 A_N + 2 phi (1-phi) kappa + phi^2 s_ai, A_N = s_c + s_u / N."""
+    def cons(phi: float, s_c: float, s_u: float, n: int, s_ai: float, kappa: float) -> float:
+        a_n = s_c + s_u / n
+        return (1 - phi) ** 2 * a_n + 2 * phi * (1 - phi) * kappa + phi ** 2 * s_ai
+
+    # Monte Carlo check in 2 dimensions with isotropic errors (Sigma = I for simplicity).
+    rng = np.random.default_rng(rng_seed)
+    n_draw, dim = 200_000, 2
+    for (s_c, s_u, n, s_a, inherit) in [(0.045, 0.045, 20, 0.01, False),
+                                         (0.045, 0.045, 20, 0.005, True),
+                                         (0.02, 0.07, 5, 0.03, False)]:
+        e_c = rng.normal(0, math.sqrt(s_c / dim), (n_draw, dim))
+        u = rng.normal(0, math.sqrt(s_u / dim), (n_draw, n, dim))
+        e_h = e_c + u.mean(axis=1)
+        a = rng.normal(0, math.sqrt(s_a / dim), (n_draw, dim))
+        e_si = e_c + a if inherit else a
+        s_ai = s_c + s_a if inherit else s_a
+        kappa = s_c if inherit else 0.0
+        for phi in (0.0, 0.4, 1.0):
+            e_bar = (1 - phi) * e_h + phi * e_si
+            mc = float(np.mean(np.sum(e_bar ** 2, axis=1)))
+            exact = cons(phi, s_c, s_u, n, s_ai, kappa)
+            assert abs(mc / exact - 1.0) < 0.01, (s_c, s_u, n, s_a, inherit, phi, mc, exact)
+    log("Cor 4.2 (common human error): E||e_bar||^2 = (1-phi)^2(s_c+s_u/N) + 2phi(1-phi)kappa + phi^2 s_AI "
+        "confirmed by Monte Carlo (200,000 draws, 3 cases incl. inherited core).")
+
+    # Example of Fig. 4(b): sig_H^2 = 0.09, sig_AI^2 = 0.01, large crowd (N -> inf), independent AI.
+    sig_H2, sig_AI2, tau_bar = 0.09, 0.01, 0.5
+    thr = sig_AI2 / sig_H2
+    log(f"         Large crowd, independent AI: full adoption worsens consensus iff common human share "
+        f"rho_H < sig_AI^2/sig_H^2 = {thr:.4f}.")
+    for rho_h in (0.0, 0.05, 1.0 / 9.0, 0.25, 0.5):
+        c0 = 0.5 * tau_bar * rho_h * sig_H2 * 1e4
+        c1 = 0.5 * tau_bar * sig_AI2 * 1e4
+        log(f"         rho_H={rho_h:.4f}: consensus loss {c0:6.2f} bp (phi=0) -> {c1:5.2f} bp (phi=1).")
+    # Inherited common core: e_SI = e_c + a. Then the condition is s_u/N < s_a < s_u.
+    s_c, s_u, s_a = 0.045, 0.045, 0.005
+    for n in (5, 9, 10, 100):
+        worse = cons(1.0, s_c, s_u, n, s_c + s_a, s_c) > cons(0.0, s_c, s_u, n, s_c + s_a, s_c)
+        assert worse == (s_u / n < s_a < s_u)
+    log(f"         Inherited core (rho_H=0.5, s_a={s_a}): paradox iff s_u/N < s_a < s_u, i.e. N > {s_u/s_a:.0f} "
+        f"(asserted for N = 5, 9, 10, 100).")
+
+
 # ==============================================================================
 # 5. Section 4.1 & 4.2: Adoption rotation in phi + Four-regime calibration
 # ==============================================================================
@@ -483,6 +531,7 @@ def check_portfolio_regimes() -> None:
     log(f"         KR paradox (sig_H^2={sig_H2}, sig_AI^2={sig_AI2}, tau=0.5): "
         f"private gain={priv_gain_bp:.1f} bp; indiv loss {rows_kr[0][3]:.1f} -> {rows_kr[100][3]:.1f} bp; "
         f"consensus loss {rows_kr[0][4]:.1f} -> {rows_kr[100][4]:.1f} bp.")
+    check_common_human_error(rng_seed=20261218)
 
     # Four-regime calibration (tau = 0.5, sigma = [[0.15, 0.10], [0.15, -0.10]], z = 0.01 * 1)
     sig = np.array([[0.15, 0.10], [0.15, -0.10]])
@@ -590,11 +639,16 @@ def check_model_diversity() -> None:
     sig = np.array([[0.15, 0.10], [0.15, -0.10]])
     Sig = sig @ sig.T
     Sig_inv = np.linalg.inv(Sig)
-    # u_k ~ N(0, 0.01^2 I_2), c ~ N(0, 0.005^2 I_2)
-    psi_sig = float(np.trace(Sig_inv)) * (0.01 ** 2)
-    c_sig = float(np.trace(Sig_inv)) * (0.005 ** 2)
+    # Individual error variance 1.25 pp^2 per stock, split by the common share rho
+    # (2026-12-18: rho = 0.5, up from 0.2 = sd 0.5 pp common / 1.0 pp specific; LOG entry 10).
+    # c ~ N(0, rho * 1.25e-4 I_2), u_k ~ N(0, (1 - rho) * 1.25e-4 I_2)
+    var_indiv = 1.25e-4
+    rho = 0.5
+    psi_sig = float(np.trace(Sig_inv)) * (1.0 - rho) * var_indiv
+    c_sig = float(np.trace(Sig_inv)) * rho * var_indiv
     tau_bar = 0.5
-    log(f"Prop 4.6 Model diversity (psi_Sigma={psi_sig:.6f}, c_Sigma={c_sig:.6f}, tau_bar={tau_bar}):")
+    log(f"Prop 4.6 Model diversity (rho={rho:.2f}, sd_c=sd_u={math.sqrt(rho*var_indiv)*100:.3f} pp, "
+        f"psi_Sigma={psi_sig:.6f}, c_Sigma={c_sig:.6f}, tau_bar={tau_bar}):")
     for K in [1, 2, 5, 10]:
         pool_bp = 0.5 * tau_bar * (1.0 - 1.0 / K) * psi_sig * 1e4
         red = (psi_sig * (1.0 - 1.0 / K)) / (c_sig + psi_sig) * 100.0
@@ -612,6 +666,26 @@ def check_model_diversity() -> None:
     log(f"         At c_M=0.5 bp/yr, alpha_real={alpha_real}: K_single=1, "
         f"K_priv(s=10%)={K_s10:.2f} (int {best_K(0.1*tau_bar)}), "
         f"K_lic={K_lic:.2f} (int {best_K(tau_bar)}), K_soc={K_soc:.2f} (int {best_K(tau_bar+alpha_real)}).")
+    # Welfare stakes: under-provision (K_lic instead of K_soc, integer optima) versus the
+    # common core that no K removes; share of the consensus error left at K_soc that is core.
+    def soc_cost(K: float) -> float:
+        return 0.5 * (tau_bar + alpha_real) * psi_sig / K + c_M * K
+    k_lic_i, k_soc_i = best_K(tau_bar), best_K(tau_bar + alpha_real)
+    gap_bp = (soc_cost(k_lic_i) - soc_cost(k_soc_i)) * 1e4
+    core_bp = 0.5 * (tau_bar + alpha_real) * c_sig * 1e4
+    core_share = c_sig / (c_sig + psi_sig / k_soc_i) * 100.0
+    log(f"         Under-provision cost K_lic={k_lic_i} vs K_soc={k_soc_i}: {gap_bp:.2f} bp/yr; "
+        f"common-core cost (tau+alpha)c_Sigma/2 = {core_bp:.2f} bp/yr; core share of "
+        f"consensus error at K_soc = {core_share:.1f}%.")
+    # Sensitivity in rho at fixed individual error variance
+    for rho_s in (0.35, 0.80):
+        psi_s = float(np.trace(Sig_inv)) * (1.0 - rho_s) * var_indiv
+        c_s = float(np.trace(Sig_inv)) * rho_s * var_indiv
+        red_s = psi_s * 0.9 / (c_s + psi_s) * 100.0
+        k_soc_s = math.sqrt((tau_bar + alpha_real) * psi_s / (2.0 * c_M))
+        vals_s = [(0.5 * (tau_bar + alpha_real) * psi_s / K + c_M * K, K) for K in range(1, 50)]
+        log(f"         Sensitivity rho={rho_s:.2f}: K=10 consensus MSE reduction={red_s:.1f}%, "
+            f"K_soc={k_soc_s:.2f} (int {min(vals_s)[1]}).")
     # Also note for c_M = 1 bp/yr
     c_M2 = 1.0e-4
     log(f"         At c_M=1.0 bp/yr, alpha_real={alpha_real}: "
@@ -962,22 +1036,51 @@ def check_echo_and_kyle(rng: np.random.Generator) -> None:
         assert abs(prof - lam * sig_u2) < 1e-12
 
     log("Prop 5.6 Symmetric Kyle-monoculture equilibrium: 100 random economies passed.")
-    # Illustrative 2x2 table: sig_s = 1, sig_u = 1
-    # Diverse: sig_c = 0.0, sig_e = 1.0 (SNR=1 each); Monoculture: sig_c = 0.5, sig_e = 0.1 (much smarter individually!)
-    # Concentrated: N = 2; Competitive: N = 100
+    # Illustrative 2x2 table: sig_s = 1, sig_u = 1.
+    # (2026-12-18, LOG entry 12) Columns compare the SAME pool of models used jointly or separately,
+    # at equal individual accuracy. Each model's error has variance 0.25, of which a share
+    # rho = 0.5 is common across models (as in prop:diversity); each manager adds noise 0.01.
+    #   Shared model (monoculture): common = full model error 0.25 -> sc = 0.5, se = 0.1 (unchanged).
+    #   Distinct models: common = 0.125, idiosyncratic = 0.125 + 0.01 = 0.135.
+    # The former "diverse" column (sc = 0, se = 1, fully independent weak managers) is kept as a
+    # sensitivity: it needs zero cross-model common error.
+    rho_x = 0.5
+    var_model, var_mgr = 0.25, 0.01
+    sc_dist = math.sqrt(rho_x * var_model)
+    se_dist = math.sqrt((1.0 - rho_x) * var_model + var_mgr)
+
+    def kyle(N: int, sc2: float, se2: float) -> tuple[float, float, float]:
+        vy = 1.0 + sc2 + se2
+        a = 1.0 / vy
+        ry = (1.0 + sc2) / vy
+        r2 = N * a / (2.0 + (N - 1) * ry)
+        lam = a * math.sqrt(N * vy) / (2.0 + (N - 1) * ry)
+        return r2, a, lam
+
     for label, N, sc, se in [
-        ("Concentrated diverse   (N=2,   sc=0,   se=1.0)", 2, 0.0, 1.0),
-        ("Competitive diverse    (N=100, sc=0,   se=1.0)", 100, 0.0, 1.0),
+        ("Concentrated distinct  (N=2,   sc^2=0.125, se^2=0.135)", 2, sc_dist, se_dist),
+        ("Competitive distinct   (N=100, sc^2=0.125, se^2=0.135)", 100, sc_dist, se_dist),
+        ("Limit comp. distinct   (N=inf, sc^2=0.125, se^2=0.135)", 100000, sc_dist, se_dist),
         ("Concentrated monocult. (N=2,   sc=0.5, se=0.1)", 2, 0.5, 0.1),
         ("Competitive monocult.  (N=100, sc=0.5, se=0.1)", 100, 0.5, 0.1),
         ("Limit comp. monocult.  (N=inf, sc=0.5, se=0.1)", 100000, 0.5, 0.1),
+        ("Weak independent       (N=2,   sc=0,   se=1.0)", 2, 0.0, 1.0),
+        ("Weak independent       (N=100, sc=0,   se=1.0)", 100, 0.0, 1.0),
     ]:
-        vy = 1.0 + sc ** 2 + se ** 2
-        a = 1.0 / vy
-        ry = (1.0 + sc ** 2) / vy
-        r2 = N * a / (2.0 + (N - 1) * ry)
-        lam = a * math.sqrt(N * vy) / (2.0 + (N - 1) * ry)
+        r2, a, lam = kyle(N, sc ** 2, se ** 2)
         log(f"         {label}: R^2={r2*100:5.2f}%, indiv_R^2={a*100:5.2f}%, lambda={lam:.4f}.")
+    assert abs(kyle(2, sc_dist ** 2, se_dist ** 2)[1] - kyle(2, 0.25, 0.01)[1]) < 1e-12  # equal accuracy
+    # Weak managers (error variance 1) whose errors carry a cross-model common share rho_w
+    for rho_w in (0.1, 0.2, 0.25, 0.5):
+        r2, _, _ = kyle(100, rho_w, 1.0 - rho_w)
+        log(f"         Weak managers, cross-model common share {rho_w:.2f}: R^2(N=100)={r2*100:5.2f}%, "
+            f"limit={100.0 / (1.0 + rho_w):5.2f}%.")
+    # Limit comparison: R^2 -> sig_s^2 / (sig_s^2 + common variance), independent of se
+    r2_a = kyle(10 ** 7, 0.25, 0.0)[0]
+    r2_b = kyle(10 ** 7, 0.25, 5.0)[0]
+    assert abs(r2_a - r2_b) < 1e-5 and abs(r2_a - 0.8) < 1e-5
+    log("         Limit N->inf: R^2 = 1/(1 + common variance), whatever se; distinct beats shared "
+        "iff cross-model common variance < shared-model error variance.")
 
 
 # ==============================================================================

@@ -670,7 +670,12 @@ As \(N\to\infty\), \(R^2\to \sigma_s^2/(\sigma_s^2+\sigma_c^2)\) and
 arbitrarily weak \emph{independent} managers (\(\sigma_c=0\),
 \(\sigma_\varepsilon>0\), \(N\to\infty\)) achieves strictly higher price
 informativeness (\(R^2\to 1\)) than any market of arbitrarily smart
-\emph{monoculture} managers sharing \(\sigma_c\).
+\emph{monoculture} managers sharing \(\sigma_c\). More generally, because the
+limit depends on the common variance and not on \(\sigma_\varepsilon\), a
+competitive market whose managers share a common error of variance
+\(\sigma_x^2\) is more informative in the limit than one whose managers share
+\(\sigma_c^2\) if and only if \(\sigma_x^2<\sigma_c^2\), whatever their
+individual accuracies.
 \end{proposition}
 
 \begin{proof}
@@ -689,18 +694,25 @@ and \(\E[(s-P)Q]=0\) implies \(\Pi_{\rm inf}=\E[(s-P)(Q-u)]=\lambda_K\sigma_u^2\
 and off-diagonal \(\rho_y\sigma_y^2\), so
 \(A_v=\Lambda^{-1}\sigma_s^2\ones=a\ones/[2+(N-1)\rho_y]\),
 \(\beta_D=\sqrt{A_v^\top(\sigma_y^2 I_N)A_v}/\sigma_u=\lambda_K\), and
-\(\alpha=A_v/\beta_D=\beta_K\ones\).)
+\(\alpha=A_v/\beta_D=\beta_K\ones\).) Letting \(N\to\infty\) in
+\eqref{eq:kyle_r2} gives \(R^2\to\sigma_s^2/(\sigma_s^2+\sigma_c^2)\), which
+does not involve \(\sigma_\varepsilon\); both comparisons follow.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
 \caption{\textbf{The \(2\times 2\) market-structure synthesis: ownership
 concentration (\(N\)) versus model-layer concentration (\(\sigma_c,\phi\)).}
-Numerical entries evaluate \Cref{prop:kyle_mono} at \(\sigma_s=\sigma_u=1\),
-comparing \emph{diverse} noisy managers (\(\sigma_c=0\), \(\sigma_\varepsilon=1\),
-individual \(R^2=50.0\%\)) against \emph{monoculture} superintelligent managers
-(\(\sigma_c=0.5\), \(\sigma_\varepsilon=0.1\), individual \(R^2=79.4\%\)),
-alongside the \emph{manager-aware} echo amplification of \Cref{prop:echo} at
+Numerical entries evaluate \Cref{prop:kyle_mono} at \(\sigma_s=\sigma_u=1\)
+for the same pool of models used separately or jointly, so individual
+accuracy is equal (individual \(R^2=79.4\%\)). Each model's error has variance
+\(0.25\), half of it common across models (\(\rho=50\%\), as in
+\Cref{sec:diversity}), and each manager adds noise of variance \(0.01\):
+managers running \emph{distinct} models share only the cross-model core
+(\(\sigma_c^2=0.125\), \(\sigma_\varepsilon^2=0.135\)), while managers sharing
+\emph{one} model share its whole error (\(\sigma_c=0.5\),
+\(\sigma_\varepsilon=0.1\)). Also shown is
+the \emph{manager-aware} echo amplification of \Cref{prop:echo} at
 \(G=0.90\) (\(\alpha=G/N\); if a single model-aware provider with \(M=1\)
 corrects for all its users via \(\alpha=G\), the long-run multiplier stays at
 \(1+G=1.90\times\) regardless of \(N\)).}
@@ -709,19 +721,20 @@ corrects for all its users via \(\alpha=G\), the long-run multiplier stays at
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}YY@{}}
 \toprule
-& \textbf{Diverse models} (\(\sigma_c=0,\;\sigma_\varepsilon=1\)) & \textbf{Shared monoculture} (\(\sigma_c=0.5,\;\sigma_\varepsilon=0.1\)) \\
+& \textbf{Distinct models} (\(\sigma_c^2=0.125,\;\sigma_\varepsilon^2=0.135\)) & \textbf{Shared monoculture} (\(\sigma_c=0.5,\;\sigma_\varepsilon=0.1\)) \\
 \midrule
 \textbf{Concentrated} (small \(N=2\)) &
-\textbf{Oligopoly with diversity.} Strategic restraint limits \(R^2=40.0\%\),
-\(\lambda_K=0.400\) (high rents). Low echo; low shared bias. &
+\textbf{Oligopoly with diversity.} Strategic restraint limits \(R^2=54.9\%\),
+\(\lambda_K=0.436\) (high rents). Low echo; shared bias limited to the
+cross-model core. &
 \textbf{Concentrated monoculture.} Despite \(79.4\%\) individual \(R^2\), price
 \(R^2=53.1\%\) (\(\lambda_K=0.421\)). Internalizes most of its echo
 (\(2.64\times\) under manager-level awareness), but faces highest risk of tacit
-restraint \citep{CalvanoEtAl2020}. \\[6pt]
+restraint \citep{CalvanoEtAl2020,DouGoldsteinJi2025}. \\[6pt]
 \textbf{Competitive} (large \(N=100\)) &
-\textbf{Wisdom of crowds.} Highest informativeness: \(R^2=97.1\%\)
-(\(\to 100\%\) as \(N\to\infty\)), \(\lambda_K=0.137\). Low echo; rents
-competed away. &
+\textbf{Wisdom of crowds.} Highest informativeness: \(R^2=87.8\%\)
+(\(\to 88.9\%\) as \(N\to\infty\), capped by the cross-model core),
+\(\lambda_K=0.099\). Low echo; rents competed away. &
 \textbf{Competitive monoculture.} Capped at \(R^2=79.2\%\) (\(\to 80.0\%\) as
 \(N\to\infty\)), \(\lambda_K=0.089\). Zero rents, yet \emph{maximum}
 uninternalized echo (\(9.26\times\) at \(G=0.90\) under manager-level awareness)
@@ -740,9 +753,41 @@ simultaneously \emph{destroys} self-awareness of the echo when correction occurs
 only at the manager layer (pushing the long-run shock multiplier from
 \(2.64\times\) to \(9.26\times\), whereas a single model-aware provider keeps it
 at \(1.90\times\)) while leaving \(R^2\)
-strictly below the \(97.1\%\) achieved by \(100\) far weaker, \emph{diverse}
-managers. Antitrust focused solely on manager-layer concentration \(N\) misses
-the system layer completely. (In parallel competitive and strategic
+strictly below the \(87.8\%\) that \(100\) managers reach with \emph{distinct}
+models of the same accuracy. Antitrust focused solely on manager-layer
+concentration \(N\) misses the system layer completely. Diversity helps only
+through the common error, not through individual accuracy: \(100\) far weaker
+managers (\(\sigma_\varepsilon=1\), individual \(R^2=50.0\%\)) reach
+\(R^2=97.1\%\) if their errors are fully independent, but only \(65.6\%\)---below
+competitive monoculture---if half of their error variance is common across
+models, as the evidence in \Cref{sec:diversity} suggests. By the limit
+comparison in \Cref{prop:kyle_mono}, they beat the shared smart model only if
+their common error variance stays below its \(0.25\) (a cross-model share below
+\(25\%\)).
+
+Monoculture also eases tacit collusion. In a repeated version of
+\Cref{prop:kyle_mono} with noisy public monitoring (\Cref{app:collusion}), the
+share of the collusive gain that trigger strategies can sustain rises with
+signal correlation---peaking at intermediate \(N\)---because correlation raises
+both the rent per unit of temptation to deviate and the visibility of a
+deviation, provided colluders can observe the shared model's output. Sustaining
+such collusion under pure Kyle pricing requires extreme per-round patience
+(\(1-\delta\lesssim 10^{-5}\)), which at high trading frequency favors
+algorithms. In reinforcement-learning simulations with identical information,
+\citet{DouGoldsteinJi2025} find that rational price-trigger collusion emerges
+when prices clear primarily against information-insensitive investors, whereas
+under pure Kyle pricing Q-learners collude through an experience-based
+``over-pruning'' bias instead (which a model-based superintelligent learner
+would avoid by evaluating off-path payoffs correctly, unlike our
+self-confirming risk loop in \Cref{thm:risk_loop}). Finally,
+\Cref{prop:kyle_mono} assumes a \emph{competitive} market maker;
+\citet{ColliardFoucaultLovo2026} show that Q-learning market makers fail to
+learn competitive pricing---and that even an omniscient market maker facing an
+algorithmic rival optimally accommodates its high quote at the monopoly spread
+rather than undercutting. As \Cref{app:collusion} verifies, a reduced-form
+market-maker markup \(\lambda=\eta\Cov(s,Q)/\Var(Q)\) (\(\eta>1\)) leaves
+price impact and market-maker rents strictly positive even as \(N\to\infty\)
+while cutting price informativeness by the factor \(1/\eta\). (In parallel competitive and strategic
 settings, \citealp[Lemma~2]{Park2026} shows that raising the common-error share
 at fixed individual error variance lowers price informativeness in a
 CARA--Gaussian noisy rational-expectations model, while
@@ -795,6 +840,29 @@ Return-perturbation panel (\(\partial w/\partial R\)) & Reaction gain \(\psi\) a
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\paragraph{Why fund-alpha comovement cannot substitute for direct audits.}
+Fund-level return comovement is a natural monitoring statistic, but it sees
+only part of a shared error (\texttt{alpha\_comovement.txt}). A fund holds an
+active position only where its forecast departs from the consensus in prices,
+so fund alphas comove only through the funds' common departure from the
+consensus, \((1-\phi)(c-e_H)\), outside the span of the benchmark factors. A
+common error shared with the rest of the market, a common tilt along a
+benchmark factor (along betas under the CAPM), and the monoculture limit
+\(\phi\to 1\) all leave fund alphas uncorrelated. The low comovement of today's
+AI hedge funds \citep{ChenSialmXu2026}---an average pairwise Fung--Hsieh alpha
+correlation of \(0.021\) against \(0.124\) for non-AI funds in the same
+strategy, falling further to \(0.004\) when same-adviser siblings are excluded
+(confirming that shared engines within an adviser \emph{do} raise
+comovement)---therefore shows that disclosed AI funds, currently a few percent
+of hedge funds, do not share a common departure from the market's view beyond
+standard factors; it neither bounds the cross-model error share \(\rho\) of
+\Cref{prop:diversity} nor detects \(\phi\to 1\). Moreover, by \eqref{eq:w_phi},
+AI and legacy aggregate active tilts have strictly negative
+\(\Sigma\)-covariance \(-\bar\tau^2\phi(1-\phi)\dual{e_{\rm SI}-e_H}^2<0\)
+(\texttt{new\_extensions.txt}), matching \citet[Table~8B]{ChenSialmXu2026}'s
+finding that AI funds load negatively on their non-AI strategy peers' average
+alpha (\(-0.124\)).
 
 \begin{remark}[Chaos, complexity, and what stays permanently unpredictable]\label{rem:chaos}
 Although heterogeneous-belief models can exhibit deterministic chaos

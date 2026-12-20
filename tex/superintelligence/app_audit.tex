@@ -38,7 +38,16 @@ tolerances (\Cref{prop:hidden_tau}). Run each case twice: once with only the
 pooled category \(C(i)\) visible, and once with the client-specific exposure
 disclosed. Randomize case order and reset system state between queries. Repeat
 across model versions, strictly evaluating foundation models only on targets
-postdating their training cutoffs and reserving held-out synthetic cases.
+postdating their training cutoffs and reserving held-out synthetic cases. Two
+extensions separate transition-era human assistance and shared context from
+true architectural diversity: (i)~a \emph{two-arm prompt panel} contrasting a
+fixed full-scope mandate against multi-turn, user-directed topic queries,
+testing whether cross-user dispersion falls under delegation yet rises across
+topics under human-guided assistance \citep{HuangEtAl2026}; and (ii)~a
+\emph{context-distillation ablation} holding downstream model weights distinct
+while swapping between shared and independently generated upstream summaries or
+rulebooks, measuring how much common error \(c_\Sigma\) enters through shared
+context rather than shared parameters \citep[Tables~4 and~8]{KoijenLevy2026}.
 
 Compute \(F\) and \(B\) from the balanced panel centered at the panel's own
 mean \(\bar w\). Because a sample of recommendations need not clear a market,
@@ -110,6 +119,24 @@ matrix diagnostics (\Cref{tab:detection}). Repeat across dates using
 block-bootstrap resampling that preserves common shocks across managers and
 keeps repeated queries of a mandate together.
 
+\paragraph{Module~3b: one-quarter earnings-announcement 3-tuple.}
+Evaluating AI systems on contemporaneous returns around newly released earnings
+announcements avoids historical look-ahead bias \citep{KoijenLevy2026}, yet
+contemporaneous explanatory power \(R^2_{\rm init}\) alone cannot separate
+Regime~B from Regime~C\(_\mu\): at high adoption \(\phi\), a shared model
+explains announcement jumps partly because its users \emph{set} them, embedding
+a common error \(c\) inside the jump. Augmenting Module~3 with a one-quarter
+event 3-tuple---contemporaneous jump fit \(R^2_{\rm init}\), post-announcement
+drift slope \(\beta_{\rm post}\) of subsequent returns on the model's
+announcement score, and realized cash-flow forecast accuracy \(R^2_{\rm CF}\)
+over the following quarter---resolves the ambiguity: Regime~B produces high
+\(R^2_{\rm init}\), \(\beta_{\rm post}=0\), and high \(R^2_{\rm CF}\); a
+Regime~C\(_\mu\) shared-error echo produces high \(R^2_{\rm init}\), negative
+post-jump reversal (\(\beta_{\rm post}<0\)), and weak \(R^2_{\rm CF}\); an
+early low-\(\phi\) edge produces \(\beta_{\rm post}>0\)
+\citep{LopezLiraTang2026}; and unexplained latent institutional demand produces
+low \(R^2_{\rm init}\) alongside strong \(R^2_{\rm CF}\).
+
 \subsection{Reaction-perturbation test and the adoption experiment}\label{app:perturb}
 
 Even archival scoring of levels cannot separate two models that share today's
@@ -128,7 +155,22 @@ rules can have correlation \(1\) with very different response magnitudes
 \(\lambda_j\) and assets under management. Estimating the effective shared-rule
 share \(\phi\) entering \Cref{prop:echo,thm:risk_loop} therefore requires
 combining the estimated magnitudes \((\psi_j,\lambda_j)\) with deployment
-(AUM) weights \(p_j\) (or an explicit mapping between them).
+(AUM) weights \(p_j\) (or an explicit mapping between them). Varying the
+perturbation size \(|\Delta R_{t-1}|\) across a graded grid (small, medium,
+and extreme shocks) further separates three reflexive signatures: linear echo
+amplification (\Cref{prop:echo}), discontinuous bang-bang reversion to
+aggressive trading under price-trigger collusion, and flat muted responses
+characteristic of reinforcement-learning over-pruning
+\citep[Figures~3--6]{DouGoldsteinJi2025}.
+
+Outages of a widely used provider offer a complementary, real-market removal
+experiment in which equilibrium outcomes are directly observed.
+\citet{ChengLinZhao2025} find that trading volume, short-run price impact, and
+return variance fall during eight ChatGPT outages in 2023 (with non-retail
+volume accounting for most of the drop). Such episodes measure contemporaneous
+flow reliance on one provider---primarily human traders using an assistant
+interface---rather than the delegated wealth share \(\phi\) or the sign of
+revisions, and temporary outages may delay rather than cancel trades.
 
 Finally, every test above holds market prices fixed and therefore cannot
 observe how the return law shifts when aggregate adoption \(\phi\) moves from
@@ -136,7 +178,10 @@ observe how the return law shifts when aggregate adoption \(\phi\) moves from
 artificial market populated by agents powered by the candidate systems
 themselves, sweeping \(\phi\in[0,1]\) while logging autocorrelation,
 self-confirming volatility, skewness, excess kurtosis, tail crashes, and the
-empirically estimated maximal Sharpe ratio \(S^*(\phi)\). \Cref{tab:audit}
+empirically estimated maximal Sharpe ratio \(S^*(\phi)\). Like any agent-based
+exercise, such a market is a scenario tool whose quantitative outcomes may
+change across model versions, prompts, tools, and policy regimes
+\citep{Brunnermeier2026}. \Cref{tab:audit}
 summarizes all four modules of the protocol.
 
 \begin{table}[htbp]
@@ -151,10 +196,10 @@ outcomes.}
 \toprule
 \textbf{Module / Comparison} & \textbf{Model prediction} & \textbf{Falsifying evidence} \\
 \midrule
-1.\ Same mandate, different managers & Weight gap equals \(\tau_i\Shat^{-1}(f_j-f_{j'})\); tighter convergence cuts \(F\). & Identical forecasts produce persistently different weights under identical disclosed constraints. \\[3pt]
+1.\ Same mandate, different managers (plus two-arm \& context ablations) & Weight gap equals \(\tau_i\Shat^{-1}(f_j-f_{j'})\); full-scope delegation cuts \(F\), while independent context avoids shared-summary error. & Identical forecasts produce persistently different weights under identical constraints, or shared upstream summaries induce lockstep errors across distinct weights. \\[3pt]
 2.\ Same manager, finer disclosure & Weights shift by \(\hh'_i-\hh_i\) (or \eqref{eq:hidden_tau} for hidden \(\tau_i\)); forecast stays fixed; \(\calV_{\rm match}>0\). & Manager alters its return forecast when only client liabilities change, or fails to reverse opposite hedges. \\[3pt]
-3.\ Pre-archived mean \& risk scoring & Convergence to truth drives both disagreement and consensus squared error (in levels and spreads) to zero, with calibrated \(\Shat\). & Disagreement shrinks while consensus error worsens on new data, or \(\Shat\) systematically understates realized variance/correlation. \\[3pt]
-4.\ Trailing-return perturbation & Reaction slopes identify \(\psi_j\) and \(\lambda_j\); diverse systems display uncorrelated \(\partial w_j/\partial R_{t-1}\). & Distinct-looking systems revise forecasts, \(\Shat_j\), and weights in lockstep after identical return shocks (high latent \(\phi\)). \\
+3.\ Pre-archived mean \& risk scoring (plus EA 3-tuple) & Convergence to truth drives disagreement and consensus error to zero, with calibrated \(\Shat\) and zero post-jump reversal (\(\beta_{\rm post}=0\)). & Disagreement shrinks while consensus error worsens, high \(R^2_{\rm init}\) pairs with \(\beta_{\rm post}<0\) (Regime~C\(_\mu\) echo), or \(\Shat\) understates variance/correlation. \\[3pt]
+4.\ Trailing-return perturbation (graded shocks \& outages) & Reaction slopes identify \(\psi_j,\lambda_j\); diverse systems display uncorrelated \(\partial w_j/\partial R_{t-1}\); graded shocks separate echo from triggers. & Distinct-looking systems revise forecasts, \(\Shat_j\), and weights in lockstep after identical shocks (high latent \(\phi\)), or display bang-bang punishment jumps. \\
 \bottomrule
 \end{tabularx}
 \end{table}
