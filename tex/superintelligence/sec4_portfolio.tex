@@ -206,34 +206,37 @@ more accurate (\(\sigma_{\rm AI}^2=0.01\)), giving every investor a
 \(200\)~bp/year private incentive to switch at \(\bar\tau=0.5\). Adoption tips
 all the way to \(\phi=1\): individual loss drops from \(225\)~bp to \(25\)~bp,
 yet the consensus pricing-error component rises from \(0\) to \(25\)~bp.
-Individually rational adoption destroys the wisdom of crowds. (By
+Individually rational adoption destroys the wisdom of crowds. By
 \Cref{cor:finite_N}, this does not rely on exact continuum cancellation
-\(e_H=0\): with a fixed pool of \(N\) equal legacy managers whose capital
+(\(e_H=0\)): with a fixed pool of \(N\) equal legacy managers whose capital
 shrinks proportionally, \(\sigma_H^2=0.09\) and \(\sigma_{\rm AI}^2=0.01\)
 trigger the paradox for every \(N>9\), with consensus error first dipping to a
-minimum at \(\phi^*=9/(9+N)\)---for instance \(\phi^*=0.310\) at \(N=20\)---before
-climbing back above \(\sigma_H^2/N\).) Closely related,
-\citet[Theorems~2.4 and~3.3, Proposition~3.4]{BlanchetXieXu2026} independently
-establish an ``AI monoculture paradox'' in a two-stage Kyle-type market (both
-two-trader and continuum, plus LLM-agent experiments): privately optimal
-adoption of a more precise shared AI signal becomes the unique equilibrium yet
-lowers \emph{aggregate strategic-trader profits} via synchronized order-flow
-crowding, even while making prices \emph{more} informative and shrinking
-liquidity traders' expected losses in their continuum paradox regime.
-\Cref{prop:phase}(iii) isolates a different mechanism and outcome metric: in a
-\emph{competitive} price-taking delegation market, switching cuts \emph{client
-portfolio decision loss} while \emph{worsening} the consensus pricing error
-\(\dual{\bar e(\phi)}^2\) from \(0\) to \(\sigma_{\rm AI}^2\) as common bias
-replaces diversifying idiosyncratic errors. (In a single-asset noisy
-rational-expectations model of partial LLM adoption \(\phi\in(0,1]\),
-\citealp[Appendix~B, Proposition~B.4; Online Appendix~H, Theorem~3]{LopezLiraTang2026}
-similarly show that wider adoption erodes post-headline drift, matching their
-empirical decay in equal-weighted GPT-4 strategy Sharpe ratios from \(6.54\) in
-late~2021 to \(1.22\) in early~2024; because their LLM signal adds purely
-independent precision to prices, efficiency rises monotonically with \(\phi\),
-whereas \Cref{prop:phase} captures both multi-asset rotation toward client
-hedging and the monoculture reversal when shared errors replace diversifying
-human noise.)
+minimum at \(\phi^*=9/(9+N)\) (for instance \(\phi^*=0.310\) at \(N=20\)) before
+climbing back above \(\sigma_H^2/N\).
+
+Two concurrent papers clarify how this mechanism compares with related adoption
+models. First, \citet[Theorems~2.4 and~3.3, Proposition~3.4]{BlanchetXieXu2026}
+independently establish an ``AI monoculture paradox'' in a two-stage Kyle-type
+market (alongside LLM-agent experiments): privately optimal adoption of a more
+precise shared AI signal becomes the unique equilibrium yet lowers
+\emph{aggregate strategic-trader profits} via synchronized order-flow crowding,
+even while making prices \emph{more} informative and reducing liquidity
+traders' expected losses in their continuum regime. \Cref{prop:phase}(iii)
+isolates a different mechanism and metric: in a \emph{competitive} price-taking
+delegation market, switching cuts \emph{client portfolio decision loss} while
+\emph{worsening} the consensus pricing error \(\dual{\bar e(\phi)}^2\) from
+\(0\) to \(\sigma_{\rm AI}^2\) as common bias replaces diversifying
+idiosyncratic errors.
+
+Second, in a single-asset noisy rational-expectations model of partial LLM
+adoption \(\phi\in(0,1]\),
+\citet[Appendix~B, Proposition~B.4; Online Appendix~H, Theorem~3]{LopezLiraTang2026}
+show that wider adoption erodes post-headline drift, matching their empirical
+decay in equal-weighted GPT-4 strategy Sharpe ratios from \(6.54\) in late~2021
+to \(1.22\) in early~2024. Because their LLM signal adds purely independent
+precision to prices, efficiency rises monotonically with \(\phi\), whereas
+\Cref{prop:phase} captures both multi-asset rotation toward client hedging and
+the monoculture reversal when shared errors replace diversifying human noise.
 
 \paragraph{When humans share errors (and when AI assists rather than replaces them).}
 \Cref{prop:phase}(iii) and \Cref{cor:finite_N} let legacy errors cancel in
@@ -629,82 +632,87 @@ respectively; without pooling, \(\E[\dual{e_k}^2]\) is independent of \(K\), so
 the marginal private benefit of a second equally accurate model is zero.
 \end{proof}
 
-In our baseline two-stock covariance, each model's drift error has a standard
-deviation of \(1.12\)~pp per stock, split equally between the common and the
-model-specific component (\(0.79\)~pp each), so the common component carries a
-share \(\rho=c_\Sigma/(c_\Sigma+\psi_\Sigma)=50\%\) of individual error variance
+\paragraph{Empirical calibration of \(\rho_c\) and welfare stakes.}
+In our baseline two-stock covariance, let each model's drift error have a
+standard deviation of \(1.12\)~pp per stock, split equally between the common
+and model-specific components (\(0.79\)~pp each), so the common share is
+\(\rho_c=c_\Sigma/(c_\Sigma+\psi_\Sigma)=50\%\)
 (\(\psi_\Sigma=c_\Sigma=0.004514\), \(\bar\tau=0.5\)). Cross-model evidence
-disciplines this share: when two large language models both answer a HELM
-question wrongly, they choose the same wrong answer \(60\%\) of the time against
+disciplines this benchmark: when two large language models both answer a HELM
+question wrongly, they choose the same wrong answer \(60\%\) of the time versus
 \(1/3\) at random, and more accurate models make more correlated errors
-\citep{KimEtAl2025}. In a latent-error model of multiple-choice answers
-(\Cref{app:proofs_rho}), this agreement and the paper's two other datasets
-imply a common share of about \(40\)--\(60\%\) for the average pair of models
-from different providers and more for accurate pairs, so \(\rho=50\%\) is a
-central and, for frontier models, conservative choice; in the same model, how
-often the most accurate models on MMLU err together, and how little is gained
-by combining them, imply a common share of about \(80\%\) \citep{GoelEtAl2026}.
-Pooling \(K=10\) models cuts expected squared consensus error by \(45.0\%\) and
-delivers \(10.16\)~bp/year to a client (\(5.64\)~bp at \(K=2\), \(9.03\)~bp at
-\(K=5\); at \(\tau=1\) the \(K=10\) gain is \(20.3\)~bp). At a fixed annual
-development cost of \(c_M=0.5\)~bp of aggregate wealth per model and
-\(\alpha_{\rm real}=1.5\), single-model assignment yields a natural monopoly
-(\(K^{\rm single}=1\)), an exclusive \(10\%\) wealth pool builds only
-\(K^{\rm priv}=2\) models (\(1.50\)), perfect non-rival licensing supports
-\(K^{\rm lic}=5\) (\(4.75\)), and the social optimum calls for
-\(K^{\rm soc}=10\) (\(9.50\)). Holding individual error variance fixed, every
-optimum scales with \(\sqrt{1-\rho}\) and every pooling gain with \(1-\rho\):
-pooling ten models cuts the consensus error by \(58.5\%\) at \(\rho=35\%\)
-(\(K^{\rm soc}=11\)) but only by \(18.0\%\) at \(\rho=80\%\)
-(\(K^{\rm soc}=6\)), while the ordering
-\(K^{\rm priv}\le K^{\rm lic}\le K^{\rm soc}\) is unchanged. The shared core
+\citep{KimEtAl2025}. In a latent-Gaussian multiple-choice mapping
+(\Cref{app:proofs_rho}), those datasets imply \(\rho_c\approx 40\)--\(60\%\) for
+average cross-provider pairs and higher for accurate pairs, while unanimous
+corrections among frontier models on MMLU imply \(\rho_c\approx 80\%\)
+\citep{GoelEtAl2026}. Our \(\rho_c=50\%\) baseline is therefore central and,
+for frontier systems, conservative.
+
+At \(\rho_c=50\%\), pooling \(K=10\) models cuts expected squared consensus
+error by \(45.0\%\) and delivers \(10.16\)~bp/year to a client (\(5.64\)~bp at
+\(K=2\), \(9.03\)~bp at \(K=5\); \(20.3\)~bp at \(\tau=1\)). With fixed annual
+development cost \(c_M=0.5\)~bp of wealth per model and \(\alpha_{\rm real}=1.5\),
+single-model assignment yields a natural monopoly (\(K^{\rm single}=1\)), an
+exclusive \(10\%\) wealth pool builds \(K^{\rm priv}=2\) models (\(1.50\)),
+perfect non-rival licensing supports \(K^{\rm lic}=5\) (\(4.75\)), and the
+social optimum calls for \(K^{\rm soc}=10\) (\(9.50\)). Holding individual
+error variance fixed, every optimum scales with \(\sqrt{1-\rho_c}\) and every
+pooling gain with \(1-\rho_c\): pooling ten models cuts consensus error by
+\(58.5\%\) at \(\rho_c=35\%\) (\(K^{\rm soc}=11\)) but only by \(18.0\%\) at
+\(\rho_c=80\%\) (\(K^{\rm soc}=6\)), preserving
+\(K^{\rm priv}\le K^{\rm lic}\le K^{\rm soc}\). Crucially, the shared core
 dominates the welfare stakes: stopping at \(K^{\rm lic}=5\) instead of
-\(K^{\rm soc}=10\) costs \(2.0\)~bp/year, whereas the core error that no number
-of models removes costs \((\bar\tau+\alpha_{\rm real})c_\Sigma/2=45.1\)~bp/year
+\(K^{\rm soc}=10\) costs \(2.0\)~bp/year, whereas the shared core error that no
+number of models removes costs \((\bar\tau+\alpha_{\rm real})c_\Sigma/2=45.1\)~bp/year
 and makes up \(90.9\%\) of the consensus error left at \(K^{\rm soc}\). The
-diversity worth paying for therefore lowers \(\rho\) itself---through
+diversity worth paying for therefore lowers \(\rho_c\) itself---through
 independent data, training, and architectures---rather than adding more models
 of the same kind.
 
-Competition in the model market itself provides an endogenous lower bound on
-\(\rho\). \citet{GoelEtAl2026} formalize an ``AI efficient market hypothesis''
+\paragraph{Why model-market competition forces \(\rho_c\) upward.}
+Competition in the model market itself imposes an endogenous lower bound on
+\(\rho_c\). \citet{GoelEtAl2026} formalize an ``AI efficient market hypothesis''
 in which no simple ensemble of models can beat the single-model cost--performance
 frontier by more than \(\varepsilon\), forcing models to share a hard core of
 errors regardless of architecture or training data. Translated into our
-Gaussian variance metric (proved in \Cref{app:proofs_new} and verified in
-\texttt{new\_extensions.txt}), if \(k\ge 2\) symmetric models each have total
-squared error \(\sigma^2=c_\Sigma+\psi_\Sigma\) and no equal-weight \(k\)-model
-ensemble beats the single-model scaling frontier \(\sigma^2-\Delta_{\rm scale}(k)\)
-by more than \(\varepsilon\), then
+Gaussian variance metric (proved in \Cref{app:proofs_rho}), if \(k\ge 2\)
+symmetric models each have total squared error \(\sigma^2=c_\Sigma+\psi_\Sigma\)
+and no equal-weight \(k\)-model ensemble beats the single-model scaling
+frontier \(\sigma^2-\Delta_{\rm scale}(k)\) by more than \(\varepsilon\), then
+% Replication: new_extensions.txt
 \begin{equation}\label{eq:aiemh_rho}
-  \rho \;\ge\; 1 - \frac{k}{k-1}\,\frac{\Delta_{\rm scale}(k)+\varepsilon}{\sigma^2}
+  \rho_c \;\ge\; 1 - \frac{k}{k-1}\,\frac{\Delta_{\rm scale}(k)+\varepsilon}{\sigma^2}
   \;\xrightarrow{\;k\to\infty\;}\; 1 - \frac{\Delta_{\rm scale}(\infty)+\varepsilon}{\sigma^2}.
 \end{equation}
 When tripling compute cuts error variance by only \(10\%\)
 (\(\Delta_{\rm scale}(3)/\sigma^2=0.10\), \(\varepsilon=0\)),
-\eqref{eq:aiemh_rho} already forces \(\rho\ge 0.85\)---capping the \(K=10\)
+\eqref{eq:aiemh_rho} already forces \(\rho_c\ge 0.85\)---capping the \(K=10\)
 consensus-error cut in \Cref{prop:diversity} at \(13.5\%\) (\(3.05\)~bp/year at
-\(\tau=0.5\)); as scaling saturates near the finite-history floor of
+\(\tau=0.5\)). As scaling saturates near the finite-history floor of
 \Cref{prop:char_floor} (\(\Delta_{\rm scale}\to 0\)), no-arbitrage in the
-model market drives \(\rho\to 1\) endogenously. In addition, even managers
-running distinct downstream models can inherit a large shared core \(c_\Sigma\)
-through \emph{context distillation}: \citet[Tables~4 and~8]{KoijenLevy2026}
-show that passing summaries or optimized rulebooks generated by a single
-frontier model to weaker models lifts their earnings-return \(R^2\)
-substantially, creating shared error at the prompt and context layer without
-shared weights. The same arithmetic also disciplines panels of AI validators:
-\(K\) validators whose errors share common variance fraction \(\rho\) are worth
-only \(K/[1+(K-1)\rho]\le 1/\rho\) independent validators, a point
-\citet[Annex~A]{Brunnermeier2026} makes verbally. Even perfect licensing cannot charge
-non-clients for the cleaner prices that a diverse ecosystem supplies to firms
-and savers. On the policy side, \citet[Theorem~3.7]{BlanchetXieXu2026} study
-Pigouvian adoption charges with lump-sum rebates to curb crowding in a
-strategic Kyle-type market; on the information-acquisition side,
-\citet[Lemma~2, Propositions~9--10]{Park2026} show in a competitive
-CARA--Gaussian noisy rational-expectations model that higher common-error share
-at fixed individual error variance directly degrades price informativeness and
-that, when only subscribers can validate untried independent research,
-worst-case evaluation and turnover can further depress research participation.
+model market drives \(\rho_c\to 1\) endogenously.
+
+Two additional channels reinforce this ceiling. Even managers running distinct
+downstream models can inherit a large shared core \(c_\Sigma\) through
+\emph{context distillation}: \citet[Tables~4 and~8]{KoijenLevy2026} show that
+passing summaries or optimized rulebooks generated by a single frontier model
+to weaker models lifts their earnings-return \(R^2\) substantially, creating
+shared error at the prompt layer without shared weights. The same arithmetic
+disciplines panels of AI validators: \(K\) validators sharing common error
+fraction \(\rho_c\) are worth at most \(K/[1+(K-1)\rho_c]\le 1/\rho_c\)
+independent validators \citep[Annex~A]{Brunnermeier2026}.
+
+\paragraph{Policy and research-participation parallels.}
+Even perfect non-rival licensing cannot charge non-clients for the cleaner
+prices that a diverse ecosystem supplies to firms and savers. On the policy
+side, \citet[Theorem~3.7]{BlanchetXieXu2026} study Pigouvian adoption charges
+with lump-sum rebates to curb crowding in a strategic Kyle-type market. On the
+information-acquisition side, \citet[Lemma~2, Propositions~9--10]{Park2026}
+show in a competitive CARA--Gaussian noisy rational-expectations model that
+higher common-error share at fixed individual variance directly degrades price
+informativeness, and that when only subscribers can validate untried
+independent research, worst-case evaluation and turnover can further depress
+research participation.
 
 \subsection{Market completion versus early resolution: the Hirshleifer collision}\label{sec:completion}
 
@@ -832,5 +840,43 @@ that for any exogenous positive benchmark \(Q_T\), maximizing
     variance \(q\)) toward zero, the paradox of skill
     \citep{FamaFrench2010,GilbertWells2019,MauboussinCallahan2020} strips
     return-based manager comparisons of power, forcing evaluation toward client
-    matching and consensus calibration (\Cref{sec:id_summary,app:audit}).
+    matching and consensus calibration (\Cref{sec:id_summary} and \Cref{app:audit}).
 \end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Three superintelligent portfolios across adoption regimes.}
+Comparison of the three distinct objects in \Cref{def:si_portfolios} under
+the clearing architecture of Sections~\ref{sec:pricing} and~\ref{sec:portfolio}.}
+\label{tab:three_portfolios}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}YYY@{}}
+\toprule
+\textbf{Regime} & \textbf{Individual optimum \(w_i^*(\phi)\)} & \textbf{Growth-optimal \(\gop(\phi)\)} & \textbf{Endogenous market \(m^*(\phi)\)} \\
+\midrule
+Early adoption (\(\phi\approx 0\), legacy bias \(e_H\)) &
+Aggressive alpha tilt against legacy consensus \(-\tau_i\Sigma^{-1}e_H\); client hedges are a small fraction of active risk (\Cref{prop:phase}). &
+Levered away from \(m\) toward unpriced legacy alpha; high feasible \(S^*(\phi)\). &
+Prices reflect legacy disagreement and average legacy bias \(e_H\). \\[4pt]
+Universal unbiased (\(\phi\to 1\), \(z=0\)) &
+Pure risk-sharing and hedging tool: liability hedge \(h_i\), scaled residual market \(\tfrac{\tau_i}{\bar\tau}(m-\bar h)\), human-state ICAPM hedge \(\eta_i^{\rm int}\), and new spanning contracts. &
+\((m-\bar h)/\bar\tau\); coincides with \(m^*\) only under the knife-edge condition \(\bar h=(1-\bar\tau)m\), eq.~\eqref{eq:gop_cond}. &
+Endogenous cap weights priced by human risk tolerance \(\bar\tau\), aggregate hedges \(\bar h\), and foresight \(H\). \\[4pt]
+Universal monoculture (\(\phi\to 1\), shared \(z\neq 0\)) &
+Identical holdings to unbiased regime under fixed \(m\), yet incurs hidden decision loss \(\tfrac{\bar\tau}{2}\dual{z}^2\) (\Cref{thm:welfare}); mitigated only by pooling independent models (\Cref{prop:diversity}). &
+Shifted by \(-\Sigma^{-1}z\) (moving toward cash under uniform optimism); higher log growth with lower arithmetic return. &
+Duration-amplified weight tilt toward long-duration stocks (\Cref{thm:endo_gordon}); exact spread forecasts hide level overvaluation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:three_portfolios} closes the static equilibrium arc of the monograph.
+Once intelligence saturates, the portfolio problem does not collapse into
+holding an index; it shifts from alpha extraction to liability elicitation,
+intertemporal human-state hedging, model diversity, and market completion---all
+while shared errors hide behind identical holdings. Every result so far,
+however, took beliefs \((\bar e,\Shat)\) as static inputs independent of
+realized returns. In \Cref{sec:reflexivity}, we open the dynamic reverse loop
+and ask what happens when shared models learn from, and react to, prices their
+own trades moved.

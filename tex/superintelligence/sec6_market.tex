@@ -14,12 +14,12 @@ private capital.
 
 Return to the endogenous-weight two-stock Gordon economy of
 \Cref{thm:endo_gordon} with symmetric covariance (\(\Sigma_{11}=\Sigma_{22}=v\),
-\(\Sigma_{12}=\rho v\), \(-1<\rho<1\)), risk tolerance \(\bar\tau\),
-\(\Delta=v(1-\rho)/\bar\tau>0\), cash rate \(r\), and initially identical
+\(\Sigma_{12}=\rho_S v\), \(-1<\rho_S<1\)), risk tolerance \(\bar\tau\),
+\(\Delta=v(1-\rho_S)/\bar\tau>0\), cash rate \(r\), and initially identical
 fundamentals: traditional firms (stock~\(T\)) and AI-capital firms
 (stock~\(A\)) share normalized share counts \(S_A=S_T=1\), dividend flows
 \(D_A=D_T=1\), and true dividend growth \(g_A=g_T=g\). Let
-\(a_0(e)=r+v(1+\rho)/(2\bar\tau)-g-e\) denote the symmetric baseline dividend
+\(a_0(e)=r+v(1+\rho_S)/(2\bar\tau)-g-e\) denote the symmetric baseline dividend
 yield under a uniform shared growth overestimate \(e\ge 0\), assuming
 \(a_0(e)>0\).
 
@@ -66,22 +66,22 @@ the fixed-weight payout benchmark):
     lower perceived and physical expected return (\(c_A^*<c_T^*\),
     \(c_A^*-e<c_T^*-e\)), and a negative \emph{perceived} CAPM alpha; its
     \emph{physical} CAPM alpha is
-    \(\alpha_A=\frac{v(1-\rho)(1-2\delta_m)}{v_M}\,h_{\rm eff}\big[\frac{e\Delta}{2a_0(e)+\Delta}-\frac{v(1+\rho)}{2\bar\tau}\big]\)
+    \(\alpha_A=\frac{v(1-\rho_S)(1-2\delta_m)}{v_M}\,h_{\rm eff}\big[\frac{e\Delta}{2a_0(e)+\Delta}-\frac{v(1+\rho_S)}{2\bar\tau}\big]\)
     (where \(\delta_m=m_A^*-\tfrac{1}{2}\)), which includes the positive term
     \(+e(\beta_A-1)\) from \eqref{eq:capm_alpha} and stays strictly negative
-    whenever \(\frac{e\Delta}{2a_0(e)+\Delta}<\frac{v(1+\rho)}{2\bar\tau}\)---in
+    whenever \(\frac{e\Delta}{2a_0(e)+\Delta}<\frac{v(1+\rho_S)}{2\bar\tau}\)---in
     particular at \(e=0\), and for every \(e\ge 0\) with \(a_0(e)>0\) whenever
     \(r\le g\)---but can turn positive when \(r>g\) and \(e\) is sufficiently
     large. Under \(\tau_W=\tau_K=\bar\tau\), workers overweight AI capital
     (\(w_A^W=m_A^*+(1-s_W)(1-\theta_{\rm tr})\eta>m_A^*\)) and capital owners
     underweight it (\(w_A^K=m_A^*-h_{\rm eff}<m_A^*\)); from \eqref{eq:gop},
     the physical-law growth-optimal portfolio places wealth weight
-    \(\gop_A=(m_A^*-h_{\rm eff})/\bar\tau - e/[v(1+\rho)]\) in AI capital
+    \(\gop_A=(m_A^*-h_{\rm eff})/\bar\tau - e/[v(1+\rho_S)]\) in AI capital
     (reducing to \((m_A^*-h_{\rm eff})/\bar\tau\) at \(e=0\)), so whenever
-    \(\ones^\top\gop=1/\bar\tau-2e/[v(1+\rho)]>0\) its risky-sleeve share
+    \(\ones^\top\gop=1/\bar\tau-2e/[v(1+\rho_S)]>0\) its risky-sleeve share
     \(\gop_A/(\ones^\top\gop)\) lies strictly below \(m_A^*\) (and represents a
     long-only risky-sleeve share when \(\gop_A,\gop_T>0\); for
-    \(e\ge v(1+\rho)/(2\bar\tau)\) the GOP is net short the risky market). Raising fiscal insurance \(\theta_{\rm tr}\) shrinks
+    \(e\ge v(1+\rho_S)/(2\bar\tau)\) the GOP is net short the risky market). Raising fiscal insurance \(\theta_{\rm tr}\) shrinks
     \(h_{\rm eff}\), lowering \(P_A^*/P_T^*\) and raising \(c_A^*\) (and
     reversing the tilt altogether if \(\theta_{\rm tr}>1\)).
   \item \emph{Strict complementarity with shared optimism.} Because
@@ -132,9 +132,9 @@ administrative data alongside post-ChatGPT labor-market shifts. The distinctive
 contribution of \Cref{thm:ai_transition} is closing that hedging demand inside
 endogenous-weight market clearing---linking it to strict complementarity with
 uniform shared growth optimism \eqref{eq:ai_comp}, asymmetric foresight, the
-Hirshleifer fiscal-insurance trap, and payout-driven ownership drift. \Cref{fig:ai_transition}(a) evaluates the exact
+Hirshleifer fiscal-insurance trap, and payout-driven ownership drift. \Cref{fig:ai_transition} evaluates the exact
 formula at our baseline (\(r=2\%\), \(g=2.5\%\), \(\bar\tau=0.5\),
-\(v=0.0325\), \(\rho=5/13\), so \(a_0(0)=0.04\), \(\Delta=0.04\), and
+\(v=0.0325\), \(\rho_S=5/13\), so \(a_0(0)=0.04\), \(\Delta=0.04\), and
 \(\Pi_A=\Pi_T=25\) at \(h_{\rm eff}=0\)). With \(s_W=0.5\), \(\theta_{\rm tr}=0\),
 and \(\eta=0.30\) (\(6\%\) annual displacement volatility per dollar of worker
 wealth, so \(h_{\rm eff}=0.15\)):
@@ -161,18 +161,18 @@ wealth, so \(h_{\rm eff}=0.15\)):
 A superintelligent capital market can therefore be dominated in market
 capitalization by AI firms and simultaneously offer a \emph{lower} expected
 return on them---while making them fragile both to small uniform growth errors
-and to shifts in fiscal redistribution \(\theta_{\rm tr}\). (As a side note on
-cross-sectional informativeness across firm sizes, the empirical literature
-diverges: \citealp{FarboodiMatrayVeldkampVenkateswaran2022} find historical
-gains concentrated in data-rich large growth firms, whereas
-\citealp[Section~7]{Li2026} finds a counterfactual data-technology advance lifts
+and to shifts in fiscal redistribution \(\theta_{\rm tr}\). On how information
+technology reshapes cross-sectional informativeness across firm sizes, the
+empirical literature diverges: \citet{FarboodiMatrayVeldkampVenkateswaran2022}
+find historical gains concentrated in data-rich large growth firms, whereas
+\citet[Section~7]{Li2026} finds a counterfactual data-technology advance lifts
 price informativeness by \(4.4\)~pp in the smallest quintile versus \(2.3\)~pp
-in the largest.)
+in the largest.
 
 \paragraph{Partial participation and the endogenous safe rate.}
 \Cref{thm:ai_transition} assumes full equity participation, traded displacement
-shocks, and a fixed cash rate \(r\). As shown in \Cref{app:participation}
-(\texttt{partial\_participation.txt}, \texttt{participation\_safe\_rate.txt}),
+shocks, and a fixed cash rate \(r\). As shown in \Cref{app:participation},
+% Replication: partial_participation.txt, participation_safe_rate.txt
 if only a fraction \(\phi_P\in[0,1]\) of workers' wealth can hold stocks while
 excluded workers hold safe cash, parts~(i)--(ii) carry over verbatim at fixed
 \(r\) with \(\bar\tau\) replaced by \(s_P\bar\tau\) (where
@@ -203,21 +203,19 @@ substitution.
   labaxis,
   width=0.47\textwidth,
   height=4.8cm,
-  title={(a) AI-capital weight and holdings},
+  title={(a) Holdings and market weight ($e=0$)},
   xlabel={Effective displacement hedge $h_{\rm eff}$},
   ylabel={Portfolio or market weight in AI (\%)},
-  xmin=0, xmax=0.40, ymin=15, ymax=122,
+  xmin=0, xmax=0.40, ymin=15, ymax=115,
   legend pos=north west,
   legend style={font=\tiny},
 ]
   \addplot[labIndigo, line width=1.2pt] table[x=he, y=wW0]{\datdir/fig_ai_transition.dat};
-  \addlegendentry{Workers $w_A^W$ ($e=0$)}
-  \addplot[labIndigo!65, line width=1.1pt, dashed] table[x=he, y=mA1]{\datdir/fig_ai_transition.dat};
-  \addlegendentry{Market $m_A^*$ ($e=1$~pp)}
+  \addlegendentry{Workers $w_A^W$}
   \addplot[labInk, line width=1.1pt] table[x=he, y=mA0]{\datdir/fig_ai_transition.dat};
-  \addlegendentry{Market $m_A^*$ ($e=0$)}
+  \addlegendentry{Market $m_A^*$}
   \addplot[labMuted, line width=1.05pt, dotted] table[x=he, y=wK0]{\datdir/fig_ai_transition.dat};
-  \addlegendentry{Owners $w_A^K$ ($e=0$)}
+  \addlegendentry{Owners $w_A^K$}
 \end{axis}
 \end{tikzpicture}
 \hfill
@@ -226,34 +224,34 @@ substitution.
   labaxis,
   width=0.47\textwidth,
   height=4.8cm,
-  title={(b) Long-run survival boundary},
-  xlabel={Rival's error Sharpe norm $\kappa=\dual{e}$},
-  ylabel={Payout gap $\delta=c_I-c_B$ (bp/year)},
-  xmin=0, xmax=0.45, ymin=0, ymax=650,
+  title={(b) Complementarity in valuation ratio $P_A^*/P_T^*$},
+  xlabel={Effective displacement hedge $h_{\rm eff}$},
+  ylabel={Relative price ratio $P_A^*/P_T^*$},
+  xmin=0, xmax=0.40, ymin=0.95, ymax=2.45,
   legend pos=north west,
   legend style={font=\tiny},
 ]
-  \addplot[labIndigo, line width=1.2pt] table[x=kappa, y=delta_bp]{\datdir/fig_survival.dat};
-  \addlegendentry{$\delta = \kappa^2/2$ (unhedged)}
-  \addplot[labMuted, line width=1.05pt, dashed] table[x=kappa, y=delta_hdg_bp]{\datdir/fig_survival.dat};
-  \addlegendentry{$\delta = \kappa^2/2 - 18$~bp (hedged)}
-  \draw[labRule, dotted, line width=0.8pt] (axis cs:0,400) -- (axis cs:0.45,400);
-  \node[font=\tiny, text=labMuted, anchor=north east] at (axis cs:0.445,392) {$4\%$ payout ($\kappa^*=0.283$)};
-  \node[font=\scriptsize, text=labInk, align=center] at (axis cs:0.105,270) {Biased / low-payout\\dominates};
-  \node[font=\scriptsize, text=labIndigo, align=center] at (axis cs:0.355,155) {Informed\\dominates};
+  \addplot[labIndigo, line width=1.2pt, domain=0:0.40, samples=60] {(1+x)/(1-x)};
+  \addlegendentry{Uniform optimism $e=2$~pp}
+  \addplot[labIndigo!65, line width=1.1pt, dashed] table[x=he, y expr=\thisrow{mA1}/(100-\thisrow{mA1})]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Uniform optimism $e=1$~pp}
+  \addplot[labInk, line width=1.05pt] table[x=he, y expr=\thisrow{mA0}/(100-\thisrow{mA0})]{\datdir/fig_ai_transition.dat};
+  \addlegendentry{Unbiased $e=0$}
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{The AI-transition equilibrium and wealth-selection boundary.}
-Panel~(a) evaluates \Cref{thm:ai_transition} at \(r=2\%\), \(g=2.5\%\),
-\(\bar\tau=0.5\), \(v=0.0325\), \(\rho=5/13\), \(s_W=0.5\): displacement
-hedging lifts AI's market weight \(m_A^*\) linearly (and faster under uniform
-optimism \(e=1\)~pp, from \(50\%\) to \(66\%\) at \(h_{\rm eff}=0.40\)), while
-workers load up on AI capital and owners (and the GOP's risky sleeve) tilt away.
-Panel~(b) maps the survival cutoff \(\delta=\kappa^2/2\) (\Cref{prop:payout}):
-above the curve, even a fully informed fund vanishes against a zero-payout
-biased rival.}
+\caption{\textbf{The AI-transition equilibrium (\Cref{thm:ai_transition}).}
+Baseline parameters: \(r=2\%\), \(g=2.5\%\), \(\bar\tau=0.5\), \(v=0.0325\),
+\(\rho_S=5/13\), \(s_W=0.5\) (\(a_0(0)=\Delta=0.04\)). Panel~(a) plots
+unbiased portfolio and market weights in AI capital: displacement hedging lifts
+\(m_A^*\) linearly while workers load up on AI capital and owners (and the
+GOP's risky sleeve) tilt away. Panel~(b) illustrates strict complementarity
+(\(\partial^2(P_A^*/P_T^*)/(\partial h_{\rm eff}\,\partial e)>0\)): uniform
+optimism magnifies the AI valuation premium nonlinearly as displacement hedging
+lengthens AI's duration, lifting \(P_A^*/P_T^*\) at \(h_{\rm eff}=0.40\) from
+\(1.73\) (\(e=0\)) to \(1.94\) (\(e=1\)~pp) and \(2.33\) (\(e=2\)~pp).}
 \label{fig:ai_transition}
 \end{figure}
+\FloatBarrier
 
 \subsection{Incidence: who pays for a shared error?}\label{sec:incidence}
 
@@ -333,7 +331,8 @@ that knows how noisy prices are and holds independent internal information
 (error standard deviation \(\sigma_w\)) optimally places weight \(\lambda^*<1\)
 on the market price, capping its expected loss at its own-information loss
 \(\sigma_w^2/(2\phi_q)\)---for instance, lowering the \(\Pi_k^0=50\) loss from
-\(500\)~bp to \(19.2\)~bp at \(\sigma_w=0.2\) (\texttt{q\_dwl\_learning.txt})---so
+\(500\)~bp to \(19.2\)~bp at \(\sigma_w=0.2\)---so
+% Replication: q_dwl_learning.txt
 the duration amplification in \eqref{eq:q_dwl} is an upper bound. That cap
 shrinks to the extent the firm's internal signal shares the market's error and
 disappears entirely when the firm relies on the model that prices its shares.
@@ -486,7 +485,7 @@ without altering the optimal logarithmic portfolio. Subtracting in
 \(x_t=(1+e^{-\ell_t})^{-1}\) and \(\bar e_t=(1-x_t)e\).
 \end{proof}
 
-As \Cref{tab:selection}(B) and \Cref{fig:ai_transition}(b) demonstrate,
+As \Cref{tab:selection}(B) and \Cref{fig:survival} demonstrate,
 \emph{consumption destroys pricing power}. At \(\kappa=1/15\) (\(22.2\)~bp/yr
 advantage), a mere \(25\)~bp payout gap reverses the limit (and over a
 \(50\)-year career, \(\Plaw(x_{50}>x_0)=48.8\%\), versus \(59.3\%\) even at
@@ -501,34 +500,73 @@ forever against a \(4\%\)-distributing rival. Even more ironically, as
 without bound while the wealth of the manager who was right collapses toward
 zero.
 
-Two forces widen this survival barrier substantially. First,
-\Cref{prop:clock,prop:payout} grant the informed entrant oracle knowledge of
-the direction and signs of \(e\). If the entrant must instead learn unknown
-signs from \(T=50\)~years of returns, its maximal feasible log-growth drift
-drops from \(\tfrac{1}{2}\kappa^2\) to \(\tfrac{1}{2}S_{\rm OPT}(T)^2\)
-\citep{DaNagelXiu2024}. For a dense \(1\)~pp error across \(500\) stocks at
-\(30\%\) residual volatility (\(\kappa=0.745\), \(S_{\rm OPT}/\kappa=0.230\);
-\Cref{tab:detection} Panel~C and \texttt{new\_extensions.txt}), selection
-slows by a factor of \(19.0\): gross drift drops from \(2{,}778\) to
-\(146.4\)~bp/year, median odds doubling stretches from \(2.5\) to
-\(47.3\)~years, and the long-run winner against a \(4\%\) payout mandate
-\emph{flips} from Informed (\(+2{,}378\)~bp/year) to Biased
-(\(-253.6\)~bp/year, median odds halving every \(27.3\)~years); for a sparse
-error on \(10\) of \(500\) stocks (\(S_{\rm OPT}/\kappa=0.033\)), selection
-drift slows by a factor of \(901\) (\(55.6\) to \(0.06\)~bp/year). Second,
-subjective existential risk \citep{ChowHalperinMazlish2026} acts as an
-additional payout wedge: under Epstein--Zin preferences, a constant extinction
-hazard \(\lambda_x>0\) raises a living human principal's consumption-payout
-rate by \(\psi_{\rm EIS}\lambda_x\) (\(=\lambda_x\) under logarithmic
-utility), whereas a perpetual autonomous AI pool keeps \(c_A=0\). Conditional
-on survival, the informed human fund therefore loses pricing power whenever
-\(\delta+\psi_{\rm EIS}\lambda_x>\kappa^2/2\). At \(\psi_{\rm EIS}=1\), a
-\(1\%\) annual subjective hazard (\(100\)~bp/year) alone exceeds a \(1\)~pp
-market-forecasting edge (\(22.2\)~bp/year) by \(4.5\times\) (halving median
-wealth odds in \(89.1\)~years); added to a \(4\%\) retirement withdrawal rate,
-surviving requires a rival market error above \(4.74\)~pp rather than
-\(4.24\)~pp (\(T_z<40\)~years, or \(4.62\)~pp at \(\psi_{\rm EIS}=0.74\);
-\texttt{new\_extensions.txt}).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.62\textwidth,
+  height=5.0cm,
+  title={Long-run wealth-selection boundary},
+  xlabel={Rival's error Sharpe norm $\kappa=\dual{e}$},
+  ylabel={Payout gap $\delta=c_I-c_B$ (bp/year)},
+  xmin=0, xmax=0.45, ymin=0, ymax=650,
+  xtick={0,0.1,0.2,0.3,0.4},
+  scaled x ticks=false,
+  legend pos=north west,
+  legend style={font=\scriptsize},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=kappa, y=delta_bp]{\datdir/fig_survival.dat};
+  \addlegendentry{$\delta = \kappa^2/2$ (unhedged)}
+  \addplot[labMuted, line width=1.05pt, dashed] table[x=kappa, y=delta_hdg_bp]{\datdir/fig_survival.dat};
+  \addlegendentry{$\delta = \kappa^2/2 - 18$~bp (hedged)}
+  \draw[labRule, dotted, line width=0.8pt] (axis cs:0,400) -- (axis cs:0.45,400);
+  \node[font=\scriptsize, text=labMuted, anchor=north east] at (axis cs:0.445,392) {$4\%$ payout ($\kappa^*=0.283$)};
+  \node[font=\footnotesize, text=labInk, align=center] at (axis cs:0.115,270) {Biased / low-payout\\dominates};
+  \node[font=\footnotesize, text=labIndigo, align=center] at (axis cs:0.355,155) {Informed\\dominates};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Long-run survival boundary with payouts (\Cref{prop:payout}).}
+Above the solid curve \(\delta=\kappa^2/2\), even a fully informed consuming
+fund vanishes almost surely against a zero-payout biased rival; carrying a
+\(6\%\)-volatility traded displacement hedge (\Cref{thm:ai_transition}(iv))
+lowers the boundary by a further \(18\)~bp/year (dashed curve). At a \(4\%\)
+retirement payout gap, surviving requires a rival error Sharpe norm above
+\(\kappa^*=0.283\) (\(4.24\)~pp on a \(15\%\)-volatility market).}
+\label{fig:survival}
+\end{figure}
+
+Two forces widen this survival barrier substantially:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Unknown error signs.} \Cref{prop:clock,prop:payout} grant the
+    informed entrant oracle knowledge of the direction and signs of \(e\). When
+    the entrant must instead infer unknown signs from \(T=50\)~years of returns,
+    its maximal feasible log-growth drift drops from \(\tfrac{1}{2}\kappa^2\)
+    to \(\tfrac{1}{2}S_{\rm OPT}(T)^2\) \citep{DaNagelXiu2024}. For a dense
+    \(1\)~pp error across \(500\) stocks at \(30\%\) residual volatility
+    (\(\kappa=0.745\), \(S_{\rm OPT}/\kappa=0.230\); \Cref{tab:detection}
+    Panel~C), selection slows by a factor of \(19.0\): gross drift falls from
+    \(2{,}778\) to \(146.4\)~bp/year, median odds doubling stretches from
+    \(2.5\) to \(47.3\)~years, and the long-run winner against a \(4\%\) payout
+    mandate \emph{flips} from Informed (\(+2{,}378\)~bp/year) to Biased
+    (\(-253.6\)~bp/year, median odds halving every \(27.3\)~years). For a
+    sparse error on \(10\) of \(500\) stocks (\(S_{\rm OPT}/\kappa=0.033\)),
+    selection drift slows by a factor of \(901\) (\(55.6\) to \(0.06\)~bp/year).
+    % Replication: new_extensions.txt
+  \item \emph{Subjective existential risk.} Under Epstein--Zin preferences, a
+    constant extinction hazard \(\lambda_x>0\) \citep{ChowHalperinMazlish2026}
+    raises a living human principal's consumption-payout rate by
+    \(\psi_{\rm EIS}\lambda_x\) (\(=\lambda_x\) under logarithmic utility),
+    whereas a perpetual autonomous AI pool keeps \(c_A=0\). Conditional on
+    survival, the informed human fund therefore loses pricing power whenever
+    \(\delta+\psi_{\rm EIS}\lambda_x>\kappa^2/2\). At \(\psi_{\rm EIS}=1\), a
+    \(1\%\) annual subjective hazard (\(100\)~bp/year) alone exceeds a \(1\)~pp
+    market-forecasting edge (\(22.2\)~bp/year) by \(4.5\times\) (halving median
+    wealth odds in \(89.1\)~years); added to a \(4\%\) retirement withdrawal
+    rate, surviving requires a rival market error above \(4.74\)~pp rather than
+    \(4.24\)~pp (\(T_z<40\)~years, or \(4.62\)~pp at \(\psi_{\rm EIS}=0.74\)).
+    % Replication: new_extensions.txt
+\end{itemize}
 
 This brings us back to the first layer of \Cref{sec:layers} and the deepest
 governance question in finance: \emph{whose objective prevails?} A retirement
@@ -567,3 +605,11 @@ react to competitors. In that regime, the foresight horizon \(H\) and cash-flow
 covariance \(\Sigma_d\) cease to be exogenous parameters: faster automated
 reaction among competing firms can shorten the effective predictability of any
 single firm's cash flows even as every firm's analytical capability rises.
+
+Across all four modules of \Cref{sec:market}, macroeconomic stakes amplify the
+microstructure forces of Sections~\ref{sec:pricing}--\ref{sec:reflexivity}:
+worker displacement hedging magnifies duration-driven valuation bias, shared
+errors leak into real capital misallocation, and unequal payout rates hand
+long-run pricing power to perpetual compounding mandates. \Cref{sec:conclusion}
+draws these threads together and highlights six open problems where our modular
+framework points toward deeper dynamic theory and institutional design.

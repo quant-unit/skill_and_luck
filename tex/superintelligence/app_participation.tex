@@ -15,15 +15,15 @@ participation, a traded labor-displacement shock, and a fixed cash rate \(r\).
 households hold risky equity, automation follows a deterministic anticipated
 path, and non-participants' safe-asset demand pushes the real interest rate
 toward zero as human wealth evaporates. This appendix bridges the two settings
-in two steps: first restricting equity participation at fixed \(r\)
-(\texttt{check\_partial\_participation.py}, \texttt{partial\_participation.txt}),
-and then closing the safe rate through Epstein--Zin consumption--wealth rules
-(\texttt{check\_participation\_safe\_rate.py}, \texttt{participation\_safe\_rate.txt}).
+in two steps: first restricting equity participation at fixed \(r\),
+% Replication: check_partial_participation.py, partial_participation.txt
+and then closing the safe rate through Epstein--Zin consumption--wealth rules.
+% Replication: check_participation_safe_rate.py, participation_safe_rate.txt
 
 \subsection{Setup and closed-form equilibria}\label{app:part_setup}
 
 Keep the two-stock economy of \Cref{sec:ai_transition} with symmetric
-covariance \((v,\rho)\), \(D_T=D_A=1\), true dividend growth \(g\), uniform
+covariance \((v,\rho_S)\), \(D_T=D_A=1\), true dividend growth \(g\), uniform
 shared growth error \(e\), common risk tolerance \(\bar\tau\), owner wealth
 share \(1-s_W\) (\(h_K=0\)), and worker wealth share \(s_W\) carrying traded
 displacement exposure \(h_W=(1-\theta_{\rm tr})\eta(-1,1)^\top\). Now suppose
@@ -37,13 +37,13 @@ and symmetric equity premium:
   s_P = 1 - s_W(1-\phi_P), \qquad
   \bar\tau_P = s_P\bar\tau, \qquad
   h_P = \phi_P s_W(1-\theta_{\rm tr})\eta, \\[3pt]
-  \Delta_P = \frac{v(1-\rho)}{\bar\tau_P}, \qquad
-  \pi_s = \frac{v(1+\rho)}{2\bar\tau_P}.
+  \Delta_P = \frac{v(1-\rho_S)}{\bar\tau_P}, \qquad
+  \pi_s = \frac{v(1+\rho_S)}{2\bar\tau_P}.
 \end{gathered}
 \end{equation}
 Let \(\mathcal{N}_{\rm unh}=(1-\phi_P)s_W\norm{h_W}^2/(2\bar\tau)=(1-\phi_P)s_W\Delta(1-\theta_{\rm tr})^2\eta^2\)
 denote aggregate unhedged displacement risk carried by non-participants (where
-\(\Delta=v(1-\rho)/\bar\tau\)).
+\(\Delta=v(1-\rho_S)/\bar\tau\)).
 
 To endogenize \(r\) while staying within the contemporaneous, frozen-multiple
 convention of Sections~\ref{sec:pricing} and~\ref{sec:market}, endow every
@@ -53,11 +53,11 @@ intertemporal elasticity of substitution \(\psi_{\rm EIS}>0\)
 (augmented to \(\delta_{\rm pref}+\lambda_x\) under a constant existential-risk
 hazard \(\lambda_x\ge 0\) as in \Cref{rem:eis}). With constant perceived
 investment opportunities, agent \(i\)'s consumption--wealth ratio is
-\(\kappa_i=\psi_{\rm EIS}\delta_{\rm pref}+(1-\psi_{\rm EIS})(r+U_i^*)\),
+\(c_i^{\rm cw}=\psi_{\rm EIS}\delta_{\rm pref}+(1-\psi_{\rm EIS})(r+U_i^*)\),
 where \(U_i^*\) is the agent's optimized Sharpe--Tint value \eqref{eq:client}
 (for non-participants, \(U_N^*=-\norm{h_W}^2/(2\bar\tau)\)). Labor income is
 consumed as it arrives, so goods-market clearing for financial wealth reads
-\(D/P_{\rm tot}=\sum_i s_i\kappa_i\), with fixed wealth shares \(s_i\).
+\(D/P_{\rm tot}=\sum_i s_i c_i^{\rm cw}\), with fixed wealth shares \(s_i\).
 
 \begin{proposition}[Partial participation at fixed and endogenous safe rates]\label{prop:app_participation}
 In the two-stock AI-transition economy with worker participation share
@@ -83,15 +83,15 @@ In the two-stock AI-transition economy with worker participation share
     the scalar system
     \begin{equation}\label{eq:part_ez}
       \delta_m = \frac{\Delta_P h_P}{2 a_0 + \Delta_P}, \qquad
-      a_0 = A(e) + B(\delta_m), \qquad
+      a_0 = A_P(e) + C_P(\delta_m), \qquad
       r = a_0 - \pi_s + g + e,
     \end{equation}
     where
     \begin{align*}
-      A(e) &= \delta_{\rm pref} - (1-\chi)\!\left(g + e - \tfrac{1}{2}\pi_s - \mathcal{N}_{\rm unh}\right), \\
-      B(\delta_m) &= -2\chi\Delta_P\delta_m(\delta_m-h_P) + (\chi-1)\Delta_P(\delta_m^2-h_P^2).
+      A_P(e) &= \delta_{\rm pref} - (1-\chi)\!\left(g + e - \tfrac{1}{2}\pi_s - \mathcal{N}_{\rm unh}\right), \\
+      C_P(\delta_m) &= -2\chi\Delta_P\delta_m(\delta_m-h_P) + (\chi-1)\Delta_P(\delta_m^2-h_P^2).
     \end{align*}
-    An interior equilibrium exists if and only if \(A(e)>0\), with a unique
+    An interior equilibrium exists if and only if \(A_P(e)>0\), with a unique
     root \(\delta_m\in[0,h_P)\). It nests \Cref{rem:eis}'s Ramsey rule
     \(r(e)=r_0+\chi e\) at \(\phi_P=1,\eta=0\), and \citet{BasakCuoco1998}'s
     logarithmic benchmark \(r=\delta_{\rm pref}+g-\sigma_M^2/s_P\) with equity
@@ -106,7 +106,7 @@ In the two-stock AI-transition economy with worker participation share
     occurs only for \(\psi_{\rm EIS}>1\), at
     \begin{equation}\label{eq:part_emax}
       e_{\max} = \frac{\delta_{\rm pref}\psi_{\rm EIS}}{\psi_{\rm EIS}-1}
-        - g + \frac{v(1+\rho)}{4 s_P\bar\tau} + \mathcal{N}_{\rm unh},
+        - g + \frac{v(1+\rho_S)}{4 s_P\bar\tau} + \mathcal{N}_{\rm unh},
     \end{equation}
     so the participation gain in \(e_{\max}\) is exactly \emph{half} the
     fixed-\(r\) premium shift plus \(\mathcal{N}_{\rm unh}\). Finally,
@@ -133,16 +133,16 @@ since \(s_P>\phi_P s_W\). Evaluating \(U_W(w^W)-U_W(0)\) yields \(L_{\rm excl}\)
 In~(ii), averaging optimized Sharpe--Tint values across participants and
 non-participants gives
 \(\bar U=\sum_i s_i U_i^*=(\sigma_M^2-\norm{\bar h_P}^2)/(2\bar\tau_P)-\mathcal{N}_{\rm unh}\),
-where \(\sigma_M^2=v[(1+\rho)/2+2(1-\rho)\delta_m^2]\) and
-\(\norm{\bar h_P}^2=2v(1-\rho)h_P^2\). Goods-market clearing
+where \(\sigma_M^2=v[(1+\rho_S)/2+2(1-\rho_S)\delta_m^2]\) and
+\(\norm{\bar h_P}^2=2v(1-\rho_S)h_P^2\). Goods-market clearing
 \(D/P_{\rm tot}=2/(P_A+P_T)=y_A m_A+y_T(1-m_A)=a_0+2\Delta_P\delta_m(\delta_m-h_P)\)
-equates \(\sum_i s_i\kappa_i=\psi_{\rm EIS}\delta_{\rm pref}+(1-\psi_{\rm EIS})(r+\bar U)\);
+equates \(\sum_i s_i c_i^{\rm cw}=\psi_{\rm EIS}\delta_{\rm pref}+(1-\psi_{\rm EIS})(r+\bar U)\);
 substituting \(r=a_0-\pi_s+g+e\) and solving for \(a_0\) produces
 \eqref{eq:part_ez}, while stock clearing \(m_A y_A=(1-m_A)y_T\) remains
-\(\delta_m=\Delta_P h_P/(2a_0+\Delta_P)\) for any \(r\). Because \(B(h_P)=0\),
-\(A(e)\downarrow 0\) sends \(a_0\downarrow 0\) and \(\delta_m\uparrow h_P\),
+\(\delta_m=\Delta_P h_P/(2a_0+\Delta_P)\) for any \(r\). Because \(C_P(h_P)=0\),
+\(A_P(e)\downarrow 0\) sends \(a_0\downarrow 0\) and \(\delta_m\uparrow h_P\),
 yielding \eqref{eq:part_emax} for \(\chi<1\). Setting \(\phi_P=1,\eta=0\)
-gives \(B=0\) and \(r=\delta_{\rm pref}+\chi(g+e)-(1+\chi)\sigma_M^2/(2\bar\tau)\);
+gives \(C_P=0\) and \(r=\delta_{\rm pref}+\chi(g+e)-(1+\chi)\sigma_M^2/(2\bar\tau)\);
 setting \(\chi=1,\bar\tau=1,\eta=0\) gives \(a_0=\delta_{\rm pref}\) and
 \(r=\delta_{\rm pref}+g+e-\sigma_M^2/s_P\). Differentiating \eqref{eq:part_ez}
 in \(e\) shows \(\partial\delta_m/\partial e\propto(1-\chi)\), establishing
@@ -151,9 +151,18 @@ the sign reversal of complementarity at \(\psi_{\rm EIS}=1\).
 
 \subsection{Calibration and scope}\label{app:part_cal}
 
+The intuition behind \Cref{prop:app_participation}(iii) rests on two offsetting
+rate channels. Restricting equity participation pushes non-participants into
+safe cash, driving down \(r\) while concentrating aggregate equity risk on fewer
+participants and lifting \(\pi_s\). When consumers strongly resist intertemporal
+substitution (\(\psi_{\rm EIS}<1\)), the safe-rate drop dominates the higher
+equity premium and \emph{raises} equity multiples; under logarithmic utility
+(\(\psi_{\rm EIS}=1\)), the two forces offset exactly on \(a_0\) while higher
+\(r\) cancels shared optimism \(e\) one-for-one, eliminating complementarity.
+
 \Cref{tab:part_summary} evaluates \Cref{prop:app_participation} at the
 \Cref{sec:ai_transition} baseline (\(g=2.5\%\), \(\bar\tau=0.5\), \(v=0.0325\),
-\(\rho=5/13\), \(s_W=0.5\), \(\theta_{\rm tr}=0\), \(\eta=0.30\), \(e=0\)),
+\(\rho_S=5/13\), \(s_W=0.5\), \(\theta_{\rm tr}=0\), \(\eta=0.30\), \(e=0\)),
 calibrating \(\delta_{\rm pref}(\psi_{\rm EIS})\) so that \(r=2\%\) and
 \(a_0=4\%\) at \(\phi_P=1,\eta=0,e=0\). Five quantitative findings follow:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
@@ -181,7 +190,7 @@ calibrating \(\delta_{\rm pref}(\psi_{\rm EIS})\) so that \(r=2\%\) and
     equals \(-2.47\) (\(\psi_{\rm EIS}=0.5\)), \(0.00\) (\(\psi_{\rm EIS}=1\)),
     \(0.73\) (\(\psi_{\rm EIS}=1.5\)), \(1.42\) (\(\psi_{\rm EIS}=3\)), and
     \(2.05\) (\(\psi_{\rm EIS}=\infty\)), versus \(2.78\) at fixed \(r\).
-  \item \emph{Open Step~3 (evaporating human wealth).} Raising \(\eta\) at
+  \item \emph{Scope boundary: evaporating human wealth.} Raising \(\eta\) at
     fixed \(\phi_P\) moves \(r\) modestly here (\(-33\)~bp at \(\phi_P=0.50\),
     \(\psi_{\rm EIS}=0.5\) as \(\eta\) rises from \(0\) to \(0.60\));
     \citet{Maresca2026}'s large transition drop in \(r\) arises from a falling
@@ -195,8 +204,8 @@ calibrating \(\delta_{\rm pref}(\psi_{\rm EIS})\) so that \(r=2\%\) and
 (\(\eta=0.30\), \(e=0\)).} Baseline parameters match \Cref{sec:ai_transition};
 \(\delta_{\rm pref}(\psi_{\rm EIS})\) is calibrated to \(r=2.00\%\) at
 \(\phi_P=1,\eta=0,e=0\). Entries report safe rate \(r\), price--dividend ratios
-\(\Pi_A^*/\Pi_T^*\), AI weight \(m_A^*\), and divergence bound \(e_{\max}\)
-(\texttt{partial\_participation.txt}, \texttt{participation\_safe\_rate.txt}).}
+\(\Pi_A^*/\Pi_T^*\), AI weight \(m_A^*\), and divergence bound \(e_{\max}\).}
+% Replication: partial_participation.txt, participation_safe_rate.txt
 \label{tab:part_summary}
 \footnotesize
 \renewcommand{\arraystretch}{1.10}
@@ -204,10 +213,10 @@ calibrating \(\delta_{\rm pref}(\psi_{\rm EIS})\) so that \(r=2\%\) and
 \toprule
 \textbf{Closure / \(\psi_{\rm EIS}\)} & \(\phi_P\) & \(r\) & \(\pi_s\) & \(\Pi_A^*\,/\,\Pi_T^*\) & \(m_A^*\) & \(e_{\max}\) \\
 \midrule
-Fixed \(r=2\%\) (Step~1) & 1.00 & 2.00\% & 4.50\% & 27.78 / 22.73 & 55.0\% & 4.00\% \\
-Fixed \(r=2\%\) (Step~1) & 0.50 & 2.00\% & 6.00\% & 19.12 / 17.33 & 52.4\% & 5.50\% \\
-Fixed \(r=2\%\) (Step~1) & 0.10 & 2.00\% & 8.18\% & 13.14 / 12.89 & 50.5\% & 7.68\% \\
-Fixed \(r=2\%\) (Step~1) & 0.00 & 2.00\% & 9.00\% & 11.76 / 11.76 & 50.0\% & 8.50\% \\
+Fixed \(r=2\%\) & 1.00 & 2.00\% & 4.50\% & 27.78 / 22.73 & 55.0\% & 4.00\% \\
+Fixed \(r=2\%\) & 0.50 & 2.00\% & 6.00\% & 19.12 / 17.33 & 52.4\% & 5.50\% \\
+Fixed \(r=2\%\) & 0.10 & 2.00\% & 8.18\% & 13.14 / 12.89 & 50.5\% & 7.68\% \\
+Fixed \(r=2\%\) & 0.00 & 2.00\% & 9.00\% & 11.76 / 11.76 & 50.0\% & 8.50\% \\
 \midrule
 \(\psi_{\rm EIS}=0.5\) (Maresca) & 1.00 & 2.00\% & 4.50\% & 27.78 / 22.73 & 55.0\% & none \\
 \(\psi_{\rm EIS}=0.5\) (Maresca) & 0.50 & \(-0.33\%\) & 6.00\% & 33.91 / 29.56 & 53.4\% & none \\

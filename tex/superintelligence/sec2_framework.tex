@@ -109,7 +109,7 @@ private risk-sharing markets.
     {2. Advisers (Translators)};
   \node[anchor=west, font=\scriptsize, text=labMuted] at ([xshift=0.3cm,yshift=-0.22cm]L2.west)
     {Elicitation $C(i)$, model pooling $K$, new contracts};
-  \node[mini, minimum width=1.9cm] (a1) at ([xshift=-3.6cm]L2.east) {Policy $q_i$, $\hh_i$};
+  \node[mini, minimum width=1.9cm] (a1) at ([xshift=-3.6cm]L2.east) {Policy $C(i)$, $\hh_i$};
   \node[mini, minimum width=1.9cm] (a2) at ([xshift=-1.3cm]L2.east) {Pool / Contracts};
 
   % Layer 3: Asset Managers
@@ -126,10 +126,10 @@ private risk-sharing markets.
   % Layer 4: Shared Intelligence System
   \node[sysbox, below=0.32cm of L3] (L4) {};
   \node[anchor=west, font=\small\bfseries, text=labIndigo] at ([xshift=0.3cm,yshift=0.14cm]L4.west)
-    {4. Superintelligent System Layer ($k=1,\dots,M$)};
+    {4. Shared Intelligence Layer ($k=1,\dots,M$)};
   \node[anchor=west, font=\scriptsize, text=labInk] at ([xshift=0.3cm,yshift=-0.22cm]L4.west)
     {Model share $\phi_k$, foresight $H$, shared $(\bar e,\Shat)$, reaction $\partial w/\partial R$};
-  \node[minisys] (s1) at ([xshift=-2.7cm]L4.east) {Shared Model(s) ($M \ll N$)};
+  \node[minisys] (s1) at ([xshift=-2.35cm]L4.east) {Shared Model(s) ($M \ll N$)};
 
   % Vertical connectors (many-to-one collapse onto system layer)
   \draw[arr] (p1.south) -- (a1.north);
@@ -337,6 +337,8 @@ the monograph.
 \(\eta_i,\; \bar\eta\) & Hedge-proxy bias \(\hh_i-\E_s[h\mid C(i)]\) \\
 \(m,\; S_k,\; P_k\) & Cap.\ weight, shares, price &
 \(\Pi_k,\; \rho_k\) & \(P_k/D_k\) (duration), \(\Pi_k/(1+\Pi_k)\) \\
+\(\rho_S,\; \rho_c\) & Stock corr., cross-model error share &
+\(c_k,\; \bar f\) & Required return, consensus forecast \\
 \(\mu,\; \Sigma,\; \Shat\) & Excess drift, true \& model cov. &
 \(e_j,\; \bar e\) & Manager drift error, mean error \\
 \(\kappa\) & Error Sharpe norm \(\dual{e}\) &
@@ -479,6 +481,23 @@ confusion between arithmetic-surplus mandates and logarithmic utility, our
 numerical calibrations adopt \(\tau_i=1/2\) (\(\gamma_i=2\)) as the baseline
 unless explicitly comparing logarithmic mandates (\(\tau_i=1\)).
 \end{remark}
+
+\paragraph{Running benchmark calibration.}
+To keep magnitudes directly comparable across modules, our numerical
+illustrations share one symmetric two-stock baseline unless noted otherwise:
+cash rate \(r=2\%\), aggregate risk tolerance \(\bar\tau=0.50\) (\(\gamma=2\)),
+and two stocks with volatility loadings \(\sigma_1=(0.15,0.10)\) and
+\(\sigma_2=(0.15,-0.10)\). That covariance structure yields per-stock variance
+\(v=0.0325\) (\(18.03\%\) volatility), pairwise correlation
+\(\rho_S=5/13\approx 0.3846\), spread volatility \(20.0\%\), cross-asset
+clearing slope \(\Delta=v(1-\rho_S)/\bar\tau=0.04\), and an equal-weighted
+market portfolio with volatility \(\sigma_M=15.0\%\), unbiased excess premium
+\(4.50\%\), and Sharpe ratio \(S_M=0.30\). For long-lived equity examples, the
+baseline market price--dividend ratio is \(\Pi=25\)
+(\(\rho=\Pi/(1+\Pi)=25/26\approx 0.96\)). Where a single illustration departs
+from this baseline---most notably \Cref{fig:foresight}(b), which raises
+\(\bar\tau\) to \(0.75\) to match a \(3.00\%\) equity premium at \(\Pi=25\) and
+\(r=2\%\)---we flag the shift explicitly.
 
 \begin{remark}[Conditional versus endogenous-weight equilibrium]\label{rem:endo}
 \Cref{thm:clearing} clears the local excess drift \(\mu\) taking

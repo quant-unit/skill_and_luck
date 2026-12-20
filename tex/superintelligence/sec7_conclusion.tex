@@ -30,8 +30,8 @@ levels governed by four interacting forces:
     (\Cref{prop:apt_clock}, \Cref{tab:detection}), and endogenous market
     weights \(m^*(P)\) dampen relative-price distortion from uniform optimism
     while driving simultaneous valuation divergence across both growth and value
-    stocks (extending to a three-tier limit in \(n\) equicorrelated stocks,
-    \Cref{thm:endo_gordon}).
+    stocks (\Cref{thm:endo_gordon}, extended to a three-tier limit in \(n\)
+    equicorrelated stocks in \Cref{cor:endo_nstock}).
   \item \textbf{The individual superintelligent portfolio \(w_i^*(\phi)\)}
     undergoes a sharp late-stage rotation from alpha extraction to hedging
     (\Cref{prop:phase}), diverging systematically from both the endogenous
@@ -67,7 +67,7 @@ The analysis leaves six deeper questions where the next generation of theory
 and empirical work will matter most:
 
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
-  \item \textbf{Endogenous learning stability with private data and unobservable \(\phi\).}
+  \item\label{op:learning} \textbf{Endogenous learning stability with private data and unobservable \(\phi\).}
     Our echo rule (\Cref{prop:echo}) fixes a linear lag, and our Kyle model
     (\Cref{prop:kyle_mono}) treats signals as static. When superintelligent
     systems combine private data with a shared model, does the shared model act
@@ -75,13 +75,13 @@ and empirical work will matter most:
     \citep{AllenMorrisShin2006}, and is the clearing equilibrium E-stable under
     recursive learning \citep{EvansHonkapohja2001} when no system knows the
     true adoption share \(\phi\)?
-  \item \textbf{Dynamic self-validating risk, leverage, and human stabilizers.}
+  \item\label{op:risk} \textbf{Dynamic self-validating risk, leverage, and human stabilizers.}
     \Cref{thm:risk_loop} characterizes the stationary one-period fixed point of
     a shared adaptive risk model. Extending it to a fully dynamic state-space
     economy with endogenous leverage, margin constraints, and path-dependent
     wealth shares---and determining whether inelastic, opposing client hedges
     absorb a common model's forced sales or aggravate them---remains open.
-  \item \textbf{General-equilibrium valuation of foresight and costly data.}
+  \item\label{op:foresight} \textbf{General-equilibrium valuation of foresight and costly data.}
     \Cref{fig:foresight}(b) holds the cash rate fixed, whereas literature on
     information quality disagrees on whether sharper foresight raises or lowers
     equity premia once consumption, intertemporal substitution, and production
@@ -90,7 +90,7 @@ and empirical work will matter most:
     and the Hirshleifer loss of \Cref{thm:hirshleifer}, the net social welfare
     of extending \(H\) in a production economy with real learning from prices
     \citep{BondEdmansGoldstein2012} is unresolved.
-  \item \textbf{Endogenous \(H\) and selection with feedback.}
+  \item\label{op:endogenous_H} \textbf{Endogenous \(H\) and selection with feedback.}
     Both \Cref{prop:foresight} (exogenous \(H\)) and \Cref{prop:clock} (linear
     selection clock at fixed \(\Sigma\)) omit strategic real-economy
     co-evolution. When competing firms run superintelligent systems to react to
@@ -104,22 +104,23 @@ and empirical work will matter most:
     wealth shares directly to realized volatility and autocorrelation
     \citep{BottazziDindoGiachini2018,SchollCalinescuFarmer2021}, does an
     informed entrant still converge monotonically, or do regimes oscillate?
-  \item \textbf{Governance of autonomous, zero-payout capital---and the price of model diversity.}
-    If non-distributing mandates inevitably grow relative to consuming human
-    households (\Cref{prop:payout}), and if market prices fail to reward the
-    public-good externality of independent models (\Cref{prop:diversity}), what
-    institutional mechanisms---mandatory model-overlap disclosure (exposing
-    \(\phi\), since voluntary regulatory text disclosures remain too noisy for
-    reliable classification; \citealp{MengChen2026}), Pigouvian pricing of correlated reaction Jacobians
-    \(\partial w/\partial R\) (analogous to the adoption charges in
-    \citealp[Theorem~3.7]{BlanchetXieXu2026}), fiduciary sunset rules for perpetual
-    mandates---and, should understanding itself become asymmetric, segmented
-    venues preserving a human fallback, mandated diversity of trading
-    architectures, and stress scenarios in which a widely used model fails or
-    is abruptly withdrawn \citep{Brunnermeier2026}, bearing in mind that blunt
-    limits on algorithmic memory can deter price-trigger collusion while
-    worsening over-pruning \citep{DouGoldsteinJi2025}---can preserve both price discovery and human sovereignty over the
-    objectives that capital serves?
+  \item\label{op:governance} \textbf{Governance of autonomous, zero-payout capital---and the price of model diversity.}
+    Non-distributing mandates inevitably grow relative to consuming households
+    (\Cref{prop:payout}), while market prices fail to reward the public-good
+    externality of independent models (\Cref{prop:diversity}). Preserving both
+    price discovery and human sovereignty over capital objectives therefore
+    calls for concrete institutional mechanisms: mandatory model-overlap
+    disclosure exposing \(\phi\) (since voluntary regulatory text disclosures
+    remain too noisy for reliable classification; \citealp{MengChen2026}),
+    Pigouvian pricing of correlated reaction Jacobians \(\partial w/\partial R\)
+    (analogous to the adoption charges of
+    \citealp[Theorem~3.7]{BlanchetXieXu2026}), and fiduciary sunset rules for
+    perpetual mandates. Should understanding itself become asymmetric, policy
+    must also weigh segmented venues with a human fallback, mandated diversity
+    of trading architectures, and stress tests for abrupt model failure or
+    withdrawal \citep{Brunnermeier2026}---recognizing that blunt restrictions
+    on algorithmic memory can deter price-trigger collusion while aggravating
+    over-pruning \citep{DouGoldsteinJi2025}.
   \item\label{op:jumps} \textbf{Jump-risk incompleteness, non-redundant options, and endogenous discontinuities.}
     Our clearing backbone uses continuous Brownian returns, leaving the economy
     incomplete only through unspanned shocks such as \(dN_i\)
@@ -127,11 +128,11 @@ and empirical work will matter most:
     discrete gaps, and fast, synchronized superintelligent inference can itself
     compress slow post-news drift into abrupt jumps and cross-asset
     co-jumps---pushing prices toward jump-dominated paths even as deeper
-    foresight \(H\) shrinks surprises on scheduled releases (already in early
-    LLM news-reaction data, \citealp[Table~4]{LopezLiraTang2026} find that
+    foresight \(H\) shrinks surprises on scheduled releases. Already in early
+    LLM news-reaction data, \citet[Table~4]{LopezLiraTang2026} find that
     \(93.3\%\) of GPT-4's headline predictability occurs in the immediate jump
-    rather than the subsequent drift, and under a shared model error \(c\)
-    instant reaction converts slow drift into jump-then-reversal dynamics). Extending
+    rather than subsequent drift; under a shared model error \(c\), instant
+    reaction converts slow drift into jump-then-reversal dynamics. Extending
     clearing, the four-regime identification wall, and wealth selection to
     jump-diffusion or pure-jump processes under CRRA or logarithmic utility---where
     options become non-redundant (so \(w_i^*\) selects nonlinear tail payoffs),

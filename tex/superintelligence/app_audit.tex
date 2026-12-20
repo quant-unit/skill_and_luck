@@ -20,7 +20,7 @@ randomization, state resets, and separate elicitation of beliefs and weights,
 the four-part protocol below is directly executable on automated advisers and
 AI-based portfolio engines.
 
-\subsection{Balanced paired-mandate panel}\label{app:panel}
+\subsection{Module 1: Balanced paired-mandate panel}\label{app:panel}
 
 Evaluate every system or manager \(j=1,\dots,N\) on the exact same balanced set
 of synthetic client mandates. Fix the date, horizon, starting positions,
@@ -61,7 +61,7 @@ live accounts, selective sorting of clients to managers confounds \(F\) and
 \citealp[Section~7.3.2]{Li2026}, compare \emph{stocks}, whereas \(F\) and \(B\)
 compare \emph{investors}); a balanced synthetic panel eliminates sorting.
 
-\subsection{The client-matching statistic \texorpdfstring{\(\calV_{\rm match}\)}{V\_match}}\label{app:match}
+\subsection{Module 2: The client-matching statistic \texorpdfstring{\(\calV_{\rm match}\)}{V\_match}}\label{app:match}
 
 To isolate the welfare value of client matching independently of forecast
 accuracy, keep each manager's post-disclosure recommendations \(w'_{ij}\). For
@@ -92,7 +92,7 @@ worth \(\calV_{\rm match}=72.0\)~bp/year relative to random assignment (versus
 \(\xi_i\): conditionally mean-zero noise leaves \(\calV_{\rm match}\) unbiased,
 whereas correlated proxy errors bias it.
 
-\subsection{Pre-archived scoring of mean and risk forecasts}\label{app:score}
+\subsection{Module 3: Pre-archived scoring of mean and risk forecasts}\label{app:score}
 
 Because Regimes~B and~C\(_\mu\) share identical \(\calV_{\rm match}\) and
 identical stated forecasts, testing calibration requires archiving both mean
@@ -125,19 +125,24 @@ announcements avoids historical look-ahead bias \citep{KoijenLevy2026}, yet
 contemporaneous explanatory power \(R^2_{\rm init}\) alone cannot separate
 Regime~B from Regime~C\(_\mu\): at high adoption \(\phi\), a shared model
 explains announcement jumps partly because its users \emph{set} them, embedding
-a common error \(c\) inside the jump. Augmenting Module~3 with a one-quarter
-event 3-tuple---contemporaneous jump fit \(R^2_{\rm init}\), post-announcement
-drift slope \(\beta_{\rm post}\) of subsequent returns on the model's
-announcement score, and realized cash-flow forecast accuracy \(R^2_{\rm CF}\)
-over the following quarter---resolves the ambiguity: Regime~B produces high
-\(R^2_{\rm init}\), \(\beta_{\rm post}=0\), and high \(R^2_{\rm CF}\); a
-Regime~C\(_\mu\) shared-error echo produces high \(R^2_{\rm init}\), negative
-post-jump reversal (\(\beta_{\rm post}<0\)), and weak \(R^2_{\rm CF}\); an
-early low-\(\phi\) edge produces \(\beta_{\rm post}>0\)
-\citep{LopezLiraTang2026}; and unexplained latent institutional demand produces
-low \(R^2_{\rm init}\) alongside strong \(R^2_{\rm CF}\).
+a common error \(c\) inside the jump. Augmenting Module~3 with a one-quarter event 3-tuple---contemporaneous jump fit
+\(R^2_{\rm init}\), post-announcement drift slope \(\beta_{\rm post}\) of
+subsequent returns on the model's announcement score, and realized cash-flow
+forecast accuracy \(R^2_{\rm CF}\) over the following quarter---cleanly
+separates four distinct regimes:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Regime~B (exact alignment):} high \(R^2_{\rm init}\), zero drift
+    (\(\beta_{\rm post}=0\)), and high \(R^2_{\rm CF}\).
+  \item \emph{Regime~C\(_\mu\) (shared-error echo):} high \(R^2_{\rm init}\),
+    negative post-jump reversal (\(\beta_{\rm post}<0\)), and weak
+    \(R^2_{\rm CF}\).
+  \item \emph{Early low-\(\phi\) edge:} positive post-announcement drift
+    (\(\beta_{\rm post}>0\), \citealp{LopezLiraTang2026}).
+  \item \emph{Unexplained latent institutional demand:} low \(R^2_{\rm init}\)
+    paired with strong \(R^2_{\rm CF}\).
+\end{itemize}
 
-\subsection{Reaction-perturbation test and the adoption experiment}\label{app:perturb}
+\subsection{Module 4: Reaction-perturbation test and the adoption experiment}\label{app:perturb}
 
 Even archival scoring of levels cannot separate two models that share today's
 forecast while possessing identical versus independent reaction Jacobians
