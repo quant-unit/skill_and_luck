@@ -260,39 +260,42 @@ dynamics (\Cref{sec:reflexivity,sec:market}).
 \subsection{The four forces}\label{sec:forces}
 
 Four distinct forces act on the four-layer architecture of
-\Cref{fig:architecture}:
+\Cref{fig:architecture}.
 
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Epistemic compression.} Covers two mechanisms that must not be
-    conflated: \emph{alignment} across managers, which shrinks relative
-    forecast disagreement \(e_j-\bar e\to 0\), and \emph{foresight deepening},
-    which expands the horizon \(H\) over future dividends. Alignment removes
-    wasteful within-client dispersion; foresight advances the timing of
-    volatility, collapses short-dated risk premia, and destroys pre-trade
-    insurance (\Cref{thm:hirshleifer}).
-  \item \textbf{Human agency and governance.} Captures everything optimization
-    cannot manufacture: heterogeneous risk tolerances \(\tau_i\), outside
-    income and liabilities \(h_i\) (including AI displacement exposure), the
-    decision of what to disclose, the demand for market-completing contracts,
-    consumption payout rates \(c_i\), and the legal right to alter a mandate.
-  \item \textbf{Algorithmic monoculture.} Captures static, correlated blind
-    spots across accounts arising from shared priors, training data,
-    architectures, or risk estimators: a common drift error \(\bar e\), a
-    common covariance error \(\Shat\neq\Sigma\), or a common hedge-proxy bias
-    \(\bar\eta\). It measures alignment in the \emph{level} of beliefs and is
-    governed by model-layer concentration \(\phi\).
-  \item \textbf{Reflexivity and feedback.} Captures dynamic self-reference when
-    systems act on prices, returns, and volatility that their own trades shape:
-    alignment in the \emph{reaction Jacobian} \(\partial w/\partial R\),
-    price-learning echoes, closed-loop risk revisions, endogenous shifts in
-    \(m(P)\), and strategic oligopolistic restraint. Two systems can exhibit
-    zero monoculture today (or identical forecasts today) yet differ radically
-    in how they react to tomorrow's return; conversely, one massive system is
-    reflexive even without multiple managers.
-\end{enumerate}
+\paragraph{Epistemic compression.}
+This force covers two mechanisms that must not be conflated: \emph{alignment}
+across managers, which shrinks relative forecast disagreement
+\(e_j-\bar e\to 0\), and \emph{foresight deepening}, which expands the horizon
+\(H\) over future dividends. Alignment removes wasteful within-client
+dispersion; foresight advances the timing of volatility, collapses short-dated
+risk premia, and destroys pre-trade insurance (\Cref{thm:hirshleifer}).
 
-The first three forces suffice to classify any static equilibrium snapshot; the
-fourth determines whether that snapshot persists, amplifies, or breaks.
+\paragraph{Human agency and governance.}
+This captures everything optimization cannot manufacture: heterogeneous risk
+tolerances \(\tau_i\), outside income and liabilities \(h_i\) (including AI
+displacement exposure), the decision of what to disclose, the demand for
+market-completing contracts, consumption payout rates \(c_i\), and the legal
+right to alter a mandate.
+
+\paragraph{Algorithmic monoculture.}
+This captures static, correlated blind spots across accounts arising from shared
+priors, training data, architectures, or risk estimators: a common drift error
+\(\bar e\), a common covariance error \(\Shat\neq\Sigma\), or a common
+hedge-proxy bias \(\bar\eta\). It measures alignment in the \emph{level} of
+beliefs and is governed by model-layer concentration \(\phi\).
+
+\paragraph{Reflexivity and feedback.}
+This captures dynamic self-reference when systems act on prices, returns, and
+volatility that their own trades shape: alignment in the \emph{reaction
+Jacobian} \(\partial w/\partial R\), price-learning echoes, closed-loop risk
+revisions, endogenous shifts in \(m(P)\), and strategic oligopolistic restraint.
+Two systems can exhibit zero monoculture today (or identical forecasts today)
+yet differ radically in how they react to tomorrow's return; conversely, one
+massive system is reflexive even without multiple managers.
+
+Together, the first three forces suffice to classify any static equilibrium
+snapshot; the fourth determines whether that snapshot persists, amplifies, or
+breaks.
 
 \paragraph{Assistance versus delegation.}
 Alignment (\(e_j-\bar e\to 0\)) presumes that the shared system forms the

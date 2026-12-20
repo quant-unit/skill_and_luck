@@ -164,39 +164,41 @@ equity premium and \emph{raises} equity multiples; under logarithmic utility
 \Cref{sec:ai_transition} baseline (\(g=2.5\%\), \(\bar\tau=0.5\), \(v=0.0325\),
 \(\rho_S=5/13\), \(s_W=0.5\), \(\theta_{\rm tr}=0\), \(\eta=0.30\), \(e=0\)),
 calibrating \(\delta_{\rm pref}(\psi_{\rm EIS})\) so that \(r=2\%\) and
-\(a_0=4\%\) at \(\phi_P=1,\eta=0,e=0\). Five quantitative findings follow:
-\begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item \emph{The displacement tilt requires participating workers.} For every
-    \(\psi_{\rm EIS}\), \(m_A^*\) shrinks toward \(50\%\) as \(\phi_P\to 0\);
-    excluded workers bear unhedged displacement risk of \(36\)~bp/year at
-    \(\eta=0.30\) (\(144\)~bp at \(\eta=0.60\)), alongside a total fixed-\(r\)
-    exclusion cost of \(241\)--\(936\)~bp/year (\(289\)--\(1{,}044\)~bp at
-    \(\eta=0.60\)).
-  \item \emph{Safe rates fall for every EIS, while multiples depend on \(\psi_{\rm EIS}\lessgtr 1\).}
-    Cutting \(\phi_P\) from \(1\) to \(0.10\) doubles the symmetric premium
-    from \(4.50\%\) to \(8.18\%\) and drives \(r\) down across every column
-    (turning negative here without a zero lower bound), yet raises equity
-    multiples only when \(\psi_{\rm EIS}<1\) (at \citealp{Maresca2026}'s
-    \(\psi_{\rm EIS}=0.5\), \(\Pi_A^*\) climbs from \(27.8\) to \(51.1\)).
-  \item \emph{Falling \(r\) halves, but does not overturn, the delay in divergence.}
-    For \(\psi_{\rm EIS}>1\), lowering \(\phi_P\) from \(1\) to \(0.10\) lifts
-    \(e_{\max}\) by \(2.00\)~pp (half of the \(3.68\)~pp fixed-\(r\) shift, plus
-    \(\mathcal{N}_{\rm unh}\)). Also note that \(\psi_{\rm EIS}\to\infty\) pins the
-    certainty-equivalent return \(r+\bar U=\delta_{\rm pref}\) rather than
-    pegging \(r\) (\(e_{\max}=4.84\%\) at \(\phi_P=0.50\) versus \(5.50\%\) at
-    fixed \(r\)).
-  \item \emph{Complementarity \eqref{eq:ai_comp} is conditional on fixed \(r\) or \(\psi_{\rm EIS}>1\).}
-    At \(\phi_P=1,\eta=0.60,e=0\), \(\partial^2 m_A^*/(\partial\eta\,\partial e)\)
-    equals \(-2.47\) (\(\psi_{\rm EIS}=0.5\)), \(0.00\) (\(\psi_{\rm EIS}=1\)),
-    \(0.73\) (\(\psi_{\rm EIS}=1.5\)), \(1.42\) (\(\psi_{\rm EIS}=3\)), and
-    \(2.05\) (\(\psi_{\rm EIS}=\infty\)), versus \(2.78\) at fixed \(r\).
-  \item \emph{Scope boundary: evaporating human wealth.} Raising \(\eta\) at
-    fixed \(\phi_P\) moves \(r\) modestly here (\(-33\)~bp at \(\phi_P=0.50\),
-    \(\psi_{\rm EIS}=0.5\) as \(\eta\) rises from \(0\) to \(0.60\));
-    \citet{Maresca2026}'s large transition drop in \(r\) arises from a falling
-    labor share wiping out human wealth, which requires an explicit
-    perpetual-youth human-wealth block left for future work.
-\end{enumerate}
+\(a_0=4\%\) at \(\phi_P=1,\eta=0,e=0\). Three main quantitative patterns emerge.
+
+First, the displacement tilt requires participating workers, while lower
+participation depresses safe rates across every EIS and moves multiples
+according to \(\psi_{\rm EIS}\lessgtr 1\). For every \(\psi_{\rm EIS}\),
+\(m_A^*\) shrinks toward \(50\%\) as \(\phi_P\to 0\); excluded workers bear
+unhedged displacement risk of \(36\)~bp/year at \(\eta=0.30\) (\(144\)~bp at
+\(\eta=0.60\)), alongside a total fixed-\(r\) exclusion cost of
+\(241\)--\(936\)~bp/year (\(289\)--\(1{,}044\)~bp at \(\eta=0.60\)). Cutting
+\(\phi_P\) from \(1\) to \(0.10\) lifts the symmetric premium \(\pi_s\) from
+\(4.50\%\) to \(8.18\%\) and drives \(r\) down in every column (turning negative
+here without a zero lower bound), yet raises equity multiples only when
+\(\psi_{\rm EIS}<1\)---under the \(\psi_{\rm EIS}=0.5\) calibration of
+\citet{Maresca2026}, \(\Pi_A^*\) climbs from \(27.8\) to \(51.1\).
+
+Second, endogenous \(r\) moderates the divergence delay and governs the sign of
+hedging--optimism complementarity. For \(\psi_{\rm EIS}>1\), lowering
+\(\phi_P\) from \(1\) to \(0.10\) raises \(e_{\max}\) by \(2.00\)~pp---half the
+\(3.68\)~pp fixed-\(r\) shift, plus \(\mathcal{N}_{\rm unh}\)---while
+\(\psi_{\rm EIS}\to\infty\) pins the certainty-equivalent return
+\(r+\bar U=\delta_{\rm pref}\) rather than pegging \(r\) (\(e_{\max}=4.84\%\) at
+\(\phi_P=0.50\) versus \(5.50\%\) at fixed \(r\)). Complementarity
+\eqref{eq:ai_comp} is correspondingly conditional on fixed \(r\) or
+\(\psi_{\rm EIS}>1\): at \(\phi_P=1,\eta=0.60,e=0\),
+\(\partial^2 m_A^*/(\partial\eta\,\partial e)\) equals \(-2.47\)
+(\(\psi_{\rm EIS}=0.5\)), \(0.00\) (\(\psi_{\rm EIS}=1\)), \(0.73\)
+(\(\psi_{\rm EIS}=1.5\)), \(1.42\) (\(\psi_{\rm EIS}=3\)), and \(2.05\)
+(\(\psi_{\rm EIS}=\infty\)), versus \(2.78\) at fixed \(r\).
+
+Finally, note the scope boundary regarding evaporating human wealth: raising
+\(\eta\) at fixed \(\phi_P\) moves \(r\) only modestly here (\(-33\)~bp at
+\(\phi_P=0.50\), \(\psi_{\rm EIS}=0.5\) as \(\eta\) rises from \(0\) to
+\(0.60\)). The large transition drop in \(r\) documented by \citet{Maresca2026}
+stems from a falling labor share wiping out human wealth, which requires an
+explicit perpetual-youth human-wealth block left for future work.
 
 \begin{table}[htbp]
 \centering

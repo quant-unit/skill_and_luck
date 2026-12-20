@@ -5,140 +5,117 @@
 
 We began by asking what survives of the portfolio problem when analytical
 intelligence ceases to be scarce, and how abundant intelligence reshapes asset
-pricing, individual portfolio choice, market stability, and long-run ownership
-of capital. Across the four-layer architecture of principals, advisers, asset
-managers, and shared superintelligent systems---analyzed through a family of
-interconnected equilibrium models built on one clearing benchmark---the answer is neither ``everyone
-holds the index'' nor ``a smarter algorithm wins the market.'' Instead,
-epistemic edge competes itself into prices, leaving three sharply distinct
-levels governed by four interacting forces:
+pricing, individual portfolio choice, market stability, and the long-run
+ownership of capital. Across the four-layer architecture of principals,
+advisers, asset managers, and shared superintelligent systems---analyzed
+through interconnected equilibrium models built on one clearing benchmark---the
+answer is neither ``everyone holds the index'' nor ``the smartest algorithm
+wins the market.'' Instead, epistemic edge competes itself into prices, leaving
+three overarching conclusions.
 
-\begin{enumerate}[leftmargin=*,itemsep=3pt]
-  \item \textbf{Superintelligent asset pricing} is anchored by human
-    preferences, finite data, and duration. Under a shared model with fixed
-    risk and supply, discount-rate news collapses to the low-rank span of human
-    risk tolerance and hedging demand (\Cref{prop:dr_news}), and the maximal
-    Sharpe ratio is capped near the market's unless orthogonal hedging reaches
-    implausible scale (\Cref{prop:sharpe_ceiling}). Foresight \(H\) turns
-    short-dated dividend strips into bonds and front-loads volatility rather
-    than abolishing it (\Cref{prop:foresight}), while reallocating precision
-    from multi-year to near-term horizons can paradoxically raise aggregate
-    stock volatility (\Cref{cor:horizon_tilt}). Yet finite histories and
-    structural breaks preserve an irreducible shared-error floor
-    (\Cref{prop:char_floor}), common-factor mean errors hide for centuries and
-    unknown-direction covariance errors scale linearly in dimension \(n\)
-    (\Cref{prop:apt_clock}, \Cref{tab:detection}), and endogenous market
-    weights \(m^*(P)\) dampen relative-price distortion from uniform optimism
-    while driving simultaneous valuation divergence across both growth and value
-    stocks (\Cref{thm:endo_gordon}, extended to a three-tier limit in \(n\)
-    equicorrelated stocks in \Cref{cor:endo_nstock}).
-  \item \textbf{The individual superintelligent portfolio \(w_i^*(\phi)\)}
-    undergoes a sharp late-stage rotation from alpha extraction to hedging
-    (\Cref{prop:phase}), diverging systematically from both the endogenous
-    market \(m^*\) and the growth-optimal portfolio \(\gop\). In the universal
-    limit, its defining tasks are eliciting hidden liabilities and risk
-    tolerances (\Cref{thm:welfare,prop:hidden_tau}), hedging intertemporal
-    shifts in \emph{other humans'} future appetite for risk
-    (\Cref{prop:icapm}), pooling a portfolio of independent models despite
-    chronic market under-provision (\Cref{prop:diversity}), and creating new
-    risk-sharing contracts before foresight destroys the veil of ignorance
-    (\Cref{thm:hirshleifer}).
-  \item \textbf{Stability and the superintelligent capital market} depend on
-    model-layer concentration \(\phi\), not merely manager-layer concentration
-    \(N\). Individually rational adoption of a superior shared system destroys
-    the wisdom of crowds whenever legacy errors are predominantly idiosyncratic
-    or when the shared system inherits a common human bias (\Cref{prop:phase}), amplifies news through
-    uninternalized echoes (\Cref{prop:echo}), turns symmetric shocks into
-    globally negatively skewed returns across the entire monotone clearing
-    regime with an adoption-dependent fold (and two self-confirming volatility
-    equilibria near \(\phi_{\rm turn}\approx 0.896\), \Cref{thm:risk_loop}),
-    and trades off strategic
-    restraint against echo risk (\Cref{prop:kyle_mono}). In an AI labor
-    transition, worker displacement hedging, duration-amplified optimism, lost
-    private insurance, \(q\)-theory capital misallocation, and unequal payout
-    rates reinforce one another (\Cref{thm:ai_transition,prop:q_dwl,prop:payout}):
-    even an informed fund serving consuming humans loses long-run pricing power
-    to a zero-payout compounding mandate whenever \(\delta>\kappa^2/2\).
-\end{enumerate}
+\paragraph{Superintelligent pricing is bounded by human states, finite data, and duration.}
+When forecasting skill ceases to be a private advantage, prices do not become
+featureless or perfectly revealing; they expose what competition cannot
+arbitrage away. Under a shared model with fixed risk and supply, discount-rate
+variation collapses into the low-rank span of human risk tolerance and hedging
+demand, and the maximal Sharpe ratio compresses toward the market's unless
+orthogonal hedging reaches implausible scale. Deeper foresight does not
+abolish volatility; it front-loads variance, turns short-dated dividend strips
+into near-bonds, and---if deployed asymmetrically at short horizons---can raise
+aggregate stock volatility. Even infinite computation hits a statistical wall:
+finite histories and regime breaks leave an irreducible shared-error floor whose
+common-factor drifts hide for centuries and whose covariance errors scale with
+market dimension. Once prices feed back into capitalization weights, uniform
+optimism hides behind exact return spreads while simultaneously driving
+valuation multiples toward divergence across growth and value alike.
+
+\paragraph{The individual portfolio rotates from alpha to human agency.}
+As residual alpha compresses into prices, the individual superintelligent
+portfolio \(w_i^*(\phi)\) undergoes a sharp late-stage phase transition from
+return extraction to liability management, diverging systematically from both
+the endogenous market \(m^*\) and the growth-optimal portfolio \(\gop\). In the
+universal limit, the scarcest inputs to portfolio construction are no longer
+market signals; they are human. Value creation shifts to four tasks that
+optimization cannot manufacture: eliciting hidden client liabilities and risk
+tolerances, hedging intertemporal shifts in \emph{other humans'} future appetite
+for risk, pooling a diversified portfolio of independent models despite chronic
+market under-provision, and creating new risk-sharing contracts before deeper
+foresight lifts the veil of ignorance and destroys pre-trade insurance.
+
+\paragraph{Stability and long-run ownership hinge on model concentration and mandate authority.}
+Separating model-layer concentration \(\phi\) from manager count \(N\) overturns
+standard intuitions about competition and market efficiency. Individually
+rational adoption of a superior shared engine can degrade consensus pricing when
+legacy errors are mostly idiosyncratic or when the shared engine inherits a
+common bias; atomistic managers amplify shared shocks through uninternalized
+price echoes; and closed-loop risk models convert symmetric news into globally
+negatively skewed returns and discontinuous volatility jumps behind a
+four-regime identification wall. Over macroeconomic horizons, these forces
+compound during an AI labor transition as worker displacement hedging,
+duration-amplified optimism, real-investment misallocation, and restricted
+equity participation reinforce one another. And because household consumption
+steadily erodes wealth share, a perpetual zero-payout mandate inevitably
+accumulates long-run pricing power over consuming humans---even humans backed by
+strictly superior intelligence---whenever its payout advantage exceeds its
+informational shortfall (\(\delta>\kappa^2/2\)).
 
 \subsection*{Six open problems}
 
-The analysis leaves six deeper questions where the next generation of theory
-and empirical work will matter most:
+The analysis leaves six open problems where the next generation of theory,
+empirics, and market design will matter most:
 
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
   \item\label{op:learning} \textbf{Endogenous learning stability with private data and unobservable \(\phi\).}
-    Our echo rule (\Cref{prop:echo}) fixes a linear lag, and our Kyle model
-    (\Cref{prop:kyle_mono}) treats signals as static. When superintelligent
-    systems combine private data with a shared model, does the shared model act
-    as an over-weighted public signal in higher-order beliefs
-    \citep{AllenMorrisShin2006}, and is the clearing equilibrium E-stable under
-    recursive learning \citep{EvansHonkapohja2001} when no system knows the
-    true adoption share \(\phi\)?
+    Our echo rule (\Cref{prop:echo}) fixes a linear lag, and our
+    strategic-trading model (\Cref{prop:kyle_mono}) treats signals as static.
+    When superintelligent systems blend private data with a shared foundation
+    model, does the shared model act as an over-weighted public signal in
+    higher-order beliefs \citep{AllenMorrisShin2006}, and is clearing E-stable
+    under recursive learning \citep{EvansHonkapohja2001} when no agent observes
+    the true adoption share \(\phi\)?
   \item\label{op:risk} \textbf{Dynamic self-validating risk, leverage, and human stabilizers.}
     \Cref{thm:risk_loop} characterizes the stationary one-period fixed point of
-    a shared adaptive risk model. Extending it to a fully dynamic state-space
-    economy with endogenous leverage, margin constraints, and path-dependent
-    wealth shares---and determining whether inelastic, opposing client hedges
-    absorb a common model's forced sales or aggravate them---remains open.
+    a shared adaptive risk engine. Extending it to a dynamic state-space economy
+    with endogenous leverage, margin constraints, and path-dependent wealth
+    shares---and determining whether inelastic, heterogeneous client hedges
+    cushion a common model's forced de-risking or amplify it---remains open.
   \item\label{op:foresight} \textbf{General-equilibrium valuation of foresight and costly data.}
-    \Cref{fig:foresight}(b) holds the cash rate fixed, whereas literature on
-    information quality disagrees on whether sharper foresight raises or lowers
-    equity premia once consumption, intertemporal substitution, and production
-    adjust \citep{Veronesi2000,Ai2010}. Combined with the crowding-out of
-    precise long-run signals by cheap noisy signals \citep{DugastFoucault2018}
-    and the Hirshleifer loss of \Cref{thm:hirshleifer}, the net social welfare
-    of extending \(H\) in a production economy with real learning from prices
-    \citep{BondEdmansGoldstein2012} is unresolved.
-  \item\label{op:endogenous_H} \textbf{Endogenous \(H\) and selection with feedback.}
-    Both \Cref{prop:foresight} (exogenous \(H\)) and \Cref{prop:clock} (linear
-    selection clock at fixed \(\Sigma\)) omit strategic real-economy
-    co-evolution. When competing firms run superintelligent systems to react to
-    one another, does \(H\) lengthen or shrink? During the transition,
-    AI-adopting mutual funds have already reallocated attention toward earnings
-    one to four quarters ahead and away from nine to twelve quarters ahead,
-    and prices have followed \citep{HuangYou2026}---a rational response to
-    horizon-dependent estimation costs (\Cref{prop:char_floor,cor:horizon_tilt})
-    showing that the path toward long \(H\) may pass through a short-horizon
-    phase. And when price feedback links
-    wealth shares directly to realized volatility and autocorrelation
+    Our foresight benchmark (\Cref{prop:foresight}) holds the safe rate fixed,
+    whereas asset-pricing theory disagrees on whether sharper information raises
+    or lowers risk premia once consumption, intertemporal substitution, and
+    production adjust \citep{Veronesi2000,Ai2010}. Combining real learning from
+    prices \citep{BondEdmansGoldstein2012}, the crowding-out of slow precise
+    signals by cheap noisy ones \citep{DugastFoucault2018}, and the
+    Hirshleifer insurance loss of \Cref{thm:hirshleifer} leaves the net social
+    welfare of deeper foresight \(H\) unresolved.
+  \item\label{op:endogenous_H} \textbf{Endogenous foresight \(H\) and selection under feedback.}
+    Both exogenous foresight (\Cref{prop:foresight}) and the linear selection
+    clock (\Cref{prop:clock}) abstract from strategic co-evolution. When
+    competing firms deploy superintelligent systems to anticipate one another,
+    does equilibrium \(H\) lengthen or collapse toward near-term horizons---as
+    early mutual-fund evidence suggests \citep{HuangYou2026}---and when price
+    feedback couples wealth shares directly to realized volatility
     \citep{BottazziDindoGiachini2018,SchollCalinescuFarmer2021}, does an
-    informed entrant still converge monotonically, or do regimes oscillate?
-  \item\label{op:governance} \textbf{Governance of autonomous, zero-payout capital---and the price of model diversity.}
-    Non-distributing mandates inevitably grow relative to consuming households
-    (\Cref{prop:payout}), while market prices fail to reward the public-good
-    externality of independent models (\Cref{prop:diversity}). Preserving both
-    price discovery and human sovereignty over capital objectives therefore
-    calls for concrete institutional mechanisms: mandatory model-overlap
-    disclosure exposing \(\phi\) (since voluntary regulatory text disclosures
-    remain too noisy for reliable classification; \citealp{MengChen2026}),
-    Pigouvian pricing of correlated reaction Jacobians \(\partial w/\partial R\)
-    (analogous to the adoption charges of
-    \citealp[Theorem~3.7]{BlanchetXieXu2026}), and fiduciary sunset rules for
-    perpetual mandates. Should understanding itself become asymmetric, policy
-    must also weigh segmented venues with a human fallback, mandated diversity
-    of trading architectures, and stress tests for abrupt model failure or
-    withdrawal \citep{Brunnermeier2026}---recognizing that blunt restrictions
-    on algorithmic memory can deter price-trigger collusion while aggravating
-    over-pruning \citep{DouGoldsteinJi2025}.
+    informed entrant converge monotonically or do regimes oscillate?
+  \item\label{op:governance} \textbf{Governance of autonomous capital and the pricing of model diversity.}
+    Because zero-payout mandates outgrow consuming households
+    (\Cref{prop:payout}) while markets chronically under-provide model diversity
+    (\Cref{prop:diversity}), preserving price discovery and human sovereignty
+    demands concrete institutional design: mandatory model-overlap disclosures
+    exposing \(\phi\), Pigouvian pricing of correlated reaction Jacobians
+    \(\partial w/\partial R\) \citep{BlanchetXieXu2026}, fiduciary sunset rules
+    for perpetual capital, and safeguards against abrupt model withdrawal or
+    asymmetric understanding \citep{Brunnermeier2026}---without triggering
+    unintended algorithmic over-pruning \citep{DouGoldsteinJi2025}.
   \item\label{op:jumps} \textbf{Jump-risk incompleteness, non-redundant options, and endogenous discontinuities.}
-    Our clearing backbone uses continuous Brownian returns, leaving the economy
-    incomplete only through unspanned shocks such as \(dN_i\)
-    (\Cref{rem:jumps}). Yet overnight and weekend closures bundle news into
-    discrete gaps, and fast, synchronized superintelligent inference can itself
-    compress slow post-news drift into abrupt jumps and cross-asset
-    co-jumps---pushing prices toward jump-dominated paths even as deeper
-    foresight \(H\) shrinks surprises on scheduled releases. Already in early
-    LLM news-reaction data, \citet[Table~4]{LopezLiraTang2026} find that
-    \(93.3\%\) of GPT-4's headline predictability occurs in the immediate jump
-    rather than subsequent drift; under a shared model error \(c\), instant
-    reaction converts slow drift into jump-then-reversal dynamics. Extending
-    clearing, the four-regime identification wall, and wealth selection to
-    jump-diffusion or pure-jump processes under CRRA or logarithmic utility---where
-    options become non-redundant (so \(w_i^*\) selects nonlinear tail payoffs),
-    leverage is capped by gap solvency, rare-disaster errors hide in calendar
-    time, and crash-blind models gain share smoothly between discrete
-    losses---remains an open frontier.
+    Our clearing backbone uses continuous Brownian returns (\Cref{rem:jumps}),
+    yet synchronized superintelligent inference can compress post-news drift
+    into abrupt jumps and cross-asset co-jumps, converting shared model errors
+    into jump-then-reversal dynamics. Extending clearing, the four-regime
+    identification wall, and wealth selection to jump-diffusion
+    processes---where options become non-redundant, gap solvency caps leverage,
+    and crash-blind models gain share smoothly between rare disasters---remains
+    an open frontier.
 \end{enumerate}
 
 Ultimately, evaluating a superintelligent financial system requires moving
