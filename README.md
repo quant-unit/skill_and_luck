@@ -37,11 +37,24 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/check_ceiling.py` | How tight a ceiling on the Sharpe ratio would be if covariances were known (simulation, Appendix C.2) | no |
 | gop | `code/gop/check_discrete_updating.py` | When hindsight can expose hidden premia: it depends on how often investors update (simulation) | no |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
-| superintelligence | `code/superintelligence/check_superintelligence.py` | Table 1 and the identities | no |
-| superintelligence | `code/superintelligence/check_stock_pricing.py` | Appendix A: propositions, Tables A.1 and A.2, all numbers | no |
-| superintelligence | `code/superintelligence/check_market_future.py` | Appendix B: propositions, Tables B.1–B.3, all numbers | no |
-| superintelligence | `code/superintelligence/check_feedback.py` | Appendix C (baseline): Propositions C.1–C.5, Tables C.1 and C.2 | no |
-| superintelligence | `code/superintelligence/check_monograph.py` | Rewritten monograph: `monograph.txt` and `fig_*.dat` tables | no |
+| superintelligence | `code/superintelligence/check_monograph.py` | Main monograph: `monograph.txt` and all `fig_*.dat` curves | no |
+| superintelligence | `code/superintelligence/check_upgrades.py` | `prop:diversity` welfare/GE check, Appendix A.5 noisy REE, Remark 5.7 / Appendix D.4 funding cap (`upgrades.txt`) | no |
+| superintelligence | `code/superintelligence/check_horizon_tilt.py` | Corollary 3.7 horizon-precision profile and horizon-tilting paradox (`horizon_tilt.txt`) | no |
+| superintelligence | `code/superintelligence/check_new_extensions.py` | $\varepsilon$-AIEMH bound, existential risk $\lambda_x$, DNX selection slowdown, MM markup (`new_extensions.txt`) | no |
+| superintelligence | `code/superintelligence/check_detection_unknown.py` | Table 2 Panel C unknown-direction $\chi^2$/$\max|t|$ detection and DNX $S_{\rm OPT}$ (`detection_unknown.txt`) | no |
+| superintelligence | `code/superintelligence/check_partial_participation.py` | Appendix C partial participation at fixed $r$ (`partial_participation.txt`) | no |
+| superintelligence | `code/superintelligence/check_participation_safe_rate.py` | Appendix C Epstein–Zin endogenous safe rate (`participation_safe_rate.txt`) | no |
+| superintelligence | `code/superintelligence/check_kyle_collusion.py` | Appendix D.1 static Kyle–monoculture cartel benchmark (`kyle_collusion.txt`) | no |
+| superintelligence | `code/superintelligence/check_kyle_greenporter.py` | Appendix D.2 infinitely repeated Green–Porter collusion (`kyle_greenporter.txt`) | no |
+| superintelligence | `code/superintelligence/check_kim_mapping.py` | Appendix A.9 latent-Gaussian $\rho_c$ mapping for Kim et al. (`kim_mapping.txt`) | no |
+| superintelligence | `code/superintelligence/check_goel_union.py` | Appendix A.9 MMLU error-union / override fit for Goel et al. (`goel_union.txt`) | no |
+| superintelligence | `code/superintelligence/check_alpha_comovement.py` | Section 5.6 fund-alpha comovement blind spots (`alpha_comovement.txt`) | no |
+| superintelligence | `code/superintelligence/check_q_dwl_learning.py` | Section 6.2 partial price reliance cap on $q$-theory DWL (`q_dwl_learning.txt`) | no |
+| superintelligence | `code/superintelligence/check_risk_branches.py` | Table 8 two-branch self-confirming volatility fold cross-check | no |
+| superintelligence | `code/superintelligence/check_diversity_calibration.py` | Sensitivity grid in $\rho_c$ for Proposition 4.6 (`diversity_calibration.txt`) | no |
+| superintelligence | `code/superintelligence/check_stock_pricing.py` | Legacy baseline supporting `prop:dr_news` & `prop:multipliers` (`appendix_a.txt`) | no |
+| superintelligence | `code/superintelligence/check_feedback.py` | Legacy baseline supporting `rem:stock_pick` single-stock hit rates (`appendix_c.txt`) | no |
+| superintelligence | `code/superintelligence/check_superintelligence.py`, `check_market_future.py`, `check_outage_kyle.py`, `check_topic_coverage.py` | Legacy pre-rewrite & notes-only audit scripts (see `code/superintelligence/LOG.md`) | no |
 
 `skill_and_luck` is a literature review and has no code or data yet.
 

@@ -6,32 +6,32 @@ dated correction instead. Outputs are in `data/superintelligence/results/`.
 
 All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
 
-## What is still open
+## What is still open (as of 2026-12-22)
 
-1. **Appendices A and B are first drafts (2026-12-16).** Their open questions are listed in
-   Sections A.8 and B.10.
-2. **Classic / partial-scan sources:**
-   Campbell (1991), Campbell and Shiller (1988), Shiller (1981), Ross (1976),
-   Chamberlain and Rothschild (1983), Kyle (1985), Holden and Subrahmanyam (1992),
-   Hayek (1945) and Shiller (1993) are cited for standard results only. Hirshleifer (1971)
-   was read on pp. 563-571 of a scan. All other Appendix A and B sources have been checked
-   against local PDFs (entries 3 and 6); Farboodi et al. (2022) was read in NBER Working
-   Paper 26927 (April 2020) and Koijen and Yogo (2019) in the 2018 working paper.
-3. **The Gabaix-Koijen comparison in Section A.5 is our own mapping.** Their Proposition 7
-   is read in the December 2023 version; that it equals 1/M when C = D is our derivation,
-   checked only as an identity in the script.
-4. **Proposition A.4 valuation effect** (Table A.2, Panel B) holds the cash rate and risk
-   tolerance fixed. It is not a general-equilibrium result; see open question 2 of Section A.8.
-5. **Appendix C is a first draft (2026-12-17), and its new sources are unread.** The 21
-   references added for it (entry 7) are cited from memory for headline results. Crossref
-   confirmed their bibliographic data, and abstracts confirmed the claims for Wagner (2011),
-   Beale et al. (2011), Brunnermeier and Sannikov (2014) and Scholl, Calinescu and Farmer
-   (2021) only. Check against the PDFs before submission, in particular: Hsieh (1991, the
-   little evidence of low-dimensional chaos; Section C.4 now claims only that), Hardiman, Bercot and
-   Bouchaud (2013, branching ratio near criticality), Filimonov and Sornette (2012),
-   Danielsson, Valenzuela and Zer (2018, low volatility predicts crises), Heemeijer et al.
-   (2009, negative feedback converges, positive feedback does not), Khandani and Lo (2011)
-   and Gensler and Bailey (2020). The risk-model loop in Section C.3 is a conjecture.
+1. **Pre-submission full-PDF source checks (secondary / classic citations):**
+   - Classic papers (`Campbell1991`, `CampbellShiller1988`, `Shiller1981`, `Ross1976`,
+     `ChamberlainRothschild1983`, `Kyle1985`, `HoldenSubrahmanyam1992`, `Hayek1945`,
+     `Hayashi1982`, `Shiller1993`, `BasakCuoco1998`, `KimOmberg1996`, `Nagao1973`) are cited
+     for standard textbook results; `Hirshleifer1971` was read on pp. 563–571 of a scan.
+   - The complexity/reflexivity secondary citations added in entry 7 (`Hsieh1991`,
+     `FilimonovSornette2012`, `HardimanBercotBouchaud2013`, `HeemeijerEtAl2009`,
+     `DanielssonValenzuelaZer2018`, `KhandaniLo2011`, `DanielssonShinZigrand2004`,
+     `ThurnerFarmerGeanakoplos2012`, `GenslerBailey2020`, `DanielssonMacraeUthemann2022`)
+     were verified via Crossref and published abstracts/summaries (entry 9), not full local
+     PDFs; check against full PDFs before external journal submission.
+   - All newly added 2025–2026 core papers and `Back1992`/`Breugem2026` have been verified
+     against local PDFs (entries 3, 6, 18–29, 33).
+2. **Scope caveats documented in the monograph:**
+   - The `GabaixKoijen2021` mapping in Section 5.4 (`C = D => 1/M`) is our own derivation
+     against their December 2023 Proposition 7.
+   - Proposition 3.6's foresight valuation effect (Figure 3b) holds the safe rate and risk
+     tolerance fixed; see Section 7 Open Problem 3.
+   - Appendix C's endogenous-rate closure omits `Maresca2026`'s perpetual-youth human-wealth
+     evaporation channel (left as a future extension; Section C.2).
+   - Substantive research frontiers are collected in Section 7 (*Six Open Problems*).
+3. **Superseded pre-rewrite entries (entries 0–8):** kept below as an immutable audit trail;
+   old `appendix_stock.tex` / `appendix_market.tex` / `appendix_feedback.tex` were merged into
+   the unified monograph in entry 9 (2026-12-18).
 
 ## 0. Body of the paper (before this log)
 
@@ -939,3 +939,15 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   DWL ($15.6$ bp) to get $0.625\%$; fixed to match $R^2$ consistently on both sides ($1.25\%$ at
   $R^2=1$, $0.88\%$ at $R^2=0.5$). Also centered $\tilde P = P - \E[\theta]$ in the Bessel proof and
   dropped the implicit $\E[c]=0$ assumption in `prop:diversity`'s proof.
+
+## 34. Auxiliary scripts and documentation cleanup (2026-12-22)
+
+- **Updated:** `check_diversity_calibration.py` and `data/superintelligence/results/diversity_calibration.txt`
+  updated to the corrected `prop:diversity` social-welfare objective ($K^{\rm soc}=\sqrt{\alpha_{\rm real}\psi_\Sigma/(2c_M)}$),
+  exclusive-pooler GE factor $\sqrt{1-\omega_i^2}$, baseline $\rho_c=50\%$, and pure-exchange waste; all
+  current `sec4_portfolio.tex` numbers asserted.
+- **Documentation & repo hygiene:** updated `README.md` with the complete `superintelligence` script table;
+  refreshed the top `## What is still open` summary in this log; removed obsolete
+  `code/superintelligence/drafts/check_monograph_rho05.patch` (already applied in entry 32 and superseded
+  in entry 33); moved `tex/superintelligence/new_literature_notes.md` to
+  `methods_paper/superintelligence_literature_notes.md` with a dated integration status banner.
