@@ -808,6 +808,70 @@ shared signals in a Kyle-type framework. Our distinct contribution here is the
 side-by-side synthesis of manager count \(N\) against shared error \(\sigma_c\)
 and uninternalized echo amplification in \Cref{tab:kyle_2x2}.
 
+\begin{remark}[Who pays for the signals? A model-free funding cap]\label{rem:funding_cap}
+\Cref{tab:kyle_2x2} poses an immediate economic question: in competitive
+monoculture (\(N=100\)), prices are \(79.2\%\) informative while aggregate
+informed profits vanish as \(N\to\infty\). Because \Cref{prop:kyle_mono} hands
+managers signals for free, how much secondary-market trading profit is
+\emph{ever} available to fund costly primary evidence---even before competition
+competes rents away?
+
+In any market (arbitrary signal laws, nonlinear or collusive strategies) with
+semi-strong unbiased pricing \(P=\E[\theta\mid\calF_{\rm pub}]\), payoff
+variance \(\sigma_\theta^2\), price informativeness
+\(R^2=\Var(\E[\theta\mid\calF_{\rm pub}])/\sigma_\theta^2\), and unpredictable
+counterparty hedging/liquidity flow \(\tilde x=x-\E[x\mid\calF_0]\)
+(\(\calF_0\subseteq\calF_{\rm pub}\), \(\Var(\tilde x)=\sigma_x^2\),
+uncorrelated with \(\theta\)), Bessel's inequality gives the single-round cap
+and Cauchy--Schwarz across \(K\) martingale rounds (independent noise
+increments totaling variance \(\sigma_x^2\)) gives the multi-round cap (proved
+in \Cref{app:coll_funding}):
+\begin{align}
+  |\Pi_{\rm inf}| &\;\le\; \sigma_x\,\sigma_\theta\,\sqrt{R^2(1-R^2)}
+                   \;\le\; \tfrac{1}{2}\,\sigma_x\,\sigma_\theta,
+                   \label{eq:funding_cap}\\
+  |\Pi_{\rm total}| &\;\le\; \sigma_x\,\sigma_\theta\,\sqrt{R_K^2}
+                     \;\le\; \sigma_x\,\sigma_\theta.
+                     \label{eq:funding_cap_dyn}
+\end{align}
+Equation~\eqref{eq:funding_cap} is attained with equality in
+\Cref{prop:kyle_mono} under perfect signals for every \(N\ge 1\) (and tightens
+to \(\tfrac{1}{2}\sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}\le\tfrac{1}{4}\sigma_x\sigma_\theta\)
+for certainty-equivalent signal spending in CARA--Gaussian noisy REE;
+\citealp{GrossmanStiglitz1980,Verrecchia1982}); \eqref{eq:funding_cap_dyn} is
+attained at \(R_T^2=1\) in the continuous-time \citet{Kyle1985} benchmark
+\citep[extended by][]{Back1992}.
+Thus the vanishing \(\sqrt{1-R^2}\) factor in \eqref{eq:funding_cap} is a
+single-auction artifact (or instantaneous multi-trader competition;
+\citealp{HoldenSubrahmanyam1992}), whereas the linear \(\sigma_x\sigma_\theta\)
+ceiling survives dynamically.
+% Replication: check_upgrades.py (upgrades.txt)
+
+Matched to the units and \(R^2\) of \Cref{prop:q_dwl},
+\eqref{eq:funding_cap}--\eqref{eq:funding_cap_dyn} discipline when secondary
+markets underfund truth. A permanent \(1\)~pp dividend-growth uncertainty at
+duration \(\Pi_0=25\) corresponds to \emph{price} uncertainty
+\(\sigma_\theta=25\%\) (not \(1\%\)), so the one-time linearized \(q\)-theory
+deadweight loss avoided (\(\phi_q=10\), \(q=1\)) is \(15.6\)~bp at half
+revelation (\(R^2=1/2\)) and \(31.25\)~bp at full revelation (\(R^2=1\)). At
+unpredictable flow \(\sigma_x=10\%\) of market value, trading profits can reach
+\(125\)~bp (one round, \(R^2=1/2\)) and \(176.8\)--\(250\)~bp (multi-round,
+\(R^2=1/2\) to \(1\))---far above the real loss. Secondary markets underpay
+relative to that one-time real loss only once \(\sigma_x\) collapses below
+\(\sigma_\theta/(2\phi_q)=1.25\%\) of market value (for either one-round half
+revelation or multi-round full revelation, and \(0.88\%\) for multi-round half
+revelation)---for instance if superintelligence eliminates behavioral mistakes
+and renders institutional hedging flows forecastable
+\citep[cf.][]{AdmatiPfleiderer1991}. Four forces bound that starvation risk:
+(i)~confidential fiduciary liability elicitation can \emph{expand} stochastic
+hedging trades; (ii)~AI reduces primary data-collection costs alongside
+inference costs; (iii)~nonlinear CRRA aggregation keeps prices partially
+revealing and private information valuable even at \(\sigma_x=0\)
+\citep{Breugem2026}; and (iv)~issuers, operating firms, governments, and
+control investors fund primary verification outside secondary trading
+(\Cref{sec:private}).
+\end{remark}
+
 \subsection{The identification wall: what data can reveal}\label{sec:id_summary}
 
 Pulling together Sections~\ref{sec:pricing}--\ref{sec:reflexivity},

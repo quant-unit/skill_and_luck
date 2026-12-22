@@ -880,3 +880,62 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
      (400k-draw MC and best-response verified; at $\eta=1.5$ monoculture, $N=2\to 100$ lifts $\Pi_{\rm MM}$
      $0.399 \to 0.623$, limit $0.632$, capping $R^2$ at $52.8\%$, limit $53.3\%$).
   5. *Active-tilt covariance (`eq:w_phi`, Chen-Sialm-Xu):* verified $(w_{\rm AI}-m)^\top\Sigma(w_H-m) = -\bar\tau^2\phi(1-\phi)\dual{e_{\rm SI}-e_H}^2 < 0$.
+
+## 33. Diversity welfare fix, noisy-REE price learning, and funding cap (2026-12-22)
+
+- **Motivation:** Three targeted upgrades to the monograph: (1) fix the social-welfare objective and
+  exclusive-pooler price impact in `prop:diversity`; (2) clarify price learning in `thm:clearing`
+  (`rem:price_learning`) and solve the exact CARA-Gaussian noisy REE counterpart of `prop:phase`(iii);
+  and (3) derive the model-free one-round and multi-round caps on trading profits available to fund
+  costly evidence (`rem:funding_cap` in `sec:kyle`, bridged to `sec:private` and Open Problem 3).
+- **Repeat:** `python3 code/superintelligence/check_upgrades.py` (output
+  `data/superintelligence/results/upgrades.txt`) and `python3 code/superintelligence/check_monograph.py`
+  (updated `check_model_diversity()`). NumPy only.
+- **Verified results:**
+  1. *Model diversity (`prop:diversity`, `sec4_portfolio.tex`):* Under universal pooling ($F=0$),
+     every client's portfolio $w_i$ is invariant to $K$, so $\E[\bar U]$ is invariant to $K$
+     (verified 200k MC in 3-asset heterogeneous markets) while $\E[L]=\tfrac{\bar\tau}{2}(c_\Sigma+\psi_\Sigma/K)$
+     is a private oracle benchmark rather than a social portfolio loss. Maximizing true social
+     welfare $\E[\bar U]-\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]-K c_M$ gives
+     $K^{\rm soc}=\max\{1,\sqrt{\alpha_{\rm real}\psi_\Sigma/(2 c_M)}\}$ (dropping $\bar\tau$),
+     so non-rival licensing under-provides when $\alpha_{\rm real}>\bar\tau$ and over-provides when
+     $\alpha_{\rm real}<\bar\tau$ (at $\alpha_{\rm real}=0$, $K^{\rm soc}=1<K^{\rm lic}=5$, wasting
+     $2.00$ bp/yr while charging up to $9.03$ bp/yr for zero gain in $\E[\bar U]$). An exclusive
+     pooler with risk-tolerance share $\omega_i=s_i\tau_i/\bar\tau$ internalizes clearing price
+     impact, giving $K^{\rm priv}(s_i)=\max\{1,\sqrt{s_i\tau_i(1-\omega_i^2)\psi_\Sigma/(2 c_M)}\}$
+     (verified by 200k MC). Baseline ($\rho_c=0.50, \alpha_{\rm real}=1.5, c_M=0.5$ bp):
+     $K^{\rm priv}(10\%)=1.49$ (int 2), $K^{\rm lic}=4.75$ (int 5), $K^{\rm soc}=8.23$ (int 8);
+     under-provision cost $1.04$ bp/yr; shared-core real cost $\alpha_{\rm real}c_\Sigma/2=33.85$ bp/yr
+     ($88.9\%$ of remaining consensus error at $K^{\rm soc}=8$); sensitivity $K^{\rm soc}=9$ ($\rho_c=0.35$)
+     and $5$ ($\rho_c=0.80$).
+  2. *Noisy-REE price learning (`rem:price_learning`, `sec:phase`, `app:ree_proof`):* Exact linear CARA-Gaussian noisy
+     REE with shared AI signal ($\sigma_{\rm AI}^2$) vs independent legacy signals ($\sigma_H^2>\sigma_{\rm AI}^2$),
+     $\nu=\sigma_{\rm AI}^2/\sigma_H^2$, $\xi=(\gamma^2\sigma_H^2\sigma_x^2)^{-1}$ (300k MC check of fixed
+     point and 50,000-economy sweep): under pure-signal full REE (both read prices), full adoption
+     occurs iff $\xi\le 1-\nu$ with $V_P(1)/V_P(0)=\nu(\xi+\nu)\le \nu<1$, and otherwise halts at the unique
+     interior $\phi_{\rm eq}$ solving $\nu=(1-\phi^2\xi)/[1+\phi(1-\phi)\xi]^2$ with exact identity
+     $V_P(\phi_{\rm eq})/V_P(0)=1-\phi_{\rm eq}^2\xi<1$ (max error $<10^{-15}$). Conversely, when AI
+     reads prices but legacy does not (or bundled hedge tailoring/fees tip adoption to $\phi=1$),
+     $V_P(1)>V_P(0)$ iff $\xi>(1-\nu^2)/\nu$ ($\gamma^2\sigma_x^2(\sigma_H^4-\sigma_{\rm AI}^4)<\sigma_{\rm AI}^2$):
+     at $\sigma_H^2=0.09, \sigma_{\rm AI}^2=0.01, \gamma=2$ (normalized payoff units), threshold $\sigma_x<0.5590$ (at $\sigma_x=0.20$,
+     full REE stops at $\phi_{\rm eq}=0.028$ cutting price-signal noise $5.6\%$, while tipped $\phi=1$ inflates
+     price-signal noise $7.73\times$). Full proof placed in `app_proofs.tex` (`app:ree_proof`).
+  3. *Model-free funding cap (`rem:funding_cap` in `sec:kyle`, `sec:private`, `app:coll_funding`):* 1-round Bessel bound
+     $|\Pi_{\rm inf}|\le \sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}\le \tfrac{1}{2}\sigma_x\sigma_\theta$
+     verified across 20,000 non-Gaussian nonlinear markets (attained identically in $N$-trader perfect-signal
+     Kyle); CARA-Gaussian REE spending bound $\tfrac{1}{2}\sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}\le\tfrac{1}{4}\sigma_x\sigma_\theta$
+     verified across 50,000 economies (Grossman-Stiglitz and Verrecchia); multi-round Cauchy-Schwarz
+     bound $|\Pi_{\rm total}|\le \sigma_x\sigma_\theta\sqrt{R_K^2}\le \sigma_x\sigma_\theta$ verified
+     against discrete $K$-period Kyle ($K=1\dots 1000$, converging to $R^2=1$ and $\Pi=\sigma_x\sigma_\theta$,
+     Back 1992). Unit- and $R^2$-consistent comparison with `prop:q_dwl` ($\Pi_0=25, \phi_q=10, q=1$, permanent
+     $e=1$ pp $\implies \sigma_\theta=25\%$): at $\sigma_x=10\%$, cap is $125$ bp (1-round, $R^2=0.5$) and
+     $176.8$--$250$ bp (multi-round, $R^2=0.5$ to $1.0$) vs $15.6$ bp ($R^2=0.5$) to $31.25$ bp ($R^2=1.0$)
+     linearized DWL avoided; matched-$R^2$ underpayment requires $\sigma_x<1.25\%$ (1-round at $R^2=0.5$ or
+     multi-round at $R^2=1.0$) or $<0.88\%$ (multi-round at $R^2=0.5$). Full proofs placed in `app_collusion.tex`
+     (`app:coll_funding`). New citations verified from PDFs/databases: `Verrecchia1982`,
+     `AdmatiPfleiderer1991`, `Back1992`, `Breugem2026`.
+- **Correction caught in editorial review (2026-12-22):** the initial `check_upgrades.py` compared the
+  full-revelation ($R^2=1$) multi-round cap ($\sigma_x\sigma_\theta$) against half-revealed ($R^2=0.5$)
+  DWL ($15.6$ bp) to get $0.625\%$; fixed to match $R^2$ consistently on both sides ($1.25\%$ at
+  $R^2=1$, $0.88\%$ at $R^2=0.5$). Also centered $\tilde P = P - \E[\theta]$ in the Bessel proof and
+  dropped the implicit $\E[c]=0$ assumption in `prop:diversity`'s proof.

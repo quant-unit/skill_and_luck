@@ -74,11 +74,11 @@ Prop 4.6 Model diversity (rho=0.50, sd_c=sd_u=0.791 pp, psi_Sigma=0.004514, c_Si
          K= 2: pooling gain (tau=0.5)= 5.64 bp/yr, consensus MSE reduction= 25.0%.
          K= 5: pooling gain (tau=0.5)= 9.03 bp/yr, consensus MSE reduction= 40.0%.
          K=10: pooling gain (tau=0.5)=10.16 bp/yr, consensus MSE reduction= 45.0%.
-         At c_M=0.5 bp/yr, alpha_real=1.5: K_single=1, K_priv(s=10%)=1.50 (int 2), K_lic=4.75 (int 5), K_soc=9.50 (int 10).
-         Under-provision cost K_lic=5 vs K_soc=10: 2.01 bp/yr; common-core cost (tau+alpha)c_Sigma/2 = 45.14 bp/yr; core share of consensus error at K_soc = 90.9%.
-         Sensitivity rho=0.35: K=10 consensus MSE reduction=58.5%, K_soc=10.83 (int 11).
-         Sensitivity rho=0.80: K=10 consensus MSE reduction=18.0%, K_soc=6.01 (int 6).
-         At c_M=1.0 bp/yr, alpha_real=1.5: K_lic=3.36, K_soc=6.72.
+         At c_M=0.5 bp/yr, alpha_real=1.5: K_single=1, K_priv(s=10%)=1.49 (int 2), K_lic=4.75 (int 5), K_soc=8.23 (int 8).
+         Under-provision cost K_lic=5 vs K_soc=8: 1.04 bp/yr; common-core real cost alpha_real*c_Sigma/2 = 33.85 bp/yr; core share of consensus error at K_soc = 88.9%.
+         Sensitivity rho=0.35: K=10 consensus MSE reduction=58.5%, K_soc=9.38 (int 9).
+         Sensitivity rho=0.80: K=10 consensus MSE reduction=18.0%, K_soc=5.20 (int 5).
+         At c_M=1.0 bp/yr, alpha_real=1.5: K_lic=3.36, K_soc=5.82.
 Thm 5.4  Closed-loop risk model (sig_0=15.00%, tau=0.5, rho=0.96, rho_v=0.85, lam=0.08, D_v=5.2174, theta_1=0.8348):
          At fixed (v_0,0): phi_fold=0.9276; at phi=1.0: eps_fold=-31.83% (-2.12 sigma), u_fold=-59.90%.
          lower phi=0.4000: vol*= 15.1214%, m_c=-0.000125670, min_gp=0.838846, skew=-0.2637, ex_kurt=+0.1262.

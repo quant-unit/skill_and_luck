@@ -1,7 +1,8 @@
 % ==============================================================================
-% APPENDIX D: TACIT COLLUSION AND MARKET-MAKER MARKUPS IN KYLE--MONOCULTURE
+% APPENDIX D: TACIT COLLUSION, MARKET-MAKER MARKUPS, AND THE FUNDING CAP
 % ==============================================================================
-\section{Tacit Collusion and Market-Maker Markups in Kyle--Monoculture}\label{app:collusion}
+\needspace{6\baselineskip}
+\section{Tacit Collusion, Markups, and the Funding Cap}\label{app:collusion}
 \renewcommand{\theequation}{D.\arabic{equation}}
 \def\theHequation{D.\arabic{equation}}
 \setcounter{equation}{0}
@@ -11,15 +12,18 @@
 
 \Cref{prop:kyle_mono} solves the static Nash equilibrium among \(N\) informed
 managers sharing a common error \(\sigma_c^2\) against a competitive market
-maker. This appendix develops three extensions cited in \Cref{sec:kyle}:
+maker. This appendix develops four extensions cited in \Cref{sec:kyle}:
 (i)~the static cartel and one-shot deviation benchmark;
 % Replication: check_kyle_collusion.py, kyle_collusion.txt
 (ii)~the infinitely repeated game under \citet{GreenPorter1984} noisy public
 monitoring;
 % Replication: check_kyle_greenporter.py, kyle_greenporter.txt
-and (iii)~a reduced-form non-competitive market-maker markup motivated by
-\citet{ColliardFoucaultLovo2026}.
+(iii)~a reduced-form non-competitive market-maker markup motivated by
+\citet{ColliardFoucaultLovo2026};
 % Replication: check_new_extensions.py, new_extensions.txt
+and (iv)~proofs of the model-free secondary-market funding caps of
+\Cref{rem:funding_cap}.
+% Replication: check_upgrades.py, upgrades.txt
 
 \subsection{Static cartel benchmark and perfect-monitoring tension}\label{app:coll_static}
 
@@ -324,3 +328,100 @@ price impact near \(0.636\) (limit \(0.632\)) and capping \(R^2\) at \(52.8\%\)
 (limit \(53.3\%\), versus \(80.0\%\) competitively). Increasing informed
 competition \(N\) therefore transfers rents from informed traders to a
 non-competitive market maker rather than to noise traders.
+
+\subsection{Proofs of the secondary-market funding cap}\label{app:coll_funding}
+
+This subsection proves \eqref{eq:funding_cap}--\eqref{eq:funding_cap_dyn} and
+the CARA--Gaussian REE spending cap in \Cref{rem:funding_cap}.
+% Replication: check_upgrades.py (upgrades.txt)
+
+\begin{proof}[Proof of the single-round, CARA--REE, and multi-round caps]
+\emph{Step~1: Single-round Bessel bound \eqref{eq:funding_cap}.}
+Normalize \(\E[\theta]=0\) without loss of generality (otherwise replace \(P\)
+by \(\tilde P=P-\E[\theta]\), since \(\E[\tilde x]=0\) leaves
+\(\E[P\tilde x]=\E[\tilde P\tilde x]\)). Market clearing gives
+\(q_{\rm inf}+x+q_{\rm MM}=0\), where \(P=\E[\theta\mid\calF_{\rm pub}]\),
+\(q_{\rm MM}\) is \(\calF_{\rm pub}\)-measurable,
+\(\calF_0\subseteq\calF_{\rm pub}\), and \(\tilde x=x-\E[x\mid\calF_0]\) is
+uncorrelated with \(\theta\). Iterated expectations yield
+\(\E[(\theta-P)q_{\rm MM}]=0\) and \(\E[(\theta-P)\E[x\mid\calF_0]]=0\), so
+\[
+  \Pi_{\rm inf}
+  = \E[(\theta-P)q_{\rm inf}]
+  = -\E[(\theta-P)\tilde x]
+  = \E[P\tilde x].
+\]
+Because \(\E[P(\theta-P)]=0\), \(\Var(\theta)=\Var(P)+\Var(\theta-P)\), so
+\(R^2=\Var(\E[\theta\mid\calF_{\rm pub}])/\sigma_\theta^2=\Var(P)/\sigma_\theta^2\in[0,1]\)
+and \(\Var(\theta-P)=\sigma_\theta^2(1-R^2)\). If \(R^2\in\{0,1\}\), then
+\(P=0\) or \(\theta-P=0\) a.s., giving \(\Pi_{\rm inf}=0\). For
+\(R^2\in(0,1)\), the vectors \(e_1=P/(\sigma_\theta\sqrt{R^2})\) and
+\(e_2=(\theta-P)/(\sigma_\theta\sqrt{1-R^2})\) are orthonormal in
+\(L^2(\Plaw)\), with \(\E[\tilde x e_1]=\Pi_{\rm inf}/(\sigma_\theta\sqrt{R^2})\)
+and \(\E[\tilde x e_2]=-\Pi_{\rm inf}/(\sigma_\theta\sqrt{1-R^2})\). Bessel's
+inequality \(\E[\tilde x e_1]^2+\E[\tilde x e_2]^2\le\E[\tilde x^2]=\sigma_x^2\)
+yields
+\[
+  \frac{\Pi_{\rm inf}^2}{\sigma_\theta^2}\!\left(\frac{1}{R^2}+\frac{1}{1-R^2}\right)
+  = \frac{\Pi_{\rm inf}^2}{\sigma_\theta^2 R^2(1-R^2)}
+  \le \sigma_x^2,
+\]
+proving \eqref{eq:funding_cap}. In \Cref{prop:kyle_mono} with perfect signals
+(\(\sigma_c=\sigma_\varepsilon=0\)), \(R^2=N/(N+1)\) and
+\(\Pi_{\rm inf}=\lambda_K\sigma_u^2=\sigma_u\sigma_s\sqrt{N}/(N+1)
+=\sigma_u\sigma_s\sqrt{R^2(1-R^2)}\), attaining equality for every \(N\ge 1\).
+
+\emph{Step~2: CARA--Gaussian REE spending cap.}
+Let mass \(\lambda\) of CARA investors (risk aversion \(\gamma\)) purchase
+signal variance \(\sigma_\varepsilon^2\) against noise supply
+\(x\sim N(0,\sigma_x^2)\), with aggregate signal-demand slope
+\(a=\lambda/(\gamma\sigma_\varepsilon^2)\) and
+\(R^2=1-\Var(\theta\mid P)/\sigma_\theta^2\). Using \(\log(1+y)\le y\),
+aggregate certainty-equivalent willingness to pay satisfies
+\(\lambda v_{\rm info}
+=\tfrac{\lambda}{2\gamma}\log[\Var(\theta\mid P)/\Var(\theta\mid s_i,P)]
+\le\tfrac{\lambda}{2\gamma}[\Var(\theta\mid P)/\Var(\theta\mid s_i,P)-1]\).
+Under independent signals \citep{Verrecchia1982},
+\(\Var(\theta\mid P)^{-1}=\sigma_\theta^{-2}+a^2/\sigma_x^2\) and
+\(\Var(\theta\mid s_i,P)^{-1}=\Var(\theta\mid P)^{-1}+\sigma_\varepsilon^{-2}\),
+giving \(\sqrt{R^2(1-R^2)}=\tfrac{a}{\sigma_x\sigma_\theta}\Var(\theta\mid P)\)
+and \(\lambda v_{\rm info}\le\tfrac{1}{2}a\Var(\theta\mid P)
+=\tfrac{1}{2}\sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}\le\tfrac{1}{4}\sigma_x\sigma_\theta\).
+Under a common signal \citep{GrossmanStiglitz1980},
+\(\Var(\theta\mid P)^{-1}=\sigma_\theta^{-2}+(\sigma_\varepsilon^2+\sigma_x^2/a^2)^{-1}\)
+and \(\Var(\theta\mid s)^{-1}=\sigma_\theta^{-2}+\sigma_\varepsilon^{-2}\),
+yielding \(\sqrt{R^2(1-R^2)}=\Var(\theta\mid P)/(\sigma_\theta\sqrt{\sigma_\varepsilon^2+\sigma_x^2/a^2})\)
+and
+\[
+  \lambda v_{\rm info}
+  \le \frac{1}{2}\sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}\,
+      \frac{\sigma_x/a}{\sqrt{\sigma_\varepsilon^2+\sigma_x^2/a^2}}
+  \le \frac{1}{2}\sigma_x\sigma_\theta\sqrt{R^2(1-R^2)}
+  \le \frac{1}{4}\sigma_x\sigma_\theta.
+\]
+
+\emph{Step~3: Multi-round Cauchy--Schwarz bound \eqref{eq:funding_cap_dyn}.}
+Across \(K\) rounds with semi-strong martingale prices
+\(P_k=\E[\theta\mid\calF_k^{\rm pub}]\) (\(P_0=\E[\theta]\)), clearing
+\(q_{{\rm inf},k}+x_k+q_{{\rm MM},k}=0\), and unpredictable noise increments
+\(\tilde x_k=x_k-\E[x_k\mid\calF_{k-1}^{\rm pub}]\) uncorrelated with
+\((\theta,\calF_{k-1}^{\rm pub})\) totaling
+\(\sum_{k=1}^K\Var(\tilde x_k)=\sigma_x^2\), round-\(k\) profit is
+\(\Pi_k=\E[(\theta-P_k)q_{{\rm inf},k}]=-\E[(\theta-P_k)\tilde x_k]
+=\E[P_k\tilde x_k]=\E[(P_k-P_{k-1})\tilde x_k]\) (since
+\(\E[P_{k-1}\tilde x_k]=0\)). Applying Cauchy--Schwarz within and across rounds,
+and using orthogonality of martingale increments
+\(\sum_{k=1}^K\Var(P_k-P_{k-1})=\Var(P_K)=\sigma_\theta^2 R_K^2\), gives
+\begin{align*}
+  |\Pi_{\rm total}|
+  &\le \sum_{k=1}^K \sqrt{\Var(P_k-P_{k-1})\,\Var(\tilde x_k)} \\
+  &\le \sqrt{\sum_{k=1}^K\Var(P_k-P_{k-1})}\sqrt{\sum_{k=1}^K\Var(\tilde x_k)}
+  = \sigma_x\sigma_\theta\sqrt{R_K^2}
+  \le \sigma_x\sigma_\theta.
+\end{align*}
+In the continuous-time \citet{Kyle1985} benchmark \citep[extended by][]{Back1992}, constant price impact
+\(\lambda=\sigma_\theta/\sigma_x\) yields \(R_T^2=1\) and
+\(\Pi_{\rm total}=\lambda\sigma_x^2=\sigma_x\sigma_\theta\) (approached
+monotonically in discrete \(K\)-period Kyle: \(R_K^2=0.9986\) and
+\(\Pi_{\rm total}/(\sigma_x\sigma_\theta)=0.9959\) at \(K=1{,}000\)).
+\end{proof}

@@ -464,6 +464,21 @@ what happens when prices and \(m(P)\) are endogenous, forecasts are learned
 from finite data, investment opportunities move over time, adoption is partial,
 and the shared model reacts to its own echo.
 
+\begin{remark}[Price learning, heterogeneous priors, and noisy hedging]\label{rem:price_learning}
+\Cref{thm:clearing} takes each manager's forecast \(\mu+e_j\) as given without
+conditioning on prices---exact under heterogeneous priors or model classes
+(agreeing to disagree) and at unanimous monoculture (\(\phi=1\)). Under
+common-prior private signals \citep{GrossmanStiglitz1980}, by contrast, if
+\((r,\Sigma,m,\bar\hh,\bar\tau)\) were all public, a Bayesian price-reader
+(\Cref{def:si_system}) would invert prices for \(\bar f\) and infer rivals'
+aggregate signal exactly; private signal weights and disagreement then survive
+only when unobserved aggregate hedging or liquidity shocks \(\bar h\)---or
+nonlinear non-CARA demand aggregation \citep{Breugem2026}---confound price
+inversion. \Cref{sec:phase} solves that noisy-REE benchmark for monoculture
+adoption, while \Cref{sec:echo,sec:kyle} model dynamic price reading and
+strategic order-flow inference directly.
+\end{remark}
+
 \begin{remark}[Arithmetic surplus versus CRRA funding-ratio utility]\label{rem:crra}
 Writing \(A_t\) for wealth and \(H_t>0\) for a continuous liability process
 with proportional shock \(\ell_i^\top\sigma\,dZ+dN_i\), a fully recognized
@@ -502,36 +517,27 @@ from this baseline---most notably \Cref{fig:foresight}(b), which raises
 \(\bar\tau\) to \(0.75\) to match a \(3.00\%\) equity premium at \(\Pi=25\) and
 \(r=2\%\)---we flag the shift explicitly.
 
-\begin{remark}[Conditional versus endogenous-weight equilibrium]\label{rem:endo}
-\Cref{thm:clearing} clears the local excess drift \(\mu\) taking
-capitalization weights \(m\) as given. Whenever prices \(P_k\) adjust to
-beliefs or hedging shifts at fixed share counts \(S_k\), the vector
-\(m=m(P)\) moves as well, turning \eqref{eq:clearing} into a fixed-point
-equation for \((P,m)\). \Cref{sec:endo_gordon,sec:ai_transition} solve that
-fixed point explicitly. Likewise, quadratic trading costs and impact
-\citep{GarleanuPedersen2013,JensenKellyMalamudPedersen2026} slow managers'
-adjustment toward \eqref{eq:choice} even when forecasts coincide, affecting
-implementation speed and net implementable frontiers while leaving the static
-clearing benchmark \eqref{eq:clearing} intact.
+\begin{remark}[Endogenous weights and trading costs]\label{rem:endo}
+\Cref{thm:clearing} holds capitalization weights \(m\) fixed; when prices
+\(P_k\) adjust at fixed share counts \(S_k\), \(m=m(P)\) turns
+\eqref{eq:clearing} into a fixed point solved in
+\Cref{sec:endo_gordon,sec:ai_transition}. Quadratic trading costs
+\citep{GarleanuPedersen2013,JensenKellyMalamudPedersen2026} slow adjustment
+toward \eqref{eq:choice} while leaving static clearing \eqref{eq:clearing}
+intact.
 \end{remark}
 
-\begin{remark}[Diffusive benchmark, market completeness, and jump risk]\label{rem:jumps}
-The economy here is not globally complete: client liabilities already carry the
-unspanned shock \(dN_i\) (addressed in \Cref{sec:completion}), and later
-modules introduce state variables that need not be spanned by traded assets.
-What \eqref{eq:returns} keeps locally complete (when the Brownian dimension
-equals \(n\) and \(\Sigma\succ 0\)) is the \emph{traded-return subspace}:
-continuous paths exclude overnight or weekend gaps, making options dynamically
-redundant. Under the quadratic objective \eqref{eq:client}, adding
-finite-variance compensated jumps with arrival rate \(\lambda_J\) and size
-\(J\) merely folds \(\lambda_J\E[JJ^\top]\) into \(\Sigma\), leaving
-\Cref{thm:clearing} unchanged. Under CRRA or logarithmic utility
-(\Cref{rem:crra}), however, random-sized jumps make the traded market
-incomplete as well: for \(h_i=0\), first-order conditions acquire a nonlinear
-term \(\lambda_J\E[J(1-(1+w^\top J)^{-\gamma_i})]\) that breaks linear
-aggregation into \(\bar\tau\), renders options non-redundant, and enforces a
-gap-solvency cap \(1+w^\top J>0\) almost surely. We retain the diffusive
-benchmark both for closed-form clearing and so that the negative skewness and
-excess kurtosis in \Cref{thm:risk_loop} arise \emph{strictly endogenously} from
-Gaussian news; see Open Problem~\ref{op:jumps} in \Cref{sec:conclusion}.
+\begin{remark}[Diffusive benchmark and jump risk]\label{rem:jumps}
+While client liabilities carry unspanned shocks \(dN_i\) (\Cref{sec:completion}),
+continuous Brownian returns \eqref{eq:returns} keep the \emph{traded-return
+subspace} locally complete (making options redundant). Under quadratic surplus
+\eqref{eq:client}, finite-variance compensated jumps (rate \(\lambda_J\), size
+\(J\)) merely fold \(\lambda_J\E[JJ^\top]\) into \(\Sigma\). Under CRRA or
+logarithmic utility (\Cref{rem:crra}), however, random jumps add a nonlinear
+first-order term \(\lambda_J\E[J(1-(1+w^\top J)^{-\gamma_i})]\) (at \(h_i=0\)),
+breaking linear \(\bar\tau\)-aggregation, making options non-redundant, and
+imposing a gap-solvency cap \(1+w^\top J>0\) a.s. We retain the diffusive
+benchmark so that negative skewness and excess kurtosis in \Cref{thm:risk_loop}
+arise \emph{strictly endogenously} from Gaussian news; see Open
+Problem~\ref{op:jumps}.
 \end{remark}

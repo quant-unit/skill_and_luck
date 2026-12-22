@@ -1,0 +1,43 @@
+1. Model diversity: aggregate welfare invariance, GE exclusive pooler, and K_soc
+----------------------------------------------------------------------------------------
+  Universal pooling (200k MC, 3 assets): E[U_bar](K=1)=0.077133, E[U_bar](K=10)=0.077128 (invariant!); E[L](K=1)=22.32 bp, E[L](K=10)=12.27 bp.
+  Exclusive pooler GE gain (s_0=0.15, tau_0=0.8, omega_0=0.2697, K=1->10): MC=2.505 bp, exact=2.505 bp (1-omega^2=0.9273).
+  Baseline monograph calibration (rho=0.50, psi_Sigma=c_Sigma=0.004514, tau_bar=0.5, alpha_real=1.5, c_M=0.5 bp):
+    K_single = 1
+    K_priv(s=10%) = 1.49 (int 2; price-taking approx 1.50)
+    K_lic         = 4.75 (int 5)
+    K_soc (true)  = 8.23 (int 8)
+    Under-provision cost (K_lic=5 vs K_soc=8): 1.04 bp/yr (cont 1.27 bp/yr)
+    Shared-core real cost alpha_real*c_Sigma/2 = 33.85 bp/yr; core share at K_soc=8: 88.9%.
+    Sensitivity rho=0.35: K=10 MSE cut=58.5%, K_lic=5, K_soc=9.38 (int 9).
+    Sensitivity rho=0.80: K=10 MSE cut=18.0%, K_lic=3, K_soc=5.20 (int 5).
+    Pure exchange (alpha_real=0): K_soc=1 < K_lic=5; licensing wastes 2.00 bp/yr in model-building cost while extracting up to 9.03 bp/yr for zero gain in E[U_bar].
+
+2. Price learning and the monoculture paradox in CARA-Gaussian noisy REE
+----------------------------------------------------------------------------------------
+  Linear REE fixed point verified by 300k MC (phi=0.4): prec_AI=145.42 (th 145.44), prec_H=153.34 (th 153.16), w_AIs=27.07 (th 27.27).
+  Full-REE pure-signal choice (50,000 random (nu, xi)): max V_P(phi_eq)/V_P(0) = 0.999999999635 < 1, identity error |V_P/V_P0 - (1 - phi^2 xi)| <= 8.88e-16.
+  Baseline calibration (sig_h^2=0.09, sig_ai^2=0.01, nu=1/9, gamma=2): V_P(1) > V_P(0) iff sigma_x < 0.5590.
+    sigma_x=0.10 (xi=277.78): full-REE phi_eq=0.007 (V_P/V_P0=0.986); tipped phi=1 gives V_P(1)/V_P(0)=30.88x.
+    sigma_x=0.20 (xi= 69.44): full-REE phi_eq=0.028 (V_P/V_P0=0.944); tipped phi=1 gives V_P(1)/V_P(0)=7.73x.
+    sigma_x=0.50 (xi= 11.11): full-REE phi_eq=0.163 (V_P/V_P0=0.704); tipped phi=1 gives V_P(1)/V_P(0)=1.25x.
+    sigma_x=0.80 (xi=  4.34): full-REE phi_eq=0.358 (V_P/V_P0=0.443); tipped phi=1 gives V_P(1)/V_P(0)=0.49x.
+
+3. Model-free funding cap for costly evidence (1-round, CARA-REE, multi-round)
+----------------------------------------------------------------------------------------
+  20,000 random non-Gaussian nonlinear 1-round markets: max |Pi_inf| / bound = 0.72819612 <= 1.
+  Symmetric N-trader Kyle (perfect signals, N=1,2,10,100): attains bound with equality (<1e-15).
+  CARA-Gaussian REE (50,000 random economies): max spend / [(1/2)sig_x*sig_t*sqrt(R^2(1-R^2))] = 0.999999 (Verrecchia), 0.999759 (Grossman-Stiglitz).
+  Multi-round discrete Kyle (Sigma_0=1, total noise var=1):
+    K=   1: R^2=0.500000, Profit/(sig_x*sig_t)=0.500000 <= sqrt(R^2)=0.707107
+    K=   2: R^2=0.653989, Profit/(sig_x*sig_t)=0.620555 <= sqrt(R^2)=0.808696
+    K=   5: R^2=0.812022, Profit/(sig_x*sig_t)=0.762081 <= sqrt(R^2)=0.901123
+    K=  10: R^2=0.890051, Profit/(sig_x*sig_t)=0.843888 <= sqrt(R^2)=0.943425
+    K=  50: R^2=0.973314, Profit/(sig_x*sig_t)=0.950586 <= sqrt(R^2)=0.986567
+    K= 200: R^2=0.992919, Profit/(sig_x*sig_t)=0.983842 <= sqrt(R^2)=0.996453
+    K=1000: R^2=0.998553, Profit/(sig_x*sig_t)=0.995926 <= sqrt(R^2)=0.999276
+  Unit- and R^2-consistent q-theory comparison (Pi_0=25, phi_q=10, q=1, permanent e=1 pp => sig_theta=25%):
+    Linearized DWL avoided (one-time per unit capital): 15.62 bp (R^2=0.5), 31.25 bp (R^2=1.0).
+    At sigma_x=10%: 1-round (R^2=0.5) cap = 125.0 bp; multi-round cap = 176.8 bp (R^2=0.5) to 250.0 bp (R^2=1.0).
+    Matched-R^2 underpayment thresholds: sigma_x < 1.25% (1-round at R^2=0.5 or multi-round at R^2=1.0), < 0.88% (multi-round at R^2=0.5).
+

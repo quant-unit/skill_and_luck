@@ -280,9 +280,54 @@ system's own error is independent of the bias and smaller than it. Finally,
 \Cref{prop:phase} holds legacy beliefs \((e_H,V_H)\) fixed; when AI instead
 \emph{assists} legacy managers selectively \citep{HuangEtAl2026}, it lowers
 \(\dual{e_H}^2\) and can raise dispersion \(V_H\), yet because their sum
-\(V_H+\dual{e_H}^2\) is the legacy mean squared error (which falls), assistance
-shrinks the private switching gain \eqref{eq:switch_gain} and competes with
-full delegation.
+\(V_H+\dual{e_H}^2\) is the legacy mean squared error (which falls), assistance shrinks the private switching gain \eqref{eq:switch_gain} and
+competes with full delegation.
+
+\paragraph{Price learning and the monoculture paradox.}
+Because \Cref{thm:clearing} does not condition forecasts on clearing prices
+(\Cref{rem:price_learning}), \Cref{prop:phase}(iii) faces a sharp
+rational-expectations test: if legacy errors cancel (\(e_H=0\)) and aggregate
+hedging \(\bar h\) is publicly known, prices already reveal the true drift, so
+a common-prior Bayesian price-reader (\Cref{def:si_system}) would read the
+price and ignore the noisier shared model. Embedding adoption \(\phi\in[0,1]\)
+in a single-asset CARA--Gaussian noisy REE (risk aversion \(\gamma\),
+unobserved hedging/supply noise \(x\sim N(0,\sigma_x^2)\), shared AI signal
+\(s_{\rm AI}=\theta+c\) with variance \(\sigma_{\rm AI}^2\), independent legacy
+signals \(s_i=\theta+\varepsilon_i\) with variance
+\(\sigma_H^2>\sigma_{\rm AI}^2\), variance ratio
+\(\nu=\sigma_{\rm AI}^2/\sigma_H^2\in(0,1)\), and noise-precision index
+\(\xi=(\gamma^2\sigma_H^2\sigma_x^2)^{-1}>0\); derived in \Cref{app:ree_proof})
+separates two regimes, measured by the price-signal noise variance
+\(V_P(\phi)=a^2\sigma_{\rm AI}^2+b^2\sigma_x^2\) of the unbiased linear price
+statistic \(z=\theta+a c-b x\) (which determines
+\(\Var(\theta\mid P)^{-1}=\sigma_\theta^{-2}+V_P(\phi)^{-1}\)):
+% Replication: check_upgrades.py (upgrades.txt)
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Self-correcting full REE.} When both AI and legacy managers
+    invert \(P\) rationally and clients adopt purely for forecast precision,
+    the pricing paradox vanishes: adoption either reaches \(\phi=1\) with
+    strictly lower price noise (\(\xi\le 1-\nu\)) or halts at a unique
+    interior equilibrium \(\phi_{\rm eq}\in(0,1)\) satisfying
+    \(V_P(\phi_{\rm eq})/V_P(0)=1-\phi_{\rm eq}^2\xi<1\), because
+    price-reading legacy managers remain active to combine the price-extracted
+    AI signal with their independent signals.
+  \item \emph{When the paradox survives.} Under heterogeneous priors,
+    \Cref{prop:phase}(iii) applies directly. Even under a common prior with
+    rational AI price-reading, if legacy managers do \emph{not} invert prices
+    (asymmetric sophistication) or AI's bundled liability-tailoring gain
+    \(\tfrac{1}{2\tau_i}\norm{h_i-\hh_i^H}^2\) (or lower fee) tips adoption
+    past \(\phi_{\rm eq}\) to \(\phi=1\), price noise rises strictly above the
+    legacy baseline (\(V_P(1)>V_P(0)\)) whenever \(\xi>(1-\nu^2)/\nu\), i.e.,
+    \(\gamma^2\sigma_x^2(\sigma_H^4-\sigma_{\rm AI}^4)<\sigma_{\rm AI}^2\).
+    Matching the \(\nu=1/9\) variance ratio of \Cref{fig:phase_transition}(b)
+    in normalized payoff units (\(\sigma_H^2=0.09\), \(\sigma_{\rm AI}^2=0.01\),
+    \(\gamma=2\)), this holds for all \(\sigma_x<0.559\): at \(\sigma_x=0.20\),
+    pure-signal full REE stops at \(\phi_{\rm eq}=0.028\) (cutting \(V_P\) by
+    \(5.6\%\)), whereas tipping to \(\phi=1\) inflates \(V_P\) by
+    \(7.73\times\) (cf.\ \citealp[Lemma~2]{Park2026}, where higher common-error
+    share at fixed individual accuracy degrades noisy-REE informativeness
+    directly).
+\end{itemize}
 
 \subsection{The four-regime identification wall and welfare decomposition}\label{sec:idwall}
 
@@ -579,42 +624,61 @@ maintaining each independent model carries a fixed annual flow cost \(c_M>0\)
 (normalized as a share of aggregate wealth), while querying an existing model
 is non-rival at zero marginal cost.
 
-\begin{proposition}[Model pooling and the under-provision of diversity]\label{prop:diversity}
+\begin{proposition}[Model pooling and the misprovision of diversity]\label{prop:diversity}
 Hold \(\Shat=\Sigma\) and \(\bar\eta=0\) in \Cref{thm:clearing}.
 \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
-  \item \emph{Single-model assignment versus pooling.} Aggregate decision loss
-    in \eqref{eq:loss} rewrites as
+  \item \emph{Single-model assignment, pooling, and aggregate welfare invariance.}
+    Aggregate decision loss in \eqref{eq:loss} rewrites as
     \(L=\tfrac{1}{2}\sum_i(s_i/\tau_i)\norm{h_i-\hh_i}^2+\tfrac{1}{2}\bar\tau\sum_{k=1}^K p_k\dual{e_k}^2\).
     With \(K\) equally weighted models, \(\E[\dual{e_k}^2]=c_\Sigma+\psi_\Sigma\)
     is independent of \(K\), while the consensus error falls as
     \(\E[\dual{\bar e}^2]=c_\Sigma+\psi_\Sigma/K\). If every adviser instead
     pools all \(K\) forecasts into \(\bar e\), clearing returns are unchanged
-    and client \(i\) gains
+    and client \(i\) gains expected utility
     \begin{equation}\label{eq:pool_gain}
-      \Delta U_i^{\rm pool}(K) = \frac{\tau_i}{2}\left(1-\frac{1}{K}\right)\psi_\Sigma
+      \E[\Delta U_i^{\rm pool}(K)] = \frac{\tau_i}{2}\left(1-\frac{1}{K}\right)\psi_\Sigma
     \end{equation}
-    relative to random assignment to one model.
-  \item \emph{Three-tier diversity failure.} Suppose equilibrium consensus
-    error also imposes a market-wide real-allocation penalty
+    relative to random assignment to one of the \(K\) models. Comparing universal
+    pooling of \(K\) models against a single common model (\(K=1\)), however,
+    both equilibria have \(F=0\) and identical holdings
+    \(w_i=\hh_i+(\tau_i/\bar\tau)(m-\bar\hh)\); hence expected aggregate client
+    utility \(\E[\bar U]\) is invariant to \(K\) (by \eqref{eq:UL_chg} with
+    \(J=0\) and \(\E[\Delta z]=0\)), even though an atomistic client taking
+    clearing prices \(\mu\) as given still gains \eqref{eq:pool_gain} privately
+    by switching from one model to the \(K\)-model pool.
+  \item \emph{Three-tier diversity misprovision.} Suppose equilibrium consensus
+    error imposes a market-wide real-allocation penalty
     \(\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]\) with
-    \(\alpha_{\rm real}>0\) (\Cref{sec:incidence}). Treating \(K\ge 1\) as
-    continuous, the optimal numbers of independent models satisfy
+    \(\alpha_{\rm real}\ge 0\) (\Cref{sec:incidence}). Let
+    \(\omega_i=s_i\tau_i/\bar\tau\in(0,1]\) denote client \(i\)'s risk-tolerance
+    share in clearing. Treating \(K\ge 1\) as continuous, the optimal numbers of
+    independent models satisfy
     \begin{equation}\label{eq:K_hierarchy}
     \begin{gathered}
       K^{\rm single} = 1, \qquad
-      K^{\rm priv}(s_i) = \max\!\left\{1,\;\sqrt{\frac{s_i\tau_i\psi_\Sigma}{2 c_M}}\right\},\\[4pt]
+      K^{\rm priv}(s_i) = \max\!\left\{1,\;\sqrt{\frac{s_i\tau_i(1-\omega_i^2)\psi_\Sigma}{2 c_M}}\right\},\\[4pt]
       K^{\rm lic} = \max\!\left\{1,\;\sqrt{\frac{\bar\tau\psi_\Sigma}{2 c_M}}\right\}, \qquad
-      K^{\rm soc} = \max\!\left\{1,\;\sqrt{\frac{(\bar\tau+\alpha_{\rm real})\psi_\Sigma}{2 c_M}}\right\},
+      K^{\rm soc} = \max\!\left\{1,\;\sqrt{\frac{\alpha_{\rm real}\psi_\Sigma}{2 c_M}}\right\},
     \end{gathered}
     \end{equation}
     where \(K^{\rm single}\) holds when clients cannot pool across models,
-    \(K^{\rm priv}(s_i)\) is built by an exclusive pooler of share \(s_i\),
-    \(K^{\rm lic}\) is built by vendors extracting \(100\%\) of clients'
-    pooling surplus via non-rival licensing, and \(K^{\rm soc}\) minimizes
-    \(\E[L]+\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]+K c_M\) over
-    \(K\ge 1\). Hence \(K^{\rm priv}(s_i)\le K^{\rm lic}\le K^{\rm soc}\) (with
-    strict inequalities whenever the larger optimum lies strictly above the
-    \(K=1\) corner), while \emph{none} removes the shared core error \(c_\Sigma\).
+    \(K^{\rm priv}(s_i)\) is built by an exclusive pooler of share \(s_i\)
+    internalizing its own clearing price impact (reducing to
+    \(\sqrt{s_i\tau_i(1-s_i^2)\psi_\Sigma/(2 c_M)}\) under equal risk tolerances
+    \(\tau_i=\bar\tau\), to \(\sqrt{s_i\tau_i\psi_\Sigma/(2 c_M)}\) as
+    \(\omega_i\to 0\), and collapsing to \(1\) at \(\omega_i=1\)), \(K^{\rm lic}\) is built by vendors extracting
+    \(100\%\) of atomistic clients' private willingness to pay \eqref{eq:pool_gain}
+    via non-rival licensing, and \(K^{\rm soc}\) maximizes aggregate social
+    welfare \(\E[\bar U]-\tfrac{1}{2}\alpha_{\rm real}\E[\dual{\bar e}^2]-K c_M\)
+    under universal pooling. Always \(K^{\rm single}\le K^{\rm priv}(s_i)\le K^{\rm lic}\)
+    (since \(\omega_i(1-\omega_i^2)\le \tfrac{2}{3\sqrt{3}}<1\)). By contrast,
+    non-rival licensing \emph{under-provides} diversity
+    (\(K^{\rm lic}\le K^{\rm soc}\)) when real-allocation externalities exceed
+    private trading rents (\(\alpha_{\rm real}>\bar\tau\)), and
+    \emph{over-provides} diversity (\(K^{\rm lic}>K^{\rm soc}\), with
+    \(K^{\rm soc}=1\) in pure exchange \(\alpha_{\rm real}=0\)) when
+    \(\alpha_{\rm real}<\bar\tau\). In every regime, \emph{none} removes the
+    shared core error \(c_\Sigma\).
 \end{enumerate}
 \end{proposition}
 
@@ -624,12 +688,38 @@ collapses the first and third terms of \eqref{eq:loss}. Pooling averages the
 portfolios \(w_{ik}\) to \(\bar w_i\); the linear return is unchanged, and the
 quadratic variance reduction is
 \((2\tau_i K)^{-1}\sum_k\norm{w_{ik}-\bar w_i}^2=\tau_i(2K)^{-1}\sum_k\dual{e_k-\bar e}^2\),
-whose expectation is \eqref{eq:pool_gain}. In (ii), minimizing
-\(\tfrac{1}{2}A\psi_\Sigma/K + K c_M\) over \(K\ge 1\) gives
-\(K^*=\max\{1,\sqrt{A\psi_\Sigma/(2 c_M)}\}\)
-for \(A=s_i\tau_i\), \(\bar\tau\), and \(\bar\tau+\alpha_{\rm real}\),
-respectively; without pooling, \(\E[\dual{e_k}^2]\) is independent of \(K\), so
-the marginal private benefit of a second equally accurate model is zero.
+whose expectation is \eqref{eq:pool_gain}. Under universal pooling (\(F=0\)),
+\(w_i\) does not depend on \(\bar e\) and
+\(\E[\mu]=\Sigma(m-\bar\hh)/\bar\tau-\E[c]\) is independent of \(K\),
+so \(\E[\bar U]\) is independent of \(K\), while at fixed \(\mu\) switching from
+one model to the \(K\)-model pool reduces client \(i\)'s decision loss by
+\(\tfrac{\tau_i}{2}\E[\dual{u_1}^2-\dual{\bar u}^2]=\tfrac{\tau_i}{2}(1-1/K)\psi_\Sigma\).
+
+In (ii), minimizing \(\tfrac{1}{2}A\psi_\Sigma/K + K c_M\) over \(K\ge 1\) gives
+\(K^*=\max\{1,\sqrt{A\psi_\Sigma/(2 c_M)}\}\). Without pooling,
+\(\E[\dual{e_k}^2]\) is independent of \(K\), giving \(K^{\rm single}=1\).
+For an exclusive pooler \(i\) with average error \(e_i=c+\bar u_i\)
+(\(\E[\dual{\bar u_i}^2]=\psi_\Sigma/K\)) facing market consensus
+\(e_{-i}=c+u_{-i}\) (independent of \(\bar u_i\)), clearing gives
+\(\mu=\Sigma(m-\bar\hh)/\bar\tau-\bar e\) with
+\(\bar e=\omega_i e_i+(1-\omega_i)e_{-i}\) and
+\(w_i=w_i^0+a_i\), where \(w_i^0=\hh_i+(\tau_i/\bar\tau)(m-\bar\hh)\) and
+\(a_i=\tau_i(1-\omega_i)\Sigma^{-1}(\bar u_i-u_{-i})\). Expanding
+\(U_i(w_i)=w_i^\top\mu-(2\tau_i)^{-1}\norm{w_i-h_i}^2\) and taking expectations
+gives \(\E[U_i(w_i)]=\text{const}-\E[a_i^\top\bar e]-(2\tau_i)^{-1}\E[\norm{a_i}^2]\),
+whose \(\psi_\Sigma/K\) coefficient is
+\(-\tau_i(1-\omega_i)\omega_i-\tfrac{1}{2}\tau_i(1-\omega_i)^2=-\tfrac{1}{2}\tau_i(1-\omega_i^2)\);
+weighting by \(s_i\) yields \(A=s_i\tau_i(1-\omega_i^2)\) and \(K^{\rm priv}(s_i)\)
+(which obeys \(s_i\tau_i(1-\omega_i^2)=\bar\tau\omega_i(1-\omega_i^2)<\bar\tau\),
+so \(K^{\rm priv}(s_i)\le K^{\rm lic}\)). Extracting \(100\%\) of atomistic
+clients' private willingness to pay \eqref{eq:pool_gain} yields revenue
+\(\tfrac{1}{2}\bar\tau(1-1/K)\psi_\Sigma\) minus \(K c_M\), giving \(A=\bar\tau\)
+and \(K^{\rm lic}\). Because \(\E[\bar U]\) is invariant to \(K\) under universal
+pooling (the decision loss \(\E[L]=\tfrac{1}{2}\bar\tau(c_\Sigma+\psi_\Sigma/K)\)
+is a private oracle benchmark, not a social portfolio loss), maximizing social
+welfare minimizes \(\tfrac{1}{2}\alpha_{\rm real}(c_\Sigma+\psi_\Sigma/K)+K c_M\),
+giving \(A=\alpha_{\rm real}\) and \(K^{\rm soc}\). Comparing \(\bar\tau\) and
+\(\alpha_{\rm real}\) yields the under- versus over-provision boundary.
 \end{proof}
 
 \paragraph{Empirical calibration of \(\rho_c\) and welfare stakes.}
@@ -649,25 +739,33 @@ corrections among frontier models on MMLU imply \(\rho_c\approx 80\%\)
 for frontier systems, conservative.
 
 At \(\rho_c=50\%\), pooling \(K=10\) models cuts expected squared consensus
-error by \(45.0\%\) and delivers \(10.16\)~bp/year to a client (\(5.64\)~bp at
-\(K=2\), \(9.03\)~bp at \(K=5\); \(20.3\)~bp at \(\tau=1\)). With fixed annual
-development cost \(c_M=0.5\)~bp of wealth per model and \(\alpha_{\rm real}=1.5\),
-single-model assignment yields a natural monopoly (\(K^{\rm single}=1\)), an
-exclusive \(10\%\) wealth pool builds \(K^{\rm priv}=2\) models (\(1.50\)),
-perfect non-rival licensing supports \(K^{\rm lic}=5\) (\(4.75\)), and the
-social optimum calls for \(K^{\rm soc}=10\) (\(9.50\)). Holding individual
-error variance fixed, every optimum scales with \(\sqrt{1-\rho_c}\) and every
-pooling gain with \(1-\rho_c\): pooling ten models cuts consensus error by
-\(58.5\%\) at \(\rho_c=35\%\) (\(K^{\rm soc}=11\)) but only by \(18.0\%\) at
-\(\rho_c=80\%\) (\(K^{\rm soc}=6\)), preserving
-\(K^{\rm priv}\le K^{\rm lic}\le K^{\rm soc}\). Crucially, the shared core
-dominates the welfare stakes: stopping at \(K^{\rm lic}=5\) instead of
-\(K^{\rm soc}=10\) costs \(2.0\)~bp/year, whereas the shared core error that no
-number of models removes costs \((\bar\tau+\alpha_{\rm real})c_\Sigma/2=45.1\)~bp/year
-and makes up \(90.9\%\) of the consensus error left at \(K^{\rm soc}\). The
-diversity worth paying for therefore lowers \(\rho_c\) itself---through
+error by \(45.0\%\) and delivers \(10.16\)~bp/year of private gain to an
+atomistic client (\(5.64\)~bp at \(K=2\), \(9.03\)~bp at \(K=5\); \(20.3\)~bp at
+\(\tau=1\)). With fixed annual development cost \(c_M=0.5\)~bp of wealth per
+model and \(\alpha_{\rm real}=1.5\) (exceeding \(\bar\tau=0.5\)), single-model
+assignment yields a natural monopoly (\(K^{\rm single}=1\)), an exclusive \(10\%\)
+wealth pool builds \(K^{\rm priv}=2\) models (\(1.49\)), perfect non-rival
+licensing supports \(K^{\rm lic}=5\) (\(4.75\)), and the social optimum calls
+for \(K^{\rm soc}=8\) (\(8.23\)). Holding individual error variance fixed, every
+optimum scales with \(\sqrt{1-\rho_c}\) and every pooling gain with \(1-\rho_c\):
+pooling ten models cuts consensus error by \(58.5\%\) at \(\rho_c=35\%\)
+(\(K^{\rm soc}=9\)) but only by \(18.0\%\) at \(\rho_c=80\%\)
+(\(K^{\rm soc}=5\)), preserving \(K^{\rm priv}\le K^{\rm lic}\le K^{\rm soc}\)
+whenever \(\alpha_{\rm real}>\bar\tau\). Crucially, the shared core dominates
+the welfare stakes: stopping at \(K^{\rm lic}=5\) instead of \(K^{\rm soc}=8\)
+costs \(1.04\)~bp/year of real-allocation welfare, whereas the shared core error
+that no number of models removes costs \(\alpha_{\rm real}c_\Sigma/2=33.9\)~bp/year
+and makes up \(88.9\%\) of the consensus error left at \(K^{\rm soc}\).
+
+Conversely, in a pure-exchange market with negligible real externalities
+(\(\alpha_{\rm real}=0\)), \(K^{\rm soc}=1<K^{\rm lic}=5\): non-rival
+licensing wastes \(2.0\)~bp/year in model-building costs while extracting up to
+\(9.03\)~bp/year in private fees for zero gain in aggregate gross utility
+\(\E[\bar U]\) (a private rat race reminiscent of \citealp{Hirshleifer1971}).
+The diversity worth paying for therefore lowers \(\rho_c\) itself---through
 independent data, training, and architectures---rather than adding more models
 of the same kind.
+% Replication: check_monograph.py, check_upgrades.py (upgrades.txt)
 
 \paragraph{Why model-market competition forces \(\rho_c\) upward.}
 Competition in the model market itself imposes an endogenous lower bound on

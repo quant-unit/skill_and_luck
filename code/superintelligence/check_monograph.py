@@ -653,44 +653,50 @@ def check_model_diversity() -> None:
         pool_bp = 0.5 * tau_bar * (1.0 - 1.0 / K) * psi_sig * 1e4
         red = (psi_sig * (1.0 - 1.0 / K)) / (c_sig + psi_sig) * 100.0
         log(f"         K={K:2d}: pooling gain (tau=0.5)={pool_bp:5.2f} bp/yr, consensus MSE reduction={red:5.1f}%.")
-    # Continuous approximation K = sqrt((tau_bar + alpha_real) * psi_sig / (2 c_M))
+    # True social optimum minimizes real-allocation externality + model cost (since E[U_bar] is invariant to K under pooling):
+    #   K_soc = sqrt(alpha_real * psi_sig / (2 c_M)),
+    #   K_lic = sqrt(tau_bar * psi_sig / (2 c_M)),
+    #   K_priv(s_i) = sqrt(s_i * tau_i * (1 - omega_i^2) * psi_sig / (2 c_M)), omega_i = s_i * tau_i / tau_bar.
     c_M = 0.5e-4  # 0.5 bp of aggregate wealth per independent model per year
     alpha_real = 1.5  # real-economy + pricing externality weight = 3x tau_bar
+    omega_10 = 0.10  # tau_i = tau_bar
     K_lic = math.sqrt(tau_bar * psi_sig / (2.0 * c_M))
-    K_soc = math.sqrt((tau_bar + alpha_real) * psi_sig / (2.0 * c_M))
-    K_s10 = math.sqrt(0.10 * tau_bar * psi_sig / (2.0 * c_M))
+    K_soc = math.sqrt(alpha_real * psi_sig / (2.0 * c_M))
+    K_s10 = math.sqrt(0.10 * tau_bar * (1.0 - omega_10 ** 2) * psi_sig / (2.0 * c_M))
     # Exact integer optimum minimizing (w/2) * psi_sig / K + c_M * K
     def best_K(w: float) -> int:
+        if w <= 0.0:
+            return 1
         vals = [(0.5 * w * psi_sig / K + c_M * K, K) for K in range(1, 50)]
         return min(vals)[1]
     log(f"         At c_M=0.5 bp/yr, alpha_real={alpha_real}: K_single=1, "
-        f"K_priv(s=10%)={K_s10:.2f} (int {best_K(0.1*tau_bar)}), "
-        f"K_lic={K_lic:.2f} (int {best_K(tau_bar)}), K_soc={K_soc:.2f} (int {best_K(tau_bar+alpha_real)}).")
-    # Welfare stakes: under-provision (K_lic instead of K_soc, integer optima) versus the
+        f"K_priv(s=10%)={K_s10:.2f} (int {best_K(0.1*tau_bar*(1.0 - omega_10**2))}), "
+        f"K_lic={K_lic:.2f} (int {best_K(tau_bar)}), K_soc={K_soc:.2f} (int {best_K(alpha_real)}).")
+    # Welfare stakes: true real-economy under-provision (K_lic instead of K_soc, integer optima) versus the
     # common core that no K removes; share of the consensus error left at K_soc that is core.
     def soc_cost(K: float) -> float:
-        return 0.5 * (tau_bar + alpha_real) * psi_sig / K + c_M * K
-    k_lic_i, k_soc_i = best_K(tau_bar), best_K(tau_bar + alpha_real)
+        return 0.5 * alpha_real * psi_sig / K + c_M * K
+    k_lic_i, k_soc_i = best_K(tau_bar), best_K(alpha_real)
     gap_bp = (soc_cost(k_lic_i) - soc_cost(k_soc_i)) * 1e4
-    core_bp = 0.5 * (tau_bar + alpha_real) * c_sig * 1e4
+    core_bp = 0.5 * alpha_real * c_sig * 1e4
     core_share = c_sig / (c_sig + psi_sig / k_soc_i) * 100.0
     log(f"         Under-provision cost K_lic={k_lic_i} vs K_soc={k_soc_i}: {gap_bp:.2f} bp/yr; "
-        f"common-core cost (tau+alpha)c_Sigma/2 = {core_bp:.2f} bp/yr; core share of "
+        f"common-core real cost alpha_real*c_Sigma/2 = {core_bp:.2f} bp/yr; core share of "
         f"consensus error at K_soc = {core_share:.1f}%.")
     # Sensitivity in rho at fixed individual error variance
     for rho_s in (0.35, 0.80):
         psi_s = float(np.trace(Sig_inv)) * (1.0 - rho_s) * var_indiv
         c_s = float(np.trace(Sig_inv)) * rho_s * var_indiv
         red_s = psi_s * 0.9 / (c_s + psi_s) * 100.0
-        k_soc_s = math.sqrt((tau_bar + alpha_real) * psi_s / (2.0 * c_M))
-        vals_s = [(0.5 * (tau_bar + alpha_real) * psi_s / K + c_M * K, K) for K in range(1, 50)]
+        k_soc_s = math.sqrt(alpha_real * psi_s / (2.0 * c_M))
+        vals_s = [(0.5 * alpha_real * psi_s / K + c_M * K, K) for K in range(1, 50)]
         log(f"         Sensitivity rho={rho_s:.2f}: K=10 consensus MSE reduction={red_s:.1f}%, "
             f"K_soc={k_soc_s:.2f} (int {min(vals_s)[1]}).")
     # Also note for c_M = 1 bp/yr
     c_M2 = 1.0e-4
     log(f"         At c_M=1.0 bp/yr, alpha_real={alpha_real}: "
         f"K_lic={math.sqrt(tau_bar*psi_sig/(2*c_M2)):.2f}, "
-        f"K_soc={math.sqrt((tau_bar+alpha_real)*psi_sig/(2*c_M2)):.2f}.")
+        f"K_soc={math.sqrt(alpha_real*psi_sig/(2*c_M2)):.2f}.")
 
 
 # ==============================================================================
