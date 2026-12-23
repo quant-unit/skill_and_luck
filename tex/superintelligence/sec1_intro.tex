@@ -157,9 +157,9 @@ adjust timing, state variables, and market structure---from a contemporaneous
 frozen-multiple Gordon fixed point to a lagged linear echo, a one-period
 self-confirming shock map, a single-auction Kyle model, and a continuous-time
 wealth-selection diffusion---so that each mechanism remains analytically
-transparent. Because the monograph spans 30 numbered results (25 in the main
-text plus \Cref{prop:app_loss} and the four extension propositions in
-Appendices~\ref{app:participation}--\ref{app:collusion}), \Cref{tab:roadmap}
+transparent. Because the monograph spans 33 numbered results (27 in the main
+text plus \Cref{prop:app_loss} and the five extension propositions in
+Appendices~\ref{app:participation}--\ref{app:semi}), \Cref{tab:roadmap}
 separates the \textbf{four headline contributions} from the clearing backbone
 and supporting benchmarks, specializations, and extensions.
 
@@ -190,6 +190,7 @@ Prop.~\ref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Application / linked
 Props.~\ref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight}, Cor.~\ref{cor:horizon_tilt} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\) and horizon-tilting paradox. \\
 Prop.~\ref{prop:phase} (\S\ref{sec:phase}) & Benchmark / static & Smooth late-stage adoption rotation and competitive monoculture paradox. \\
 Props.~\ref{prop:hidden_tau}--\ref{thm:hirshleifer} (\S\ref{sec:hidden_tau}--\S\ref{sec:completion}) & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity misprovision, Hirshleifer collision. \\
+Prop.~\ref{prop:semi_bar}, Cor.~\ref{cor:semi_bar_N} (\S\ref{sec:semi}) & Extension / static & Semi-intelligent participants: a system pays only if its error is below the consensus error; constant utility gap whose burden shifts to the second-best as \(\phi\) rises. \\
 Props.~\ref{prop:risk_rev}, \ref{prop:multipliers} (\S\ref{sec:risk_loop}--\S\ref{sec:elastic}) & Extensions / static & Partial-adoption risk revision and micro--macro demand multipliers. \\
 Props.~\ref{prop:q_dwl}--\ref{prop:payout} (\S\ref{sec:incidence}--\S\ref{sec:selection}) & Ext.\ / static--diffusion & \(q\)-theory investment DWL, wealth-selection clock, and payout-driven ownership reversal. \\
 \bottomrule
@@ -217,8 +218,9 @@ alpha once forecasts converge: eliciting hidden risk tolerances, hedging
 intertemporal shifts in other humans' risk appetite, pooling independent models
 whose market provision can fall short of real-economy needs or overshoot in pure
 exchange, creating new risk-sharing contracts
-before foresight destroys the veil of ignorance, and distinguishing when
-\(w_i^*\) can beat the market or match \(\gop\).
+before foresight destroys the veil of ignorance, measuring what participants
+with only a second-best system lose, and distinguishing when \(w_i^*\) can beat
+the market or match \(\gop\).
 
 \Cref{sec:reflexivity} opens the dynamic reverse loop from prices and realized
 risk back into beliefs: why atomistic managers fail to internalize shared-model
@@ -231,10 +233,11 @@ capital market---synthesizing an AI labor transition with displacement hedging
 and uniform optimism (\Cref{thm:ai_transition}), \(q\)-theory real-investment
 waste, the wealth-selection clock and payout-driven ownership reversal, and the
 private-capital control boundary---before \Cref{sec:conclusion} closes with six
-open problems. Appendices~\ref{app:proofs}--\ref{app:collusion} collect proofs
+open problems. Appendices~\ref{app:proofs}--\ref{app:semi} collect proofs
 in main-text order, an executable synthetic-mandate audit protocol, partial
-participation with an endogenous safe rate, and Kyle--monoculture collusion,
-market-maker markups, and secondary-market funding-cap proofs.
+participation with an endogenous safe rate, Kyle--monoculture collusion,
+market-maker markups, and secondary-market funding-cap proofs, and
+semi-intelligent participants.
 
 \paragraph{Reading guide.}
 Readers seeking the core argument on a first pass can follow the backbone and

@@ -951,3 +951,39 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   `code/superintelligence/drafts/check_monograph_rho05.patch` (already applied in entry 32 and superseded
   in entry 33); moved `tex/superintelligence/new_literature_notes.md` to
   `methods_paper/superintelligence_literature_notes.md` with a dated integration status banner.
+
+## 35. Semi-intelligent participants (2026-12-23)
+
+- **Question (CT):** What happens to market participants who only have a good but second-best
+  system? How much do they lose, to whom, and could they tell? Before this entry the monograph
+  treated them only as the legacy side of `prop:phase`.
+- **Repeat:** `python3 code/superintelligence/check_semi_intelligent.py` (about 5 seconds).
+- **Output:** `semi_intelligent.txt`, `fig_semi.dat`.
+- **Place in the paper:** Section 4.7 (`sec:semi`: `prop:semi_bar`, `cor:semi_bar_N`, `fig:semi`,
+  `tab:semi`); proofs and the price-learning version in Appendix E (`app_semi.tex`,
+  `prop:app_semi_ree`).
+- **Results:**
+  1. *The bar:* a system beats the forecast-free portfolio (own hedge plus risk-scaled residual
+     market) iff its error norm is below the consensus error norm:
+     U_j - U_ff = (tau/2)(|e_bar|^2 - |e_j|^2). 3,000 random markets, max error 2e-15.
+  2. *Constant gap, rotating incidence:* the gap to an exact system is tau kappa^2/2 at every phi
+     (225 bp at kappa = 0.30, tau = 0.5). The AI premium falls as (1-phi)^2; the semi-intelligent
+     loss rises to the whole gap. The transfer to AI clients peaks at phi = 1/2; beyond phi = 2/3
+     most of the loss is uncompensated risk.
+  3. *Fading evidence:* the information ratio of the tilt is -(1-phi) kappa: 55 years to |t| = 2 at
+     phi = 0.10, 4,444 years at phi = 0.90.
+  4. *The shared system can fall below the bar as well:* above it iff
+     phi < (sigma_H^2/N - sigma_AI^2)/(sigma_H^2/N + sigma_AI^2), i.e. 0.80 at N = 1, 0.64 at N = 2,
+     never from N = 9.
+  5. *Self-aware investors who read prices:* the certainty-equivalent gap falls strictly in phi
+     (502 -> 322 -> 155 bp in the example), confirmed by simulation at three values of phi.
+- **Consequence for an existing result:** by (4), the shared system never beats the forecast-free
+  portfolio anywhere in the paradox region of `cor:finite_N`. Full adoption in `prop:phase`(iii)
+  therefore needs clients who choose among forecasting systems only, or a bundled benefit such as
+  tailored hedges. Section 4.7 says so; the wording of Section 4.1 is unchanged.
+- **Assumptions to keep in mind:** price-taking clients, common true covariance, no trading costs or
+  short-sale limits; semi-intelligent clients in `prop:semi_bar` do not learn from prices.
+- **Sources:** `Odean1998` Proposition 4 read in the journal version. `KacperczykNosalStevens2019`
+  read in the February 2015 draft and `BondGarcia2022` in the September 2020 draft, so check both
+  against the published versions. `DeSimoneEtAl2026` numbers checked in the arXiv HTML text.
+  `MilgromStokey1982` is cited for its standard result; only the bibliographic data were checked.

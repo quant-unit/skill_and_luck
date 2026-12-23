@@ -894,6 +894,261 @@ not yet born \citep{BallMankiw2007}. As \(H\) lengthens, superintelligence
 simultaneously builds better insurance contracts and shrinks the set of people
 still standing behind the veil of ignorance eligible to buy them.
 
+\subsection{The semi-intelligent participant}\label{sec:semi}
+
+So far we have followed the investors who own a superintelligent system. What
+happens to a participant whose system is good but second-best: last year's
+model, a cheaper licence, a smaller firm's in-house engine? In
+\Cref{prop:phase} such investors appear only as the other side of the AI
+system's trade. This subsection asks how much they lose, to whom, and whether
+they could tell.
+
+The answer needs a yardstick that requires no forecasting skill. Define client
+\(i\)'s \emph{forecast-free portfolio}
+\begin{equation}\label{eq:ff}
+  w_i^{\rm ff} = h_i + \frac{\tau_i}{\bar\tau}(m-\bar h)
+               = h_i + \tau_i\Sigma^{-1}\bar f,
+\end{equation}
+which, for \(\Shat=\Sigma\) and \(\bar\eta=0\), simply adopts the consensus
+forecast \(\bar f\) that clearing writes into prices \eqref{eq:consensus}. With \(\bar h=0\) it is an index fund, scaled by
+risk tolerance, plus the client's own hedge.
+
+\begin{proposition}[The intelligence bar]\label{prop:semi_bar}
+Take the equilibrium of \Cref{thm:clearing} with \(\Shat=\Sigma\) and
+\(\bar\eta=0\), and a client with \(\hh_i=h_i\). Evaluate utility under
+\(\Plaw\) at prevailing prices.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{The bar.} Relative to the forecast-free portfolio, system \(j\)
+    changes the client's utility by
+    \begin{equation}\label{eq:bar}
+      U_i(w_{ij}) - U_i(w_i^{\rm ff})
+      = \frac{\tau_i}{2}\Big(\dual{\bar e}^2 - \dual{e_j}^2\Big).
+    \end{equation}
+    A system adds value if and only if its error is smaller than the
+    \emph{consensus} error. Averaged over managers with weights \(p_j\), the
+    change is \(-\tfrac{\tau_i}{2}\sum_j p_j\dual{e_j-\bar e}^2\le 0\), so
+    whenever forecasts differ, some system in use is below the bar.
+  \item \emph{Constant gap, rotating incidence.} Let wealth share
+    \(\phi\in(0,1)\) use an exact system (\(e_{\rm SI}=0\)) and share
+    \(1-\phi\) a system with error \(e_{\rm semi}\neq 0\),
+    \(\kappa=\dual{e_{\rm semi}}\). The utility gap between them is
+    \(\tfrac{1}{2}\tau_i\kappa^2\) at every \(\phi\). Relative to
+    \(w_i^{\rm ff}\) it splits into
+    \begin{equation}\label{eq:incidence}
+      \underbrace{\frac{\tau_i}{2}(1-\phi)^2\kappa^2}_{\text{AI client's premium}}
+      \quad\text{and}\quad
+      \underbrace{\tau_i\phi(1-\phi)\kappa^2}_{\text{transfer to AI clients}}
+      + \underbrace{\frac{\tau_i}{2}\phi^2\kappa^2}_{\text{uncompensated risk}},
+    \end{equation}
+    where the last two terms are the semi-intelligent client's loss. If
+    \(e_{\rm SI}\neq 0\) but \(\dual{e_{\rm SI}}<\dual{e_{\rm semi}}\), the
+    semi-intelligent system still lies below the bar at every \(\phi\in(0,1)\).
+  \item \emph{Fading evidence.} Beyond fair compensation for its risk, the
+    semi-intelligent tilt \(w_i-w_i^{\rm ff}=\tau_i\phi\Sigma^{-1}e_{\rm semi}\)
+    earns an information ratio of \(-(1-\phi)\kappa\). Its expected
+    \(t\)-statistic reaches two in magnitude only after
+    \(4/[(1-\phi)\kappa]^2\) years.
+  \item \emph{Exit.} If a share \(\iota<1\) of every client type holds
+    \(w_i^{\rm ff}\), parts~(i)--(iii) hold with \(\bar e\) and \(\phi\)
+    computed over the remaining active wealth. If clients leave a system
+    whenever \(w_i^{\rm ff}\) is better, no two distinct forecasts can both stay
+    in use. In the two-tier market of~(ii) only the exact system survives, and
+    its premium over \(w_i^{\rm ff}\) falls to zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[When superintelligence itself falls below the bar]\label{cor:semi_bar_N}
+In the setting of \Cref{cor:finite_N} (\(N\) semi-intelligent managers with
+independent errors, \(\sigma_{\rm AI}^2<\sigma_H^2\)) with correct hedges
+\(\hh_i^H=h_i\), the managers lie below
+the bar in expectation at every \(\phi\in(0,1]\), while the shared system lies
+above it if and only if
+\begin{equation}\label{eq:phi_bar}
+  \phi < \bar\phi_N = \frac{\sigma_H^2/N-\sigma_{\rm AI}^2}{\sigma_H^2/N+\sigma_{\rm AI}^2}.
+\end{equation}
+Hence for \(\sigma_H^2/N\le\sigma_{\rm AI}^2\), which contains the whole region
+in which full adoption worsens consensus pricing, the shared system never beats
+the forecast-free portfolio.
+\end{corollary}
+
+Proofs are in \Cref{app:semi}. We call a system \emph{semi-intelligent} at
+adoption \(\phi\) when it lies below the bar. The label describes a rank, not a
+capability: a system can fall below the bar without getting any worse, because
+the consensus around it improves.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.47\textwidth,
+  height=5.2cm,
+  title={(a) Who bears the gap?},
+  xlabel={Superintelligent adoption share $\phi$},
+  ylabel={Utility vs.\ forecast-free (bp/year)},
+  xmin=0, xmax=1, ymin=-240, ymax=240,
+  ytick={-200,-100,0,100,200},
+  legend pos=north east,
+  legend style={font=\tiny},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=phi, y=ai_bp]{\datdir/fig_semi.dat};
+  \addlegendentry{AI client}
+  \addplot[labInk, line width=1.2pt] table[x=phi, y=semi_bp]{\datdir/fig_semi.dat};
+  \addlegendentry{Semi-intelligent client}
+  \addplot[labMuted, line width=1.05pt, dashed] table[x=phi, y=transfer_bp]{\datdir/fig_semi.dat};
+  \addlegendentry{of which transfer}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.47\textwidth,
+  height=5.2cm,
+  title={(b) The bar moves},
+  xlabel={Superintelligent adoption share $\phi$},
+  ylabel={Expected forecast loss (bp/year)},
+  xmin=0, xmax=1, ymin=0, ymax=100,
+  legend pos=north east,
+  legend style={font=\tiny},
+]
+  \addplot[labInk, line width=1.2pt] table[x=phi, y=bar1_bp]{\datdir/fig_semi.dat};
+  \addlegendentry{Bar, $N=1$}
+  \addplot[labInk, line width=1.05pt, dashed] table[x=phi, y=bar20_bp]{\datdir/fig_semi.dat};
+  \addlegendentry{Bar, $N=20$}
+  \addplot[labIndigo, line width=1.05pt] coordinates {(0,25) (1,25)};
+  \addlegendentry{Shared AI system}
+  \addplot[labIndigo, only marks, mark=*, mark size=1.4pt, forget plot] coordinates {(0.8,25)};
+  \node[font=\scriptsize, text=labIndigo, anchor=south west] at (axis cs:0.79,26) {$\bar\phi_1=0.80$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The semi-intelligent participant.} Panel~(a):
+\Cref{prop:semi_bar}(ii) at \(\kappa=0.30\) and \(\tau_i=0.5\). The vertical
+distance between the solid lines is \(225\)~bp at every \(\phi\); the part of
+the semi-intelligent loss below the dashed line is uncompensated risk.
+Panel~(b): \Cref{cor:semi_bar_N} at \(\sigma_H^2=0.09\) and
+\(\sigma_{\rm AI}^2=0.01\). The bar is \(\tfrac{\tau_i}{2}\E[\dual{\bar e(\phi)}^2]\),
+and a system beats the forecast-free portfolio only while its own loss lies
+below it. Each semi-intelligent manager's loss (\(225\)~bp) is off the scale.}
+% Replication: check_semi_intelligent.py (fig_semi.dat)
+\label{fig:semi}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{What the semi-intelligent participant loses
+(\(\kappa=0.30\), \(\tau_i=0.5\)).} Utility relative to the forecast-free
+portfolio in bp per year, split as in \eqref{eq:incidence}; information ratio,
+years until its expected \(t\)-statistic reaches two, and active risk of the
+tilt from \Cref{prop:semi_bar}(iii). Last column: median wealth of the
+semi-intelligent group relative to the market after \(30\)~years when it starts
+with share \(1-\phi\), under the logarithmic mandates of \Cref{prop:clock}.
+The row \(\phi=1\) is a limit.}
+% Replication: check_semi_intelligent.py (semi_intelligent.txt)
+\label{tab:semi}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+& \textbf{AI} & \multicolumn{3}{c}{\textbf{Semi-intelligent loss}} & \textbf{Info.} & \textbf{Years to} & \textbf{Active} & \textbf{Wealth,}\\
+\cmidrule(lr){3-5}
+\(\phi\) & \textbf{premium} & \textbf{Total} & \textbf{Transfer} & \textbf{Risk} & \textbf{ratio} & \(|t|=2\) & \textbf{risk} & \textbf{30 yr}\\
+\midrule
+0.10 & 182.3 & 42.8 & 40.5 & 2.3 & \(-0.270\) & 55 & 1.5\% & 0.78 \\
+0.25 & 126.6 & 98.4 & 84.4 & 14.1 & \(-0.225\) & 79 & 3.8\% & 0.58 \\
+0.50 & 56.3 & 168.8 & 112.5 & 56.3 & \(-0.150\) & 178 & 7.5\% & 0.41 \\
+0.75 & 14.1 & 210.9 & 84.4 & 126.6 & \(-0.075\) & 711 & 11.2\% & 0.32 \\
+0.90 & 2.3 & 222.8 & 40.5 & 182.3 & \(-0.030\) & 4{,}444 & 13.5\% & 0.28 \\
+1.00 & 0.0 & 225.0 & 0.0 & 225.0 & \(0.000\) & \(\infty\) & 15.0\% & 0.26 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Who pays, and when.}
+\Cref{tab:semi} and \Cref{fig:semi}(a) use the legacy error of
+\Cref{fig:phase_transition}(b), \(\kappa=0.30\), which makes the gap between
+the two clients \(225\)~bp a year at every adoption level. What changes is who
+bears it. While few investors own the better system, the semi-intelligent error
+\emph{is} the price. Its holders stay close to the forecast-free portfolio and
+lose little, and AI clients collect most of the gap as a premium
+(\(182\)~bp at \(\phi=0.10\)). As adoption rises, the price corrects, and the
+same forecast becomes a bet against a price that is nearly right. At
+\(\phi=0.90\) the AI premium is down to \(2\)~bp and the semi-intelligent
+client loses \(223\)~bp. The recipient changes as well. The transfer per dollar
+peaks at \(\phi=1/2\), and beyond \(\phi=2/3\) most of the loss is risk that
+nobody is paid for. Early on, the semi-intelligent pay the superintelligent;
+later they mostly pay for their own noise.
+
+\paragraph{A loss that hides as it grows.}
+By part~(iii), the underperformance of the tilt becomes all but undetectable
+just as the loss approaches its maximum: \(55\)~years of returns reveal it at
+\(\phi=0.10\), and \(4{,}444\)~years at \(\phi=0.90\). A poor track record will
+therefore not teach a semi-intelligent investor its rank. Two other observables
+do better. Testing the \emph{archived forecast} instead of the portfolio return
+takes \(4/\kappa^2=44\)~years at any \(\phi\) if the direction of the error is
+known (\Cref{sec:selection}), and the tilt's active risk is visible in holdings at once, rising from \(1.5\%\) to
+\(13.5\%\). Compounding does the rest. Under the logarithmic mandates of
+\Cref{prop:clock}, the AI group's wealth relative to the market can never
+exceed \(1/x_0\), the inverse of its initial share, whereas the
+semi-intelligent group's relative wealth tends to zero. If it starts with half
+of all wealth, its median outcome after \(30\)~years is \(41\%\) of what the
+market portfolio would have given it.
+
+\paragraph{Superintelligence can be semi-intelligent too.}
+\Cref{cor:semi_bar_N} applies the same bar to the shared system. Against one
+rival system with \(\sigma_H^2=0.09\), a shared system with
+\(\sigma_{\rm AI}^2=0.01\) beats the forecast-free portfolio only until
+\(\phi=80\%\) (\Cref{fig:semi}(b)); against two independent rivals only until
+\(64\%\); against nine or more, never. This qualifies the monoculture paradox
+of \Cref{prop:phase}(iii). In the region where full adoption worsens consensus
+pricing, the shared system is better than a legacy manager but worse than
+making no forecast. Adoption then reaches \(\phi=1\) only if clients choose
+among forecasting systems alone, or if the shared system bundles something the
+forecast-free portfolio lacks, such as the tailored hedge in
+\eqref{eq:switch_gain}.
+
+\paragraph{The remedy, and what it leaves open.}
+The loss in \eqref{eq:incidence} is the price of not knowing one's rank, not of
+owning the weaker model. A client who knows that its system is second-best
+holds \(w_i^{\rm ff}\) and trails the AI client by only
+\(\tfrac{\tau_i}{2}(1-\phi)^2\kappa^2\), which \emph{vanishes} as adoption
+spreads. Learning from prices works in the same direction: in the noisy
+rational-expectations model of \Cref{prop:app_semi_ree}, the
+certainty-equivalent gap of self-aware investors falls strictly in \(\phi\). Three limits remain.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Advice.} No index replaces a missing liability hedge. A hedge gap
+    of \(6\%\) volatility, as in \Cref{tab:regimes}, costs \(36\)~bp a year at
+    every \(\phi\). In a late-stage market, unequal access to superintelligent
+    \emph{advice} therefore matters more than unequal access to
+    superintelligent \emph{forecasts}.
+  \item \emph{Common error.} The forecast-free portfolio is bought at consensus
+    prices. It avoids the gap between tiers, not the shared error \(\bar e\).
+  \item \emph{Who funds the forecaster.} The AI premium is paid entirely by the
+    semi-intelligent clients who stay active. At \(\kappa=0.30\) it covers a
+    \(10\)~bp fee only while the AI share of active wealth is below \(79\%\), a
+    version of the \citet{GrossmanStiglitz1980} paradox that adds to the
+    funding cap of \Cref{rem:funding_cap}.
+\end{itemize}
+
+\paragraph{Evidence and related work.}
+That rational investors decline to trade on private information alone goes back
+to \citet{MilgromStokey1982}, and \citet[Proposition~4]{Odean1998} shows that overconfident price-takers lower
+their own expected utility. \Cref{prop:semi_bar} adds how that cost is shared
+between a transfer and wasted risk as adoption spreads, and a break-even rule
+stated in terms of the consensus error. In \citet{KacperczykNosalStevens2019},
+less sophisticated investors are rational but have less capacity to process
+information, and advances in information technology widen capital-income
+inequality; in \citet{BondGarcia2022}, cheaper indexing raises the welfare of
+relatively uninformed traders. Early evidence suggests that the bar is already
+relevant and that exit is not automatic. On \(144\) resolved prediction-market
+contracts, \citet{DeSimoneEtAl2026} find that simulated bets that follow the
+market price won \(68.8\%\) of the time, against \(42.4\%\) for bets that follow
+a panel of five frontier models. In our terms, those models were below the bar.
+Yet access to the panel cut the share of trials on which participants declined
+to trade from \(15.1\%\) to \(2.2\%\). (Both findings concern event contracts
+and small stakes rather than equity portfolios, and the simulated bets ignore
+costs.)
+
 \subsection{Can a superintelligent portfolio beat the market?}\label{sec:beat}
 
 Finally, we connect \(w_i^*\) to the growth-optimal portfolio \(\gop\) and the

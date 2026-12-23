@@ -1,0 +1,62 @@
+Semi-intelligent participants (sec:semi, app:semi)
+============================================================================================
+
+A. The bar identity on 3,000 random markets (1-5 assets, 1-4 client types, 2-5 systems)
+--------------------------------------------------------------------------------------------
+  bar identity, max error                                   2.2e-15
+  wealth-weighted mean = -(tau/2) x forecast dispersion     6.7e-16
+  two-tier split (AI premium, transfer, wasted risk)        1.8e-15
+  transfers net to zero; information ratio = -(1-phi)kappa  2.1e-15
+  worse of two systems at or above the bar                  0 of 3000
+  coarse-hedge bill                                         1.8e-15
+
+B. When does the superintelligent system itself clear the bar? (sigma_H^2 = 0.09, sigma_AI^2 = 0.01)
+--------------------------------------------------------------------------------------------
+  N semi-int. systems   phi_bar    AI premium over forecast-free at phi = 0.25 / 0.50 / 0.90 (bp): exact [simulated]
+     1                    0.800     103.12 [ 103.22]    37.50 [  37.51]    -2.50 [  -2.52]
+     2                    0.636      39.84 [  39.89]     9.38 [   9.41]    -3.62 [  -3.61]
+     5                    0.286       1.87 [   1.81]    -7.50 [  -7.52]    -4.30 [  -4.30]
+     9                    0.000      -9.38 [  -9.34]   -12.50 [ -12.46]    -4.50 [  -4.49]
+    20                   -0.379     -17.11 [ -17.17]   -15.94 [ -15.98]    -4.64 [  -4.65]
+  20,000 random (sigma_H, sigma_AI, N): the AI system clears the bar at some phi < 1 iff
+  sigma_H^2/N > sigma_AI^2, i.e. exactly outside the paradox region of cor:finite_N; the
+  semi-intelligent systems never clear it for phi > 0.
+
+C. Exit to the forecast-free portfolio (two tiers, exact superintelligent forecast)
+--------------------------------------------------------------------------------------------
+  semi-intelligent wealth  0.9000   AI share of active capital  0.100   AI premium 182.250 bp
+  semi-intelligent wealth  0.0895   AI share of active capital  0.528   AI premium  50.187 bp
+  semi-intelligent wealth  0.0089   AI share of active capital  0.918   AI premium   1.503 bp
+  semi-intelligent wealth  0.0000   AI share of active capital  1.000   AI premium   0.000 bp
+  A 10 bp fee is covered by the AI premium only while the AI share of active capital stays
+  below 1 - sqrt(2f/(tau kappa^2)) = 0.789
+
+D. Table (tab:semi): kappa = 0.30, tau = 0.5, exact superintelligent forecast
+--------------------------------------------------------------------------------------------
+    phi   AI over ff   semi vs ff   transfer   wasted risk   info ratio   years to |t|=2   TE of tilt   semi 30y   AI 30y
+   0.00       225.00        -0.00       0.00          0.00       -0.300               44         0.0%       1.00     3.86
+   0.10       182.25       -42.75      40.50          2.25       -0.270               55         1.5%       0.78     3.00
+   0.25       126.56       -98.44      84.38         14.06       -0.225               79         3.8%       0.58     2.25
+   0.50        56.25      -168.75     112.50         56.25       -0.150              178         7.5%       0.41     1.59
+   0.75        14.06      -210.94      84.38        126.56       -0.075              711        11.2%       0.32     1.23
+   0.90         2.25      -222.75      40.50        182.25       -0.030             4444        13.5%       0.28     1.08
+   1.00         0.00      -225.00       0.00        225.00       -0.000              inf        15.0%       0.26     1.00
+  Gap between the tiers: 225 bp at every phi. Transfer per dollar peaks at phi = 1/2 (112.5 bp);
+  wasted risk exceeds the transfer once phi > 2/3.
+  simulated median semi-intelligent wealth relative to the market, x0 = 0.10: 0.776 (exact 0.778)
+  simulated median semi-intelligent wealth relative to the market, x0 = 0.50: 0.419 (exact 0.412)
+  simulated median semi-intelligent wealth relative to the market, x0 = 0.90: 0.279 (exact 0.280)
+  Missing-hedge bill at a 6% hedge gap, tau = 0.5: 36.0 bp a year at every phi.
+
+E. Self-aware semi-intelligent investors who read prices (prop:app_semi_ree)
+--------------------------------------------------------------------------------------------
+  gamma = 2, sigma_s = 0.10, sigma_eps = 0.15, sigma_eta = 0.10, sigma_x = 1
+  phi = 0.00: certainty-equivalent gap  501.7 bp
+  phi = 0.10: certainty-equivalent gap  490.7 bp   simulated  491.2 (s.e. 1.2)
+  phi = 0.25: certainty-equivalent gap  440.2 bp
+  phi = 0.50: certainty-equivalent gap  321.9 bp   simulated  321.3 (s.e. 0.7)
+  phi = 0.75: certainty-equivalent gap  222.4 bp
+  phi = 0.90: certainty-equivalent gap  178.6 bp   simulated  179.8 (s.e. 0.6)
+  phi = 1.00: certainty-equivalent gap  155.2 bp
+  sigma_x -> 0 at phi = 0.10: gap 0.0002 bp (prices reveal the better signal)
+

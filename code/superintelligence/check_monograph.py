@@ -967,7 +967,7 @@ def check_risk_loop() -> None:
         pt = bisect_root(lambda p: moments_u_space(p, turning_sig(p, lam_r, dv_r), lam_r, dv_r)[0], pe, p2)
         log(f"         Robustness (lam={lam_r:.2f}, rho_v={rv_r:.2f}): two-branch window [{pe:.5f}, {pt:.5f}] (width {(pt-pe)*100:.2f} pp).")
 
-    # Two-sided time-unit, persistence, and rebalancing-frequency sensitivity (Table 8 Panel B)
+    # Two-sided time-unit, persistence, and rebalancing-frequency sensitivity (tab:risk_branches Panel B)
     def solve_risk_general(sig0_g: float, lam_g: float, rho_g: float, rhov_g: float):
         dv_g = rho_g / (1.0 - rho_g * rhov_g)
         u_g = np.linspace(-30.0 * sig0_g, 30.0 * sig0_g, 6001)

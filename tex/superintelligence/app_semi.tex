@@ -1,0 +1,172 @@
+% ==============================================================================
+% APPENDIX E: SEMI-INTELLIGENT PARTICIPANTS
+% ==============================================================================
+\needspace{6\baselineskip}
+\section{Semi-Intelligent Participants}\label{app:semi}
+\renewcommand{\theequation}{E.\arabic{equation}}
+\def\theHequation{E.\arabic{equation}}
+\setcounter{equation}{0}
+
+This appendix proves the results of \Cref{sec:semi}, adds coarse hedges and
+compounding, and shows what changes when semi-intelligent investors know their
+rank and learn from prices.
+% Replication: check_semi_intelligent.py, semi_intelligent.txt
+
+\subsection{Proofs of \texorpdfstring{\Cref{prop:semi_bar,cor:semi_bar_N}}{the intelligence-bar results}}\label{app:semi_proof}
+
+\begin{proof}[Proof of \Cref{prop:semi_bar}]
+\emph{Part~(i).} Completing the square in \eqref{eq:client} gives
+\(U_i(w_i^{\circ})-U_i(w)=\norm{w_i^{\circ}-w}^2/(2\tau_i)\) with
+\(w_i^{\circ}=h_i+\tau_i\Sigma^{-1}\mu\). By \eqref{eq:choice},
+\(w_{ij}-w_i^{\circ}=\tau_i\Sigma^{-1}e_j\). By \eqref{eq:clearing} with
+\(\Shat=\Sigma\) and \(\bar\eta=0\), \(\Sigma(m-\bar h)/\bar\tau=\mu+\bar e\), so
+\(w_i^{\rm ff}-w_i^{\circ}=\tau_i\Sigma^{-1}\bar e\). Subtracting the two losses
+gives \eqref{eq:bar}. The average follows from
+\(\sum_j p_j\dual{e_j}^2=\dual{\bar e}^2+\sum_j p_j\dual{e_j-\bar e}^2\). If no
+system in use were below the bar, this average would be nonnegative, forcing
+\(e_j=\bar e\) for all \(j\).
+
+\emph{Part~(ii).} Here \(\bar e=(1-\phi)e_{\rm semi}\), so \eqref{eq:bar} gives
+\(\tfrac{\tau_i}{2}(1-\phi)^2\kappa^2\) for the exact system and
+\(\tfrac{\tau_i}{2}[(1-\phi)^2-1]\kappa^2
+=-\tau_i\phi(1-\phi)\kappa^2-\tfrac{\tau_i}{2}\phi^2\kappa^2\) for the other. To
+identify the terms, write any portfolio as \(w_i^{\rm ff}+a\). Since
+\(w_i^{\rm ff}-h_i=\tau_i(m-\bar h)/\bar\tau\),
+\begin{equation}\label{eq:semi_tilt}
+  U_i(w_i^{\rm ff}+a)-U_i(w_i^{\rm ff})
+  = a^\top\Big[\mu-\frac{\Sigma(m-\bar h)}{\bar\tau}\Big]-\frac{\norm{a}^2}{2\tau_i}
+  = -a^\top\bar e-\frac{\norm{a}^2}{2\tau_i}.
+\end{equation}
+The first term is the tilt's expected return beyond the fair compensation
+\(a^\top\Sigma(m-\bar h)/\bar\tau\) for its risk. The tilts are
+\(\tau_i\phi\Sigma^{-1}e_{\rm semi}\) for the semi-intelligent client and
+\(-\tau_i(1-\phi)\Sigma^{-1}e_{\rm semi}\) for the AI client, with expected
+excess returns \(-\tau_i\phi(1-\phi)\kappa^2\) and \(+\tau_i(1-\phi)^2\kappa^2\).
+Weighted by wealth shares \(1-\phi\) and \(\phi\), they sum to zero, so the
+first is a transfer to AI clients. The semi-intelligent risk term is
+\(\norm{a}^2/(2\tau_i)=\tfrac{\tau_i}{2}\phi^2\kappa^2\). If
+\(e_{\rm SI}\neq 0\), the triangle inequality gives
+\(\dual{\bar e}\le\phi\dual{e_{\rm SI}}+(1-\phi)\dual{e_{\rm semi}}<\dual{e_{\rm semi}}\).
+
+\emph{Part~(iii).} The tilt has volatility \(\norm{a}=\tau_i\phi\kappa\), so its
+information ratio is
+\(-\tau_i\phi(1-\phi)\kappa^2/(\tau_i\phi\kappa)=-(1-\phi)\kappa\). Over \(T\)
+years the expected \(t\)-statistic is \(-(1-\phi)\kappa\sqrt{T}\).
+
+\emph{Part~(iv).} Because \(\sum_i s_i w_i^{\rm ff}=m\), clearing requires the
+active wealth to hold \(m\) in aggregate as well. Hence
+\(\bar h+\bar\tau\Sigma^{-1}(\mu+\bar e_{\rm act})=m\), which is
+\eqref{eq:clearing} with \(\bar e\) replaced by the mean error
+\(\bar e_{\rm act}\) of active wealth, and parts~(i)--(iii) carry over. If no
+client wants to leave, every active system satisfies
+\(\dual{e_j}\le\dual{\bar e_{\rm act}}\), and averaging over active wealth as in
+part~(i) forces all active forecasts to coincide. In the two-tier market the
+semi-intelligent system is strictly below the bar, and the exact one strictly
+above it, for every AI share \(\phi_{\rm act}\in(0,1)\) of active wealth. The
+semi-intelligent clients therefore leave, \(\phi_{\rm act}\to 1\), and the
+premium \(\tfrac{\tau_i}{2}(1-\phi_{\rm act})^2\kappa^2\) tends to zero.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:semi_bar_N}]
+Taking expectations in \eqref{eq:bar} and using \eqref{eq:finite_N_err}, the
+shared system's expected advantage over \(w_i^{\rm ff}\) is
+\(\tfrac{\tau_i}{2}\) times
+\[
+  (1-\phi)^2\frac{\sigma_H^2}{N}-(1-\phi^2)\sigma_{\rm AI}^2
+  = (1-\phi)\Big[(1-\phi)\frac{\sigma_H^2}{N}-(1+\phi)\sigma_{\rm AI}^2\Big],
+\]
+which is positive if and only if \(\phi<\bar\phi_N\), and
+\(\bar\phi_N\le 0\) if and only if \(\sigma_H^2/N\le\sigma_{\rm AI}^2\). For a
+manager, \(\E[\dual{\bar e(\phi)}^2]\) is strictly convex in \(\phi\) with
+endpoints \(\sigma_H^2/N\le\sigma_H^2\) and
+\(\sigma_{\rm AI}^2<\sigma_H^2\), so it is below \(\sigma_H^2\) on \((0,1]\).
+\end{proof}
+
+\subsection{Coarse hedges and compounding}\label{app:semi_hedge}
+
+\paragraph{The full bill.}
+Suppose the semi-intelligent client also relies on a coarse hedge proxy
+\(\hh_i\neq h_i\), with \(\bar\eta=0\) so that prices are unchanged. From
+\(w-w_i^{\circ}=(\hh_i-h_i)+\tau_i\Sigma^{-1}e\), its loss against a fully
+served client with an exact forecast is
+\begin{equation}\label{eq:semi_bill}
+  \frac{1}{2\tau_i}\norm{\hh_i-h_i}^2+(\hh_i-h_i)^\top e+\frac{\tau_i}{2}\dual{e}^2,
+\end{equation}
+where \(e=e_{\rm semi}\) if the client follows its own system and \(e=\bar e\)
+if it holds the forecast-free portfolio built on the same proxy. The cross term
+averages to zero across clients, because
+\(\sum_i s_i(\hh_i-h_i)=\bar\eta=0\). Exit therefore shrinks the forecast term
+from \(\tfrac{\tau_i}{2}\kappa^2\) to \(\tfrac{\tau_i}{2}(1-\phi)^2\kappa^2\) and
+leaves the hedge term untouched.
+
+\paragraph{Compounding.}
+Under the two logarithmic mandates of \Cref{prop:clock}, \(\bar h=0\) and
+\(\bar\tau=1\), so \(w_i^{\rm ff}=m\) and aggregate wealth \(W_t\) earns the
+market return. Without flows, the informed group's relative wealth is
+\((W_t^I/W_0^I)/(W_t/W_0)=x_t/x_0\le 1/x_0\), and the biased group's is
+\((1-x_t)/(1-x_0)\). Since \(\ell_t/t\to\kappa^2/2\) a.s.\ by \eqref{eq:clock},
+\(t^{-1}\log(1-x_t)\to-\kappa^2/2\): the informed group's lifetime gain over
+the market is bounded, while the biased group's relative wealth decays
+exponentially. Medians follow by evaluating \(x_t\) at the median log odds
+\(\ell_0+\tfrac{1}{2}\kappa^2 t\), because relative wealth is monotone in
+\(\ell_t\).
+
+\subsection{Self-aware semi-intelligent investors who learn from prices}\label{app:semi_ree}
+
+\Cref{prop:semi_bar} lets semi-intelligent clients act on their forecasts as if
+prices carried no better information. Consider the opposite case. A single
+asset pays \(\theta=\mu_0+s+\varepsilon\), with \(s\sim N(0,\sigma_s^2)\) and
+\(\varepsilon\sim N(0,\sigma_\varepsilon^2)\), against random supply
+\(x\sim N(0,\sigma_x^2)\). All investors have CARA risk aversion \(\gamma\). A
+share \(\phi\in(0,1]\) owns the superintelligent system, which observes
+everything knowable, \(s\). The remaining share observes only
+\(y=s+\eta\), where \(\eta\sim N(0,\sigma_\eta^2)\) is the common error of their
+weaker system. They know this and read the price \(P\). The variables
+\((s,\varepsilon,\eta,x)\) are independent.
+
+\begin{proposition}[Self-aware semi-intelligence]\label{prop:app_semi_ree}
+In the linear rational-expectations equilibrium, the ex-ante
+certainty-equivalent gap between a superintelligent and a semi-intelligent
+investor is
+\begin{equation}\label{eq:semi_ree}
+  G(\phi)=\frac{1}{2\gamma}\log\!\Big(1+\frac{V(\phi)}{\sigma_\varepsilon^2}\Big),
+  \qquad
+  \frac{1}{V(\phi)}=\frac{1}{\sigma_s^2}+\frac{1}{\sigma_\eta^2}
+    +\frac{\phi^2}{\gamma^2\sigma_\varepsilon^4\sigma_x^2}.
+\end{equation}
+It is strictly decreasing in adoption \(\phi\), and for every \(\phi>0\) it
+tends to zero as \(\sigma_x\to 0\).
+\end{proposition}
+
+\begin{proof}
+Given \(s\), the price is a function of \((s,\eta,x)\) and says nothing about
+\(\varepsilon\), so a superintelligent investor demands
+\((\mu_0+s-P)/(\gamma\sigma_\varepsilon^2)\). Semi-intelligent demand is some
+function \(D(y,P)\). Clearing,
+\(\phi(\mu_0+s-P)/(\gamma\sigma_\varepsilon^2)+(1-\phi)D(y,P)=x\), depends on
+\((s,x)\) only through \(q=s-\gamma\sigma_\varepsilon^2x/\phi\). Observing
+\((y,P)\) is therefore equivalent to observing \((y,q)\), two signals of \(s\)
+with independent noise of variances \(\sigma_\eta^2\) and
+\(\gamma^2\sigma_\varepsilon^4\sigma_x^2/\phi^2\), which gives
+\(\Var(s\mid y,P)=V(\phi)\).
+
+Conditional on \((y,P)\), let \(X=\mu_0+s-P\sim N(M,V)\). An investor with
+conditional mean excess payoff \(M\) and variance \(\sigma_\varepsilon^2+V\) has
+expected utility \(-\exp\{-M^2/[2(\sigma_\varepsilon^2+V)]\}\), up to initial
+wealth. The superintelligent investor's is
+\(-\E[\exp\{-X^2/(2\sigma_\varepsilon^2)\}\mid y,P]
+=-(1+V/\sigma_\varepsilon^2)^{-1/2}\exp\{-M^2/[2(\sigma_\varepsilon^2+V)]\}\).
+The ratio is the same for every \((y,P)\), as in
+\citet{GrossmanStiglitz1980}, so it also holds ex ante, and taking
+\(-\gamma^{-1}\log\) gives \eqref{eq:semi_ree}. Monotonicity in \(\phi\) and the
+limit are immediate from \(V(\phi)\).
+\end{proof}
+
+Unaware investors face a gap that does not depend on \(\phi\); self-aware
+investors face one that shrinks as superintelligence spreads, because better
+informed trading makes prices a better teacher. At \(\gamma=2\),
+\(\sigma_s=\sigma_\eta=10\%\), \(\sigma_\varepsilon=15\%\), and \(\sigma_x=1\),
+the gap falls from \(502\)~bp as \(\phi\to 0\) to \(322\)~bp at \(\phi=0.5\) and
+\(155\)~bp at \(\phi=1\), where supply noise alone keeps prices from revealing
+\(s\). (These are one-period payoff units and are not comparable with
+\Cref{tab:semi}.)
