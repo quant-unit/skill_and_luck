@@ -326,14 +326,20 @@ falling from \(1.000\) at \(5\)~years to \(0.707\) at \(10\), \(0.500\) at
 \(20\), and \(0.316\) at \(50\)~years; in mean-squared units, \(p/T_{\rm post}\)
 falls from \(1.00\) to \(0.10\)). When AI itself transforms the real economy, it triggers
 precisely the structural break of part~(ii), discarding decades of pre-AI
-training data. Moreover, over a fixed calendar span \(T_{\rm cal}\), an
-\(h\)-year cash-flow forecasting horizon yields only \(T_{\rm cal}/h\)
-non-overlapping observations, scaling the diffuse per-period floor to
-\(p h/T_{\rm cal}\)---a twelvefold increase moving from quarterly (\(h=0.25\))
-to three-year (\(h=3\)) horizons---which explains
+training data. Notice a sharp horizon distinction. Under the i.i.d.\ constant-\(X\)
+specification of \Cref{prop:char_floor}, aggregating quarterly dividends into
+three-year blocks leaves the sufficient statistic \((d_{T_{\rm cal}}-d_0)/T_{\rm cal}\)
+and the annualized loading error \(p/T_{\rm cal}\) unchanged (as in
+\citealp{Merton1980}). Once firm characteristics \(X_t\) vary over time and
+forecasters estimate \emph{horizon-specific} predictive mappings
+\(\Delta_h d_{t,t+h}=X_t\theta_h+\varepsilon_{t,t+h}\), however, a fixed
+calendar span \(T_{\rm cal}\) supplies only \(T_{\rm cal}/h\) non-overlapping
+cross-sections---twelve times fewer at three-year (\(h=3\)) than at quarterly
+(\(h=0.25\)) horizons, scaling the per-horizon diffuse floor as
+\(p h/T_{\rm cal}\)---which helps explain
 % Replication: horizon_tilt.txt
-inside our epistemic framework why AI-adopting mutual funds disproportionately
-gain accuracy at short horizons \citep{HuangYou2026}. This complements \citet{MartinNagel2022}---where high-dimensional
+why AI-adopting mutual funds disproportionately gain accuracy at short horizons
+\citep{HuangYou2026}. This complements \citet{MartinNagel2022}---where high-dimensional
 characteristic learning causes in-sample efficiency rejections even under exact
 Bayesian updating---and \citet[Propositions~3--6, Lemma~3]{DouEtAl2026}, who
 show that Q-learning AI traders without private signals can earn less than
@@ -923,9 +929,11 @@ growth (\(e>0\)) and existential risk (\(\lambda_x>0\)) both raise real
 interest rates, when \(\psi_{\rm EIS}>1\) they push long-duration equity
 multiples \(P_2^*/P_1^*\) in \emph{opposite} directions
 (\(\partial\tilde e/\partial e>0\) versus \(\partial\tilde e/\partial\lambda_x=-1<0\)):
-at \(\psi_{\rm EIS}=1.5\) in our \(\Pi_1^0=25,\Pi_2^0=50\) baseline, \(+1\)~pp
-growth lifts \(P_2/P_1\) from \(2.00\) to \(2.20\) whereas \(+1\)~pp
-existential hazard compresses it to \(1.67\).
+at \(\psi_{\rm EIS}=1.5\) in our \(\Pi_1^0=25,\Pi_2^0=50\) baseline
+(\Cref{fig:endogenous_m}), \(+1\)~pp growth lifts the endogenous-weight ratio
+\(P_2^*/P_1^*\) from \(2.00\) to \(2.11\) whereas \(+1\)~pp existential hazard
+compresses it to \(1.77\) (damped relative to the fixed-\(c_k\) shifts to
+\(2.20\) and \(1.67\)).
 % Replication: new_extensions.txt
 Empirically, \citet{AndrewsFarboodi2026} find that long-term Treasury and TIPS
 yields \emph{fall} around frontier AI releases judged to accelerate progress,

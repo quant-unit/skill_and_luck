@@ -17,27 +17,31 @@ New analytical extensions for On the Superintelligent Portfolio
 2. Existential risk lambda_x in rem:eis and prop:payout
 ----------------------------------------------------------------------------------------
   A. rem:eis separation of aligned-TAI growth optimism (e=+1 pp) vs x-risk (lambda_x=+1 pp)
-     Baseline multiples Pi_1^0=25, Pi_2^0=50 (P_2/P_1 = 2.00).
-     psi_EIS |   dr(e) e_tilde(e)  P2/P1(e) | dr(lam) e_tilde(lam) P2/P1(lam)
-        0.50 |  +2.00%     -1.00%     1.667 |  +1.00%       -1.00%      1.667
-        0.74 |  +1.35%     -0.35%     1.851 |  +1.00%       -1.00%      1.667
-        1.00 |  +1.00%     +0.00%     2.000 |  +1.00%       -1.00%      1.667
-        1.50 |  +0.67%     +0.33%     2.200 |  +1.00%       -1.00%      1.667
-        3.00 |  +0.33%     +0.67%     2.500 |  +1.00%       -1.00%      1.667
-     Note: for psi_EIS > 1, e > 0 and lambda_x > 0 BOTH raise r, yet move P_2/P_1 in OPPOSITE directions.
+     Baseline multiples Pi_1^0=25, Pi_2^0=50 (P_2^*/P_1^* = 2.00).
+     psi_EIS |   dr(e)    et(e)  endo(e)   fix(e) | dr(lam)  et(lam)  endo(l)   fix(l)
+        0.50 |  +2.00%   -1.00%    1.769    1.667 |  +1.00%   -1.00%    1.769    1.667
+        0.74 |  +1.35%   -0.35%    1.905    1.851 |  +1.00%   -1.00%    1.769    1.667
+        1.00 |  +1.00%   +0.00%    2.000    2.000 |  +1.00%   -1.00%    1.769    1.667
+        1.50 |  +0.67%   +0.33%    2.111    2.200 |  +1.00%   -1.00%    1.769    1.667
+        3.00 |  +0.33%   +0.67%    2.250    2.500 |  +1.00%   -1.00%    1.769    1.667
+     Note: for psi_EIS > 1, e > 0 and lambda_x > 0 BOTH raise r, yet move P_2^*/P_1^* in OPPOSITE directions.
+     At psi_EIS = 1.5, endogenous-weight P_2^*/P_1^* moves 2.00 -> 2.11 (growth) vs 1.77 (x-risk),
+     damped relative to fixed-c_k (2.20 vs 1.67).
 
-  B. prop:payout survival cutoff: delta_eff = delta + psi_EIS * lambda_x > kappa^2 / 2
+  B. prop:payout survival cutoff under subjective extinction hazard lambda_x:
+     Ramsey endogenous r (dr = dlam_x): eff_gap = delta + lam_x (EIS cancels identically)
+     Fixed-r partial equilibrium:       eff_gap = delta + psi_EIS * lam_x
      Market benchmark: kappa = 1/15 (1 pp error, 15% vol) => kappa^2/2 = 22.22 bp/yr.
-      delta   psi  lam_x  eff_gap  net_drift  T_half_odds  crit_err_pp  crit_Tz_yr
-       0.0%  1.00   0.0%     0.0bp     +22.2bp     311.9 yr       0.00pp         inf
-       0.0%  1.00   1.0%   100.0bp     -77.8bp      89.1 yr       2.12pp    200.0 yr
-       0.0%  0.74   1.0%    74.0bp     -51.8bp     133.9 yr       1.82pp    270.3 yr
-       4.0%  1.00   0.0%   400.0bp    -377.8bp      18.3 yr       4.24pp     50.0 yr
-       4.0%  1.00   0.5%   450.0bp    -427.8bp      16.2 yr       4.50pp     44.4 yr
-       4.0%  1.00   1.0%   500.0bp    -477.8bp      14.5 yr       4.74pp     40.0 yr
-       4.0%  0.74   1.0%   474.0bp    -451.8bp      15.3 yr       4.62pp     42.2 yr
-       4.0%  1.00   2.0%   600.0bp    -577.8bp      12.0 yr       5.20pp     33.3 yr
-     At psi=1, lam_x=1% (100 bp/yr) alone exceeds 1 pp market edge (22.2 bp/yr) by 4.50x.
+         regime  delta   psi  lam_x  eff_gap  net_drift  T_half_odds  crit_err_pp  crit_Tz_yr
+           base   0.0%  1.00   0.0%     0.0bp     +22.2bp     311.9 yr       0.00pp         inf
+         Ramsey   0.0%  0.74   1.0%   100.0bp     -77.8bp      89.1 yr       2.12pp    200.0 yr
+        fixed-r   0.0%  0.74   1.0%    74.0bp     -51.8bp     133.9 yr       1.82pp    270.3 yr
+           base   4.0%  1.00   0.0%   400.0bp    -377.8bp      18.3 yr       4.24pp     50.0 yr
+         Ramsey   4.0%  1.00   0.5%   450.0bp    -427.8bp      16.2 yr       4.50pp     44.4 yr
+         Ramsey   4.0%  0.74   1.0%   500.0bp    -477.8bp      14.5 yr       4.74pp     40.0 yr
+        fixed-r   4.0%  0.74   1.0%   474.0bp    -451.8bp      15.3 yr       4.62pp     42.2 yr
+         Ramsey   4.0%  1.00   2.0%   600.0bp    -577.8bp      12.0 yr       5.20pp     33.3 yr
+     Under Ramsey adjustment, lam_x=1% (100 bp/yr) alone exceeds 1 pp market edge (22.2 bp/yr) by 4.50x for every psi_EIS (cutoff 4.74 pp with 4% withdrawal; 4.62 pp at fixed r, psi=0.74).
 
 3. Unknown-direction learning (DNX S_OPT) in prop:clock and prop:payout (T = 50 yr)
 ----------------------------------------------------------------------------------------

@@ -960,12 +960,91 @@ def check_risk_loop() -> None:
         slope_picard = 1.0 + (moments_u_space(0.895, sb + hs)[0] - moments_u_space(0.895, sb - hs)[0]) / (4.0 * hs * sb)
         log(f"         phi=0.895 {label_b}: shock-space verified; Picard dE[u^2]/dv* = {slope_picard:.4f}.")
 
-    # Robustness of two-branch window at higher feedback
+    # Robustness of two-branch window at higher feedback (annual)
     for lam_r, rv_r, p1, p2 in [(0.12, 0.85, 0.790, 0.820), (0.08, 0.90, 0.785, 0.820)]:
         dv_r = rho / (1.0 - rho * rv_r)
         pe = bisect_root(lambda p: moments_u_space(p, sigma_limit_for(p, lam_r, dv_r) - 1e-10, lam_r, dv_r)[0], p1, p2)
         pt = bisect_root(lambda p: moments_u_space(p, turning_sig(p, lam_r, dv_r), lam_r, dv_r)[0], pe, p2)
         log(f"         Robustness (lam={lam_r:.2f}, rho_v={rv_r:.2f}): two-branch window [{pe:.5f}, {pt:.5f}] (width {(pt-pe)*100:.2f} pp).")
+
+    # Two-sided time-unit, persistence, and rebalancing-frequency sensitivity (Table 8 Panel B)
+    def solve_risk_general(sig0_g: float, lam_g: float, rho_g: float, rhov_g: float):
+        dv_g = rho_g / (1.0 - rho_g * rhov_g)
+        u_g = np.linspace(-30.0 * sig0_g, 30.0 * sig0_g, 6001)
+        du_g = float(u_g[1] - u_g[0])
+
+        def slim_g(phi_v: float) -> float:
+            a_v = 1.0 - (1.0 - phi_v) * lam_g
+            return 8.0 * tau_bar * math.sqrt(1.0 - phi_v) * (a_v ** 1.5) / (
+                3.0 * math.sqrt(3.0 * lam_g) * phi_v * dv_g
+            )
+
+        def mom_g(phi_v: float, sig_v: float):
+            v_s = sig_v * sig_v
+            x_u = lam_g * ((u_g / sig_v) ** 2 - 1.0)
+            den = 1.0 + (1.0 - phi_v) * x_u
+            gp = 1.0 + 2.0 * dv_g * phi_v * lam_g / tau_bar * u_g / (den ** 2)
+            dc_u = (v_s / tau_bar) * phi_v * x_u / den
+            g0 = u_g + dv_g * dc_u
+            fac = gp * du_g / (math.sqrt(2.0 * math.pi) * sig0_g)
+            mc_v = 0.0
+            for _ in range(30):
+                gv = g0 - dv_g * mc_v
+                w = fac * np.exp(-0.5 * (gv / sig0_g) ** 2)
+                mean_u = float(w @ u_g)
+                if abs(mean_u) < 1e-13:
+                    break
+                mc_v -= mean_u / (float(w @ (u_g * gv)) * dv_g / (sig0_g * sig0_g))
+            var_u = float(w @ (u_g ** 2))
+            skew_u = float(w @ (u_g ** 3)) / (var_u ** 1.5)
+            return var_u - v_s, skew_u
+
+        def has_eq(phi_v: float) -> bool:
+            sl = slim_g(phi_v)
+            if sl <= sig0_g:
+                return False
+            grid_s = np.linspace(sig0_g, min(sl * (1.0 - 1e-9), sig0_g * 2.5), 140)
+            return min(mom_g(phi_v, float(sv))[0] for sv in grid_s) <= 0.0
+
+        lo_p, hi_p = 0.01, 0.99999
+        for _ in range(36):
+            mid_p = 0.5 * (lo_p + hi_p)
+            if has_eq(mid_p):
+                lo_p = mid_p
+            else:
+                hi_p = mid_p
+        phi_t = 0.5 * (lo_p + hi_p)
+
+        sk80 = None
+        if phi_t > 0.80:
+            sl80 = slim_g(0.80)
+            grid80 = np.linspace(sig0_g, min(sl80 * (1.0 - 1e-9), sig0_g * 2.0), 160)
+            for idx in range(len(grid80) - 1):
+                g_a = mom_g(0.80, float(grid80[idx]))[0]
+                g_b = mom_g(0.80, float(grid80[idx + 1]))[0]
+                if g_a * g_b <= 0.0:
+                    s_sol = bisect_root(lambda sv: mom_g(0.80, sv)[0], float(grid80[idx]), float(grid80[idx + 1]), iters=42)
+                    sk80 = mom_g(0.80, s_sol)[1]
+                    break
+        return dv_g, sk80, phi_t
+
+    log("         Time-unit, persistence, and frequency sensitivity (sigma_ann=15%, tau=0.5):")
+    sens_cases = [
+        ("Annual, 4.3-yr HL (baseline)", 0.15, 0.08, 0.96, 0.85),
+        ("Annual, 1.0-yr HL", 0.15, 0.08, 0.96, 0.50),
+        ("Annual, 0.5-yr HL", 0.15, 0.08, 0.96, 0.25),
+        ("Annual, 6.6-yr HL", 0.15, 0.08, 0.96, 0.90),
+        ("Annual, 4.3-yr HL, lam=0.12", 0.15, 0.12, 0.96, 0.85),
+        ("Monthly, 4.3-mo HL (rhov=0.85)", 0.15 / math.sqrt(12.0), 0.08, 0.96 ** (1.0 / 12.0), 0.85),
+        ("Monthly, 1.0-yr HL (rhov=0.944)", 0.15 / math.sqrt(12.0), 0.08, 0.96 ** (1.0 / 12.0), 0.5 ** (1.0 / 12.0)),
+        ("Monthly, 13.5-mo HL (rhov=0.95)", 0.15 / math.sqrt(12.0), 0.08, 0.96 ** (1.0 / 12.0), 0.95),
+        ("Daily (252), 3-mo HL, lam=0.06", 0.15 / math.sqrt(252.0), 0.06, 0.96 ** (1.0 / 252.0), 0.5 ** (1.0 / 63.0)),
+        ("Daily (252), 6-mo HL, lam=0.06", 0.15 / math.sqrt(252.0), 0.06, 0.96 ** (1.0 / 252.0), 0.5 ** (1.0 / 126.0)),
+    ]
+    for lbl, s0_g, l_g, r_g, rv_g in sens_cases:
+        dv_g, sk80_g, pt_g = solve_risk_general(s0_g, l_g, r_g, rv_g)
+        sk_s = f"{sk80_g:+.3f}" if sk80_g is not None else "folded"
+        log(f"           {lbl:<32s} rho_v={rv_g:.4f} D_v={dv_g:6.2f} skew(0.8)={sk_s:>7s} phi_turn={pt_g:.4f}")
 
     # Verify non-monotone B(phi) for lambda = 0.99 > (2+sqrt(3))/4
     def B_val(phi: float, lam_v: float, sv: float, dv_over_tau: float) -> float:

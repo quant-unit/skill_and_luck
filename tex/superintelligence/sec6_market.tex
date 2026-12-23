@@ -178,7 +178,7 @@ excluded workers hold safe cash, parts~(i)--(ii) carry over verbatim at fixed
 \(r\) with \(\bar\tau\) replaced by \(s_P\bar\tau\) (where
 \(s_P=1-s_W(1-\phi_P)\) is participating wealth share) and \(h_{\rm eff}\)
 replaced by \(\phi_P s_W(1-\theta_{\rm tr})\eta\). Both AI's valuation tilt and
-its complementarity with shared optimism then shrink strictly with \(\phi_P\)
+its complementarity with shared optimism then shrink strictly as \(\phi_P\) falls
 and vanish at \(\phi_P=0\)---the limited-participation corner studied by
 \citet{Maresca2026}, where excluded workers cannot buy equity to hedge
 automation and displacement is anticipated rather than traded. Moreover, the
@@ -553,18 +553,27 @@ Two forces widen this survival barrier substantially:
     sparse error on \(10\) of \(500\) stocks (\(S_{\rm OPT}/\kappa=0.033\)),
     selection drift slows by a factor of \(901\) (\(55.6\) to \(0.06\)~bp/year).
     % Replication: new_extensions.txt
-  \item \emph{Subjective existential risk.} Under Epstein--Zin preferences, a
-    constant extinction hazard \(\lambda_x>0\) \citep{ChowHalperinMazlish2026}
-    raises a living human principal's consumption-payout rate by
-    \(\psi_{\rm EIS}\lambda_x\) (\(=\lambda_x\) under logarithmic utility),
-    whereas a perpetual autonomous AI pool keeps \(c_A=0\). Conditional on
-    survival, the informed human fund therefore loses pricing power whenever
-    \(\delta+\psi_{\rm EIS}\lambda_x>\kappa^2/2\). At \(\psi_{\rm EIS}=1\), a
-    \(1\%\) annual subjective hazard (\(100\)~bp/year) alone exceeds a \(1\)~pp
-    market-forecasting edge (\(22.2\)~bp/year) by \(4.5\times\) (halving median
-    wealth odds in \(89.1\)~years); added to a \(4\%\) retirement withdrawal
-    rate, surviving requires a rival market error above \(4.74\)~pp rather than
-    \(4.24\)~pp (\(T_z<40\)~years, or \(4.62\)~pp at \(\psi_{\rm EIS}=0.74\)).
+  \item \emph{Subjective existential risk.} Under Epstein--Zin preferences
+    (\Cref{app:participation}), a living human principal's consumption--wealth
+    ratio obeys
+    \(c_i^{\rm cw}=\psi_{\rm EIS}(\delta_{\rm pref}+\lambda_x)+(1-\psi_{\rm EIS})(r+U_i^*)\),
+    whereas a perpetual autonomous AI pool keeps \(c_A=0\). Under the Ramsey
+    rate response of \Cref{rem:eis} and \citet{ChowHalperinMazlish2026}
+    (\(\partial r/\partial\lambda_x=1\)), the intertemporal-substitution
+    factor cancels identically---\(\partial c_i^{\rm cw}/\partial\lambda_x=\psi_{\rm EIS}+(1-\psi_{\rm EIS})=1\)---so
+    a constant extinction hazard \(\lambda_x>0\) raises the human payout rate
+    one-for-one for \emph{every} \(\psi_{\rm EIS}>0\), and conditional on
+    survival the human fund loses pricing power whenever
+    \(\delta+\lambda_x>\kappa^2/2\). A \(1\%\) annual subjective hazard
+    (\(100\)~bp/year) alone exceeds a \(1\)~pp market-forecasting edge
+    (\(22.2\)~bp/year) by \(4.5\times\) (halving median wealth odds in
+    \(89.1\)~years); added to a \(4\%\) retirement withdrawal rate, surviving
+    requires a rival market error above \(4.74\)~pp rather than \(4.24\)~pp
+    (\(T_z<40\)~years) regardless of \(\psi_{\rm EIS}\). (Only if the safe rate
+    \(r\) stays fixed---for instance, if a small human cohort holds an
+    idiosyncratic hazard belief---does the shift attenuate to
+    \(\psi_{\rm EIS}\lambda_x\), giving a \(4.62\)~pp cutoff at
+    \(\psi_{\rm EIS}=0.74\).)
     % Replication: new_extensions.txt
 \end{itemize}
 

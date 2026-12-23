@@ -170,9 +170,9 @@ while hedging stays below \(2\%\) of active variance at \(\phi=0.50\) before
 surging to \(59.0\%\) at \(\phi=0.95\) and \(97.3\%\) at \(\phi=0.99\).
 Panel~(b): independent unbiased humans (\(\sigma_H^2=0.09\), \(225\)~bp average
 loss) versus a shared system nine times more accurate
-(\(\sigma_{\rm AI}^2=0.01\), \(25\)~bp). Every switcher gains \(200\)~bp,
-driving \(\phi\to 1\) even as the consensus pricing error climbs from \(0\) to
-\(25\)~bp.}
+(\(\sigma_{\rm AI}^2=0.01\), \(25\)~bp). Every switcher gains \(200\)~bp privately,
+driving \(\phi\to 1\) even as the consensus pricing-error wedge
+\(\tfrac{\bar\tau}{2}\dual{\bar e(\phi)}^2\) climbs from \(0\) to \(25\)~bp.}
 \label{fig:phase_transition}
 \end{figure}
 
@@ -205,8 +205,12 @@ them into an exact consensus price. Suppose a shared AI model is nine times
 more accurate (\(\sigma_{\rm AI}^2=0.01\)), giving every investor a
 \(200\)~bp/year private incentive to switch at \(\bar\tau=0.5\). Adoption tips
 all the way to \(\phi=1\): individual loss drops from \(225\)~bp to \(25\)~bp,
-yet the consensus pricing-error component rises from \(0\) to \(25\)~bp.
-Individually rational adoption destroys the wisdom of crowds. By
+yet the consensus pricing-error component \(\tfrac{\bar\tau}{2}\dual{\bar e(\phi)}^2\)
+rises from \(0\) to \(25\)~bp. Individually rational adoption destroys the wisdom
+of crowds (and while that \(25\)~bp is a private price-taking benchmark under
+fixed supply rather than a pure-exchange portfolio loss, the underlying consensus
+error \(\bar e\) directly drives real-investment misallocation in
+\Cref{prop:diversity,prop:q_dwl}). By
 \Cref{cor:finite_N}, this does not rely on exact continuum cancellation
 (\(e_H=0\)): with a fixed pool of \(N\) equal legacy managers whose capital
 shrinks proportionally, \(\sigma_H^2=0.09\) and \(\sigma_{\rm AI}^2=0.01\)
@@ -388,17 +392,27 @@ preserved identically, while true expected returns shift by \(-\Delta z\).
 \end{theorem}
 
 The proof is in \Cref{app:loss_proof} (as the \(\bar\eta=0\) specialization of
-the general loss identity). Two sharp lessons emerge. First, when
+the general loss identity). Three sharp lessons emerge. First, when
 \(K_\delta>J>0\) at fixed \(z\), better advice on \emph{both} forecasts and
 client disclosure \emph{raises} aggregate tracking error \(\sqrt{D}\) and
 \emph{lowers} average financial log growth \(\bar g\), while strictly making
 clients better off: the new dispersion insures off-balance-sheet liabilities
 invisible to a financial return series. (Under binding short-sale limits,
 disclosure can instead reduce \(\sqrt{D}\) while still raising welfare; see
-\Cref{app:shortsale}.) Second, note the asymmetry in \(\bar U\) versus \(L\): a
-common bullish shift (\(m^\top\Delta z>0\)) lowers forward \(\mu\) and forward
-\(\bar U\), whereas a bearish shift raises forward \(\bar U\) (without booking
-the initial price drop); decision loss \(L\) rises symmetrically in \(\pm z\).
+\Cref{app:shortsale}.) Second, the three terms of \(L\) do \emph{not} play the
+same welfare role. Disagreement and unobserved hedges genuinely reduce aggregate
+client utility \(\bar U\) (via \(-G_{\rm inf}\)), whereas the common-error term
+\(\tfrac{\bar\tau}{2}\dual{z}^2\) never enters \(\bar U'-\bar U\): because
+market clearing fixes aggregate holdings at \(m\), everyone cannot simultaneously
+move into cash, so \(\tfrac{\bar\tau}{2}\dual{z}^2\) is a \emph{private
+price-taking oracle benchmark} (what one small informed investor could gain at
+given prices) rather than an aggregate pure-exchange portfolio loss
+(\Cref{prop:diversity}). True social welfare costs of a shared wedge \(z\) arise
+once distorted prices guide physical investment (\Cref{sec:incidence}). Third,
+note the resulting asymmetry in \(\bar U\) versus \(L\): a common bullish shift
+(\(m^\top\Delta z>0\)) lowers forward \(\mu\) and forward \(\bar U\), whereas a
+bearish shift raises forward \(\bar U\) (without booking the initial price
+drop), while private decision loss \(L\) rises symmetrically in \(\pm z\).
 
 \begin{table}[htbp]
 \centering
@@ -431,24 +445,28 @@ Matching value \(\calV_{\rm match}\) (bp) & 0.0 & 0.0 & 72.0 & 72.0 & 72.0 \\
 \end{table}
 
 \Cref{fig:regimes} (in \Cref{sec:intro}) and \Cref{tab:regimes} summarize the
-four observationally equivalent equilibria at our baseline \(\tau=0.5\)
-(\(\gamma=2\), clearing premium \(4.50\%\), \(S_M=0.30\)). Notice a classic
-real-world illustration: a pension plan owing wage-linked benefits overweights
-stock~1 (\(h_{A,1}=+0.3\), holding \(80\%\)), while a worker whose salary
-covaries with that industry underweights it (\(h_{B,1}=-0.3\), holding
-\(20\%\)). Moving from A (disagreement, \(e_1=-e_2=2\Sigma d\)) to B (exact
-forecasts and full disclosure) eliminates \(36\)~bp of disagreement loss and
-\(36\)~bp of hedge loss (\(72\)~bp total) without altering the \(80\%/20\%\)
-distribution of holdings. Adding a \(1\)~pp uniform overestimate (C\(_\mu\))
-leaves holdings, forecasts, and risk models unchanged while cutting true
-\(\mu\) from \(4.50\%\) to \(3.50\%\) and imposing \(L=11.1\)~bp/year---what an
-informed \(\tau=0.5\) client recovers by shifting \(2/9\) (\(22.2\%\)) of
-wealth into cash. (Offsetting the entire \(72\)~bp gain from A to B would
-require a uniform error of \(2.55\)~pp per stock.) Finally, replacing the mean
-error with \(\Shat=\tfrac{7}{9}\Sigma\) (C\(_\Sigma\), \(\hat\sigma_M=13.23\%\))
-produces the exact same holdings, the exact same true drift \(3.50\%\), and the
-exact same \(11.1\)~bp loss---while scoring \emph{perfectly} on any test of
-expected-return forecasts.
+four equilibria sharing the exact same marginal holdings distribution at our
+baseline \(\tau=0.5\) (\(\gamma=2\), clearing premium \(4.50\%\), \(S_M=0.30\))---within
+which Regimes~B and~C\(_\mu\) also coincide on cell-level holdings, stated
+forecasts, and risk models. Notice a classic real-world illustration: a pension
+plan owing wage-linked benefits overweights stock~1 (\(h_{A,1}=+0.3\), holding
+\(80\%\)), while a worker whose salary covaries with that industry underweights
+it (\(h_{B,1}=-0.3\), holding \(20\%\)). Moving from A (disagreement,
+\(e_1=-e_2=2\Sigma d\)) to B (exact forecasts and full disclosure) eliminates
+\(36\)~bp of disagreement loss and \(36\)~bp of hedge loss (\(72\)~bp total of
+aggregate welfare gain) without altering the \(80\%/20\%\) marginal distribution
+of holdings. Adding a \(1\)~pp uniform overestimate (C\(_\mu\)) leaves holdings,
+forecasts, and risk models unchanged while cutting true \(\mu\) from \(4.50\%\)
+to \(3.50\%\) and creating a private decision loss of \(L=11.1\)~bp/year---what
+one informed \(\tau=0.5\) client could recover at prevailing prices by shifting
+\(2/9\) (\(22.2\%\)) of wealth into cash, even though aggregate pure-exchange
+utility retains the full \(72\)~bp risk-sharing gain over Regime~A. (Generating
+a private decision-loss wedge \(L\) of the same \(72\)~bp scale would require a
+uniform error of \(2.55\)~pp per stock.) Finally, replacing the mean error with
+\(\Shat=\tfrac{7}{9}\Sigma\) (C\(_\Sigma\), \(\hat\sigma_M=13.23\%\)) produces
+the exact same holdings, the exact same true drift \(3.50\%\), and the exact
+same \(11.1\)~bp decision-loss wedge---while scoring \emph{perfectly} on any
+test of expected-return forecasts.
 
 \subsection{Human agency and hidden risk tolerance}\label{sec:hidden_tau}
 
@@ -962,7 +980,7 @@ Pure risk-sharing and hedging tool: liability hedge \(h_i\), scaled residual mar
 \((m-\bar h)/\bar\tau\); coincides with \(m^*\) only under the knife-edge condition \(\bar h=(1-\bar\tau)m\), eq.~\eqref{eq:gop_cond}. &
 Endogenous cap weights priced by human risk tolerance \(\bar\tau\), aggregate hedges \(\bar h\), and foresight \(H\). \\[4pt]
 Universal monoculture (\(\phi\to 1\), shared \(z\neq 0\)) &
-Identical holdings to unbiased regime under fixed \(m\), yet incurs hidden decision loss \(\tfrac{\bar\tau}{2}\dual{z}^2\) (\Cref{thm:welfare}); mitigated only by pooling independent models (\Cref{prop:diversity}). &
+Identical holdings to unbiased regime under fixed \(m\), yet creates a hidden price-taking decision-loss wedge \(\tfrac{\bar\tau}{2}\dual{z}^2\) (\Cref{thm:welfare}) and real-allocation waste (\Cref{prop:q_dwl}); mitigated only by pooling independent models (\Cref{prop:diversity}). &
 Shifted by \(-\Sigma^{-1}z\) (moving toward cash under uniform optimism); higher log growth with lower arithmetic return. &
 Duration-amplified weight tilt toward long-duration stocks (\Cref{thm:endo_gordon}); exact spread forecasts hide level overvaluation. \\
 \bottomrule

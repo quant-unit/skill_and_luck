@@ -355,9 +355,10 @@ shock \(\varepsilon_t\in\R\) admit a unique clearing return \(u_t\) (governed by
 \(\mathcal{B}(\phi;v^*)\le 1\))? And (b)~how many self-confirming pairs
 \((v^*,m_c)\) reproduce their own moments (\(\E[u_t]=0\), \(\E[u_t^2]=v^*\))?
 
-\Cref{fig:reflexivity} answers both questions at \(\sqrt{v_0}=15\%\),
-\(\bar\tau=0.5\), \(\rho=0.96\), \(\rho_v=0.85\) (\(D_v=5.22\)), and
-\(\lambda=0.08\) (\(\theta(1)=0.8348\)). To avoid inverting a steep response
+\Cref{fig:reflexivity} answers both questions at our running annual calibration
+(one period equals one year: \(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\),
+\(\rho=0.96\), \(\rho_v=0.85\)---a \(4.3\)-year volatility half-life---and
+\(\lambda=0.08\), giving \(D_v=5.22\) and \(\theta(1)=0.8348\)). To avoid inverting a steep response
 curve on coarse shock nodes, we solve the self-confirming moments via
 change-of-variables quadrature directly in \(u\)-space (density
 \(f_\varepsilon(g(u))\,g'(u)\) on \(6{,}001\) points over \([-6,6]\),
@@ -404,27 +405,55 @@ a numerical fold turning point near \(\phi_{\rm turn}=0.896095\)
 (\(\sqrt{v^*}=17.8958\%\), \(\min_u g'=0.0343>0\)), while the upper branch hits
 the clearing-map boundary \(\min_u g'=0\) near \(\phi_{\rm edge}=0.894453\)
 (continuing it further would require a selection rule in the multi-root shock
-band). This is high-precision numerical evidence tracing local branches rather
-than a formal global root count or bifurcation proof, and a single-start
-Picard iteration naturally misses the unstable upper branch. The phenomenon is
-not restricted to a single calibration: raising feedback sensitivity or
-persistence widens the two-branch window substantially, to
-\([0.7954,0.8100]\) (\(1.46\)~pp wide) at \((\lambda=0.12,\rho_v=0.85)\) and to
-\([0.7921,0.8025]\) (\(1.04\)~pp wide) at \((\lambda=0.08,\rho_v=0.90)\).
+band). This is high-precision numerical evidence tracing local branches rather than a
+formal global root count or bifurcation proof, and a single-start Picard
+iteration naturally misses the unstable upper branch.
+
+\paragraph{Period length, persistence, and rebalancing frequency.}
+While the global strict negative-skewness result of \Cref{thm:risk_loop}(ii)
+holds across the entire monotone regime for every positive calibration, the
+quantitative fold threshold \(\phi_{\rm turn}\) is governed by the dimensionless
+feedback product \(\sqrt{\lambda v_0}\,D_v/\bar\tau\) and therefore moves
+substantially with persistence and period length (\Cref{tab:risk_branches},
+Panel~B). At annual periods with \(\lambda=0.08\), raising persistence to
+\(\rho_v=0.90\) (\(6.6\)-year half-life) or sensitivity to \(\lambda=0.12\)
+widens the two-branch window to \([0.7921,0.8025]\) (\(1.04\)~pp) or
+\([0.7954,0.8100]\) (\(1.46\)~pp), pulling \(\phi_{\rm turn}\) near \(0.80\).
+Conversely, shortening the annual volatility half-life to \(1\)~year
+(\(\rho_v=0.50\)) or \(6\)~months (\(\rho_v=0.25\)) while freezing
+\(\lambda=0.08\) weakens \(\phi=0.80\) skewness to \(-0.205\) or \(-0.139\) and
+pushes the fold to \(\phi_{\rm turn}=0.990\text{--}0.995\). Crucially, however,
+at any fixed physical volatility half-life, \(D_v\) scales as \(1/\Delta t\)
+while per-period volatility \(\sqrt{v_0}\) scales as \(\sqrt{\Delta t}\), so the
+feedback intensity \(D_v\sqrt{v_0}\) scales as \(1/\sqrt{\Delta t}\). Evaluating
+the same risk engine at the \emph{monthly} or \emph{daily} frequencies at which
+EWMA and VaR models actually update therefore restores strong folds at
+empirically short half-lives: monthly updating at \(\lambda=0.08\) folds at
+\(\phi_{\rm turn}=0.913\) for a \(1\)-year half-life (\(\rho_v=0.944\)) and
+\(0.887\) for a \(13.5\)-month half-life (\(\rho_v=0.950\), matching
+\citealp{CampbellHentschel1992}), while daily RiskMetrics updating
+(\(\lambda=0.06\)) folds at \(\phi_{\rm turn}=0.922\) even with a \(3\)-month
+half-life and at \(0.703\) with a \(6\)-month half-life.
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Two self-confirming volatility equilibria near the moment fold
-(\Cref{thm:risk_loop}).} Baseline calibration (\(\sqrt{v_0}=15\%\),
-\(\bar\tau=0.5\), \(\rho=0.96\), \(\rho_v=0.85\), \(\lambda=0.08\)), computed by
-\(u\)-space change-of-variables quadrature (cross-checked at \(\phi=0.895\) by
-shock-space bisection to \(<10^{-10}\) moment residual). Every listed row has a
-strictly increasing clearing map (\(\min_u g'\ge 0\)).}
+\caption{\textbf{Closed-loop volatility fold and frequency/persistence sensitivity
+(\Cref{thm:risk_loop}).} Panel~A traces the two self-confirming equilibria near
+the moment fold in the annual baseline (\(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\),
+\(\rho=0.96\), \(\rho_v=0.85\), \(\lambda=0.08\)), computed by \(u\)-space
+quadrature (cross-checked at \(\phi=0.895\) by shock-space bisection to
+\(<10^{-10}\) residual); every row satisfies \(\min_u g'\ge 0\). Panel~B varies
+period length \(\Delta t\) (keeping annualized \(\sigma_{\rm ann}=15\%\),
+\(\rho=0.96^{\Delta t}\), \(\bar\tau=0.5\)), physical volatility half-life (HL),
+and update weight \(\lambda\), reporting skewness at \(\phi=0.80\) and the
+moment-fold turning point \(\phi_{\rm turn}\).}
 \label{tab:risk_branches}
 \small
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
+\multicolumn{6}{@{}l}{\textbf{A. Two self-confirming volatility equilibria near the baseline fold (annual)}}\\
+\midrule
 \textbf{Adoption \(\phi\) / branch} & \(\sqrt{v^*}\) (\%) & \(m_c\) & \(\min_u g'\) & \textbf{Skewness} & \textbf{Ex.\ kurtosis} \\
 \midrule
 \(89.000\%\) (lower, unique) & 16.9298 & \(-0.000245\) & 0.117480 & \(-1.534\) & 7.511 \\
@@ -434,6 +463,27 @@ strictly increasing clearing map (\(\min_u g'\ge 0\)).}
 \(89.600\%\) (upper, unstable) & 18.0676 & \(-0.000519\) & 0.025562 & \(-2.664\) & 20.511 \\
 \(89.500\%\) (upper, unstable) & 18.5391 & \(-0.000656\) & 0.005896 & \(-3.117\) & 26.071 \\
 \(89.445\%\) (upper edge, \(\min g'=0\)) & 18.7078 & \(-0.000708\) & 0.000000 & \(-3.274\) & 27.997 \\
+\bottomrule
+\end{tabular*}
+
+\vspace{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{B. Two-sided persistence and rebalancing-frequency sensitivity (\(\sigma_{\rm ann}=15\%\), \(\bar\tau=0.5\))}}\\
+\midrule
+\textbf{Period length \& persistence} & \(\lambda\) & \(\rho_v\) & \(D_v\) & \(\Skew(\phi=0.80)\) & \textbf{Fold \(\phi_{\rm turn}\)} \\
+\midrule
+Annual, \(0.5\)-yr HL (weak) & 0.08 & 0.2500 & 1.26 & \(-0.139\) & 0.995 \\
+Annual, \(1.0\)-yr HL (weak) & 0.08 & 0.5000 & 1.85 & \(-0.205\) & 0.990 \\
+Annual, \(4.3\)-yr HL (baseline) & 0.08 & 0.8500 & 5.22 & \(-0.738\) & 0.896 \\
+Annual, \(6.6\)-yr HL (strong) & 0.08 & 0.9000 & 7.06 & \(-2.093\) & 0.803 \\
+Annual, \(4.3\)-yr HL (reactive) & 0.12 & 0.8500 & 5.22 & \(-1.782\) & 0.810 \\
+\midrule
+Monthly, \(4.3\)-mo HL & 0.08 & 0.8500 & 6.52 & \(-0.210\) & 0.989 \\
+Monthly, \(1.0\)-yr HL & 0.08 & 0.9439 & 16.80 & \(-0.653\) & 0.913 \\
+Monthly, \(13.5\)-mo HL & 0.08 & 0.9500 & 18.72 & \(-0.788\) & 0.887 \\
+Daily (252), \(3\)-mo HL (RiskMetrics) & 0.06 & 0.9891 & 90.06 & \(-0.561\) & 0.922 \\
+Daily (252), \(6\)-mo HL (RiskMetrics) & 0.06 & 0.9945 & 177.05 & folded & 0.703 \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -554,8 +604,9 @@ liquidation risk), and policy concerns over deep-learning monoculture
 \end{axis}
 \end{tikzpicture}
 \caption{\textbf{Closed-loop risk-model equilibrium (\Cref{thm:risk_loop}).}
-Parameters: \(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\), \(\rho=0.96\),
-\(\rho_v=0.85\) (\(D_v=5.22\)), \(\lambda=0.08\). Panel~(a) plots the normal
+Annual baseline: \(\sqrt{v_0}=15\%\), \(\bar\tau=0.5\), \(\rho=0.96\),
+\(\rho_v=0.85\) (\(4.3\)-year half-life, \(D_v=5.22\)), \(\lambda=0.08\)
+(frequency and persistence sensitivity in \Cref{tab:risk_branches}, Panel~B). Panel~(a) plots the normal
 branch of \(u(\varepsilon)\) at fixed \((v^*,m_c)=(v_0,0)\): positive shocks are dampened,
 negative shocks are amplified, and at \(\phi=1.00\) the curve terminates at the
 fold \(\varepsilon_{\rm fold}=-31.83\%\) (\(-2.12\sigma\)). Panel~(b) traces
@@ -734,8 +785,8 @@ corrects for all its users via \(\alpha=G\), the long-run multiplier stays at
 \midrule
 \textbf{Concentrated} (small \(N=2\)) &
 \textbf{Oligopoly with diversity.} Strategic restraint limits \(R^2=54.9\%\),
-\(\lambda_K=0.436\) (high rents). Low echo; shared bias limited to the
-cross-model core. &
+\(\lambda_K=0.436\) (high rents). Echo falls only if distinct models have lower
+return reactivity \(\bar\psi\); shared bias limited to the cross-model core. &
 \textbf{Concentrated monoculture.} Despite \(79.4\%\) individual \(R^2\), price
 \(R^2=53.1\%\) (\(\lambda_K=0.421\)). Internalizes most of its echo
 (\(2.64\times\) under manager-level awareness), but faces highest risk of tacit
@@ -743,7 +794,9 @@ restraint \citep{CalvanoEtAl2020,DouGoldsteinJi2025}. \\[6pt]
 \textbf{Competitive} (large \(N=100\)) &
 \textbf{Wisdom of crowds.} Highest informativeness: \(R^2=87.8\%\)
 (\(\to 88.9\%\) as \(N\to\infty\), capped by the cross-model core),
-\(\lambda_K=0.099\). Low echo; rents competed away. &
+\(\lambda_K=0.099\). Echo stays low only if distinct models reduce aggregate
+return reactivity \(\bar\psi\) (otherwise \(N=100\) return-readers still echo);
+rents competed away. &
 \textbf{Competitive monoculture.} Capped at \(R^2=79.2\%\) (\(\to 80.0\%\) as
 \(N\to\infty\)), \(\lambda_K=0.089\). Zero rents, yet \emph{maximum}
 uninternalized echo (\(9.26\times\) at \(G=0.90\) under manager-level awareness)

@@ -97,6 +97,17 @@ Thm 5.4  Closed-loop risk model (sig_0=15.00%, tau=0.5, rho=0.96, rho_v=0.85, la
          phi=0.895 upper: shock-space verified; Picard dE[u^2]/dv* = 1.5270.
          Robustness (lam=0.12, rho_v=0.85): two-branch window [0.79536, 0.80999] (width 1.46 pp).
          Robustness (lam=0.08, rho_v=0.90): two-branch window [0.79211, 0.80254] (width 1.04 pp).
+         Time-unit, persistence, and frequency sensitivity (sigma_ann=15%, tau=0.5):
+           Annual, 4.3-yr HL (baseline)     rho_v=0.8500 D_v=  5.22 skew(0.8)= -0.738 phi_turn=0.8961
+           Annual, 1.0-yr HL                rho_v=0.5000 D_v=  1.85 skew(0.8)= -0.205 phi_turn=0.9896
+           Annual, 0.5-yr HL                rho_v=0.2500 D_v=  1.26 skew(0.8)= -0.139 phi_turn=0.9951
+           Annual, 6.6-yr HL                rho_v=0.9000 D_v=  7.06 skew(0.8)= -2.093 phi_turn=0.8025
+           Annual, 4.3-yr HL, lam=0.12      rho_v=0.8500 D_v=  5.22 skew(0.8)= -1.782 phi_turn=0.8100
+           Monthly, 4.3-mo HL (rhov=0.85)   rho_v=0.8500 D_v=  6.52 skew(0.8)= -0.210 phi_turn=0.9892
+           Monthly, 1.0-yr HL (rhov=0.944)  rho_v=0.9439 D_v= 16.80 skew(0.8)= -0.653 phi_turn=0.9133
+           Monthly, 13.5-mo HL (rhov=0.95)  rho_v=0.9500 D_v= 18.72 skew(0.8)= -0.788 phi_turn=0.8870
+           Daily (252), 3-mo HL, lam=0.06   rho_v=0.9891 D_v= 90.06 skew(0.8)= -0.561 phi_turn=0.9219
+           Daily (252), 6-mo HL, lam=0.06   rho_v=0.9945 D_v=177.05 skew(0.8)= folded phi_turn=0.7027
          B(phi) non-monotone check (lam=0.99): [0.0, 1.332, 0.669, 1.129].
          Quadratic (lam->0) Taylor coeff at theta=0.001: Skew/(theta sig0)=-6.0000 (exact -6).
          At phi=0.95, v*=v_0: upper turning point u=-76.17%, eps=-35.93% (-2.40 sigma).

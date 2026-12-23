@@ -25,8 +25,10 @@ it)---allocated across two asset managers. In Regime~A, managers simply
 disagree and clients lose \(72\)~bp/year to noise and missing hedges. In
 Regime~B, forecasts are exact and each client gets the tailored hedge it needs
 (\(0\)~bp loss). In Regimes~C\(_\mu\) and~C\(_\Sigma\), every manager shares
-the same \(1\)~pp return overestimate or risk-model underestimate, costing
-\(11.1\)~bp/year. Matching rows to clients and columns to managers separates A
+the same \(1\)~pp return overestimate or risk-model underestimate: holdings stay
+identical to Regime~B, yet an informed price-taker faces an \(11.1\)~bp/year
+decision-loss wedge (and firms reading those inflated prices misallocate real
+capital). Matching rows to clients and columns to managers separates A
 from B, yet B and C\(_\mu\) share identical cell-level holdings \emph{and}
 identical stated forecasts, while C\(_\Sigma\) forecasts the true expected
 return accurately. What must an auditor observe to tell these four markets
@@ -184,7 +186,7 @@ Cor.~\ref{cor:finite_N}, Props.~\ref{prop:echo}, \ref{prop:kyle_mono} & Core / l
 \multicolumn{3}{@{}l}{\textbf{Backbone, featured application, benchmarks, and extensions}}\\
 \midrule
 Thm.~\ref{thm:clearing}, Prop.~\ref{prop:app_loss} & Backbone / static & Common conditional clearing with drift, covariance, and hedge-proxy errors; active-weight separation. \\
-Prop.~\ref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Application / linked modules & AI-transition synthesis: displacement hedging strictly complementary with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)). \\
+Prop.~\ref{thm:ai_transition} (\S\ref{sec:ai_transition}) & Application / linked modules & AI-transition synthesis: displacement hedging strictly complementary with shared optimism (\(\partial^2 m_A^*/\partial h_{\rm eff}\partial e>0\)) at fixed \(r\) or \(\psi_{\rm EIS}>1\) (reversing for \(\psi_{\rm EIS}<1\); \Cref{app:participation}). \\
 Props.~\ref{prop:dr_news}, \ref{prop:sharpe_ceiling}, \ref{prop:char_floor}--\ref{prop:foresight}, Cor.~\ref{cor:horizon_tilt} (\S\ref{sec:pricing}) & Benchmarks / discrete & Low-rank human DR news, Sharpe ceiling, finite-history floor, APT/Nagao detection clock, foresight \(H\) and horizon-tilting paradox. \\
 Prop.~\ref{prop:phase} (\S\ref{sec:phase}) & Benchmark / static & Smooth late-stage adoption rotation and competitive monoculture paradox. \\
 Props.~\ref{prop:hidden_tau}--\ref{thm:hirshleifer} (\S\ref{sec:hidden_tau}--\S\ref{sec:completion}) & Extensions / static--ICAPM & Hidden risk tolerance, human-state hedging, three-tier diversity misprovision, Hirshleifer collision. \\

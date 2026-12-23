@@ -84,60 +84,94 @@ def part2_existential_risk() -> None:
     log("-" * 88)
     # (a) rem:eis: r(e, lambda_x) = r0 + e/psi + lambda_x;
     #     effective net optimism e_tilde = (1 - 1/psi) e - lambda_x.
-    #     Check partial-equilibrium multiple ratio P2/P1 = (Pi2^0 / Pi1^0) * (1 - e_tilde Pi1^0)/(1 - e_tilde Pi2^0)
-    #     at baseline Pi1^0 = 25, Pi2^0 = 50 (sec3_pricing.tex).
+    #     Compare fixed-c_k partial-equilibrium ratio against the exact endogenous-weight
+    #     Theorem 3.6 equilibrium at the sec3_pricing.tex baseline (v=0.0325, rho_S=5/13,
+    #     tau_bar=0.5, r0=2%, D1=D2=1, Pi1^0=25, Pi2^0=50, m2^0=2/3).
     pi1, pi2 = 25.0, 50.0
+    v_b, rho_s, tau_b, r0_b = 0.0325, 5.0 / 13.0, 0.5, 0.02
+    delta_b = v_b * (1.0 - rho_s) / tau_b  # 0.04
+    c1_m0 = r0_b + v_b / tau_b
+    c2_m0 = r0_b + v_b * rho_s / tau_b
+    g1_b = (c1_m0 - delta_b * (2.0 / 3.0)) - 1.0 / pi1
+    g2_b = (c2_m0 + delta_b * (2.0 / 3.0)) - 1.0 / pi2
+
+    def endo_ratio(e_tilde: float) -> float:
+        # Exact two-stock endogenous-weight clearing (thm:endo_gordon) with D1 = D2 = 1:
+        # m2 * (c2_m0 + Delta*m2 - g2 - e_tilde) = (1 - m2) * (c1_m0 - Delta*m2 - g1 - e_tilde)
+        a1 = c1_m0 - g1_b - e_tilde
+        a2 = c2_m0 - g2_b - e_tilde
+        m2 = a1 / (a1 + a2 + delta_b)
+        y1 = a1 - delta_b * m2
+        y2 = a2 + delta_b * m2
+        assert 0.0 < m2 < 1.0 and y1 > 0.0 and y2 > 0.0
+        ratio = (1.0 / y2) / (1.0 / y1)
+        assert abs(ratio - m2 / (1.0 - m2)) < 1e-12
+        return ratio
+
+    assert abs(endo_ratio(0.0) - 2.0) < 1e-12
+    assert abs(endo_ratio((1.0 - 1.0 / 1.5) * 0.01) - 19.0 / 9.0) < 1e-12  # 2.1111...
+    assert abs(endo_ratio(-0.01) - 23.0 / 13.0) < 1e-12                    # 1.7692...
+
     log("  A. rem:eis separation of aligned-TAI growth optimism (e=+1 pp) vs x-risk (lambda_x=+1 pp)")
-    log(f"     Baseline multiples Pi_1^0={pi1:.0f}, Pi_2^0={pi2:.0f} (P_2/P_1 = {pi2/pi1:.2f}).")
-    log(f"     {'psi_EIS':>7s} | {'dr(e)':>7s} {'e_tilde(e)':>10s} {'P2/P1(e)':>9s} | "
-        f"{'dr(lam)':>7s} {'e_tilde(lam)':>12s} {'P2/P1(lam)':>10s}")
+    log(f"     Baseline multiples Pi_1^0={pi1:.0f}, Pi_2^0={pi2:.0f} (P_2^*/P_1^* = {pi2/pi1:.2f}).")
+    log(f"     {'psi_EIS':>7s} | {'dr(e)':>7s} {'et(e)':>8s} {'endo(e)':>8s} {'fix(e)':>8s} | "
+        f"{'dr(lam)':>7s} {'et(lam)':>8s} {'endo(l)':>8s} {'fix(l)':>8s}")
     for psi in (0.50, 0.74, 1.00, 1.50, 3.00):
         e_val = 0.01
         lam_val = 0.01
         dr_e = e_val / psi
         et_e = (1.0 - 1.0 / psi) * e_val
-        r_e = (pi2 / pi1) * (1.0 - et_e * pi1) / (1.0 - et_e * pi2)
+        r_e_fix = (pi2 / pi1) * (1.0 - et_e * pi1) / (1.0 - et_e * pi2)
+        r_e_end = endo_ratio(et_e)
         dr_l = lam_val
         et_l = -lam_val
-        r_l = (pi2 / pi1) * (1.0 - et_l * pi1) / (1.0 - et_l * pi2)
-        log(f"     {psi:7.2f} | {100*dr_e:+6.2f}% {100*et_e:+9.2f}% {r_e:9.3f} | "
-            f"{100*dr_l:+6.2f}% {100*et_l:+11.2f}% {r_l:10.3f}")
-    log("     Note: for psi_EIS > 1, e > 0 and lambda_x > 0 BOTH raise r, yet move P_2/P_1 in OPPOSITE directions.")
+        r_l_fix = (pi2 / pi1) * (1.0 - et_l * pi1) / (1.0 - et_l * pi2)
+        r_l_end = endo_ratio(et_l)
+        log(f"     {psi:7.2f} | {100*dr_e:+6.2f}% {100*et_e:+7.2f}% {r_e_end:8.3f} {r_e_fix:8.3f} | "
+            f"{100*dr_l:+6.2f}% {100*et_l:+7.2f}% {r_l_end:8.3f} {r_l_fix:8.3f}")
+    log("     Note: for psi_EIS > 1, e > 0 and lambda_x > 0 BOTH raise r, yet move P_2^*/P_1^* in OPPOSITE directions.")
+    log("     At psi_EIS = 1.5, endogenous-weight P_2^*/P_1^* moves 2.00 -> 2.11 (growth) vs 1.77 (x-risk),")
+    log("     damped relative to fixed-c_k (2.20 vs 1.67).")
     log("")
 
     # (b) prop:payout with subjective extinction hazard lambda_x for living humans vs perpetual AI pool (c_A = 0):
-    #     Under Epstein-Zin (eq:participation_safe_rate), human payout rate rises by psi_EIS * lambda_x
-    #     (= lambda_x under log utility, psi_EIS = 1). Conditional on survival, d ell_t = (kappa^2/2 - delta - psi_EIS lambda_x) dt + kappa dB_t.
-    log("  B. prop:payout survival cutoff: delta_eff = delta + psi_EIS * lambda_x > kappa^2 / 2")
+    #     Under Epstein-Zin (app:participation), c_i^cw = psi_EIS*(delta_pref + lambda_x) + (1 - psi_EIS)*(r + U_i^*).
+    #     - Under rem:eis Ramsey adjustment (dr/dlambda_x = 1), dc_i^cw/dlambda_x = psi_EIS + (1 - psi_EIS) = 1,
+    #       so psi_EIS cancels identically and the payout gap rises by lambda_x regardless of EIS.
+    #     - Holding r fixed (partial equilibrium / idiosyncratic human belief), dc_i^cw/dlambda_x = psi_EIS * lambda_x.
+    log("  B. prop:payout survival cutoff under subjective extinction hazard lambda_x:")
+    log("     Ramsey endogenous r (dr = dlam_x): eff_gap = delta + lam_x (EIS cancels identically)")
+    log("     Fixed-r partial equilibrium:       eff_gap = delta + psi_EIS * lam_x")
     kappa_mkt = 1.0 / 15.0  # 1 pp market error at 15% vol -> 22.22 bp/yr
     gross_bp = 0.5 * kappa_mkt ** 2 * 10000.0
     sigma_mkt = 0.15
     assert abs(gross_bp - 22.2222222) < 1e-5
     log(f"     Market benchmark: kappa = 1/15 (1 pp error, 15% vol) => kappa^2/2 = {gross_bp:.2f} bp/yr.")
-    log(f"     {'delta':>6s} {'psi':>5s} {'lam_x':>6s} {'eff_gap':>8s} {'net_drift':>10s} "
+    log(f"     {'regime':>10s} {'delta':>6s} {'psi':>5s} {'lam_x':>6s} {'eff_gap':>8s} {'net_drift':>10s} "
         f"{'T_half_odds':>12s} {'crit_err_pp':>12s} {'crit_Tz_yr':>11s}")
-    for delta, psi, lam in [
-        (0.00, 1.00, 0.000),
-        (0.00, 1.00, 0.010),
-        (0.00, 0.74, 0.010),
-        (0.04, 1.00, 0.000),
-        (0.04, 1.00, 0.005),
-        (0.04, 1.00, 0.010),
-        (0.04, 0.74, 0.010),
-        (0.04, 1.00, 0.020),
+    for regime, delta, psi, lam in [
+        ("base",     0.00, 1.00, 0.000),
+        ("Ramsey",   0.00, 0.74, 0.010),
+        ("fixed-r",  0.00, 0.74, 0.010),
+        ("base",     0.04, 1.00, 0.000),
+        ("Ramsey",   0.04, 1.00, 0.005),
+        ("Ramsey",   0.04, 0.74, 0.010),
+        ("fixed-r",  0.04, 0.74, 0.010),
+        ("Ramsey",   0.04, 1.00, 0.020),
     ]:
-        gap = delta + psi * lam
+        dc = lam if regime == "Ramsey" else psi * lam
+        gap = delta + dc
         net = 0.5 * kappa_mkt ** 2 - gap
-        # median odds double (+) or halve (-) in log(2) / |net| years
         t_med = math.log(2.0) / abs(net) if abs(net) > 1e-12 else math.inf
         crit_kappa = math.sqrt(2.0 * gap)
         crit_err_pp = 100.0 * crit_kappa * sigma_mkt
         crit_tz = 2.0 / gap if gap > 0 else math.inf
         t_str = f"{t_med:8.1f} yr" if not math.isinf(t_med) else "      inf"
         tz_str = f"{crit_tz:8.1f} yr" if not math.isinf(crit_tz) else "      inf"
-        log(f"     {100*delta:5.1f}% {psi:5.2f} {100*lam:5.1f}% {10000*gap:7.1f}bp {10000*net:+9.1f}bp "
+        log(f"     {regime:>10s} {100*delta:5.1f}% {psi:5.2f} {100*lam:5.1f}% {10000*gap:7.1f}bp {10000*net:+9.1f}bp "
             f"{t_str:>12s} {crit_err_pp:10.2f}pp {tz_str:>11s}")
-    log(f"     At psi=1, lam_x=1% (100 bp/yr) alone exceeds 1 pp market edge ({gross_bp:.1f} bp/yr) by {100.0/gross_bp:.2f}x.")
+    log(f"     Under Ramsey adjustment, lam_x=1% (100 bp/yr) alone exceeds 1 pp market edge ({gross_bp:.1f} bp/yr) "
+        f"by {100.0/gross_bp:.2f}x for every psi_EIS (cutoff 4.74 pp with 4% withdrawal; 4.62 pp at fixed r, psi=0.74).")
     log("")
 
 

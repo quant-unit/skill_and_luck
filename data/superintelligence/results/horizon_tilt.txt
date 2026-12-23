@@ -30,10 +30,12 @@ B. Numerical illustration at baseline (Pi=25, R=1.05, H=0 vol=15.00%, prem=3.00%
   Pre-AI 5y (0.30, 0.20, 0.20, 0.10, 0.10)   fixed-Pi vol=14.53% | eq vol=14.52%, prem=2.81%, Pi=26.21
   Tilted 5y (0.50, 0.05, 0.05, 0.05, 0.05)   fixed-Pi vol=14.62% | eq vol=14.61%, prem=2.85%, Pi=26.00
 
-C. Calendar-span scaling of prop:char_floor (p features, calendar history T_cal = 50 yr)
-   Non-overlapping h-year windows: T_eff = T_cal / h => diffuse floor = p * h / T_cal.
+C. Horizon scaling over fixed calendar span T_cal = 50 yr
+   Constant-X i.i.d. check (p=5, 48 yr, 20k draws): annualized MSE = 0.10422 (quarterly) vs 0.10422 (3-yr blocks) vs exact p/T_cal = 0.10417 (horizon-invariant).
+   Time-varying X_t with horizon-specific theta_h: non-overlapping h-year cross-sections
+   yield T_eff = T_cal / h windows (per-horizon diffuse floor p * h / T_cal):
   p= 5: h=0.25y:  0.03 | h=1.00y:  0.10 | h=3.00y:  0.30 | h=5.00y:  0.50
   p=10: h=0.25y:  0.05 | h=1.00y:  0.20 | h=3.00y:  0.60 | h=5.00y:  1.00
   p=20: h=0.25y:  0.10 | h=1.00y:  0.40 | h=3.00y:  1.20 | h=5.00y:  2.00
-  Moving from quarterly (h=0.25 yr) to 3-year (h=3 yr) forecasting raises the
-  diffuse per-period estimation floor by 12x at fixed calendar history T_cal.
+  With time-varying characteristics and horizon-specific mappings theta_h, moving from
+  quarterly (h=0.25 yr) to 3-year (h=3 yr) windows cuts non-overlapping observations 12x.

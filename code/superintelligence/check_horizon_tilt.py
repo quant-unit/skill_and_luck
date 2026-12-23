@@ -25,9 +25,12 @@ Exact results along the expected dividend path E_t[D_{t+j}] = D_t G^j (P_t = Pi 
          dpsi_L / dpsi_S > (1 - rho^2) / (rho^2 - rho^{2H})
      (exact necessary-and-sufficient condition to leading order O(s^2) and exact sufficient
      condition for any monotone profile psi_1 >= psi_2 >= ... and any s > 0).
-  4. Calendar-span scaling of prop:char_floor: fixed calendar history T_cal gives
-     T_cal / h non-overlapping h-year windows, so the diffuse estimation floor scales as
-     p * h / T_cal (raising estimation noise linearly with horizon h).
+  4. Calendar-span scaling under time-varying characteristics X_t and horizon-specific
+     loadings theta_h: in contrast to constant-X i.i.d. prop:char_floor (where annualized
+     loading error p / T_cal is invariant to sampling horizon h by sufficiency), estimating
+     a separate h-year cross-sectional mapping Delta_h d_{t,t+h} = X_t theta_h + eps_{t,t+h}
+     over a fixed calendar span T_cal has only T_cal / h non-overlapping h-year windows
+     (12x fewer at h=3 yr than at h=0.25 yr), scaling its per-horizon diffuse floor as p * h / T_cal.
 
 Output: data/superintelligence/results/horizon_tilt.txt
 NumPy only.
@@ -231,18 +234,38 @@ def main() -> None:
     assert exact_var_profile(psi_tilt, R0, rho25, s0) > exact_var_profile(psi_pre, R0, rho25, s0)
     log("")
 
-    # C. Calendar-span scaling of prop:char_floor
-    log("C. Calendar-span scaling of prop:char_floor (p features, calendar history T_cal = 50 yr)")
-    log("   Non-overlapping h-year windows: T_eff = T_cal / h => diffuse floor = p * h / T_cal.")
+    # C. Horizon scaling: constant-X i.i.d. invariance vs time-varying X_t with horizon-specific theta_h
+    log("C. Horizon scaling over fixed calendar span T_cal = 50 yr")
+    # First verify that in constant-X i.i.d. prop:char_floor, quarterly vs 3-year aggregation gives
+    # identical annualized loading MSE = p / T_cal (Merton 1980 sufficiency).
+    rng_h = np.random.default_rng(20261225)
     T_cal = 50.0
+    n_q = int(T_cal * 4)
+    p_sim = 5
+    n_rep = 20_000
+    # Orthogonal unit-variance quarterly shocks: quarterly var = 0.25, annual var = 1
+    dq = rng_h.normal(0.0, 0.5, size=(n_rep, n_q, p_sim))
+    # Annualized estimator from quarterly data vs 3-year non-overlapping blocks (16 full blocks = 48 yr)
+    n_q48 = 48 * 4
+    est_q = np.mean(dq[:, :n_q48, :], axis=1) * 4.0
+    d3y = dq[:, :n_q48, :].reshape(n_rep, 16, 12, p_sim).sum(axis=2)
+    est_3y = np.mean(d3y, axis=1) / 3.0
+    mse_q = float(np.mean(np.sum(est_q ** 2, axis=1)))
+    mse_3y = float(np.mean(np.sum(est_3y ** 2, axis=1)))
+    assert abs(mse_q - mse_3y) < 1e-12
+    assert abs(mse_q - p_sim / 48.0) < 0.005
+    log(f"   Constant-X i.i.d. check (p={p_sim}, 48 yr, 20k draws): annualized MSE = {mse_q:.5f} (quarterly) "
+        f"vs {mse_3y:.5f} (3-yr blocks) vs exact p/T_cal = {p_sim/48.0:.5f} (horizon-invariant).")
+    log("   Time-varying X_t with horizon-specific theta_h: non-overlapping h-year cross-sections")
+    log("   yield T_eff = T_cal / h windows (per-horizon diffuse floor p * h / T_cal):")
     for p in (5, 10, 20):
         row = []
         for h in (0.25, 1.0, 3.0, 5.0):
             fl = p * h / T_cal
             row.append(f"h={h:4.2f}y: {fl:5.2f}")
         log(f"  p={p:2d}: " + " | ".join(row))
-    log("  Moving from quarterly (h=0.25 yr) to 3-year (h=3 yr) forecasting raises the")
-    log("  diffuse per-period estimation floor by 12x at fixed calendar history T_cal.")
+    log("  With time-varying characteristics and horizon-specific mappings theta_h, moving from")
+    log("  quarterly (h=0.25 yr) to 3-year (h=3 yr) windows cuts non-overlapping observations 12x.")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / "horizon_tilt.txt"
