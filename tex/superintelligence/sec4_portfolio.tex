@@ -287,6 +287,34 @@ system's own error is independent of the bias and smaller than it. Finally,
 \(V_H+\dual{e_H}^2\) is the legacy mean squared error (which falls), assistance shrinks the private switching gain \eqref{eq:switch_gain} and
 competes with full delegation.
 
+\paragraph{When clients can also index.}
+\Cref{prop:phase}(iii) lets clients choose between a legacy manager and the
+shared system. Many can also index: hold the market plus their own hedge and
+make no forecast. For them, full adoption is no longer the natural outcome. In
+the region of \Cref{cor:finite_N} where adoption worsens consensus pricing,
+indexing beats the shared system as long as any legacy managers remain
+(\Cref{cor:semi_bar_N}). Yet indexing does not rescue prices. Index holders own
+the market in aggregate, so the consensus error is set by \emph{active} wealth
+alone, and \Cref{cor:finite_N} holds with \(\phi\) read as the shared system's
+share of active wealth. Legacy managers lose to both alternatives. Once they
+have left, the shared error is the price error, however small the system's share
+of total wealth. The shared system need not win all the money; it only has to be
+the last one forecasting.
+
+\Cref{app:semi_index} makes this precise for clients who move gradually toward
+whatever performs better. With \(N=20\) legacy managers and the errors of
+\Cref{fig:phase_transition}(b), a market that starts with \(80\%\) of wealth in
+legacy managers, \(10\%\) in the shared system, and \(10\%\) in the index ends
+with none, \(42\%\), and \(58\%\), and a consensus loss of \(25\)~bp against
+\(11\)~bp under legacy managers alone.
+% Replication: check_semi_intelligent.py (semi_intelligent.txt, part F)
+Full adoption returns if the shared system bundles advice. Its shortfall against
+the index never exceeds \(\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2=25\)~bp, whereas a
+tailored hedge that only its clients receive is worth \(36\)~bp at the baseline
+\(6\%\) hedge gap. One case lies outside the model: if every client indexed at
+once, no forecast would be left to determine the price error
+\citep[cf.][]{GrossmanStiglitz1980}.
+
 \paragraph{Price learning and the monoculture paradox.}
 Because \Cref{thm:clearing} does not condition forecasts on clearing prices
 (\Cref{rem:price_learning}), \Cref{prop:phase}(iii) faces a sharp
@@ -1099,13 +1127,12 @@ market portfolio would have given it.
 rival system with \(\sigma_H^2=0.09\), a shared system with
 \(\sigma_{\rm AI}^2=0.01\) beats the forecast-free portfolio only until
 \(\phi=80\%\) (\Cref{fig:semi}(b)); against two independent rivals only until
-\(64\%\); against nine or more, never. This qualifies the monoculture paradox
-of \Cref{prop:phase}(iii). In the region where full adoption worsens consensus
-pricing, the shared system is better than a legacy manager but worse than
-making no forecast. Adoption then reaches \(\phi=1\) only if clients choose
-among forecasting systems alone, or if the shared system bundles something the
-forecast-free portfolio lacks, such as the tailored hedge in
-\eqref{eq:switch_gain}.
+\(64\%\); against nine or more, never. In the region where full adoption worsens
+consensus pricing, the shared system is thus better than a legacy manager but
+worse than making no forecast. This changes who adopts, not what happens to
+prices. Clients who index leave price-setting to active wealth, so the
+monoculture paradox of \Cref{prop:phase}(iii) survives whenever the shared
+system outlasts the legacy managers (\Cref{sec:phase} and \Cref{app:semi_index}).
 
 \paragraph{The remedy, and what it leaves open.}
 The loss in \eqref{eq:incidence} is the price of not knowing one's rank, not of

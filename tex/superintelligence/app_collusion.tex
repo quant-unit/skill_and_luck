@@ -224,11 +224,20 @@ This reconciles directly with \citet[Proposition~3.1]{DouGoldsteinJi2025}, who
 rule out price-trigger collusion in the pure Kyle limit at fixed discount factor \(0.95\)
 (finding Q-learning over-pruning instead), and matches their non-monotone
 concentration finding (price-trigger collusion declines only for \(I\ge 4\)).
-Second, comparing like for like---a shared model in Regime~M against distinct
-models in Regime~P at \(1-\delta=10^{-6}\)---monoculture roughly doubles
-sustainable collusion at \(N=5\) (\(g=0.137\) versus \(0.072\), cutting
-on-path \(R^2\) from \(66.5\%\) to \(59.5\%\)) and is the only regime
-sustaining collusion at \(N=2\) (\(0.041\)) or \(N=9\) (\(0.065\)). Third,
+Second, monoculture eases collusion, but how much depends on monitoring. At
+\(N=5\) and \(1-\delta=10^{-6}\), replacing distinct models by a shared one
+raises the sustainable gain by about a fifth if the common error stays hidden
+(Regime~P: \(g=0.088\) versus \(0.072\)) and by about two fifths if the model
+output is observed (Regime~M: \(0.137\) versus \(0.097\)). Observing that output
+matters at least as much: under a shared model it raises \(g\) from \(0.088\) to
+\(0.137\). Only both changes together nearly double collusion, from \(0.072\) to
+\(0.137\). The other two manager counts separate the channels. At \(N=2\), the
+shared model sustains collusion in both regimes (\(0.018\) and \(0.041\)) and
+distinct models in neither. At \(N=9\), Regime~M sustains it with distinct models
+(\(0.038\)) and with a shared one (\(0.065\)), and Regime~P with neither.
+Collusion also makes prices less informative: with a shared model in Regime~M at
+\(N=5\), \(R^2\) falls from \(66.5\%\) at stage Nash to \(59.5\%\) on the
+collusive path. Third,
 single-round triggers with Nash reversion are a \emph{lower bound}: pooling
 multiple rounds via review strategies \citep{AbreuMilgromPearce1991} or
 harsher penal codes can sustain larger gains, while private monitoring across

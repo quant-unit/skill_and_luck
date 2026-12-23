@@ -987,3 +987,42 @@ All runs: Python 3.11, NumPy, macOS. Random seeds are fixed in the scripts.
   read in the February 2015 draft and `BondGarcia2022` in the September 2020 draft, so check both
   against the published versions. `DeSimoneEtAl2026` numbers checked in the arXiv HTML text.
   `MilgromStokey1982` is cited for its standard result; only the bibliographic data were checked.
+
+## 36. The monoculture paradox when clients can index (2026-12-23)
+
+- **Correction to entry 35:** its "Consequence for an existing result" was too strong. Indexing
+  changes who adopts the shared system, not what happens to consensus pricing. The paradox survives.
+- **Question:** Does `prop:phase`(iii) survive when clients can index as well as choose between
+  legacy managers and the shared system?
+- **Repeat:** `python3 code/superintelligence/check_semi_intelligent.py` (part F; the whole script
+  now takes about 8 seconds).
+- **Output:** `semi_intelligent.txt`, part F.
+- **Place in the paper:** Section 4.1 (paragraph "When clients can also index"), Section 4.7
+  (paragraph on the shared system), derivation in Appendix E.3 (`app:semi_index`).
+- **Results:**
+  1. Index holders own the market in aggregate, so the consensus error depends on active wealth only
+     (2,000 random markets, index shares 0-99%, max error 2e-15).
+  2. If clients switch gradually toward better options, legacy managers disappear at a constant rate
+     relative to the shared system, and the consensus error tends to sigma_AI^2 whatever share is
+     indexed. At N = 20 and shares 80/10/10 (legacy/AI/index) the market ends at 0/42/58 with a
+     consensus loss of 25 bp, against 11.25 bp under legacy managers alone. All six starting points
+     (N = 20 and 100) end at 25 bp, including one where the shared system ends with 5% of wealth.
+  3. The shared system's shortfall against the index is at most (tau/2) sigma_AI^2 = 25 bp for any N,
+     so a hedge gap above 5% volatility that only it closes restores full adoption (36 bp at 6%).
+- **Open:** results 2 and 3 assume gradual, proportional switching. If all clients index at once,
+  active wealth is zero and the model does not pin down the price error (Grossman-Stiglitz).
+
+## 37. Correction: monoculture and collusion in Appendix D (2026-12-23)
+
+- **What was wrong:** the second lesson after `prop:app_gp` compared a shared model in Regime M with
+  distinct models in Regime P and called this "like for like". That changes the model and the
+  monitoring at once. It also called the shared model in Regime M "the only regime" sustaining
+  collusion at N = 2 or 9, which contradicts `tab:coll_summary`, and presented the fall in R^2 from
+  66.5% to 59.5% as an effect of monoculture. It is the effect of collusion within the shared model.
+- **Corrected reading (N = 5, 1 - delta = 1e-6):** at fixed monitoring a shared model raises g by about
+  a fifth (P: 0.072 -> 0.088) or two fifths (M: 0.097 -> 0.137). Observing the model output raises g
+  from 0.088 to 0.137 under a shared model. Only both together nearly double it (0.072 -> 0.137).
+  At N = 2 only the shared model sustains collusion (P 0.018, M 0.041); at N = 9 only Regime M does
+  (distinct 0.038, shared 0.065).
+- **Unchanged:** script, output `kyle_greenporter.txt`, `tab:coll_summary`, `prop:app_gp`, and the
+  Section 5 paragraph, which already requires that colluders observe the shared model's output.

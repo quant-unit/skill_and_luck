@@ -10,9 +10,10 @@ good but second-best system, to whom, and could the investor tell?
   C. Exit: clients move to the forecast-free portfolio whenever it is better.
   D. tab:semi: the two-tier calibration, and wealth paths from prop:clock.
   E. prop:app_semi_ree: self-aware semi-intelligent investors who read prices.
+  F. app:semi_index: does the monoculture paradox survive when clients can also index?
 
 Outputs: data/superintelligence/results/semi_intelligent.txt, fig_semi.dat
-Requires only NumPy. Fixed seeds. About 5 seconds.
+Requires only NumPy. Fixed seeds. About 8 seconds.
 """
 
 from __future__ import annotations
@@ -268,6 +269,70 @@ def part_e() -> None:
     log()
 
 
+def switching(n_mgr: int, start: tuple[float, float, float], speed: float = 1.0,
+              hedge: float = 0.0, years: float = 1500.0, dt: float = 0.05) -> tuple[np.ndarray, float]:
+    """Shares (legacy, AI, index) under proportional switching, dx_k/dt = speed x_k (u_k - mean u),
+    in log-ratio form (Heun steps). hedge = net benefit bundled with the AI system, utility units."""
+    def slope(z: np.ndarray) -> np.ndarray:          # z = (log legacy/index, log AI/index)
+        phi = 1.0 / (1.0 + math.exp(min(z[0] - z[1], 700.0)))
+        bar = (1 - phi) ** 2 * S2_SEMI / n_mgr + phi**2 * S2_AI
+        return speed * 1e2 * np.array([TAU / 2 * (bar - S2_SEMI), TAU / 2 * (bar - S2_AI) + hedge])
+    z = np.log(np.array(start[:2]) / start[2])
+    for _ in range(int(years / dt)):
+        k1 = slope(z)
+        z = z + dt / 2 * (k1 + slope(z + dt * k1))
+    x = np.array([math.exp(z[0] - max(z.max(), 0)), math.exp(z[1] - max(z.max(), 0)), math.exp(-max(z.max(), 0))])
+    x /= x.sum()
+    phi = x[1] / (x[0] + x[1])
+    return x, (1 - phi) ** 2 * S2_SEMI / n_mgr + phi**2 * S2_AI
+
+
+def part_f() -> None:
+    log("F. The monoculture paradox when clients can also index (sigma_H^2 = 0.09, sigma_AI^2 = 0.01)")
+    log("-" * 92)
+    rng = np.random.default_rng(20261227)
+    # index holders do not move the consensus error: clear markets with random index shares
+    worst = 0.0
+    for _ in range(2000):
+        n = int(rng.integers(1, 5))
+        a = rng.normal(size=(n, n))
+        sig = 0.02 * a @ a.T + 0.01 * np.eye(n)
+        s, tau = rng.dirichlet(np.ones(3)), rng.uniform(0.1, 2.0, 3)
+        h, m = 0.3 * rng.normal(size=(3, n)), rng.dirichlet(np.ones(n))
+        tb, hb, iota = float(s @ tau), s @ h, rng.uniform(0, 0.99)
+        phi, e_ai, e_h = rng.uniform(), 0.05 * rng.normal(size=n), 0.05 * rng.normal(size=n)
+        eb = phi * e_ai + (1 - phi) * e_h
+        ff = s @ (h + np.outer(tau / tb, m - hb))
+        mu = np.linalg.solve(tb * np.linalg.inv(sig), (m - iota * ff) / (1 - iota) - hb) - eb
+        worst = max(worst, float(np.max(np.abs(sig @ (m - hb) / tb - mu - eb))))
+    log(f"  implied consensus error = active-wealth error for index shares 0-99%, max error {worst:.1e}")
+    assert worst < 1e-10
+    b0 = TAU / 2 * BP
+    log("  Clients move toward better options in proportion to expected utility (legacy / AI / index):")
+    for n_mgr in (20, 100):
+        for start in ((0.80, 0.10, 0.10), (0.89, 0.01, 0.10), (0.50, 0.10, 0.40)):
+            phi0 = start[1] / (start[0] + start[1])
+            p0 = (1 - phi0) ** 2 * S2_SEMI / n_mgr + phi0**2 * S2_AI
+            x, p1 = switching(n_mgr, start)
+            y, _ = switching(n_mgr, start, speed=0.5, years=3000.0)
+            assert np.max(np.abs(x - y)) < 1e-3 and abs(p1 - S2_AI) < 1e-6 and x[0] < 1e-6 and x[1] > 0.01
+            log(f"    N = {n_mgr:>3}  start {start[0]:.2f}/{start[1]:.2f}/{start[2]:.2f}  ->  end {x[0]:.3f}/{x[1]:.3f}/{x[2]:.3f}   "
+                f"consensus loss {b0*p0:5.2f} -> {b0*p1:5.2f} bp (legacy only {b0*S2_SEMI/n_mgr:5.2f})")
+    log("    End shares do not depend on the speed of switching (checked at half speed).")
+    phi = np.linspace(0, 1, 200_001)
+    for n_mgr in (10, 20, 100, 10**9):
+        short = b0 * (S2_AI - (1 - phi) ** 2 * S2_SEMI / n_mgr - phi**2 * S2_AI)
+        assert short.max() < b0 * S2_AI + 1e-9
+        log(f"    N = {n_mgr:>10}: largest shortfall of the AI system against the index {short.max():5.2f} bp")
+    hedge = 0.06**2 / (2 * TAU)
+    x, p1 = switching(20, (0.80, 0.10, 0.10), hedge=hedge)
+    log(f"  With a tailored hedge worth {BP*hedge:.0f} bp only for AI clients: end {x[0]:.3f}/{x[1]:.3f}/{x[2]:.3f}, "
+        f"consensus loss {b0*p1:.2f} bp")
+    log(f"  Hedge gap that covers the shortfall for every N: tau sigma_AI = {100*TAU*math.sqrt(S2_AI):.1f}% volatility")
+    assert x[1] > 0.999
+    log()
+
+
 def write_figure() -> None:
     phi = np.linspace(0, 1, 101)
     c = TAU / 2 * BP
@@ -291,6 +356,7 @@ def main() -> None:
     part_c()
     part_d()
     part_e()
+    part_f()
     write_figure()
     (OUT_DIR / "semi_intelligent.txt").write_text("\n".join(LINES) + "\n", encoding="utf-8")
     print("Written: semi_intelligent.txt, fig_semi.dat")

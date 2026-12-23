@@ -52,7 +52,7 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | superintelligence | `code/superintelligence/check_q_dwl_learning.py` | Section 6.2 partial price reliance cap on $q$-theory DWL (`q_dwl_learning.txt`) | no |
 | superintelligence | `code/superintelligence/check_risk_branches.py` | Table 9 two-branch self-confirming volatility fold cross-check | no |
 | superintelligence | `code/superintelligence/check_diversity_calibration.py` | Sensitivity grid in $\rho_c$ for Proposition 4.6 (`diversity_calibration.txt`) | no |
-| superintelligence | `code/superintelligence/check_semi_intelligent.py` | Section 4.7 and Appendix E semi-intelligent participants: `semi_intelligent.txt`, `fig_semi.dat` | no |
+| superintelligence | `code/superintelligence/check_semi_intelligent.py` | Section 4.7 and Appendix E semi-intelligent participants, Section 4.1 indexing option: `semi_intelligent.txt`, `fig_semi.dat` | no |
 | superintelligence | `code/superintelligence/check_stock_pricing.py` | Legacy baseline supporting `prop:dr_news` & `prop:multipliers` (`appendix_a.txt`) | no |
 | superintelligence | `code/superintelligence/check_feedback.py` | Legacy baseline supporting `rem:stock_pick` single-stock hit rates (`appendix_c.txt`) | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py`, `check_market_future.py`, `check_outage_kyle.py`, `check_topic_coverage.py` | Legacy pre-rewrite & notes-only audit scripts (see `code/superintelligence/LOG.md`) | no |

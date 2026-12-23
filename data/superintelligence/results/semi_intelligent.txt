@@ -60,3 +60,21 @@ E. Self-aware semi-intelligent investors who read prices (prop:app_semi_ree)
   phi = 1.00: certainty-equivalent gap  155.2 bp
   sigma_x -> 0 at phi = 0.10: gap 0.0002 bp (prices reveal the better signal)
 
+F. The monoculture paradox when clients can also index (sigma_H^2 = 0.09, sigma_AI^2 = 0.01)
+--------------------------------------------------------------------------------------------
+  implied consensus error = active-wealth error for index shares 0-99%, max error 1.9e-15
+  Clients move toward better options in proportion to expected utility (legacy / AI / index):
+    N =  20  start 0.80/0.10/0.10  ->  end 0.000/0.423/0.577   consensus loss  9.20 -> 25.00 bp (legacy only 11.25)
+    N =  20  start 0.89/0.01/0.10  ->  end 0.000/0.058/0.942   consensus loss 11.00 -> 25.00 bp (legacy only 11.25)
+    N =  20  start 0.50/0.10/0.40  ->  end 0.000/0.160/0.840   consensus loss  8.51 -> 25.00 bp (legacy only 11.25)
+    N = 100  start 0.80/0.10/0.10  ->  end 0.000/0.408/0.592   consensus loss  2.09 -> 25.00 bp (legacy only  2.25)
+    N = 100  start 0.89/0.01/0.10  ->  end 0.000/0.050/0.950   consensus loss  2.20 -> 25.00 bp (legacy only  2.25)
+    N = 100  start 0.50/0.10/0.40  ->  end 0.000/0.154/0.846   consensus loss  2.26 -> 25.00 bp (legacy only  2.25)
+    End shares do not depend on the speed of switching (checked at half speed).
+    N =         10: largest shortfall of the AI system against the index 13.16 bp
+    N =         20: largest shortfall of the AI system against the index 17.24 bp
+    N =        100: largest shortfall of the AI system against the index 22.94 bp
+    N = 1000000000: largest shortfall of the AI system against the index 25.00 bp
+  With a tailored hedge worth 36 bp only for AI clients: end 0.000/1.000/0.000, consensus loss 25.00 bp
+  Hedge gap that covers the shortfall for every N: tau sigma_AI = 5.0% volatility
+

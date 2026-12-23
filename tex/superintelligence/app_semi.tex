@@ -8,8 +8,9 @@
 \setcounter{equation}{0}
 
 This appendix proves the results of \Cref{sec:semi}, adds coarse hedges and
-compounding, and shows what changes when semi-intelligent investors know their
-rank and learn from prices.
+compounding, shows why the monoculture paradox of \Cref{sec:phase} survives when
+clients can index, and shows what changes when semi-intelligent investors know
+their rank and learn from prices.
 % Replication: check_semi_intelligent.py, semi_intelligent.txt
 
 \subsection{Proofs of \texorpdfstring{\Cref{prop:semi_bar,cor:semi_bar_N}}{the intelligence-bar results}}\label{app:semi_proof}
@@ -110,6 +111,58 @@ the market is bounded, while the biased group's relative wealth decays
 exponentially. Medians follow by evaluating \(x_t\) at the median log odds
 \(\ell_0+\tfrac{1}{2}\kappa^2 t\), because relative wealth is monotone in
 \(\ell_t\).
+
+\subsection{The monoculture paradox when clients can index}\label{app:semi_index}
+
+Let every client type split its wealth between legacy managers (share \(l\)),
+the shared system (\(a\)), and the forecast-free portfolio (\(b\)), all positive
+at the start, in the setting of \Cref{cor:semi_bar_N}. By
+\Cref{prop:semi_bar}(iv), prices depend only on the shared system's share of
+active wealth, \(\phi_{\rm act}=a/(l+a)\). Expected utilities relative to the
+forecast-free portfolio are
+\(u_l=\tfrac{\bar\tau}{2}(\beta-\sigma_H^2)\) and
+\(u_a=\tfrac{\bar\tau}{2}(\beta-\sigma_{\rm AI}^2)+B\), where
+\(\beta=(1-\phi_{\rm act})^2\sigma_H^2/N+\phi_{\rm act}^2\sigma_{\rm AI}^2\) is
+the expected squared consensus error, risk tolerance is \(\bar\tau\) for all
+clients, and \(B\ge 0\) is any net benefit bundled with the shared system. Clients
+move toward better options in proportion to expected utility: each share grows at
+rate \(\chi(u_k-\bar u)\), where \(\bar u\) is the wealth-weighted mean and
+\(\chi>0\) the speed.
+
+\emph{Legacy managers disappear.} The log ratio of legacy to shared-system wealth
+satisfies
+\begin{equation}\label{eq:semi_ratio}
+  \frac{d}{dt}\log\frac{l}{a}=\chi(u_l-u_a)
+  =-\chi\Big[\frac{\bar\tau}{2}(\sigma_H^2-\sigma_{\rm AI}^2)+B\Big]<0,
+\end{equation}
+a constant. Hence \(l/a\to 0\) exponentially, \(\phi_{\rm act}\to 1\), and the
+expected squared consensus error tends to \(\sigma_{\rm AI}^2\), whatever share
+of wealth is indexed. It ends above its legacy-only level \(\sigma_H^2/N\) exactly
+in the region of \Cref{cor:finite_N}.
+
+\emph{The shared system survives next to the index.} With \(B=0\), the proof of
+\Cref{cor:semi_bar_N} gives
+\[
+  \frac{d}{dt}\log\frac{a}{b}=\chi u_a
+  =\frac{\chi\bar\tau}{2}(1-\phi_{\rm act})
+   \Big[(1-\phi_{\rm act})\frac{\sigma_H^2}{N}-(1+\phi_{\rm act})\sigma_{\rm AI}^2\Big].
+\]
+Because \(1-\phi_{\rm act}\le l/a\) decays exponentially, the right-hand side is
+absolutely integrable over time. So \(a/b\) converges to a positive, finite limit:
+the shared system keeps a positive share of wealth, and the index holds the rest.
+The limit does not depend on \(\chi\), which only rescales time.
+
+\emph{Bundled advice restores full adoption.} The shortfall \(-u_a\) at \(B=0\)
+never exceeds \(\tfrac{\bar\tau}{2}(1-\phi_{\rm act}^2)\sigma_{\rm AI}^2
+\le\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2\). If \(B\) exceeds this bound, \(a/b\) grows
+at least exponentially and \(a\to 1\). When only the shared system supplies the
+correct hedge at equal fees, \(B=\norm{h_i-\hh_i}^2/(2\bar\tau)\) in expectation, so a
+hedge gap above \(\bar\tau\sigma_{\rm AI}=5\%\) volatility suffices for every \(N\),
+below the \(6\%\) gap of \Cref{tab:regimes}.
+
+Gradual switching matters for the first two results. If all clients moved to the
+index at once, active wealth would vanish and the price error would be
+undetermined.
 
 \subsection{Self-aware semi-intelligent investors who learn from prices}\label{app:semi_ree}
 
