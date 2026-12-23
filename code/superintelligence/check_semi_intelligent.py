@@ -92,9 +92,11 @@ def part_a() -> None:
             r_si, r_se = float((w_si - ff[i]) @ (mu - fair)), float((w_se - ff[i]) @ (mu - fair))
             err["transfer"] = max(err["transfer"], abs(phi * r_si + (1 - phi) * r_se),
                                   abs(r_se + tau[i] * phi * (1 - phi) * k2))
-            # information ratio of the semi-intelligent tilt
+            # information ratio of the semi-intelligent tilt vs consensus forecast and vs own stated forecast
             te = math.sqrt(float((w_se - ff[i]) @ sig @ (w_se - ff[i])))
             err["transfer"] = max(err["transfer"], abs(r_se / te + (1 - phi) * math.sqrt(k2)))
+            r_self = float((w_se - ff[i]) @ (-e2))
+            err["transfer"] = max(err["transfer"], abs(r_self / te + math.sqrt(k2)))
 
         # the worse of two arbitrary systems is always below the bar
         e_pair = 0.05 * rng.normal(size=(2, n))
@@ -315,10 +317,21 @@ def part_f() -> None:
             p0 = (1 - phi0) ** 2 * S2_SEMI / n_mgr + phi0**2 * S2_AI
             x, p1 = switching(n_mgr, start)
             y, _ = switching(n_mgr, start, speed=0.5, years=3000.0)
+            # Exact closed-form limit for log((a/b)_inf / (a/b)_0) at B = 0
+            s2_n = S2_SEMI / n_mgr
+            log_ratio_exact = ((s2_n - S2_AI) * math.log(1.0 / phi0) - (s2_n + S2_AI) * (1.0 - phi0)) / (S2_SEMI - S2_AI)
+            ab_inf = (start[1] / start[2]) * math.exp(log_ratio_exact)
+            a_exact = ab_inf / (1.0 + ab_inf)
+            assert abs(x[1] - a_exact) < 5e-4, (x[1], a_exact)
             assert np.max(np.abs(x - y)) < 1e-3 and abs(p1 - S2_AI) < 1e-6 and x[0] < 1e-6 and x[1] > 0.01
-            log(f"    N = {n_mgr:>3}  start {start[0]:.2f}/{start[1]:.2f}/{start[2]:.2f}  ->  end {x[0]:.3f}/{x[1]:.3f}/{x[2]:.3f}   "
-                f"consensus loss {b0*p0:5.2f} -> {b0*p1:5.2f} bp (legacy only {b0*S2_SEMI/n_mgr:5.2f})")
-    log("    End shares do not depend on the speed of switching (checked at half speed).")
+            log(f"    N = {n_mgr:>3}  start {start[0]:.2f}/{start[1]:.2f}/{start[2]:.2f}  ->  end {x[0]:.3f}/{x[1]:.3f}/{x[2]:.3f} "
+                f"(exact {a_exact:.3f})  consensus wedge {b0*p0:5.2f} -> {b0*p1:5.2f} bp (legacy only {b0*S2_SEMI/n_mgr:5.2f})")
+    log("    End shares match the exact closed form and do not depend on switching speed.")
+    # Check positive AI fee B = -f < 0 (e.g., 10 bp fee over indexing): active share drains while phi_act -> 1
+    x_fee, p_fee = switching(20, (0.80, 0.10, 0.10), hedge=-10.0 / BP, years=4000.0)
+    assert x_fee[2] > 0.999 and abs(p_fee - S2_AI) < 1e-6
+    log(f"  With a 10 bp AI fee over indexing (B = -10 bp): end {x_fee[0]:.3f}/{x_fee[1]:.3f}/{x_fee[2]:.3f}, "
+        f"active consensus wedge still {b0*p_fee:5.2f} bp (phi_act -> 1).")
     phi = np.linspace(0, 1, 200_001)
     for n_mgr in (10, 20, 100, 10**9):
         short = b0 * (S2_AI - (1 - phi) ** 2 * S2_SEMI / n_mgr - phi**2 * S2_AI)

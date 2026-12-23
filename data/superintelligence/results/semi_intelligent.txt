@@ -64,13 +64,14 @@ F. The monoculture paradox when clients can also index (sigma_H^2 = 0.09, sigma_
 --------------------------------------------------------------------------------------------
   implied consensus error = active-wealth error for index shares 0-99%, max error 1.9e-15
   Clients move toward better options in proportion to expected utility (legacy / AI / index):
-    N =  20  start 0.80/0.10/0.10  ->  end 0.000/0.423/0.577   consensus loss  9.20 -> 25.00 bp (legacy only 11.25)
-    N =  20  start 0.89/0.01/0.10  ->  end 0.000/0.058/0.942   consensus loss 11.00 -> 25.00 bp (legacy only 11.25)
-    N =  20  start 0.50/0.10/0.40  ->  end 0.000/0.160/0.840   consensus loss  8.51 -> 25.00 bp (legacy only 11.25)
-    N = 100  start 0.80/0.10/0.10  ->  end 0.000/0.408/0.592   consensus loss  2.09 -> 25.00 bp (legacy only  2.25)
-    N = 100  start 0.89/0.01/0.10  ->  end 0.000/0.050/0.950   consensus loss  2.20 -> 25.00 bp (legacy only  2.25)
-    N = 100  start 0.50/0.10/0.40  ->  end 0.000/0.154/0.846   consensus loss  2.26 -> 25.00 bp (legacy only  2.25)
-    End shares do not depend on the speed of switching (checked at half speed).
+    N =  20  start 0.80/0.10/0.10  ->  end 0.000/0.423/0.577 (exact 0.423)  consensus wedge  9.20 -> 25.00 bp (legacy only 11.25)
+    N =  20  start 0.89/0.01/0.10  ->  end 0.000/0.058/0.942 (exact 0.058)  consensus wedge 11.00 -> 25.00 bp (legacy only 11.25)
+    N =  20  start 0.50/0.10/0.40  ->  end 0.000/0.160/0.840 (exact 0.160)  consensus wedge  8.51 -> 25.00 bp (legacy only 11.25)
+    N = 100  start 0.80/0.10/0.10  ->  end 0.000/0.408/0.592 (exact 0.408)  consensus wedge  2.09 -> 25.00 bp (legacy only  2.25)
+    N = 100  start 0.89/0.01/0.10  ->  end 0.000/0.050/0.950 (exact 0.050)  consensus wedge  2.20 -> 25.00 bp (legacy only  2.25)
+    N = 100  start 0.50/0.10/0.40  ->  end 0.000/0.154/0.846 (exact 0.154)  consensus wedge  2.26 -> 25.00 bp (legacy only  2.25)
+    End shares match the exact closed form and do not depend on switching speed.
+  With a 10 bp AI fee over indexing (B = -10 bp): end 0.000/0.000/1.000, active consensus wedge still 25.00 bp (phi_act -> 1).
     N =         10: largest shortfall of the AI system against the index 13.16 bp
     N =         20: largest shortfall of the AI system against the index 17.24 bp
     N =        100: largest shortfall of the AI system against the index 22.94 bp

@@ -49,10 +49,19 @@ first is a transfer to AI clients. The semi-intelligent risk term is
 \(e_{\rm SI}\neq 0\), the triangle inequality gives
 \(\dual{\bar e}\le\phi\dual{e_{\rm SI}}+(1-\phi)\dual{e_{\rm semi}}<\dual{e_{\rm semi}}\).
 
-\emph{Part~(iii).} The tilt has volatility \(\norm{a}=\tau_i\phi\kappa\), so its
-information ratio is
-\(-\tau_i\phi(1-\phi)\kappa^2/(\tau_i\phi\kappa)=-(1-\phi)\kappa\). Over \(T\)
-years the expected \(t\)-statistic is \(-(1-\phi)\kappa\sqrt{T}\).
+\emph{Part~(iii).} The tilt \(a=\tau_i\phi\Sigma^{-1}e_{\rm semi}\) has
+volatility \(\norm{a}=\tau_i\phi\kappa\). Evaluated against the consensus
+forecast \(\bar f=\Sigma(m-\bar h)/\bar\tau\), the adjusted active return
+\(a^\top(dR_t-\bar f\,dt)\) has drift
+\(a^\top(\mu-\bar f)=-a^\top\bar e=-\tau_i\phi(1-\phi)\kappa^2\) (matching
+raw active returns \(a^\top dR_t\) whenever \(a^\top\bar f=0\), i.e.,
+\(e_{\rm semi}^\top(m-\bar h)=0\)), giving information ratio \(-(1-\phi)\kappa\)
+and expected \(t\)-statistic \(-(1-\phi)\kappa\sqrt{T}\) over \(T\)~years.
+Evaluated instead against the system's own stated forecast
+\(\hat\mu_{\rm semi}=\mu+e_{\rm semi}\), \(a^\top(dR_t-\hat\mu_{\rm semi}\,dt)\)
+has drift \(-a^\top e_{\rm semi}=-\tau_i\phi\kappa^2\), giving information
+ratio \(-\kappa\) and expected \(t\)-statistic \(-\kappa\sqrt{T}\) for every
+\(\phi\in(0,1)\).
 
 \emph{Part~(iv).} Because \(\sum_i s_i w_i^{\rm ff}=m\), clearing requires the
 active wealth to hold \(m\) in aggregate as well. Hence
@@ -147,18 +156,37 @@ in the region of \Cref{cor:finite_N}.
   =\frac{\chi\bar\tau}{2}(1-\phi_{\rm act})
    \Big[(1-\phi_{\rm act})\frac{\sigma_H^2}{N}-(1+\phi_{\rm act})\sigma_{\rm AI}^2\Big].
 \]
-Because \(1-\phi_{\rm act}\le l/a\) decays exponentially, the right-hand side is
-absolutely integrable over time. So \(a/b\) converges to a positive, finite limit:
-the shared system keeps a positive share of wealth, and the index holds the rest.
-The limit does not depend on \(\chi\), which only rescales time.
+Substituting \(r(t)=l(t)/a(t)=r_0 e^{-c t}\) with
+\(c=\tfrac{1}{2}\chi\bar\tau(\sigma_H^2-\sigma_{\rm AI}^2)\) (so
+\(1-\phi_{\rm act}=r/(1+r)\), \(1+\phi_{\rm act}=(2+r)/(1+r)\), and
+\(\tfrac{1}{2}\chi\bar\tau\,dt=-dr/[(\sigma_H^2-\sigma_{\rm AI}^2)r]\))
+integrates in elementary closed form:
+\begin{equation}\label{eq:semi_limit}
+  \log\frac{(a/b)_\infty}{(a/b)_0}
+  = \frac{1}{\sigma_H^2-\sigma_{\rm AI}^2}
+    \left[\left(\frac{\sigma_H^2}{N}-\sigma_{\rm AI}^2\right)\log\frac{1}{\phi_{\rm act}(0)}
+      - \left(\frac{\sigma_H^2}{N}+\sigma_{\rm AI}^2\right)\!\big(1-\phi_{\rm act}(0)\big)\right].
+\end{equation}
+Thus \(a/b\) converges to a strictly positive, finite limit independent of
+\(\chi\): the shared system keeps a positive share of wealth (e.g.\
+\(a_\infty=42.3\%\) at \(N=20\) from \(80/10/10\)), and the index holds the rest.
 
-\emph{Bundled advice restores full adoption.} The shortfall \(-u_a\) at \(B=0\)
+\emph{Fees versus bundled advice.} The long-run wealth split obeys a clean
+trichotomy in \(B\). If the shared system instead charges a net fee \(f>0\)
+above indexing (\(B=-f<0\)) that stays below the switching advantage over legacy
+managers (\(f<\tfrac{\bar\tau}{2}(\sigma_H^2-\sigma_{\rm AI}^2)\)), then
+\eqref{eq:semi_ratio} still drives \(l/a\to 0\) and \(\phi_{\rm act}\to 1\), so
+the consensus pricing error still converges to \(\sigma_{\rm AI}^2\) even as
+\(\tfrac{d}{dt}\log(a/b)\to -\chi f<0\) drains active wealth into the index
+(\(a\to 0\), \(b\to 1\)). Conversely, because the shortfall \(-u_a\) at \(B=0\)
 never exceeds \(\tfrac{\bar\tau}{2}(1-\phi_{\rm act}^2)\sigma_{\rm AI}^2
-\le\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2\). If \(B\) exceeds this bound, \(a/b\) grows
-at least exponentially and \(a\to 1\). When only the shared system supplies the
-correct hedge at equal fees, \(B=\norm{h_i-\hh_i}^2/(2\bar\tau)\) in expectation, so a
-hedge gap above \(\bar\tau\sigma_{\rm AI}=5\%\) volatility suffices for every \(N\),
-below the \(6\%\) gap of \Cref{tab:regimes}.
+\le\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2\), any bundled net benefit \(B\)
+exceeding \(\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2\) makes \(a/b\) grow at least
+exponentially and restores full adoption (\(a\to 1\)). When only the shared
+system supplies the correct hedge at equal fees,
+\(B=\norm{h_i-\hh_i}^2/(2\bar\tau)\) in expectation, so a hedge gap above
+\(\bar\tau\sigma_{\rm AI}=5\%\) volatility suffices for every \(N\), below the
+\(6\%\) gap of \Cref{tab:regimes}.
 
 Gradual switching matters for the first two results. If all clients moved to the
 index at once, active wealth would vanish and the price error would be
@@ -197,11 +225,15 @@ Given \(s\), the price is a function of \((s,\eta,x)\) and says nothing about
 \((\mu_0+s-P)/(\gamma\sigma_\varepsilon^2)\). Semi-intelligent demand is some
 function \(D(y,P)\). Clearing,
 \(\phi(\mu_0+s-P)/(\gamma\sigma_\varepsilon^2)+(1-\phi)D(y,P)=x\), depends on
-\((s,x)\) only through \(q=s-\gamma\sigma_\varepsilon^2x/\phi\). Observing
-\((y,P)\) is therefore equivalent to observing \((y,q)\), two signals of \(s\)
-with independent noise of variances \(\sigma_\eta^2\) and
-\(\gamma^2\sigma_\varepsilon^4\sigma_x^2/\phi^2\), which gives
-\(\Var(s\mid y,P)=V(\phi)\).
+\((s,x)\) only through \(q=s-\gamma\sigma_\varepsilon^2x/\phi\). In the linear
+equilibrium, \(D(y,P)=(\mu_0+\E[s\mid y,q]-P)/[\gamma(\sigma_\varepsilon^2+V)]\)
+with \(\E[s\mid y,q]=V(y/\sigma_\eta^2+q/\sigma_q^2)\) and
+\(\sigma_q^2=\gamma^2\sigma_\varepsilon^4\sigma_x^2/\phi^2\), so \(P\) is
+linear in \((y,q)\) with strictly positive loading
+\(\phi/(\gamma\sigma_\varepsilon^2)+(1-\phi)V/[\gamma(\sigma_\varepsilon^2+V)\sigma_q^2]>0\)
+on \(q\). Observing \((y,P)\) is therefore uniquely invertible to \((y,q)\), two
+signals of \(s\) with independent noise of variances \(\sigma_\eta^2\) and
+\(\sigma_q^2\), which gives \(\Var(s\mid y,P)=V(\phi)\).
 
 Conditional on \((y,P)\), let \(X=\mu_0+s-P\sim N(M,V)\). An investor with
 conditional mean excess payoff \(M\) and variance \(\sigma_\varepsilon^2+V\) has

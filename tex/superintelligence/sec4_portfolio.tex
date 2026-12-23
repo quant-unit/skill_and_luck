@@ -305,8 +305,8 @@ the last one forecasting.
 whatever performs better. With \(N=20\) legacy managers and the errors of
 \Cref{fig:phase_transition}(b), a market that starts with \(80\%\) of wealth in
 legacy managers, \(10\%\) in the shared system, and \(10\%\) in the index ends
-with none, \(42\%\), and \(58\%\), and a consensus loss of \(25\)~bp against
-\(11\)~bp under legacy managers alone.
+with none, \(42\%\), and \(58\%\), and a consensus pricing-error wedge of
+\(25\)~bp against \(11.3\)~bp under legacy managers alone.
 % Replication: check_semi_intelligent.py (semi_intelligent.txt, part F)
 Full adoption returns if the shared system bundles advice. Its shortfall against
 the index never exceeds \(\tfrac{\bar\tau}{2}\sigma_{\rm AI}^2=25\)~bp, whereas a
@@ -926,7 +926,7 @@ still standing behind the veil of ignorance eligible to buy them.
 
 So far we have followed the investors who own a superintelligent system. What
 happens to a participant whose system is good but second-best: last year's
-model, a cheaper licence, a smaller firm's in-house engine? In
+model, a cheaper license, a smaller firm's in-house engine? In
 \Cref{prop:phase} such investors appear only as the other side of the AI
 system's trade. This subsection asks how much they lose, to whom, and whether
 they could tell.
@@ -971,11 +971,17 @@ Take the equilibrium of \Cref{thm:clearing} with \(\Shat=\Sigma\) and
     where the last two terms are the semi-intelligent client's loss. If
     \(e_{\rm SI}\neq 0\) but \(\dual{e_{\rm SI}}<\dual{e_{\rm semi}}\), the
     semi-intelligent system still lies below the bar at every \(\phi\in(0,1)\).
-  \item \emph{Fading evidence.} Beyond fair compensation for its risk, the
-    semi-intelligent tilt \(w_i-w_i^{\rm ff}=\tau_i\phi\Sigma^{-1}e_{\rm semi}\)
-    earns an information ratio of \(-(1-\phi)\kappa\). Its expected
-    \(t\)-statistic reaches two in magnitude only after
-    \(4/[(1-\phi)\kappa]^2\) years.
+  \item \emph{Fading evidence.} Evaluated against the consensus forecast
+    \(\bar f\)---equivalently in raw active returns whenever the tilt is
+    market-neutral, \(e_{\rm semi}^\top(m-\bar h)=0\)---the semi-intelligent
+    tilt \(a=w_i-w_i^{\rm ff}=\tau_i\phi\Sigma^{-1}e_{\rm semi}\) earns an
+    information ratio of \(-(1-\phi)\kappa\) on \(a^\top(dR_t-\bar f\,dt)\), so
+    its expected \(t\)-statistic reaches two in magnitude only after
+    \(4/[(1-\phi)\kappa]^2\) years. By contrast, testing the tilt against the
+    system's \emph{own} stated forecast \(\hat\mu_{\rm semi}\), via
+    \(a^\top(dR_t-\hat\mu_{\rm semi}\,dt)\), yields an information ratio of
+    \(-\kappa\) and reaches \(|t|=2\) in \(4/\kappa^2\) years at every
+    \(\phi\in(0,1)\) without needing to know the direction of \(e_{\rm semi}\).
   \item \emph{Exit.} If a share \(\iota<1\) of every client type holds
     \(w_i^{\rm ff}\), parts~(i)--(iii) hold with \(\bar e\) and \(\phi\)
     computed over the remaining active wealth. If clients leave a system
@@ -1047,7 +1053,7 @@ the consensus around it improves.
   \addplot[labIndigo, line width=1.05pt] coordinates {(0,25) (1,25)};
   \addlegendentry{Shared AI system}
   \addplot[labIndigo, only marks, mark=*, mark size=1.4pt, forget plot] coordinates {(0.8,25)};
-  \node[font=\scriptsize, text=labIndigo, anchor=south west] at (axis cs:0.79,26) {$\bar\phi_1=0.80$};
+  \node[font=\scriptsize, text=labIndigo, anchor=south] at (axis cs:0.84,26.5) {$\bar\phi_1=0.80$};
 \end{axis}
 \end{tikzpicture}
 \caption{\textbf{The semi-intelligent participant.} Panel~(a):
@@ -1070,8 +1076,8 @@ portfolio in bp per year, split as in \eqref{eq:incidence}; information ratio,
 years until its expected \(t\)-statistic reaches two, and active risk of the
 tilt from \Cref{prop:semi_bar}(iii). Last column: median wealth of the
 semi-intelligent group relative to the market after \(30\)~years when it starts
-with share \(1-\phi\), under the logarithmic mandates of \Cref{prop:clock}.
-The row \(\phi=1\) is a limit.}
+with share \(1-\phi\), under the logarithmic mandates (\(\tau=1\)) of
+\Cref{prop:clock}. The row \(\phi=1\) is a limit.}
 % Replication: check_semi_intelligent.py (semi_intelligent.txt)
 \label{tab:semi}
 \footnotesize
@@ -1085,7 +1091,7 @@ The row \(\phi=1\) is a limit.}
 0.10 & 182.3 & 42.8 & 40.5 & 2.3 & \(-0.270\) & 55 & 1.5\% & 0.78 \\
 0.25 & 126.6 & 98.4 & 84.4 & 14.1 & \(-0.225\) & 79 & 3.8\% & 0.58 \\
 0.50 & 56.3 & 168.8 & 112.5 & 56.3 & \(-0.150\) & 178 & 7.5\% & 0.41 \\
-0.75 & 14.1 & 210.9 & 84.4 & 126.6 & \(-0.075\) & 711 & 11.2\% & 0.32 \\
+0.75 & 14.1 & 210.9 & 84.4 & 126.6 & \(-0.075\) & 711 & 11.3\% & 0.32 \\
 0.90 & 2.3 & 222.8 & 40.5 & 182.3 & \(-0.030\) & 4{,}444 & 13.5\% & 0.28 \\
 1.00 & 0.0 & 225.0 & 0.0 & 225.0 & \(0.000\) & \(\infty\) & 15.0\% & 0.26 \\
 \bottomrule
@@ -1108,19 +1114,25 @@ nobody is paid for. Early on, the semi-intelligent pay the superintelligent;
 later they mostly pay for their own noise.
 
 \paragraph{A loss that hides as it grows.}
-By part~(iii), the underperformance of the tilt becomes all but undetectable
-just as the loss approaches its maximum: \(55\)~years of returns reveal it at
-\(\phi=0.10\), and \(4{,}444\)~years at \(\phi=0.90\). A poor track record will
-therefore not teach a semi-intelligent investor its rank. Two other observables
-do better. Testing the \emph{archived forecast} instead of the portfolio return
-takes \(4/\kappa^2=44\)~years at any \(\phi\) if the direction of the error is
-known (\Cref{sec:selection}), and the tilt's active risk is visible in holdings at once, rising from \(1.5\%\) to
-\(13.5\%\). Compounding does the rest. Under the logarithmic mandates of
-\Cref{prop:clock}, the AI group's wealth relative to the market can never
-exceed \(1/x_0\), the inverse of its initial share, whereas the
-semi-intelligent group's relative wealth tends to zero. If it starts with half
-of all wealth, its median outcome after \(30\)~years is \(41\%\) of what the
-market portfolio would have given it.
+By part~(iii), the tilt's shortfall against the consensus forecast becomes all
+but undetectable just as the loss approaches its maximum: \(55\)~years of
+returns reveal it at \(\phi=0.10\), and \(4{,}444\)~years at \(\phi=0.90\). A
+standard track record against the market will therefore not teach a
+semi-intelligent investor its rank. Two other observables do far better. First,
+the investor need not know the direction of \(e_{\rm semi}\) in advance to audit
+its \emph{own} archived forecast: because the observable tilt
+\(a=w_i-w_i^{\rm ff}\) points along \(\Sigma^{-1}e_{\rm semi}\), scoring
+realized returns against what the model itself promised
+(\(a^\top(dR_t-\hat\mu_{\rm semi}\,dt)\)) reaches \(|t|=2\) in
+\(4/\kappa^2=44\)~years at \emph{any} \(\phi\in(0,1)\)---at \(\phi=0.90\), the
+tilt barely trails a market that is \(90\%\) right, yet falls sharply short of
+its own promised alpha. Second, the tilt's active risk is visible in holdings
+at once, rising from \(1.5\%\) to \(13.5\%\). Compounding does the rest. Under
+the logarithmic mandates (\(\tau=1\)) of \Cref{prop:clock}, the AI group's
+wealth relative to the market can never exceed \(1/x_0\), the inverse of its
+initial share, whereas the semi-intelligent group's relative wealth tends to
+zero. If it starts with half of all wealth, its median outcome after
+\(30\)~years is \(41\%\) of what the market portfolio would have given it.
 
 \paragraph{Superintelligence can be semi-intelligent too.}
 \Cref{cor:semi_bar_N} applies the same bar to the shared system. Against one
