@@ -15,67 +15,53 @@ reacts to returns that its own trades helped produce; and
 optimization cannot choose an investor's objective, pay a retiree's benefit, or
 eliminate shocks that have not yet occurred.
 
-To see why those differences matter immediately, compare the four markets in
-\Cref{fig:regimes}. Every panel yields the exact same \emph{marginal}
-distribution of portfolio weights in stock~1: half the accounts sit at \(80\%\)
-and half at \(20\%\). Picture two investors---a pension plan owing wage-linked
-benefits (Type~A, which hedges by overweighting stock~1) and a worker whose
-salary covaries with stock~1's industry (Type~B, which underweights
-it)---allocated across two asset managers. In Regime~A, managers simply
-disagree and clients lose \(72\)~bp/year to noise and missing hedges. In
-Regime~B, forecasts are exact and each client gets the tailored hedge it needs
-(\(0\)~bp loss). In Regimes~C\(_\mu\) and~C\(_\Sigma\), every manager shares
-the same \(1\)~pp return overestimate or risk-model underestimate: holdings stay
-identical to Regime~B, yet an informed price-taker faces an \(11.1\)~bp/year
-decision-loss wedge (and firms reading those inflated prices misallocate real
-capital). Matching rows to clients and columns to managers separates A
-from B, yet B and C\(_\mu\) share identical cell-level holdings \emph{and}
-identical stated forecasts, while C\(_\Sigma\) forecasts the true expected
-return accurately. What must an auditor observe to tell these four markets
-apart---and what happens when every investor in them reacts to the same shock?
+To see what those three forces do in practice, picture a simple market with two
+broad sectors---say, technology and the rest of the economy---and two investors
+with opposite real-world exposures to technology. A \textbf{worker} whose
+salary depends on technology wants to hold \emph{less} of the sector, so a
+downturn does not hit her paycheck and her savings at once. A \textbf{pension
+plan} whose future obligations rise with tech-sector wages wants to hold
+\emph{more} of it, so its assets grow alongside its liabilities. Both investors
+allocate their savings across two asset managers.
 
-\begin{figure}[htbp]
-\centering
-\newcommand{\cellw}[3]{%
-  \ifnum#3>50 \def\ft{labIndigo}\def\it{white}\else\def\ft{labIndigoDim}\def\it{labInk}\fi
-  \node[fill=\ft,text=\it,minimum width=1.18cm,minimum height=.66cm,
-    font=\small\bfseries] at (#1,#2) {#3\%};}
-\newcommand{\regpanel}[8]{%
-  \begin{scope}[xshift=#1cm]
-    \node[font=\bfseries\footnotesize,text=labInk,align=center] at (0,1.32) {#2};
-    \node[font=\scriptsize,text=labMuted] at (-.62,.76) {M1};
-    \node[font=\scriptsize,text=labMuted] at (.62,.76) {M2};
-    \cellw{-.62}{.16}{#3}\cellw{.62}{.16}{#4}
-    \cellw{-.62}{-.54}{#5}\cellw{.62}{-.54}{#6}
-    \node[font=\scriptsize,text=labInk,align=center] at (0,-1.18) {#7};
-    \node[font=\scriptsize,text=labMuted,align=center] at (0,-1.52) {#8};
-  \end{scope}}
-\begin{tikzpicture}[font=\scriptsize,text=labMuted]
-  \node[anchor=east] at (-1.35,.16) {Type A};
-  \node[anchor=east] at (-1.35,-.54) {Type B};
-  \node[anchor=east] at (-1.35,-1.18) {Loss $L$};
-  \node[anchor=east] at (-1.35,-1.52) {$\bar f\,/\,\hat\sigma_M$};
-  \regpanel{0}{A.\ Disagree}{80}{20}{80}{20}{\textbf{72.0 bp}}{4.50\% / 15.0\%}
-  \regpanel{3.35}{B.\ Tailor}{80}{80}{20}{20}{\textbf{0.0 bp}}{4.50\% / 15.0\%}
-  \regpanel{6.70}{C$_\mu$.\ Mean bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{4.50\% / 15.0\%}
-  \regpanel{10.05}{C$_\Sigma$.\ Risk bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{3.50\% / 13.2\%}
-\end{tikzpicture}
-\caption{\textbf{The four-regime identification wall (\Cref{thm:welfare}).}
-Portfolio weight in stock~1 across two equal client types (Type~A: pension plan,
-\(h_A=(0.3,-0.3)^\top\); Type~B: worker, \(h_B=(-0.3,0.3)^\top\); \(\tau=0.5\))
-and two equal managers (M1, M2). All four equilibria produce the exact same
-\emph{marginal} distribution of holdings (\(80\%/20\%\), \(\sqrt{D}=6\%\)).
-Matching rows to clients and columns to managers separates A from B, while
-Regimes~B and~C\(_\mu\) also share identical cell-level holdings, stated excess
-forecasts (\(\bar f=4.50\%\)), and perceived volatility
-(\(\hat\sigma_M=15.0\%\)); Regime~C\(_\Sigma\) forecasts the true expected
-return (\(3.50\%\)) accurately while understating covariance
-(\(\Shat=\tfrac{7}{9}\Sigma\), \(\hat\sigma_M=13.23\%\)). Full calibration in
-\Cref{sec:idwall} and \Cref{tab:regimes}.}
-\label{fig:regimes}
-\end{figure}
+Now suppose an outside observer looks only at the list of portfolios and sees
+that half the accounts are tilted heavily toward technology and half are tilted
+away from it. That single snapshot can describe three fundamentally different
+markets:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Disagreement.} Managers ignore their clients' outside exposures
+    and simply disagree about whether technology will outperform. Every client
+    of the bullish manager ends up overweight technology, and every client of
+    the bearish manager ends up underweight---so half the investors receive the
+    exact wrong risk for their lives.
+  \item \textbf{Convergent intelligence with tailored advice.} Both managers
+    hold the same, accurate view of future returns and instead tailor each
+    account to the client's outside exposure. Now the pension plan gets the
+    overweight and the worker gets the underweight. Looked at anonymously, the
+    accounts are still half overweight and half underweight, yet wasteful noise
+    has turned into ideal risk sharing.
+  \item \textbf{Shared blind spots (monoculture).} Every manager relies on the
+    same AI system, and that system is slightly too optimistic about stocks
+    overall---or slightly underestimates how risky they are. One might expect
+    everyone to buy more stocks. Instead, \emph{nobody's holdings change}.
+    Because all existing shares must be held by someone, everyone's
+    simultaneous attempt to buy simply bids up stock prices today---lowering
+    true future returns---until every investor holds the exact same portfolio as
+    before, only at inflated prices. Under shared optimism, even the model's
+    \emph{stated} return forecast looks completely normal, because the lower
+    true return and the extra optimism cancel out; under underestimated risk,
+    its expected-return forecast is actually \emph{accurate}, even though prices
+    are still too high because investors accept a lower return for what they
+    mistakenly believe is a safer market. Both errors stay invisible in
+    holdings while distorting the price signals firms use to invest real
+    capital.
+\end{itemize}
+And a static snapshot misses one more force: when a surprise shock finally
+hits, managers running the same model do not merely share a blind spot---they
+revise their risk estimates and try to cut exposure together, amplifying the
+very move they are reacting to.
 
-That puzzle also exposes the weakness of the standard question asked about
+That example also exposes the weakness of the standard question asked about
 artificial intelligence in investing: ``If every investor delegates to an
 equally capable system, will everyone simply hold the market?'' As a formal
 question, that is almost a strawman. Elementary asset pricing already implies

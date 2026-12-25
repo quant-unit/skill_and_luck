@@ -442,6 +442,48 @@ note the resulting asymmetry in \(\bar U\) versus \(L\): a common bullish shift
 bearish shift raises forward \(\bar U\) (without booking the initial price
 drop), while private decision loss \(L\) rises symmetrically in \(\pm z\).
 
+\begin{figure}[htbp]
+\centering
+\newcommand{\cellw}[3]{%
+  \ifnum#3>50 \def\ft{labIndigo}\def\it{white}\else\def\ft{labIndigoDim}\def\it{labInk}\fi
+  \node[fill=\ft,text=\it,minimum width=1.18cm,minimum height=.66cm,
+    font=\small\bfseries] at (#1,#2) {#3\%};}
+\newcommand{\regpanel}[8]{%
+  \begin{scope}[xshift=#1cm]
+    \node[font=\bfseries\footnotesize,text=labInk,align=center] at (0,1.32) {#2};
+    \node[font=\scriptsize,text=labMuted] at (-.62,.76) {M1};
+    \node[font=\scriptsize,text=labMuted] at (.62,.76) {M2};
+    \cellw{-.62}{.16}{#3}\cellw{.62}{.16}{#4}
+    \cellw{-.62}{-.54}{#5}\cellw{.62}{-.54}{#6}
+    \node[font=\scriptsize,text=labInk,align=center] at (0,-1.18) {#7};
+    \node[font=\scriptsize,text=labMuted,align=center] at (0,-1.52) {#8};
+  \end{scope}}
+\begin{tikzpicture}[font=\scriptsize,text=labMuted]
+  \node[anchor=east] at (-1.35,.16) {Type A};
+  \node[anchor=east] at (-1.35,-.54) {Type B};
+  \node[anchor=east] at (-1.35,-1.18) {Loss $L$};
+  \node[anchor=east] at (-1.35,-1.52) {$\bar f\,/\,\hat\sigma_M$};
+  \regpanel{0}{A.\ Disagree}{80}{20}{80}{20}{\textbf{72.0 bp}}{4.50\% / 15.0\%}
+  \regpanel{3.35}{B.\ Tailor}{80}{80}{20}{20}{\textbf{0.0 bp}}{4.50\% / 15.0\%}
+  \regpanel{6.70}{C$_\mu$.\ Mean bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{4.50\% / 15.0\%}
+  \regpanel{10.05}{C$_\Sigma$.\ Risk bias}{80}{80}{20}{20}{\textbf{11.1 bp}}{3.50\% / 13.2\%}
+\end{tikzpicture}
+\caption{\textbf{The four-regime identification wall (\Cref{thm:welfare}).}
+Portfolio weight in stock~1 in the two-stock baseline (\(m=(0.5,0.5)^\top\))
+across two equal client types (Type~A: pension plan,
+\(h_A=(0.3,-0.3)^\top\); Type~B: worker, \(h_B=(-0.3,0.3)^\top\); \(\tau=0.5\))
+and two equal managers (M1, M2). All four equilibria produce the exact same
+\emph{marginal} distribution of holdings (\(80\%/20\%\), \(\sqrt{D}=6\%\)).
+Matching rows to clients and columns to managers separates A from B, while
+Regimes~B and~C\(_\mu\) also share identical cell-level holdings, stated excess
+forecasts (\(\bar f=4.50\%\)), and perceived volatility
+(\(\hat\sigma_M=15.0\%\)); Regime~C\(_\Sigma\) forecasts the true expected
+return (\(3.50\%\)) accurately while understating covariance
+(\(\Shat=\tfrac{7}{9}\Sigma\), \(\hat\sigma_M=13.23\%\)). Full calibration in
+\Cref{tab:regimes}.}
+\label{fig:regimes}
+\end{figure}
+
 \begin{table}[htbp]
 \centering
 \caption{\textbf{Baseline four-regime calibration (\(\tau=0.5\), \(\gamma=2\)).}
@@ -472,7 +514,7 @@ Matching value \(\calV_{\rm match}\) (bp) & 0.0 & 0.0 & 72.0 & 72.0 & 72.0 \\
 \end{tabular*}
 \end{table}
 
-\Cref{fig:regimes} (in \Cref{sec:intro}) and \Cref{tab:regimes} summarize the
+\Cref{fig:regimes} and \Cref{tab:regimes} summarize the
 four equilibria sharing the exact same marginal holdings distribution at our
 baseline \(\tau=0.5\) (\(\gamma=2\), clearing premium \(4.50\%\), \(S_M=0.30\))---within
 which Regimes~B and~C\(_\mu\) also coincide on cell-level holdings, stated
