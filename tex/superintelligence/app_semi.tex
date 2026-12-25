@@ -90,6 +90,15 @@ which is positive if and only if \(\phi<\bar\phi_N\), and
 manager, \(\E[\dual{\bar e(\phi)}^2]\) is strictly convex in \(\phi\) with
 endpoints \(\sigma_H^2/N\le\sigma_H^2\) and
 \(\sigma_{\rm AI}^2<\sigma_H^2\), so it is below \(\sigma_H^2\) on \((0,1]\).
+With a shared public-data core \(e_j=e_{\rm pub}+u_j\) and
+\(e_{\rm SI}=e_{\rm pub}+a\) (mutually uncorrelated, expected squared
+\(\Sigma^{-1}\)-norms \(\sigma_{\rm pub}^2,\sigma_u^2,\sigma_a^2\)),
+\(\E[\dual{\bar e(\phi)}^2]=\sigma_{\rm pub}^2+(1-\phi)^2\sigma_u^2/N+\phi^2\sigma_a^2\)
+and \(\E[\dual{e_{\rm SI}}^2]=\sigma_{\rm pub}^2+\sigma_a^2\), so
+\(\sigma_{\rm pub}^2\) cancels from \eqref{eq:bar} and the same algebra holds
+with \((\sigma_u^2,\sigma_a^2)\) in place of \((\sigma_H^2,\sigma_{\rm AI}^2)\);
+at \(\sigma_a^2=0\), the shared system beats \(w_i^{\rm ff}\) for all
+\(\phi<1\) and \(N\ge 1\).
 \end{proof}
 
 \subsection{Coarse hedges and compounding}\label{app:semi_hedge}
@@ -254,4 +263,55 @@ informed trading makes prices a better teacher. At \(\gamma=2\),
 the gap falls from \(502\)~bp as \(\phi\to 0\) to \(322\)~bp at \(\phi=0.5\) and
 \(155\)~bp at \(\phi=1\), where supply noise alone keeps prices from revealing
 \(s\). (These are one-period payoff units and are not comparable with
-\Cref{tab:semi}.)
+\Cref{tab:semi}.) Notice also that because the self-aware investor's forecast
+\(\E[\theta-P\mid y,P]\) is calibrated conditional on \(P\), its optimal tilt
+\(D(y,P)\) satisfies \(\E[D(y,P)(\theta-P-\E[\theta-P\mid y,P])]=0\): unlike the
+unaware system of \Cref{prop:semi_bar}(iii), a calibrated data-poor investor
+triggers no own-forecast audit drift.
+
+\paragraph{Nested versus orthogonal private data.}
+\Cref{prop:app_semi_ree} places the two tiers on nested signals
+(\(y=s+\eta\) is a garbling of \(s\)), so price reading lets the second tier at
+best tie the first. Suppose instead that
+\(\theta=\mu_0+s_{\rm AI}+s_{\rm loc}+\varepsilon\) with independent
+\(s_{\rm AI}\sim N(0,\sigma_1^2)\), \(s_{\rm loc}\sim N(0,\sigma_2^2)\),
+\(\varepsilon\sim N(0,\sigma_\varepsilon^2)\), and \(x\sim N(0,\sigma_x^2)\),
+where share \(\phi\) observes \((s_{\rm AI},P)\) and share \(1-\phi\) observes
+\((s_{\rm loc},P)\). In a linear equilibrium
+\(P=\mu_0+p_1 s_{\rm AI}+p_2 s_{\rm loc}-p_x x\) with \(k_1=p_1/p_x\) and
+\(k_2=p_2/p_x\), each type subtracts its own signal from \(P\) to extract a
+Gaussian signal of the other's data with residual variances
+\(V_1(\phi)=(\sigma_2^{-2}+k_2^2/\sigma_x^2)^{-1}\) and
+\(V_2(\phi)=(\sigma_1^{-2}+k_1^2/\sigma_x^2)^{-1}\). Writing
+\(A_1=\phi/[\gamma(\sigma_\varepsilon^2+V_1)]\) and
+\(A_2=(1-\phi)/[\gamma(\sigma_\varepsilon^2+V_2)]\), market clearing pins down
+\((k_1,k_2)\) via the coupled equations
+\(k_1(1+A_1 V_1 k_2/\sigma_x^2)=A_1\) and
+\(k_2(1+A_2 V_2 k_1/\sigma_x^2)=A_2\). Since \(\theta-P\) is zero-mean Gaussian
+with unconditional variance \(\Sigma_{\theta-P}=\Var(\theta-P)\), any CARA
+investor \(j\) observing \(P\) has conditional variance
+\(W_j=\sigma_\varepsilon^2+V_j\), conditional mean variance
+\(\Sigma_{\theta-P}-W_j\), and ex-ante expected utility
+\(-(W_j/\Sigma_{\theta-P})^{1/2}\), yielding the exact certainty-equivalent gap
+\begin{equation}\label{eq:semi_ree_orth}
+  \mathrm{CE}_{\rm AI} - \mathrm{CE}_{\rm loc}
+  = \frac{1}{2\gamma}\log\!\left(\frac{\sigma_\varepsilon^2+V_2(\phi)}
+    {\sigma_\varepsilon^2+V_1(\phi)}\right),
+\end{equation}
+which nests \eqref{eq:semi_ree} at \(\sigma_2=0\). As \(\phi\to 1\),
+\(A_2\to 0\) forces \(k_2\to 0\), \(V_1(1)=\sigma_2^2\), and
+\(k_1\to[\gamma(\sigma_\varepsilon^2+\sigma_2^2)]^{-1}\), so the tiny local
+investor learns \(s_{\rm AI}\) from \(P\) with variance
+\(V_2(1)=\big(\sigma_1^{-2}+[\gamma^2(\sigma_\varepsilon^2+\sigma_2^2)^2\sigma_x^2]^{-1}\big)^{-1}\)
+while keeping \(s_{\rm loc}\) private. Hence the smaller participant
+\emph{strictly outperforms} the dominant system as \(\phi\to 1\) whenever
+\(V_2(1)<\sigma_2^2\), i.e.\ whenever
+\(\sigma_x<[\gamma(\sigma_\varepsilon^2+\sigma_2^2)\sqrt{\sigma_2^{-2}-\sigma_1^{-2}}]^{-1}\),
+even if \(\sigma_2\ll\sigma_1\). At the baseline \(\gamma=2\),
+\(\sigma_1=10\%\), \(\sigma_\varepsilon=15\%\), and \(\sigma_x=1\), giving the
+smaller tier an orthogonal signal with half the volatility
+(\(\sigma_2=5\%\), one quarter of the AI signal variance; threshold
+\(\sigma_x^*=1.155\)) flips \(\mathrm{CE}_{\rm AI}-\mathrm{CE}_{\rm loc}\)
+from \(+686.6\)~bp at \(\phi=0.10\) and \(+315.6\)~bp at \(\phi=0.50\) to
+\(-50.5\)~bp as \(\phi\to 1\) (and \(-198.9\)~bp at \(\sigma_x=0.50\)).
+% Replication: check_semi_intelligent.py (semi_intelligent.txt, part G)

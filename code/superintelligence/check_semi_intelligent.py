@@ -11,6 +11,8 @@ good but second-best system, to whom, and could the investor tell?
   D. tab:semi: the two-tier calibration, and wealth paths from prop:clock.
   E. prop:app_semi_ree: self-aware semi-intelligent investors who read prices.
   F. app:semi_index: does the monoculture paradox survive when clients can also index?
+  G. Smarter models versus better data: shared public-data core in cor:semi_bar_N, and
+     non-nested orthogonal private data in linear CARA-Gaussian REE (app:semi_ree).
 
 Outputs: data/superintelligence/results/semi_intelligent.txt, fig_semi.dat
 Requires only NumPy. Fixed seeds. About 8 seconds.
@@ -360,6 +362,102 @@ def write_figure() -> None:
             f.write(" ".join(f"{v:.6f}" for v in r) + "\n")
 
 
+def solve_orth_ree(phi: float, g: float, s1: float, s2: float, se: float, sx: float) -> tuple[float, float, float, float, float]:
+    """Solve coupled linear REE for orthogonal private signals theta = mu0 + s1 + s2 + eps."""
+    k1 = phi / (g * (se**2 + s2**2))
+    k2 = (1.0 - phi) / (g * (se**2 + s1**2))
+    for _ in range(500):
+        v1 = 1.0 / (1.0 / s2**2 + (k2 / sx) ** 2) if s2 > 0 else 0.0
+        v2 = 1.0 / (1.0 / s1**2 + (k1 / sx) ** 2) if s1 > 0 else 0.0
+        a1 = phi / (g * (se**2 + v1))
+        a2 = (1.0 - phi) / (g * (se**2 + v2))
+        k1_new = a1 / (1.0 + a1 * v1 * k2 / sx**2)
+        k2_new = a2 / (1.0 + a2 * v2 * k1 / sx**2)
+        if max(abs(k1_new - k1), abs(k2_new - k2)) < 1e-14:
+            k1, k2 = k1_new, k2_new
+            break
+        k1, k2 = 0.5 * k1 + 0.5 * k1_new, 0.5 * k2 + 0.5 * k2_new
+    v1 = 1.0 / (1.0 / s2**2 + (k2 / sx) ** 2)
+    v2 = 1.0 / (1.0 / s1**2 + (k1 / sx) ** 2)
+    a1 = phi / (g * (se**2 + v1))
+    a2 = (1.0 - phi) / (g * (se**2 + v2))
+    p1 = (a1 + a2 * v2 * k1**2 / sx**2) / (a1 + a2)
+    p2 = (a2 + a1 * v1 * k2**2 / sx**2) / (a1 + a2)
+    px = (1.0 + a1 * v1 * k2 / sx**2 + a2 * v2 * k1 / sx**2) / (a1 + a2)
+    assert abs(p1 / px - k1) < 1e-12 and abs(p2 / px - k2) < 1e-12
+    gap = math.log((se**2 + v2) / (se**2 + v1)) / (2.0 * g)
+    return v1, v2, k1, k2, gap
+
+
+def part_g() -> None:
+    log("G. Smarter models versus better data (sec:semi, app:semi_proof, app:semi_ree)")
+    log("-" * 92)
+    rng = np.random.default_rng(20261228)
+    # (1) Shared public-data core in cor:semi_bar_N: e_j = e_pub + u_j, e_SI = e_pub + a
+    draws, n = 400_000, 2
+    s2_pub, s2_u = 0.04, 0.09
+    for s2_a in (0.0, 0.01):
+        for n_mgr in (1, 20):
+            e_pub = rng.normal(size=(draws, n)) * math.sqrt(s2_pub / n)
+            u_bar = rng.normal(size=(draws, n)) * math.sqrt(s2_u / n / n_mgr)
+            a_err = rng.normal(size=(draws, n)) * math.sqrt(s2_a / n)
+            e_si = e_pub + a_err
+            e_h = e_pub + u_bar
+            for phi in (0.25, 0.90):
+                eb = phi * e_si + (1.0 - phi) * e_h
+                exact = TAU / 2 * (1.0 - phi) * ((1.0 - phi) * s2_u / n_mgr - (1.0 + phi) * s2_a)
+                sim = TAU / 2 * float(np.mean(np.sum(eb**2, 1) - np.sum(e_si**2, 1)))
+                assert abs(exact - sim) < 4e-5, (exact, sim)
+                if s2_a == 0.0:
+                    assert exact > 0.0
+    log("  Shared public-data core (s2_pub=0.04, s2_u=0.09): s2_pub cancels identically;")
+    log("  pure intelligence superiority (s2_a=0) stays strictly above the bar for all phi<1, N>=1.")
+
+    # (2) Non-nested orthogonal private data in linear CARA-Gaussian REE
+    g, s1, s2, se, sx = 2.0, 0.10, 0.05, 0.15, 1.0
+    sx_star = 1.0 / (g * (se**2 + s2**2) * math.sqrt(1.0 / s2**2 - 1.0 / s1**2))
+    log(f"  Orthogonal-data REE: gamma={g:.0f}, sigma_1={s1:.2f}, sigma_2={s2:.2f}, "
+        f"sigma_eps={se:.2f}, sigma_x={sx:.2f} (reversal threshold sigma_x*={sx_star:.4f})")
+    for phi in (0.10, 0.50, 0.75, 0.90, 0.999999):
+        v1, v2, k1, k2, gap = solve_orth_ree(phi, g, s1, s2, se, sx)
+        # Monte Carlo verification of clearing and CE gap
+        txt = ""
+        if phi in (0.10, 0.50, 0.90):
+            a1 = phi / (g * (se**2 + v1))
+            a2 = (1.0 - phi) / (g * (se**2 + v2))
+            p1 = (a1 + a2 * v2 * k1**2 / sx**2) / (a1 + a2)
+            p2 = (a2 + a1 * v1 * k2**2 / sx**2) / (a1 + a2)
+            px = (1.0 + a1 * v1 * k2 / sx**2 + a2 * v2 * k1 / sx**2) / (a1 + a2)
+            est = []
+            max_clear = 0.0
+            for _ in range(8):
+                z = rng.normal(size=(4, 500_000))
+                sig1, sig2, x, eps = s1 * z[0], s2 * z[1], sx * z[2], se * z[3]
+                th = sig1 + sig2 + eps
+                price = p1 * sig1 + p2 * sig2 - px * x
+                q1 = (price - p1 * sig1) / p2
+                q2 = (price - p2 * sig2) / p1
+                m1 = sig1 + (v1 * k2**2 / sx**2) * q1
+                m2 = sig2 + (v2 * k1**2 / sx**2) * q2
+                d1 = (m1 - price) / (g * (se**2 + v1))
+                d2 = (m2 - price) / (g * (se**2 + v2))
+                max_clear = max(max_clear, float(np.max(np.abs(phi * d1 + (1.0 - phi) * d2 - x))))
+                ce = lambda d: -math.log(float(np.mean(np.exp(-g * d * (th - price))))) / g
+                est.append(ce(d1) - ce(d2))
+            sim, sd = float(np.mean(est)), float(np.std(est, ddof=1) / math.sqrt(len(est)))
+            assert max_clear < 1e-11, max_clear
+            assert abs(sim - gap) < 5 * sd + 3e-5, (sim, gap, sd)
+            txt = f"   simulated {BP*sim:6.1f} (s.e. {BP*sd:.1f}, clear err {max_clear:.1e})"
+        lbl = "1.00" if phi > 0.999 else f"{phi:4.2f}"
+        log(f"    phi = {lbl}: V1^0.5={100*math.sqrt(v1):4.2f}%, V2^0.5={100*math.sqrt(v2):4.2f}%, "
+            f"CE_AI - CE_loc = {BP*gap:6.1f} bp{txt}")
+    # Also check tighter supply noise sx = 0.50 at phi -> 1
+    v1_lo, v2_lo, _, _, gap_lo = solve_orth_ree(0.999999, g, s1, s2, se, 0.50)
+    assert gap_lo < 0.0
+    log(f"    At sigma_x = 0.50, phi -> 1: CE_AI - CE_loc = {BP*gap_lo:6.1f} bp (local data strictly beats AI)")
+    log()
+
+
 def main() -> None:
     log("Semi-intelligent participants (sec:semi, app:semi)")
     log("=" * 92)
@@ -370,6 +468,7 @@ def main() -> None:
     part_d()
     part_e()
     part_f()
+    part_g()
     write_figure()
     (OUT_DIR / "semi_intelligent.txt").write_text("\n".join(LINES) + "\n", encoding="utf-8")
     print("Written: semi_intelligent.txt, fig_semi.dat")

@@ -79,3 +79,15 @@ F. The monoculture paradox when clients can also index (sigma_H^2 = 0.09, sigma_
   With a tailored hedge worth 36 bp only for AI clients: end 0.000/1.000/0.000, consensus loss 25.00 bp
   Hedge gap that covers the shortfall for every N: tau sigma_AI = 5.0% volatility
 
+G. Smarter models versus better data (sec:semi, app:semi_proof, app:semi_ree)
+--------------------------------------------------------------------------------------------
+  Shared public-data core (s2_pub=0.04, s2_u=0.09): s2_pub cancels identically;
+  pure intelligence superiority (s2_a=0) stays strictly above the bar for all phi<1, N>=1.
+  Orthogonal-data REE: gamma=2, sigma_1=0.10, sigma_2=0.05, sigma_eps=0.15, sigma_x=1.00 (reversal threshold sigma_x*=1.1547)
+    phi = 0.10: V1^0.5=4.37%, V2^0.5=9.81%, CE_AI - CE_loc =  686.6 bp   simulated  686.3 (s.e. 2.2, clear err 1.8e-15)
+    phi = 0.50: V1^0.5=4.78%, V2^0.5=7.49%, CE_AI - CE_loc =  315.6 bp   simulated  315.1 (s.e. 0.8, clear err 2.2e-15)
+    phi = 0.75: V1^0.5=4.91%, V2^0.5=6.04%, CE_AI - CE_loc =  121.4 bp
+    phi = 0.90: V1^0.5=4.98%, V2^0.5=5.15%, CE_AI - CE_loc =   17.0 bp   simulated   16.9 (s.e. 1.1, clear err 2.7e-15)
+    phi = 1.00: V1^0.5=5.00%, V2^0.5=4.47%, CE_AI - CE_loc =  -50.5 bp
+    At sigma_x = 0.50, phi -> 1: CE_AI - CE_loc = -198.9 bp (local data strictly beats AI)
+

@@ -1211,6 +1211,61 @@ certainty-equivalent gap of self-aware investors falls strictly in \(\phi\). Thr
     funding cap of \Cref{rem:funding_cap}.
 \end{itemize}
 
+\paragraph{Smarter models versus better data.}
+\Cref{sec:defs,sec:epistemic} separate \emph{intelligence} (inference,
+risk modeling, optimization, and reflexive price reading on a given filtration)
+from \emph{data} (broader or private signals). Within \Cref{sec:semi}, the two
+are formally equivalent only in two narrow cases: in \Cref{prop:semi_bar},
+where unaware systems share a common exact covariance \(\Shat=\Sigma\) and act
+only through reduced-form drift errors \(e_j\); and in \Cref{prop:app_semi_ree},
+where independent Gaussian noise \(\eta\) in \(y=s+\eta\) can represent either
+a coarser proxy for \(s\) or bounded processing capacity on the same state,
+provided the investor knows \(\sigma_\eta^2\) and inverts \(P\) rationally.
+Outside those limits, smarter models and better data diverge in four ways:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Shared public data protects the smarter model from the bar.}
+    Decompose errors around the shared finite-history public-data floor
+    \(e_{\rm pub}\) of \Cref{prop:char_floor} (as in the inherited-core
+    decomposition of \Cref{sec:phase}): \(e_j=e_{\rm pub}+u_j\) (independent
+    processing errors of expected squared norm \(\sigma_u^2\)) and
+    \(e_{\rm SI}=e_{\rm pub}+a\) (unshared error of expected squared norm
+    \(\sigma_a^2\)). The common data floor \(\sigma_{\rm pub}^2\) cancels
+    identically from \eqref{eq:bar}, leaving the shared system with expected
+    advantage \(\tfrac{\tau_i}{2}(1-\phi)[(1-\phi)\sigma_u^2/N-(1+\phi)\sigma_a^2]\)
+    over \(w_i^{\rm ff}\) (\Cref{app:semi_proof}). A purely smarter system on
+    common data (\(\sigma_a^2=0\)) therefore \emph{never} falls below the bar
+    for any \(\phi<1\) or \(N\ge 1\); \Cref{cor:semi_bar_N} bites only when the
+    shared system carries an unshared error (\(\sigma_a^2>0\)), such as a model
+    bias or missing dispersed local datasets held by the \(N\) rivals.
+  \item \emph{Prices transfer data, not reasoning.} The self-aware investor in
+    \Cref{prop:app_semi_ree} is fully intelligent at equilibrium inference and
+    only data-poor: as \(\phi\to 1\), market prices leak the dominant tier's
+    information, shrinking \(G(\phi)\to 0\) as \(\sigma_x\to 0\). By contrast,
+    a genuinely less intelligent system---one that is overconfident, fails to
+    condition on \(P\), or mis-specifies its own covariance matrix
+    \(\Shat_{\rm semi}\neq\Sigma\) (which creates loss even at
+    \(e_{\rm semi}=0\))---stays trapped in \Cref{prop:semi_bar}, where rising
+    \(\phi\) worsens its loss even on identical public data.
+  \item \emph{Orthogonal private data can reverse the rank.} On shared public
+    data, reading \(P\) lets a weaker investor at best tie the top tier. When a
+    small self-aware participant holds even a modest slice of \emph{orthogonal}
+    proprietary data \(s_{\rm loc}\) omitted by the dominant system, however,
+    rising adoption \(\phi\to 1\) writes the dominant signal into \(P\) while
+    leaving \(s_{\rm loc}\) unrevealed---allowing the smaller participant to
+    \emph{strictly beat} the superintelligent system once supply noise is small
+    enough (\Cref{app:semi_ree}).
+  \item \emph{Calibration, conditional variance, and funding.} Finer private
+    data or longer foresight \(H\) (\Cref{prop:foresight}) lowers true
+    conditional variance (\(\Sigma_{\rm SI}\prec\Sigma_{\rm semi}\)), and a
+    calibrated data-poor Bayesian investor who conditions on \(P\) passes the
+    own-forecast audit of \Cref{prop:semi_bar}(iii) with zero drift: that
+    \(4/\kappa^2\) test diagnoses miscalibration or adverse selection from
+    ignoring \(P\), not missing data alone. Economically, model inference is
+    cheap to replicate (\(\phi\to 1\)), whereas proprietary market data and
+    private client liability data \(h_i\) are costly or excludable, so the
+    funding cap above binds hardest on \emph{data} rather than \emph{compute}.
+\end{itemize}
+
 \paragraph{Evidence and related work.}
 That rational investors decline to trade on private information alone goes back
 to \citet{MilgromStokey1982}, and \citet[Proposition~4]{Odean1998} shows that overconfident price-takers lower
