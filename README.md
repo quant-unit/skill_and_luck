@@ -46,6 +46,7 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | gop | `code/gop/check_ceiling.py` | How tight a ceiling on the Sharpe ratio would be if covariances were known (simulation, Appendix C.2) | no |
 | gop | `code/gop/check_discrete_updating.py` | When hindsight can expose hidden premia: it depends on how often investors update (simulation) | no |
 | gop | `code/gop/check_learning_cost_false_alarms.py` | How often that test rejects a true formula | no |
+| skill_and_luck | `code/skill_and_luck/check_review.py` | Appendix B, Figures 1, 2 and 4, Table 3 (`review_checks.txt`, `fig_*.dat`) | no |
 | superintelligence | `code/superintelligence/check_monograph.py` | Main monograph: `monograph.txt` and all `fig_*.dat` curves | no |
 | superintelligence | `code/superintelligence/check_upgrades.py` | `prop:diversity` welfare/GE check, Appendix A.5 noisy REE, Remark 5.7 / Appendix D.4 funding cap (`upgrades.txt`) | no |
 | superintelligence | `code/superintelligence/check_horizon_tilt.py` | Corollary 3.7 horizon-precision profile and horizon-tilting paradox (`horizon_tilt.txt`) | no |
@@ -74,12 +75,10 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | sdf | `code/sdf/explore_loop_closure.py` | What Layer II implies for Theorem C.3, exploratory (`loop_closure_exploratory.txt`) | no |
 | sdf | `code/sdf/explore_fragility_bubble.py` | First version of the result in Appendix B, exploratory (`fragility_bubble_exploratory.txt`) | no |
 
-`skill_and_luck` is a literature review and has no code or data yet.
-
 ## Where we write down what we did
 
 - **`code/<paper>/LOG.md`**: one entry per experiment, with the question, the command, the result,
-  its place in the paper, wrong turns and open points. Every paper except `skill_and_luck` has one.
+  its place in the paper, wrong turns and open points.
 - **`prereg_*.md`** next to the code: the plan of a test, written before looking at the data.
 - **`data/<paper>/README.md`**: source, date and checksum of every download.
 - **`methods_paper/`**: ideas, source checks for the superintelligence paper, and archived designs.

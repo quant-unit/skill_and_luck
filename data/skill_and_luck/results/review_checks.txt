@@ -1,0 +1,51 @@
+R1  years of track record needed
+    IR     expected t = 2   80% power, one fund   80% power, best of 1,000 funds (5%/1000)
+    0.25         64.0             98.9                  358.3
+    0.5          16.0             24.7                   89.6
+    0.75          7.1             11.0                   39.8
+    1.0           4.0              6.2                   22.4
+    1.5           1.8              2.7                   10.0
+    power of a one-sided 5% test: IR 0.5 after 5 years 30%, IR 0.5 after 10 years 47%, IR 1.0 after 5 years 72%
+    simulated monthly returns, IR 0.5, 25 years: power 0.804 (formula 0.804)
+    1,000 funds without skill: 31 beat the median five years in a row; average best t-statistic 3.25
+
+R2  true alpha SD 1.25%, standard error 3.4% per year: weight on the estimate 0.119; an estimated alpha of 5% implies 0.60%
+
+R3  rank persistence, 981 funds, 15 years, nobody has skill, 200 simulated samples each
+    spread of risk (SD of log tracking error): Crane and Crotty active funds 0.46 from mean and SD, 0.43 from mean and median; Barras et al. reply 0.56 (rounding: 0.45 to 0.64)
+    published               theta: top 25% 0.245, top 50% 0.064, avoid bottom 25% 0.262; chi2 220, 16, 122; after the fit 11, 7, 5
+    chi2 that our ten ranges give at the published theta: 110, 6, 126 (the first published value is twice as large, so their ranges differ from ours; compare theta, not chi2)
+    same risk               theta 0.011 [0.000, 0.045], 0.010 [0.000, 0.040], 0.011 [0.000, 0.040]; chi2 3, 4, 3; chi2 after the fit 3, 3, 3
+    risk spread 0.43        theta 0.213 [0.170, 0.250], 0.010 [0.000, 0.040], 0.213 [0.175, 0.250]; chi2 88, 4, 88; chi2 after the fit 5, 3, 5
+    risk spread 0.46        theta 0.228 [0.190, 0.265], 0.010 [0.000, 0.040], 0.229 [0.190, 0.265]; chi2 104, 4, 105; chi2 after the fit 6, 3, 6
+    risk spread 0.56        theta 0.281 [0.250, 0.315], 0.010 [0.000, 0.040], 0.284 [0.250, 0.315]; chi2 173, 3, 177; chi2 after the fit 11, 3, 11
+    0.46, fat tails t(5)    theta 0.225 [0.190, 0.255], 0.010 [0.000, 0.040], 0.228 [0.195, 0.260]; chi2 99, 4, 102; chi2 after the fit 6, 3, 6
+    0.46, ranked by t-stat  theta 0.009 [0.000, 0.035], 0.011 [0.000, 0.050], 0.009 [0.000, 0.040]; chi2 3, 4, 3; chi2 after the fit 3, 3, 3
+
+R4  Cornell: published skill share 0.082; luck removed 0.017 (skill SD 0.71%)
+    only the best 90% by 15-year return survive: spread of survivors is 0.84 of the full spread, skill share 0.053
+    only the best 67% by 15-year return survive: spread of survivors is 0.68 of the full spread, skill share 0.118
+    only the best 33% by 15-year return survive: spread of survivors is 0.53 of the full spread, skill share 0.245
+    cross-check with Fama and French: (1.25 / 5.47)^2 = 0.052
+
+R5  Benhamou et al.: annualized Sharpe ratio needed over 500 days, one-sided 5%
+    rho +0.9: delta 4.276; as published 0.27, corrected 4.99; managers without skill who pass: published 46.4%, corrected 5.7%
+    rho +0.2: delta 1.224; as published 0.95, corrected 1.43; managers without skill who pass: published 13.8%, corrected 5.3%
+    rho +0.0: delta 1.000; as published 1.17, corrected 1.17; managers without skill who pass: published 5.2%, corrected 5.2%
+    rho -0.2: delta 0.817; as published 1.43, corrected 0.95; managers without skill who pass: published 0.7%, corrected 5.1%
+    rho -0.9: delta 0.234; as published 5.00, corrected 0.27; managers without skill who pass: published 0.0%, corrected 5.0%
+
+R6  Gao et al. Table 3, Panel A, sum of the three shares at 1, 12, 24, 36, 60 months: 99.99, 104.37, 106.76, 108.37, 109.82
+
+R7  published shares of skilled funds (quoted, percent)
+      0.6  Barras et al. 2010, Table II: skilled after expenses, 1975-2006
+      9.6  Barras et al. 2010: skilled before expenses, 1975-2006
+      8.6  Crane and Crotty 2018, Table 4 Panel B: active funds, gross, Carhart, 1995-2013
+     21.3  Crane and Crotty 2018, Table 4 Panel B: index funds, same test
+     10.7  Crane and Crotty 2018, Table 4 Panel D: active funds, index-based benchmark
+     29.1  Crane and Crotty 2018, Table 4 Panel D: index funds, index-based benchmark
+     37.1  Barras et al. 2022: positive net alpha, 1975-2019
+     60.0  Barras et al. 2022: positive value added
+     83.1  Barras et al. 2022: positive first-dollar alpha
+
+R8  talent N(0.6, 0.1): 2.3% of agents have talent above 0.8; they finish first in 3% of runs

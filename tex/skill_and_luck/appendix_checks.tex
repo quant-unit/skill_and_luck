@@ -1,0 +1,99 @@
+% ==============================================================================
+% APPENDIX B: OUR OWN CALCULATIONS
+% Input by main.tex. Every number comes from code/skill_and_luck/check_review.py;
+% saved output: data/skill_and_luck/results/review_checks.txt
+% ==============================================================================
+\clearpage
+\section{Our Own Calculations}\label{app:checks}
+
+The main text quotes other studies, with a few exceptions. This appendix explains the numbers that are ours. They are checks, not new methods. One short script reproduces all of them.
+
+\subsection{How long a track record must be}\label{app:trackrecord}
+
+If a manager has an information ratio of $\mathrm{IR}$ per year and returns are independent over time, the $t$-statistic of alpha after $T$ years is close to normal with mean $\mathrm{IR}\sqrt{T}$ and variance one. It therefore reaches two, on average, after $T = (2/\mathrm{IR})^2$ years. A one-sided test at level $a$ detects the skill with probability $1-b$ after
+\begin{equation}\label{eq:years}
+  T = \left(\frac{z_{1-a} + z_{1-b}}{\mathrm{IR}}\right)^{2}
+\end{equation}
+years, where $z$ denotes a quantile of the standard normal distribution. For the best of 1,000 funds, we use $a = 5\%/1{,}000$. A simulation with monthly returns confirms the formula: at $\mathrm{IR}=0.5$ and $T=25$, the power is $80.4\%$ in both.
+
+The example in the introduction uses the shrinkage formula~(\ref{eq:cornell_eb}). With a spread of true alphas of $1.25\%$ and a standard error of $3.4\%$, the weight on the estimate is $1.25^2/(1.25^2+3.4^2) = 0.12$, so an estimated alpha of $5\%$ becomes $0.6\%$. This assumes that true alphas before fees average zero.
+
+\subsection{Luck and survivorship in long averages}\label{app:survivorship}
+
+\citet{Cornell2009} uses the standard deviation of 15-year averages, $1.57\%$, as the spread of skill. If luck is independent from year to year, the variance of such an average is $\Var(s) + \Var(L)/15$, while the variance in a single year is $\Var(s) + \Var(L)$. Solving the two equations gives
+\begin{equation}\label{eq:cornell_fix}
+  \Var(s) = \tfrac{15}{14}\left(1.57^2 - \tfrac{5.47^2}{15}\right) = 0.50 ,
+\end{equation}
+in squared percent. The spread of skill is then $0.71\%$ and the skill share $1.7\%$, not $8.2\%$.
+
+Survivorship works in the opposite direction. Suppose that 15-year averages are normal and that the weakest funds are missing. If a tenth is missing, the standard deviation of the survivors is only $0.84$ times that of all funds; if a third is missing, $0.68$ times. Undoing this before applying (\ref{eq:cornell_fix}) raises the skill share to $5\%$ and $12\%$. A sharp cutoff is the strongest case. If weak funds are only more \emph{likely} to disappear, the effect is smaller. The spread of $1.25\%$ from \citet{FamaFrench2010} would give $5\%$ as well.
+
+How many funds are really missing is unknown. It is not the 693 funds without a 15-year record: they all reported a return for 2004, so most of them are probably young rather than dead. The calculation also assumes that the spread of returns in 2004 was typical, and it ignores lasting differences in fees and risk.
+
+\subsection{Persistence without skill}\label{app:persistence}
+
+\citet{BhootraDreznerSchwarzStohs2015} measure persistence with a parameter $\theta$. After $r$ successes in $k$ years, the probability of another success is $(1-\theta)\,p + \theta\, r/k$, where a success means, for example, ranking in the top quarter ($p = 0.25$). With $\theta = 0$, the past does not matter.
+
+We simulate 981 funds over 15 years. Nobody has skill: every yearly alpha is pure noise. The funds differ only in risk. Each fund keeps its own tracking error for all 15 years, drawn from a lognormal distribution. We then rank the alphas each year, count successes, and fit $\theta$ by minimum $\chi^2$, as the authors do. For the spread of risk we use the active funds of \citet{CraneCrotty2018}, whose tracking errors have a mean of $6.72\%$ and a standard deviation of $3.23\%$ per year. The logarithm of tracking error then has a standard deviation of $0.46$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis, width=12.6cm, height=6.6cm,
+  ybar, bar width=17pt, xmin=0.45, xmax=3.55, ymin=0, ymax=0.32,
+  xtick={1,2,3}, xticklabels={In the top quarter, Above the median, Not in the bottom quarter},
+  x tick style={draw=none}, xmajorgrids=false, scaled y ticks=false,
+  ytick={0,0.1,0.2,0.3}, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
+  ylabel={Persistence $\theta$},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.04)}, anchor=south, legend columns=3,
+    /tikz/every even column/.append style={column sep=9pt}},
+  legend cell align=left,
+  legend image code/.code={\draw[#1, draw=none] (0cm,-0.08cm) rectangle (0.24cm,0.14cm);},
+  error bars/error bar style={labInk, line width=0.6pt},
+  error bars/error mark options={rotate=90, labInk, mark size=2.5pt, line width=0.6pt},
+]
+\addplot[draw=none, fill=labInk] table[x=X, y=Pub] {\datdir/fig_rank_persistence.dat};
+\addplot[draw=none, fill=labIndigo, error bars/.cd, y dir=both, y explicit]
+  table[x=X, y=Risk, y error plus=Riskp, y error minus=Riskm] {\datdir/fig_rank_persistence.dat};
+\addplot[draw=none, fill=labSlate!55, error bars/.cd, y dir=both, y explicit]
+  table[x=X, y=Same, y error plus=Samep, y error minus=Samem] {\datdir/fig_rank_persistence.dat};
+\legend{Real funds (published), No skill{,} funds differ in risk, No skill{,} equal risk}
+\end{axis}
+\end{tikzpicture}
+\caption{Differences in Risk Look Like Persistent Skill. Persistence parameter $\theta$ of \citet{BhootraDreznerSchwarzStohs2015} for real funds and for simulated funds without skill. Bars show the average of 200 simulated samples, thin lines the range from the 5th to the 95th percentile.}
+\label{fig:rank_persistence}
+\end{figure}
+
+\Cref{fig:rank_persistence} shows the result. If all funds take the same risk, $\theta$ is close to zero. If risk differs as it does among real funds, $\theta$ is $0.23$ for the top quarter and for avoiding the bottom quarter, and close to zero at the median. The published values are $0.245$, $0.262$, and $0.064$. Fat-tailed returns change little ($0.22$ and $0.23$). A wider spread of risk of $0.56$, which the summary statistics in \citet{BarrasScailletWermers2020} suggest, gives $0.28$, more than the published values. If the same funds are ranked by $t$-statistic, $\theta$ falls to $0.01$ everywhere.
+
+Three limits apply. The published value at the median lies above our simulated range of $0$ to $0.04$, so something beyond differences in risk may be at work there. If a fund's risk changes over the years, the effect becomes weaker. And we compare only $\theta$, not the $\chi^2$ statistics, because the paper does not report the ranges into which it sorts the counts. Our calculation shows that the published pattern does not require skill. It does not show that skill is absent.
+
+\subsection{Sharpe ratios and autocorrelation}\label{app:sharpe}
+
+\citet{Lo2002} shows that annualizing a Sharpe ratio with the square root of time overstates it by a factor $\delta$ if returns have an autocorrelation $\rho > 0$, and understates it if $\rho < 0$. With $q = 252$ trading days per year,
+\begin{equation}\label{eq:lo}
+  \delta = \left[1 + \frac{2\rho}{1-\rho}\left(1 - \frac{1-\rho^{q}}{q(1-\rho)}\right)\right]^{1/2}.
+\end{equation}
+The hurdle for the usual annualized Sharpe ratio must therefore be \emph{multiplied} by $\delta$. \citet{BenhamouSaltielGuezParis2019} in effect divide by it. \Cref{tab:sharpe} compares the two for 500 daily returns and shows, by simulation, how often a manager without skill would pass.
+
+\begin{table}[htbp]
+\centering
+\caption{Hurdles for the Annualized Sharpe Ratio, 500 Daily Returns, One-Sided $5\%$ Test.}
+\label{tab:sharpe}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Hurdle}} & \multicolumn{2}{c}{\textbf{Pass without skill}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\textbf{Autocorrelation} & $\delta$ & Published & Corrected & Published & Corrected \\
+\midrule
+$0.9$  & $4.28$ & $0.27$ & $4.99$ & $46.4\%$ & $5.7\%$ \\
+$0.2$  & $1.22$ & $0.95$ & $1.43$ & $13.8\%$ & $5.3\%$ \\
+$0.0$  & $1.00$ & $1.17$ & $1.17$ & $5.2\%$ & $5.2\%$ \\
+$-0.2$ & $0.82$ & $1.43$ & $0.95$ & $0.7\%$ & $5.1\%$ \\
+$-0.9$ & $0.23$ & $5.00$ & $0.27$ & $0.0\%$ & $5.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
