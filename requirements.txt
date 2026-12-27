@@ -1,1 +1,9 @@
-numpy==2.4.0
+# Packages for the scripts in code/ (Python 3.11).
+#
+# Setup, from the top folder:
+#     uv venv --python 3.11
+#     uv pip install -r requirements.txt
+#
+# Versions are exact because the papers quote numbers that these scripts print.
+
+numpy==2.4.6
