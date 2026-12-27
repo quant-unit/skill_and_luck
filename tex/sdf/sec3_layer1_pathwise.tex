@@ -3,18 +3,18 @@
 % ==============================================================================
 \section{Layer~I: Pathwise Accounting, Funding Geometry, and Capital Diversity}\label{sec:layer1}
 
-A useful asset pricing theory should extract every exact structural law that
-holds \emph{before} postulating a probability measure \(\Plaw\), a risk-neutral
-measure \(\Qlaw\), or a utility function. Layer~I establishes three such
-observable foundations: funding-separated accounting, exact finite-horizon
-return decomposition, and measure-free capital-diversity mechanics on the
-market simplex.
+Layer~I collects what holds \emph{before} a probability measure \(\Plaw\), a
+risk-neutral measure \(\Qlaw\) or a utility function is postulated. It keeps
+funding apart from the valuation of risk, decomposes multi-period returns exactly,
+and accounts exactly for relative performance on the market simplex. The last two
+results are identities. Data cannot refute them, and their use lies elsewhere:
+they fix the quantities that Layers~II and~III have to explain.
 
-\subsection{Separating Funding Geometry from Risk Valuation}
+\subsection{Funding as an Observable Schedule}
 
-The first step in unwinding the compression inside \(\E[M] = 1/R_f\)
-(\Cref{thm:rf_breakdown}) is to treat intertemporal funding as an explicit,
-observable balance-sheet operator rather than a scalar constant.
+The normalization \(\E[M] = 1/R_f\) compresses funding into a scalar
+(\Cref{thm:rf_breakdown}). The first step in undoing this compression is to treat
+funding as an observable schedule of the balance sheet.
 
 \begin{definition}[Observable Funding and Collateral Schedule]\label{def:funding}
 At each date \(t \in \{0,\dots,T-1\}\), the market's funding geometry is
@@ -35,17 +35,16 @@ piecewise-linear concave operator
 \(b_t^{\pm} = \max(\pm b_t, 0)\).
 \end{definition}
 
-Because \(\calB_t(b_t)\) is concave rather than linear whenever
-\(r_t^- < r_t^+\), the cost of carrying capital across time is intrinsically
-asymmetric between long cash positions and leveraged funding.
+Whenever \(r_t^- < r_t^+\), the operator \(\calB_t(b_t)\) is concave and not linear.
+The cost of carrying capital through time then depends on the sign of the cash
+position, and no single discount rate describes it.
 
-\subsection{The Exact Pathwise Multi-Period Compounding Identity}
+\subsection{An Exact Decomposition of Compound Returns}
 
-Multi-period SDF models obscure why short-horizon returns are noisy while
-long-horizon compounding tracks cash-flow fundamentals. The following exact
-accounting identity makes this separation completely model-free, extending
-the log-linear approximation of \citet{CampbellShiller1988} into an exact
-pathwise law.
+Over short horizons, returns mostly reflect changes in valuation. The longer the
+horizon, the more they reflect cash flows. \citet{CampbellShiller1988} express this
+through a log-linear approximation. For compound growth rates the decomposition is
+exact, holds path by path and requires no model.
 
 \begin{proposition}[Exact Pathwise Compounding Decomposition]\label{prop:compounding}
 Consider any asset with strictly positive price \(P_t > 0\), fundamental
@@ -74,50 +73,49 @@ lognormal multiples), the revaluation component obeys the deterministic bound
 regardless of the probability law governing \(v_t\).
 \end{proposition}
 
-\Cref{prop:compounding} immediately diagnoses why multi-period SDF thinking
-misleads practitioners. In our calibrated stationary multiple economy
-(\(v_0 = 20\), \(\phi_v = 0.85\), \(\sigma_v = 0.16\), \(g_{\mathrm{mean}} = 4.5\%\),
-\(\sigma_g = 5.0\%\), payout ratio \(\delta = 0.50\)), \eqref{eq:pathwise_compounding}
-holds pathwise to \(5.0\times 10^{-16}\): at a \(1\)-year horizon,
-revaluation multiples account for \(95.62\%\) of return variance versus
-\(9.34\%\) for fundamental growth plus cash-flow yield (with negative
-covariance between multiple compression and yield reinvestment), whereas by
-\(H = 30\) years the annualized total volatility drops from \(16.58\%\) to
-\(1.30\%\) and fundamentals plus yield rise to \(58.39\%\) of total variance
-(\Cref{tab:layer1_decomp}). In Capital-Dynamics Asset Pricing, short-horizon
-variation in \(v_t\) is governed by Layer~III's capital-flow clearing, while
-long-horizon compounding is anchored by Layer~I's cash-flow growth and yield.
+The bound \eqref{eq:reval_decay} carries the economic content. Growth and yield
+accumulate with the horizon, whereas revaluation contributes at most a constant to the
+cumulative log return. Whatever theory explains the multiple \(v_t\), it explains a
+component whose contribution to the average return vanishes like \(1/T\).
+
+\Cref{tab:layer1_decomp} shows how slowly this happens when the multiple is stationary
+but unbounded (\(v_0 = 20\), \(\phi_v = 0.85\), \(\sigma_v = 0.16\),
+\(g_{\mathrm{mean}} = 4.5\%\), \(\sigma_g = 5.0\%\), payout ratio \(\delta = 0.50\)). At a
+\(1\)-year horizon, revaluation accounts for \(95.62\%\) of the variance of returns, and
+growth and yield for \(9.34\%\). At \(H = 30\) years, the volatility of the annualized
+return has fallen from \(16.58\%\) to \(1.30\%\), and the share of growth and yield has risen
+to \(58.39\%\). The monograph follows the same division of labor. Layer~III explains
+short-horizon variation in \(v_t\) by flows of capital, while the growth of cash flows and
+their yield anchor compounding over long horizons.
 
 \begin{table}[htbp]
 \centering
-\caption{Horizon profile of the exact pathwise compounding decomposition (\Cref{prop:compounding}) across 10,000 simulated paths. Variance shares exceed 100\% in sum because valuation-multiple expansion lowers subsequent cash-flow yield \(y_t = \delta/v_t\), creating negative covariance. Source: \texttt{code/sdf/check\_monograph.py}.}
+\caption{Variance of the annualized return by horizon and its decomposition (\Cref{prop:compounding}), 10,000 simulated paths. The shares sum to more than 100\% because a higher multiple lowers the subsequent cash-flow yield \(y_t = \delta/v_t\), so that the components are negatively correlated. Source: \texttt{code/sdf/check\_monograph.py}.}
 \label{tab:layer1_decomp}
 \small
-\begin{tabularx}{\textwidth}{@{}rYYYY@{}}
+\begin{tabularx}{0.86\textwidth}{@{}rYYY@{}}
 \toprule
-Horizon \(H\) & \(\max|\mathrm{LHS}-\mathrm{RHS}|\) & \(\SD(\bar{g}_{0,H})\) & Reval.\ Var.\ Share & Fund.+Yld.\ Share \\
+Horizon \(H\) & \(\SD(\bar{g}_{0,H})\) & Reval.\ Var.\ Share & Fund.+Yld.\ Share \\
 \midrule
- 1\,yr & \(5.00\times 10^{-16}\) & \(16.58\%\) & \(95.62\%\) & \(9.34\%\) \\
- 5\,yr & \(1.94\times 10^{-16}\) &  \(5.58\%\) & \(96.05\%\) & \(16.89\%\) \\
-10\,yr & \(1.25\times 10^{-16}\) &  \(3.09\%\) & \(93.58\%\) & \(28.49\%\) \\
-20\,yr & \(1.04\times 10^{-16}\) &  \(1.75\%\) & \(75.43\%\) & \(47.05\%\) \\
-30\,yr & \(8.33\times 10^{-17}\) &  \(1.30\%\) & \(61.60\%\) & \(58.39\%\) \\
+ 1\,yr & \(16.58\%\) & \(95.62\%\) & \(9.34\%\) \\
+ 5\,yr &  \(5.58\%\) & \(96.05\%\) & \(16.89\%\) \\
+10\,yr &  \(3.09\%\) & \(93.58\%\) & \(28.49\%\) \\
+20\,yr &  \(1.75\%\) & \(75.43\%\) & \(47.05\%\) \\
+30\,yr &  \(1.30\%\) & \(61.60\%\) & \(58.39\%\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Measure-Free Capital-Diversity Mechanics on the Simplex}
+\subsection{Capital Diversity without a Probability Measure}
 
-A second exact structural law governs cross-sectional capital dynamics
-without assuming any probability measure or SDF. Following Stochastic
-Portfolio Theory \citep{Fernholz2002,FernholzKaratzas2009} and its
-discrete-time information-geometric formulation
-\citep{PalWong2016,CuchieroSchachermayerWong2019}, let \(N\) assets have
-strictly positive market capitalizations \(S_{i,t} > 0\) and observable
-market weights \(\mu_{i,t} = S_{i,t} / \sum_{j=1}^N S_{j,t}\) lying in the
-open unit simplex \(\Delta_+^N\).
+The second identity concerns the cross-section. Following Stochastic Portfolio
+Theory \citep{Fernholz2002,FernholzKaratzas2009} and its discrete-time,
+information-geometric formulation \citep{PalWong2016,CuchieroSchachermayerWong2019},
+let \(N\) assets have strictly positive market capitalizations \(S_{i,t} > 0\) and
+observable market weights \(\mu_{i,t} = S_{i,t} / \sum_{j=1}^N S_{j,t}\) in the open
+unit simplex \(\Delta_+^N\).
 
-\begin{proposition}[Measure-Free Discrete Master Equation of Relative Compounding]\label{prop:spt_master}
+\begin{proposition}[Measure-Free Master Equation of Relative Compounding]\label{prop:spt_master}
 Let \(S_{i,t+1} = S_{i,t} R_{i,t+1}\) evolve in a closed, dividend-reinvested
 total-return universe (\(S_{i,t} > 0\), noting that price-only market caps
 with un-reinvested payouts or net issuance require an explicit cash-flow
@@ -154,33 +152,28 @@ multiplicative cyclical monotonicity and connects directly to optimal
 transport with cost \(c(\mu, h) = \log\sum_i e^{h_i}\mu_i\).
 \end{proposition}
 
-Notice the epistemological force of \Cref{prop:spt_master}. In a 20-asset,
-250-period market with zero expected drift differences and diversity
-parameter \(p = 0.5\), \eqref{eq:spt_master} holds identically to
-\(8.33\times 10^{-17}\), accumulating a strictly positive pathwise
-rebalancing drift \(\sum_t \Gamma_t^\Phi = +0.2128\) (with
-\(\min_t \Gamma_t^\Phi = 2.81\times 10^{-4} > 0\)) that produces net relative
-outperformance \(\log(V_T^\pi/V_T^m) = +0.1428\) despite a slight decline in
-market diversity (\(\log(\Phi_T/\Phi_0) = -0.0700\)). Cross-sectional
-compounding gain is an intrinsic geometric consequence of rebalancing in a
-diverse market---completely independent of utility functions, expected-return
-forecasts, or an SDF.
+\Cref{prop:spt_master} splits relative performance into the change of an observable
+index of diversity and a cumulative rebalancing term that is never negative. No expected
+return, no covariance and no utility function enters. In a simulated market of 20 assets
+without differences in expected drift, over 250 periods and with diversity parameter
+\(p = 0.5\), the rebalancing term accumulates to
+\(\sum_t \Gamma_t^\Phi = +0.2128\). Diversity declines slightly, which costs
+\(\log(\Phi_T/\Phi_0) = -0.0700\), and the portfolio outperforms the market by
+\(\log(V_T^\pi/V_T^m) = +0.1428\). The identity does not promise outperformance on every
+path, since a sufficiently large fall in diversity outweighs the rebalancing term. It
+states where outperformance has to come from, and an SDF is not among the sources.
 
 \subsection{Observable Cash-Flow Horizon Curves}
 
-Finally, as an empirical summary coordinate (rather than a nonlinear
-block-pricing law), any multi-period cash-flow stream
-\(\{D_{t+h}\}_{h=1}^H\) with zero terminal value (or terminal resale
-\(P_{t+H}\) folded into \(D_{t+H}\)) can be represented via observed
-dividend-strip prices \(P_t^{(h)}\) \citep{vanBinsbergenBrandtKoijen2012};
-given an empirical physical forecast \(\widehat{\E}_t^{\Plaw}[D_{t+h}]\),
-each strip defines an implied horizon compounding rate
-\(\rho_t(h; a) = -h^{-1}\log(P_t^{(h)}/\widehat{\E}_t^{\Plaw}[D_{t+h}])\)
-satisfying
+A last observable summarizes the pricing of cash flows by horizon. Let a cash-flow
+stream \(\{D_{t+h}\}_{h=1}^H\) have zero terminal value, or let the resale price
+\(P_{t+H}\) be included in \(D_{t+H}\). Given observed prices \(P_t^{(h)}\) of dividend
+strips \citep{vanBinsbergenBrandtKoijen2012} and an empirical physical forecast
+\(\widehat{\E}_t^{\Plaw}[D_{t+h}]\), each strip defines an implied compounding rate
+\(\rho_t(h; a) = -h^{-1}\log(P_t^{(h)}/\widehat{\E}_t^{\Plaw}[D_{t+h}])\) such that
 \begin{equation}\label{eq:strip_curve}
-  P_t \;=\; \sum_{h=1}^H P_t^{(h)} \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}
+  P_t \;=\; \sum_{h=1}^H P_t^{(h)} \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}.
 \end{equation}
-(where an aggregate price \(P_t\) alone does not identify the \(H\) strip
-rates without traded strip markets, and finite-block nonlinearity enters in
-Layer~II). Layer~I provides the accounting coordinate system; Layer~II now
-constructs operational bid--ask valuation bounds.
+These rates are coordinates and not a theory. Without traded strips, the aggregate price
+\(P_t\) does not identify the \(H\) rates, and the nonlinearity in the size of a block enters
+only in Layer~II, to which we now turn.

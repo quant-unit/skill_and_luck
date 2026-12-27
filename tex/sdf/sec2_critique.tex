@@ -3,16 +3,26 @@
 % ==============================================================================
 \section{Structural Critique of the SDF and Finite-Capacity Arbitrage}\label{sec:critique}
 
-Before constructing a replacement theory, we establish precisely where and why
-the SDF paradigm fails as a mathematical foundation for real-world asset
-pricing. The seven theorems in this section dissect the classical edifice
-across six distinct dimensions---one-period triviality, breakdown of
-\(\E[M] = 1/R_f\), multi-period collapse, epistemic non-identification,
-high-dimensional random-matrix explosion, and the failure of conic scalability
-behind classical FTAP---culminating in our quantitative replacement, the
-\emph{Finite-Capacity Fundamental Theorem of Asset Pricing}
-(\Cref{thm:ftap_fc}), and the Five-Limit Collapse Theorem
-(\Cref{thm:five_limit}).
+Before constructing a replacement, we establish where and why the SDF paradigm
+fails as a foundation of asset pricing. Over one period, the pricing equation is
+the Riesz representation theorem and has no economic content of its own
+(\Cref{thm:riesz}). Its normalization on the riskless asset breaks down under
+funding spreads and bubbles (\Cref{thm:rf_breakdown}). Its multi-period version
+compounds specification errors, leaves risk premia unidentified and loses
+linearity once holders can be forced to liquidate (\Cref{thm:multiperiod}).
+Prices alone separate neither drifts nor beliefs (\Cref{thm:epistemic_collapse}),
+and an estimated kernel deteriorates as the cross-section grows
+(\Cref{thm:rmt_collapse}).
+
+The deepest objection concerns the theorem on which the paradigm rests. The
+equivalence of no arbitrage and a positive linear pricing rule presupposes that
+every trade can be scaled at constant prices. Where it cannot, the equivalence
+gives way to a quantitative statement, the \emph{Finite-Capacity Fundamental
+Theorem of Asset Pricing} (\Cref{thm:ftap_fc}). \Cref{thm:five_limit} then
+collects the conditions under which the classical theory survives. Proofs are in
+\Cref{app:proofs}. The numerical examples of this and the following sections are
+computed by the scripts in \texttt{code/sdf}, which also confirm the exact
+identities up to rounding error.
 
 \subsection{One-Period Triviality and Unspanned Indeterminacy}
 
@@ -54,117 +64,122 @@ subspace \(\calX \subset L^2(\Plaw)\).
 \end{enumerate}
 \end{theorem}
 
+Part~(a) explains why the pricing equation cannot fail over one period. Every
+continuous linear price functional has a representation \(\E[Mx]\), whatever
+economy lies behind it. The existence of \(M\) is therefore evidence of linearity
+and of nothing else. By part~(b), the claim that \(M^*\) prices the traded assets
+restates the mean--variance geometry of the same assets. Part~(c) concerns the
+payoffs for which a theory of valuation is needed. An admissible kernel can
+assign any real number to a payoff outside the traded span. Positivity narrows
+the range to an interval, but it does not select a price.
+
 \begin{remark}[Numerical Illustration of \Cref{thm:riesz}]
-Consider a six-state equiprobable market with three traded assets: a
-riskless bond paying \(1.04\), an equity index paying
+Consider six equally likely states and three traded assets: a riskless bond
+paying \(1.04\), an equity index paying
 \((0.78, 0.92, 1.02, 1.12, 1.24, 1.40)\), and a defensive asset paying
-\((1.18, 1.08, 1.02, 0.98, 0.92, 0.86)\). The market is strictly
-arbitrage-free, and the Riesz projection
+\((1.18, 1.08, 1.02, 0.98, 0.92, 0.86)\). The market is free of arbitrage, and
+the Riesz projection
 \(M^* = (2.6455,\allowbreak\; 0.5756,\allowbreak\; -0.1350,\allowbreak\; 0.4981,\allowbreak\; 0.4516,\allowbreak\; 1.7334)\)
-matches all traded prices to \(1.07\times 10^{-14}\)---yet \(M^*\) turns
-\emph{negative} (\(-0.1350\)) in state~3, confirming
-\citet{HansenJagannathan1991}'s classic warning that Hilbert-space projection
-violates positivity. For an unspanned claim
+reproduces all traded prices. It is nevertheless negative in state~3, the
+defect against which \citet{HansenJagannathan1991} warned. For the unspanned claim
 \(Y = (0.40,\allowbreak\; 1.65,\allowbreak\; 0.60,\allowbreak\; 1.45,\allowbreak\; 0.70,\allowbreak\; 1.50)\),
-\(M^*\) implies a point price of \(0.9276\), whereas the exact arbitrage-free
-polytope \(\{M>0:\E[MR]=\ones\}\) spans \((0.7005, 1.0297)\)---a relative
-indeterminacy width of \(35.49\%\). The SDF equation adds zero economic
-content beyond mean--variance linearity on \(\calX\) and leaves real
-unspanned claims---private equity, infrastructure, venture capital, bespoke
-liabilities---unpriced.
+\(M^*\) implies the price \(0.9276\), whereas the strictly positive kernels
+\(\{M>0:\E[MR]=\ones\}\) support every price in \((0.7005, 1.0297)\), an interval
+whose width is \(35.49\%\) of that price. Private equity, infrastructure, venture
+capital and bespoke liabilities are claims of this kind. The SDF equation adds
+nothing to mean--variance linearity on \(\calX\), and it leaves them unpriced.
 \end{remark}
 
-\subsection{The Strange Normalization \texorpdfstring{\(\E[M] = 1/R_f\)}{E[M] = 1/Rf}: Funding Spreads and Bubbles}
+\subsection{The Normalization \texorpdfstring{\(\E[M] = 1/R_f\)}{E[M] = 1/Rf}: Funding Spreads and Bubbles}
 
-Even the most benign corollary of \eqref{eq:sdf_master},
-\(\E_t[M_{t,t+1}] = 1/R_{f,t}\), fails structurally as soon as markets exhibit
-realistic funding segmentation or asset bubbles.
+The most innocuous corollary of \eqref{eq:sdf_master} is its value for cash,
+\(\E_t[M_{t,t+1}] = 1/R_{f,t}\). It presumes that there is one riskless rate at
+which everyone borrows and lends, and that the cheapest way to obtain a sure
+dollar is to buy a bond. Neither presumption is safe.
 
-\begin{theorem}[{Fourfold Compression and Breakdown of \(\E[M] = 1/R_f\)}]\label{thm:rf_breakdown}
-Let a market contain riskless cash flows with distinct borrowing and
-lending/Treasury rates \(R_f^- < R_f^+\) (e.g., Treasury yield
-\(R_T = R_{\mathrm{repo}} - \kappa\) with convenience yield \(\kappa > 0\),
-\citealp{KrishnamurthyVissingJorgensen2012,GarleanuPedersen2011}).
+\begin{theorem}[{Breakdown of \(\E[M] = 1/R_f\)}]\label{thm:rf_breakdown}
+Let a market contain riskless cash flows with distinct lending and borrowing
+rates \(R_f^- < R_f^+\) (gross returns \(R_f^{\pm} = 1 + r_f^{\pm}\)).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Non-existence of a linear SDF under funding and margin spreads.}
-    No linear functional \(p(x) = \E[Mx]\) can simultaneously price riskless
-    lending at \(1/R_f^-\) and riskless borrowing at \(1/R_f^+\) (gross
-    returns \(R_f^{\pm} = 1 + r_f^{\pm}\)). The execution cost of funding a
-    sure cash flow \(a \in \R\) is piecewise-linear sublinear (strictly
-    subadditive across opposite signs), with unit marginal supporting prices
-    spanning the non-degenerate interval \([1/R_f^+, 1/R_f^-]\); in the
-    Treasury convenience-yield decomposition of
-    \citet{KrishnamurthyVissingJorgensen2012}, non-pecuniary liquidity and
-    safety services reduce Treasury yields below repo by an average
-    \(73\)\,bp/yr (\(\le 46\)\,bp liquidity and \(\ge 27\)\,bp safety, so
-    \(\E[M] = P^T(1 - v') < 1/R_T\)), while in \citet{GarleanuPedersen2011}
-    (Propositions~1--4 and~10), binding margin constraints inject an
-    observable unsecured-minus-collateralized spread \(\psi_t = r_t^u - r_t^c\)
-    that breaks the Law of One Price whenever margin costs are nonlinear in
-    position size.
-  \item \emph{Fourfold conceptual compression and dealer debt-overhang FVA.}
-    Even when \(R_f^- = R_f^+ = R_f\) and NFLVR holds for a strictly positive
-    SDF \(M > 0\), factoring \(M = R_f^{-1} Z\) conflates an observable
-    intertemporal funding factor (\(1/R_f\)), a change-of-measure
-    Radon--Nikodym derivative (\(Z = d\Qlaw/d\Plaw\)), marginal balance-sheet
-    scarcity, and shareholder-versus-creditor funding value adjustments.
-    Indeed, \citet{AndersenDuffieSong2019} (Propositions~1--3) show that even
-    when a frictionless fair-value SDF \(\nu\) exists for frictionless claims,
-    a leveraged dealer's debt overhang creates dealer-specific sublinear
-    quotes incorporating FVA, MVA, and DVA---opening persistent bid--ask
-    wedges (e.g., \(35\text{--}37\)\,bp covered-interest-parity hurdles and
-    \(11.1\)\,bp standalone 10-year swap widening) that no common linear SDF
-    can represent.
-  \item \emph{Exact strict-local-martingale bubble violation under nonnegative-wealth admissibility.}
+  \item \emph{No linear SDF under funding spreads.} No linear functional
+    \(p(x) = \E[Mx]\) can price riskless lending at \(1/R_f^-\) and riskless
+    borrowing at \(1/R_f^+\) simultaneously. The cost of funding a sure cash
+    flow \(a \in \R\) is piecewise linear and sublinear, strictly subadditive
+    across opposite signs, and the unit marginal prices that support it fill
+    the non-degenerate interval \([1/R_f^+, 1/R_f^-]\).
+  \item \emph{Conceptual compression.} Even when \(R_f^- = R_f^+ = R_f\) and
+    NFLVR holds for a strictly positive SDF \(M > 0\), the factorization
+    \(M = R_f^{-1} Z\) places in one random variable an observable
+    intertemporal funding factor (\(1/R_f\)), the density
+    \(Z = d\Qlaw/d\Plaw\) of a change of measure, the marginal scarcity of
+    balance-sheet capacity, and the funding value adjustments that separate
+    shareholders from creditors.
+  \item \emph{Strict-local-martingale bubbles under nonnegative wealth.}
     In a continuous-time market with zero interest rate (\(R_{f,0,T} \equiv 1\))
     restricted to \emph{nonnegative wealth processes} (\(V_t \ge 0\)), the
     market can satisfy minimal viability \(\mathrm{NA}_1\) (no unbounded
     profit with bounded risk) while failing NFLVR
     \citep{DelbaenSchachermayer1994,KaratzasKardaras2007,PlatenHeath2006}, so
-    no equivalent martingale measure \(\Qlaw\) exists. In the benchmark
-    three-dimensional Bessel market where the growth-optimal portfolio is
+    that no equivalent martingale measure \(\Qlaw\) exists. In the
+    three-dimensional Bessel market, where the growth-optimal portfolio is
     \(S_t^* = R_t = \|B_t\|\) with \(\|B_0\| = R_0 > 0\)
     \citep{HulleySchweizer2010,Ruf2013}, the traded bond costs \(1\), yet the
     cheapest nonnegative self-financing portfolio replicating a sure unit at
-    \(T\) has strictly lower initial cost given by the inverse-GOP deflator
-    \(M_{0,T} = S_0^*/S_T^*\):
+    \(T\) has a strictly lower initial cost, which the inverse-GOP deflator
+    \(M_{0,T} = S_0^*/S_T^*\) determines:
     \begin{equation}\label{eq:bessel_violation}
       \E^{\Plaw}\!\left[M_{0,T}\right]
       \;=\; \E^{\Plaw}\!\left[\frac{R_0}{R_T}\right]
       \;=\; \erf\!\left(\frac{R_0}{\sqrt{2T}}\right)
       \;<\; 1 \;=\; \frac{1}{R_{f,0,T}}
-      \qquad \forall\, T > 0,
+      \qquad \forall\, T > 0.
     \end{equation}
-    which decays monotonically to \(0\) as \(T \to \infty\). (Shorting the
-    cheaper replicating strategy against zero-rate cash borrowing would
-    create an arbitrage under credit-line admissibility, confirming why the
-    existence of \(\mathrm{NA}_1\) bubbles depends critically on the
-    nonnegative-wealth admissibility class.)
+    This cost decreases monotonically to \(0\) as \(T \to \infty\).
 \end{enumerate}
 \end{theorem}
 
-The analytical identity \eqref{eq:bessel_violation} is stark: in a viable
-nonnegative-wealth 3D-Bessel market with zero risk-free rate, the minimal
-replication cost of a sure dollar is \(0.9545\) at \(T=1\)\,yr, \(0.4729\) at
-\(T=10\)\,yr, and \(0.2850\) at \(T=30\)\,yr (for \(R_0 = 2.0\), confirmed
-against 250,000 Monte Carlo paths to within \(0.0012\); left panel of
-\Cref{fig:critique}), while the traded unit bond still costs \(1\). Treating
-\(\E[M_{0,T}] = 1/R_{f,0,T}\) as a universal axiom silently outlaws
-strict-local-martingale bubbles and ignores funding spreads (a \(75\)\,bp
-rate wedge \(R_T = 1.0325\) vs.\ \(R_{\mathrm{repo}} = 1.0400\) creates a
-\(69.8\)\,bp present-value price gap per unit face value).
+Funding spreads are neither small nor exotic.
+\citet{KrishnamurthyVissingJorgensen2012} estimate that the liquidity and safety
+services of Treasuries lower their yields by \(73\)\,bp a year on average, of
+which at most \(46\)\,bp are due to liquidity and at least \(27\)\,bp to safety. In
+their notation, \(\E[M] = P^T(1 - v') < 1/R_T\). A convenience yield of
+\(75\)\,bp, with \(R_T = 1.0325\) against \(R_{\mathrm{repo}} = 1.0400\), moves the
+present value of a sure unit by \(69.8\)\,bp. In \citet{GarleanuPedersen2011}
+(Propositions~1--4 and~10), binding margin constraints add an observable spread
+\(\psi_t = r_t^u - r_t^c\) between uncollateralized and collateralized rates and
+break the Law of One Price whenever margin costs are nonlinear in position size.
+\citet{AndersenDuffieSong2019} (Propositions~1--3) show that the problem
+persists even where a frictionless fair-value kernel \(\nu\) exists. The debt
+overhang of a leveraged dealer produces dealer-specific, sublinear quotes that
+incorporate funding, margin and debt value adjustments. In their examples, a
+covered-interest-parity trade has to clear a hurdle of \(35\text{--}37\)\,bp, and
+a standalone 10-year swap, a case that they describe as extreme, has break-even
+quotes of \(170.8\) and \(180.9\)\,bp, about \(10\)\,bp apart. No linear SDF
+common to all dealers represents such quotes.
 
-\subsection{Why the Multi-Period SDF Is Surprisingly Unhelpful}
+Part~(c) is the more serious failure, because it requires no friction. In the
+Bessel market with \(R_0 = 2.0\), a sure dollar can be replicated for \(0.9545\) at
+\(T=1\)\,yr, for \(0.4729\) at \(T=10\)\,yr and for \(0.2850\) at \(T=30\)\,yr, while the
+traded bond still costs \(1\) (\Cref{fig:critique}(a)). An investor with a credit
+line could sell the bond, buy the replicating portfolio and keep the difference.
+The bubble survives because wealth is required to stay nonnegative, and its
+existence therefore depends on the class of admissible strategies. To treat
+\(\E[M_{0,T}] = 1/R_{f,0,T}\) as an axiom is to exclude such markets by
+assumption. A defender of the paradigm may reply that the example takes its price
+process as given and that the process is pathological. \Cref{thm:fundamental}
+removes this defense. In the equilibrium of \Cref{sec:layer3}, it is the market
+portfolio itself that every SDF values below its price.
 
-In multi-period finance, \eqref{eq:sdf_master} is iterated into the
-multiplicative product \(M_{0,T} = \prod_{t=0}^{T-1} M_{t,t+1}\). Three
-separate mathematical pathologies render this multi-period kernel unsuitable
-for practical valuation and risk analysis.
+\subsection{The Multi-Period Kernel}
+
+Over several periods, \eqref{eq:sdf_master} is iterated into the product
+\(M_{0,T} = \prod_{t=0}^{T-1} M_{t,t+1}\). The product inherits the defects of its
+factors and adds three of its own.
 
 \begin{theorem}[Multi-Period Breakdown of the SDF]\label{thm:multiperiod}
 Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Exponential misspecification amplification.} Let a proposed
+  \item \emph{Compounding of specification errors.} Let a proposed
     one-step kernel satisfy \(\widehat{M}_{t,t+1} = M_{t,t+1} e^{\varepsilon_{t+1}}\),
     where the log-errors \((\varepsilon_t)_{t=1}^T\) are i.i.d.\ under both
     \(\Plaw\) and the induced \(T\)-period risk-neutral product law \(\Qlaw_T\)
@@ -176,13 +191,13 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
     defines a normalized density \(d\widehat{\Qlaw}_T/d\Qlaw_T = L_T\) whose
     relative entropy grows linearly,
     \(\DKL(\widehat{\Qlaw}_T \,\|\, \Qlaw_T) = T \cdot \E^{\Qlaw}[e^{\varepsilon_1}\varepsilon_1]\),
-    while its physical relative \(L^2(\Plaw)\) kernel error explodes
+    while its physical relative \(L^2(\Plaw)\) kernel error grows
     exponentially:
     \begin{equation}\label{eq:hj_explosion}
       \left(\E^{\Plaw}\!\left[(L_T - 1)^2\right]\right)^{1/2}
       \;=\; \sqrt{e^{T\,\psi_\varepsilon(2)} - 1}.
     \end{equation}
-  \item \emph{Permanent-component non-identification.} Let the state
+  \item \emph{Non-identification of the permanent component.} Let the state
     \(x_t\) follow a stationary Gaussian \(\mathrm{AR}(1)\) process
     \(x_{t+1} = \mu_x + \phi x_t + \sigma_x \epsilon_{t+1}\) (\(|\phi|<1\))
     with log-SDF
@@ -207,7 +222,7 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
     \(\log(\E_t^{\Plaw}[R_{t+1}]/R_{f,t}) = b\,\lambda(\theta)\) (and
     arithmetic excess return \(R_{f,t}(e^{b\lambda(\theta)} - 1)\)) of any
     lognormal claim with innovation loading \(b\) shifts with \(\theta\).
-  \item \emph{Nonlinearity under claim-dependent Minsky survival constraints.}
+  \item \emph{Nonlinearity under claim-dependent survival constraints.}
     Suppose a holder of a two-period claim paying \(X_2 > 0\) faces a
     period-1 solvency floor \(V_1 \ge \underline{V}_1\)
     \citep{Minsky1986,Mehrling2011} with forced-liquidation haircut
@@ -239,7 +254,7 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
   width=0.44\textwidth, height=5.0cm,
   xlabel={Horizon \(T\) (years)},
   ylabel={\(\E^{\Plaw}[M_{0,T}]\) at \(r_f = 0\)},
-  title={(a) Bessel Bubble Violation},
+  title={(a) Replication Cost of a Sure Unit},
   xmin=1, xmax=30, ymin=0, ymax=1.08,
   legend pos=north east,
 ]
@@ -271,30 +286,41 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
   \addlegendentry{\(\DKL\) (\(\sigma_\varepsilon = 0.10\))}
 \end{axis}
 \end{tikzpicture}
-\caption{Quantitative breakdown of the textbook multi-period SDF (\Cref{thm:rf_breakdown,thm:multiperiod}). Panel~(a): In the viable nonnegative-wealth 3D-Bessel bubble market with \(r_f = 0\), \(\E[M_{0,T}] = \erf(R_0/\sqrt{2T}) < 1\), falling to \(0.2850\) at \(T=30\)\,yr for \(R_0 = 2.0\). Panel~(b): A modest one-step log-SDF error \(\sigma_\varepsilon = 0.15\)/yr inflates the relative \(L^2(\Plaw)\) kernel error to \(0.9819\) by \(T = 30\)\,yr.}
+\caption{Failure of the cash normalization and of the multi-period kernel (\Cref{thm:rf_breakdown,thm:multiperiod}). Panel~(a): In the 3D-Bessel market with \(r_f = 0\) and nonnegative wealth, \(\E[M_{0,T}] = \erf(R_0/\sqrt{2T}) < 1\), which falls to \(0.2850\) at \(T=30\)\,yr for \(R_0 = 2.0\). Panel~(b): A one-step log-SDF error of \(\sigma_\varepsilon = 0.15\)/yr raises the relative \(L^2(\Plaw)\) error of the kernel to \(0.9819\) by \(T = 30\)\,yr.}
 \label{fig:critique}
 \end{figure}
 
-\Cref{fig:nonid} illustrates \Cref{thm:multiperiod}(b) numerically for
-\(\delta_0 = 0.03\), \(\delta_1 = 0.015\), \(\phi = 0.90\), \(\sigma_x = 0.25\),
-and \(\lambda_0 = 0.30\) (evaluated at \(x_0 = 0\), \(R_{f,0} = e^{0.03}\)).
-Across the shift family \(\theta \in \{-0.3375, 0, +0.30, +0.60\}\) (where
-\(\theta_{\mathrm{Ross}} = -0.3375\) sets \(\gamma_{\mathrm{perm}} = 0\),
-recovering \citealp{Ross2015}'s special case), conditional zero-coupon bond
-prices across all maturities \(T = 1,\dots,30\) agree to
-\(8.88\times 10^{-16}\)---yet the conditional log expected gross-return ratio
-\(\log(\E_t[R]/R_f) = b\lambda(\theta)\) on a 30-year bond swings from
-\(+0.134\%\) to \(-3.216\%\) (arithmetic excess return \(+0.138\%\) to
-\(-3.261\%\)), and on a lognormal equity claim with innovation loading
-\(\beta_x = 0.18\) swings from \(-0.675\%\) to \(+16.200\%\) (arithmetic
-excess return \(-0.693\%\) to \(+18.122\%\)). This extends
-\citet{BorovickaHansenScheinkman2016} and \citet{ChristensenT2017} in closed
-form. Similarly, in our two-period verification of \Cref{thm:multiperiod}(c)
-(\(M_u = 0.75, M_d = 1.20\), floor \(\underline{V}_1 = 90\), liquidation
-haircut \(25\%\)), the unconstrained linear SDF values the claim at
-\(96.075\), whereas the survival-constrained holder values it at
-\(83.869\)---a \(12.70\%\) claim-dependent wedge invisible to
-\(M_{0,2} = M_{0,1} M_{1,2}\).
+By part~(a), specification errors do not average out but compound. With normal
+errors of \(\sigma_\varepsilon = 0.15\) a year, the relative error of the kernel
+reaches \(0.98\) after thirty years (\Cref{fig:critique}(b)) and is then nearly as
+large as the kernel itself. Long-dated claims, for which market prices are
+scarcest and a model is most needed, are those for which the iterated kernel is
+least reliable.
+
+Part~(b) limits what prices can reveal. Along \eqref{eq:nonid_family}, the price of
+risk and the physical drift of the state move together, so that the risk-neutral
+dynamics stay fixed. No bond price and no Arrow--Debreu price changes, but the risk
+premia do. \Cref{fig:nonid} shows this for
+\(\delta_0 = 0.03\), \(\delta_1 = 0.015\), \(\phi = 0.90\), \(\sigma_x = 0.25\)
+and \(\lambda_0 = 0.30\), at \(x_0 = 0\) with \(R_{f,0} = e^{0.03}\), and for the
+shifts \(\theta \in \{-0.3375, 0, +0.30, +0.60\}\). The first of them,
+\(\theta_{\mathrm{Ross}} = -0.3375\), sets \(\gamma_{\mathrm{perm}} = 0\) and gives the
+special case of \citet{Ross2015}. The four economies share one yield curve. Yet the
+log expected gross-return ratio \(\log(\E_t[R]/R_f) = b\lambda(\theta)\) of a 30-year
+bond ranges from \(+0.134\%\) to \(-3.216\%\), and that of a lognormal equity claim
+with innovation loading \(\beta_x = 0.18\) from \(-0.675\%\) to \(+16.200\%\). This gives
+the identification problem of \citet{BorovickaHansenScheinkman2016} and
+\citet{ChristensenT2017} in closed form. A complete yield curve is silent about the
+risk premia that the theory was built to explain.
+
+Part~(c) introduces an institution. A holder who must liquidate when the value of
+the position falls below a floor does not receive \(X_2\), but a payoff that depends
+on the interim value of the claim itself. In a two-period example
+(\(M_u = 0.75, M_d = 1.20\), floor \(\underline{V}_1 = 90\), liquidation haircut
+\(25\%\)), the linear SDF values the claim at \(96.075\) and the constrained holder
+values it at \(83.869\), which is \(12.70\%\) less. The difference varies with the
+claim, so no kernel \(M_{0,2} = M_{0,1} M_{1,2}\) chosen without reference to the claim
+can absorb it.
 
 \begin{figure}[htbp]
 \centering
@@ -309,7 +335,7 @@ haircut \(25\%\)), the unconstrained linear SDF values the claim at
 ]
   \addplot[labIndigo, line width=1.2pt] table[x=T, y=YieldPct] {\datdir/fig_nonid.dat};
   \node[font=\scriptsize, text=labInk, anchor=south west] at (axis cs:3,2.12)
-    {\(\max_{T,\theta}|\Delta P^{(T)}| \le 8.88\times 10^{-16}\)};
+    {identical for all four values of \(\theta\)};
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
@@ -332,13 +358,15 @@ haircut \(25\%\)), the unconstrained linear SDF values the claim at
   \addlegendentry{\(\theta = +0.60\)}
 \end{axis}
 \end{tikzpicture}
-\caption{Permanent-component non-identification (\Cref{thm:multiperiod}(b)). Four distinct physical economies along the invariance family \eqref{eq:nonid_family} produce the exact same zero-coupon yield curve across all maturities \(T=1,\dots,30\) (Panel~a), while generating radically divergent physical risk premia (Panel~b).}
+\caption{Non-identification of the permanent component (\Cref{thm:multiperiod}(b)). Four physical economies along the family \eqref{eq:nonid_family} share one zero-coupon yield curve at all maturities \(T=1,\dots,30\) (Panel~a) and differ widely in their physical risk premia (Panel~b).}
 \label{fig:nonid}
 \end{figure}
 
-\subsection{Drift Blindness of \texorpdfstring{\(\Qlaw\)}{Q} and Belief--Preference Observational Equivalence}
+\subsection{Drifts, Beliefs, and Observational Equivalence}
 
-\begin{theorem}[Drift Blindness and Epistemic Non-Identification]\label{thm:epistemic_collapse}
+For the valuation of attainable claims, the risk-neutral measure is sufficient. The
+next theorem states what this sufficiency costs.
+\begin{theorem}[Drift Blindness and Belief--Preference Equivalence]\label{thm:epistemic_collapse}
 \leavevmode
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Irrelevance of \(\Qlaw\) for physical-measure allocation.} Let
@@ -367,22 +395,30 @@ haircut \(25\%\)), the unconstrained linear SDF values the claim at
     \end{equation}
     Consequently, absent parametric restrictions on the utility family
     generating \(M\), subjective belief distortions \(L\) and risk-aversion
-    specifications cannot be separated from asset prices alone---especially
-    when \(\Plaw\) itself must be estimated from finite data subject to the
-    \citet{Merton1980} drift-estimation barrier and high-dimensional learning
-    limits \citep{MartinNagel2022}.
+    specifications cannot be separated from asset prices alone.
 \end{enumerate}
 \end{theorem}
 
-\subsection{High-Dimensional Random-Matrix Collapse of the Empirical Dual SDF}
+Both parts are elementary changes of measure, and their simplicity is what makes them
+hard to escape. By part~(a), two investors can agree on \(\Qlaw\) and on the price of
+every attainable claim while they disagree on the optimal portfolio, on its growth rate
+and on the probability of ruin. What separates them is the drift, which only a
+long calendar span can pin down \citep{Merton1980}. By part~(b), every pattern of
+prices that is attributed to risk aversion can be attributed to distorted beliefs
+instead. A utility specification is then identified only by the functional form imposed
+on it. The separation becomes harder still when \(\Plaw\) itself has to be learned from
+finite samples in high dimension \citep{MartinNagel2022}.
 
-Why did empirical SDF estimation degenerate into the modern ``factor zoo''
-and ad hoc shrinkage fixes \citep{KozakNagelSantosh2020,KellyMalamudZhou2024}?
-Translating the finite-sample Wishart portfolio analytics of
-\citet{KanZhou2007} (Eqs.~18--19, 24--27, 41--44) directly to dual pricing
-kernels shows that plug-in Riesz estimation is algebraically ill-posed when
-the cross-sectional asset dimension \(N\) is a non-negligible fraction of the
-time-series length \(T\).
+\subsection{The Empirical Kernel in High Dimensions}
+
+Empirical work has answered the proliferation of candidate factors, the ``factor
+zoo,'' with shrinkage and other forms of regularization
+\citep{KozakNagelSantosh2020,KellyMalamudZhou2024}. The need for it is usually
+treated as a matter of statistical practice. It is a property of the object being
+estimated. Translated into pricing kernels, the finite-sample portfolio analytics of
+\citet{KanZhou2007} (Eqs.~18--19, 24--27, 41--44) show how the plug-in Riesz kernel
+degenerates once the number of assets \(N\) is a non-negligible fraction of the sample
+length \(T\).
 
 \begin{theorem}[High-Dimensional Dual Collapse Theorem]\label{thm:rmt_collapse}
 Let excess returns \(r_1,\dots,r_T \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(\mu,\Sigma)\)
@@ -399,7 +435,7 @@ in-sample pricing \(T^{-1}\sum_t \widehat{M}_{\mathrm{MLE}}(r_t) r_t = 0\)
 and rescales \(\widehat{b}\) by \(T/(T-1)\), leaving all asymptotic limits
 unchanged.)
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Exact finite-sample Inverse-Wishart explosion \citep{KanZhou2007}.}
+  \item \emph{Exact finite-sample moments \citep{KanZhou2007}.}
     The expected out-of-sample variance and expected squared
     Hansen--Jagannathan distance of \(\widehat{M}^*\) satisfy the exact
     identities
@@ -412,8 +448,8 @@ unchanged.)
              - \frac{2(T-1)}{T-N-2}\,\theta_{*,N}^2 + \theta_{*,N}^2.
       \label{eq:rmt_mse}
     \end{align}
-  \item \emph{Asymptotic cubic blow-up, correlation scale-invariance, and
-    feasible centering bias.} Suppose \(N, T \to \infty\) with fixed aspect
+  \item \emph{Cubic divergence, scale invariance of the correlation, and
+    centering bias.} Suppose \(N, T \to \infty\) with fixed aspect
     ratio \(N/T \to c \in (0,1)\) and convergent bounded signal
     \(\theta_{*,N}^2 \to \theta_*^2 \in (0,\infty)\). Then
     \begin{equation}\label{eq:rmt_asymp}
@@ -443,48 +479,50 @@ unchanged.)
 \end{enumerate}
 \end{theorem}
 
-\Cref{fig:rmt_ftap}(a) verifies \Cref{thm:rmt_collapse} against 2,500
-Monte Carlo trials at \(T = 120\) and \(\theta_*^2 = 0.25\). Even at a modest
-aspect ratio \(N/T = 0.542\) (\(N=65\)), exact out-of-sample SDF variance
-explodes from \(0.25\) to \(9.06\) (MC: \(9.14\)) while squared correlation
-with the true SDF falls to \(0.156\) in MC (asymptotic formula
-\eqref{eq:rmt_asymp}: \(0.145\)); in the feasible plug-in kernel
-\(\widehat{M}^*_{\mathrm{feas}}\) (12,000 trials), centering error biases
-\(\E[\widehat{M}^*_{\mathrm{feas}}]\) upward by \(+1.216\) (MC: \(+1.215\),
-violating \(\E[M]=1\) by over \(120\%\)) and adds \(+1.608\) (MC: \(+1.604\))
-to squared Hansen--Jagannathan distance (total feasible MSE \(9.799\) vs.\ MC
-\(9.778\)). By \(N/T = 0.875\) (\(N=105\)), exact finite-sample variance hits
-\(939.0\) (MC: \(947.1\); fixed-ratio asymptotic approximation \(576.0\)) and
-squared correlation collapses to \(0.0365\) in MC (asymptotic: \(0.0278\)).
-Estimating an unregularized linear dual SDF across realistic equity
-cross-sections is structurally ill-posed, motivating primal economic
-regularization via finite capital \(W_0\), impact \(\Lambda\), and epistemic
-ambiguity \(\varepsilon\) alongside statistical shrinkage.
+The divergence comes from inverting the sample covariance matrix. The variance of the
+kernel involves the second moment of that inverse, which grows like \((1-c)^{-3}\). The
+correlation with the true kernel loses a factor \(1-c\) to the same inversion and a
+factor \(\theta_*^2/(\theta_*^2 + c)\) to the estimation of means. Since the correlation
+does not depend on the scale of \(\widehat{b}\), shrinking the kernel towards a constant
+reduces its variance and leaves its direction as wrong as before. Improvement has to
+come from restrictions across assets.
 
-\subsection{Collapse of Conic Scalability and the Finite-Capacity FTAP}
+\Cref{fig:rmt_ftap}(a) compares the limits with 2,500 Monte Carlo trials at
+\(T = 120\), the length of ten years of monthly data, and \(\theta_*^2 = 0.25\). With
+\(N=65\) assets (\(N/T = 0.542\)), the out-of-sample variance of the kernel is \(9.06\)
+instead of \(0.25\) (\(9.14\) in the simulation), and its squared correlation with the
+true SDF is \(0.156\) (asymptotic formula \eqref{eq:rmt_asymp}: \(0.145\)). The feasible
+kernel \(\widehat{M}^*_{\mathrm{feas}}\), which is centered at the sample mean, is worse.
+Its mean exceeds one by \(1.216\), which violates \(\E[M]=1\) by over \(120\%\), and the
+centering error adds \(1.608\) to the squared Hansen--Jagannathan distance, for a total of
+\(9.799\). With \(N=105\) (\(N/T = 0.875\)), the variance reaches \(939.0\) and the squared
+correlation falls to \(0.0365\) (asymptotic: \(0.0278\)). An unregularized linear SDF
+cannot be estimated from realistic equity cross-sections. Layer~II therefore adds
+economic restrictions to statistical shrinkage, namely finite capital \(W_0\), price
+impact \(\Lambda\) and ambiguity \(\varepsilon\).
 
-We now strike at the deepest mathematical root of SDF orthodoxy: the First
-Fundamental Theorem of Asset Pricing (FTAP;
-\citealp{Ross1978,HarrisonKreps1979,DelbaenSchachermayer1994,KaratzasKardaras2007}).
-Classical FTAP links binary viability (NFLVR for equivalent local martingale
-measures, or \(\mathrm{NA}_1\) for strict local martingale deflators) to the
-existence of a strictly positive linear pricing operator. That dichotomy
-hinges on \emph{conic scalability}---the unphysical assumption that if
-portfolio \(\theta\) is feasible, then \(\lambda \theta\) is feasible at
-identical unit prices for every \(\lambda \in (0,\infty)\).
+\subsection{Conic Scalability and the Finite-Capacity FTAP}
 
-In any real one-period block execution, trading an aggregate order \(\theta\)
-incurs a convex, superlinear market-impact cost \(C:\R^K \to [0,\infty)\)
-with \(C(0) = 0\) and \(\lim_{\|\theta\|\to\infty} C(\theta)/\|\theta\| = +\infty\)---such
-as quadratic \citet{Kyle1985} impact
-\(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\) or empirical
+The objections so far concern the kernel. We now turn to the theorem that guarantees its
+existence. The First Fundamental Theorem of Asset Pricing (FTAP;
+\citealp{Ross1978,HarrisonKreps1979,DelbaenSchachermayer1994,KaratzasKardaras2007})
+links a binary notion of viability to a strictly positive linear pricing operator: NFLVR
+to equivalent local martingale measures, and the weaker \(\mathrm{NA}_1\) to local
+martingale deflators. The equivalence rests on \emph{conic scalability}, the assumption
+that with a portfolio \(\theta\) every multiple \(\lambda \theta\),
+\(\lambda \in (0,\infty)\), is feasible at the same unit prices. No real market has this
+property.
+
+An aggregate order \(\theta\) that is executed as a block incurs a convex, superlinear
+market-impact cost \(C:\R^K \to [0,\infty)\) with \(C(0) = 0\) and
+\(\lim_{\|\theta\|\to\infty} C(\theta)/\|\theta\| = +\infty\). Examples are quadratic
+\citet{Kyle1985} impact \(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\) and the
 \(3/2\)-power impact
-\(C(\theta) = \sum_{k=1}^K \tfrac{2}{3}\eta_k |\theta_k|^{3/2}\)
-\citep{BouchaudEtAl2018}. Once aggregate trading is superlinearly costly (and
-cannot be costlessly fragmented into \(n\) independent zero-memory orders),
-the feasible set is no longer a cone, classical FTAP collapses, and binary
-``no arbitrage'' gives way to a quantitative law of \emph{dollar arbitrage
-capacity}.
+\(C(\theta) = \sum_{k=1}^K \tfrac{2}{3}\eta_k |\theta_k|^{3/2}\) found in the data
+\citep{BouchaudEtAl2018}. If the order cannot be split at no cost into many independent
+orders without memory, the feasible set is no longer a cone and the classical equivalence
+is lost. Whether an arbitrage exists is then no longer the relevant question. What matters
+is how many dollars it yields before its own price impact extinguishes it.
 
 \begin{definition}[Dollar Arbitrage Capacity]\label{def:arb_capacity}
 Given traded payoff vector \(Y_T \in L^1(\Omega,\calF,\Plaw)^K\),
@@ -499,17 +537,17 @@ the trade:
 \end{equation}
 \end{definition}
 
-In the broader multi-period convex illiquid-market duality of
+Convex duality for illiquid markets is not new. In the multi-period theory of
 \citet{Pennanen2011} (Lemma~A.1, Theorems~5.2 and~5.4) and
 \citet{Pennanen2012} (Theorem~1, Lemma~4), \(\kappa(p)\) equals minus the
 superhedging cost of the zero claim, \(-\pi_{\sup}(0)\), and
 \citet{Pennanen2011} already distinguishes \emph{No Marginal Arbitrage} (NMA)
-from \emph{No Scalable Arbitrage} (NSA). The theorem below gives a
-self-contained \(L^1(\Plaw)\) one-period specialization isolating nonzero
-dollar capacity \(\kappa(p) > 0\), upgrading dual nonnegativity to strict
-positivity \(M > 0\) via continuity of \(C^*\), contrasting NUPBR with
-\(\mathrm{NA}_1\) when cash storage is available, and deriving closed-form
-microstructure conjugates.
+from \emph{No Scalable Arbitrage} (NSA). The next theorem specializes this theory to one
+period and payoffs in \(L^1(\Plaw)\), with a self-contained proof. It isolates markets
+with a positive dollar capacity \(\kappa(p) > 0\), strengthens the nonnegativity of the
+dual deflators to \(M > 0\) through the continuity of \(C^*\), separates NUPBR from
+\(\mathrm{NA}_1\) when cash can be stored, and gives closed forms for the impact laws used
+in practice.
 
 \begin{theorem}[Finite-Capacity Fundamental Theorem of Asset Pricing (FTAP-FC)]\label{thm:ftap_fc}
 Let \((\Omega,\calF,\Plaw)\) be an arbitrary probability space, let
@@ -524,7 +562,7 @@ continuous on \(\R^K\)).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Universal NUPBR and decoupling from \(\mathrm{NA}_1\).} For
     \emph{every} price vector \(p \in \R^K\)---including prices exhibiting
-    strict state-by-state dominance arbitrage---the dollar arbitrage capacity
+    strict state-by-state dominance---the dollar arbitrage capacity
     is finite, \(0 \le \kappa(p) < +\infty\). Consequently, for single-order
     aggregate portfolios financed from fixed capital \(W_0 > 0\), attainable
     terminal wealths are bounded in \(L^1(\Plaw)\) (hence in probability):
@@ -535,7 +573,7 @@ continuous on \(\R^K\)).
     is attainable from zero initial wealth, so \(\mathrm{NA}_1\), NA, and NMA
     fail: breaking conic scalability \emph{decouples} \(\mathrm{NA}_1\) from
     NUPBR.
-  \item \emph{Quantitative Arbitrage-Capacity Duality.} Without any Slater
+  \item \emph{Duality.} Without any Slater
     qualification, finite-state restriction, or \(L^\infty\) assumption,
     \begin{equation}\label{eq:ftap_fc}
       \kappa(p) \;=\; \min_{w \in K_0^*} C^*(w - p)
@@ -564,7 +602,7 @@ continuous on \(\R^K\)).
         (\(C(\theta) = \sum_k \phi_k|\theta_k| + \tfrac{1}{2}\sum_k \lambda_k\theta_k^2\), \(\phi_k \ge 0, \lambda_k > 0\)):\\
         \(\kappa(p) = \inf_{M > 0}\sum_{k=1}^K \frac{(\max(|u_k(M)| - \phi_k, 0))^2}{2\lambda_k}\).
     \end{itemize}
-  \item \emph{Three-Tier Hierarchy (for superlinear \(C\)) and Frictionless Bond Corollary.}
+  \item \emph{Hierarchy of arbitrage notions and the frictionless bond.}
     Sending \(C \equiv 0\) makes \(C^* = \delta_{\{0\}}\) discontinuous, so
     \(\kappa(p) = 0\) alone does \emph{not} recover classical NA (for example,
     on \(\Omega=\{\omega_1,\omega_2\}\) with \(Y_T = (1,0)\) and \(p = 0\),
@@ -590,10 +628,15 @@ continuous on \(\R^K\)).
 \end{enumerate}
 \end{theorem}
 
-A crucial question arises in continuous time: can a trader defeat convex
-price impact by slicing an arbitrage order infinitely slowly? Comparing
-memoryless \(C^2\) impact, order-book refill dynamics, and permanent price
-impact yields a sharp structural distinction.
+The theorem separates two statements that the classical FTAP identifies. Superlinear
+costs alone rule out unbounded profits, at every price vector and without any pricing
+kernel. Kernels return in the dual problem, but in a different role. There \(\kappa(p)\)
+measures, through \(C^*\), how far observed prices are from those that a positive linear
+rule can generate. A rule that fits prices exactly gives \(\kappa(p) = 0\). Where none
+exists, the misfit has a finite value in dollars.
+
+One may object that a trader can defeat convex costs by slicing the order over time.
+Whether this succeeds depends on the memory and the permanence of price impact.
 
 \begin{proposition}[Continuous-Time Slicing Regimes and Multi-Period FTAP-FC]\label{prop:slicing_mp}
 \leavevmode
@@ -629,7 +672,7 @@ impact yields a sharp structural distinction.
     arbitrage capacity is bounded uniformly for \emph{all} horizons
     \(T \le \infty\) by
     \(\kappa(p; \infty) \le \inf_{M > 0}\tfrac{1}{2}\alpha^{-1}\|u(M)\|_2^2 < \infty\).
-  \item \emph{Multi-period shadow-price FTAP-FC \citep{Pennanen2011,Pennanen2012}.}
+  \item \emph{Multi-period duality \citep{Pennanen2011,Pennanen2012}.}
     Consider a discrete-time \(T\)-period market on a finite filtration where
     self-financing trading increments \(\Delta\theta_t \in \R^K\)
     (\(\theta_{-1} = \theta_T = 0\), full liquidation at \(T\)) incur adapted
@@ -652,30 +695,25 @@ impact yields a sharp structural distinction.
 \end{enumerate}
 \end{proposition}
 
-\Cref{thm:ftap_fc} and \Cref{prop:slicing_mp} turn binary no-arbitrage into a
-measurable quantitative budget. Real-world anomalies (Treasury--futures
-basis, closed-end fund discounts, covered-interest-parity wedges) can persist
-whenever their dollar arbitrage capacity \(\kappa(p)\) falls below the fixed
-research, operational, and balance-sheet capital costs required to harvest
-them. \Cref{fig:rmt_ftap}(b) verifies \eqref{eq:ftap_fc} on a four-state
-market where Asset~3 strictly dominates Asset~2 in every state
-(\(Y_3 = Y_2 + 0.08\)) yet trades below parity (\(p_3 = 1.02 < 1.0769\)): no
-classical SDF exists, yet primal and dual capacities match to
-\(7.52\times 10^{-11}\) (quadratic: \(\kappa = 0.016182\)),
-\(1.35\times 10^{-10}\) (Bouchaud \(3/2\)-power: \(\kappa = 0.000674\)), and
-\(2.20\times 10^{-11}\) (spread + quadratic: \(\kappa = 0.006667\)), with a
-strictly positive minimizing deflator
-\(M^* = (1.2247, 1.1159, 0.7892, 0.7347) > 0\). Under the Frictionless Bond
-Corollary \eqref{eq:ftap_fc_bond} (\(\lambda_1 = 0\)), primal and dual
-capacities match the closed-form value \(0.0162011834\) to
-\(2.85\times 10^{-12}\) with strictly positive
-\(\Qlaw^* = (0.3023, 0.2649, 0.2351, 0.1977)\). For a \(5\%\) single-asset
-mispricing in the LLOB calibration (\(\mathcal{L} = 400\),
-\(J = 0.04, D = 10^{-4}\), permanent \(\alpha = 0.04\)), urgent-limit
-constant-rate surplus is \(0.008353\) (\(T = 0.01\)), rising to \(0.3323\) in
-the patient constant-rate regime (\(T = 2500\)) without permanent impact, but
-capped uniformly at \(\kappa_{\mathrm{perm}} = 0.031250\) for all
-\(T \le \infty\).
+Patience therefore raises capacity, and permanent impact limits it. For a \(5\%\)
+mispricing of a single asset in the LLOB calibration (\(\mathcal{L} = 400\),
+\(J = 0.04, D = 10^{-4}\)), the surplus under constant-rate execution is \(0.008353\) for
+\(T = 0.01\) and \(0.3323\) for \(T = 2500\) without permanent impact. A permanent impact of
+\(\alpha = 0.04\) caps it at \(\kappa_{\mathrm{perm}} = 0.031250\) for all \(T \le \infty\).
+
+\Cref{fig:rmt_ftap}(b) illustrates \eqref{eq:ftap_fc} in a four-state market in which
+Asset~3 dominates Asset~2 in every state (\(Y_3 = Y_2 + 0.08\)) and yet trades below parity
+(\(p_3 = 1.02 < 1.0769\)). No classical SDF exists. The dominance is nevertheless worth only
+\(\kappa = 0.016182\) under quadratic impact, \(\kappa = 0.006667\) when a spread is added, and
+\(\kappa = 0.000674\) under the \(3/2\)-power law. Under quadratic impact the minimizing
+deflator \(M^* = (1.2247, 1.1159, 0.7892, 0.7347)\) is strictly positive. If the bond is
+frictionless, \eqref{eq:ftap_fc_bond} gives \(\kappa = 0.0162011834\) with the strictly positive
+measure \(\Qlaw^* = (0.3023, 0.2649, 0.2351, 0.1977)\).
+
+No arbitrage thus becomes a budget. The Treasury--futures basis, closed-end fund
+discounts and deviations from covered interest parity can persist whenever their dollar
+capacity \(\kappa(p)\) falls below the fixed research, operational and balance-sheet costs of
+harvesting them. Their persistence is no evidence of irrationality.
 
 \begin{figure}[htbp]
 \centering
@@ -684,8 +722,8 @@ capped uniformly at \(\kappa_{\mathrm{perm}} = 0.031250\) for all
   labaxis,
   width=0.44\textwidth, height=5.0cm,
   xlabel={Aspect Ratio \(c = N / T\)},
-  ylabel={Squared OOS Correlation \(\Corr^2(\widehat{M}^*, M^*)\)},
-  title={(a) High-Dim.\ Dual SDF Collapse},
+  ylabel={Squared OOS Correlation},
+  title={(a) Correlation with the True SDF},
   xmin=0, xmax=0.92, ymin=0, ymax=1.0,
   legend pos=north east,
 ]
@@ -700,7 +738,7 @@ capped uniformly at \(\kappa_{\mathrm{perm}} = 0.031250\) for all
   labaxis,
   width=0.44\textwidth, height=5.0cm,
   xlabel={Dominance Mispricing \(\delta\) (\% of par)},
-  ylabel={Arbitrage Capacity \(\kappa(p)\) (\% of par)},
+  ylabel={Capacity \(\kappa(p)\) (\% of par)},
   title={(b) Finite-Capacity FTAP (\Cref{thm:ftap_fc})},
   xmin=0, xmax=12, ymin=0, ymax=7.8,
   legend pos=north west,
@@ -713,18 +751,19 @@ capped uniformly at \(\kappa_{\mathrm{perm}} = 0.031250\) for all
   \addlegendentry{Bouchaud \(3/2\)-power}
 \end{axis}
 \end{tikzpicture}
-\caption{High-dimensional dual collapse and Finite-Capacity FTAP. Panel~(a): Out-of-sample squared correlation between the sample Riesz SDF \(\widehat{M}^*\) and the true SDF \(M^*\) collapses to zero as \(N/T \to 1^-\) while variance explodes cubically (\Cref{thm:rmt_collapse}). Panel~(b): Under superlinear impact, strict dominance mispricing \(\delta > 0\) produces smooth, finite dollar arbitrage capacity \(\kappa(p) = \inf_{M>0} C^*(\E[MY_T] - p)\) rather than infinite money pumps (\Cref{thm:ftap_fc}).}
+\caption{High-dimensional collapse and Finite-Capacity FTAP. Panel~(a): The squared out-of-sample correlation between the sample Riesz SDF \(\widehat{M}^*\) and the true SDF \(M^*\) falls to zero as \(N/T \to 1^-\), while the variance diverges cubically (\Cref{thm:rmt_collapse}). Panel~(b): Under superlinear impact, a dominance mispricing \(\delta > 0\) has a finite dollar arbitrage capacity \(\kappa(p) = \inf_{M>0} C^*(\E[MY_T] - p)\), which increases continuously with \(\delta\) (\Cref{thm:ftap_fc}).}
 \label{fig:rmt_ftap}
 \end{figure}
 
-\subsection{Structural Taxonomy of the Classical SDF Degenerate Limit}
+\subsection{The Degenerate Limit behind the Classical SDF}
 
-Synthesizing \Cref{thm:riesz,thm:rf_breakdown,thm:multiperiod,thm:epistemic_collapse,thm:rmt_collapse,thm:ftap_fc}
-distinguishes carefully between conditions required for \emph{existence} of a
-normalized linear SDF and additional conditions required for \emph{uniqueness,
-identifiability, and wealth-distribution invariance}.
+The results of this section attack different properties. Some of
+\Cref{thm:riesz,thm:rf_breakdown,thm:multiperiod,thm:epistemic_collapse,thm:rmt_collapse,thm:ftap_fc}
+remove the \emph{existence} of a normalized linear SDF. Others leave its existence intact and
+remove its \emph{uniqueness, identifiability, or invariance to the distribution of wealth}. The
+next theorem sorts the conditions accordingly.
 
-\begin{theorem}[Taxonomy of the Classical SDF Degenerate Limit]\label{thm:five_limit}
+\begin{theorem}[Conditions behind the Classical SDF]\label{thm:five_limit}
 \leavevmode
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Structural preconditions for a normalized linear SDF.} A market
@@ -756,7 +795,11 @@ identifiability, and wealth-distribution invariance}.
 \end{enumerate}
 \end{theorem}
 
-The conclusion is unavoidable: repairing asset pricing does not mean inventing
-another utility epicycle for \(M\). It means rebuilding valuation from primal
-capital dynamics, explicit funding and execution frictions, and balance-sheet
-ecology.
+These conditions concern execution, funding, estimation and the distribution of wealth. No
+further refinement of the utility function behind \(M\) addresses them. Nor are they
+independent of each other. \Cref{sec:layer3} shows that (L3a) fails as a consequence of the
+failure of (L5): where active capital has to carry a persistent gap between the market and the
+passive portfolio, market clearing itself destroys the risk-neutral representation. The
+following sections therefore rebuild valuation from observable accounting (Layer~I), from the
+capital of the institution that quotes a price (Layer~II) and from market clearing
+(Layer~III).

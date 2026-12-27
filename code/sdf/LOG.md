@@ -183,3 +183,15 @@
 - **Place in the paper:** abstract, Sections 1, 5 and 8, Appendix B. The abstract, introduction and conclusion return to the critical voice of the first drafts (f32d852, 2469970). Renumbering: old 5.6 -> 5.7, 5.7 -> 5.8, 5.8 -> 5.9; 5.6 is new. "Law 1" to "Law 5" no longer exist: they are Lemma 5.1 and Theorems 5.2, 5.3, 5.4 and 5.5/5.7.
 - **Literature read:** Takaoka (1999, 2003), Azema-Gundy-Yor (1980), Davis (1982), Basak-Cuoco (1998), Loewenstein-Willard (2000), Hugonnier-Prieto (2015), Cvitanic et al. (2012), Cvitanic-Malamud (2011), Garleanu-Panageas (2015), Borovicka (2020), Beare-Toda (2022), Jiang-Vayanos-Zheng (2025), Hansen-Scheinkman (2009), Qin-Linetsky (2017), Khorrami (2022). Takaoka's Theorem 1 covers the tail constant in 5.3(b). Hugonnier-Prieto prove the strict local martingale property with one tree and specified agents.
 - **Open:** volatility and flows are taken as given; whether the gap closes in a trough decides the result; no test on market data; the proofs have not been read by anyone else.
+
+## Entry 11 — 2026-12-27: Style pass on Sections 2 to 4, 6 and 7
+
+- **Question:** Can these sections be brought to the prose of the rebuilt introduction and Section 5 without changing any result?
+- **Command:** none for new results. Formulas, plot data, labels and citations of the five sections were compared by script with commit 527662a. Labels, citations and plot data are identical, and three displayed equations differ in their closing punctuation only.
+- **Changed:** each section opens with its argument, and theorems are followed by a discussion of why they hold. Commentary, literature remarks and side conditions that stood in parentheses inside theorem statements moved into the text after them (Theorems 2.3, 2.5, 2.8, 4.4, 6.3, 6.5, Corollary 4.10, Propositions 6.2, 7.2). Several headings and theorem titles are shorter.
+- **Numbers dropped from the text (they remain in the scripts' output):** solver and rounding errors (1e-17 to 1e-7), the error column of Table 1, some Monte Carlo and grid sizes, the arithmetic excess returns in Section 2.3, the two-period tree check in Section 4.3, the one-sided bound .6035% in Section 6.1.
+- **Corrections found on the way:**
+  - Andersen, Duffie and Song (2019) print a gap of 11.1 bp between break-even quotes of 180.9 and 170.8. The difference is 10.1. Section 2.2 now gives the two quotes and "about 10 bp", and says that the authors call the example extreme.
+  - The caption of Figure 10 said the corridor grows roughly like sqrt(d). At d = 5, 10, 25 the ratios to d = 1 are 1.70, 2.18, 3.13, not 2.24, 3.16, 5.00. The caption now claims this for large d only.
+- **Wrong turn:** a first draft explained the Bessel bubble by the need for an unlimited credit line. A bounded credit line is enough to break it; the text now says so.
+- **Open:** the proof of Theorem 2.10 treats sufficiency under (a) and necessity under (b), while the statement has them the other way round. Not changed.
