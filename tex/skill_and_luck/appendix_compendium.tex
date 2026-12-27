@@ -34,235 +34,235 @@
 \clearpage
 \section{Compendium of the 32 Core Studies}\label{app:inventory}
 
-This appendix holds the details that the main text leaves out. Each entry names the study and its setting on the left. On the right, it gives the idea in bold, the main results, our assessment, and the lesson we draw. The studies follow the streams and the order of \Cref{tab:cluster_overview}.
+This appendix summarizes each of the 32 core studies in the order of \Cref{tab:cluster_overview}. Each entry lists the study and empirical setting on the left, followed on the right by its core methodological idea, main results, critical assessment, and takeaway for empirical work.
 
-Studies are cited in their published version where one exists. The entries marked $^{\dagger}$ were read as accepted manuscripts, so their numbers and table references may differ in detail from the published article. A few terms recur. A \emph{four-factor alpha} is the return left after the market, size, value, and momentum factors of \citet{Carhart1997}; a \emph{three-factor alpha} leaves out momentum. $t(\alpha)$ is the $t$-statistic of alpha. A \emph{no-skill simulation} is a bootstrap in which every true alpha is zero. Out of sample means tested on data not used for the selection.
+Studies are cited in their published version where one exists (and as a working paper where unpublished as of December 2026). Entries marked $^{\dagger}$ were read as accepted manuscripts, so quoted statistics and table references may differ slightly from the final published text. Throughout, a \emph{four-factor alpha} refers to the intercept from the \citet{Carhart1997} market, size, value, and momentum model; a \emph{three-factor alpha} omits momentum; $t(\alpha)$ denotes the alpha $t$-statistic; and a \emph{zero-alpha bootstrap} imposes $H_0\!: \alpha_i = 0$ across all funds before resampling.
 
-\subsection*{Stream A: Mutual Funds}
+\subsection*{Stream A: Public Equity Mutual Funds \& Ratio Inference}
 \study{\citet{CuthbertsonNitzscheOSullivan2008}}
-  {675 UK equity funds with at least 36 months of data, 1975--2002, onshore and offshore.}
-  {Is each ranked fund better than the fund of the same rank in a no-skill simulation?}
-  {The best fund does not beat luck ($p=0.437$), nor do ranks 2 to 5. Of the top 20, seven beat luck at 5\% and twelve at 10\%; all twelve are onshore, and six of the seven are equity-income funds. Poor performance goes beyond bad luck up to the 40th percentile ($p<0.001$).}
-  {Factor returns are not redrawn together with the residuals, which leads to false alarms in the simulations of \citet{HarveyLiu2022}. Returns are only available after fees. Equity-income funds may load on a factor the model omits. The portfolios of best and worst funds are chosen with hindsight, as the authors say.}
-  {A record that luck could produce does not prove a lack of skill.}
+  {675 UK equity unit trusts and OEICs ($\ge 36$ months), 1975--2002; onshore and offshore.}
+  {Order-statistic evaluation of FF3 Newey--West $t(\hat\alpha)$ via a fund-by-fund residual bootstrap.}
+  {64\% of funds reject normality and 40\% exhibit first-order residual autocorrelation. The top-ranked fund does not beat the zero-alpha bootstrap ($p=0.437$), nor do ranks 2--5. Among the top 20 funds, 7 beat luck at 5\% and 12 at 10\% (all onshore; 6 of 7 are equity-income funds). The lower tail lies below the zero-alpha null through the 40th percentile ($p<0.001$).}
+  {Factor realizations are not resampled jointly with residuals, which causes overrejection in \citet{HarveyLiu2022}'s simulations. Returns are net of fees only, equity-income funds may load on an omitted factor, and Kalman-filtered winner/loser portfolios are selected ex post (noted as descriptive).}
+  {A high bootstrap $p$-value on an extreme order statistic implies consistency with luck rather than proof that the top manager is unskilled.}
 
 \study{\citet{Cornell2009}}
   {U.S.\ large-cap value funds (Morningstar): 1,034 funds in 2004, 341 funds over 15 years.}
-  {Performance is skill plus luck; the skill share is $\Var(s)/\Var(p)$.}
-  {Returns have a standard deviation of $5.47\%$ in one year and $1.57\%$ as 15-year averages. If the spread of skill is taken to be $1\%$, the skill share is $3.3\%$; if it is taken to be $1.57\%$, the share is $8.2\%$.}
-  {The 15-year averages still contain luck; without it, the share is about $1.7\%$. Survivorship narrows the spread rather than widening it, as the paper states, so the true share is higher than that (\Cref{app:survivorship}). Differences in fees and risk are not removed.}
-  {Long averages still contain luck, with variance $\Var(L)/T$ after $T$ years.}
+  {Additive normal--normal empirical-Bayes shrinkage ($p = s + L$) with skill variance share $\Var(s)/\Var(p)$.}
+  {Cross-sectional return standard deviation is $5.47\%$ over one year and $1.57\%$ for 15-year averages. Taking $\sigma_s = 1\%$ yields a $3.3\%$ skill share; substituting the 15-year dispersion yields $8.2\%$ skill ($91.8\%$ luck).}
+  {The 15-year averages still contain residual luck of variance $\sigma_L^2/15$, removing which drops the implied share to $1.7\%$. Contrary to the paper's stated sign, left-tail survivorship narrows survivor dispersion rather than widening it, biasing $\hat\sigma_s$ downward (\Cref{app:survivorship}). Differences in fees and risk exposures are uncontrolled.}
+  {Long-horizon cross-sectional averages require explicit correction for both residual luck ($\sigma_L^2/T$) and truncation.}
 
 \study{\citet{FamaFrench2010}}
-  {3,156 active U.S.\ equity funds above \$5 million (CRSP), 1984--2006, at least 8 months.}
-  {Compare actual $t(\alpha)$ with no-skill simulations that draw whole months for all funds at once.}
-  {The value-weighted four-factor alpha is $-1.00\%$ per year after expenses ($t=-3.02$) and $-0.05\%$ before. After expenses, $t(\alpha)$ lies below the no-skill average at every percentile from the 1st to the 99th. Before expenses, the results fit true alphas with a standard deviation of about $1.25\%$ per year.}
-  {Alphas and betas are constant. Funds with short histories distort the simulation, and power is low when skill is rare. Investors cannot buy the factors directly.}
-  {Draw funds and factors from the same month, and take care with short histories.}
+  {3,156 active U.S.\ equity funds above \$5M AUM (CRSP), 1984--2006, $\ge 8$ months.}
+  {Joint calendar-month cross-sectional bootstrap of gross and net three- and four-factor $t(\alpha)$.}
+  {Aggregate value-weighted four-factor alpha is $-1.00\%$/year net ($t=-3.02$) and $-0.05\%$/year gross. Net $t(\alpha)$ falls below the simulated zero-alpha average at every percentile from the 1st to the 99th. Gross upper-tail realizations match true alphas with cross-sectional dispersion $\sigma_\alpha \approx 1.25\%$/year.}
+  {Parameters are time-invariant, factors are non-investable, and including funds with as few as 8 months induces undersampling tail distortion and low power when skill is sparse \citep{HarveyLiu2022}.}
+  {Resample funds and factors jointly by calendar month, and guard against undersampling among short-lived funds.}
 
 \study{\citet{BarrasScailletWermers2010}}
-  {2,076 U.S.\ equity funds (CRSP), 1975--2006, at least 60 months; 1,836 funds before expenses.}
-  {Count significant funds and subtract the expected false discoveries.}
-  {After expenses, $75.4\%$ of funds have zero alpha, $24.0\%$ negative, and $0.6\%$ positive alpha (down from $14.4\%$ in early 1990). Before expenses, $9.6\%$ are skilled (down from $27.5\%$ in 1996). A portfolio of selected funds earns $1.45\%$ per year out of sample ($p=0.04$); $63\%$ of its funds are replaced within a year.}
-  {A fund with a true alpha of $2\%$ is called zero-alpha $65\%$ of the time in one calibration and $32\%$--$44\%$ of the time in others \citep{AndrikogiannopoulouPapakonstantinou2019,BarrasScailletWermers2020}. Allowing for full correlation between funds widens the $90\%$ interval for the skilled share from $0.3\%$--$3.8\%$ to $0.0\%$--$8.9\%$.}
-  {Report the power of the test together with the share of skilled funds.}
+  {2,076 U.S.\ equity funds (CRSP), 1975--2006, $\ge 60$ months; 1,836 funds before expenses.}
+  {Tripartite False Discovery Rate decomposition ($\pi_A^-, \pi_0, \pi_A^+$) subtracting expected lucky discoveries $F_\gamma^+ = \pi_0\gamma/2$.}
+  {Net of expenses, $75.4\%$ of funds have zero alpha, $24.0\%$ negative alpha, and $0.6\%$ positive alpha (falling from $14.4\%$ in early 1990). Before expenses, $\hat\pi_A^+ = 9.6\%$ (down from $27.5\%$ in 1996). Out-of-sample $\text{FDR}_{10\%}$ portfolios earn $+1.45\%$/year ($p=0.04$), with $63\%$ annual fund turnover.}
+  {Under low power, a fund with true alpha of $2\%$/year is classified as zero-alpha $65\%$ of the time in \citet{AndrikogiannopoulouPapakonstantinou2019} and $32\%$--$44\%$ of the time in \citet{BarrasScailletWermers2020}. Allowing full cross-fund correlation widens the $90\%$ interval for $\pi_A^+$ from $[0.3\%, 3.8\%]$ to $[0.0\%, 8.9\%]$.}
+  {Report test power and calibration sensitivity alongside estimated FDR proportions.}
 
 \study{\citet{AgyeiAmpomahClareMasonThomas2015}}
-  {2,384 active U.S.\ equity funds (Morningstar) in nine style groups, 1990--2011.}
-  {Replace the academic factors by a Russell index that matches the fund's style.}
-  {The Russell index fits better in most style groups. No group has skill after fees in the Carhart model. With Russell indices, all three small-cap groups do, from the 90th to the 99th percentile; small growth funds earn $0.29\%$ per month after fees ($t=3.87$).}
-  {The Russell 2000 itself has a Carhart alpha of $-2.41\%$ per year \citep{CremersPetajistoZitzewitz2013}, so it may be easy to beat. Small-cap funds have betas of only $0.90$--$0.92$ against it. Styles are fixed over time.}
-  {Findings about small-cap skill depend on the index. Examine the months of index reconstitution separately.}
+  {2,384 active U.S.\ equity funds (Morningstar) across nine style boxes, 1990--2011, $\ge 36$ months.}
+  {Investable Russell style-index benchmarks substituted into the \citet{FamaFrench2010} joint bootstrap.}
+  {Single-factor Russell indices achieve lower SIC than Carhart in most style groups ($R^2 = 95\%$--$97\%$ in small caps). Under Carhart net returns, no style exhibits skill; under Russell indices, all three small-cap styles beat luck across the top decile (Small Growth VW net $+0.29\%$/mo, $t=3.87$).}
+  {Because the Russell 2000 carries a $-2.41\%$/year Carhart alpha \citep{CremersPetajistoZitzewitz2013}, beating it may reflect benchmark construction rather than skill. Small-cap funds have Russell betas of only $0.90$--$0.92$ and significant multi-factor loadings. Style assignments are static.}
+  {Cross-check small-cap skill across competing investable benchmarks and inspect index-reconstitution months separately.}
 
 \study{\citet{BhootraDreznerSchwarzStohs2015}}
-  {981 U.S.\ equity funds that survived 1995--2009, out of 5,134.}
-  {Count how often a fund ranks in the top group, and compare with chance. A parameter $\theta$ measures persistence, from 0 (none) to 1 (complete).}
-  {Persistence is strong for the top quarter ($\hat\theta=0.245$, $\chi^2=220.5$) and for avoiding the bottom quarter ($\hat\theta=0.262$, $\chi^2=121.8$), but not significant for beating the median ($\hat\theta=0.064$, $p=0.059$).}
-  {Funds without skill that differ only in risk produce $\theta$ of about $0.23$, $0.01$, and $0.23$ (\Cref{app:persistence}). Each yearly alpha rests on 12 months, and $81\%$ of funds are dropped.}
-  {Rank $t$-statistics rather than alphas, and simulate the test with funds that differ in risk.}
+  {981 surviving U.S.\ equity funds over 1995--2009 (out of 5,134; 81\% excluded).}
+  {Generalized Binomial Distribution persistence parameter $\theta \in [0,1]$ applied to annual four-factor alpha ranks.}
+  {Strong overdispersion relative to the Binomial for finishing in the top quartile ($\hat\theta=0.245$, $\chi^2=220.5$) and avoiding the bottom quartile ($\hat\theta=0.262$, $\chi^2=121.8$), but not for beating the median ($\hat\theta=0.064$, $p=0.059$).}
+  {Zero-skill funds differing only in tracking error reproduce $\hat\theta \approx 0.23, 0.01, 0.23$ (\Cref{app:persistence}). Each annual alpha rests on 12 monthly observations (7 degrees of freedom), and $81\%$ of funds are excluded by survivorship.}
+  {Rank studentized $t$-statistics rather than raw alphas whenever tracking error varies across funds.}
 
 \study{\citet{CochraneMoskowitz2017}}
-  {Chapter in \textit{The Fama Portfolio}; a discussion of the literature on funds and efficiency.}
-  {Alpha is only defined relative to the alternatives an investor has.}
-  {Three puzzles stand out: large funds with lasting negative alphas, market exposure that changes over time, and the question of who loses to skilled managers.}
-  {A commentary without its own estimates.}
-  {State the alternative, and how changing risk is treated, before speaking of alpha.}
+  {Synthesis chapter in \textit{The Fama Portfolio} on delegated management and market efficiency.}
+  {Conceptual framing of alpha relative to investable alternatives, dollar scale ($\alpha \cdot \text{AUM}$), and dynamic factor exposure.}
+  {Synthesizes \citet{FamaFrench2010}, \citet{Carhart1997}, \citet{BerkGreen2004}, and \citet{BerkVanBinsbergen2015}, highlighting three unresolved puzzles: persistent large negative-alpha funds, dynamic betas absorbing market timing, and the identity of counterparties losing to skilled managers.}
+  {Conceptual commentary without new empirical estimates.}
+  {Specify the investable alternative and the treatment of dynamic risk exposure before interpreting alpha.}
 
 \study{\citet{CraneCrotty2018}}
-  {1,823 active and 237 index funds, exchange-traded funds included (CRSP, U.S.\ equity), 1995--2013.}
-  {A placebo test: do index funds pass the tests used to find skilled managers?}
-  {Before fees and with four factors, $21.3\%$ of index funds and $8.6\%$ of active funds are classified as skilled. About $30\%$ of top-fifth index funds stay in the top fifth over the next five years, against $19\%$--$22\%$ of active funds. At the 95th percentile, both groups have an alpha of $0.30\%$ per month. New money responds to past alpha in both groups.}
-  {With only 237 index funds, their shares are estimated with a standard error of about 5 points. Part of the dispersion comes from the indices, part from small but steady differences between a fund and its index.}
-  {Run a test of skill on index funds before trusting it on active ones.}
+  {1,823 active funds and 237 passive index funds and ETFs (CRSP, U.S.\ equity), 1995--2013.}
+  {Index-fund placebo test applying standard FDR and persistence methods to passive funds.}
+  {Under Carhart gross returns, FDR classifies $21.3\%$ of index funds as skilled versus $8.6\%$ of active funds ($29.1\%$ vs.\ $10.7\%$ under index-based benchmarks). Roughly $30\%$ of top-quintile index funds persist over five years vs.\ $19\%$--$22\%$ of active funds. At the 95th percentile both groups earn $0.30\%$/mo gross, while active funds fare far worse in the left tail. Flows chase past alpha in both groups.}
+  {The small index-fund sample ($N=237$) yields standard errors near 5 percentage points. Apparent index-fund skill stems from benchmark--factor mismatch and tiny, low-volatility tracking differences producing large $t$-statistics.}
+  {Validate any mutual-fund skill test on passive index funds before trusting its findings on active funds.}
 
 \study{\citet{ErcolaniPouliotErcolani2018}}
-  {5,785 surviving U.S.\ equity funds, 1984--2014, at least 8 months.}
-  {Allow each fund's alpha and betas to change abruptly at unknown dates.}
-  {Breaks are found in $8\%$ of funds. The 99th percentile of $t(\alpha)$ is $2.30$ with constant parameters and $4.21$ with breaks, but the no-skill simulations give $27.58$ and $26.02$.}
-  {Simulated $t$-statistics this large need a replication. Funds are redrawn one by one, which loses the links between them. Break dates are chosen to fit, and the test does not allow for that. Only survivors are included, and returns after costs are described as gross.}
-  {Tests for breaks must keep the links between funds and allow for the search for a date.}
+  {5,785 surviving U.S.\ equity funds, 1984--2014, $\ge 8$ months.}
+  {Boundary-weighted CUSUM U-statistics detecting discrete structural breaks in four-factor $\alpha_i(t)$ and $\beta_i(t)$.}
+  {Breaks are detected in $8\%$ of funds. The observed 99th-percentile $t(\alpha)$ rises from $2.30$ (constant parameters) to $4.21$ (with breaks), yet simulated zero-alpha bootstrap 99th percentiles reach $27.58$ and $26.02$.}
+  {Simulated null $t$-statistics of $\pm 26$--$28$ mechanically prevent rejection and require code replication. Independent out-of-sequence resampling breaks cross-fund correlation, in-sample break selection lacks FDR or inside-bootstrap re-detection, only survivors are retained, and net adjusted-close returns are labeled gross.}
+  {Structural-break bootstraps must preserve cross-sectional dependence and account for break-date selection.}
 
 \study{\citet{BenhamouSaltielGuezParis2019}}
-  {42 tables of critical values for Sharpe ratios; no data.}
-  {How high must a Sharpe ratio be to differ from zero?}
-  {For independent monthly returns (two-sided, $5\%$), the hurdle is $1.96$ after one year, $1.13$ after three, $0.88$ after five, and $0.62$ after ten.}
-  {Proposition~3 multiplies by the autocorrelation factor of \citet{Lo2002} instead of dividing, so all tables with autocorrelation are inverted (\Cref{app:sharpe}). One minus the $p$-value is read as the probability of skill. Sharpe ratios also reward plain market exposure.}
-  {Check which way a correction should move the hurdle.}
+  {42 analytical tables of Sharpe-ratio critical thresholds; no empirical dataset.}
+  {Exact finite-sample Student-$t$, $F$, Beta, and Wald hurdles for testing $H_0\!: \E[\text{SR}]=0$ under AR(1) autocorrelation.}
+  {For i.i.d.\ monthly returns (two-sided, $5\%$), annualized Sharpe hurdles are $1.96$ after one year, $1.13$ after three, $0.88$ after five, and $0.62$ after ten.}
+  {Proposition~3 multiplies rather than divides by \citet{Lo2002}'s autocorrelation factor $\delta$, inverting every autocorrelated table (\Cref{app:sharpe}: $46.4\%$ null rejection at $\rho=0.9$ vs.\ nominal $5\%$). Treating $1-p$ as the probability of skill omits base rates and multiple testing, and raw Sharpe ratios conflate market exposure with alpha.}
+  {Verify the sign of autocorrelation adjustments and avoid equating $1 - p$ with the posterior probability of skill.}
 
 \study{\citet{HuangAsteriouPouliot2020}}
-  {U.S.\ equity funds (CRSP), at least 16 months: 2,961 funds in 1984--2006, 5,116 in 1984--2018.}
-  {A no-skill simulation in which market exposure varies with economic conditions.}
-  {For 1984--2006, the 99th percentile after expenses beats $91.4\%$ of no-skill simulations, against $56.8\%$ with constant exposure. By period, the figure falls from $99.8\%$ (1984--1989) to $95.8\%$, $92.8\%$, and $2.5\%$ (2010--2018). Before expenses it falls from above $99.3\%$ to $87.7\%$.}
-  {The first result is only marginal ($p=0.086$). Drawing single months destroys the persistence of the economic variables. A fund with 16 months leaves 8 degrees of freedom.}
-  {A bootstrap for changing risk must keep the order of time.}
+  {U.S.\ equity funds (CRSP), $\ge 16$ months: 2,961 funds (1984--2006) and 5,116 funds (1984--2018).}
+  {Joint calendar-month bootstrap extended to \citet{FersonSchadt1996} macro-conditioned market betas.}
+  {Over 1984--2006, conditioning raises the net three-factor 99th-percentile $\%\!<\!\text{Act}$ from $56.8\%$ to $91.4\%$. Across subperiods, net 99th-percentile values fall from $99.8\%$ (1984--1989) to $95.8\%$, $92.8\%$, and $2.5\%$ (2010--2018), while gross values fall from $>99.3\%$ to $87.7\%$.}
+  {The 1984--2006 conditional result is marginal ($p=0.086$). Independent calendar-month resampling destroys predictor persistence \citep{Stambaugh1999} and volatility clustering, and fitting 8 parameters on 16-month funds leaves 8 degrees of freedom.}
+  {Conditional-beta bootstraps require block or model-based resampling that preserves predictor persistence.}
 
 \study{\citet{BarrasGagliardiniScaillet2022}}
-  {2,321 U.S.\ equity funds (CRSP), 1975--2019, at least 60 months, index-based benchmark.}
-  {Separate the alpha on the first dollar from the loss of alpha with size, and remove estimation error from their distributions.}
-  {$83.1\%$ of funds have a positive first-dollar alpha (mean $3.0\%$ per year) and $82.4\%$ lose alpha with size; the two are correlated at $0.78$. $60.0\%$ add value, $\$1.9$ million a year on average. After fees, $62.9\%$ have a negative alpha. Of the funds that destroy value, $57.7\%$ have skill but are too large.}
-  {Returns are assumed to fall in a straight line with size, down to sizes never observed. Standard errors assume independent funds. The correction relies on a normal reference model although the data have very fat tails.}
-  {Keep first-dollar alpha, value added, and alpha after fees apart, and correct distributions for estimation error.}
+  {2,321 U.S.\ equity funds (CRSP), 1975--2019, $\ge 60$ months, index-based four-factor benchmark.}
+  {Fund-specific linear gross-alpha production function ($a_i - b_i q_{i,t-1}$) with nonparametric EIV kernel deconvolution.}
+  {$83.1\%$ of funds have positive first-dollar skill $a_i$ (mean $3.0\%$/yr) and $82.4\%$ face diseconomies of scale $b_i > 0$, with $\Corr(\hat a_i, \hat b_i) = 0.78$. $60.0\%$ create positive value added (mean $\$1.9\text{M}$/yr), whereas $62.9\%$ have negative net alpha; $57.7\%$ of value-destroying funds are skilled managers who overscaled.}
+  {Linear extrapolation of $a_i$ to $q=0$ lies outside observed fund sizes ($\ge \$15\text{M}$) and conflicts with square-root market impact. The Gaussian EIV reference model is applied to heavily kurtotic distributions ($16.7$--$68.0$), and asymptotic SEs assume cross-sectional independence.}
+  {Distinguish first-dollar skill, dollar value added, and net alpha, and adjust cross-sectional densities for estimation noise.}
 
 \study{\citet{HarveyLiu2022}}
-  {4,007 U.S.\ equity funds (CRSP), 1984--2018, of which 2,876 have at least 60 months.}
-  {Test the tests: simulate funds with known skill and see what each bootstrap finds.}
-  {At a nominal $5\%$, the test of \citet{KosowskiEtAl2006} errs $8.5\%$ (best fund) to $23.2\%$ (90th percentile) of the time in 1984--1988 and $7.8\%$ to $40.7\%$ in 1984--2018. The test of \citet{FamaFrench2010} misses skill at least $85\%$ of the time. A 60-month minimum raises the power of the test based on the best fund from $5.6\%$ to $22.4\%$ (1984--1988, $10\%$ level). The highest power reported is $66.3\%$.}
-  {The tests ask only whether any skill exists. The simulated funds have no negative alphas from fees, and months are drawn independently.}
-  {Simulate error rate and power on your own data before reading a bootstrap test.}
+  {4,007 U.S.\ equity funds (CRSP), 1984--2018 (2,876 with $\ge 60$ months); calibrated Monte Carlo evaluation.}
+  {Size and power benchmarking of five bootstrap designs (\texttt{INDI}--\texttt{CROSSIII}) and introduction of \emph{Thresholding-FF}.}
+  {At nominal $5\%$, \texttt{INDI}/\texttt{INDII} reject $8.5\%$ (max) to $23.2\%$ (90th pct) in 1984--1988 and $7.8\%$ to $40.7\%$ in 1984--2018. Original \texttt{CROSSI} exhibits Type~II error $\ge 85\%$. A 60-month screen lifts maximum-statistic power from $5.6\%$ to $22.4\%$ (1984--1988, $10\%$ level), and Thresholding-FF recovers short histories ($\ge 12$m), yet maximum reported power even at $\text{IR}=1.0, p=10\%$ is $66.3\%$.}
+  {Addresses only the global existence null ($H_0\!: \alpha_i = 0\ \forall i$), omits negative-alpha fee drag from the simulation DGP, and draws months i.i.d.}
+  {Always simulate empirical size and power on the actual unbalanced panel before interpreting a bootstrap test.}
 
 \study{\citet{GaoJinYao2026}}
   {3,662 U.S.\ equity funds (Morningstar), 632,506 fund-months, 1990--2023.}
-  {Managers choose how much luck they are exposed to.}
-  {Luck explains $98.9\%$ of the variance of alpha after fees over one month. Risk jumps just below the threshold for an extra star ($t=6.3$ to $10.4$). Overfunding has a half-life of $2.8$--$3.5$ years with fund effects and $7.0$--$7.9$ years without. Five-star funds earn $0.101\%$ per month less than one-star funds over the next 24 months ($t=-5.2$).}
-  {Skill is estimated over each fund's full history. Table~7 finds five-star funds 21 points less likely to be overfunded, Table~11 39 points more likely. The shares in Table~3 add up to $104\%$--$110\%$ at 12 to 60 months. The cost of size is estimated by size group, not by fund. Working paper.}
-  {Estimate exposure to luck with information available at the time.}
+  {Structural equilibrium model in which AUM-compensated managers choose endogenous luck exposure $\sigma_{it}$ under convex flows.}
+  {Luck accounts for $98.9\%$ of 1-month and $>91\%$ of 60-month net-alpha variance. Ex-ante risk jumps just below Morningstar star cutoffs ($t=6.3$--$10.4$). Overfunding persists with a half-life of $2.8$--$3.5$ years (FE) or $7.0$--$7.9$ years (no FE). Five-star funds underperform one-star funds by $-0.101\%$/mo over 24 months ($t=-5.2$), while Analyst Gold funds outperform ($+0.025\%$/mo).}
+  {Full-sample estimation of $(a_i, b_i)$ creates look-ahead and reverses the overfunding sign between Table~7 ($-20.95$~pp) and out-of-sample Table~11 ($+39.14$~pp). Table~3 Panel~A variance shares sum to $104.4\%$--$109.8\%$ at 12--60 months. Capacity slopes $b_i$ are pooled by AUM decile. Working paper.}
+  {Model risk taking as endogenous to convex incentives, and estimate skill without full-sample look-ahead.}
 
-\subsection*{Stream B: Hedge Funds and Private Equity}
+\subsection*{Stream B: Hedge Funds \& Private Equity}
 \study{\citet{deFigueiredoRawley2011}}
-  {1,876 hedge fund firms that started with one fund (TASS and HFR), 1994--2006; 690 opened another.}
-  {Opening a second fund is costly and speeds up learning, so it reveals what managers know about their skill.}
-  {Good past returns make a launch more likely. After a launch, the first fund's return falls by about $0.14\%$ per month ($p=0.054$). Even so, firms that launch beat matched firms by about $0.18\%$ per month over three years.}
-  {Risk is estimated over the full sample. Only the first reported month is dropped to limit backfilled returns. A second fund may also bring economies of scope.}
-  {Costly actions can reveal what returns hide.}
+  {1,876 initially focused hedge fund firms (TASS and HFR), 1994--2006; 690 launched a second fund.}
+  {Costly fund-expansion signaling equilibrium revealing managers' private information about transferable skill.}
+  {Strong past returns increase monthly launch hazard. Post-launch, first-fund alpha drops by $\approx 14$~bp/mo ($p=0.054$), indicating launches follow luck, yet diversifiers outperform propensity-score-matched focused peers by $\approx 18$~bp/mo over months $[0,+35]$.}
+  {Factor loadings are estimated over the full sample, backfill is addressed only by dropping the first reported month, and selection cannot be fully separated from economies of scope.}
+  {Costly managerial commitments provide revealed-preference signals of private skill beyond return histories.}
 
 \study{\citet{KortewegSorensen2017}$^{\dagger}$}
-  {1,922 liquidated private equity funds of 831 firms (Preqin), 1969--2001: 842 venture, 562 buyout, 518 other.}
-  {Use the overlap between a firm's funds to separate lasting skill from shared shocks.}
-  {Firms at the 75th and 25th percentile differ by $6.6$ to $7.5$ points a year. Overlap accounts for about $44\%$ of the covariance between funds. Skill is only $5\%$ of the variance of fund returns in venture capital and $14\%$ in buyouts. After five past funds, a top-quarter record is right with a probability of $37\%$ (venture) to $47\%$ (buyout).}
-  {Only returns after fees are available. Risk is assumed equal within a vintage. The evidence for shared shocks depends on prior beliefs.}
-  {Tell long-term, spurious, and usable persistence apart.}
+  {1,922 fully liquidated private equity funds across 831 firms (Preqin), 1969--2001 (842 VC, 562 buyout, 518 other).}
+  {Semi-parametric Bayesian hierarchical model using fund overlap duration $N$ to separate permanent skill $\sigma_\gamma^2$ from shared shocks $\sigma_\eta^2$.}
+  {Interquartile annual net skill spreads are $6.6$--$7.5$~pp. Overlap shocks account for $\approx 44\%$ of fund-pair covariance. Signal-to-noise is low ($s_\gamma = 0.051$ in VC, $0.141$ in buyouts): after 5 non-overlapping funds, top-quartile records carry only a $37\%$ (VC) to $47\%$ (buyout) posterior probability of true top-quartile skill.}
+  {Net-only IRRs, homogeneous vintage risk loadings, and Bayes-factor prior sensitivity on high-dimensional $\eta_{i,\tau}$.}
+  {Distinguish long-term skill dispersion, spurious overlap persistence, and investable persistence.}
 
 \study{\citet{Malladi2020}}
-  {6,392 live and dead hedge funds (TASS), 1999--2012 as stated; figures show 1994--2011.}
-  {Apply the false-discovery method to hedge funds and compare the groups.}
-  {Reports $2.68\%$ skilled, $33.20\%$ unskilled, and $64.13\%$ zero-alpha funds. An estimated $53.1\%$ of significant winners are false discoveries.}
-  {Shares in the tail are confused with shares in the population, and a power of $91\%$ is assumed. The ``unskilled'' group earns $+0.52\%$ per month ($t=7.8$). Coefficients of $1.83$ and $5.21$ on the S\&P~500 suggest a mix of percent and decimal units. Backfilled and smoothed returns are not treated.}
-  {Classify single funds with local, not global, false discovery rates.}
+  {6,392 live and dead hedge funds (TASS), stated as 1999--2012 (figures display 1994--2011).}
+  {Global FDR decomposition applied to hedge funds followed by group-level Fung--Hsieh eight-factor regressions.}
+  {Reports $2.68\%$ skilled, $33.20\%$ unskilled, and $64.13\%$ zero-alpha funds, with $53.1\%$ of significant winners estimated to be false discoveries.}
+  {Conflates $\gamma=10\%$ tail shares with population shares and assumes $91\%$ power. Sorting individual funds via global FDR produces a $+0.522\%$/mo intercept ($t=7.78$) for the ``Unskilled'' group, while S\&P~500 betas of $1.83$ and $5.21$ suggest unit mismatches. Backfill, smoothing, and fund-of-funds deduplication are omitted.}
+  {Use fund-specific local FDR posteriors rather than global FDR proportions when sorting individual funds.}
 
-\subsection*{Stream C: Games and Algorithms}
+\subsection*{Stream C: Ludometrics, Games, Causal RL \& Complex Systems}
 \study{\citet{PluchinoBiondoRapisarda2018}}
-  {Simulation of 1,000 agents over 40 years (80 steps), up to 10,000 runs.}
-  {Talent is the probability of using a lucky event; bad events halve capital regardless of talent.}
-  {Wealth follows a power law. The richest agent has an average talent of $0.667$, where the population mean is $0.6$ and the standard deviation $0.1$; agents above $0.8$ finish first in $3\%$ of runs. Equal or random funding does about four times better than funding past winners. More opportunities raise the success rate of the talented from $8.8\%$ to $62.2\%$.}
-  {The success measure counts only agents who end above their starting capital. Typical capital shrinks for every level of talent. Talent does not help to avoid losses.}
-  {In extreme outcomes, base rates favor luck. Policy conclusions depend on how success is measured.}
+  {Agent-based simulation of 1,000 agents with Gaussian talent $T_k \sim \mathcal{N}(0.6, 0.1^2)$ over 80 steps (up to 10,000 runs).}
+  {Multiplicative wealth dynamics where lucky events double capital with probability $T_k$ and unlucky events halve it.}
+  {Wealth follows a power law ($C^{-1.27}$). The wealthiest agent averages talent $0.667$ ($+0.67\sigma$); top-talented agents ($T>0.8$, $2.3\%$ of agents) finish first in only $3\%$ of runs. Egalitarian or random funding beats top-winner funding by roughly $4\times$ on their efficiency metric.}
+  {Baseline expected $\log_2$ drift is negative for all $T_k < 1$, talent cannot mitigate downside shocks, and the step-function efficiency metric ignores compounding above starting capital.}
+  {Base-rate dominance makes extreme multiplicative winners poor indicators of top talent, though policy prescriptions hinge on the objective function.}
 
 \study{\citet{GilbertWells2019}}
-  {U.S.\ football, basketball, hockey, and baseball (2015--2017), chess, Go, and two board games.}
-  {Luck is the part of a result that does not depend on who is playing, if opponents are drawn at random.}
-  {Luck in a single game: football $0.62$--$0.75$, basketball $0.68$--$0.76$, hockey $0.86$--$0.88$, baseball $0.90$; elite Go $0.59$, elite chess $0.64$; board games $0.82$ and nearly $1.00$.}
-  {Skill is one fixed number per player. Home advantage and the first move are left out. A $\sqrt2$ in an appendix formula should be 2, and Table~5 repeats the chess sample sizes for a board game.}
-  {A luck share belongs to a group of players and a horizon.}
+  {U.S.\ pro sports (NFL, NBA, NHL, MLB, 2015--2017), elite Go and Chess, and two board games.}
+  {Population-contingent luck metrics under counterfactual uniform matchmaking: mutual-information luck $L = e^{-I(O_1,A_1)}$ and $l^2 = 1/(1+\sigma_s^2)$.}
+  {Single-game $l^2$: NFL $0.62$--$0.75$, NBA $0.68$--$0.76$, NHL $0.86$--$0.88$, MLB $0.90$; elite Go $0.59$, elite Chess $0.64$; board games $0.82$ and $0.998$.}
+  {Static scalar Gaussian skill; omits home/first-mover covariates; minor appendix Gibbs typo ($\sqrt{2}$ vs.\ $2$) and Table~5 sample-size duplication.}
+  {Measured luck is a property of a specific player pool and horizon; information-theoretic metrics capture non-mean skill such as tail-risk avoidance.}
 
 \study{\citet{GuoEtAl2022}}
-  {Simulated two-player no-limit hold'em: 14 pairings of simple programs with 3,000 hands each, plus self-play.}
-  {Split each change in expected profit into card luck and betting skill.}
-  {Subtracting luck cuts the standard error by more than half in some pairings ($53.5$ against $116.7$ chips). Leaving out the $2.5\%$ of hands with the largest pots reverses the ranking. Skill and luck are correlated at up to $0.94$. In self-play, both average zero.}
-  {Bets are judged with the opponent's cards in view, and later betting is ignored. The ratio of skill to luck is unstable because average luck is zero.}
-  {Value luck from what the player knew, and include what can still happen.}
+  {Simulated heads-up No-Limit Texas Hold'em: 14 bot pairings $\times$ 3,000 hands (42,000 hands) plus 6,000 self-play hands.}
+  {Step-by-step telescoping filtration separating card-deal luck ($\Delta V^{\text{luck}}$) from betting skill ($\Delta V^{\text{skill}}$).}
+  {Removing card-deal luck cuts skill SE by over $50\%$ in several matchups ($53.5$ vs.\ $116.7$ chips). Excluding the $2.5\%$ largest all-in pots reverses bot rankings. Luck and skill correlate up to $0.944$ in aggressive matchups; self-play means converge to zero.}
+  {Uses God's-eye opponent hole cards (penalizing $+EV$ bets into stronger hands), omits future betting continuation values, and reports unstable ratios centered over zero-mean luck.}
+  {Evaluate decision value against the agent's own information set and include continuation values.}
 
 \study{\citet{PanScholkopf2024}}
-  {Small decision problems (1,000 runs) and computer games (20 runs of 10 million frames).}
-  {Split a return exactly into the agent's advantage and nature's advantage.}
-  {Both parts can be learned from data of an unknown strategy. In games with random events, the method beats earlier ones (for example, $1{,}225$ against $822$ points in Seaquest).}
-  {The model of nature makes training $7.5$ times slower for image input. States and actions are finite, and the reward is a function of both, unlike a stock return.}
-  {Separating choice from chance needs the value of a benchmark strategy.}
+  {Tabular MDPs (1,000 runs) and stochastic MinAtar environments (20 seeds, 10M frames).}
+  {Exact two-step MDP causal return decomposition into agent advantage $A^\pi(s_t, a_t)$ and nature's zero-mean advantage $B^\pi(s_t, a_t, s_{t+1})$.}
+  {Off-Policy Direct Advantage Estimation uniquely recovers $(A^\pi, B^\pi, V^\pi)$ from an arbitrary unknown behavior policy $\mu$ without importance sampling, outperforming standard DAE and Tree Backup across horizons (e.g., Seaquest $1{,}225.3$ vs.\ $821.6$).}
+  {Modeling nature adds $7.5\times$ training overhead for visual inputs; assumes finite state--action spaces and deterministic reward functions $r(s_t,a_t)$ unlike stochastic asset returns.}
+  {Trajectory-level causal separation of choice from chance requires an accurate benchmark value function (conditional expected-return model).}
 
-\subsection*{Stream D: Founders, Executives, and Sports}
+\subsection*{Stream D: Entrepreneurship, Governance \& Sports}
 \study{\citet{GompersKovnerLernerScharfstein2010}}
-  {8,753 founders of 3,796 U.S.\ companies backed by venture capital, 1986--2000.}
-  {Do founders who succeeded once succeed again, and do founders who failed learn?}
-  {Predicted success rates are $30.3\%$ after a success, $21.8\%$ after a failure, and $20.9\%$ for first-timers; with effects for the venture capital firm, $28.9\%$, $18.7\%$, and $17.5\%$. An experienced investor raises the rate for first-timers ($14.3\%$ to $20.9\%$) and failed founders ($17.7\%$ to $25.9\%$), but hardly for proven ones.}
-  {Success may repeat because others believe in the founder. Starting again is itself a choice.}
-  {Repeated success can reflect reputation as well as skill.}
+  {8,753 founders of 3,796 VC-backed U.S.\ companies (VentureSource), 1986--2000, outcomes through 2007.}
+  {Serial-founder comparison separating innate/timing skill from learning-by-doing and investor screening.}
+  {Predicted IPO success is $30.3\%$ for previously successful founders, $21.8\%$ for previously failed founders, and $20.9\%$ for first-timers ($28.9\%, 18.7\%, 17.5\%$ with VC fixed effects). Experienced VCs lift odds sharply for first-time ($14.3\% \to 20.9\%$) and failed ($17.7\% \to 25.9\%$) founders, but barely for proven ones.}
+  {Reputation and resource coordination can make success self-reinforcing, and choosing to launch another venture is endogenous.}
+  {Comparing repeated success against repeated entry after failure separates persistent skill from generic experience.}
 
 \study{\citet{BellBrooksMarkham2013}}
-  {60 managers in 1,900 English Premier League matches, 2004/05--2008/09.}
-  {Remove the effect of budgets, injuries, and suspensions on both sides, then test the manager.}
-  {Wage bills and points are correlated at $0.75$. About a quarter of managers beat luck at $5\%$ (Ferguson by $0.72$ points per match, Wenger by $0.57$). A match-by-match test flags late and premature dismissals.}
-  {No correction for 60 managers or for repeated testing. Manager and club are hard to separate. Home advantage is left out.}
-  {Control for resources and rivals; correct for looking often.}
+  {60 English Premier League managers across 1,900 matches, 2004/05--2008/09.}
+  {Residual bootstrap after purging own-club and rival wage bills plus exogenous injury and suspension shocks.}
+  {Wage bills correlate $r=0.75$ with match points. Roughly a quarter of managers beat expectations at $5\%$ (Ferguson $+0.72$, Wenger $+0.57$, Mourinho $+0.56$ pts/match). Recursive real-time monitoring flags delayed versus premature dismissals.}
+  {No multiple-testing adjustment across 60 managers or sequential looks; manager and club effects remain entangled for non-movers; home advantage omitted.}
+  {Condition out observable resource endowments and rival strength before bootstrapping, and adjust sequential monitoring for repeated testing.}
 
 \study{\citet{BrookmanThistle2013}}
-  {18,328 executives of 1,573 U.S.\ firms, 1993--2008 (69,387 observations).}
-  {Use executives who change firms to split pay into person, firm, and luck.}
-  {The full model raises $R^2$ from $0.48$ to $0.81$. The person explains $39\%$ of the variance of pay, firm size $14\%$, the labor market $5\%$, and luck nothing.}
-  {Only $5.8\%$ of executives move, in 167 unconnected groups, which biases the shares. Pay is not value created. Table~6 seems to compare an overall $R^2$ with a within-group $R^2$.}
-  {Job-change models need a bias correction and an outcome that measures performance.}
+  {18,328 executives across 1,573 U.S.\ firms (ExecuComp/Compustat/CRSP), 1993--2008 (69,387 obs.).}
+  {\citet{AKM1999} three-way fixed-effects decomposition of compensation into portable executive skill, firm, labor market, and industry luck.}
+  {Adding executive fixed effects lifts $R^2$ from $0.48$ to $0.81$: portable executive effects explain $39\%$ of pay variance, firm size $14\%$, peer labor markets $5\%$, and industry luck $0\%$.}
+  {Only $5.8\%$ of executives move across 167 disconnected components, causing limited-mobility bias \citep{KlineSaggioSolvsten2020}. Compensation conflates skill with entrenchment, and Table~6 appears to compare overall $R^2$ with within-$R^2$.}
+  {Mobility-network attribution requires leave-out bias correction and performance outcomes rather than pay.}
 
 \study{\citet{SotoSimeoneSirenAntretter2021}}
-  {Conceptual essay on the survival of new ventures.}
-  {The founder as a sailor in changing weather, not a gambler at a table.}
-  {Separates survival from growth, points to goals other than money, and argues that people learn most from critical incidents.}
-  {No test, and hard to refute if unobserved motives can explain any result.}
-  {Survival and success are different outcomes. Skill may show most in bad times.}
+  {Conceptual essay on startup exit and survival.}
+  {Critique of Gambler's Ruin accounts proposing a ``sailor'' model separating binary survival from performance under adverse states.}
+  {Distinguishes survival from average growth, emphasizes state-contingent tail-risk adaptation and multi-attribute goals, and highlights discontinuous learning from critical incidents.}
+  {Offers no empirical test and risks unfalsifiability if unobserved non-monetary goals rationalize poor outcomes ex post.}
+  {Separate survival from unconditional mean performance and test managerial skill specifically during stress regimes.}
 
 \study{\citet{ZuninoDushnitskyvanPraag2022}}
-  {Three crowdfunding experiments with 269, 140, and 130 participants.}
-  {A start-up needs skill \emph{and} luck, so a failure leaves open which was missing.}
-  {A past failure cuts investment by $61\%$ to $66\%$. A place on a Forbes list makes up for it ($+$\textsterling829 to $+$\textsterling1,761). Self-praise and a credible bad-luck excuse do not help.}
-  {Stakes are hypothetical, two studies share a baseline group, and about half of the participants drop out. In markets, luck alone also produces success.}
-  {Independent evidence of skill offsets a failure; excuses do not.}
+  {Three randomized framed-field crowdfunding experiments ($n = 269, 140, 130$).}
+  {Bayesian attribution in a conjunctive AND-gate setting contrasting independent skill cues, cheap talk, and exogenous bad-luck excuses.}
+  {Past venture failure cuts funding by $61\%$--$66\%$. An independent skill signal (Forbes listing) reverses the penalty ($+$\textsterling$829$ to $+$\textsterling$1{,}761$), whereas self-praise and a credible exogenous shock (\textit{E.\ coli} outbreak) produce zero recovery.}
+  {Hypothetical stakes, shared baseline across two studies, and $\approx 50\%$ attrition. In doubly noisy public markets, independent cues are needed for top performers as well as poor ones.}
+  {Credible third-party skill cues shift rational posteriors after poor outcomes; bad-luck excuses are non-diagnostic.}
 
 \study{\citet{LoughMcFadden2023}}
-  {183 interviews with successful founders, from the U.S.\ radio show \textit{How I Built This}, 2016--2021.}
-  {Code how founders explain their success, from 1 (all luck) to 5 (all skill).}
-  {The average is $3.09$ (standard deviation $1.06$). Women credit skill more than men ($3.37$ against $2.97$, $p=0.02$). Founders also name privilege, their team, faith, and ``making one's own luck.''}
-  {Only survivors are interviewed, and they speak in public. Comparisons do not control for other differences.}
-  {What winners say about luck is shaped by selection and by the audience.}
+  {183 founder interviews from NPR's \textit{How I Built This}, 2016--2021.}
+  {Content coding of founder narratives on a 1--5 luck-to-skill scale ($\alpha_{\text{Cronbach}} = 0.93$) with non-binary attribution themes.}
+  {Overall mean is $3.09$ (SD $1.06$). Female founders attribute more to skill than males ($3.37$ vs.\ $2.97$, $p=0.02$). Themes separate pure chance from structural privilege, team capital, and proactive ``making one's own luck.''}
+  {Extreme survivorship selection, public-broadcast impression management, and uncontrolled group comparisons preclude causal inference on true skill.}
+  {Public attribution narratives reflect survivorship and audience incentives, offering a coding template for fund shareholder letters.}
 
-\subsection*{Stream E: Judgment and Attribution}
+\subsection*{Stream E: Behavioral, Cognitive \& Investor Attribution}
 \study{\citet{DeauxEmswiller1974}}
-  {Laboratory experiment with 130 students.}
-  {Judge the same performance by a man or a woman, on a scale from luck (1) to ability (13).}
-  {With 16 of 25 answers right on a masculine task, men are rated at about $9.4$ and women at about $8.0$ ($p<0.001$). Male and female judges agree.}
-  {The study cannot tell prejudice from beliefs about averages. The effect vanishes when luck and skill are rated separately. Nothing is at stake.}
-  {Attribution depends on stereotypes and on how the question is asked.}
+  {Laboratory attribution experiment with 130 university students.}
+  {Forced-choice bipolar luck-to-skill (1--13) ratings holding male and female objective performance strictly identical.}
+  {For identical success ($16/25$ on a masculine task), evaluators of both sexes credit males more to skill ($\approx 9.4$) and females more to luck ($\approx 8.0$, $p<0.001$, $d\approx 0.84$). The effect disappears under separate unipolar scales.}
+  {Cannot separate taste-based stereotyping from statistical discrimination; hypothetical stakes.}
+  {Observer attribution depends on identity stereotypes and scale format; forced-choice designs expose biases masked by unipolar ratings.}
 
 \study{\citet{NichollsMiller1985}}
-  {100 children from kindergarten to eighth grade.}
-  {At what age do children know that effort cannot change pure luck?}
-  {Full understanding rises from $0\%$ in kindergarten to $90\%$ in eighth grade. With partial understanding, children spend $63.5$ seconds on a hopeless guessing task, against $32.0$ seconds with full understanding. Even eighth-graders expect to win $1.98$ of six guesses where chance gives $1.00$.}
-  {Tasks are pure luck or pure skill, never a mixture. The sample is small and rural.}
-  {Telling skill from luck is learned, and half-knowledge wastes effort.}
+  {Developmental study of 100 children across Grades K--8.}
+  {Four-stage cognitive differentiation of skill versus pure luck and persistence on insoluble chance tasks.}
+  {Full differentiation (Level~4) rises from $0\%$ in Kindergarten to $90\%$ in Grade~8 ($\chi^2 = 72.01$). Partially differentiated children persist nearly twice as long on hopeless pure-luck tasks ($63.5\text{ s}$ vs.\ $32.0\text{ s}$), and eighth graders still expect $1.98/6$ wins on a $1/6$ guessing task.}
+  {Tasks isolate pure luck or pure skill rather than noisy mixtures; small rural sample.}
+  {Incomplete causal differentiation between effort and chance produces systematic over-effort in noisy environments.}
 
 \study{\citet{VanDenSteen2002}}
-  {Theory: rational agents with different prior beliefs.}
-  {Choosing the best-looking of $N$ options makes the choice look too good.}
-  {Overoptimism grows with the number of options. Failures are blamed on luck, successes credited to skill, and little is learned from failure. The credit claimed by two partners adds up to $139\%$. A joint choice does not cure the bias; an independent review does.}
-  {The results need beliefs that differ from the start, and vanish if there is only one option. No data.}
-  {Selection alone creates overoptimism, without irrationality.}
+  {Microeconomic decision theory with Bayesian-rational agents holding openly heterogeneous priors.}
+  {Selection-driven overoptimism from choosing $Y_i = \argmax_{n \le N} p_n^i$ across $N$ uncertain projects ($F^N$ vs.\ $F$).}
+  {Expected overoptimism rises in choice-set size $N$ and prior dispersion, generating rational self-serving attribution, weak learning from failure, illusion of control, egocentric credit-claiming ($2\ln 2 \approx 139\%$ for two partners under uniform priors), and Lake Wobegon self-ranking. Joint selection fails to cure the bias; independent post-selection review does.}
+  {Requires heterogeneous priors and $N \ge 2$; purely theoretical.}
+  {Selection across many alternatives induces systematic overoptimism even under rational updating, requiring independent post-choice audit.}
 
 \study{\citet{KarelaiaHogarth2010}}
-  {Laboratory game with 120 participants and 1,440 decisions to enter.}
-  {Rank participants on an arithmetic test, then shift some ranks at random.}
-  {Chance raises entry by $8.1$ percentage points: $17.2$ for the less skilled, none for the highly skilled. Past payoffs guide entry only without chance.}
-  {Chance also raises the odds of weak players, so their entry may be sensible. Stakes are small.}
-  {Noise invites the less skilled and blurs feedback.}
+  {Laboratory market-entry game with 120 participants (1,440 entry decisions).}
+  {Exogenous rank noise added to a skill-based arithmetic contest with asymmetric payoffs.}
+  {Introducing chance raises entry by $8.1$~pp overall, driven entirely by low-skill participants ($+17.2$~pp, $p<0.001$) while high-skill entry barely moves ($-3.0$~pp, n.s.). Past payoffs predict subsequent entry in deterministic rounds ($0.187$, $p<0.001$) but not in noisy rounds ($0.001$).}
+  {Adding chance genuinely raises weak players' winning odds, so part of their added entry may be payoff-rational; modest laboratory stakes.}
+  {Outcome noise attracts less skilled entrants while degrading the payoff feedback that would otherwise encourage exit.}
 
 \study{\citet{BarberHuangOdean2016}$^{\dagger}$}
-  {About 4,000 U.S.\ equity funds without index funds, 1996--2011 (257,053 fund-months).}
-  {Which parts of a fund's return do investors reward with new money?}
-  {Alpha from the one-factor market model predicts flows best: one more point goes with $0.47$ points of monthly flow, against $0.22$ for returns relative to the market. Compared with alpha, market-risk returns attract $29\%$ of the flow, value returns $75\%$, size returns $86\%$, and momentum returns as much. Direct buyers, wealthier investors, and investors in calm times distinguish better.}
-  {Flows show what investors reward, not why. \citet{BerkVanBinsbergen2016} read a similar pattern as evidence about risk.}
-  {Many investors take the return of a style for the skill of a manager.}
+  {Roughly 4,000 U.S.\ active equity mutual funds (excluding index funds), 1996--2011 (257,053 fund-months).}
+  {Decomposition of mutual fund flow sensitivity across CAPM alpha and multi-factor risk premia.}
+  {CAPM alpha predicts flows best ($0.47$~pp monthly flow per percentage point vs.\ $0.22$~pp for market-adjusted returns). Relative to alpha, flows assign $29\%$ weight to market-beta returns, $75\%$ to value, $86\%$ to size, and $\approx 100\%$ to momentum. Direct, wealthier, and low-sentiment investors separate factors better.}
+  {Flow regressions document what investors reward rather than their risk preferences; \citet{BerkVanBinsbergen2016} interpret similar CAPM dominance via revealed preference, though directional accuracy is only $\approx 64\%$.}
+  {Mutual fund investors largely treat systematic style returns as managerial alpha when allocating capital.}
