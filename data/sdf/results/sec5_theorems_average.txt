@@ -1,0 +1,26 @@
+Cutoff identity: E[Theta^2 1(w>k)] = 2 E[nu (1-k/w)_+]
+(1) One tree, exact stationary law of the discretized share, nu = 2%
+  phi=0    k=0.5   left 0.00666  right 0.00666  P(w<=k)=0.2541
+  phi=0    k=0.1   left 0.03253  right 0.03254  P(w<=k)=0.0011
+  phi=0    k=0.01  left 0.03925  right 0.03925  P(w<=k)=0.0000
+  phi=0    k=0     left 0.04000  right 0.04000  P(w<=k)=0.0000
+  phi=0.6  k=0.5   left 0.00027  right 0.00027  P(w<=k)=0.9094
+  phi=0.6  k=0.1   left 0.02682  right 0.02682  P(w<=k)=0.0124
+  phi=0.6  k=0.01  left 0.03866  right 0.03866  P(w<=k)=0.0000
+  phi=0.6  k=0     left 0.04000  right 0.04000  P(w<=k)=0.0000
+  phi=0.9  k=0.5   left 0.00000  right 0.00000  P(w<=k)=1.0000
+  phi=0.9  k=0.1   left 0.00647  right 0.00648  P(w<=k)=0.3976
+  phi=0.9  k=0.01  left 0.03568  right 0.03568  P(w<=k)=0.0006
+  phi=0.9  k=0     left 0.04000  right 0.04000  P(w<=k)=0.0000
+  phi=0.95 k=0.5   left 0.00000  right 0.00000  P(w<=k)=1.0000
+  phi=0.95 k=0.1   left 0.00026  right 0.00026  P(w<=k)=0.9365
+  phi=0.95 k=0.01  left 0.03177  right 0.03177  P(w<=k)=0.0043
+  phi=0.95 k=0     left 0.03999  right 0.04000  P(w<=k)=0.0000
+  [ok] largest relative error 4.0e-03
+(2) Three assets, passive weights and flow react to the state, simulated shares
+  k=0.3  left 0.00607  right 0.00610  difference -0.00004 (s.e. 0.00004)
+  [ok] within simulation error
+  k=0.1  left 0.01493  right 0.01504  difference -0.00011 (s.e. 0.00013)
+  [ok] within simulation error
+  k=0.0  left 0.02089  right 0.02092  difference -0.00004 (s.e. 0.00026)
+  [ok] within simulation error

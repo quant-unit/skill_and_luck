@@ -1,17 +1,20 @@
 % ==============================================================================
-% APPENDIX B: PROOFS AND LIMITS OF THE LAWS OF PASSIVE FLOW
-% Numbers: code/sdf/check_sec5_laws.py, code/sdf/check_app_fragility.py
+% APPENDIX B: PROOFS FOR SECTION 5
+% Numbers: code/sdf/check_sec5_theorems.py, check_sec5_laws.py, check_app_fragility.py
 % ==============================================================================
-\section{Proofs and Limits of the Laws of Passive Flow}\label{app:fragility}
+\section{Proofs for the Equilibrium with Limited Participation}\label{app:fragility}
 
-This appendix proves the results of \Cref{sec:layer3} and reports the attempts
-to break them. Throughout, \(U_t = 1/w_t \ge 1\) is the inverse active share
-and \(R_t = V^m_t/V^a_t\) the market portfolio relative to active capital.
-Numbers come from \texttt{code/sdf/check\_sec5\_laws.py} and
-\texttt{code/sdf/check\_app\_fragility.py}.
+This appendix proves the results of \Cref{sec:layer3} and examines which
+assumptions they need. Throughout, \(U_t = 1/w_t > 1\) is the inverse active
+share, \(R_t = V^m_t/V^a_t\) is the value of the market portfolio relative to
+active capital, \(\sigma^m_t = \sigma_t^\top m_t\) and
+\(\vartheta_t = \sigma_t^\top(a_t-m_t)\) are the volatility vectors of the market
+portfolio and of the active position against it, and
+\(\Theta_t = |\vartheta_t|\). Clearing gives \(a_t - m_t = (U_t-1)(m_t-p_t)\), so
+that \(\Theta_t = (U_t-1)s_t\). Constants denoted by \(K\) may change from line to line.
 
 % ------------------------------------------------------------------------------
-\subsection{Flow Identity and Relative Wealth}
+\subsection{Dynamics of the Active Share}
 
 \begin{proof}[Proof of \Cref{prop:flow_alpha}]
 Total wealth earns the return of \(V^m\) and grows through flows at rate
@@ -23,168 +26,133 @@ through flows at rate \(q^a\). The difference of the two flow rates is
 \end{proof}
 
 \begin{lemma}[Relative wealth]\label{lem:frag_relative}
-Let the pools hold arbitrary risky weights \(a_t\) and \(p_t\) subject to
-\eqref{eq:two_pool_clearing}. Then
+Let \eqref{eq:two_pool_clearing} hold and let active capital hold arbitrary
+risky weights \(a_t\). Then
 \begin{equation}\label{eq:frag_kappa}
-  \frac{dR_t}{R_t} \;=\; -(1-w_t)\,\kappa_t\,dt
-    + (1-w_t)(p_t-a_t)^\top\sigma_t\,dB_t,
-  \qquad \kappa_t \;\equiv\; (a_t-p_t)^\top(b_t - c_t a_t).
+  \frac{dU_t}{U_t} = (\nu_t - \kappa_t)\,dt - \vartheta_t^\top dB_t,
+  \qquad
+  d\log w_t = \big(\tfrac12\Theta_t^2 - \nu_t + \kappa_t\big)dt + \vartheta_t^\top dB_t,
 \end{equation}
-If the active pool holds the GOP, \(c_t a_t = b_t\), then \(\kappa_t = 0\),
-\(R\) is a nonnegative local martingale, and
-\begin{equation}\label{eq:U_dynamics}
-  dU_t \;=\; \nu_t U_t\,dt \;-\; U_t(U_t-1)\,(m_t-p_t)^\top\sigma_t\,dB_t .
-\end{equation}
+where \(\kappa_t \equiv (a_t-m_t)^\top(b_t-c_ta_t)\). If active capital holds the
+GOP, \(c_ta_t = b_t\), then \(\kappa_t = 0\) and \(R\) is a positive local martingale.
 \end{lemma}
 
 \begin{proof}
 It{\^o}'s formula gives
-\(d\log R = [(m-a)^\top b - \tfrac12 m^\top c m + \tfrac12 a^\top c a]\,dt + (m-a)^\top\sigma\,dB\).
-Adding \(\tfrac12(m-a)^\top c(m-a)\) turns the drift into
-\((m-a)^\top(b - ca)\), and \(m - a = (1-w)(p-a)\) by clearing. Clearing also
-gives \(a - p = U(m-p)\), hence \((1-w)(p-a) = -(U-1)(m-p)\). With
-\(dU = U(\nu\,dt + dR/R)\) this is \eqref{eq:U_dynamics}.
+\(d\log R = [(m-a)^\top b - \tfrac12 m^\top c m + \tfrac12 a^\top c a]\,dt - \vartheta^\top dB\).
+Adding \(\tfrac12\Theta^2 = \tfrac12(m-a)^\top c(m-a)\) turns the drift into
+\((m-a)^\top(b - ca) = -\kappa\). Now use \(U = U_0e^{A}R\) from
+\eqref{eq:frag_identity}.
 \end{proof}
 
 That the GOP turns relative wealth into a local martingale is the
 num{\'e}raire property \citep{Long1990,KaratzasKardaras2007}. Under binding
-constraints or corner solutions only the supermartingale property remains.
+constraints only a supermartingale remains.
 
 % ------------------------------------------------------------------------------
-\subsection{Proof of Law 2}
+\subsection{The Average Price of Risk}
 
 \begin{proof}[Proof of \Cref{thm:price_of_risk}]
-(a) By clearing, \(a = p + U(m-p) = m + (U-1)(m-p)\). Insert this into
-\(b = ca\).
+(a) By clearing, \(a = m + (U-1)(m-p)\). Insert this into \(b = ca\). The process
+\(1/V^a\) is an SDF by the num{\'e}raire property. The volatility \(\lambda\) of any
+SDF satisfies \(\sigma\lambda = b\), and \(\sigma^\top a\) is the solution of
+smallest norm because it lies in the row space of \(\sigma\).
 
-(b) \(1/V^a\) is an SDF by the num{\'e}raire property. The volatility
-\(\lambda\) of any SDF satisfies \(\sigma\lambda = b\), and
-\(\sigma^\top a\) is the solution of smallest norm because it lies in the row
-space of \(\sigma\). For the growth difference use
-\((a-m)^\top b - \tfrac12a^\top ca + \tfrac12m^\top cm\) with \(b = ca\), which
-is \(\tfrac12(a-m)^\top c(a-m) = \tfrac12(U-1)^2s^2\).
+(b) For \(0 < k < 1\) let \(g_k(w) = \log(w/k) + k/w - 1\) if \(w > k\) and
+\(g_k(w) = 0\) otherwise. This function is bounded on \((0,1)\) and continuously
+differentiable, and its derivative is locally Lipschitz, so It{\^o}'s formula
+applies. For \(w > k\), \(wg_k'(w) = 1-k/w\) and
+\(\tfrac12w^2g_k''(w) = -\tfrac12 + k/w\). By
+\eqref{eq:frag_kappa}, \(dw/w = (\Theta^2-\nu)dt + \vartheta^\top dB\), hence
+\begin{equation}\label{eq:cutoff_ito}
+  dg_k(w_t) = \Big[\tfrac12\Theta_t^2\mathbf 1_{\{w_t>k\}} - \nu_t\Big(1-\frac{k}{w_t}\Big)_{\!+}\Big]dt
+    + \Big(1-\frac{k}{w_t}\Big)_{\!+}\vartheta_t^\top dB_t .
+\end{equation}
+Take expectations along a sequence of stopping times that reduces the
+stochastic integral. The left side converges by bounded convergence, the
+\(\Theta^2\) term by monotone convergence and the \(\nu\) term by dominated
+convergence, so
+\begin{equation}\label{eq:cutoff_finite}
+  \E\int_0^T\!\Big[\tfrac12\Theta_t^2\mathbf 1_{\{w_t>k\}} - \nu_t\Big(1-\frac{k}{w_t}\Big)_{\!+}\Big]dt
+  = \E[g_k(w_T)] - \E[g_k(w_0)] .
+\end{equation}
+Under stationarity the right side is zero and the integrand has the same mean at
+every date, which is \eqref{eq:cutoff}. As \(k \downarrow 0\),
+\(\mathbf 1_{\{w>k\}} \uparrow 1\) and \((1-k/w)_+ \uparrow 1\), and monotone and
+dominated convergence give \eqref{eq:theta_law}.
 
-(c) From \eqref{eq:U_dynamics}, \(w = 1/U\) satisfies
-\begin{equation}\label{eq:w_dynamics}
-  dw_t = \Big[\frac{s_t^2(1-w_t)^2}{w_t} - \nu_tw_t\Big]dt
-    + (1-w_t)\,(m_t-p_t)^\top\sigma_t\,dB_t .
+(c) Let \(Q_T = \int_0^T\Theta_t^2dt\) and \(N_T = \int_0^T\vartheta_t^\top dB_t\).
+By \eqref{eq:frag_kappa},
+\begin{equation}\label{eq:Q_identity}
+  \tfrac12Q_T = A_T + \log(w_T/w_0) - N_T .
 \end{equation}
-Let \(\tau_n\) reduce the stochastic integral and take expectations on
-\([0,T\wedge\tau_n]\). Since \(w\) and \(\nu\) are bounded and the first drift
-term is nonnegative, bounded and monotone convergence and stationarity give
-\begin{equation}\label{eq:w_balance}
-  \E\big[s_t^2(1-w_t)^2/w_t\big] = \E[\nu_tw_t] .
-\end{equation}
-As \((1-w)^2/w \ge 1/w - 2\), this implies
-\(\underline s^2(\E[U]-2) \le \bar\nu\). Next,
-\begin{equation}\label{eq:logU}
-  d\log U_t = \big(\nu_t - \tfrac12\Theta_t^2\big)\,dt
-    - (U_t-1)(m_t-p_t)^\top\sigma_t\,dB_t .
-\end{equation}
-The process \(e^{-A}U\) is a nonnegative supermartingale, so
-\(\E[U_{T\wedge\tau_n}] \le e^{\bar\nu T}\E[U_0] < \infty\) for all \(n\). As
-\((\log U)^2 \le 4U\) for \(U \ge 1\), the variables \(\log U_{T\wedge\tau_n}\) are uniformly
-integrable. Taking expectations in \eqref{eq:logU} on \([0,T\wedge\tau_n]\) and
-\(n \to \infty\) gives
-\(\tfrac12\E\int_0^T\Theta_t^2\,dt = \E\int_0^T\nu_t\,dt\).
+On an extended probability space \(N_T = \beta_{Q_T}\) for a Brownian motion
+\(\beta\), and \(|\beta_q| \le \xi(1+q)^{3/4}\) for all \(q\) with a finite random
+variable \(\xi\). Divide \eqref{eq:Q_identity} by \(T\). Since \(A_T/T \to \bar\nu\) and
+\(\log(w_T/w_0)/T \to 0\), it follows that \(Q_T/T\) is tight and converges to
+\(2\bar\nu\) in probability. The process
+\(\beta^{(T)}_u = T^{-1/2}\beta_{Tu}\) is a Brownian motion, and
+\(N_T/\sqrt T = \beta^{(T)}(Q_T/T)\). The law of \(\beta^{(T)}\) does not depend on
+\(T\), so its modulus of continuity is tight and
+\(\beta^{(T)}(Q_T/T) - \beta^{(T)}(2\bar\nu) \to 0\) in probability. By
+\eqref{eq:Q_identity},
+\[
+  \sqrt T\Big(\frac{Q_T}{T} - \frac{2A_T}{T}\Big)
+   = \frac{2\log(w_T/w_0)}{\sqrt T} - \frac{2N_T}{\sqrt T},
+\]
+and the right side converges in law to \(-2\beta^{(T)}(2\bar\nu)\), which is normal
+with variance \(8\bar\nu\).
 \end{proof}
 
-\begin{remark}[Long-run averages]\label{rem:longrun}
-Without a steady state, let only the bounds on \(\nu_t\) and \(s_t\) hold and
-start from a fixed \(w_0\). The last step then gives
-\(\tfrac1T\E\int_0^T(\tfrac12\Theta_t^2 - \nu_t)\,dt = \tfrac1T(\log U_0 - \E\log U_T)\),
-and by \eqref{eq:recovery} the right side is at most of order \(1/T\).
+\begin{remark}[Other active portfolios and other starting points]\label{rem:longrun}
+If active capital holds an arbitrary portfolio, \eqref{eq:cutoff} holds with
+\(\nu_t\) replaced by \(\nu_t - \kappa_t\), whenever this difference is integrable, so
+\(\E[\Theta_t^2] = 2\,\E[\nu_t] - 2\,\E[\kappa_t]\). The second term measures the
+growth that active capital forgoes in its position against the market. Without a
+steady state, \eqref{eq:cutoff_finite} holds from every starting point, and its
+right side is at most \(\log(1/k)\) in absolute value.
 \end{remark}
 
 % ------------------------------------------------------------------------------
-\subsection{Proof of Law 3}
+\subsection{The Running Maximum}
 
-The first two parts of \Cref{thm:peaks} follow from a statement that needs
-neither It{\^o} dynamics nor clearing.
+The central step is that no change of measure can turn the inverse of \(R\) into a
+local martingale.
 
-\begin{theorem}[Peak fragility]\label{thm:peak_fragility}
-Let \(R_t = V^m_t/V^a_t\) as in \Cref{prop:flow_alpha}. Assume \textup{(H1)} \(R\) is a local martingale; \textup{(H2)} there is
-\(\nu > 0\) with \(\nu_t \ge \nu\); \textup{(H3)} the law of \(w_t\) does not
-depend on \(t\). Then for every horizon \(T > 0\):
-\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \(\E\big[\sup_{s\le T} 1/w_s\big] = \infty\).
-  \item Either \(\E[1/w] = \infty\), or \(R\) is a strict local martingale
-    with \(\E[R_T] < 1\).
-  \item If \(R\) is continuous, then for every \(K > 1\)
-    \begin{equation}\label{eq:frag_floor}
-      \Plaw\Big(\min_{s\le T} w_s \le \tfrac1K\Big)
-      \;\ge\; \Plaw\big(w \le \tfrac1K\big)
-        + \frac{1-e^{-\nu T}}{K}\,\E\big[\tfrac1w;\, w > \tfrac1K\big]
-      \;\ge\; \frac{1-e^{-\nu T}}{K}.
-    \end{equation}
-  \item If \(R\) is continuous, \(\nu_t \equiv \nu\) and \(\E[1/w] < \infty\), then
-    \begin{equation}\label{eq:frag_peak}
-      \lim_{K\to\infty} K\,\Plaw\Big(\min_{s\le T} w_s \le \tfrac1K\Big)
-      \;=\; \nu\,T\,\E[1/w].
-    \end{equation}
-\end{enumerate}
-\end{theorem}
+\begin{lemma}[Extinction]\label{lem:extinction}
+Let \(\nu_t \ge 0\) and \(s_t \ge \underline s > 0\) on \([0,T]\). Under no
+probability measure that is absolutely continuous with respect to \(\Plaw\) on
+\(\calF_T\) is \(X_t = e^{A_t}w_t\) a local martingale on \([0,T]\).
+\end{lemma}
 
 \begin{proof}
-Write \(U_t = 1/w_t \ge 1\) and \(M_t = e^{-A_t}U_t = U_0R_t\), so that
-\(0 \le M \le U\).
-
-(a) Suppose \(\E[\sup_{s\le T}U_s] < \infty\). Then \(M\) is a local
-martingale on \([0,T]\) dominated by an integrable variable, hence a
-martingale. With (H2) and (H3),
-\(\E[U_0] = \E[e^{-A_T}U_T] \le e^{-\nu T}\E[U_T] = e^{-\nu T}\E[U_0]\).
-This is impossible because \(1 \le \E[U_0] < \infty\).
-
-(b) If \(\E[U_0] < \infty\), the same inequality gives
-\(\E[U_0R_T] \le e^{-\nu T}\E[U_0] < \E[U_0]\). Since
-\(\E[R_T\mid\calF_0] \le 1\), this inequality is strict with positive
-probability, so \(\E[R_T] < 1\).
-
-(c) Let \(\tau = \inf\{t : U_t \ge K\}\) and \(G = \{U_0 < K\}\). On \(G\) the
-stopped process \(M_{\cdot\wedge\tau}\) is continuous and bounded by \(K\),
-hence a martingale, and
-\begin{equation}\label{eq:frag_stop}
-  \E\big[e^{-A_\tau}U_\tau;\, G,\, \tau\le T\big]
-  + \E\big[e^{-A_T}U_T;\, G,\, \tau > T\big] = \E[U_0;\, G].
-\end{equation}
-The first term is at most \(K\,\Plaw(G, \tau\le T)\). The second is at most
-\(e^{-\nu T}\E[U_T;\,U_T<K] = e^{-\nu T}\E[U_0;\,G]\). This gives the first
-inequality in \eqref{eq:frag_floor}. The second follows from \(U \ge 1\).
-
-(d) Let \(m = \E[1/w]\) and \(\mu_K(ds) = K\,\Plaw(G, \tau\in ds)\) on
-\([0,T]\). For \(t \le T\), \eqref{eq:frag_stop} at horizon \(t\) reads
-\(\int_0^t e^{-\nu s}\mu_K(ds) = \E[U_0;G] - e^{-\nu t}\E[U_t;G,\tau>t]\).
-Paths are bounded on \([0,t]\), so the indicators tend to one as
-\(K\to\infty\), and dominated convergence gives the limit
-\((1-e^{-\nu t})m = \int_0^t e^{-\nu s}\,\nu m\,ds\). Hence
-\(e^{-\nu s}\mu_K(ds)\) converges weakly to \(e^{-\nu s}\nu m\,ds\), and
-\(\mu_K([0,T]) \to \nu T m\). Finally
-\(K\,\Plaw(U_0\ge K) \le \E[U_0;U_0\ge K] \to 0\).
+Suppose \(X\) is a local martingale under \(\widetilde\Plaw\). Quadratic variation
+does not change under an absolutely continuous change of measure, so by
+\eqref{eq:frag_kappa}
+\[
+  d[X]_t = X_t^2\Theta_t^2\,dt = (e^{A_t}-X_t)^2s_t^2\,dt .
+\]
+Condition on \(\calF_0\), fix \(b \in (w_0,1)\), and let \(\tau_b\) be the first time
+at which \(X \ge b\). As \(e^{A_t} \ge 1\), \([X]\) grows at least at rate
+\(q = (1-b)^2\underline s^2\) before \(\tau_b\). On an extended space
+\(X_t = \beta_{[X]_t}\) for a Brownian motion \(\beta\) started at \(w_0\). With
+positive probability \(\beta\) reaches zero before \(b\) and before time \(qT\). On
+this event \([X]\) reaches the hitting time before \(T\), and \(X\) is zero at that
+moment. But \(X_t = e^{A_t}w_t\) is positive.
 \end{proof}
 
-The stopping argument in (c) and (d) is that of
-\citet[Theorem~1]{ElworthyLiYor1997}, who show that
-\(x\,\Plaw(\sup_t M_t \ge x) \to \E[M_0 - M_\infty]\) for every continuous
-nonnegative local martingale with \(\E[M_0] < \infty\). Here the steady state
-and the inflow determine the limit.
-
-\begin{remark}[No steady state]\label{rem:frag_nosteady}
-Without (H3), suppose \(\sup_t\E[1/w_t] < \infty\). Then
-\(\E[\sup_{s\le T}1/w_s] = \infty\) for some \(T\). Otherwise \(M\) would be
-a martingale on every \([0,T]\) and \(\E[1/w_T] \ge e^{\nu T}\E[1/w_0]\)
-would be unbounded.
-\end{remark}
-
 \begin{proof}[Proof of \Cref{thm:peaks}]
-(a), (b) By \Cref{lem:frag_relative}, (H1) holds and \(R\) is continuous.
-\Cref{thm:peak_fragility} gives the statements on \(1/w\), and
-\(\E[1/w] < \infty\) by \eqref{eq:theta_law}. Further
-\(\Theta \ge \underline s(U-1)\), and the volatility of the SDF is at least
-\(\Theta_t - |\sigma_t^\top m_t|\).
+(a) By \eqref{eq:frag_identity}, \(X_t = e^{A_t}w_t = w_0/R_t\). If \(R\) were a
+martingale on \([0,T]\), then \(R_T\) would be the density of a probability measure
+under which \(1/R\) is a local martingale, against \Cref{lem:extinction}. So \(R\)
+is a strict local martingale. Since \(U = U_0e^{A}R \ge U_0R\), an integrable maximum
+of \(U\) would dominate \(R\) and make it a martingale. Hence
+\(\E_0[\max_{t\le T}U_t] = \infty\). The statements on \(\Theta\) and on the SDF follow
+from \(\Theta_t \ge \underline s(U_t-1)\) and
+\(|\lambda_t| \ge \Theta_t - |\sigma^m_t|\).
 
-(c) Take \(t = 0\) and condition on \(\calF_0\). The process
-\(M = e^{-A}U \le U\) is a nonnegative local martingale with volatility
-\(\eta = M(U-1)s \ge \tfrac12\underline sM^2\) whenever \(M \ge 2\). Let
+(c) Let \(M = e^{-A}U \le U\), a nonnegative local martingale whose volatility
+is \(\eta = M(U-1)s \ge \tfrac12\underline sM^2\) whenever \(M \ge 2\). Let
 \(g(\tau,x) = x\,\erf\big(\sqrt2/(x\sqrt\tau)\big)\). This is the expected
 value at time \(\tau\) of \(dN = \tfrac12N^2d\beta\) from \(N_0 = x\), because
 \(2/N\) is a three-dimensional Bessel process. Hence \(g(0,x) = x\),
@@ -195,129 +163,332 @@ value at time \(\tau\) of \(dN = \tfrac12N^2d\beta\) from \(N_0 = x\), because
 \(M \ge 2\). For \(M < 2\) it is at most \(\underline s^2|g_\tau(\cdot,2)|\),
 since \(|g_\tau|\) increases in \(x\), and this integrates to at most
 \(g(0,2) = 2\) over time. With Fatou's lemma,
-\(\E[M_h] \le \sqrt{8/\pi}/(\underline s\sqrt h) + 2\), and
-\(U_h \le e^{\bar\nu h}M_h\).
+\begin{equation}\label{eq:recovery_M}
+  \E_0\big[e^{-A_h}U_h\big] \;\le\; 2 + \frac{\sqrt{8/\pi}}{\underline s\sqrt h},
+\end{equation}
+and \(A_h \le \bar\nu h\). The same bound holds from every later date.
+
+(b) Write \(U_t = U_0 + \int_0^t\nu_uU_u\,du + N_t\) with a local martingale \(N\). As
+\(e^{-A}U\) is a supermartingale, \(\E_0[U_t] \le e^{\bar\nu t}U_0\). Let \(\tau\) be the
+first time at which \(U \ge K > U_0\). The stopped process \(N_{\cdot\wedge\tau}\) is
+bounded by an integrable variable and therefore a martingale, so
+\begin{equation}\label{eq:frag_stop}
+  K\,\Plaw_0(\tau\le T) + \E_0[U_T;\tau>T]
+  = U_0 + \E_0\int_0^{T\wedge\tau}\nu_tU_t\,dt .
+\end{equation}
+As \(K \to \infty\), monotone convergence gives \(K\,\Plaw_0(\tau\le T) \to \ell_0(T)\).
+If \(\ell_0(T)\) were zero, the same argument applied to \(M = e^{-A}U\) would give
+\(\E_0[M_T] = \lim_K\big(U_0 - \E_0[M_\tau;\tau\le T]\big) = U_0\), since
+\(M_\tau \le K\). This is \(\E_0[R_T] = 1\), against~(a). Under stationarity, \eqref{eq:w_balance} below gives
+\(\E[U_0] < \infty\). Take expectations of \eqref{eq:frag_stop} on
+\(\{U_0 < K\}\) and note that \(\E[U_T] = \E[U_0]\) and
+\(K\,\Plaw(U_0\ge K) \le \E[U_0;U_0\ge K] \to 0\). The limit is
+\(T\,\E[\nu_tU_t]\).
+
+It remains to bound \(\E[U]\). Apply expectations to
+\(dw = [s^2(1-w)^2/w - \nu w]\,dt + w\vartheta^\top dB\), whose stochastic integral
+is reduced by stopping times. Bounded and monotone convergence and stationarity give
+\begin{equation}\label{eq:w_balance}
+  \E\big[s_t^2(1-w_t)^2/w_t\big] = \E[\nu_tw_t] ,
+\end{equation}
+and \((1-w)^2/w \ge 1/w-2\) yields \(\underline s^2(\E[U]-2) \le \bar\nu\).
 \end{proof}
 
+The stopping argument in (b) is that of \citet[Theorem~1]{ElworthyLiYor1997} and
+\citet[Theorem~1]{Takaoka2003}. Takaoka's theorem, applied to \(U_t-U_0\), covers
+(b) directly; see his Remark~(ii). The equivalence between uniform integrability
+and a vanishing tail constant goes back to \citet{AzemaGundyYor1980}. Within a steady
+state, the maximum is infinite in expectation even if the gap closes or prices jump,
+as long as money keeps leaving active capital.
+
+\begin{theorem}[Persistent outflow without a gap condition]\label{thm:peak_fragility}
+Let \(R_t = V^m_t/V^a_t\) be a local martingale, possibly with jumps, let
+\(\nu_t \ge \nu > 0\), and let the law of \(w_t\) not depend on \(t\). Then for every
+\(T > 0\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \(\E\big[\sup_{t\le T} 1/w_t\big] = \infty\).
+  \item Either \(\E[1/w] = \infty\), or \(R\) is a strict local martingale
+    with \(\E[R_T] < 1\).
+  \item If \(R\) is continuous, then for every \(x \in (0,1)\)
+    \begin{equation}\label{eq:frag_floor}
+      \Plaw\Big(\min_{t\le T} w_t \le x\Big)
+      \;\ge\; \Plaw(w \le x) + (1-e^{-\nu T})\,x\,\E\big[\tfrac1w;\, w > x\big]
+      \;\ge\; (1-e^{-\nu T})\,x .
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(M_t = e^{-A_t}U_t = U_0R_t\), so that \(0 \le M \le U\).
+
+(a) If the supremum were integrable, \(M\) would be a martingale on \([0,T]\) and
+\(\E[U_0] = \E[e^{-A_T}U_T] \le e^{-\nu T}\E[U_T] = e^{-\nu T}\E[U_0]\).
+This is impossible because \(1 \le \E[U_0] < \infty\).
+
+(b) If \(\E[U_0] < \infty\), the same inequality gives
+\(\E[U_0R_T] \le e^{-\nu T}\E[U_0] < \E[U_0]\). Since
+\(\E[R_T\mid\calF_0] \le 1\), this inequality is strict with positive
+probability.
+
+(c) Let \(K = 1/x\), \(\tau = \inf\{t : U_t \ge K\}\) and \(G = \{U_0 < K\}\). On \(G\) the
+stopped process \(M_{\cdot\wedge\tau}\) is a martingale bounded by \(K\), so
+\(\E[U_0;G] \le K\,\Plaw(G,\tau\le T) + e^{-\nu T}\E[U_T;U_T<K]\), and the last
+expectation equals \(\E[U_0;G]\). The second inequality follows from \(U \ge 1\).
+\end{proof}
+
+\begin{remark}[Closing gaps]\label{rem:closing_gap}
+The uniform floor on the gap in \Cref{thm:peaks} cannot be replaced by positivity.
+With one risky asset of volatility \(\sigma\), \(m = 1\) and \(p = 1-w\), the gap
+\(\sigma w\) is positive, yet \(\Theta = (1-w)\sigma < \sigma\) at all times. If the gap
+is a function of the share with \(s(w) \sim Cw^{\beta}\) as \(w \downarrow 0\), \(1/w\) is
+a diffusion, and \Cref{prop:frag_scalar} (for constant \(\nu > 0\)) and
+\citet{DelbaenShirakawa2002} (for \(\nu = 0\)) show that \(R\) is a strict local
+martingale if and only if \(\beta < 1\). The gap must therefore close at least in proportion
+to the active share to restore the martingale property.
+\end{remark}
+
 % ------------------------------------------------------------------------------
-\subsection{Proof of Law 4}
+\subsection{Risk-Neutral Measures and Fundamental Value}
 
 \begin{proof}[Proof of \Cref{thm:fundamental}]
-By \eqref{eq:frag_identity}, \(U_0R_T = e^{-\nu T}U_T\). Take expectations, use
-stationarity and \(\E[U_0R_T] = \E[U_0\,\Pi_0(T)]\), and divide by
-\(\E[U_0] < \infty\). In a complete market the deflator is unique up to its
-initial value, and the superhedging price of a nonnegative claim is its
-deflated expectation. Now suppose an equivalent risk-neutral measure
-\(\Qlaw\) exists on \([0,T]\). Its density is \(\zeta_0D_T\), where \(D\) is the money
-account divided by \(V^a\) and \(\zeta_0\) is known at date \(0\). Under
-\(\Qlaw\) the discounted market portfolio is a local martingale with bounded
-volatility \(|\sigma^\top m|\), hence a martingale. This means
-\(\E_0[R_T] = 1\) almost surely, which contradicts \(\E[R_T] < 1\) in
-\Cref{thm:peak_fragility}(b).
+(a) Let values be expressed in units of the money account and let \(Z\) be an
+SDF, so that \(Z\), \(ZV^m\) and \(ZV^a\) are positive local martingales with
+initial value one. If \(ZV^m\) were a martingale on \([0,T]\), then
+\(d\widetilde\Plaw = Z_TV^m_T\,d\Plaw\) would define a probability measure, and every
+positive local martingale divided by \(ZV^m\) would be a local martingale under it. This
+would hold for \(ZV^a/(ZV^m) = 1/R = X/w_0\), against \Cref{lem:extinction}. So
+\(ZV^m\) is a strict local martingale, a supermartingale, and \(\E_0[Z_TV^m_T] < 1\).
+
+Suppose next that \(\Qlaw \ll \Plaw\) on \(\calF_T\) turns the asset values into local
+martingales. As \(|\sigma^m|\) is bounded, Novikov's condition makes \(V^m\) a
+\(\Qlaw\)-martingale. Then \(V^m_T\,d\Qlaw\) defines a probability measure under
+which \(V^a/V^m\) is a local martingale, with the same contradiction. If
+\(\E_0[Z_T] = 1\) for some SDF, then \(Z_T\,d\Plaw\) would be such a \(\Qlaw\).
+
+(b) By \eqref{eq:frag_identity}, \(\Pi_0(T) = \E_0[R_T] = w_0\,\E_0[e^{-A_T}U_T]\). The
+lower bound is \(U_T \ge 1\). For the upper bound apply \eqref{eq:recovery_M} from date
+\(T-1\) with \(h = 1\):
+\[
+  \E_0\big[e^{-A_T}U_T\big]
+  = \E_0\Big[e^{-A_{T-1}}\,\E_{T-1}\big[e^{-(A_T-A_{T-1})}U_T\big]\Big]
+  \le \Big(2+\frac{\sqrt{8/\pi}}{\underline s}\Big)\E_0\big[e^{-A_{T-1}}\big],
+\]
+and \(e^{-A_{T-1}} \le e^{\bar\nu}e^{-A_T}\).
+
+(c) Let \(Z = 1/V^a\) and let \(\mathcal W \ge 0\) be the value of a strategy with
+\(\mathcal W_T \ge V^m_T\). Then \(Z\mathcal W\) is a nonnegative local martingale, hence
+a supermartingale, and \(\mathcal W_0 \ge \E_0[Z_TV^m_T] = \Pi_0(T)\). The martingale
+\(\E_t[Z_TV^m_T]\) is a stochastic integral with respect to \(B\), and since
+\(\sigma_t\) is invertible it equals \(Z\mathcal W\) for the value of a strategy that
+starts from \(\Pi_0(T)\).
 \end{proof}
 
 % ------------------------------------------------------------------------------
-\subsection{Proof of Law 5, and the Effect of Doubt}
+\subsection{Tail Exponents}
 
 \begin{proof}[Proof of \Cref{thm:critical}]
-Write \(\gamma = 1/f\) and \(s = (1-\phi)\sigma\). Clearing gives active leverage
-\(a = \phi + (1-\phi)U\), so \(a - \phi = (1-\phi)U\) and
-\(b = \gamma\sigma^2a\). By \eqref{eq:frag_kappa},
-\begin{equation}\label{eq:U_tree}
-  dU = \mu(U)\,dt - sU(U-1)\,dB, \qquad
-  \mu(U) = \nu U - (\gamma-1)\,\sigma^2(1-\phi)\,U(U-1)\big(\phi+(1-\phi)U\big).
+Write \(\gamma_t = 1/f_t\), \(\gamma = 1/f\) and \(\alpha = 2\gamma-1\), so that \(b = \gamma_tca\)
+and \(\kappa_t = (\gamma_t-1)\,\vartheta_t^\top(\vartheta_t+\sigma^m_t)\). By \eqref{eq:frag_kappa},
+\(dU = \mu_t\,dt - U\vartheta^\top dB\) with
+\(\mu_t = U[\nu_t - \kappa_t]\) and variance rate \(v_t = U^2\Theta_t^2 = U^2(U-1)^2s_t^2\).
+Separate the leading term,
+\begin{equation}\label{eq:drift_ratio}
+  \mu_t = \Big[\frac{1-\gamma}{U_t} + r_t\Big]v_t, \qquad
+  r_t = \frac{\nu_t - (\gamma_t-\gamma)\Theta_t^2 - (\gamma_t-1)\,\vartheta_t^\top\sigma^m_t}{U_t\Theta_t^2} .
 \end{equation}
-With \(\alpha(U) = s^2U^2(U-1)^2\),
-\begin{equation}\label{eq:tree_ratio}
-  \frac{2\mu}{\alpha} = \frac{2\nu}{s^2U(U-1)^2}
-    - \frac{2(\gamma-1)}{U-1}\Big(1 + \frac{\phi}{(1-\phi)U}\Big),
-\end{equation}
-so the scale density \(S' = \exp(-\int 2\mu/\alpha)\) satisfies
-\(S'(U) \sim C\,U^{2\gamma-2}\) as \(U \to \infty\) and grows like
-\(\exp(2\nu/(s^2(U-1)))\) as \(U \downarrow 1\). The boundary \(1\) is never reached.
-The speed density \(2/(\alpha S')\) is of order \(U^{-2\gamma-2}\) at infinity and
-integrable, with total mass \(\varsigma\).
+The assumptions give \(|r_t| \le KU_t^{-1-\varepsilon}\) for \(U_t \ge 2\), and \(r_t\) is
+bounded as long as \(U_t\) stays in a compact subset of \((1,\infty)\).
 
-(a) If \(f > 2\), then \(2\gamma - 1 < 0\), \(S(\infty) < \infty\) and
-\(S(1+) = -\infty\). Feller's test integral
-\(\int^\infty (S(\infty)-S(u))\,2/(\alpha S')\,du\) is of order
-\(\int^\infty u^{-3}du < \infty\), so \(U\) reaches infinity in finite time almost
-surely. If \(f < 2\), then \(S(\infty) = \infty\), infinity is not reached, and
-the normalized speed density is a stationary law.
-
-(b) The density of \(U\) is of order \(U^{-2\gamma-2}\), which gives the first
-claim. For the second, choose a smooth \(h \ge 0\) that is constant near \(1\)
-with \(h' = S'\) for large \(U\). Its generator \(j = \mu h' + \tfrac12\alpha h''\)
-is bounded with compact support. With \(\tau\) and \(G\) as in the proof of
-\Cref{thm:peak_fragility},
+\emph{Step 1: a differential equation for the occupation density.} Let \(H\) be the
+measure \(H(du) = \E[v_t;U_t\in du]\) on \((1,\infty)\). Let \(\varphi\) be smooth with
+compact support in \((1,\infty)\), and let \(\Phi' = \varphi\). In
 \[
-  h(K)\,\Plaw(G,\tau\le T) = \E[h(U_0);G] - \E[h(U_T);G,\tau>T]
-    + \E\Big[\int_0^{T\wedge\tau}\! j(U_t)\,dt;\,G\Big].
+  \Phi(U_t) - \Phi(U_0) = \int_0^t\big[\varphi(U_y)\mu_y + \tfrac12\varphi'(U_y)v_y\big]dy
+    - \int_0^t\varphi(U_y)U_y\vartheta_y^\top dB_y
 \]
-As \(h\) is of order \(U^{2\gamma-1}\), \(\E[h(U)] < \infty\), and the right side
-tends to \(T\,\E[j(U)]\). Under the stationary density
-\(\E[j(U)] = \varsigma^{-1}\int (h'/S')'\,du = 1/\varsigma\). Finally
-\(h(K)\Plaw(U_0 \ge K) \to 0\). So
-\(\Plaw(\max_{t\le T}U_t \ge K) \sim T/(\varsigma\,h(K))\), which is of order
-\(K^{-(2\gamma-1)}\).
+all integrands are bounded. Stationarity therefore gives
+\(\E[\varphi(U)\mu + \tfrac12\varphi'(U)v] = 0\). By \eqref{eq:drift_ratio} the first term is
+\(\int\varphi\rho\,dH\) with
+\(\rho(u) = (1-\gamma)/u + \bar r(u)\), where \(\bar r(u)\) is the mean of \(r_t\) given
+\(U_t = u\) under weights \(v_t\). In the sense of distributions \(H' = 2\rho H\). The function
+\(\rho\) is locally bounded, so \(H\) has a locally Lipschitz density \(h\) with
+\(h(u) = h(u_0)\exp(2\int_{u_0}^u\rho)\). It is positive everywhere since \(H \ne 0\).
+As \(|\bar r(u)| \le Ku^{-1-\varepsilon}\), there is a constant \(C \in (0,\infty)\) with
+\begin{equation}\label{eq:h_tail}
+  h(u) \sim C\,u^{2-2\gamma} = C\,u^{1-\alpha} \qquad (u\to\infty).
+\end{equation}
 
-(c) \(\E[\max_{t\le T}U_t]\) is finite iff \(\int^\infty K^{-(2\gamma-1)}dK\) is,
-that is, iff \(2\gamma - 1 > 1\).
+\emph{Step 2: the law at a date.} Since
+\(\underline s^2 \le v_t/(U_t^2(U_t-1)^2) \le \bar s^2\), the density of \(U_t\) lies
+between constant multiples of \(h(u)u^{-4}\), that is, of \(u^{-3-\alpha}\). So
+\(\Plaw(U_t > u)\) is of exact order \(u^{-\alpha-2}\), and \(\E[U_t^q] < \infty\) if
+and only if \(q < \alpha+2\).
+
+\emph{Step 3: the test function.} Let \(\Phi\) be smooth with \(\Phi' = 0\)
+near one and \(\Phi'(u) = u^{\alpha-1}\) for \(u \ge 3\), and let
+\(L_t = \Phi'(U_t)\mu_t + \tfrac12\Phi''(U_t)v_t\) be its drift. For \(U_t \ge 3\) the leading
+terms cancel, since \(\tfrac12(\alpha-1) = \gamma-1\), and
+\(L_t = U_t^{\alpha-1}r_tv_t\). Hence \(|L_t| \le K U_t^{\alpha+2-\varepsilon}\), which is
+integrable by Step~2. With \(h' = 2\rho h\),
+\begin{equation}\label{eq:mean_drift}
+  \E[L_t] = \int_1^\infty\big(\Phi'\rho + \tfrac12\Phi''\big)h\,du
+   = \tfrac12\int_1^\infty(\Phi'h)'\,du = \tfrac12\lim_{u\to\infty}u^{\alpha-1}h(u) = \tfrac12C .
+\end{equation}
+
+(a) Let \(f > 2\), so that \(\alpha \in (-1,0)\). Then \(\Phi\) is bounded, and
+\(\Phi(U_t) - \int_0^tL_y\,dy\) is a local martingale dominated by an integrable variable.
+Stationarity gives \(\E[L_t] = 0\), against \eqref{eq:mean_drift}. No steady state exists.
+
+(b) Let \(f \le 2\), so that \(\Phi(u) \to \infty\) and \(\E|\Phi(U_t)| < \infty\) by Step~2.
+We may take \(\Phi \ge 0\). Let \(\tau\) be the first time at which \(U \ge K\) and
+\(G = \{U_0 < K\}\). As in \eqref{eq:frag_stop},
+\[
+  \Phi(K)\,\Plaw(G,\tau\le T) = \E[\Phi(U_0);G] - \E[\Phi(U_T);G,\tau>T]
+    + \E\Big[\int_0^{T\wedge\tau}\!L_t\,dt;\,G\Big] \;\longrightarrow\; \tfrac12C\,T .
+\]
+Also \(\Phi(K)\,\Plaw(U_0\ge K) \to 0\). So
+\(\Plaw(\max_{t\le T}U_t \ge K) \sim CT/(2\Phi(K))\), where \(\Phi(K) \sim K^\alpha/\alpha\) if
+\(f < 2\) and \(\Phi(K) \sim \log K\) if \(f = 2\).
+
+(c) \(\E[\max_{t\le T}U_t]\) is finite if and only if \(\int^\infty K^{-\alpha}dK\) is, that
+is, if and only if \(\alpha > 1\).
+
+\emph{The tree economy.} Here \(m = 1\), \(s = (1-\phi)\sigma\), \(f_t = f\), and \(U\) is a
+diffusion with
+\begin{equation}\label{eq:U_tree}
+  dU = \Big\{\nu U - (\gamma-1)\,\sigma^2(1-\phi)\,U(U-1)\big(\phi+(1-\phi)U\big)\Big\}dt - sU(U-1)\,dB .
+\end{equation}
+Its scale density is of order \(U^{2\gamma-2}\) at infinity and grows like
+\(\exp(2\nu/(s^2(U-1)))\) as \(U \downarrow 1\), so one is not reached. Its speed density is
+of order \(U^{-2\gamma-2}\) at infinity and integrable. If \(f \le 2\), the scale function
+diverges at infinity, infinity is not reached, and the normalized speed measure is the
+stationary law. If \(f > 2\), the scale function is finite at infinity and Feller's
+test integral is of order \(\int^\infty u^{-3}du < \infty\), so \(U\) reaches infinity in
+finite time almost surely.
+\end{proof}
+
+\begin{corollary}[Ambiguity]\label{prop:frag_doubt}
+Let active capital maximize worst-case growth over the drift ambiguity of
+\Cref{thm:merton_eps} with radius \(\bar\varepsilon > 0\), let \(|\sigma_t^\top a_t|\) be
+bounded away from zero, and let the remaining assumptions of \Cref{thm:critical} hold.
+Then the exponents of the active share are three on a date and one within a period, and
+\(\E[\max_{t\le T}1/w_t] = \infty\).
+\end{corollary}
+
+\begin{proof}
+The first-order condition is
+\(b = ca + \sqrt{2\bar\varepsilon}\,ca/|\sigma^\top a|\), so
+\(1/f_t = 1 + \sqrt{2\bar\varepsilon}/|\sigma_t^\top a_t|\). As
+\(|\sigma^\top a| \ge \underline s(1/w-1) - |\sigma^m|\), the difference \(1/f_t - 1\) is at most a
+multiple of \(w_t\), and \Cref{thm:critical} applies with \(f = 1\).
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Heterogeneous Active Investors}
+
+\begin{proof}[Proof of \Cref{thm:cautious}]
+Let \(\lambda_t = \sigma_t^\top c_t^{-1}b_t\), so that investor \(i\) has the volatility vector
+\(f_i\lambda_t\), and let \(F_t = \sum_iz^i_tf_i/w_t \in [g,\max_if_i]\) be the wealth-weighted fraction.
+The active pool as a whole holds \(a_t = F_tc_t^{-1}b_t\).
+
+(a) Let \(z\) be the share of the investor with fraction \(g\). As in \Cref{lem:frag_relative},
+\[
+  \frac{dz}{z} = \big[(g\lambda-\sigma^m)^\top(\lambda-\sigma^m) - \nu\big]dt + (g\lambda-\sigma^m)^\top dB .
+\]
+With \(\tfrac12(\alpha+1) = 1/g\), the drift of \(z^{-\alpha}\) relative to its level is
+\begin{align}
+  &\alpha\big[\nu - (g\lambda-\sigma^m)^\top(\lambda-\sigma^m) + \tfrac1g|g\lambda-\sigma^m|^2\big] \nonumber\\
+  &\qquad = \alpha\Big[\nu + (1-g)\Big(\frac{|\sigma^m|^2}{g} - \lambda^\top\sigma^m\Big)\Big]
+  \;\le\; \alpha\Big[\bar\nu + \frac{(1-g)\bar m^2}{g}\Big] = C_g , \label{eq:cautious_drift}
+\end{align}
+because \(\lambda^\top\sigma^m = m^\top b \ge 0\) if \(g < 1\). The quadratic terms in \(\lambda\)
+cancel, and this is why the exponent is \(\alpha = 2/g-1\). So \(e^{-C_gt}z_t^{-\alpha}\) is a
+nonnegative supermartingale. Stop it when \(w \le x\). Since \(z \le w\), its value is then at least
+\(e^{-C_gT}x^{-\alpha}\), and \eqref{eq:cautious_upper} follows. For \(g < 1\), \(\alpha > 1\). Put
+\(u^* = e^{C_gT/\alpha}/z_0\). Then
+\(\E_0[\max_{t\le T}U_t] \le u^* + \int_{u^*}^\infty(u^*/u)^\alpha du = u^*\alpha/(\alpha-1)\),
+which is \eqref{eq:cautious_mean}.
+
+(b) Write \(\gamma_t = 1/F_t \le \gamma = 1/g\), so that \(\gamma \ge 1\) and \(\alpha = 2\gamma-1\). Fix
+\(K = 1/x > U_0\) and let \(\tau\) be the first time at which \(U \ge K\). Up to \(\tau\) the vector
+\(\vartheta\) is bounded, so the stochastic exponential of \(-\alpha\int\vartheta^\top dB\), stopped at
+\(\tau\wedge T\), is the density of a probability measure \(\Qlaw^K\), and
+\(B^K = B + \alpha\int\vartheta\,dt\) is a Brownian motion under it. It{\^o}'s formula and
+\eqref{eq:frag_kappa} give, for \(t \le \tau\wedge T\),
+\begin{equation}\label{eq:h_transform}
+  U_t^\alpha = U_0^\alpha\,\frac{d\Qlaw^K}{d\Plaw}\Big|_{\calF_t}\exp\Big(\int_0^tq_u\,du\Big),
+  \qquad
+  q = \alpha\big[\nu - (\gamma_t-1)\,\vartheta^\top\sigma^m + (\gamma-\gamma_t)\Theta^2\big] \ge -K_1U ,
+\end{equation}
+where \(K_1\), like the constants below, does not depend on \(x\). Hence for every \(L\)
+\[
+  \Plaw_0(\tau\le T) \;\ge\; \Big(\frac{U_0}{K}\Big)^{\!\alpha}e^{-K_1L}\,
+  \Qlaw^K\Big(\tau\le T,\ \int_0^\tau U_t\,dt \le L\Big).
+\]
+We bound the last probability from below. Under \(\Qlaw^K\),
+\(dw = (k_t - j_t)\,dt + (1-w)(m-p)^\top\sigma\,dB^K\) with
+\(k_t = -\nu w + (\gamma_t-1)(1-w)(m-p)^\top\sigma\sigma^m\), which is bounded by a constant \(K_2\), and
+\(j_t = (\alpha-\gamma_t)(1-w)^2s^2/w \ge 0\), because \(\alpha-\gamma_t \ge \gamma-1 \ge 0\). Fix
+\(b \in (w_0,1)\) and let \(\tau_b\) be the first time at which \(w \ge b\). Before \(\tau\wedge\tau_b\) the
+volatility of \(w\) lies between \((1-b)\underline s\) and \(\bar s\). Drop \(j\) and denote the
+resulting process, continued after \(\tau\wedge\tau_b\) as a Brownian motion with volatility
+\(\underline s(1-b)\), by \(Y \ge w\). A change of measure with bounded kernel removes the drift
+\(k\), and \(Y\) becomes a time-changed Brownian motion with clock rate between two positive
+constants. It reaches zero before \(b\) and before \(T\) with positive probability. By the
+Cauchy--Schwarz inequality this probability under \(\Qlaw^K\) is at least \(2c > 0\), where \(c\) does
+not depend on \(x\). On this event \(\tau \le T\wedge\tau_b\), because \(w > x > 0\) before \(\tau\). Next,
+\(\psi(w) = w\log w - w\) takes values in \([-1,0]\), \(\psi'(w) = \log w \le 0\) and
+\(\psi''(w) = 1/w\). It{\^o}'s formula up to \(\varsigma = \tau\wedge\tau_b\wedge T\) gives
+\[
+  \E^{\Qlaw^K}\!\int_0^{\varsigma}\Big[\frac{(1-w)^2s^2}{2w} + (k-j)\log w\Big]dt \;\le\; 1 .
+\]
+Here \(-j\log w \ge 0\), and \(|k\log w|\) is at most
+\((1-b)^2\underline s^2/(4w)\) plus a constant. So \(\E^{\Qlaw^K}\int_0^{\varsigma}dt/w\) is bounded
+uniformly in \(x\), and by Markov's inequality \(\int_0^\varsigma dt/w > L\) has probability at most
+\(c\) if \(L\) is large. The probability in question is then at least \(c\).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:selection}]
-Let \(F_t \in [f_{\min},f_{\max}]\) be the wealth-weighted fraction. The active
-pool holds \(a = F\,b/\sigma^2\), so the price of risk is
-\(\lambda = b/\sigma = \sigma a/F\), and \(a > 1\) because \(\phi < 1\). Hence
-\(\lambda \ge \sigma/f_{\max}\). First, active capital survives. Take
-\(0 < \epsilon < \min(1, 2/f_{\max}-1)\). By \eqref{eq:U_tree} with \(\gamma\)
-replaced by \(1/F_t\), the drift of \(U^\epsilon\) for large \(U\) is
-\(-\epsilon s^2U^{\epsilon+2}\big[1/F_t - \tfrac12(1+\epsilon)\big]\) plus terms of lower
-order, uniformly in \(F_t\). The bracket is bounded away from zero, so the drift
-of \(U^\epsilon\) is bounded above and \(U\) does not explode. Second, common
-outflow rates cancel in wealth ratios, so for investor \(i\) against the
-growth-optimal investor
+\emph{Selection.} In the tree economy \(\phi < 1\) gives \(a > 1\) and \(\lambda = \sigma a/F \ge \sigma/\max_if_i\).
+Active capital survives: for \(0 < \epsilon < \min(1, 2/\max_if_i-1)\) and large \(U\), \eqref{eq:U_tree}
+with \(\gamma\) replaced by \(1/F_t\) gives \(U^\epsilon\) the drift
+\(-\epsilon s^2U^{\epsilon+2}\big[1/F_t - \tfrac12(1+\epsilon)\big]\) plus terms of lower order,
+uniformly in \(F_t\). The bracket is bounded away from zero, so the drift
+of \(U^\epsilon\) is bounded above and \(U\) does not explode. Common outflow rates cancel in wealth
+ratios, so for investor \(i\) against the growth-optimal investor
 \[
   d\log\frac{V^i}{V^{*}} = -\tfrac12(1-f_i)^2\lambda_t^2\,dt
     - (1-f_i)\lambda_t\,dB_t .
 \]
-The quadratic variation \(Q_t = (1-f_i)^2\int_0^t\lambda^2\) tends to infinity,
-and \(-\tfrac12Q_t\) plus a martingale with quadratic variation \(Q_t\) tends to
+The quadratic variation \(J_t = (1-f_i)^2\int_0^t\lambda^2\) tends to infinity,
+and \(-\tfrac12J_t\) plus a martingale with quadratic variation \(J_t\) tends to
 \(-\infty\) almost surely.
+
+\emph{Late maxima.} Let \(0 < \varepsilon \le \tfrac12\) and let \(\widehat U\) solve
+\eqref{eq:U_tree} on \([t,t+T]\) from \(\widehat U_t = U_t\) with \(1/\gamma\) replaced by
+\(\widehat F = \max(F,1-\varepsilon)\). The two processes agree as long as \(F \ge 1-\varepsilon\). The
+proof of \Cref{thm:cautious}(b) applies to \(\widehat U\) with \(g = 1-\varepsilon\). Its constants can be
+chosen uniformly in \(\varepsilon \le \tfrac12\) and in starting points with \(w_t \le \tfrac12\). From other
+starting points the share falls to \(\tfrac12\) within \(T/2\) with a probability that is bounded away
+from zero, because \(\nu > 0\) makes one an entrance boundary. So there is \(c_0 > 0\) with
+\[
+  \Plaw_0\Big(\max_{t\le u\le t+T}U_u \ge K\Big)
+  \ge c_0K^{-2/(1-\varepsilon)+1} - \Plaw_0\Big(\min_{t\le u\le t+T}F_u < 1-\varepsilon\Big), \qquad K \ge 2 .
+\]
+The last probability vanishes as \(t \to \infty\) by selection. Let \(t \to \infty\) and then
+\(\varepsilon \downarrow 0\): the lower limit of the left side is at least \(c_0/K\) for every \(K \ge 2\).
+Integrate over \(K\) and use Fatou's lemma.
 \end{proof}
-
-\begin{proposition}[Doubt does not tame crises]\label{prop:frag_doubt}
-In the tree economy, let active capital maximize worst-case growth over the
-drift ambiguity of \Cref{thm:merton_eps} with radius \(\bar\varepsilon > 0\).
-Then its bet is the fraction \(1 - \sqrt{2\bar\varepsilon}/S_t\) of the GOP, where
-\(S_t\) is the GOP's Sharpe ratio, the tail indices of the active share remain
-three on a date and one within a period, and
-\(\E[\max_{t\le T}1/w_t] = \infty\).
-\end{proposition}
-
-\begin{proof}
-The first-order condition is \(b = ca + \sqrt{2\bar\varepsilon}\,ca/\sqrt{a^\top ca}\), so
-\(S = \sigma a + \sqrt{2\bar\varepsilon}\) and \(\sigma a = S - \sqrt{2\bar\varepsilon}\).
-By \eqref{eq:frag_kappa}, \(\kappa = \sqrt{2\bar\varepsilon}\,sU\), and the drift of
-\(U\) is \(\nu U - \sqrt{2\bar\varepsilon}\,sU(U-1)\). Compared with \(f = 1\),
-\(2\mu/\alpha\) changes by \(-2\sqrt{2\bar\varepsilon}/(sU(U-1))\), which is
-integrable at infinity. The scale density still tends to a constant, and the
-proof of \Cref{thm:critical} applies with \(\gamma = 1\).
-\end{proof}
-
-A fixed doubt about the drift matters less the larger the premium is. In a
-crisis the premium grows without bound, and the investor bets almost the
-full GOP. Only limits that bind in the crisis itself can change the index.
 
 % ------------------------------------------------------------------------------
-\subsection{What a Finite Peak Costs}
+\subsection{The Cost of a Finite Expected Maximum}
 
-\begin{proposition}[Two ways out]\label{prop:frag_cost}
+\begin{proposition}[Return flows or forgone growth]\label{prop:frag_cost}
 In the setting of \Cref{lem:frag_relative}, let \(|\nu_t|\) and
-\(|\kappa_t|\) be bounded and let the law of \((w_t,\nu_t,\kappa_t)\) not
+\(|\kappa_t|/(1-w_t)\) be bounded and let the law of \((w_t,\nu_t,\kappa_t)\) not
 depend on \(t\). If \(\E[\sup_{s\le T}1/w_s] < \infty\) for some \(T > 0\), then
 \begin{equation}\label{eq:frag_balance}
-  \E\Big[\frac{\nu_t}{w_t}\Big] \;=\; \E\Big[\kappa_t\,\frac{1-w_t}{w_t}\Big].
+  \E\Big[\frac{\nu_t}{w_t}\Big] \;=\; \E\Big[\frac{\kappa_t}{w_t}\Big].
 \end{equation}
 Suppose further that \(\nu_t \ge \nu > 0\), that a GOP \(a^*_t\) exists, and
 that \((a_t-p_t)^\top c_t(a_t-p_t) \le \bar s^2\). Let
@@ -327,44 +498,45 @@ active pool gives up. Its average weighted by \((1-w)/w\) exceeds
 \end{proposition}
 
 \begin{proof}
-By \eqref{eq:frag_identity} and \eqref{eq:frag_kappa},
-\(U_t - U_0 - \int_0^t[\nu_sU_s - \kappa_s(U_s-1)]\,ds\) is a local
+By \eqref{eq:frag_kappa}, \(U_t - U_0 - \int_0^t(\nu_u-\kappa_u)U_u\,du\) is a local
 martingale. Its supremum on \([0,T]\) is bounded by a multiple of
 \(\sup_{s\le T}U_s\), so it is a martingale, and stationarity gives
-\eqref{eq:frag_balance}. Since \(b = ca^*\), Cauchy--Schwarz gives
-\(\kappa = (a-p)^\top c(a^*-a) \le \bar s\sqrt{2\delta}\). With weights
-proportional to \(U-1\), the average of \(\kappa\) is at least
+\eqref{eq:frag_balance}. Since \(a-m = (1-w)(a-p)\) and \(b = ca^*\), Cauchy--Schwarz gives
+\(\kappa = (1-w)(a-p)^\top c(a^*-a) \le (1-w)\bar s\sqrt{2\delta}\). With weights
+proportional to \(U-1\), the average of \(\bar s\sqrt{2\delta}\) is at least
 \(\nu\,\E[U]/\E[U-1] > \nu\), and Jensen's inequality gives the bound on the
 average of \(\delta\).
 \end{proof}
 
-A finite peak therefore needs one of two things. Either money returns to
-active capital when it is scarce, so that \(\E[\nu_t/w_t] = 0\), or active
-capital stays away from the GOP and pays for it in growth. For
-\(\nu = 2\%\) and \(\bar s = 20\%\) the cost is at least \(0.5\%\) a year.
+Under a persistent outflow, a finite expected maximum therefore has a price. Either money
+returns to active capital when it is scarce, so that \(\E[\nu_t/w_t] = 0\), or active capital
+stays away from the GOP and forgoes growth. For \(\nu = 2\%\) and \(\bar s = 20\%\) the
+cost is at least \(0.5\%\) a year.
 
 % ------------------------------------------------------------------------------
-\subsection{Closed Forms}
+\subsection{Scalar Steady States and Closed Forms}
 
-\emph{Tree economy.} For \(f = 1\), \eqref{eq:U_tree} is
+In the tree economy with \(f = 1\), \eqref{eq:U_tree} is
 \(dU = \nu U\,dt - sU(U-1)\,dB\). With \(k = 2\nu/s^2\), the ratio
 \(Y = w/(1-w)\) has stationary density \(C\,y^2(1+y)^{k-2}e^{-ky}\), and
 \(\E[1/w] = C\int_0^\infty y(1+y)^{k-1}e^{-ky}\,dy = C/k\), because the
 integrand is the derivative of \(-(1+y)^ke^{-ky}/k\). At a fixed date
-\(\Plaw(w < x) \sim \tfrac13Cx^3\).
+\(\Plaw(w < x) \sim \tfrac13Cx^3\). For \(\phi = 0\) and a reflecting boundary in place of
+the flow, \citet[Proposition~1]{Khorrami2022} derives the stationary density of the same
+diffusion.
 
-\emph{Constant opportunities.} Outside equilibrium, suppose both pools hold
+Outside equilibrium, suppose both pools hold
 constant weights in a market with constant coefficients and the active pool
 holds the GOP. Then \(V^p/V^a\) is a local martingale with constant
 volatility, so \(\Delta g = \tfrac12\sigma_{\mathrm{rel}}^2\), and the index in
-\Cref{thm:stoch_crowding} is \(\alpha = 1 - 2\nu/\sigma_{\mathrm{rel}}^2 < 1\) for
+\Cref{thm:stoch_crowding} is \(1 - 2\nu/\sigma_{\mathrm{rel}}^2 < 1\) for
 every \(\nu > 0\). Growth-optimal active capital is always in regime (iii) or
 (iv). The existence condition \(2\nu < \sigma_{\mathrm{rel}}^2\) and the infinite
 density at zero parallel Proposition~3 of \citet{BrunnermeierSannikov2014}.
 The next result separates the two cases of \Cref{thm:peak_fragility}(b).
 
 \begin{proposition}[Scalar steady states]\label{prop:frag_scalar}
-Let \(U = 1/w\) solve \(dU = \nu U\,dt + U\,v(U)\,dB\) on \((1,\infty)\) with
+Let \(U = 1/w\) solve \(dU = \nu U\,dt + U\,v(U)\,dB\) on \((1,\infty)\) with \(\nu > 0\) and
 \(v > 0\) continuous, without reaching either boundary, and let it have a
 stationary law. Then
 \begin{equation}\label{eq:frag_scalar}
@@ -397,40 +569,13 @@ contradiction.
 \end{proof}
 
 % ------------------------------------------------------------------------------
-\subsection{Attempts to Break the Laws}\label{subsec:frag_attacks}
+\subsection{Discrete Trading and Failure of the Assumptions}\label{subsec:frag_attacks}
 
-\Cref{tab:frag_attacks} lists the attempts. The most instructive one is
-discrete trading, which we treat first.
-
-\begin{table}[htbp]
-\centering
-\caption{Attempts to break \Cref{thm:peak_fragility}. Means are steady-state values of \(1/w\).}
-\label{tab:frag_attacks}
-\small
-\begin{tabularx}{\textwidth}{@{}L{0.25\textwidth}L{0.17\textwidth}Y@{}}
-\toprule
-Attempt & Outcome & Evidence \\
-\midrule
-Discrete trading & (a) survives, bubble case and mean of \(\Theta^2\) are lost & \Cref{prop:frag_discrete}. Tail index of \(1/w\) in the tree economy: \(0.972\), \(0.993\) and \(0.998\) with yearly, quarterly and monthly trading, so the mean is infinite. \\
-\addlinespace
-Money returns to active capital when it is scarce, \(\nu_t = \nu - \eta(1-w_t)/w_t\) & Breaks (H2) & \(\nu = 2\%\), \(\eta = 1\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(2.414\), with \(\E[\nu_t/w_t] = 0\) as in \eqref{eq:frag_balance}. \\
-\addlinespace
-Passive capital pays out more, by \(\delta\) a year & Breaks (H2) & \(\nu_t = \nu - \delta(1-w_t)\). For \(\nu = 2\%\), \(\delta = 4\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(1 + \nu/(\delta-\nu) = 2\). \\
-\addlinespace
-Active capital takes less risk than the GOP & Breaks (H1) & Maximum Sharpe ratio \(0.5\), \(\sigma = 16\%\), \(\nu = 1\%\), passive all in stocks: mean \(1.529\) at two thirds of the GOP and \(1.800\) at half. \\
-\addlinespace
-Doubt about the drift & Survives in the tree economy & \Cref{prop:frag_doubt}. With \(\sqrt{2\bar\varepsilon} = 4.5\%\), \(10\%\) and \(20\%\) the computed indices are \(3.000\) on a date and \(1.000\) within a period. \\
-\addlinespace
-Binding leverage cap & Breaks (H1) & Log investor capped at \(100\%\) stocks, passive in cash, yearly trading, \(3\%\) converting: mean \(2.159\) (simulated \(2.161\)). \\
-\addlinespace
-Investor learns the drift & Survives under the investor's beliefs only & 15 years, \(\nu = 2\%\), \(w_0 = 0.3\): \(\E[1/w_T] = 4.504\) (s.e.\ \(0.004\)) averaged over the prior, against \(e^{\nu T}/w_0 = 4.500\). With the drift fixed at the prior mean: \(4.421\) (s.e.\ \(0.003\)). \\
-\addlinespace
-Jumps & (a) and (b) survive & The proofs of (c) and (d) need continuity, because \(1/w\) can jump over \(K\). \\
-\addlinespace
-Simulation & Misleading & Tree economy, quarterly trading, \(w_0 = 0.3\): after 200 years the mean is \(182.0\), but 40,000 simulated economies average \(3.546\). \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The results rest on three assumptions: active capital is growth-optimal, money
+keeps leaving it on net, and trading is continuous. \Cref{tab:frag_attacks}
+reports what remains when one of them is dropped. We treat discrete trading
+first, since it separates the results that depend on continuous rebalancing from
+those that do not.
 
 \begin{proposition}[Discrete trading]\label{prop:frag_discrete}
 Let trading take place at dates \(0,h,2h,\dots\), let the gross returns
@@ -445,24 +590,53 @@ expectations contradicts stationarity unless the mean is infinite.
 \end{proof}
 
 The condition is the first-order condition of an unconstrained log investor.
-It holds with finitely many states and no arbitrage, where the optimum is
-interior. In such markets the bubble case cannot occur. If the gap volatility
-\(s_t\) is bounded away from zero, the mean of \(\Theta_t^2 = (1/w_t-1)^2s_t^2\) is
-infinite as well, so \eqref{eq:theta_law} is a law of continuous trading. Its
-growth form survives at every frequency: by \eqref{eq:frag_identity}, the mean
-of \(\log(R^a_{t+h}/R^m_{t+h})\) equals that of \(A_{t+h}-A_t\) whenever
+It holds with finitely many states and without arbitrage, where the optimum is
+interior. In such markets every nonnegative local martingale is a martingale, so a
+risk-neutral measure exists and \Cref{thm:fundamental}(a) has no counterpart. The
+infinite expected maximum remains, but for a different reason: the mean at a single
+date is already infinite. If the gap volatility \(s_t\) is bounded away from zero,
+the mean of \(\Theta_t^2\) is infinite as well, because active capital cannot rebalance
+within a trough, so \eqref{eq:theta_law} is a statement about continuous trading. Its
+counterpart in growth rates holds at every frequency. By \eqref{eq:frag_identity}, the
+mean of \(\log(R^a_{t+h}/R^m_{t+h})\) equals that of \(A_{t+h}-A_t\) whenever
 \(\E|\log w| < \infty\).
 
 We solved the tree economy with a two-state return and trading once a year, a
-quarter and a month. Iterating the law of \(w\) converges to a steady state in
-all three. As \(w \to 0\) the active pool loses about half its wealth in the bad state and returns to a share of
-order one in the good state. A power tail with index \(q\) must then satisfy
-\(\tfrac12(2e^{\nu h})^q = 1\), so \(q = \log 2/(\log 2 + \nu h) < 1\). The
-computed local index at \(x = 10^{-5}\) is \(0.97\), \(0.99\) and \(1.00\),
-against \(0.972\), \(0.993\) and \(0.998\). As \(h\) falls, the infinite
-mean rests on ever less probability (\Cref{fig:fragility}). In this
-economy the two cases of \Cref{thm:peak_fragility}(b) are thus the same
-fragility at different trading frequencies, and part (a) covers both.
+quarter and a month. As \(w \to 0\), the active pool loses about half its wealth in the
+bad state and returns to a share of order one in the good state. A power tail with index
+\(q\) must then satisfy \(\tfrac12(2e^{\nu h})^q = 1\), so
+\(q = \log 2/(\log 2 + \nu h) < 1\). The computed local index at \(x = 10^{-5}\) is
+\(0.97\), \(0.99\) and \(1.00\), against \(0.972\), \(0.993\) and \(0.998\). As \(h\)
+falls, the infinite mean rests on ever smaller probabilities (\Cref{fig:fragility}), and
+in the continuous-time limit it moves from the law at a date to the law of the maximum.
+
+\begin{table}[htbp]
+\centering
+\caption{Equilibria that violate one assumption. Means are steady-state values of \(1/w\); GOP stands for growth-optimal active capital.}
+\label{tab:frag_attacks}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.25\textwidth}L{0.23\textwidth}Y@{}}
+\toprule
+Modification & Expected maximum of \(1/w\) & Evidence \\
+\midrule
+Discrete trading & Infinite & \Cref{prop:frag_discrete}. Tail index of \(1/w\) on a date in the tree economy: \(0.972\), \(0.993\) and \(0.998\) with yearly, quarterly and monthly trading. \\
+\addlinespace
+Jumps in prices & Infinite & \Cref{thm:peak_fragility}(a),(b) allow jumps. Part (c) needs continuity, because \(1/w\) can jump over a level. \\
+\addlinespace
+Ambiguity about the drift & Infinite & \Cref{prop:frag_doubt}. With \(\sqrt{2\bar\varepsilon} = 4.5\%\), \(10\%\) and \(20\%\) the computed exponents are \(3.000\) on a date and \(1.000\) within a period. \\
+\addlinespace
+Learning about the drift & Infinite under the investor's beliefs only & 15 years, \(\nu = 2\%\), \(w_0 = 0.3\): \(\E[1/w_T] = 4.504\) (s.e.\ \(0.004\)) averaged over the prior, against \(e^{\nu T}/w_0 = 4.500\). With the drift fixed at the prior mean: \(4.421\) (s.e.\ \(0.003\)). \\
+\addlinespace
+Entry when active capital is scarce, \(\nu_t = \nu - \eta(1-w_t)/w_t\) & Finite & \(\nu = 2\%\), \(\eta = 1\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(2.414\), with \(\E[\nu_t/w_t] = 0\) as in \eqref{eq:frag_balance}. \\
+\addlinespace
+Higher payouts of passive capital, by \(\delta\) a year & Finite & \(\nu_t = \nu - \delta(1-w_t)\). For \(\nu = 2\%\), \(\delta = 4\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(1 + \nu/(\delta-\nu) = 2\). \\
+\addlinespace
+Active risk below the GOP & Finite & Maximum Sharpe ratio \(0.5\), \(\sigma = 16\%\), \(\nu = 1\%\), passive all in stocks: mean \(1.529\) at two thirds of the GOP and \(1.800\) at half. \\
+\addlinespace
+Binding leverage cap & Finite & Log investor capped at \(100\%\) stocks, passive in cash, yearly trading, \(3\%\) converting: mean \(2.159\) (simulated \(2.161\)). \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{figure}[htbp]
 \centering
@@ -483,23 +657,10 @@ fragility at different trading frequencies, and part (a) covers both.
   \addlegendentry{Continuous trading}
 \end{loglogaxis}
 \end{tikzpicture}
-\caption{Trading frequency in the tree economy, baseline parameters. In continuous time the tail index on a given date is three. With discrete trading it is slightly below one, so \(\E[1/w] = \infty\).}
+\caption{Trading frequency in the tree economy, baseline parameters. In continuous time the tail exponent on a given date is three. With discrete trading it is slightly below one, so \(\E[1/w] = \infty\).}
 \label{fig:fragility}
 \end{figure}
 
-The laws are thus conditional. They do not say that markets are fragile. They
-say that in a steady state three properties cannot hold together: active
-capital is growth-optimal and unconstrained, money keeps moving to passive
-capital on net, and the expected peak of \(1/w\) is finite. Whether entry of
-new active capital is strong enough to break the second property is an
-empirical question.
-
-The ingredients are known: the num{\'e}raire property, bubbles under limited
-participation \citep{Hugonnier2012}, relative arbitrage in Stochastic
-Portfolio Theory \citep{FernholzKaratzasKardaras2005,FernholzKaratzas2009},
-tails of suprema of strict local martingales \citep{ElworthyLiYor1997}, and
-growth-optimal selection. \citet{HiranoToda2025} prove that bubbles are
-unavoidable under a growth condition in overlapping-generations economies, by
-a different argument. We are not aware of an earlier statement of
-\eqref{eq:theta_law}, \Cref{thm:peaks}(a), \eqref{eq:fundamental} or
-\Cref{thm:critical}(c).
+Simulations are a poor guide to these means. In the tree economy with quarterly trading
+and \(w_0 = 0.3\), the mean of \(1/w\) after 200 years is \(182.0\), while 40,000
+simulated economies average \(3.546\).

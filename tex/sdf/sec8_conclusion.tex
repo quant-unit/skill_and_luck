@@ -1,172 +1,137 @@
 % ==============================================================================
-% SECTION 8: CONCLUSION --- FIVE LAWS, NINE PREDICTIONS, OPEN PROBLEMS
+% SECTION 8: CONCLUSION --- MANIFESTO AND RESEARCH PROGRAM
 % ==============================================================================
-\section{Conclusion: Five Laws and a Research Program}\label{sec:conclusion}
+\section{Conclusion: Manifesto and Research Program}\label{sec:conclusion}
 
-We asked who sets the discount factor. It is set by the investors whose demand
-clears the market, and it changes when money leaves them. If these investors
-maximize growth, the net flow \(\nu\) out of their capital and the gap \(m-p\)
-that everyone else leaves are enough to derive five laws.
+The stochastic discount factor was one of the great unifying abstractions of
+twentieth-century financial economics. Yet abstraction becomes an obstacle
+when a representation theorem for frictionless linear functionals is mistaken
+for a physical law of capital markets. For four decades, the field has treated
+binary no-arbitrage at infinite liquidity, unobservable representative-agent
+utilities, and multiplicative multi-period kernels \(M_{0,T} = \prod M_{t,t+1}\)
+as foundations, and has relegated finite balance-sheet capital, market impact,
+estimation error, and the distribution of wealth to peripheral
+``frictions.''
 
-% ------------------------------------------------------------------------------
-\subsection{What the Laws Imply}\label{subsec:concl_laws}
-
-\begin{enumerate}[label=\textbf{Law \arabic*.},leftmargin=*,itemsep=3pt]
-  \item \textbf{Flow is outperformance (\Cref{prop:flow_alpha}).} A lasting
-    outflow from active capital and its lasting outperformance are the same
-    fact, seen from two sides. In a steady state, neither can exist without the
-    other.
-  \item \textbf{Scarcity prices risk (\Cref{thm:price_of_risk}).} A high price
-    of risk need not reveal high risk aversion. In a steady state with
-    continuous trading, scarcity alone has a mean squared price of \(2\nu\), whatever the assets and
-    the size of the gap. In the cross section, an asset also pays for its
-    covariance with what others do not hold.
-  \item \textbf{Calm averages hide unbounded peaks (\Cref{thm:peaks}).} The
-    highest price of risk seen so far says little about the expected maximum,
-    which is infinite. Troughs are rare and short, so a long calm record is what
-    one should expect. It is no evidence against the law.
-  \item \textbf{Fundamental value decays (\Cref{thm:fundamental}).} In a
-    complete market with a constant flow and continuous trading, the market
-    portfolio costs more than its replication, on average over time, and the
-    difference grows with the horizon. Market prices and replication costs differ
-    most for long-dated claims.
-  \item \textbf{Growth optimality is critical
-    (\Cref{thm:critical,thm:selection}).} With one risky asset, competition for
-    growth does not calm the market. It leads, slowly, to the border at which
-    expected peaks become infinite. In a steady state, expected peaks stay finite
-    only if active capital is held back or money returns to it. Under a steady outflow,
-    holding it back costs growth (\Cref{prop:frag_cost}).
-\end{enumerate}
-The laws do not say that a crisis is near. Nor are they about index funds as
-such, since passive capital that holds the full market leaves no gap. They say
-what a steady flow into portfolios that do leave a gap means for the price of
-risk, on average and at the extremes. They hold under the
-conditions of \Cref{tab:laws}, and \Cref{subsec:scope} lists what breaks them.
+The usual defense of this division of labor is that the frictionless benchmark is
+internally sound and that departures from it can be studied one at a time.
+\Cref{sec:layer3} removes the defense. Trading there is frictionless, the law \(\Plaw\) is known,
+and markets may be complete. It is enough that some investors hold persistently less of some risk than the
+market contains and that money does not flow back, on net, to those who carry it. Then no SDF prices the
+market portfolio: under every candidate its deflated value is a strict local martingale, a statement that follows from
+clearing alone. If market volatility is bounded, no risk-neutral measure exists. If active capital is growth-optimal, the
+expected maximum of the price of risk is infinite on every horizon. The dual representation does not fail at the
+periphery, where frictions are. It fails at the center, for the market portfolio itself.
 
 % ------------------------------------------------------------------------------
-\subsection{What Changes in Asset Pricing}\label{subsec:concl_shifts}
+\subsection{A Manifesto for Useful Asset Pricing}\label{subsec:concl_shifts}
 
-The laws and their foundation replace five habits of the field.
+The monograph organizes the consequences into five structural shifts.
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
-  \item \textbf{From a representative agent to the wealth of those who price.}
-    The state variable is the wealth share of growth-optimal capital, not the
-    marginal utility of an average household. Price impact, ambiguity, trading
-    costs and collateral enter through the \(N\)-asset Master Equation and its
-    clearing Jacobian (\Cref{thm:nasset_master}).
-  \item \textbf{From no arbitrage to arbitrage capacity.} Under superlinear
-    price impact, the question is not whether an arbitrage exists but how many
-    dollars it can yield:
-    \(\kappa(p) = \inf_{M>0} C^*(\E[MY_T] - p)\) (\Cref{thm:ftap_fc}, building
-    on \citealp{Pennanen2011,Pennanen2012}). Slicing the order over time removes
-    this limit in some regimes and not in others (\Cref{prop:slicing_mp}).
-  \item \textbf{From utility functions to growth of capital.} A balance sheet
-    with capital \(W_0\) that maximizes growth quotes a bid and an ask. Without
-    ambiguity and price impact, and to second order in the position \(q\), the
-    charge for unspanned risk is
-    \(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\), with no preference
-    parameter (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}). Among regular
-    utilities, only log growth combines solvency, a replicable risk tolerance and
-    an undistorted physical measure in all finite markets
-    (\Cref{cor:ks_uniqueness}, using \citealp{KramkovSirbu2006}).
-  \item \textbf{From products of kernels to recursion.} The error of a
-    multi-period kernel \(M_{0,T}\) grows exponentially with the horizon if the
-    one-period errors are i.i.d.\ (\Cref{thm:multiperiod}). Pathwise accounting
-    (\Cref{prop:compounding,prop:spt_master}) and time-consistent operators on
-    capital (\Cref{thm:time_consistency}) avoid the product.
-  \item \textbf{From dark matter to measured ignorance.} The estimated
-    high-dimensional SDF is unstable, and no scalar shrinkage restores its
-    correlation with the true one (\citealp{KanZhou2007},
-    \Cref{thm:rmt_collapse}). Minimum-entropy calibration
+  \item \textbf{From representative agents to the balance sheets that clear the market.}
+    The discount factor is the inverse wealth of those who carry what others leave. Its state
+    variables are the wealth share \(w\) of active capital, the gap \(m-p\) and the net flow \(\nu\), and in a steady state the flow alone fixes the mean
+    square of the price of scarcity (\Cref{thm:price_of_risk}). The composition of active capital matters
+    too, because the most cautious balance sheet determines the extreme tail
+    (\Cref{thm:cautious}). Price impact, ambiguity, trading costs and collateral enter through the \(N\)-asset
+    Master Equation and its clearing Jacobian (\Cref{thm:nasset_master}).
+  \item \textbf{From conic no-arbitrage to finite arbitrage capacity.}
+    The question is not whether an arbitrage exists but how many dollars it can yield:
+    \(\kappa(p) = \inf_{M>0} C^*(\E[MY_T] - p)\)
+    (\Cref{thm:ftap_fc}, building on \citealp{Pennanen2011,Pennanen2012}). Under
+    superlinear impact, bounded mispricing is compatible with bounded profits and needs no SDF.
+    Slicing an order over time removes this limit in some regimes and not in others (\Cref{prop:slicing_mp}).
+  \item \textbf{From shadow prices and utility zoos to primal growth valuation.}
+    A balance sheet with capital \(W_0\) that maximizes worst-case growth quotes a bid and an
+    ask \(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}). Without
+    ambiguity and price impact, and to second order in the position \(q\), the charge for unspanned risk is
+    \(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\), with no preference parameter. Among regular
+    utilities on \((0,\infty)\), logarithmic growth alone combines solvency, a replicable risk tolerance and an
+    undistorted physical measure in all finite markets (\Cref{cor:ks_uniqueness}, using
+    \citealp{KramkovSirbu2006}).
+  \item \textbf{From multiplicative kernels to recursive capital operators.}
+    The error of a multi-period kernel \(M_{0,T}\) grows exponentially with the horizon if one-period
+    errors are i.i.d.\ (\Cref{thm:multiperiod}). Pathwise compounding and simplex diversity
+    (\Cref{prop:compounding,prop:spt_master}) together with time-consistent Bellman operators on capital
+    (\Cref{thm:time_consistency}) avoid the product altogether.
+  \item \textbf{From dark matter to measured ignorance.}
+    The estimated high-dimensional SDF is unstable, and no scalar shrinkage restores its correlation with the
+    true one (\citealp{KanZhou2007}, \Cref{thm:rmt_collapse}). Minimum-entropy calibration
     (\Cref{thm:min_entropy}) adds nothing beyond the moments it is given,
-    \citeauthor{ChenDouKogan2024}'s \citeyearpar{ChenDouKogan2024} dark matter
-    becomes a divergence that can be computed
-    (\Cref{prop:dark_matter,thm:fisher_pyth}), and the radius of ambiguity
-    follows from the length of the sample (\Cref{thm:merton_eps}).
+    \citeauthor{ChenDouKogan2024}'s \citeyearpar{ChenDouKogan2024} dark matter becomes a divergence that can
+    be computed (\Cref{prop:dark_matter,thm:fisher_pyth}), and the radius of ambiguity follows from the length
+    of the sample (\Cref{thm:merton_eps}).
 \end{enumerate}
 
 % ------------------------------------------------------------------------------
-\subsection{Nine Predictions and Four Open Problems}\label{subsec:concl_predictions}
+\subsection{Falsifiable Predictions}\label{subsec:concl_predictions}
 
-Four predictions come from Laws~2, 3 and~5. They need a proxy for growth-optimal
-capital and for the portfolio of everyone else, so each test is also a test of
-the proxy. Law~1 is an identity. Data can measure it but not reject it.
+Four predictions come from the equilibrium of Layer~III. They need a proxy for growth-optimal
+capital and for the portfolio of all other investors, so each test is also a test of the proxy.
 \begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt]
-  \item \textbf{Two covariances price the cross section
-    (\Cref{thm:price_of_risk}(a)).} At each date, regress expected excess returns
-    on the covariance with the market portfolio \(m\) and the covariance with the gap
-    \(m-p\). The first slope should be one and the second \(1/w-1\). The second
-    slope should rise when the active share falls.
-  \item \textbf{The flow sets the average price of scarcity
-    (\Cref{thm:price_of_risk}(c)).} The fragility price of risk
-    \(\Theta = (1/w-1)\,s\), with \(s\) the volatility of the gap, can be computed
-    from holdings and return covariances, without estimating expected returns.
-    Outside deep troughs, its mean square should move with \(2\nu\) and not with
-    \(s\).
-  \item \textbf{Troughs are more likely than any date suggests
-    (\Cref{thm:peaks}(b)).} With a constant flow, the chance that the active share
-    touches a low level \(x\) within a period should be proportional to \(x\) and
-    to the length of the period.
-  \item \textbf{Two tail indices differ by two (\Cref{thm:critical}).} For one
-    risky asset, the tail index of the active share on a date should exceed the
-    index within a period by two, whatever the flow, the volatility and the bet,
-    as long as the bet is constant and below twice the GOP.
-    Where neither opportunities nor absorption per unit of wealth react to the
-    active share, the reduced form of \Cref{thm:stoch_crowding} applies instead:
-    flow multipliers then have a
-    Pareto tail with index \(2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\), which
-    falls when \(\nu\) or \(\sigma_{\mathrm{rel}}\) rises.
+  \item \textbf{Two covariances price the cross section (\Cref{thm:price_of_risk}(a)).}
+    At each date, expected excess returns should be linear in the covariance with the market
+    portfolio \(m\), with a coefficient of one, and in the covariance with the gap \(m-p\), with a coefficient of
+    \(1/w-1\). The second coefficient should rise when the wealth of active capital falls. The two are
+    identified unless passive weights are proportional to market weights.
+  \item \textbf{Sampling error of the price of scarcity (\Cref{thm:price_of_risk}(c)).}
+    The fragility price of risk \(\Theta = (1/w-1)\,s\) can be computed from holdings and return covariances without
+    estimating expected returns. Over long samples of \(T\) years, the deviation of its mean square from twice the average flow should have a standard
+    deviation of \(\sqrt{8\nu/T}\) across markets, whatever their volatilities and passive portfolios. The mean itself
+    cannot be tested in a single market within a realistic sample.
+  \item \textbf{Exponents that differ by two (\Cref{thm:critical}).}
+    If active capital holds a constant fraction of the growth-optimal portfolio, the tail exponent of its wealth share on a date
+    should exceed the exponent of its minimum within a period by two, whatever the assets, the flow and the
+    fraction. With heterogeneous active investors, exponents measured at moderate shares should overstate
+    the risk of extreme ones (\Cref{thm:cautious}).
+  \item \textbf{Power-law tails of flow multipliers (\Cref{thm:stoch_crowding}).}
+    Where neither opportunities nor absorption per unit of wealth react to the active share, flow multipliers should
+    have a Pareto tail with index \(2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\), which falls when passive inflows \(\nu\) or
+    the relative volatility \(\sigma_{\mathrm{rel}}\) rise.
 \end{enumerate}
-Five predictions come from the foundation.
+Five predictions come from arbitrage capacity, primal valuation and calibration.
 \begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt,start=5]
-  \item \textbf{Arbitrage profits scale with the dislocation
-    (\Cref{thm:ftap_fc}).} In cross-market dislocations \(\delta\) such as the
-    Treasury basis, covered interest parity or ETF spreads, traded in single
-    orders or with permanent impact, the largest riskless profit should scale as
-    \(\delta^2/\lambda\) under quadratic impact and as \(\delta^3/\eta^2\) under
-    \(3/2\)-power impact.
-  \item \textbf{Block markups and the hedging kink
-    (\Cref{thm:finite_cap_expand,prop:gaussian_primal}).} Markups on unspanned
-    risk should grow linearly in \(q/W_0\). For exactly spanned Gaussian risk
-    with locally constant \((\Sigma,\varepsilon,\Lambda)\), hedge ratios should
-    stay near \(100\%\) of the mean--variance hedge below \(q_{\mathrm{crit}}\)
-    and fall like \(1/q\) above it.
-  \item \textbf{Bid--ask spreads reflect sample length
-    (\Cref{thm:merton_eps}).} For unspanned claims exposed to estimated drifts,
-    spreads should scale as
-    \(\Delta t\sqrt{d/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\), and
-    linearly with the horizon if innovations are i.i.d.\ and ambiguity is chosen
-    anew in each period (\Cref{cor:linear_horizon}).
-  \item \textbf{Binding collateral reprices the cross section
-    (\Cref{thm:nasset_master}).} At given covariances and capitalization shares,
-    a loss of intermediary capital \(W_{2,t}\) that makes
-    \(h_t^\top|D_{2,t}| \le W_{2,t}\) bind should raise \(\gamma_{\mathrm{eff}}\),
-    add premia \(\psi_{\mathrm{surv}}h_i\) on assets with high haircuts, and
-    raise the price sensitivity in \eqref{eq:ift_jacobian}.
-  \item \textbf{Calibration without dark matter has the smallest worst case
-    (\Cref{prop:dark_matter,thm:fisher_pyth}(b)).} Among models calibrated to
-    the same liquid prices, the minimum-entropy law \(\Plaw^*\) minimizes the
-    worst-case error on unspanned tail claims. Against one particular law, the
-    error need not rise with the dark-matter divergence \(\DDM\).
+  \item \textbf{Arbitrage capacity scales with the dislocation (\Cref{thm:ftap_fc}).}
+    In cross-market dislocations \(\delta\) such as the Treasury basis, covered interest parity or ETF
+    spreads, traded in single orders or with permanent impact, the largest riskless profit should scale as
+    \(\delta^2/\lambda\) under quadratic impact and as \(\delta^3/\eta^2\) under \(3/2\)-power impact.
+  \item \textbf{Block markups and the hedging kink (\Cref{thm:finite_cap_expand,prop:gaussian_primal}).}
+    Markups on unspanned risk should grow linearly in \(q/W_0\). For exactly spanned Gaussian risk with locally
+    constant \((\Sigma,\varepsilon,\Lambda)\), hedge ratios should stay near \(100\%\) of the mean--variance hedge below
+    \(q_{\mathrm{crit}}\) and decay like \(1/q\) above it.
+  \item \textbf{Bid--ask corridors reflect sample length (\Cref{thm:merton_eps}).}
+    For unspanned claims exposed to estimated drifts, corridors should scale as
+    \(\Delta t\sqrt{d/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\), and linearly with the horizon if innovations are i.i.d.\
+    and ambiguity is rectangular (\Cref{cor:linear_horizon}).
+  \item \textbf{Binding collateral reprices the cross section (\Cref{thm:nasset_master}).}
+    At given covariances and capitalization shares, a loss of intermediary capital \(W_{2,t}\) that makes
+    \(h_t^\top|D_{2,t}| \le W_{2,t}\) bind should raise \(\gamma_{\mathrm{eff}}\), add premia
+    \(\psi_{\mathrm{surv}}h_i\) on assets with high haircuts, and raise the price sensitivity in
+    \eqref{eq:ift_jacobian}.
+  \item \textbf{Calibration without dark matter has the smallest worst case (\Cref{prop:dark_matter,thm:fisher_pyth}(b)).}
+    Among models calibrated to the same liquid prices, the minimum-entropy law \(\Plaw^*\) minimizes the worst-case error on
+    unspanned tail claims. Against one particular law, the error need not rise with the dark-matter divergence
+    \(\DDM\).
 \end{enumerate}
 
-Four open problems matter most.
+% ------------------------------------------------------------------------------
+\subsection{Open Problems}\label{subsec:concl_open}
+
 \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
-  \item \emph{Data.} The laws need a measured active share \(w\), flow \(\nu\)
-    and gap \(m-p\). Finding a proxy for growth-optimal capital is the first
-    step to rejecting or supporting them.
-  \item \emph{Many assets.} \Cref{thm:critical,thm:selection} should be extended
-    to several risky assets with changing opportunities, elastic passive demand
-    and entry of active capital, and to no-regret learning
-    \citep{ShaferVovk2019}.
-  \item \emph{Existence with frictions.} The clearing Jacobian
-    \eqref{eq:ift_jacobian} is local. Global existence, with execution costs
-    \(\Lambda\) that are consistent with the prices they cause, is open.
-  \item \emph{Computation.} For entropic martingale transport with frictions
-    (\Cref{rem:femot}), attainment of the dual hedge, convergence of iterative
-    algorithms and the continuous-time limit remain to be proved.
+  \item \emph{Measurement.} The equilibrium results require a measured active share \(w\), net flow \(\nu\)
+    and gap \(m-p\). Finding a proxy for growth-optimal capital is the first step toward rejecting or supporting
+    them.
+  \item \emph{Endogenous volatility and flows.} We take the covariance of returns as given and let flows depend on the
+    state in an arbitrary way. An equilibrium that also determines both, with elastic passive demand, entry of active
+    capital and no-regret learning \citep{ShaferVovk2019}, would show when the gap closes in a trough and when
+    it does not. By \Cref{rem:closing_gap}, this decides whether the expected maximum is infinite.
+  \item \emph{Existence with frictions.} The clearing Jacobian \eqref{eq:ift_jacobian} is local. Global existence,
+    with execution costs \(\Lambda\) that are consistent with the prices they cause, is open.
+  \item \emph{Computation.} For entropic martingale transport with frictions (\Cref{rem:femot}), attainment of the
+    dual hedge, convergence of iterative algorithms and the continuous-time limit remain to be proved.
 \end{enumerate}
 
-Most theories of asset prices start with a discount factor. Here it comes last.
-It follows from who holds the wealth, what the others leave unheld, and how fast
-money moves between them. These are holdings and flows, not preferences.
-Measuring them is the next step.
+Asset pricing does not need another epicycle on \(p = \E[Mx]\). The equation describes the prices that a market
+would show if nobody's wealth mattered. In the markets we have, someone must hold what others do not, on
+finite capital, with estimated probabilities and at a cost that grows with size. A theory of prices should begin
+there. The discount factor, where it exists, is among its results.

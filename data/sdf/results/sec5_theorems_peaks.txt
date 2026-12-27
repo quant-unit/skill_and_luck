@@ -1,0 +1,9 @@
+K P(max 1/w >= K) -> 1/w0 + E int nu/w dt - E[1/w_T] from a fixed start w0 = 0.3, T = 20 years
+  nu=0.0   K P at K=100, 1000, 10000: 1.725, 1.692, 1.689   limit from the theorem 1.689
+  [ok] agree within 2%
+  zero flow: E[R_T] = 0.4934 < 1, although no money ever leaves active capital
+  nu=0.02  K P at K=100, 1000, 10000: 2.338, 2.303, 2.299   limit from the theorem 2.300
+  [ok] agree within 2%
+Gap that closes with the active share: m=1, p=1-w, sigma=0.3 gives Theta = (1-w) sigma < 0.3
+  largest Theta on 20,000 paths of 200 years: 0.3000
+  [ok] bounded, so positivity of the gap is not enough

@@ -160,3 +160,26 @@
   - The exponential error of multi-period kernels needs i.i.d. one-period errors.
   - P2 first asked whether active capital outgrows the market by its net outflow. That is Law 1, an identity, so no data can reject it. P2 now tests only the average in Law 2.
 - **Open:** the laws have not been tested on market data; P1 to P4 need a proxy for growth-optimal capital.
+
+## Entry 10 — 2026-12-27: Section 5 rebuilt around stronger theorems; critical voice restored
+
+- **Question:** The independent review (`output/laws_review.md`) would defend the stationary identity and the tail theorem, not "five laws". Which statements are true in general, and how strong can they be made?
+- **Command:** `VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_sec5_theorems.py <part>` with the parts `average`, `clt`, `peaks`, `decay`, `measure`, `tails`, `pool` (1 to 32 s each, best run in parallel). Output: `sec5_theorems_<part>.txt`, `fig_sec5_pool.dat`.
+- **Results (theorem numbers of the new Section 5):**
+  - 5.2(b), mean square with cutoff, no floor on the gap: largest relative error 4.0e-3 in four one-tree economies at cutoffs .5, .1, .01 and 0. Three assets with state-dependent passive rule and flow: differences -.00004 (s.e. .00004), -.00011 (.00013), -.00004 (.00026).
+  - 5.2(c), central limit theorem: standard deviation of the time average .0403, .0200, .0100 after 100, 400, 1,600 years against .0400, .0200, .0100.
+  - 5.3, running maximum: `K P(max 1/w >= K)` = 1.689 without flow and 2.299 with flow, limits 1.689 and 2.300.
+  - 5.4(a), no SDF prices the market portfolio: `E[Z_T V^m_T]` = .7084 (s.e. .0009), .7031 (.0034), .7099 (.0005) for active capital at 1, .7 and 1.4 times the GOP. The proof predicts .7089 for all three, an SDF that prices the market would give 1.
+  - 5.4(b), decay under a random flow: .02381 a year against .02388 for the bond.
+  - 5.5, tail exponents with three assets: last slopes 1.87, 1.01, .36 against 1.86, 1.00, .33 for f = .7, 1, 1.5. A fraction that only converges to f gives the same exponents.
+  - 5.6, most cautious investor: slopes 2.9 to 3.0 with 1% or 10% of wealth at half the GOP (theory 3), against 1 without them. All probabilities are below the closed-form bound.
+- **Claims withdrawn:**
+  - "Self-organized criticality" (old Law 5). If anyone bets less than the GOP, the expected maximum is finite on every finite horizon (5.6). It diverges only as the start date goes to infinity (5.7(b)).
+  - Old prediction P2. A time average of `Theta^2` has standard error `sqrt(8 nu / T)`, as large as the mean after a century at nu = 2%.
+  - "The flow makes the bubble unavoidable". The gap does. The flow sets the average and the long-run frequency.
+  - "Others never hold the full market" was too weak as a condition. The gap needs a uniform floor (Remark B.5).
+  - "Without imposing any law" for the balance-sheet simulation of Entry 8. It imposes clearing and growth-optimal demand.
+- **Wrong turns:** the first decay test compared an average rate that still contained a constant, now the slope between 300 and 1,000 years. The slopes for f = 1.5 had not converged at 9 levels, now 13. `requirements.txt` pinned NumPy 2.4.0, which has been withdrawn from PyPI; it now pins 2.4.6.
+- **Place in the paper:** abstract, Sections 1, 5 and 8, Appendix B. The abstract, introduction and conclusion return to the critical voice of the first drafts (f32d852, 2469970). Renumbering: old 5.6 -> 5.7, 5.7 -> 5.8, 5.8 -> 5.9; 5.6 is new. "Law 1" to "Law 5" no longer exist: they are Lemma 5.1 and Theorems 5.2, 5.3, 5.4 and 5.5/5.7.
+- **Literature read:** Takaoka (1999, 2003), Azema-Gundy-Yor (1980), Davis (1982), Basak-Cuoco (1998), Loewenstein-Willard (2000), Hugonnier-Prieto (2015), Cvitanic et al. (2012), Cvitanic-Malamud (2011), Garleanu-Panageas (2015), Borovicka (2020), Beare-Toda (2022), Jiang-Vayanos-Zheng (2025), Hansen-Scheinkman (2009), Qin-Linetsky (2017), Khorrami (2022). Takaoka's Theorem 1 covers the tail constant in 5.3(b). Hugonnier-Prieto prove the strict local martingale property with one tree and specified agents.
+- **Open:** volatility and flows are taken as given; whether the gap closes in a trough decides the result; no test on market data; the proofs have not been read by anyone else.

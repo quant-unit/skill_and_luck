@@ -1,0 +1,10 @@
+Mean of Z_T V^m_T for the SDF Z of the tree economy, active capital at the fraction f of the GOP
+phi=0.0, nu=0.02, w0=0.3, T=5.0. The proof of Theorem 5.4(a) says: this is the probability that
+dw = -nu w dt + (1-w) s dB does not reach zero before T, for every f. An SDF that prices the market gives 1.
+  survival probability (grid): 0.7089
+  f=1.0: E[Z_T V^m_T] = 0.7084 (s.e. 0.0009)
+  [ok] equals the survival probability, below one
+  f=0.7: E[Z_T V^m_T] = 0.7031 (s.e. 0.0034)
+  [ok] equals the survival probability, below one
+  f=1.4: E[Z_T V^m_T] = 0.7099 (s.e. 0.0005)
+  [ok] equals the survival probability, below one

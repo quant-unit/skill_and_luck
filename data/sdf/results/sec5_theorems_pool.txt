@@ -1,0 +1,26 @@
+One tree, phi=0.6, nu=2%, active share 0.3 at the start, horizon ten years
+  growth-optimal only            (2s)
+     P(min w<=x): 1.0e-01 3.2e-02 1.2e-02 5.3e-03 2.5e-03 1.2e-03 6.0e-04 3.0e-04 1.5e-04 7.5e-05 3.6e-05 1.9e-05
+     slopes:      1.70 1.37 1.22 1.06 1.02 1.05 1.01 1.00 1.00 1.03 0.97
+  1% of wealth at half the bet   (5s)
+     P(min w<=x): 1.0e-01 3.1e-02 1.1e-02 4.1e-03 1.5e-03 5.0e-04 1.3e-04 2.6e-05 4.2e-06 6.0e-07 7.9e-08 1.1e-08
+     slopes:      1.72 1.52 1.39 1.42 1.62 1.97 2.26 2.67 2.79 2.92 2.91
+     probability / bound at the last three levels: 0.021 0.022 0.023
+  [ok] below the bound e^{CT}(x/z0)^d at every level
+  10% of wealth at half the bet  (7s)
+     P(min w<=x): 4.9e-02 7.5e-03 1.1e-03 1.5e-04 1.8e-05 2.2e-06 2.8e-07 3.5e-08 4.5e-09 5.7e-10 7.3e-11 9.2e-12
+     slopes:      2.70 2.77 2.87 3.06 3.04 2.96 3.01 2.94 3.01 2.95 2.99
+     probability / bound at the last three levels: 0.019 0.020 0.020
+  [ok] below the bound e^{CT}(x/z0)^d at every level
+  fractions 0.5, 1, 1.5          (18s)
+     P(min w<=x): 7.0e-02 1.1e-02 1.4e-03 1.7e-04 2.1e-05 2.6e-06 3.2e-07 4.1e-08 5.2e-09 6.3e-10 7.8e-11 1.0e-11
+     slopes:      2.73 2.90 3.03 3.02 3.01 3.03 2.98 2.96 3.06 3.02 2.95
+     probability / bound at the last three levels: 0.022 0.021 0.022
+  [ok] below the bound e^{CT}(x/z0)^d at every level
+  growth-optimal only, exact:    1.0e-01 3.2e-02 1.3e-02 5.5e-03 2.6e-03 1.2e-03 6.1e-04 3.0e-04 1.5e-04 7.5e-05 3.8e-05 1.9e-05
+  [ok] simulation and exact solution agree within 20% down to x = 4e-4
+Closed-form bound on the expected maximum of 1/w within T years, (2-g)/(2(1-g)) e^{(nu+(1-g) sigma^2/g) T}/z0
+  g=0.5   z0=0.1   T=1  : 15.7
+  g=0.5   z0=0.01  T=10 : 236.7
+  g=0.9   z0=0.01  T=10 : 691.2
+  g=0.99  z0=0.01  T=10 : 6184.1
