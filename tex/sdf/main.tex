@@ -131,62 +131,48 @@
 
 \vspace{-1.1em}
 \begin{abstract}\fontsize{8.9}{10.4}\selectfont\noindent
-For four decades, asset pricing has centered on one linear identity,
-\(p_t = \E_t[M_{t,t+1} x_{t+1}]\), supported by risk-neutral valuation under
-\(\Qlaw\), conic no-arbitrage theorems, and representative-agent utilities.
-This monograph shows that a unique, estimable, dynamically stable linear
-stochastic discount factor (SDF) is not a primitive law of finance but a
-fragile local dual tangent that breaks whenever any of five structural
-conditions fails---linear price-taking, frictionless trading and symmetric
-funding, complete spanning, known physical probabilities, or stable
-wealth-weighted pricing regimes. We synthesize seven structural breakdown
-results, anchored by two foundational pillars: an exact
-\emph{High-Dimensional Dual Collapse Theorem} quantifying the cubic
-\((1-N/T)^{-3}\) variance explosion, scale-invariance impossibility, and
-\(+c/(1-c)\) feasible centering bias of the empirical Riesz SDF; and a
-\emph{Finite-Capacity Fundamental Theorem of Asset Pricing (FTAP-FC)} proving
-that under superlinear price impact (quadratic Kyle or Bouchaud
-\(3/2\)-power), conic scalability fails, NUPBR decouples from \(\mathrm{NA}_1\),
-strict recession positivity ensures finite dollar \emph{arbitrage capacity}
-without an SDF, and \(\kappa(p) \le \kappa_0\) holds iff
-\(\inf_{M>0} C^*(\E[MY_T] - p) \le \kappa_0\) (with LLOB slicing and
-multi-period shadow-price extensions).
+Asset pricing takes its discount factor as given. We ask who sets it, and what
+happens to it when money keeps leaving the investors who do.
 
-We construct a non-circular, physical-measure replacement---\emph{Capital-Dynamics
-Asset Pricing}---coupling three mathematical layers. \emph{Layer~I} separates
-asymmetric funding geometry from exact pathwise compounding and measure-free
-simplex diversity identities. \emph{Layer~II} eliminates external num{\'e}raires
-via \emph{num{\'e}raire-free finite-capital primal growth valuation}
-\(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) on finite probability spaces, showing
-that logarithmic growth is the unique regular utility on \((0,\infty)\)
-combining strict Minsky survival, universal risk-tolerance replicability, and
-zero utility-measure distortion, and generates convex multi-claim
-Kunita--Watanabe risk pricing \(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\)
-with zero preference parameters while inverse-GOP pricing emerges as
-\(q/W_0 \to 0\). A standalone normalized benchmarked convex risk functional
-extends Conic Finance to a non-conic Law of Two Prices (\(\Pi^\pm(0;q) = 0\))
-with a hedging phase transition at \(q_{\mathrm{crit}}\), finite-state
-frictional Bellman duality, Csisz{\'a}r \(I\)-projection dark-matter
-diagnostics, and Merton--\(\chi^2\) epistemic corridors. \emph{Layer~III}
-closes the \(N\)-asset balance-sheet loop in the diffusive It{\^o} limit,
-yielding an explicit Implicit Function Theorem clearing Jacobian and a
-closed-form \emph{Cross-Sectional Expected-Return Master Equation} with exact
-KKT complementary slackness; in a reduced-form stochastic wealth-selection
-diffusion with passive inflows \(\nu\), active-to-passive capital obeys an
-exact \(\mathrm{Gamma}(\alpha,\beta)\) stationary law, giving an
-Inverse-Gamma elasticity tail \(\Plaw(\Mel > m) \sim C m^{-\alpha}\)
-(\(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\)), a fragility phase
-(\(\alpha \in (0,1]\)) with surviving active capital yet \(\E[\Mel] = +\infty\),
-and an analytical criterion for boundary pole plus interior mode. A
-\emph{Structural Reduction Map} recovers seven major paradigms as explicit
-special cases.
+The answer is a set of \emph{laws of passive flow}. Let growth-optimal capital
+hold the share \(w\) of all wealth and clear the market against everyone else.
+Then every risk premium is the CAPM premium of a log investor plus
+\((1/w-1)\) times the covariance with the part of the market that others leave
+unheld. The formula contains no preference parameter and holds for any number
+of assets and any behavior of the other investors. In a steady state with
+continuous trading, active capital outgrows the market by exactly the rate
+\(\nu\) at which money leaves it, and the mean squared price of this scarcity is \(2\nu\): a net flow of
+\(2\%\) a year sustains a price of risk of \(20\%\) (root mean square).
+The average is calm, the peaks are not. If the flow never stops and others
+never hold the full market, the expected maximum of this price is infinite over
+every horizon. So is that of the volatility of the stochastic discount factor
+(SDF) if the market's own volatility is bounded. If in addition the market is
+complete and the flow constant, replicating the market portfolio over \(T\)
+years costs on average only \(e^{-\nu T}\) of its price, and no risk-neutral
+measure exists. In a one-tree economy the growth-optimal bet
+is the exact critical point between finite and infinite expected peaks, and
+competition for growth drives the market to it. We prove the laws, try to
+break them, and state what would reject them.
+
+The laws are part of a rebuilt foundation, \emph{Capital-Dynamics Asset
+Pricing}. We first map where the linear identity \(p = \E[Mx]\) fails. The variance of the
+estimated SDF explodes like \((1-N/T)^{-3}\) in the number of assets. Under
+superlinear price impact, a finite dollar \emph{arbitrage capacity} takes the
+place of the no-arbitrage condition. We then value claims without an SDF. A
+balance sheet with capital \(W_0\) that maximizes worst-case growth quotes a
+bid and an ask with the risk charge
+\(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\) for a position \(q\).
+Here, too, no preference parameter enters, and growth-optimal num{\'e}raire
+pricing returns as \(q/W_0 \to 0\). Funding costs, collateral and estimation
+error enter as observable inputs. Seven paradigms, from Black--Scholes to
+demand-system asset pricing, are special cases.
 \end{abstract}
 
 {\small
 \labsKeywords{Stochastic discount factor; primal asset pricing; convex
 duality; growth-optimal portfolio; epistemic ambiguity; minimum relative
-entropy; inelastic markets; capital ecology; Darwinian selection; survival
-constraints.}
+entropy; passive investing; limited participation; asset price bubbles;
+inelastic markets; self-organized criticality.}
 \labsJEL{G11, G12, G13, G14, C61, D81, D83.}
 }
 
@@ -196,7 +182,7 @@ constraints.}
 studies \emph{On the Growth-Optimal Portfolio} and \emph{On the
 Superintelligent Portfolio} (December 2026). Every analytical identity,
 duality verification, numerical calibration, and plotted curve is reproduced
-from first principles by \texttt{code/sdf/check\_monograph.py} with logged
+from first principles by the scripts in \texttt{code/sdf/} with logged
 outputs in \texttt{data/sdf/results/}.}
 \clearpage
 
@@ -232,6 +218,8 @@ outputs in \texttt{data/sdf/results/}.}
 \clearpage
 \appendix
 \input{app_proofs}
+\input{app_fragility}
+\input{app_reduced_form}
 
 \clearpage
 \phantomsection

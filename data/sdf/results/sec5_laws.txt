@@ -1,0 +1,58 @@
+S1  2,000 random markets, 1 to 8 assets: premium formula error 5.1e-15, active minus market growth = Lambda^2/2 error 9.1e-16, active minus passive = U^2 s^2/2 error 1.0e-15
+S2  average laws, one-tree economy
+    phi=0.6 sigma=16% nu=2.0%: E[Lambda^2] = 0.04000000, 2 nu = 0.04000000; E[s^2(1-w)^2/w] = 0.00697208, E[nu w] = 0.00697208; E[1/w] = 3.3536, bound 2+nu/s^2 = 6.8828
+    phi=0.6 sigma=16% nu=0.5%: E[Lambda^2] = 0.01000000, 2 nu = 0.01000000; E[s^2(1-w)^2/w] = 0.00263890, E[nu w] = 0.00263890; E[1/w] = 2.1165, bound 2+nu/s^2 = 3.2207
+    phi=0.0 sigma=16% nu=5.0%: E[Lambda^2] = 0.10000000, 2 nu = 0.10000000; E[s^2(1-w)^2/w] = 0.02323431, E[nu w] = 0.02323431; E[1/w] = 2.4429, bound 2+nu/s^2 = 3.9531
+    phi=0.9 sigma=20% nu=1.0%: E[Lambda^2] = 0.02000000, 2 nu = 0.02000000; E[s^2(1-w)^2/w] = 0.00187332, E[nu w] = 0.00187332; E[1/w] = 6.4960, bound 2+nu/s^2 = 27.0000
+    two regimes (s, nu) = (5%, 1%), (15%, 4%), 700 cells: E[Lambda^2] = 0.060003, 2E[nu] = 0.060000; E[s^2(1-w)^2/w] = 0.014053, E[nu w] = 0.014053
+    two regimes (s, nu) = (5%, 1%), (15%, 4%), 1400 cells: E[Lambda^2] = 0.060000, 2E[nu] = 0.060000; E[s^2(1-w)^2/w] = 0.014053, E[nu w] = 0.014053
+S3  critical point, one tree, phi=0.6, sigma=16%, nu=2%
+    f=0.500: date index 5.000 (theory 5.000), peak index 3.000 (theory 3.000), growth law 0.020000 = nu, E[1/w] = 2.0914, rms Theta = 0.0767
+    f=0.667: date index 4.000 (theory 4.000), peak index 2.000 (theory 2.000), growth law 0.020000 = nu, E[1/w] = 2.4993, rms Theta = 0.1110
+    f=0.800: date index 3.500 (theory 3.500), peak index 1.500 (theory 1.500), growth law 0.020000 = nu, E[1/w] = 2.8361, rms Theta = 0.1428
+    f=1.000: date index 3.000 (theory 3.000), peak index 1.000 (theory 1.000), growth law 0.020000 = nu, E[1/w] = 3.3536, rms Theta = 0.2000
+    f=1.250: date index 2.600 (theory 2.600), peak index 0.600 (theory 0.600), growth law 0.020000 = nu, E[1/w] = 4.0149, rms Theta = 0.2954
+    f=1.500: date index 2.333 (theory 2.333), peak index 0.333 (theory 0.333), growth law 0.020000 = nu, E[1/w] = 4.6869, rms Theta = 0.4422
+    f=1.750: date index 2.143 (theory 2.143), peak index 0.139 (theory 0.143), growth law 0.019832 = nu, E[1/w] = 5.3658, rms Theta = 0.7388
+S3b doubt about the drift (radius eps, growth-optimal otherwise): indices stay at 3 and 1
+    eps=0.001, sqrt(2 eps)=4.5%: date index 3.000, peak index 1.000, growth law 0.020000 = nu, E[1/w] = 3.0287, rms Theta = 0.1685
+    eps=0.005, sqrt(2 eps)=10.0%: date index 3.000, peak index 1.000, growth law 0.020000 = nu, E[1/w] = 2.6880, rms Theta = 0.1356
+    eps=0.020, sqrt(2 eps)=20.0%: date index 3.000, peak index 1.000, growth law 0.020000 = nu, E[1/w] = 2.2283, rms Theta = 0.0925
+    bet fraction 1 - sqrt(2 eps)/S against grid search: largest error 1.9e-06
+    f=0.5, K=20: P(peak within 1 year) = 1.4701e-05, hitting-rate law 1.1558e-05
+    f=0.5, K=100: P(peak within 1 year) = 7.1761e-08, hitting-rate law 7.0621e-08
+    f=1.0, K=100: P(peak within 1 year) = 8.5166e-04, hitting-rate law 6.3429e-04
+    f=1.0, K=1000: P(peak within 1 year) = 6.8772e-05, hitting-rate law 6.6685e-05
+    f=0.5, K=400: P(peak within 1 year) = 1.0197e-09, hitting-rate law 1.0445e-09
+    f=1.5, K=1000: P(peak within 1 year) = 2.6239e-03, hitting-rate law 1.4983e-03
+    f=1.5, K=100000: P(peak within 1 year) = 4.3524e-04, hitting-rate law 3.8645e-04
+    active share below 5.0%: date 1.462e-03, within a year 9.114e-03, days below per year with a visit 58.5
+    active share below 1.0%: date 1.108e-05, within a year 8.517e-04, days below per year with a visit 4.7
+    active share below 0.1%: date 1.093e-08, within a year 6.877e-05, days below per year with a visit 0.1
+S4  recovery from a tiny active share
+    w0=0.01, h=1: E[1/w_h] = 13.052, bound 27.478
+    w0=0.01, h=10: E[1/w_h] = 4.912, bound 12.073
+    w0=0.0001, h=1: E[1/w_h] = 12.996, bound 27.478
+    w0=0.0001, h=10: E[1/w_h] = 4.873, bound 12.073
+S5  expected growth-optimal deflator, start w0 = 0.3
+    market, T=10: 0.90000; steady-state average with weights 1/w: 0.81870 (law exp(-nu T) = 0.81873)
+    market, T=10: 0.90005; steady-state average with weights 1/w: 0.81871 (law exp(-nu T) = 0.81873)
+    market, T=30: 0.57029; steady-state average with weights 1/w: 0.54881 (law exp(-nu T) = 0.54881)
+    market, T=30: 0.57028; steady-state average with weights 1/w: 0.54881 (law exp(-nu T) = 0.54881)
+    bank, T=10: 0.78840; steady-state average with weights 1/w: 0.71753
+    bank, T=10: 0.78843; steady-state average with weights 1/w: 0.71755
+    bank, T=30: 0.26444; steady-state average with weights 1/w: 0.28084
+    bank, T=30: 0.26438; steady-state average with weights 1/w: 0.28080
+S6  selection among active investors with Kelly fractions 0.5, 1, 1.5 (4,000 paths)
+    year 0: wealth-weighted fraction 1.000, Kelly share of active 0.333, active share 0.300
+    year 500: wealth-weighted fraction 1.044, Kelly share of active 0.897, active share 0.345
+    year 1000: wealth-weighted fraction 1.012, Kelly share of active 0.977, active share 0.349
+    year 1500: wealth-weighted fraction 1.004, Kelly share of active 0.992, active share 0.348
+    year 2000: wealth-weighted fraction 1.001, Kelly share of active 0.998, active share 0.349
+S7  balance sheets, three assets, return-chasing passive investors, performance-chasing flows (4,000 paths, 400 years)
+    steps min(0.02, 0.04/Theta^2): E[Theta^2] = 0.04820 (s.e. 0.00034), 2E[nu] = 0.04771; active minus market growth 0.02388 (s.e. 0.00002), E[nu] = 0.02386
+    steps min(0.02, 0.01/Theta^2): E[Theta^2] = 0.04801 (s.e. 0.00034), 2E[nu] = 0.04771; active minus market growth 0.02389 (s.e. 0.00002), E[nu] = 0.02386
+    trading at fixed dates every 0.02 years: E[Theta^2] = 0.10105 (s.e. 0.02522), 2E[nu] = 0.04772; active minus market growth 0.05038 (s.e. 0.01253), E[nu] = 0.02386
+    trading at fixed dates every 0.01 years: E[Theta^2] = 0.59408 (s.e. 0.53696), 2E[nu] = 0.04772; active minus market growth 0.29690 (s.e. 0.26823), E[nu] = 0.02386
+    smallest gap volatility 2.39%; at fixed dates E[Theta^2] is infinite (Prop. B.8)
+FIG rms Theta against sqrt(2 nu), 21 economies: largest relative error 5.7e-09

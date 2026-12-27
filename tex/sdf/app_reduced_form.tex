@@ -1,0 +1,390 @@
+% ==============================================================================
+% APPENDIX C: CLEARING SIMULATION AND REDUCED-FORM CROWDING-OUT
+% Numbers: code/sdf/check_monograph.py, check_v2_breakthroughs.py, check_v3_audit.py
+% ==============================================================================
+\section{Clearing Simulation and Reduced-Form Crowding-Out}\label{app:reduced_form}
+
+This appendix collects two complements to \Cref{sec:layer3}. The first is a
+simulated clearing economy with mandate shocks and leverage caps. The second
+prescribes the growth advantage \(\Delta g\) and the relative volatility
+\(\sigma_{\mathrm{rel}}\) of active capital and solves for the wealth ratio in
+closed form. \Cref{sec:layer3} shows that these two numbers are not free: if
+active capital is growth-optimal and opportunities are constant, then
+\(\Delta g = \tfrac12\sigma_{\mathrm{rel}}^2\) and only regimes (iii) and (iv) of
+\Cref{thm:stoch_crowding} can occur. The calibrations below have
+\(2\Delta g/\sigma_{\mathrm{rel}}^2 = 3.06\) and \(1.50\) and therefore describe
+active capital that is not growth-optimal.
+
+\subsection{Flow-Driven Clearing and Binding-Cap Amplification}\label{subsec:minsky_sim}
+
+\begin{proposition}[Non-Dividend State Dependence and Binding-Cap Amplification]\label{thm:no_rep_sdf}
+Consider a two-pool clearing economy with zero external flow \(F_t \equiv 0\),
+fundamental i.i.d.\ lognormal dividend growth
+\(\log(D_{t+1}/D_t) \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(g_D, \sigma_D^2)\),
+and an independent stationary Gaussian AR(1) passive-mandate flow shock
+\(u_{t+1} = \rho_u u_t + \sigma_u \eta_{t+1}\) (\(\rho_u \in (0,1)\),
+\(\sigma_u > 0\), \(\eta_{t+1} \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0,1)\)
+independent of dividend growth). Pool~1 (passive) targets weight
+\(\phi_{1,t} = \bar{\phi}_1 + u_t\) and pool~2 (active intermediary) targets
+\(\phi_{2,t}(v_t) = \min(\max(\bar{\phi}_2 + \zeta_{\mathrm{arb}}(v^*/v_t - 1), 0),\, L_{\max}(w_{2,t}))\),
+where \(v_t = P_t/D_t\) and \(L_{\max}(w_{2,t})\) compresses strictly below
+\(w_{\mathrm{crit}} \in (0,1)\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Failure of dividend-only pricing under independent mandate shocks.}
+    Under clearing regularity \(1 - \sum D_k' > 0\), the clearing multiple
+    \(v_t\) depends nontrivially on the non-dividend state \((u_t, w_{2,t})\)
+    with \(\partial v_t/\partial u_t > 0\). In the fixed-share or equal-leverage
+    benchmark where \(v_{t+1}\) is conditionally independent of
+    \(G_{t+1} = D_{t+1}/D_t\) given \(\calF_t\), every positive dividend-only
+    kernel \(M(G_{t+1})\) yields
+    \(\E_t[M(G_{t+1})R_{t+1}] = \E[M(G)G]\,(1 + \E_t[v_{t+1}])/v_t\),
+    which varies strictly with the mean-reverting shock \(u_t\) and therefore
+    cannot equal \(1\) across all states.
+  \item \emph{Local amplification at binding leverage caps.} Whenever the cap
+    \(L_{\max}(w_{2,t})\) binds strictly on a region where
+    \(\partial_{P_t} w_{2,t} > 0\) and \(L_{\max}'(w_{2,t}) > 0\), elastic
+    price absorption \(\zeta_{\mathrm{arb}}\) shuts off and pro-cyclical
+    deleveraging reduces the clearing denominator \(1 - \sum D_k'\),
+    amplifying the local flow multiplier \(\Mel(w_t)\).
+\end{enumerate}
+\end{proposition}
+
+\Cref{tab:ecology_sim} reports a transparent \(2\times 2\) factorial
+simulation of \Cref{thm:no_rep_sdf} (5,000 months, 200-month burn-in,
+identical dividend draws with \(\sigma_D = 5.95\%\)\,p.a.), isolating the
+separate contributions of the independent passive-flow shock
+(\(\sigma_u = 0.024\) vs.\ \(0\)) and the compressing Minsky leverage cap
+(\(L_{\max}(w_2)\) vs.\ fixed \(L_{\max} = 3\)). Two findings stand out.
+First, the realistic market volatility (\(16.18\%\)) does \emph{not} arise
+from Gaussian dividends alone: shutting off the flow shock (\(\sigma_u = 0\))
+collapses annualized volatility to \(2.42\%\) and excess kurtosis to
+\(0.361\), because elastic pool~2 stabilizes pure dividend shocks. Second,
+the stationary Gaussian flow shock alone (with a fixed cap) produces base
+volatility (\(12.64\%\)) with virtually zero excess kurtosis (\(0.090\)) and
+negligible volatility clustering (\(0.018\)). Only the \emph{interaction} of
+Gaussian passive-flow shocks with binding Minsky leverage caps (\(368\)
+binding months out of \(614\) low-\(w_2\) months) generates fat tails
+(excess kurtosis \(+2.629\)) and strong volatility clustering (\(+0.218\)).
+Using strictly \emph{lagged} predictive states \(w_{2,t-1} < 0.25\)
+(\(12.81\%\) of months, avoiding contemporaneous look-ahead classification),
+next-month annualized volatility more than doubles from \(13.42\%\)
+(\(\Mel = 1.44\times\)) in calm months to \(28.56\%\) (\(\Mel = 2.45\times\))
+in Minsky stress months.
+
+\begin{table}[htbp]
+\centering
+\caption{\(2\times 2\) factorial decomposition of the 5,000-month two-pool clearing simulation (\Cref{thm:no_rep_sdf}, 4,800 post-burn-in months, \(\sigma_D = 5.95\%\)\,p.a., single-seed comparison). Stationary Gaussian flow shocks generate base excess volatility; binding Minsky leverage caps generate excess kurtosis and volatility clustering. Predictive regimes use strictly lagged \(w_{2,t-1} < 0.25\). Source: \texttt{code/sdf/check\_monograph.py}.}
+\label{tab:ecology_sim}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule
+Specification (Flow \(\sigma_u\), Cap Rule) & Ann.\ Vol & Excess Kurt. & \(\Corr(|r_t|,|r_{t+1}|)\) & 1m \(R^2\) & \(w_2 < 0.25\) & Binding \\
+\midrule
+Gaussian dividends (benchmark) & \(5.95\%\) & \(0.000\) & \(0.000\) & \(0.00\%\) & --- & --- \\
+\(\sigma_u = 0.024\) + Compressing Minsky cap & \(16.18\%\) & \(+2.629\) & \(+0.218\) & \(3.20\%\) & \(614\) & \(368\) \\
+\(\sigma_u = 0.024\) + Fixed cap (\(L_{\max}=3\)) & \(12.64\%\) & \(+0.090\) & \(+0.018\) & \(3.03\%\) & \(0\) & \(0\) \\
+\(\sigma_u = 0.000\) + Compressing Minsky cap & \(2.42\%\) & \(+0.361\) & \(+0.014\) & \(2.96\%\) & \(4{,}800\) & \(747\) \\
+\(\sigma_u = 0.000\) + Fixed cap (\(L_{\max}=3\)) & \(2.93\%\) & \(+0.417\) & \(+0.045\) & \(0.59\%\) & \(3{,}775\) & \(0\) \\
+\midrule
+\multicolumn{7}{@{}p{\textwidth}@{}}{Strictly lagged predictive split (\(\sigma_u = 0.024\), Minsky cap): Calm (\(w_{2,t-1} \ge 0.25\), \(87.19\%\)): vol \(13.42\%\), mean \(\Mel = 1.44\times\); Stress (\(w_{2,t-1} < 0.25\), \(12.81\%\)): vol \(28.56\%\), mean \(\Mel = 2.45\times\).} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=4.9cm,
+  xlabel={Simulated Time (years)},
+  ylabel={Intermediary Share \(w_{2,t}\)},
+  title={(a) Intermediary Capital Share},
+  xmin=0, xmax=20, ymin=0.215, ymax=0.278,
+]
+  \addplot[labIndigo, line width=1.0pt] table[x=Year, y=w2] {\datdir/fig_ecology_sim.dat};
+  \addplot[labInk, dashed, line width=0.8pt, domain=0:20] {0.25};
+  \node[font=\scriptsize, text=labInk, anchor=south west] at (axis cs:0.5,0.252)
+    {\(w_{\mathrm{crit}} = 0.25\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=4.9cm,
+  xlabel={Simulated Time (years)},
+  ylabel={Local Flow Multiplier \(\Mel(w_t)\)},
+  title={(b) Endogenous Multiplier Spikes},
+  xmin=0, xmax=20, ymin=1.20, ymax=2.50,
+]
+  \addplot[labInk, line width=1.0pt] table[x=Year, y=Mult] {\datdir/fig_ecology_sim.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Twenty-year window from the baseline flow-and-cap simulation (\(\sigma_u = 0.024\), Minsky cap; \Cref{thm:no_rep_sdf}, \Cref{tab:ecology_sim}). Whenever intermediary capital \(w_{2,t}\) drops below \(w_{\mathrm{crit}} = 0.25\) and leverage caps bind (Panel~a), local flow multipliers \(\Mel(w_t)\) spike sharply (Panel~b).}
+\label{fig:ecology_sim}
+\end{figure}
+
+\subsection{Reduced-Form Deterministic Crowding-Out of Darwinian Selection}\label{subsec:det_crowd}
+
+To isolate the long-run interaction between Darwinian compounding advantages
+and exogenous demographic inflows analytically \citep{BlumeEasley2006,EvstigneevHensSchenkHoppe2008},
+this subsection and \Cref{subsec:stoch_crowd} analyze a \emph{reduced-form
+two-pool wealth-selection model} with prescribed return growth and volatility
+parameters (distinct from the endogenous clearing equilibrium of
+\Cref{subsec:nasset_eq}). To match standard active-versus-passive notation
+for the active ratio \(Y_t = W_{1,t}/W_{2,t}\), we relabel the elastic active
+pool as pool~\(1\) and the inelastic passive pool as pool~\(2\) throughout
+\Cref{subsec:det_crowd,subsec:stoch_crowd} (returning to pool~\(2\) for the
+active intermediary in \Cref{subsec:nasset_eq}).
+
+\begin{theorem}[Reduced-Form Deterministic Inflow Crowding-Out]\label{thm:darwinian}
+Let elastic pool~1 compound at constant rate \(g_1\) and inelastic pool~2
+compound at \(g_2 < g_1\) (\(\Delta g \equiv g_1 - g_2 > 0\)) while receiving
+exogenous payroll/retirement inflows at aggregate rate \(\nu \ge 0\):
+\(dW_1 = g_1 W_1\,dt\), \(dW_2 = g_2 W_2\,dt + \nu(W_1 + W_2)\,dt\). Then
+\(w_2(t) = W_2/(W_1 + W_2)\) obeys the exact ODE
+\begin{equation}\label{eq:crowding_ode}
+  \frac{dw_2}{dt} \;=\; (1 - w_2)\,\big(\nu - \Delta g \cdot w_2\big),
+\end{equation}
+with exact closed-form trajectory
+\(w_2(t) = \frac{\nu - C_0 e^{-(\Delta g - \nu)t}}{\Delta g - C_0 e^{-(\Delta g - \nu)t}}\)
+(\(C_0 = \frac{\nu - \Delta g\,w_2(0)}{1 - w_2(0)}\)) for \(\nu \neq \Delta g\)
+and \(w_2(t) = 1 - \frac{1 - w_2(0)}{1 + \nu(1 - w_2(0))t}\) for
+\(\nu = \Delta g\) (verified against RK4 to \(1.89\times 10^{-15}\)). Thus
+\(w_2(t) \to w_2^\infty = \min(\nu/\Delta g, 1)\) globally: closed-market
+active-pool dominance (\(\nu = 0\)) breaks into permanent heterogeneity for
+\(0 < \nu < \Delta g\) and complete passive crowding-out for
+\(\nu \ge \Delta g\).
+\end{theorem}
+
+\subsection{Reduced-Form Stochastic Crowding-Out: Gamma Wealth Ratio and Infinite-Mean Multiplier Regime}\label{subsec:stoch_crowd}
+
+Elevating the reduced-form wealth-selection ODE \eqref{eq:crowding_ode} to
+continuous-time It{\^o} calculus yields an exact stationary distribution---and
+a \emph{stochastic fragility phase} absent in deterministic analysis. To map
+the wealth ratio directly to the flow multiplier \eqref{eq:flow_multiplier},
+we explicitly impose constant \emph{wealth-normalized} absorption parameters
+\(\widehat{\zeta}_1 = \zeta_1 > 0\) and \(\widehat{\zeta}_2 = 0\) (which holds
+when total equity capitalization matches total wealth and pool~2 is an
+all-equity passive mandate; in a general clearing equilibrium where
+\(P_t \neq W_1 + W_2\) or drift/volatility coefficients depend on \(w_t\),
+this mapping is an analytical reduced-form benchmark rather than an
+equilibrium identity).
+
+\begin{theorem}[Reduced-Form Stochastic Crowding-Out and Power-Law Multiplier Tails]\label{thm:stoch_crowding}
+Let elastic pool~1 and inelastic passive pool~2 (with constant
+wealth-normalized absorption \(\widehat{\zeta}_1 = \zeta_1 > 0\),
+\(\widehat{\zeta}_2 = 0\)) evolve as prescribed correlated It{\^o} diffusions
+with exogenous passive inflows \(\nu > 0\):
+\begin{equation}\label{eq:stoch_wealth_sde}
+  dW_1 = \mu_1 W_1\,dt + \sigma_1 W_1\,dB_1, \qquad
+  dW_2 = \mu_2 W_2\,dt + \sigma_2 W_2\,dB_2 + \nu\,(W_1 + W_2)\,dt,
+\end{equation}
+with \(d\langle B_1, B_2 \rangle_t = \rho\,dt\), relative variance
+\(\sigma_{\mathrm{rel}}^2 \equiv \sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2 > 0\),
+and log-growth advantage
+\(\Delta g \equiv (\mu_1 - \tfrac{1}{2}\sigma_1^2) - (\mu_2 - \tfrac{1}{2}\sigma_2^2) > 0\).
+Define the active-to-passive wealth ratio \(Y_t \equiv W_{1,t}/W_{2,t} = (1 - w_{2,t})/w_{2,t}\)
+and log-odds \(u_t \equiv \log Y_t\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact log-odds and Lotka--Volterra SDEs.} The processes
+    \(u_t\) and \(Y_t\) satisfy the exact one-dimensional diffusions
+    \begin{equation}\label{eq:stoch_sde_Y}
+      du_t = \big(\Delta g - \nu - \nu e^{u_t}\big)\,dt + \sigma_{\mathrm{rel}}\,d\widetilde{B}_t,
+      \qquad
+      dY_t = Y_t\!\left(\Delta g - \nu + \tfrac{1}{2}\sigma_{\mathrm{rel}}^2 - \nu Y_t\right)dt
+             + \sigma_{\mathrm{rel}} Y_t\,d\widetilde{B}_t.
+    \end{equation}
+  \item \emph{Exact Gamma stationary distribution.} A proper stationary
+    probability distribution on \((0,\infty)\) exists if and only if
+    \(\nu < \Delta g\), in which case the stationary-law random variable
+    \(Y_\infty\) (i.e., \(Y_t \Rightarrow Y_\infty\) in distribution) follows
+    \begin{equation}\label{eq:gamma_law}
+      Y_\infty \;\sim\; \mathrm{Gamma}(\alpha, \beta), \qquad
+      \alpha \;\equiv\; \frac{2(\Delta g - \nu)}{\sigma_{\mathrm{rel}}^2} \;>\; 0, \qquad
+      \beta \;\equiv\; \frac{2\nu}{\sigma_{\mathrm{rel}}^2} \;>\; 0,
+    \end{equation}
+    with stationary mean \(\E[Y_\infty] = \alpha/\beta = (\Delta g - \nu)/\nu\).
+  \item \emph{Exact Inverse-Gamma power-law multiplier tail.} Under
+    \(\widehat{\zeta}_1 = \zeta_1 > 0, \widehat{\zeta}_2 = 0\), the stationary
+    macro flow multiplier \(\Mel = \zeta_1^{-1}(1 + Y_\infty^{-1})\) follows a
+    shifted Inverse-Gamma law with exact power-law right tail
+    \begin{equation}\label{eq:power_law_tail}
+      \Plaw(\Mel > m) \;\sim\; \frac{\beta^\alpha}{\Gamma(\alpha+1)}\,(\zeta_1 m)^{-\alpha}
+      \qquad (m \to \infty),
+    \end{equation}
+    inducing a sharp \textbf{four-regime stochastic phase diagram}:
+    \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+      \item \emph{Stable finite-variance regime} (\(\alpha > 2 \iff \nu < \Delta g - \sigma_{\mathrm{rel}}^2\)):
+        both \(\Var(\Mel) < \infty\) and
+        \begin{equation}\label{eq:exact_E_Mel}
+          \E[\Mel] \;=\; \frac{1}{\zeta_1}\left(1 + \frac{\beta}{\alpha - 1}\right)
+                   \;=\; \frac{1}{\zeta_1}\cdot\frac{\Delta g - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2}{\Delta g - \nu - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2}
+                   \;>\; \Mel^{\mathrm{det}} \;=\; \frac{1}{\zeta_1(1 - \nu/\Delta g)}.
+        \end{equation}
+      \item \emph{Infinite-variance regime} (\(1 < \alpha \le 2 \iff \Delta g - \sigma_{\mathrm{rel}}^2 \le \nu < \Delta g - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2\)):
+        \(\E[\Mel]\) obeys \eqref{eq:exact_E_Mel}, yet \(\Var(\Mel) = +\infty\).
+      \item \emph{Stochastic fragility regime} (\(0 < \alpha \le 1 \iff \Delta g - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2 \le \nu < \Delta g\)):
+        the process is positive recurrent with \(\Plaw(Y_\infty > 0) = 1\) and
+        finite mean \(\E[Y_\infty] = (\Delta g - \nu)/\nu\), \textbf{yet
+        \(\E[\Mel] = +\infty\)}.
+      \item \emph{Complete crowding-out} (\(\alpha \le 0 \iff \nu \ge \Delta g\)):
+        no stationary probability measure exists; \(Y_t \to 0\) (\(w_{2,t} \to 1\))
+        almost surely for \(\nu > \Delta g\), and in probability at the
+        null-recurrent boundary \(\nu = \Delta g\) via the reversed-Brownian
+        identity
+        \(Y_t^{-1} \stackrel{d}{=} Y_0^{-1}e^{-\sigma_{\mathrm{rel}} B_t} + \nu\int_0^t e^{-\sigma_{\mathrm{rel}} B_s}\,ds \to +\infty\) a.s.
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Transforming the \(\mathrm{Gamma}(\alpha, \beta)\) stationary law of
+\(Y_\infty\) into the active wealth-share coordinate
+\(w_{1,\infty} = 1 - w_{2,\infty} = Y_\infty/(1 + Y_\infty) \in (0,1)\) yields
+a closed-form reduced-form analytical analogue of the bimodal calm-versus-crisis
+stationary wealth density proved analytically in macroeconomic equilibrium by
+\citet{BrunnermeierSannikov2014} (Proposition~3 and Figure~4) and studied in
+\citet{HeKrishnamurthy2013}.
+
+\begin{corollary}[Closed-Form Stationary Density Shape in Active Capital Share]\label{cor:ergodic_bimodal}
+Under \Cref{thm:stoch_crowding} with \(\nu < \Delta g\), the stationary active
+wealth share \(w_{1,\infty} = Y_\infty / (1 + Y_\infty)\) has exact density on
+\((0,1)\):
+\begin{equation}\label{eq:w1_density}
+  p_{w_1}(w_1)
+  \;=\; \frac{\beta^\alpha}{\Gamma(\alpha)}\,w_1^{\alpha - 1}(1 - w_1)^{-(\alpha + 1)}
+        \exp\!\left(-\beta\,\frac{w_1}{1 - w_1}\right),
+  \qquad w_1 \in (0,1).
+\end{equation}
+Denote \(\kappa_g \equiv \alpha + \beta = 2\Delta g / \sigma_{\mathrm{rel}}^2 > 0\).
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Boundary pole vs.\ infinite mean:} The integrable near-insolvency
+    pole \(\lim_{w_1 \downarrow 0} p_{w_1}(w_1) = +\infty\) holds if and only
+    if \(0 < \alpha < 1\) (strictly inside the stochastic fragility phase
+    \(0 < \alpha \le 1\); at the exact boundary \(\alpha = 1\),
+    \(p_{w_1}(0^+) = \beta < \infty\) even though \(\E[\Mel] = +\infty\)).
+  \item \emph{Coordinate-specific bimodality criterion:} In the wealth-share
+    coordinate \(w_1 \in (0,1)\), \(p_{w_1}\) combines a calm interior mode
+    \(w_{\max} \in (0,1)\) with an integrable crisis pole at \(w_1 \downarrow 0\)
+    separated by an interior valley \(w_{\min} \in (0, w_{\max})\) if and only
+    if
+    \begin{equation}\label{eq:bimodal_cond}
+      0 < \alpha < 1
+      \qquad\text{and}\qquad
+      \kappa_g \;\equiv\; \frac{2\Delta g}{\sigma_{\mathrm{rel}}^2}
+      \;<\; 3 - 2\sqrt{2(1 - \alpha)},
+    \end{equation}
+    in which case
+    \(w_{\min,\max} = \tfrac{1}{4}\!\left(3 - \kappa_g \mp \sqrt{(3 - \kappa_g)^2 - 8(1 - \alpha)}\right)\).
+    For \(\alpha \ge 1\), \(p_{w_1}\) is unimodal with \(p_{w_1}(0^+) < \infty\);
+    for \(0 < \alpha < 1\) and \(\kappa_g \ge 3 - 2\sqrt{2(1-\alpha)}\),
+    \(p_{w_1}\) is strictly decreasing on \((0,1)\).
+    \textup{(}Note that \eqref{eq:bimodal_cond} is a density-shape property in
+    the \(w_1\) coordinate---the log-odds density
+    \(p_u(u) \propto \exp(\alpha u - \beta e^u)\) is strictly log-concave---and
+    that physical crisis durations and exit times depend additionally on the
+    volatility time scale \(\sigma_{\mathrm{rel}}^2\), not solely on
+    \(p_{w_1}\).\textup{)}
+\end{enumerate}
+\end{corollary}
+
+\Cref{fig:ergodic_bimodal} illustrates \Cref{cor:ergodic_bimodal} for
+\(\Delta g = 3.0\%\)/yr and \(\sigma_{\mathrm{rel}} = 20.0\%\)/yr
+(\(\kappa_g = 1.50\)) across three exact archetypes (all integrating to
+\(1.00000000\)): (1)~Unimodal Calm (\(\nu = 0.6\%\), \(\alpha = 1.20\)) with
+single interior mode \(w_{\max} = 0.8655\); (2)~Bimodal Density Shape
+(\(\nu = 1.2\%\), \(\alpha = 0.90\), threshold \(2.1056 > 1.50\)) exhibiting
+both a calm mode at \(w_{\max} = 0.6760\) and an integrable boundary pole at
+\(0^+\) separated by a valley at \(w_{\min} = 0.0740\), confirmed by a
+40,000-path Strang-split SDE simulation (\(\E[Y] = 1.4748\) vs.\ exact
+\(1.5000\); bin density \(1.009\) on \([0,0.02]\) \(>\) valley \(0.856\) on
+\([0.05,0.10]\) \(<\) calm \(1.418\) on \([0.65,0.70]\)); and (3)~Monotone
+Crisis Pole (\(\nu = 2.1\%\), \(\alpha = 0.45\), threshold \(0.9024 < 1.50\)).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.74\textwidth, height=5.2cm,
+  xlabel={Active Intermediary Capital Share \(w_1 = 1 - w_2\)},
+  ylabel={Stationary Density \(p_{w_1}(w_1)\)},
+  title={Reduced-Form Stationary Density Shapes (\Cref{cor:ergodic_bimodal}, \(\kappa_g = 1.50\))},
+  title style={yshift=4pt},
+  xmin=0, xmax=1.0, ymin=0, ymax=3.2,
+  legend pos=north east,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=w1, y=Pbi] {\datdir/fig_ergodic_bimodal.dat};
+  \addlegendentry{Bimodal pole + mode (\(\alpha=0.90\))}
+  \addplot[labIndigo, only marks, mark=*, mark size=1.3pt] table[x=wMid, y=HistBi] {\datdir/fig_ergodic_hist.dat};
+  \addlegendentry{40k-path SDE histogram (\(\alpha=0.90\))}
+  \addplot[labInk, dashed, line width=1.0pt] table[x=w1, y=Puni] {\datdir/fig_ergodic_bimodal.dat};
+  \addlegendentry{Unimodal calm (\(\alpha=1.20\))}
+  \addplot[labSlate, dotted, line width=1.1pt] table[x=w1, y=Pmon] {\datdir/fig_ergodic_bimodal.dat};
+  \addlegendentry{Monotone crisis pole (\(\alpha=0.45\))}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact analytical stationary density \(p_{w_1}(w_1)\) (\Cref{cor:ergodic_bimodal}, \(\Delta g = 3.0\%\), \(\sigma_{\mathrm{rel}} = 20.0\%\)). When \(0 < \alpha < 1\) and \(\kappa_g < 3 - 2\sqrt{2(1-\alpha)}\), the stationary density in \(w_1\) exhibits both a calm interior mode (\(w_{\max} = 0.676\)) and an integrable boundary pole at \(w_1 \downarrow 0\) coinciding with \(\E[\Mel] = +\infty\), offering a closed-form reduced-form analogue of \citet{BrunnermeierSannikov2014}'s Proposition~3.}
+\label{fig:ergodic_bimodal}
+\end{figure}
+
+\Cref{fig:stoch_ecology} verifies \Cref{thm:stoch_crowding} by 20,000-path
+Strang-split SDE simulation for \(\Delta g = 3.0\%\)/yr,
+\(\sigma_{\mathrm{rel}} = 14.0\%\)/yr, and \(\zeta_1 = 1.0\) (exact phase
+boundaries: \(\nu = 1.04\%\) for \(\alpha = 2\), \(\nu = 2.02\%\) for
+\(\alpha = 1\), \(\nu = 3.00\%\) for \(\alpha = 0\)). In Regime~I
+(\(\nu = 0.6\%\), \(\alpha = 2.449\)), empirical \(\E[\Mel] = 1.4214\times\)
+matches \eqref{eq:exact_E_Mel} (\(1.4225\times\), vs.\ deterministic
+\(1.2500\times\)) to \(0.08\%\). In Regime~III (\(\nu = 2.4\%\),
+\(\alpha = 0.612\)), empirical \(\E[Y] = 0.2568\) matches exact \(0.2500\)
+to \(2.71\%\), proving active capital stays positive recurrent---yet the
+multiplier median is \(8.16\times\), its 99th percentile reaches
+\(3{,}289\times\), and its empirical tail tracks the exact Inverse-Gamma
+power law across two orders of magnitude (\Cref{fig:stoch_ecology}(b)).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Inflow Ratio \(\nu / \Delta g\)},
+  ylabel={Expected Multiplier \(\E[\Mel]\)},
+  title={(a) Stochastic vs.\ Det.\ Phase Diagram},
+  xmin=0, xmax=0.95, ymin=0, ymax=15.0,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=Ratio, y=Mstoch] {\datdir/fig_stoch_phase.dat};
+  \addlegendentry{Exact stochastic \(\E[\Mel]\)}
+  \addplot[labInk, dashed, line width=1.0pt] table[x=Ratio, y=Mdet] {\datdir/fig_stoch_phase.dat};
+  \addlegendentry{Deterministic \(\Mel^{\mathrm{det}}\)}
+  \draw[labIndigo, dotted, line width=0.9pt] (axis cs:0.6733,0) -- (axis cs:0.6733,15.0);
+  \node[font=\scriptsize, text=labIndigo, align=left, anchor=north west, fill=white, fill opacity=0.9, text opacity=1, inner sep=1.2pt] at (axis cs:0.685,14.2)
+    {\(\alpha = 1\)\\[-2pt]\(\E[\Mel]=\infty\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  xmode=log, ymode=log,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Multiplier Threshold \(m\)},
+  ylabel={Tail Probability \(\Plaw(\Mel > m)\)},
+  title={(b) Inverse-Gamma Power-Law Tails},
+  xmin=2, xmax=200, ymin=1e-4, ymax=1.0,
+  legend pos=south west,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x=m, y=Ex3] {\datdir/fig_stoch_tail.dat};
+  \addlegendentry{Exact \(\alpha=0.61\) (Reg.\ III)}
+  \addplot[labIndigo, only marks, mark=*, mark size=1.1pt] table[x=m, y=MC3] {\datdir/fig_stoch_tail.dat};
+  \addlegendentry{SDE MC (\(\alpha=0.61\))}
+  \addplot[labInk, dashed, line width=1.0pt] table[x=m, y=Ex2] {\datdir/fig_stoch_tail.dat};
+  \addlegendentry{Exact \(\alpha=1.63\) (Reg.\ II)}
+  \addplot[labInk, only marks, mark=square*, mark size=1.0pt] table[x=m, y=MC2] {\datdir/fig_stoch_tail.dat};
+  \addlegendentry{SDE MC (\(\alpha=1.63\))}
+\end{axis}
+\end{tikzpicture}
+\caption{Reduced-form stochastic crowding-out (\Cref{thm:stoch_crowding}, \(\Delta g = 3.0\%\), \(\sigma_{\mathrm{rel}} = 14.0\%\)). Panel~(a): Relative return noise pushes the blow-up of \(\E[\Mel]\) strictly left of deterministic crowding-out, opening the stochastic fragility phase \(\alpha \in (0,1]\). Panel~(b): 20,000-path SDE tail probabilities track the exact Inverse-Gamma law across Regimes~II and~III.}
+\label{fig:stoch_ecology}
+\end{figure}

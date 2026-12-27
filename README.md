@@ -1,7 +1,15 @@
 # Skill and Luck
 
-Three papers on portfolios, skill and luck. Every folder below is split by paper:
-`gop`, `skill_and_luck` and `superintelligence`.
+Four papers on portfolios, skill and luck:
+
+| Short name | Title | Kind |
+|---|---|---|
+| `gop` | On the Growth-Optimal Portfolio | Theory and tests on U.S. and regional data |
+| `skill_and_luck` | Skill and Luck in Financial Portfolios | Literature review |
+| `superintelligence` | On the Superintelligent Portfolio | Theory and simulations |
+| `sdf` | Beyond the Stochastic Discount Factor | Theory and simulations |
+
+`<paper>` below stands for one of these short names.
 
 | Folder | Content | In git |
 |---|---|---|
@@ -11,6 +19,7 @@ Three papers on portfolios, skill and luck. Every folder below is split by paper
 | `data/<paper>/results/` | Output of the scripts that the paper quotes | yes |
 | `literature/<paper>/` | PDFs of the studies | no |
 | `methods_paper/` | Research notes | yes |
+| `output/` | Referee report on the `sdf` paper (`pdf/`) and its spot checks (`referee_checks.py`) | yes |
 
 Each `data/<paper>/` folder with downloads has a `README.md` with sources and checksums.
 
@@ -41,7 +50,7 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | superintelligence | `code/superintelligence/check_upgrades.py` | `prop:diversity` welfare/GE check, Appendix A.5 noisy REE, Remark 5.7 / Appendix D.4 funding cap (`upgrades.txt`) | no |
 | superintelligence | `code/superintelligence/check_horizon_tilt.py` | Corollary 3.7 horizon-precision profile and horizon-tilting paradox (`horizon_tilt.txt`) | no |
 | superintelligence | `code/superintelligence/check_new_extensions.py` | $\varepsilon$-AIEMH bound, existential risk $\lambda_x$, DNX selection slowdown, MM markup (`new_extensions.txt`) | no |
-| superintelligence | `code/superintelligence/check_detection_unknown.py` | Table 2 Panel C unknown-direction $\chi^2$/$\max|t|$ detection and DNX $S_{\rm OPT}$ (`detection_unknown.txt`) | no |
+| superintelligence | `code/superintelligence/check_detection_unknown.py` | Table 3 Panel C unknown-direction $\chi^2$/$\max\lvert t\rvert$ detection and DNX $S_{\rm OPT}$ (`detection_unknown.txt`) | no |
 | superintelligence | `code/superintelligence/check_partial_participation.py` | Appendix C partial participation at fixed $r$ (`partial_participation.txt`) | no |
 | superintelligence | `code/superintelligence/check_participation_safe_rate.py` | Appendix C Epstein–Zin endogenous safe rate (`participation_safe_rate.txt`) | no |
 | superintelligence | `code/superintelligence/check_kyle_collusion.py` | Appendix D.1 static Kyle–monoculture cartel benchmark (`kyle_collusion.txt`) | no |
@@ -56,13 +65,21 @@ Python 3.11 and the packages in `requirements.txt` (only NumPy). Run from the to
 | superintelligence | `code/superintelligence/check_stock_pricing.py` | Legacy baseline supporting `prop:dr_news` & `prop:multipliers` (`appendix_a.txt`) | no |
 | superintelligence | `code/superintelligence/check_feedback.py` | Legacy baseline supporting `rem:stock_pick` single-stock hit rates (`appendix_c.txt`) | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py`, `check_market_future.py`, `check_outage_kyle.py`, `check_topic_coverage.py` | Legacy pre-rewrite & notes-only audit scripts (see `code/superintelligence/LOG.md`) | no |
+| sdf | `code/sdf/check_monograph.py` | Main monograph: `monograph.txt` and seven `fig_*.dat` curves. Also runs the next three scripts | no |
+| sdf | `code/sdf/check_v2_breakthroughs.py` | Theorems 2.6, 2.8, 4.2, 4.4, 5.8 and C.3 (`fig_ftap_fc.dat`, `fig_rmt_sdf.dat`, `fig_finite_cap.dat`, `fig_stoch_*.dat`) | no |
+| sdf | `code/sdf/check_v3_audit.py` | Fixes after reading the primary sources: Theorems 2.6, 2.8, 4.9 and 6.3, Corollary C.4 (`fig_ergodic_*.dat`) | no |
+| sdf | `code/sdf/check_v4_referee.py` | Counterexamples from the referee report in `output/`, kept as regression checks | no |
+| sdf | `code/sdf/check_app_fragility.py` | Appendix B peak fragility (`app_fragility.txt`, `fig_fragility_*.dat`) | no |
+| sdf | `code/sdf/check_sec5_laws.py` | Section 5 and Appendix B, laws of passive flow (`sec5_laws.txt`, `fig_sec5_*.dat`) | no |
+| sdf | `code/sdf/explore_loop_closure.py` | What Layer II implies for Theorem C.3, exploratory (`loop_closure_exploratory.txt`) | no |
+| sdf | `code/sdf/explore_fragility_bubble.py` | First version of the result in Appendix B, exploratory (`fragility_bubble_exploratory.txt`) | no |
 
 `skill_and_luck` is a literature review and has no code or data yet.
 
 ## Where we write down what we did
 
 - **`code/<paper>/LOG.md`**: one entry per experiment, with the question, the command, the result,
-  its place in the paper, wrong turns and open points. `gop` and `superintelligence` have one.
+  its place in the paper, wrong turns and open points. Every paper except `skill_and_luck` has one.
 - **`prereg_*.md`** next to the code: the plan of a test, written before looking at the data.
 - **`data/<paper>/README.md`**: source, date and checksum of every download.
 - **`methods_paper/`**: ideas, source checks for the superintelligence paper, and archived designs.

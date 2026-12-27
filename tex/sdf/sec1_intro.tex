@@ -1,151 +1,194 @@
 % ==============================================================================
-% SECTION 1: INTRODUCTION — THE CRISIS OF THE DUAL PARADIGM
+% SECTION 1: INTRODUCTION --- WHO SETS THE DISCOUNT FACTOR?
 % ==============================================================================
-\section{Introduction: The Crisis of the Dual Paradigm}\label{sec:intro}
+\section{Introduction: Who Sets the Discount Factor?}\label{sec:intro}
 
-Modern asset pricing rests on a remarkably compact orthodoxy. Since the
-foundational syntheses of \citet{HarrisonKreps1979},
-\citet{HarrisonPliska1981}, \citet{HansenRichard1987},
-\citet{DelbaenSchachermayer1994}, and \citet{Cochrane2005}, the entire
-discipline---equities, fixed income, derivatives, macro-finance, and
-corporate valuation---has been organized around a single linear pricing
-equation:
+Asset pricing is organized around one linear equation. The price of a payoff
+\(x_{t+1}\) is
 \begin{equation}\label{eq:sdf_master}
   p_t(x_{t+1}) \;=\; \E_t^{\Plaw}\!\left[M_{t,t+1}\, x_{t+1}\right],
 \end{equation}
-accompanied by its normalization on a nominal risk-free asset,
-\(\E_t^{\Plaw}[M_{t,t+1}] = 1/R_{f,t}\), its risk-neutral twin
-\(p_t(x_{t+1}) = R_{f,t}^{-1}\E_t^{\Qlaw}[x_{t+1}]\), and an expanding
-taxonomy of representative-agent utility specifications for \(M_{t,t+1}\).
+where \(M_{t,t+1}\) is the stochastic discount factor (SDF)
+\citep{HarrisonKreps1979,HarrisonPliska1981,HansenRichard1987,DelbaenSchachermayer1994,Cochrane2005}.
+Applied to a riskless asset with gross return \(R_{f,t}\), it requires
+\(\E_t^{\Plaw}[M_{t,t+1}] = 1/R_{f,t}\). The equation says that some \(M\) prices all assets. It does not say where
+\(M\) comes from. The usual answer is a representative investor whose
+preferences are chosen to fit prices. We give a different answer. The discount
+factor is set by the investors whose demand clears the market, and it changes
+with their share of wealth.
 
-At first sight, \eqref{eq:sdf_master} is deeply seductive. It unifies
-disparate models under one algebraic roof, links cross-sectional expected
-returns to covariances via
-\(\E_t[R_{i,t+1}] - R_{f,t} = -R_{f,t}\Cov_t(M_{t,t+1}, R_{i,t+1})\),
-and yields elegant diagnostic inequalities such as the
-\citet{HansenJagannathan1991} volatility bound. On closer mathematical and
-economic inspection, however, the stochastic discount factor (SDF) exhibits
-a troubling duality of its own: it is \emph{almost trivial} as a
-representation of one-period linearity, yet \emph{surprisingly unhelpful} as
-an operational or multi-period theory of how real capital markets price risk.
+This raises a question. Passive investing has grown for two decades, and
+\citet{HaddadHuebnerLoualiche2025} estimate that this has made the demand for
+individual stocks \(11\%\) more inelastic. What happens to the discount factor
+when money keeps leaving the investors who set it?
 
-The thesis of this monograph is sharp, constructive, and precise. A unique,
-identifiable, wealth-share-invariant linear SDF satisfying
-\(\E_t[M_{t,t+1}] = 1/R_{f,t}\) is not a primitive law of finance; it is the
-\emph{local dual tangent hyperplane} of a multi-way degenerate limit
-combining:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \emph{Zero trading impact and conic scalability:} trades and capital
-    flows can be scaled arbitrarily without moving execution prices;
-  \item \emph{Zero funding frictions and survival haircuts:} borrowing and
-    lending occur at one unique rate \(R_f\), with zero bid--ask spreads,
-    collateral haircuts, or claim-dependent liquidation costs;
-  \item \emph{NFLVR and complete spanning:} no strict-local-martingale
-    bubbles violate the cash normalization and every cash-flow stream is
-    replicated by traded assets;
-  \item \emph{Known physical probability law \(\Plaw\) (for identification):}
-    investors face zero finite-sample drift-estimation error or structural
-    ambiguity;
-  \item \emph{Representative aggregation (for wealth-share invariance):}
-    heterogeneous balance sheets collapse into a wealth-share-invariant
-    pricing rule.
+% ------------------------------------------------------------------------------
+\subsection{The Five Laws}\label{subsec:intro_laws}
+
+Split all wealth into two pools. \emph{Active} capital holds the
+growth-optimal portfolio (GOP), the portfolio with the highest long-run growth
+rate, and owns the share \(w\) of wealth. \emph{Passive} capital is everyone
+else, whatever rule they follow. The market portfolio is \(m\), the passive
+portfolio is \(p\), and the \emph{gap} \(m-p\) is the part of the market that
+passive capital leaves unheld. Money flows from active to passive capital at
+the net rate \(\nu\) per year. Clearing and growth-optimal demand then imply
+five laws. Averages and expected peaks refer to a steady state with continuous
+trading. \Cref{tab:laws} lists the exact conditions.
+\begin{enumerate}[label=\textbf{Law \arabic*.},leftmargin=*,itemsep=3pt]
+  \item \textbf{Flow is outperformance.} In a steady state, active capital
+    outgrows the market portfolio by exactly \(\nu\) a year
+    (\Cref{prop:flow_alpha}). This is accounting. It holds for all strategies
+    and all price paths.
+  \item \textbf{Scarcity prices risk.} With return covariance \(c\), the risk
+    premia of all assets are
+    \[
+      b \;=\; c\,m \;+\; \Big(\frac1w-1\Big)\,c\,(m-p) .
+    \]
+    The first term is the CAPM premium of a log investor. The second is the
+    price of scarce active capital. Its mean squared price of risk is
+    \(2\nu\) (\Cref{thm:price_of_risk}). A net
+    flow of \(2\%\) a year sustains a price of risk of \(20\%\) (root mean
+    square). No preference parameter enters.
+  \item \textbf{Calm averages hide unbounded peaks.} If the flow and the gap
+    stay away from zero, the expected maximum of this price of risk is infinite
+    over every horizon, even a single day (\Cref{thm:peaks}).
+  \item \textbf{The fundamental value of the market decays.} If the flow is
+    constant and the market complete, replicating the market portfolio over
+    \(T\) years costs on average, with weights \(1/w\), only \(e^{-\nu T}\) of
+    its price. If the market's own volatility is also bounded, no risk-neutral
+    measure exists (\Cref{thm:fundamental}).
+  \item \textbf{Growth optimality is the critical point.} In an economy with
+    one risky asset, expected peaks are finite if active capital bets less than
+    the GOP by a fixed fraction, and infinite from the GOP on
+    (\Cref{thm:critical}). Competition among investors with constant bets, one
+    of whom holds the GOP, drives the market to this border
+    (\Cref{thm:selection}).
 \end{enumerate}
-Relaxing conditions~(1)--(3) breaks the existence, uniqueness, or
-\(\E[M]=1/R_f\) normalization of a linear SDF outright; relaxing~(4) renders
-the empirical dual kernel unidentifiable and cubically unstable in high
-dimensions; relaxing~(5) makes pricing kernels depend intrinsically on
-balance-sheet wealth distributions rather than aggregate consumption alone.
 
-Most fundamentally, the classical Fundamental Theorem of Asset Pricing
-(FTAP: no arbitrage \(\iff\) existence of a positive linear SDF) is an
-\emph{infinite-liquidity theorem}. Its proof relies critically on conic
-scalability: any positive-profit trade can be scaled by \(10^9\) at unchanged
-prices to create an infinite money pump. The moment trading faces any
-superlinear execution or price impact \(C(\theta)\)---whether quadratic
-\citet{Kyle1985} impact or empirical \(3/2\)-power impact
-\citep{BouchaudEtAl2018}---large trades self-extinguish, every price vector
-becomes viable without an SDF, and binary ``no arbitrage'' must be replaced
-by a quantitative law of \emph{finite dollar arbitrage capacity}.
+One mechanism connects the laws. As active capital shrinks, each of its
+remaining dollars must carry more of the gap. It demands a higher premium,
+earns it on average, and grows back. The flow pushes the active share down, the
+premium pushes it up, and in a steady state the two balance. The balance fixes
+the average price of risk and leaves its peaks free. The gap is essential. If
+passive capital held exactly the market portfolio, scarcity would carry no
+premium, however large the passive sector, and active capital would fade away
+without a crisis.
 
-\subsection{Why Existing Patches Remain Fragmented}
+The laws are conditional. Active capital means growth-optimal capital, not the
+active fund industry. Peaks can become finite if money returns to active
+capital when it is scarce, or if constraints limit its bets. With fixed trading
+dates, Law~1 and the infinite expected peaks remain, while the average in Law~2
+and the decay in Law~4 are lost. Law~5 is proved for one risky asset, and the
+competition behind it is slow: in our example, the growth-optimal investor holds
+\(90\%\) of active capital after \(500\) years. We have
+tested the laws in models and simulations, not yet on market data.
+\Cref{subsec:scope} states these limits and what would reject the laws.
 
-Rather than questioning the dual linear architecture itself, the past three
-decades of asset pricing have bolted specialized patches onto
-\eqref{eq:sdf_master}. Consumption-based macro-finance confronted the equity
-premium puzzle \citep{MehraPrescott1985} by replacing time-separable power
-utility \citep{Lucas1978,Breeden1979} with external habits
-\citep{CampbellCochrane1999}, recursive preferences plus persistent
-long-run growth shocks \citep{EpsteinZin1989,BansalYaron2004}, ambiguity
-aversion \citep{HansenSargent2008}, or intermediary net-worth constraints
-\citep{HeKrishnamurthy2013,BrunnermeierSannikov2014}. Because aggregate
-preferences do not generically exist \citep{Gorman1953}, each anomaly
-triggered a bespoke utility function whose parameters are unobservable and
-fragile out of sample---what \citet{ChenDouKogan2024} aptly formalize as
-``economic dark matter.''
+% ------------------------------------------------------------------------------
+\subsection{What Is Known and What Is New}\label{subsec:intro_lit}
 
-Simultaneously, four powerful alternative research streams grew up largely
-outside mainstream SDF orthodoxy:
+The laws connect five lines of work.
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \emph{Real-world num{\'e}raire and viability pricing}
-    \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007,KaratzasKardaras2021,Platen2025BenchmarkNeutral}
-    replaced equivalent risk-neutral measures \(\Qlaw\) with the
-    growth-optimal portfolio (GOP) under \(\Plaw\), surviving asset bubbles
-    under minimal viability (\(\mathrm{NA}_1\)), yet still facing
-    finite-sample identification limits and incomplete-market non-uniqueness;
-  \item \emph{Conic, good-deal, illiquid-market, and convex risk-measure pricing}
-    \citep{JouiniKallal1995,ArtznerDelbaenEberHeath1999,BernardoLedoit2000,CochraneSaaRequejo2000,JaschkeKuchler2001,FollmerSchied2002,GuasoniRasonyiSchachermayer2010,MadanCherny2010,Pennanen2011}
-    abandoned linear point prices in favor of bid--ask cones and convex
-    illiquidity penalties, yet rarely coupled those structures to finite
-    balance-sheet capital, statistical learning, or endogenous market clearing;
-  \item \emph{Pathwise and game-theoretic finance}
-    \citep{deFinetti1974,Fernholz2002,PalWong2016,CuchieroSchachermayerWong2019,ShaferVovk2019}
-    proved that substantial structure of multi-period compounding holds
-    path-by-path without assuming \(\Plaw\), \(\Qlaw\), or utility at all;
-  \item \emph{Inelastic demand-system and evolutionary balance-sheet finance}
-    \citep{Minsky1986,BlumeEasley2006,EvstigneevHensSchenkHoppe2008,Duffie2010,Mehrling2011,KoijenYogo2019,GabaixKoijen2021}
-    demonstrated that quantities, mandates, intermediary survival constraints,
-    and multiplicative wealth selection---not frictionless consumption
-    covariances---drive aggregate valuations and volatility.
+  \item \emph{Preferences.} A long line of responses to the equity premium puzzle
+    \citep{MehraPrescott1985} changes the representative investor of
+    \citet{Lucas1978} and \citet{Breeden1979}, through habits
+    \citep{CampbellCochrane1999}, recursive preferences and long-run risk
+    \citep{EpsteinZin1989,BansalYaron2004}, or ambiguity aversion
+    \citep{HansenSargent2008}. Aggregate preferences do not exist in general
+    \citep{Gorman1953}, and \citet{ChenDouKogan2024} call the reliance on
+    parameters that the data cannot check ``dark matter.''
+  \item \emph{Wealth.} In models of limited participation and of
+    intermediaries, risk premia rise when the investors who bear the risk lose
+    wealth
+    \citep{BasakCuoco1998,ChienColeLustig2011,HeKrishnamurthy2013,BrunnermeierSannikov2014}.
+    These models specify all investors and solve for the premium. Law~2 gives
+    the premium and its mean square without specifying the passive ones.
+  \item \emph{Quantities.} Demand systems measure how flows and mandates move
+    prices \citep{Duffie2010,KoijenYogo2019,GabaixKoijen2021}.
+    \citet{Sharpe1991} argues that active and passive capital earn the same
+    before costs. Law~1 shows what a lasting flow adds to this arithmetic.
+  \item \emph{Growth.} The GOP prices assets under \(\Plaw\) even where no
+    risk-neutral measure exists
+    \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007,KaratzasKardaras2021,Platen2025BenchmarkNeutral},
+    and growth-optimal investors outgrow all others
+    \citep{Kelly1956,BlumeEasley2006,EvstigneevHensSchenkHoppe2008}.
+    \citet{Hugonnier2012} shows that limited participation can create a bubble
+    in equilibrium. Under Law~4 the flow makes the bubble unavoidable and sets
+    the rate at which fundamental value decays.
+  \item \emph{Paths and bounds.} Pathwise and game-theoretic finance derives
+    laws of compounding without a probability model
+    \citep{deFinetti1974,Fernholz2002,PalWong2016,CuchieroSchachermayerWong2019,ShaferVovk2019}.
+    Conic, good-deal and convex pricing replaces one price by an interval
+    \citep{JouiniKallal1995,ArtznerDelbaenEberHeath1999,BernardoLedoit2000,CochraneSaaRequejo2000,JaschkeKuchler2001,FollmerSchied2002,GuasoniRasonyiSchachermayer2010,MadanCherny2010,Pennanen2011}.
+    Layers~I and~II build on both.
 \end{itemize}
-Each stream exposed a genuine flaw in \eqref{eq:sdf_master}, yet none has
-been fused into a closed-loop, non-circular general theory of asset pricing.
+The ingredients of our proofs are known, and \Cref{subsec:frag_attacks} credits
+them. We are not aware of an earlier statement of four results: the mean square
+\(2\nu\), the infinite expected peak, the decay at rate \(\nu\), and the
+critical point.
 
-\subsection{Five Desiderata of a Useful Asset Pricing Theory}
+% ------------------------------------------------------------------------------
+\subsection{Why the Laws Need a New Foundation}\label{subsec:intro_foundation}
 
-To move beyond critique toward a genuinely operational foundation, we require
-any replacement framework to satisfy five criteria:
+The laws describe a market in which the standard toolkit fails. A unique,
+identifiable linear SDF that does not depend on who owns the wealth requires
+five conditions (\Cref{thm:five_limit}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{No price impact:} trades can be scaled at will without moving
+    prices (conic scalability).
+  \item \emph{Symmetric funding:} borrowing and lending happen at one rate,
+    without haircuts.
+  \item \emph{No bubbles and complete spanning:} there is no free lunch with
+    vanishing risk (NFLVR), so that a risk-neutral measure \(\Qlaw\) exists, and
+    every cash flow can be replicated.
+  \item \emph{A known law \(\Plaw\):} investors make no estimation error.
+  \item \emph{Aggregation:} prices do not depend on the distribution of wealth.
+\end{enumerate}
+Law~2 breaks condition~(5) whenever passive capital leaves a gap. Law~4
+breaks condition~(3), even in a complete market, if the volatility of the market
+portfolio is bounded. A theory that starts from a risk-neutral measure or from a
+bounded price of risk assumes Laws~3 and~4 away.
+
+\Cref{sec:critique} shows what happens when the other conditions fail. If
+\(\Plaw\) must be estimated, the SDF becomes unstable: its variance grows
+like \((1-N/T)^{-3}\) as the number of assets \(N\) approaches the sample length
+\(T\) (\Cref{thm:rmt_collapse}). The Fundamental Theorem of Asset Pricing (FTAP), by
+which the absence of arbitrage is equivalent to a positive linear SDF, assumes
+infinite liquidity. If trading costs grow faster than trade size, as under
+quadratic \citep{Kyle1985} or \(3/2\)-power impact \citep{BouchaudEtAl2018},
+large trades defeat themselves. The binary question whether an arbitrage exists
+becomes a quantity: the \emph{arbitrage capacity} \(\kappa(p)\), measured in
+dollars (\Cref{thm:ftap_fc}).
+
+A foundation that can carry the laws should therefore satisfy five desiderata:
 \begin{enumerate}[label=\textbf{(D\arabic*)},leftmargin=*,itemsep=2pt]
-  \item \textbf{Physical-measure primacy and non-circularity.} Valuation and
-    allocation must remain anchored under \(\Plaw\) (or an epistemic family
-    \(\calP\)) without erasing drifts via \(\Qlaw\) and without presupposing
-    an externally known num{\'e}raire \(S_T^*\).
-  \item \textbf{Observable operational primitives.} Inputs must be quantities
-    that exist on balance sheets and market tapes---cash flows, funding and
-    collateral schedules, finite capital \(W_0\), tradeable hedge payoffs,
-    execution impact, wealth shares, flows, and finite historical spans---never
-    unobservable representative-agent marginal utilities.
-  \item \textbf{Native multi-period recursion.} Multi-period pricing must
-    arise from time-consistent recursive capital operators and coupled
-    state dynamics, enforcing period-by-period Minsky survival constraints
-    rather than multiplying unidentifiable kernels \(M_{0,T} = \prod_{t=0}^{T-1} M_{t,t+1}\).
-  \item \textbf{Primal nonlinearity, finite capacity, and epistemic honesty.}
-    Finite capital \(W_0\), trading impact, incompleteness, and finite-sample
-    estimation error must produce a convex, size-dependent bid--ask corridor
-    \([\Pi_t^-(X;q,W_0), \Pi_t^+(X;q,W_0)]\) and finite dollar arbitrage
-    capacity \(\kappa(p)\).
-  \item \textbf{Closed-loop general equilibrium and exact classical nesting.}
-    Micro balance-sheet demands must clear aggregate prices and endogenize
-    market impact \(\Lambda_t\), while every major classical framework---SDF,
-    Black--Scholes, Benchmark/GOP, Conic Finance, SPT, Demand-System Asset
-    Pricing, and CAPM---emerges as an exact degenerate limit.
+  \item \textbf{Physical measure, no circularity.} Valuation stays under
+    \(\Plaw\), or a set \(\calP\) of plausible laws. It needs neither \(\Qlaw\)
+    nor a num{\'e}raire \(S_T^*\) that is known in advance.
+  \item \textbf{Observable inputs.} The inputs are found on balance sheets and
+    in market data: cash flows, funding and collateral terms, capital \(W_0\),
+    hedges, price impact, wealth shares, flows and sample length. The utility
+    of a representative investor is not among them.
+  \item \textbf{Recursion over time.} Multi-period prices follow from
+    time-consistent operators on capital and from survival in every period, not
+    from products \(M_{0,T} = \prod_{t=0}^{T-1} M_{t,t+1}\) of kernels that
+    cannot be identified.
+  \item \textbf{Finite capacity and honest uncertainty.} Finite capital, price
+    impact, incomplete markets and estimation error lead to a bid and an ask,
+    \([\Pi_t^-(X;q,W_0), \Pi_t^+(X;q,W_0)]\), that depend on size, and to a
+    finite arbitrage capacity \(\kappa(p)\).
+  \item \textbf{A closed loop that contains the classics.} The demands of
+    individual balance sheets clear the market. The classical frameworks return
+    as special cases.
 \end{enumerate}
 
-\subsection{Architecture and Roadmap of the Monograph}
+% ------------------------------------------------------------------------------
+\subsection{Architecture and Roadmap}\label{subsec:intro_roadmap}
 
-We construct \emph{Capital-Dynamics Asset Pricing} as a closed-loop
-three-layer mathematical system (\Cref{fig:architecture}) linking pathwise
-accounting, num{\'e}raire-free primal growth valuation, and \(N\)-asset
-inelastic capital-ecology equilibrium.
+\emph{Capital-Dynamics Asset Pricing} meets these desiderata in three layers
+(\Cref{fig:architecture}). Layer~I is accounting along each path. Layer~II
+values claims for one balance sheet that maximizes growth. Layer~III lets this
+investor clear the market and yields the laws.
 
 \begin{figure}[htbp]
 \centering
@@ -170,9 +213,9 @@ inelastic capital-ecology equilibrium.
     \emph{Laws:} Endogenous saddle-point deflator \& finite-capital drag \(\frac{q}{2W_0}\E[(X_\perp^{\mathrm{hedged}}/R_T^*)^2]\) (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}); Fenchel--Rockafellar Inversion \& kink \(q_{\mathrm{crit}}\) (\Cref{thm:primal_dual,prop:gaussian_primal}); Bellman recursion (\Cref{thm:time_consistency}); minimum-entropy calibration (\Cref{thm:min_entropy}).};
 
   \node[layer, below=0.58cm of L2] (L3) {%
-    \textbf{Layer III --- Capital Ecology, Stochastic Selection \& Diffusive \(N\)-Asset Clearing (\Cref{sec:layer3})}\\
-    \emph{Primitives:} Wealth shares \(w_{k,t}\), elasticities \(\zeta_k\), diffusive Layer~II KKT balance sheets, inflows \(\nu\), tracking vol \(\sigma_{\mathrm{rel}}\).\\
-    \emph{Laws:} Endogenous \(\Mel(w_t)\) \& Minsky amplification (\Cref{thm:flow_multiplier,thm:no_rep_sdf}); reduced-form Gamma/Inverse-Gamma crowding-out \& bimodality (\Cref{thm:stoch_crowding,cor:ergodic_bimodal}); diffusive \(N\)-asset Master Equation \& IFT clearing Jacobian (\Cref{thm:nasset_master}).};
+    \textbf{Layer III --- The Laws of Passive Flow \& Diffusive \(N\)-Asset Clearing (\Cref{sec:layer3})}\\
+    \emph{Primitives:} Active wealth share \(w\), net flow \(\nu\), gap \(m-p\) that passive capital leaves, elasticities \(\zeta_k\), collateral.\\
+    \emph{Laws:} Flow is outperformance (\Cref{prop:flow_alpha}); scarcity prices risk, \(\E[\Theta^2] = 2\nu\) (\Cref{thm:price_of_risk}); infinite expected peaks (\Cref{thm:peaks}); decay of fundamental value (\Cref{thm:fundamental}); growth optimality is critical (\Cref{thm:critical,thm:selection}); flow multiplier and \(N\)-asset Master Equation (\Cref{thm:flow_multiplier,thm:nasset_master}).};
 
   \node[lim, below=0.52cm of L3] (Lim) {%
     \textbf{Degenerate Benchmark Limits (\Cref{thm:five_limit,thm:grand_nesting}):}\\
@@ -190,30 +233,34 @@ inelastic capital-ecology equilibrium.
     {IFT clearing Jacobian \(J_{\mathrm{clear}} = \partial\log P/\partial F\)};
   \draw[arr, dashed, color=labSlate] (L3.south) -- (Lim.north);
 \end{tikzpicture}
-\caption{Modular three-layer architecture of Capital-Dynamics Asset Pricing. Layer~I supplies pathwise accounting, asymmetric funding, and simplex coordinates; Layer~II constructs num{\'e}raire-free finite-capital growth valuation and normalized incremental convex risk bounds; Layer~III studies endogenous clearing, Minsky amplification, reduced-form stochastic wealth selection, and diffusive \(N\)-asset KKT equilibrium with an explicit clearing Jacobian.}
+\caption{Modular three-layer architecture of Capital-Dynamics Asset Pricing. Layer~I supplies pathwise accounting, asymmetric funding, and simplex coordinates; Layer~II constructs num{\'e}raire-free finite-capital growth valuation and normalized incremental convex risk bounds; Layer~III derives the price of risk, its average and its peaks from the flow out of growth-optimal capital, and adds frictions through a diffusive \(N\)-asset KKT equilibrium with an explicit clearing Jacobian.}
 \label{fig:architecture}
 \end{figure}
 
-The monograph proceeds as follows. \Cref{sec:critique} proves seven
-structural breakdown theorems---culminating in the High-Dimensional Dual
-Collapse Theorem (\Cref{thm:rmt_collapse}) and our Finite-Capacity
-Fundamental Theorem of Asset Pricing (\Cref{thm:ftap_fc}).
-\Cref{sec:layer1} develops Layer~I's pathwise foundations.
-\Cref{sec:layer2} constructs Layer~II from first principles via
-num{\'e}raire-free finite-capital primal growth valuation
-(\Cref{thm:finite_cap_exist,thm:finite_cap_expand}), Fenchel--Rockafellar
-duality, the hedging phase transition at \(q_{\mathrm{crit}}\), and
-multi-period Bellman recursion. \Cref{sec:layer3} closes aggregate
-equilibrium in Layer~III, establishing endogenous Minsky crises, the exact
-Gamma/Inverse-Gamma stochastic crowding-out law (\Cref{thm:stoch_crowding}),
-and the closed-loop \(N\)-asset Cross-Sectional Expected-Return Master
-Equation (\Cref{thm:nasset_master}). \Cref{sec:epistemic} anchors calibration
-via minimum-entropy I-projection, Csisz{\'a}r's Pythagorean dark-matter
-divergence, and the finite-sample Merton--\(\chi^2\) epistemic radius.
-\Cref{sec:unification} proves the Grand Nesting Theorem and derives
-operational decision rules. \Cref{sec:conclusion} closes with a five-point
-manifesto and seven falsifiable predictions. Complete proofs appear in \Cref{app:proofs}; every identity, Monte Carlo
-validation, counterexample check, and plotted curve is reproduced from first
-principles by \texttt{code/sdf/check\_monograph.py} (invoking
-\texttt{check\_v2\_breakthroughs.py}, \texttt{check\_v3\_audit.py}, and
-\texttt{check\_v4\_referee.py}).
+Readers interested mainly in the laws can start with \Cref{sec:layer3}, which
+can be read on its own. The other sections build the foundation.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \Cref{sec:critique} shows where the linear SDF fails and proves the
+    Finite-Capacity Fundamental Theorem of Asset Pricing (\Cref{thm:ftap_fc}).
+  \item \Cref{sec:layer1} develops the pathwise accounting of Layer~I.
+  \item \Cref{sec:layer2} derives the bid and ask of a growth-maximizing
+    balance sheet (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}), its dual,
+    the size \(q_{\mathrm{crit}}\) at which hedging changes regime, and the
+    recursion over many periods.
+  \item \Cref{sec:layer3} derives the five laws. It then adds price impact,
+    ambiguity, trading costs and collateral (\Cref{thm:nasset_master}).
+  \item \Cref{sec:epistemic} calibrates the model by minimum entropy and derives
+    the radius of ambiguity from the length of the sample.
+  \item \Cref{sec:unification} shows how seven existing frameworks arise as
+    special cases and states decision rules.
+  \item \Cref{sec:conclusion} returns to the laws, their consequences, and nine
+    predictions that can be rejected.
+\end{itemize}
+Proofs are in \Cref{app:proofs}, those of the five laws in \Cref{app:fragility}.
+\Cref{app:reduced_form} contains a simulated clearing economy and a reduced-form
+model of crowding-out. The numbers for the laws come from
+\texttt{code/sdf/check\_sec5\_laws.py} and
+\texttt{check\_app\_fragility.py}. All other numbers and curves come from
+\texttt{check\_monograph.py}, which also runs
+\texttt{check\_v2\_breakthroughs.py}, \texttt{check\_v3\_audit.py} and
+\texttt{check\_v4\_referee.py}.

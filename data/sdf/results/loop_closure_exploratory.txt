@@ -1,0 +1,27 @@
+PART A. Theorem 5.4 with pool 1 = the paper's own Layer II investor
+A1  no ambiguity: max |2 dg/sigma_rel^2 - 1| = 2.1e-05 over 20000 random markets; alpha < 1 in 19996/20000
+    the 4 exceptions: sigma_rel^2 >= 1.0e+07, so 1 - alpha <= 7.3e-10, below rounding error
+    exact fractions, no rounding: 2 dg = sigma_rel^2 in 2000/2000 two-asset markets
+A2  with ambiguity: finite-mean rule nu < a(S - a - p'm/S) misclassifies 0/20000
+    paper's calibration dg = 3.0%, sigma_rel = 14%: 2 dg/sigma_rel^2 = 3.06 (growth-optimal pool 1 requires 1.00)
+    paper's calibration dg = 3.0%, sigma_rel = 20%: 2 dg/sigma_rel^2 = 1.50 (growth-optimal pool 1 requires 1.00)
+
+    One risky asset, S = 0.50, sigma = 16%, passive all-equity (p = 1), nu = 1%:
+    ambiguity a   Kelly fraction   alpha    E[Mel]     largest nu with finite mean
+        0.00          1.00        0.83    infinite     0.00%
+        0.05          0.90        1.11    finite       1.45%
+        0.10          0.80        1.49    finite       2.40%
+        0.17          0.66        2.31    finite       2.89%
+        0.25          0.50        4.09    finite       2.25%
+        0.30          0.40        3.50    finite       1.20%
+
+    Monte Carlo from the two wealth accounts (S = 0.5, sigma = 16%, p = 1, nu = 1%):
+    a = 0.00: mean log Y +0.848 (Gamma law +0.850), left-tail exponent 0.82 (alpha = 0.83)
+    a = 0.17: mean log Y +0.974 (Gamma law +0.972), left-tail exponent 2.06 (alpha = 2.31)
+
+PART B. Endogenous risk premium (market clearing sets it), log active pool
+     phi  sigma   nu      k     P(w<x), simulated / closed form, x doubling         slope (x small)
+     0.6   16%   0.5%    2.4   0.0002/0.0002  0.0015/0.0013  0.0128/0.0123  0.1243/0.1227   3.00
+     0.6   16%   2.0%    9.8   0.0001/0.0001  0.0007/0.0006  0.0055/0.0051  0.0447/0.0437   3.00
+     0.3   20%   2.0%    2.0   0.0002/0.0002  0.0015/0.0014  0.0134/0.0126  0.1286/0.1301   3.00
+     0.0   16%   5.0%    3.9   0.0002/0.0001  0.0013/0.0012  0.0108/0.0104  0.0970/0.0966   3.00

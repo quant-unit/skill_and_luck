@@ -79,3 +79,83 @@
      - **M28–M31 (`Thms. 5.3–5.4`, `Cor. 5.5`):** Framed explicitly as reduced-form wealth-selection models with constant wealth-normalized absorption; inserted the exact reversed-Brownian reciprocal occupation proof at $\nu = \Delta g$ (M29); fixed $\alpha = 1$ boundary ($p_{w_1}(0^+) = \beta < \infty$ while $\E[\Mel] = +\infty$, M30); credited Brunnermeier–Sannikov (2014, Prop. 3) accurately as analytical (M31).
      - **F05, F06, F07 (`Thm. 5.6`, Table 3, N09):** Stated `Thm. 5.6` explicitly in the continuous-time diffusive Itô limit (confirming discrete binary $25\%$ vs.\ $18.75\%$ gap in `check_v4_referee.py`), included the $D_2 = 0$ subgradient $\Sigma_R^{1/2}\overline{B}_2$, derived the exact non-symmetric Implicit Function Theorem clearing Jacobian $J_{\mathrm{clear}}$ with rank-1 epistemic Hessian (verified against nonlinear clearing finite differences to `6.44e-11`), and rebuilt Table 3 with fixed haircuts `h = (0.30, 0.45, 0.35, 0.80, 0.70)` achieving exact KKT complementary slackness (`Calm W2=40.000, slack=20.60, psi=0` vs.\ `Stress W2=13.923, slack=0.00, psi=0.045, |psi*slack|=0.00`, primal KKT `< 1e-14`), removing the inconsistent $\rho = 0.50$ $q_{\mathrm{crit}}$ claim.
   5. **Sections 6–8 & Appendix A.5–A.6 (M32–M43, N10):** Added physical-vs-pricing identification caveat (M32); credited Csiszár (1975) and fixed dual minimization $\psi(\lambda) - \lambda^\top c$ (M33, N10); imported exponential integrability into `Thm. 6.3(a)` and required two-sided exponential moments in `(b)` with exact Chen–Dou–Kogan matching conditions (M34–M36); reframed `Rem. 6.4` honestly as an open problem (M39); specified the continuous Brownian experiment, fixed-covariance Gaussian slice vs.\ full KL ball, and exact $\Delta t\sqrt{\chi^2/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}$ horizon scaling in `Thm. 6.5` (M37–M38); reframed `Thm. 7.1` as a *Structural Reduction Map* with explicit per-item proofs, proved `Prop. 7.2` explicitly, and corrected Prediction P6 from false monotonic OOS ranking to minimax worst-case unspanned distortion control (M40–M43).
+
+
+## Entry 5 — 2026-12-27: Exploratory — does Layer II restrict Layer III's crowding-out theorem?
+
+- **Question:** Theorem 5.4 treats \(\Delta g\) and \(\sigma_{\mathrm{rel}}\) as free. What is left of its phase diagram if pool 1 is the paper's own Layer II investor?
+- **Command:** `python3 code/sdf/explore_loop_closure.py` (about 20 seconds). **Output:** `data/sdf/results/loop_closure_exploratory.txt`.
+- **In the paper:** nothing yet. Exploratory, no proofs written.
+- **Result A (constant opportunities, both pools in the same market, \(a = \sqrt{2\bar\varepsilon}\), \(S\) = maximum Sharpe ratio):**
+  - Without ambiguity \(\Delta g = \tfrac12\sigma_{\mathrm{rel}}^2\) exactly, so \(\alpha = 1 - 2\nu/\sigma_{\mathrm{rel}}^2 < 1\) for every \(\nu > 0\). Regimes (i) and (ii) cannot occur. The calibrations in Section 5 have \(2\Delta g/\sigma_{\mathrm{rel}}^2 = 3.06\) and \(1.50\) instead of 1.
+  - With ambiguity \(\E[\Mel] < \infty \iff \nu < a\,(S - a - p^\top m/S)\).
+- **Result B (premium set by clearing, passive weight \(\phi < 1\) fixed, no leverage cap):** stationary for every \(\nu > 0\), density of \(Y\) proportional to \(Y^2(1+Y)^{k-2}e^{-kY}\) with \(k = 2\nu/((1-\phi)\sigma)^2\). Active leverage and the price of risk have tail index 3 for all parameters.
+- **Prior art found:** Brunnermeier–Sannikov (2014), Proposition 3, has the no-ambiguity part of A in their model (same existence condition with \(\nu = \rho - r\), density always infinite at zero). Their footnote 16 explains the contrast between A and B. The dynamics behind B for \(\phi = 0, \nu = 0\) are Basak–Cuoco (1998) and Hugonnier (2012), Eq. (23). Not found so far: the condition with ambiguity, and the closed-form law with inflows. Four web searches, not a full review.
+- **Limits:** In B the price-dividend ratio is constant, so B says nothing about \(\Mel\) itself. With a leverage cap or an elastic passive pool the index 3 fails.
+- **Wrong turn:** 4 of 20,000 random markets showed \(\alpha \ge 1\) without ambiguity. That was rounding in nearly singular covariance matrices; exact fractions give 2000 of 2000.
+
+
+## Entry 6 — 2026-12-27: Exploratory — a model-free law for the active share, and a fragility–bubble dichotomy
+
+- **Question:** Entry 5 used two special models. Is there a statement behind them that needs neither?
+- **Command:** `python3 code/sdf/explore_fragility_bubble.py` (about 10 seconds). **Output:** `data/sdf/results/fragility_bubble_exploratory.txt`.
+- **In the paper:** nothing yet.
+- **Setting:** continuous market, active pool holds the growth-optimal portfolio (GOP), passive portfolio arbitrary, inflow \(\nu(W_1+W_2)\,dt\) to the passive pool (or a fraction \(\nu\) of active capital converting), \(w\) = active share, \(E\) = passive portfolio over GOP.
+- **Law:** \(d(1/w) = \frac{1-w}{w}\,\frac{dE}{E} + \nu\,\frac1w\,dt\), so \(e^{-\nu t}/w_t\) is a local martingale. If \(E\) is a true martingale, \(\E[1/w_t] = e^{\nu t}/w_0\) whatever prices, premia and volatilities do.
+- **Dichotomy (proof sketch):** if \(E\) is a true martingale, the law gives \(\E[1/w_t] = e^{\nu t}\,\E[1/w_0]\), which no steady state with finite \(\E[1/w]\) can satisfy for \(\nu > 0\). So a steady state has infinite \(\E[1/w]\), or \(E\) is a strict local martingale (the passive portfolio carries a bubble), or active capital is not growth-optimal. With passive = cash the bubble case is \(\E[M] < 1/R_f\), Theorem 2.3(c).
+- **Checks:** law holds in a market with random premia, volatility, correlation and passive weights (e.g. 9.071, s.e. 0.043, against 9.061). It fails, as it should, when the active pool under-bets (4.260 against 6.074) and in the clearing model of Entry 5 (3.339 after 200 years against 182.0; closed-form steady state 3.354).
+- **Consequence for Entry 5:** result A is the "infinite mean" and "not growth-optimal" branches, result B is the bubble branch.
+- **Prior art:** numeraire property (Long 1990; Karatzas–Kardaras 2007); bubbles in limited participation (Hugonnier 2012); diversity implies relative arbitrage in Stochastic Portfolio Theory is a close cousin. The law and the dichotomy were not found in three web searches. Still to read: Hirano–Toda, "Bubble Necessity Theorem" (arXiv 2305.08268), Fernholz–Karatzas–Kardaras on diversity.
+- **Open:** jumps and binding constraints (only a supermartingale then); the link from \(1/w\) to \(\Mel\) needs the constant-absorption assumption of Theorem 5.4; power of any test on a single history.
+
+
+## Entry 7 — 2026-12-27: Peak fragility theorem (Appendix B): proof and attempts to break it
+
+- **Question:** Does the dichotomy of Entry 6 survive a full proof and a serious attack?
+- **Command:** `python3 code/sdf/check_app_fragility.py` (about 15 seconds). **Outputs:** `data/sdf/results/app_fragility.txt`, `fig_fragility_tail.dat`, `fig_fragility_peak.dat`.
+- **In the paper:** new Appendix B, `tex/sdf/app_fragility.tex`. The main text is unchanged. `main.tex` has one new `\input` line, `references.bib` six new entries.
+- **Verdict:** the dichotomy is correct but was the wrong headline. In the clearing economy the "bubble" case turns into the "infinite mean" case as soon as trading is discrete (yearly, quarterly, monthly; limit tail index 0.972, 0.993, 0.998). The statement that covers both is \(\E[\sup_{s\le T} 1/w_s] = \infty\) for every \(T\).
+- **New results:**
+  - Exact identity \(1/w_t = (1/w_0)\,e^{A_t}\,V^m_t/V^a_t\), any portfolios, jumps allowed (error 8e-15 on 200 random paths). It replaces the stochastic calculus of Entry 6.
+  - Floor: \(\Plaw(\min_{s\le T} w_s \le x) \ge (1-e^{-\nu T})\,x\) with continuous prices.
+  - Peak law: \(K\,\Plaw(\max_{s\le T} 1/w_s \ge K) \to \nu T\,\E[1/w]\). Clearing economy, one year: 6.88e-5 against 6.71e-5 at \(K=1000\), but 8.5e-4 against 6.7e-4 at \(K=100\), so convergence is slow. The exact solution is confirmed by 800,000 simulated paths (0.1758, s.e. 0.0004, against 0.1765; 0.00917, s.e. 0.00011, against 0.00911).
+  - Cost of a finite peak: active capital gives up at least \(\nu^2/(2\bar s^2)\) of log growth, weighted by \((1-w)/w\).
+  - In scalar steady states a finite mean and the bubble case are equivalent.
+- **What breaks it:** entry of active capital when it is scarce, higher payouts of passive capital (Entry 6 missed this: the relevant flow is net of payouts), under-betting, binding leverage caps. With a learning investor the law holds only on average over the prior.
+- **Wrong turns:** the first scalar example with infinite mean had no steady state (volatility 10%, now 30%). The first leverage-cap example had infinite variance, so the sample mean was 3% off (volatility 20%, now 15%).
+- **Consequence for Theorem 5.4:** growth-optimal active capital with constant opportunities is always in regime (iii) or (iv). The calibrations in Section 5 (\(\Delta g = 3\%\), \(\sigma_{\mathrm{rel}} = 14\%\) or \(20\%\)) have \(2\Delta g/\sigma_{\mathrm{rel}}^2 = 3.06\) and \(1.50\) instead of 1, so their active capital is not growth-optimal.
+- **Prior art read:** Hugonnier (2012), Larsen (2026, opening), Fernholz–Karatzas overview (Section 6.1), Mijatović–Urusov (Theorem 2.1, Corollary 2.2), Hirano–Toda (Theorem 2), Elworthy–Li–Yor (1997, pp. 113–115). Their Theorem 1 already gives \(x\,\Plaw(\sup M \ge x) \to \E[M_0 - M_\infty]\) with the same stopping argument. The peak law applies it to a steady state with inflow and is credited that way in Appendix B. Not found so far: the infinite expected peak for the active share and the cost of a finite peak. This is not a full literature review.
+- **Open:** probability bounds with jumps; whether entry is strong enough in the data.
+
+## Entry 8 — 2026-12-27: The laws of passive flow (new abstract, new Section 5)
+
+- **Question:** Can Section 5 be rebuilt around results that follow from Layer II alone, without prescribing the growth advantage of active capital?
+- **Command:** `VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_sec5_laws.py` (about 40 s) and `python3 code/sdf/check_app_fragility.py` (about 15 s). Output: `sec5_laws.txt`, `fig_sec5_average.dat`, `fig_sec5_indices.dat`, `fig_sec5_selection.dat`.
+- **Results:**
+  - Premium formula `b = c m + (1/w - 1) c (m - p)`: error 5e-15 in 2,000 random markets with 1 to 8 assets.
+  - `E[Theta^2] = 2 E[nu]`: relative error below 1e-8 in 21 one-tree economies, 0.060000 against 0.060000 with two regimes.
+  - Balance-sheet simulation without any law imposed (three assets, return-chasing passive investors, performance-chasing flows): 0.0480 (s.e. 0.0003) against 0.0477, outperformance 2.389% against a flow of 2.386%.
+  - Fundamental value: weighted average 0.81871 and 0.54881 at 10 and 30 years, against `exp(-nu T)` = 0.81873 and 0.54881.
+  - Tail indices `2/f + 1` on a date and `2/f - 1` within a period: three decimals for f = 0.5 to 1.5; at f = 1.75 the second index is 0.139 against 0.143 (slow convergence).
+  - Doubt about the drift does not change the indices at f = 1 (3.000 and 1.000 for sqrt(2 eps) = 4.5%, 10%, 20%).
+  - Selection: the growth-optimal investor holds 90% of active capital after 500 years and 98% after 1,000.
+- **Wrong turns:**
+  - The two-regime and recovery solvers first gave nonsense because the diffusion was evaluated at cell faces, which adds a spurious drift. Fixed with cell-centred rates.
+  - The balance-sheet simulation first contradicted Law 2: 0.10 and 0.59 instead of 0.048 with fixed steps of 0.02 and 0.01 years. The law is right in continuous trading, but at fixed trading dates `E[1/w]` is infinite (Proposition B.8), hence `E[Theta^2]` too. Steps that shrink with `1/Theta^2` give the law. The text now states that Law 2's average needs continuous trading. (The outperformance printed for fixed dates uses the continuous-time growth formula and is not a violation of Law 1, which is an accounting identity.)
+  - Expected that ambiguity would make peaks finite, since it lowers the bet. It does not (Proposition B.5).
+- **Place in the paper:** abstract, Section 5, Appendix B. The simulation and the reduced-form crowding-out models of the old Section 5 moved unchanged to Appendix C. Renumbering: Theorem 5.1 -> 5.7, Proposition 5.2 -> C.1, Theorem 5.3 -> C.2, 5.4 -> C.3, Corollary 5.5 -> C.4, Theorem 5.6 -> 5.8. Older log entries and the printed output of older scripts keep the old numbers.
+- **Literature:** no earlier statement of the 2 nu law, the critical-point theorem or the decay law found in targeted searches; Garleanu and Panageas (2023), Kwon and Larsen (2025) and Haddad (2014) were searched for them. This is not a full review.
+- **Open:** critical point and selection for many assets; entry of active capital; a proxy for growth-optimal wealth to take the laws to data.
+
+## Entry 9 — 2026-12-27: Introduction and conclusion led by the five laws
+
+- **Question:** Can the introduction and conclusion lead with the laws without claiming more than the theorems state?
+- **Command:** none; text only. No new numbers. The 90% after 500 years in the introduction is S6 of `sec5_laws.txt` (0.897).
+- **Changed:** `sec1_intro.tex`, `sec8_conclusion.tex`, one new entry in `references.bib` (Haddad, Huebner and Loualiche 2025, checked on Crossref; only the abstract was read). Sections 2 to 7, the abstract and the appendices are unchanged.
+- **Predictions renumbered:** P1 to P4 are new and come from the laws. Old P1, P2, P3, P5, P6 are now P5, P6, P7, P8, P9. Old P4 (multiplier tails) is part of the new P4. The open program (old P7) is now a list of four problems, with market data first.
+- **Wrong turns (first draft claimed too much, corrected against the theorem texts):**
+  - Law 5 was stated for "competition" in general. Theorem 5.6 needs constant fractions, one of them growth-optimal, and it is slow.
+  - The tail indices differ by two only for a constant bet below twice the GOP.
+  - Laws 2 to 4 were stated without the steady state, and Law 4 was said to rule out a risk-neutral measure without bounded market volatility.
+  - The exponential error of multi-period kernels needs i.i.d. one-period errors.
+- **Open:** the laws have not been tested on market data; P1 to P4 need a proxy for growth-optimal capital.

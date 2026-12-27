@@ -1,0 +1,75 @@
+N1  max error of the log identity over 200 random paths with jumps: 8.2e-15
+N2  constant coefficients, one asset, S = 0.50, sigma = 16%, passive all-equity, nu = 1%
+    GOP          kap =  0.0000, tail index alpha = 0.827, E[1/w] = inf
+    2/3 of GOP   kap =  0.0289, tail index alpha = 2.257, E[1/w] = 1.529, kap E[Z] = 0.015294 = nu E[1/w] = 0.015294
+    half of GOP  kap =  0.0225, tail index alpha = 4.086, E[1/w] = 1.800, kap E[Z] = 0.018000 = nu E[1/w] = 0.018000
+    entry nu = 2%, eta = 1%, s = 20%: E[1/w] = 2.4142, E[nu_t/w] = -1.7e-18
+    entry nu = 5%, eta = 2%, s = 30%: E[1/w] = 2.7336, E[nu_t/w] = -6.9e-18
+N3  clearing economy (phi, sigma, nu): mean of 1/w and leakage
+    (0.6, 16%, 2.0%): k = 9.766, c/k = 3.353564, E[1/w] = 3.353564, nu E[1/w] = 0.067071, boundary leakage s^2 c/2 = 0.067071
+    (0.6, 16%, 0.5%): k = 2.441, c/k = 2.116483, E[1/w] = 2.116483, nu E[1/w] = 0.010582, boundary leakage s^2 c/2 = 0.010582
+    (0.0, 16%, 5.0%): k = 3.906, c/k = 2.442904, E[1/w] = 2.442904, nu E[1/w] = 0.122145, boundary leakage s^2 c/2 = 0.122145
+N4  dU = nu U dt + v0 (U-1) U^q dB: E[U 1(U<M)] for M = 1e2, 1e4, 1e8, 1e16 (nu = 2%, v0 = 30%)
+    q = 0.0: 6.905, 53.7, 3219, 1.157e+07   -> diverges
+    q = 0.1: 4.002, 6.823, 9.177, 9.69   -> converges
+    q = 0.5: 1.775, 1.782, 1.782, 1.782   -> converges
+    q = 1.0: 1.422, 1.422, 1.422, 1.422   -> converges
+N5  Bayesian log investor, 15 years, nu = 2%: mean of 1/w = 4.504 (s.e. 0.004), law 4.500
+    same rule, true drift fixed at the prior mean: 4.421 (s.e. 0.003)
+N6  discrete trading, clearing economy phi = 0.6, sigma = 16%, nu = 2%
+    step 1.0000 yr: one-step law max rel. error 8.9e-16, active wealth positive: True, limit tail index q* = 0.9720 (600 iterations)
+      local tail index at w = 0.2: 2.35, 0.1: 1.70, 0.05: 1.31, 0.01: 1.04, 0.001: 0.98, 1e-05: 0.97
+      P(w<x), discrete / continuous: 0.1: 2.67e-02/1.24e-02, 0.05: 8.21e-03/1.46e-03, 0.02: 2.56e-03/8.99e-05, 0.01: 1.19e-03/1.11e-05, 0.001: 1.16e-04/1.09e-08
+      E[1/w; w > 10^-e]: e=2: 3.7479, e=3: 4.0184, e=4: 4.2873, e=6: 4.8787, e=8: 5.5516
+    step 0.2500 yr: one-step law max rel. error 6.7e-16, active wealth positive: True, limit tail index q* = 0.9928 (1800 iterations)
+      local tail index at w = 0.2: 2.81, 0.1: 2.37, 0.05: 1.70, 0.01: 1.13, 0.001: 1.01, 1e-05: 0.99
+      P(w<x), discrete / continuous: 0.1: 1.61e-02/1.24e-02, 0.05: 3.13e-03/1.46e-03, 0.02: 7.09e-04/8.99e-05, 0.01: 2.96e-04/1.11e-05, 0.001: 2.60e-05/1.09e-08
+      E[1/w; w > 10^-e]: e=2: 3.4545, e=3: 3.5200, e=4: 3.5795, e=6: 3.6995, e=8: 3.8238
+    step 0.0833 yr: one-step law max rel. error 8.9e-16, active wealth positive: True, limit tail index q* = 0.9976 (4800 iterations)
+      local tail index at w = 0.2: 2.97, 0.1: 2.75, 0.05: 2.22, 0.01: 1.20, 0.001: 1.02, 1e-05: 1.00
+      P(w<x), discrete / continuous: 0.1: 1.37e-02/1.24e-02, 0.05: 2.04e-03/1.46e-03, 0.02: 3.01e-04/8.99e-05, 0.01: 1.08e-04/1.11e-05, 0.001: 8.46e-06/1.09e-08
+      E[1/w; w > 10^-e]: e=2: 3.3867, e=3: 3.4102, e=4: 3.4296, e=6: 3.4677, e=8: 3.5062
+      step 1.00 yr, 40,000 simulated economies after 200 years: sample mean 4.186, true mean 182.0
+      step 0.25 yr, 40,000 simulated economies after 200 years: sample mean 3.546, true mean 182.0
+N7  log investor capped at 100% stock, passive in cash, 3% converts per year: E[Rf/R] = 0.9441, slope of growth at the cap = +0.0559 (cap binds)
+    E[1/w] = (1-r)/(1-g-r) = 2.1593, simulated 2.1610
+N9  passive pays out 4 points a year more, nu = 2%, s = 20%, active GOP: E[1/w] = 2.0000 (formula 2.0000), E[nu_t/w] = 2.0e-14
+N8  chance that 1/w reaches K within T years, from a steady-state start (nu = 2%)
+    clearing, 900 cells: E[1/w] = 3.3536
+      K =      5, T =   1: exact 1.7645e-01, peak law 1.3414e-02, bound 1.1456e-01, floor 3.9603e-03, bound holds: True
+      K =      5, T =  10: exact 3.7083e-01, peak law 1.3414e-01, bound 1.9787e-01, floor 3.6254e-02, bound holds: True
+      K =     20, T =   1: exact 9.1135e-03, peak law 3.3536e-03, bound 4.7391e-03, floor 9.9007e-04, bound holds: True
+      K =     20, T =  10: exact 4.7259e-02, peak law 3.3536e-02, bound 3.1462e-02, floor 9.0635e-03, bound holds: True
+      K =    100, T =   1: exact 8.5165e-04, peak law 6.7071e-04, bound 6.7480e-04, floor 1.9801e-04, bound holds: True
+      K =    100, T =  10: exact 7.2234e-03, peak law 6.7071e-03, bound 6.0871e-03, floor 1.8127e-03, bound holds: True
+      K =   1000, T =   1: exact 6.8772e-05, peak law 6.7071e-05, bound 6.6416e-05, floor 1.9801e-05, bound holds: True
+      K =   1000, T =  10: exact 6.7579e-04, peak law 6.7071e-04, bound 6.0791e-04, floor 1.8127e-04, bound holds: True
+    clearing, 1800 cells: E[1/w] = 3.3536
+      K =      5, T =   1: exact 1.7645e-01, peak law 1.3414e-02, bound 1.1456e-01, floor 3.9603e-03, bound holds: True
+      K =      5, T =  10: exact 3.7083e-01, peak law 1.3414e-01, bound 1.9787e-01, floor 3.6254e-02, bound holds: True
+      K =     20, T =   1: exact 9.1136e-03, peak law 3.3536e-03, bound 4.7391e-03, floor 9.9007e-04, bound holds: True
+      K =     20, T =  10: exact 4.7259e-02, peak law 3.3536e-02, bound 3.1462e-02, floor 9.0635e-03, bound holds: True
+      K =    100, T =   1: exact 8.5166e-04, peak law 6.7071e-04, bound 6.7480e-04, floor 1.9801e-04, bound holds: True
+      K =    100, T =  10: exact 7.2234e-03, peak law 6.7071e-03, bound 6.0871e-03, floor 1.8127e-03, bound holds: True
+      K =   1000, T =   1: exact 6.8773e-05, peak law 6.7071e-05, bound 6.6416e-05, floor 1.9801e-05, bound holds: True
+      K =   1000, T =  10: exact 6.7579e-04, peak law 6.7071e-04, bound 6.0791e-04, floor 1.8127e-04, bound holds: True
+    q = 0.5, v0 = 30%: E[1/w] = 1.7824
+      K =      5, T =   1: exact 4.3957e-02, peak law 7.1297e-03, bound 2.6107e-02, floor 3.9603e-03, bound holds: True
+      K =      5, T =  10: exact 1.3144e-01, peak law 7.1297e-02, bound 7.7614e-02, floor 3.6254e-02, bound holds: True
+      K =     20, T =   1: exact 4.6307e-03, peak law 1.7824e-03, bound 2.7678e-03, floor 9.9007e-04, bound holds: True
+      K =     20, T =  10: exact 2.2763e-02, peak law 1.7824e-02, bound 1.6825e-02, floor 9.0635e-03, bound holds: True
+      K =    100, T =   1: exact 5.2880e-04, peak law 3.5648e-04, bound 3.9138e-04, floor 1.9801e-04, bound holds: True
+      K =    100, T =  10: exact 3.8452e-03, peak law 3.5648e-03, bound 3.2565e-03, floor 1.8127e-03, bound holds: True
+      K =   1000, T =   1: exact 3.8714e-05, peak law 3.5648e-05, bound 3.5675e-05, floor 1.9801e-05, bound holds: True
+      K =   1000, T =  10: exact 3.6069e-04, peak law 3.5648e-04, bound 3.2335e-04, floor 1.8127e-04, bound holds: True
+    q = 0, v0 = 30%: E[1/w] = inf
+      K =      5, T =   1: exact 3.6015e-01, peak law inf, bound 3.2491e-01, floor 3.9603e-03, bound holds: True
+      K =      5, T =  10: exact 4.5984e-01, peak law inf, bound 3.7284e-01, floor 3.6254e-02, bound holds: True
+      K =     20, T =   1: exact 1.5750e-01, peak law inf, bound 1.4165e-01, floor 9.9007e-04, bound holds: True
+      K =     20, T =  10: exact 2.0532e-01, peak law inf, bound 1.6780e-01, floor 9.0635e-03, bound holds: True
+      K =    100, T =   1: exact 6.3485e-02, peak law inf, bound 5.7069e-02, floor 1.9801e-04, bound holds: True
+      K =    100, T =  10: exact 8.3147e-02, peak law inf, bound 6.8169e-02, floor 1.8127e-03, bound holds: True
+      K =   1000, T =   1: exact 1.7608e-02, peak law inf, bound 1.5827e-02, floor 1.9801e-05, bound holds: True
+      K =   1000, T =  10: exact 2.3085e-02, peak law inf, bound 1.8941e-02, floor 1.8127e-04, bound holds: True
+    clearing, simulated 800,000 paths, K = 5, T = 1: 1.7579e-01 (s.e. 4.3e-04)
+    clearing, simulated 800,000 paths, K = 20, T = 1: 9.1677e-03 (s.e. 1.1e-04)

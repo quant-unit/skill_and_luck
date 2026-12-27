@@ -1,0 +1,13 @@
+T1  random premia, volatility, correlation and passive weights; active = GOP
+    nu = 2%,  10 years: mean of 1/w = 4.065 (s.e. 0.008), law 4.071
+    nu = 2%,  30 years: mean of 1/w = 6.198 (s.e. 0.059), law 6.074
+    nu = 5%,  20 years: mean of 1/w = 9.071 (s.e. 0.043), law 9.061
+T2  same market, active pool bets only a fraction of the GOP
+    fraction 0.7, 30 years: mean of 1/w = 4.260 (s.e. 0.006), GOP law 6.074
+    fraction 0.5, 30 years: mean of 1/w = 4.695 (s.e. 0.004), GOP law 6.074
+T3  premium set by clearing, active = GOP, steady state exists
+    nu = 2%,  25 years: mean of 1/w = 3.519 (s.e. 0.015), law 5.5, steady state c/k = 3.354
+    nu = 2%, 100 years: mean of 1/w = 3.376 (s.e. 0.014), law 24.6, steady state c/k = 3.354
+    nu = 2%, 200 years: mean of 1/w = 3.339 (s.e. 0.013), law 182.0, steady state c/k = 3.354
+T4  k * integral = 1 (missing mean equals inflow)
+    k = 0.5: 1.00000000, k = 2.0: 1.00000000, k = 9.8: 1.00000000
