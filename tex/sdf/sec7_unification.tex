@@ -1,0 +1,130 @@
+% ==============================================================================
+% SECTION 7: GRAND UNIFICATION — NESTING THEOREMS & OPERATIONAL RULES
+% ==============================================================================
+\section{Grand Unification: Exact Nesting Theorems and Operational Rules}\label{sec:unification}
+
+A genuinely foundational framework in mathematical finance must not merely
+criticize earlier theories; it must contain them as exact degenerate special
+cases and reveal precisely which real-world friction, finite-capacity bound,
+epistemic limit, or dynamic state each classical paradigm set to zero. We now
+state and prove the Grand Nesting Theorem of Capital-Dynamics Asset Pricing
+and extract three concrete operational decision rules.
+
+\subsection{The Grand Nesting Theorem}
+
+Let a \emph{Closed-Loop Capital-Dynamics Market System} be denoted by
+\begin{equation}\label{eq:cd_system}
+  \calS \;=\; \Big(\calB,\; \Phi,\; W_0,\; C,\; \calP(\varepsilon),\; \big\{(W_{k,t}, \phi_{k,t}, \zeta_k, \nu_k, \sigma_{\mathrm{rel}})\big\}_{k=1}^K\Big),
+\end{equation}
+uniting Layer~I's funding schedule \(\calB\) and pathwise simplex geometry
+\(\Phi\), Layer~II's num{\'e}raire-free finite-capital primal valuation
+\(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) with impact cost \(C(\theta)\) and
+Merton--\(\chi^2\) epistemic ball \(\calP(\varepsilon)\), and Layer~III's
+closed-loop \(N\)-asset capital ecology and stochastic wealth selection.
+
+\begin{theorem}[Grand Nesting Theorem of Capital-Dynamics Asset Pricing]\label{thm:grand_nesting}
+Each of the seven major asset pricing paradigms of modern finance is
+recovered as an exact mathematical limit of \(\calS\):
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Classical Linear SDF and FTAP \citep{HarrisonKreps1979,HansenRichard1987,DelbaenSchachermayer1994,Cochrane2005}:}
+    Take Layer~II with symmetric funding \(r_t^- = r_t^+\), zero impact
+    \(C \equiv 0\) (\(\kappa_0 = 0\) in \Cref{thm:ftap_fc}), infinite
+    balance-sheet capital \(q/W_0 \to 0\), zero epistemic radius
+    \(\varepsilon \to 0\), complete spanning (\(X_\perp = 0\)), NFLVR, and
+    frozen Layer~III wealth shares. Then
+    \(\pi_{\mathrm{G}}^+(X; 0^+, \infty) = \pi_{\mathrm{G}}^-(X; 0^+, \infty) = \E^{\Plaw_0}[M X]\)
+    for the unique linear SDF \(M = 1/R_T^*\) satisfying
+    \(\E^{\Plaw_0}[M] = 1/R_f\).
+  \item \textbf{Black--Scholes--Merton / Risk-Neutral Pricing \citep{BlackScholes1973,HarrisonPliska1981}:}
+    Specialize Limit~(1) to a continuous-time complete diffusive market with
+    dynamic frictionless replication of redundant claims \(X\). Then
+    \(\Pi_{t,T}^+(X;q)/q = \Pi_{t,T}^-(X;q)/q = \E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\).
+  \item \textbf{Benchmark Approach / Growth-Optimal Pricing \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007}:}
+    Take Limit~(1) while dropping NFLVR in favor of minimal viability
+    \(\mathrm{NA}_1\): Layer~II collapses via \Cref{thm:finite_cap_exist}(b)
+    to endogenous real-world GOP pricing \(\E^{\Plaw_0}[X/R_T^*]\) even under
+    strict-local-martingale bubbles. Equivalently, in Layer~III, shut off
+    exogenous inflows (\(\nu \to 0\)) with a growth-optimal pool present and
+    send \(t \to \infty\): Darwinian selection drives ecological clearing
+    prices to Benchmark/GOP prices asymptotically (\Cref{thm:darwinian}).
+  \item \textbf{Conic Finance and Good-Deal Bounds \citep{JouiniKallal1995,CochraneSaaRequejo2000,BernardoLedoit2000,JaschkeKuchler2001,MadanCherny2010}:}
+    Send finite-capital curvature \(q/W_0 \to 0\) and quadratic impact
+    \(\Lambda \to 0\) while retaining epistemic radius \(\varepsilon > 0\)
+    and positively homogeneous proportional spreads
+    \(C(\theta) = \sum_k \phi_k |\theta_k|\): \Cref{thm:primal_dual}(b)
+    recovers exact positively homogeneous conic bid--ask corridors.
+  \item \textbf{Stochastic Portfolio Theory \citep{Fernholz2002,PalWong2016}:}
+    Restrict \(\calS\) to Layer~I's pathwise simplex \(\Delta_+^N\) and
+    concave generating function \(\Phi\), recovering the exact measure-free
+    master equation \eqref{eq:spt_master}.
+  \item \textbf{Demand-System and Inelastic Markets \citep{KoijenYogo2019,GabaixKoijen2021}:}
+    Restrict \(\calS\) to Layer~III's clearing equation
+    \eqref{eq:ecology_clearing} at exogenous fixed wealth shares \(w_t\),
+    suppressing Layer~II finite-capital primal optimization and Layer~III
+    stochastic wealth selection (\Cref{thm:stoch_crowding}).
+  \item \textbf{Representative-Agent CAPM \citep{Sharpe1964,Lucas1978,Breeden1979}:}
+    In the closed-loop \(N\)-asset Master Equation (\Cref{thm:nasset_master}),
+    set passive share \(s_{1,t} = 0\), net flows \(\Delta F_t = 0\),
+    epistemic radius \(\varepsilon_t = 0\), slack collateral
+    \(\psi_{\mathrm{surv},t} = 0\), and unlevered active wealth
+    \(W_{2,t} = M_{\mathrm{tot},t}\) (\(\gamma_{\mathrm{eff}} = 1\)):
+    \eqref{eq:nasset_master} reduces identically to the CAPM relation
+    \(\E_t[R_{t+1} - R_{f,t}\ones] = \Sigma_{R,t}\mu_t\).
+\end{enumerate}
+\end{theorem}
+
+\Cref{tab:nesting_summary} displays this unified genealogy across all seven
+paradigms.
+
+\begin{table}[htbp]
+\centering
+\caption{Grand Nesting Map (\Cref{thm:grand_nesting}): exact degenerate limits recovering seven classical and modern asset pricing paradigms from Capital-Dynamics Asset Pricing.}
+\label{tab:nesting_summary}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{2.2cm}L{4.2cm}Y@{}}
+\toprule
+Paradigm & Active Layer(s) & Parameters Sent to Degenerate Limit & Core Failure Outside Its Limit \\
+\midrule
+Classical SDF / FTAP & Layer~II (dual) & \(r^-=r^+, C=0\,(\kappa_0=0), q/W_0\to 0, \varepsilon\to 0, X_\perp=0\), NFLVR & Indeterminate off \(\calX\); cubic RMT explosion; breaks under impact or bubbles \\
+Black--Scholes (\(\Qlaw\)) & Layer~II (dual) & Linear SDF + complete diffusive dynamic spanning & Erases physical drift \(\mu\); inapplicable to allocation or XVA \\
+Benchmark / GOP & Layer~II or III & \(C=0, q/W_0\to 0, \varepsilon\to 0\) under \(\mathrm{NA}_1\); or Layer~III \(\nu=0, t\to\infty\) & Finite-sample GOP unidentifiable; stochastic crowding-out for \(\nu > 0\) \\
+Conic / Good-Deal & Layer~II & \(q/W_0\to 0, \Lambda\to 0\), exogenous cone \(\calA\) & Ignores finite-capital volatility drag, impact \(\Lambda\), and equilibrium clearing \\
+Stochastic Portfolio Th. & Layer~I & Measure-free simplex identity only & Does not price cash-flow streams or model balance-sheet clearing \\
+Demand-System / IMH & Layer~III (static) & Fixed \(w_t\), reduced-form demand elasticities & Lacks primal replication bounds and stochastic Gamma/Inverse-Gamma selection \\
+Rep.\ Agent / CAPM & Layer~III & \(s_1=0, \Delta F=0, \varepsilon=0, \psi=0, \gamma_{\mathrm{eff}}=1\) & Aggregation fails; relies on unobservable dark-matter preferences \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Operational Decision Rules for Real-World Finance}
+
+\begin{proposition}[Operational Decision Rules]\label{prop:operational_rules}
+Under the Closed-Loop Capital-Dynamics framework \(\calS\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Pricing an illiquid or institutional block of size \(q\) on capital \(W_0\):}
+    Compute the minimum-entropy baseline \(\Plaw^*\) from observable liquid
+    moments (\Cref{thm:min_entropy}), calibrate the epistemic radius
+    \(\varepsilon_{1-\alpha} = \frac{\Delta t}{2T_{\mathrm{hist}}}\chi^2_{d,1-\alpha}\)
+    (\Cref{thm:merton_eps}), and solve the num{\'e}raire-free primal growth
+    program \eqref{eq:growth_primal_def} (or its local tangent
+    \eqref{eq:primal_def} with endogenous clearing impact
+    \(\Lambda_t^{\mathrm{eq}}(w_t)\)) to obtain actionable quotes
+    \([\pi_{\mathrm{G}}^-(X;q,W_0), \pi_{\mathrm{G}}^+(X;q,W_0)]\). A
+    transaction is capital-accretive strictly when the market price lies
+    outside this corridor.
+  \item \emph{Quantifying investable anomaly capacity:}
+    Instead of testing whether an anomaly violates a zero-capacity linear
+    SDF, evaluate its dollar arbitrage capacity \(\kappa(p)\) via
+    \Cref{thm:ftap_fc} under empirical impact \(C(\theta)\) (quadratic or
+    Bouchaud \(3/2\)-power), allocating research and capital only when
+    \(\kappa(p)\) exceeds fixed operational and learning costs.
+  \item \emph{Cross-sectional expected returns and fragility stress-testing:}
+    Decompose cross-sectional expected excess returns using the four-term
+    Master Equation \eqref{eq:nasset_master} and monitor proximity to the
+    stochastic fragility boundary
+    \(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2 = 1\)
+    (\Cref{thm:stoch_crowding}) and Minsky threshold \(w_{\mathrm{crit}}\),
+    anticipating simultaneous jumps in \(\Lambda_t^{\mathrm{eq}}\), collapses
+    in \(q_{\mathrm{crit}}\), and bid--ask blowouts before crises hit.
+\end{enumerate}
+\end{proposition}

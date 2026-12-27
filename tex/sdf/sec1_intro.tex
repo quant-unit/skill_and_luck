@@ -1,0 +1,213 @@
+% ==============================================================================
+% SECTION 1: INTRODUCTION — THE CRISIS OF THE DUAL PARADIGM
+% ==============================================================================
+\section{Introduction: The Crisis of the Dual Paradigm}\label{sec:intro}
+
+Modern asset pricing rests on a remarkably compact orthodoxy. Since the
+foundational syntheses of \citet{HarrisonKreps1979},
+\citet{HarrisonPliska1981}, \citet{HansenRichard1987},
+\citet{DelbaenSchachermayer1994}, and \citet{Cochrane2005}, the entire
+discipline---equities, fixed income, derivatives, macro-finance, and
+corporate valuation---has been organized around a single linear pricing
+equation:
+\begin{equation}\label{eq:sdf_master}
+  p_t(x_{t+1}) \;=\; \E_t^{\Plaw}\!\left[M_{t,t+1}\, x_{t+1}\right],
+\end{equation}
+accompanied by its normalization on a nominal risk-free asset,
+\(\E_t^{\Plaw}[M_{t,t+1}] = 1/R_{f,t}\), its risk-neutral twin
+\(p_t(x_{t+1}) = R_{f,t}^{-1}\E_t^{\Qlaw}[x_{t+1}]\), and an expanding
+taxonomy of representative-agent utility specifications for \(M_{t,t+1}\).
+
+At first sight, \eqref{eq:sdf_master} is deeply seductive. It unifies
+disparate models under one algebraic roof, links cross-sectional expected
+returns to covariances via
+\(\E_t[R_{i,t+1}] - R_{f,t} = -R_{f,t}\Cov_t(M_{t,t+1}, R_{i,t+1})\),
+and yields elegant diagnostic inequalities such as the
+\citet{HansenJagannathan1991} volatility bound. On closer mathematical and
+economic inspection, however, the stochastic discount factor (SDF) exhibits
+a troubling duality of its own: it is \emph{almost trivial} as a
+representation of one-period linearity, yet \emph{surprisingly unhelpful} as
+an operational or multi-period theory of how real capital markets price risk.
+
+The thesis of this monograph is sharp, uncompromising, and constructive.
+The SDF is not a primitive law of finance; it is the \emph{local dual tangent
+hyperplane} of a five-way degenerate limit:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Infinite demand elasticity (conic scalability):} trades and
+    capital flows can be scaled arbitrarily without moving clearing prices;
+  \item \emph{Zero trading and funding frictions:} borrowing and lending occur
+    at one unique rate \(R_f\), with zero bid--ask spreads, collateral
+    haircuts, or capacity impact;
+  \item \emph{Complete spanning:} every cash-flow stream is statically or
+    dynamically redundant;
+  \item \emph{Known physical probability law \(\Plaw\):} investors face zero
+    finite-sample drift-estimation error or structural ambiguity;
+  \item \emph{Frozen wealth-distribution dynamics:} heterogeneous balance
+    sheets collapse into a single static representative agent.
+\end{enumerate}
+Whenever \emph{any one} of these five idealizations fails---as all five do in
+every real capital market---the textbook SDF either ceases to exist as a
+linear functional, explodes cubically in high dimensions as \(N/T \to 1\),
+loses uniqueness across unspanned claims, or becomes observationally
+indistinguishable from subjective belief error.
+
+Most fundamentally, the classical Fundamental Theorem of Asset Pricing
+(FTAP: no arbitrage \(\iff\) existence of a positive linear SDF) is an
+\emph{infinite-liquidity theorem}. Its proof relies critically on conic
+scalability: any positive-profit trade can be scaled by \(10^9\) at unchanged
+prices to create an infinite money pump. The moment trading faces any
+superlinear execution or price impact \(C(\theta)\)---whether quadratic
+\citet{Kyle1985} impact or empirical \(3/2\)-power impact
+\citep{BouchaudEtAl2018}---large trades self-extinguish, every price vector
+becomes viable without an SDF, and binary ``no arbitrage'' must be replaced
+by a quantitative law of \emph{finite dollar arbitrage capacity}.
+
+\subsection{Why Existing Patches Remain Fragmented}
+
+Rather than questioning the dual linear architecture itself, the past three
+decades of asset pricing have bolted specialized patches onto
+\eqref{eq:sdf_master}. Consumption-based macro-finance confronted the equity
+premium puzzle \citep{MehraPrescott1985} by replacing time-separable power
+utility \citep{Lucas1978,Breeden1979} with external habits
+\citep{CampbellCochrane1999}, recursive preferences plus persistent
+long-run growth shocks \citep{EpsteinZin1989,BansalYaron2004}, ambiguity
+aversion \citep{HansenSargent2008}, or intermediary net-worth constraints
+\citep{HeKrishnamurthy2013,BrunnermeierSannikov2014}. Because aggregate
+preferences do not generically exist \citep{Gorman1953}, each anomaly
+triggered a bespoke utility function whose parameters are unobservable and
+fragile out of sample---what \citet{ChenDouKogan2024} aptly formalize as
+``economic dark matter.''
+
+Simultaneously, four powerful alternative research streams grew up largely
+outside mainstream SDF orthodoxy:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Real-world num{\'e}raire and viability pricing}
+    \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007,KaratzasKardaras2021,Platen2025BenchmarkNeutral}
+    replaced equivalent risk-neutral measures \(\Qlaw\) with the
+    growth-optimal portfolio (GOP) under \(\Plaw\), surviving asset bubbles
+    under minimal viability (\(\mathrm{NA}_1\)), yet still facing
+    finite-sample identification limits and incomplete-market non-uniqueness;
+  \item \emph{Conic, good-deal, and convex risk-measure pricing}
+    \citep{JouiniKallal1995,ArtznerDelbaenEberHeath1999,BernardoLedoit2000,CochraneSaaRequejo2000,JaschkeKuchler2001,FollmerSchied2002,MadanCherny2010}
+    abandoned linear point prices in favor of bid--ask cones, yet rarely
+    coupled those cones to finite balance-sheet capital, statistical learning,
+    or endogenous market clearing;
+  \item \emph{Pathwise and game-theoretic finance}
+    \citep{deFinetti1974,Fernholz2002,PalWong2016,CuchieroSchachermayerWong2019,ShaferVovk2019}
+    proved that substantial structure of multi-period compounding holds
+    path-by-path without assuming \(\Plaw\), \(\Qlaw\), or utility at all;
+  \item \emph{Inelastic demand-system and evolutionary balance-sheet finance}
+    \citep{Minsky1986,BlumeEasley2006,EvstigneevHensSchenkHoppe2008,Duffie2010,Mehrling2011,KoijenYogo2019,GabaixKoijen2021}
+    demonstrated that quantities, mandates, intermediary survival constraints,
+    and multiplicative wealth selection---not frictionless consumption
+    covariances---drive aggregate valuations and volatility.
+\end{itemize}
+Each stream exposed a genuine flaw in \eqref{eq:sdf_master}, yet none has
+been fused into a closed-loop, non-circular general theory of asset pricing.
+
+\subsection{Five Desiderata of a Useful Asset Pricing Theory}
+
+To move beyond critique toward a genuinely operational foundation, we require
+any replacement framework to satisfy five criteria:
+\begin{enumerate}[label=\textbf{(D\arabic*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Physical-measure primacy and non-circularity.} Valuation and
+    allocation must remain anchored under \(\Plaw\) (or an epistemic family
+    \(\calP\)) without erasing drifts via \(\Qlaw\) and without presupposing
+    an externally known num{\'e}raire \(S_T^*\).
+  \item \textbf{Observable operational primitives.} Inputs must be quantities
+    that exist on balance sheets and market tapes---cash flows, funding and
+    collateral schedules, finite capital \(W_0\), tradeable hedge payoffs,
+    execution impact, wealth shares, flows, and finite historical spans---never
+    unobservable representative-agent marginal utilities.
+  \item \textbf{Native multi-period recursion.} Multi-period pricing must
+    arise from time-consistent recursive capital operators and coupled
+    state dynamics, enforcing period-by-period Minsky survival constraints
+    rather than multiplying unidentifiable kernels \(M_{0,T} = \prod_{t=0}^{T-1} M_{t,t+1}\).
+  \item \textbf{Primal nonlinearity, finite capacity, and epistemic honesty.}
+    Finite capital \(W_0\), trading impact, incompleteness, and finite-sample
+    estimation error must produce a convex, size-dependent bid--ask corridor
+    \([\Pi_t^-(X;q,W_0), \Pi_t^+(X;q,W_0)]\) and finite dollar arbitrage
+    capacity \(\kappa(p)\).
+  \item \textbf{Closed-loop general equilibrium and exact classical nesting.}
+    Micro balance-sheet demands must clear aggregate prices and endogenize
+    market impact \(\Lambda_t\), while every major classical framework---SDF,
+    Black--Scholes, Benchmark/GOP, Conic Finance, SPT, Demand-System Asset
+    Pricing, and CAPM---emerges as an exact degenerate limit.
+\end{enumerate}
+
+\subsection{Architecture and Roadmap of the Monograph}
+
+We construct \emph{Capital-Dynamics Asset Pricing} as a closed-loop
+three-layer mathematical system (\Cref{fig:architecture}) linking pathwise
+accounting, num{\'e}raire-free primal growth valuation, and \(N\)-asset
+inelastic capital-ecology equilibrium.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  layer/.style={draw=labInk, rounded corners=3pt, line width=0.7pt,
+    fill=labPaperTwo, text width=12.6cm, inner sep=6.5pt, align=left},
+  accentlayer/.style={draw=labIndigo, rounded corners=3pt, line width=1.0pt,
+    fill=labIndigoDim!55, text width=12.6cm, inner sep=6.5pt, align=left},
+  arr/.style={-{Stealth[length=6pt]}, line width=0.8pt, color=labIndigo},
+  lim/.style={draw=labSlate, dashed, rounded corners=3pt, line width=0.7pt,
+    fill=white, text width=12.6cm, inner sep=6pt, align=center}
+]
+  \node[layer] (L1) {%
+    \textbf{Layer I --- Pathwise Accounting, Funding Geometry, and Simplex Diversity (\Cref{sec:layer1})}\\
+    \emph{Primitives:} Cash flows \(D_t\), asymmetric funding \((r_t^-, r_t^+, h_t, \underline{V}_t)\), market-cap weights \(\mu_t\in\Delta_+^N\), horizon curves \(\rho_t(h)\).\\
+    \emph{Laws:} Exact pathwise compounding identity (\Cref{prop:compounding}); measure-free discrete SPT master equation (\Cref{prop:spt_master}).};
+
+  \node[accentlayer, below=0.58cm of L1] (L2) {%
+    \textbf{Layer II --- Num{\'e}raire-Free Primal Growth Valuation \& Epistemic Bounds (\Cref{sec:layer2,sec:epistemic})}\\
+    \emph{Primitives:} Finite capital \(W_0\), tradeable hedges \(Y_T\), impact \(C(\theta)\), Merton--\(\chi^2\) KL ball \(\calP_t(\varepsilon_t)\).\\
+    \emph{Laws:} Endogenous saddle-point deflator \& finite-capital drag \(\frac{q}{2W_0}\E[(X_\perp^{\mathrm{hedged}}/R_T^*)^2]\) (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}); Fenchel--Rockafellar Inversion \& kink \(q_{\mathrm{crit}}\) (\Cref{thm:primal_dual,prop:gaussian_primal}); Bellman recursion (\Cref{thm:time_consistency}); minimum-entropy calibration (\Cref{thm:min_entropy}).};
+
+  \node[layer, below=0.58cm of L2] (L3) {%
+    \textbf{Layer III --- Closed-Loop \(N\)-Asset Capital Ecology \& Stochastic Selection (\Cref{sec:layer3})}\\
+    \emph{Primitives:} Wealth shares \(w_{k,t}\), elasticities \(\zeta_k\), Layer~II balance sheets, exogenous inflows \(\nu\), tracking vol \(\sigma_{\mathrm{rel}}\).\\
+    \emph{Laws:} Endogenous \(\Mel(w_t)\) \& Minsky crises (\Cref{thm:flow_multiplier,thm:no_rep_sdf}); exact Gamma/Inverse-Gamma stochastic crowding-out \& infinite-mean multiplier phase (\Cref{thm:stoch_crowding}); closed-loop \(N\)-asset Cross-Sectional Master Equation (\Cref{thm:nasset_master}).};
+
+  \node[lim, below=0.52cm of L3] (Lim) {%
+    \textbf{Degenerate Five-Way Limit (\Cref{thm:five_limit,thm:grand_nesting}):}\\
+    \(r^-=r^+,\;\; C\equiv 0,\;\; X_\perp=0,\;\; q/W_0\to 0,\;\; \varepsilon\to 0,\;\; \zeta\to\infty,\;\; w\text{ fixed}\)\\
+    \(\Longrightarrow\quad\) Classical Linear SDF \(p_t = \E_t[M_{t,t+1}x_{t+1}]\) \& \(\Qlaw\)-Valuation};
+
+  \draw[arr] ([xshift=-4.8cm]L1.south) -- ([xshift=-4.8cm]L2.north)
+    node[midway, right=4pt, font=\scriptsize, text=labInk]
+    {Funding schedule \(\calB_t\), cash-flow strips, simplex weights \(\mu_t\)};
+  \draw[arr] ([xshift=-4.8cm]L2.south) -- ([xshift=-4.8cm]L3.north)
+    node[midway, right=4pt, font=\scriptsize, text=labInk]
+    {Primal demands \(D_{k,t}\)};
+  \draw[arr, color=labInk] ([xshift=4.8cm]L3.north) -- ([xshift=4.8cm]L2.south)
+    node[midway, left=4pt, font=\scriptsize, text=labInk]
+    {Endogenous impact \(\Lambda_t^{\mathrm{eq}}(w_t) \propto W_{2,t}^{-1}\)};
+  \draw[arr, dashed, color=labSlate] (L3.south) -- (Lim.north);
+\end{tikzpicture}
+\caption{Closed-loop three-layer architecture of Capital-Dynamics Asset Pricing. Layer~II primal balance sheets clear aggregate prices in Layer~III, whose clearing Jacobian feeds the endogenous impact matrix \(\Lambda_t^{\mathrm{eq}}(w_t)\) back into Layer~II's hedging kink \(q_{\mathrm{crit}}\) and bid--ask corridors, while equilibrium capital weights \(\mu_t\in\Delta_+^N\) govern Layer~I's pathwise simplex geometry.}
+\label{fig:architecture}
+\end{figure}
+
+The monograph proceeds as follows. \Cref{sec:critique} proves seven
+structural breakdown theorems---culminating in the High-Dimensional Dual
+Collapse Theorem (\Cref{thm:rmt_collapse}) and our Finite-Capacity
+Fundamental Theorem of Asset Pricing (\Cref{thm:ftap_fc}).
+\Cref{sec:layer1} develops Layer~I's pathwise foundations.
+\Cref{sec:layer2} constructs Layer~II from first principles via
+num{\'e}raire-free finite-capital primal growth valuation
+(\Cref{thm:finite_cap_exist,thm:finite_cap_expand}), Fenchel--Rockafellar
+duality, the hedging phase transition at \(q_{\mathrm{crit}}\), and
+multi-period Bellman recursion. \Cref{sec:layer3} closes aggregate
+equilibrium in Layer~III, establishing endogenous Minsky crises, the exact
+Gamma/Inverse-Gamma stochastic crowding-out law (\Cref{thm:stoch_crowding}),
+and the closed-loop \(N\)-asset Cross-Sectional Expected-Return Master
+Equation (\Cref{thm:nasset_master}). \Cref{sec:epistemic} anchors calibration
+via minimum-entropy I-projection, Csisz{\'a}r's Pythagorean dark-matter
+divergence, and the finite-sample Merton--\(\chi^2\) epistemic radius.
+\Cref{sec:unification} proves the Grand Nesting Theorem and derives
+operational decision rules. \Cref{sec:conclusion} closes with a five-point
+manifesto and seven falsifiable predictions. Complete proofs appear in
+\Cref{app:proofs}; every identity, Monte Carlo validation, and plotted curve
+is reproduced by \texttt{code/sdf/check\_monograph.py} and
+\texttt{code/sdf/check\_v2\_breakthroughs.py}.

@@ -1,0 +1,554 @@
+% ==============================================================================
+% APPENDIX A: COMPLETE MATHEMATICAL PROOFS (V2)
+% ==============================================================================
+\section{Complete Proofs of Main Results}\label{app:proofs}
+
+This appendix provides complete, self-contained mathematical proofs of all
+theorems, propositions, and corollaries stated in
+\Cref{sec:critique,sec:layer1,sec:layer2,sec:layer3,sec:epistemic,sec:unification}.
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~2 (Structural Critique and Finite-Capacity FTAP)}
+
+\begin{proof}[Proof of \Cref{thm:riesz}]
+(a) Since \(\calX\) is a closed subspace of the Hilbert space
+\(L^2(\Omega,\calF,\Plaw)\) with inner product \(\langle u,v\rangle = \E[uv]\),
+the Riesz Representation Theorem yields a unique \(M^* \in \calX\) such that
+\(p(x) = \E[M^* x]\) for all \(x \in \calX\). Any \(M \in L^2(\Plaw)\)
+represents \(p\) on \(\calX\) iff \(\E[(M - M^*)x] = 0\) for all \(x\in\calX\),
+i.e., \(M - M^* \in \calX^\perp\), giving \(\calM = M^* + \calX^\perp\). By
+orthogonality, \(\E[M^2] = \E[(M^*)^2] + \E[(M - M^*)^2] \ge \E[(M^*)^2]\).
+
+(b) For \(\calX = \spn(R_1,\dots,R_N)\) with \(p(R_i) = 1\), writing
+\(M^* = c^\top R\) and solving \(\E[R M^*] = \ones\) yields
+\(G c = \ones \implies M^* = \ones^\top G^{-1} R\), which coincides with
+the Markowitz minimum-second-moment portfolio. Positivity of \(M^*\) is not
+guaranteed by Hilbert-space projection, as demonstrated by the six-state
+counterexample in Section~2 where \(M^*_3 = -0.1350 < 0\) despite a nonempty
+strictly positive SDF polytope.
+
+(c) Decomposing \(Y = Y_\parallel + Y^\perp\) with \(Y^\perp \in \calX^\perp\setminus\{0\}\),
+setting \(M_c \equiv M^* + \frac{c - \E[M^* Y]}{\E[(Y^\perp)^2]}Y^\perp \in \calM\)
+achieves \(\E[M_c Y] = c\) for any \(c\in\R\). Under strict positivity
+\(M > 0\), convexity of \(\calM_+\) makes \(\{\E[MY]: M\in\calM_+\}\) the
+open no-arbitrage interval \((\underline{p}(Y), \overline{p}(Y))\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:rf_breakdown}]
+(a) Linearity requires \(-p(-1) = p(+1)\), contradicting
+\(1/R_f^+ < 1/R_f^-\); funding a sure payoff \(a \in \R\) costs
+\(a^+/R_f^- - a^-/R_f^+\), which is strictly sublinear.
+(b) Setting \(Z = R_f M\) gives \(\E[Z] = 1\) and \(Z = d\Qlaw/d\Plaw\)
+whenever NFLVR holds.
+(c) Let \(B_t \in \R^3\) be standard 3D Brownian motion with \(\|B_0\| = R_0 > 0\)
+and \(R_t = \|B_t\|\). Since \(f(x) = \|x\|^{-1}\) is harmonic on
+\(\R^3\setminus\{0\}\) and \(B_t\) a.s.\ avoids \(0\), \(L_t = R_0 / R_t\) is
+a strictly positive local martingale (inverse GOP deflator under \(\mathrm{NA}_1\)),
+yet no equivalent martingale measure exists
+\citep{DelbaenSchachermayer1994,KaratzasKardaras2007}. Writing
+\(B_T = x_0 + \sqrt{T}\,Z\) (\(Z\sim\mathcal{N}(0,I_3)\)) in spherical
+coordinates centered at the origin with polar angle \(\theta\) between \(x\)
+and \(x_0\), integrating \(\int_{-1}^{1} e^{(r R_0/T)u}\,du = \frac{T}{r R_0}(e^{rR_0/T}-e^{-rR_0/T})\)
+gives
+\begin{align*}
+  \E\!\left[\frac{1}{\|B_T\|}\right]
+  &= \frac{1}{R_0\sqrt{2\pi T}}\int_0^\infty
+     \left[\exp\!\left(-\frac{(r-R_0)^2}{2T}\right)
+           - \exp\!\left(-\frac{(r+R_0)^2}{2T}\right)\right]dr \\
+  &= \frac{1}{R_0}\left[\Phi_{\mathcal{N}}\!\left(\frac{R_0}{\sqrt{T}}\right)
+                        - \Phi_{\mathcal{N}}\!\left(-\frac{R_0}{\sqrt{T}}\right)\right]
+   = \frac{1}{R_0}\,\erf\!\left(\frac{R_0}{\sqrt{2T}}\right).
+\end{align*}
+Multiplying by \(R_0\) yields \eqref{eq:bessel_violation}, strictly below
+\(1\) for all \(T > 0\) and tending to \(0\) as \(T \to \infty\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:multiperiod}]
+(a) Since \(L_T = \exp(\sum_{t=1}^T \varepsilon_t)\) is an i.i.d.\ product
+with \(\E[e^{\varepsilon_1}] = 1\), \(\E[L_T] = 1\) and
+\(\E[L_T^2] = (\E[e^{2\varepsilon_1}])^T = e^{T\psi_\varepsilon(2)}\), giving
+\eqref{eq:hj_explosion}; additivity of KL divergence over independent
+increments gives \(\DKL(\widehat{\Qlaw}_T\|\Qlaw_T) = T\,\E[e^{\varepsilon_1}\varepsilon_1]\).
+
+(b) For \(e(x) = \exp(cx)\), direct Gaussian integration gives
+\[
+  \E_t\!\left[M_{t,t+1} e(x_{t+1})\right]
+  = \exp\!\left(-\delta_0 + c\mu_x - \tfrac{1}{2}\lambda^2
+    + \tfrac{1}{2}(c\sigma_x - \lambda)^2 + (c\phi - \delta_1)x_t\right).
+\]
+Equating \(c\phi - \delta_1 = c\) yields \(c = -\delta_1/(1-\phi)\) and
+\(\eta = \delta_0 - c\mu_x + c\sigma_x\lambda - \tfrac{1}{2}c^2\sigma_x^2\),
+with martingale increment
+\(\widetilde{M}_{t,t+1} = \exp(-\tfrac{1}{2}\gamma_{\mathrm{perm}}^2 + \gamma_{\mathrm{perm}}\epsilon_{t+1})\),
+\(\gamma_{\mathrm{perm}} = c\sigma_x - \lambda\). Under \(\Qlaw\)
+(\(\epsilon_{t+1}^{\Qlaw} = \epsilon_{t+1} + \lambda\)),
+\(x_{t+1} = (\mu_x - \lambda\sigma_x) + \phi x_t + \sigma_x\epsilon_{t+1}^{\Qlaw}\).
+Along \eqref{eq:nonid_family}, both \(\mu_x(\theta) - \lambda(\theta)\sigma_x \equiv \mu_x^{\Qlaw}\)
+and \(r_t = \delta_0 + \delta_1 x_t\) are strictly invariant to \(\theta\),
+leaving all bond prices \(P_t^{(T)}\) and Arrow--Debreu transition densities
+identical while shifting \(\gamma_{\mathrm{perm}}(\theta) = c\sigma_x - \lambda_0 - \theta\)
+and physical risk premia \(\beta(\lambda_0 + \theta)\) linearly.
+
+(c) At \(t=1\), forced liquidation on \(E_1 = \{V_1^{\mathrm{lin}} < \underline{V}_1\}\)
+recovers \((1 - \lambda_{\mathrm{liq}})V_1^{\mathrm{lin}}\); discounting at
+\(t=0\) yields
+\(p_0^{\mathrm{surv}}(X_2) = \E_0[M_{0,1}V_1^{\mathrm{lin}}(1 - \lambda_{\mathrm{liq}}\mathbf{1}_{E_1})] = \E_0[M_{0,1}M_{1,2}X_2] - \lambda_{\mathrm{liq}}\E_0[M_{0,1}V_1^{\mathrm{lin}}\mathbf{1}_{E_1}]\),
+which is strictly smaller than \(\E_0[M_{0,1}M_{1,2}X_2]\) whenever
+\(\Plaw(E_1) > 0\) and violates linear additivity.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:epistemic_collapse}]
+(a) Under Novikov's condition, \(\lambda_t^{(j)} = \sigma_t^{-1}(\mu_t^{(j)} - r_t\ones)\)
+induces the same risk-neutral SDE \(dS_t/S_t = r_t\,dt + \sigma_t\,dW_t^{\Qlaw}\)
+independent of \(\mu^{(j)}\), whereas optimal log-growth portfolios
+\(\pi_t^{*(j)} = (\sigma_t\sigma_t^\top)^{-1}(\mu_t^{(j)} - r_t\ones)\)
+and excess growth rates \(\tfrac{1}{2}\|\lambda_t^{(j)}\|^2\) differ arbitrarily.
+(b) Immediate by change of measure:
+\(\E^{\widetilde{\Plaw}}[(M/L)X] = \E^{\Plaw}[L(M/L)X] = \E^{\Plaw}[MX]\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:rmt_collapse}]
+By orthogonal invariance, transform \(\tilde{r}_t = \Sigma^{-1/2} r_t \sim \mathcal{N}(\tilde{\mu}, I_N)\)
+with \(\|\tilde{\mu}\|_2^2 = \theta_*^2\). Since \(\widehat{\mu}\) and
+\(W \equiv (T-1)\widehat{\Sigma} \sim \mathcal{W}_N(I_N, n)\) (with \(n = T - 1\))
+are independent, \(\E[W^{-1}] = \frac{1}{n-N-1}I_N\) gives
+\(\E[\widehat{b}^\top \mu] = \frac{T-1}{T-N-2}\theta_*^2\).
+For the second moment, set \(V = W^{-1} \sim \mathcal{IW}_N(I_N, n)\); by
+standard Inverse-Wishart moments \citep{KanZhou2007},
+\(\E[V_{ii}] = (n-N-1)^{-1}\),
+\(\Var(V_{ii}) = 2\big((n-N-1)^2(n-N-3)\big)^{-1}\), and for \(i\neq j\),
+\(\E[V_{ij}] = 0\), \(\Var(V_{ij}) = \big((n-N)(n-N-1)(n-N-3)\big)^{-1}\).
+Hence \(\E[V^2] = c_1 I_N\) where
+\begin{align*}
+  c_1
+  &= \E[V_{11}^2] + (N-1)\E[V_{12}^2] \\
+  &= \frac{1}{(n-N-1)^2} + \frac{2}{(n-N-1)^2(n-N-3)}
+     + \frac{N-1}{(n-N)(n-N-1)(n-N-3)} \\
+  &= \frac{(n-N)(n-N-3) + 2(n-N) + (N-1)(n-N-1)}{(n-N)(n-N-1)^2(n-N-3)}
+   = \frac{n-1}{(n-N)(n-N-1)(n-N-3)}.
+\end{align*}
+Substituting \(n = T-1\), \(\widehat{\Sigma}^{-1} = (T-1)W^{-1}\), and
+\(\E[\widehat{\mu}^\top\Sigma^{-1}\widehat{\mu}] = \theta_*^2 + N/T\) yields
+\eqref{eq:rmt_var}; expanding
+\(\E[\|\widehat{M}^* - M^*\|_{L^2}^2] = \E[\widehat{b}^\top\Sigma\widehat{b}] - 2\E[\widehat{b}^\top\mu] + \theta_*^2\)
+yields \eqref{eq:rmt_mse}. Taking \(N, T \to \infty\) with \(N/T \to c \in (0,1)\)
+immediately yields \(\E[\Var_{\mathrm{OOS}}(\widehat{M}^*)] \to (\theta_*^2 + c)/(1-c)^3\);
+moreover, by concentration of \(\widehat{b}^\top\mu \to \theta_*^2/(1-c)\)
+and \(\widehat{b}^\top\Sigma\widehat{b} \to (\theta_*^2 + c)/(1-c)^3\),
+\[
+  \Corr_{\mathrm{OOS}}(\widehat{M}^*, M^*)^2
+  = \frac{(\widehat{b}^\top\mu)^2}{(\widehat{b}^\top\Sigma\widehat{b})\,\theta_*^2}
+  \;\xrightarrow{\;\Plaw\;}\;
+  \frac{\theta_*^4 / (1-c)^2}{\theta_*^2 (\theta_*^2 + c)/(1-c)^3}
+  = \frac{\theta_*^2}{\theta_*^2 + c}(1 - c) \;\to\; 0.
+\]
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:ftap_fc}]
+(a) Since \(\theta = 0\) is feasible with payoff \(0 \ge 0\),
+\(\kappa(p) \ge 0\). By superlinearity of \(C\),
+\(-\theta^\top p - C(\theta) \le \|\theta\|(\|p\| - C(\theta)/\|\theta\|) \to -\infty\)
+as \(\|\theta\| \to \infty\), so the continuous concave objective attains a
+finite maximum \(\kappa(p) < +\infty\) on the closed cone
+\(\{\theta \in \R^K : \theta^\top Y_T \ge 0\text{ a.s.}\}\) for every
+\(p \in \R^K\). Because riskless cash extraction is uniformly bounded above
+by \(\kappa(p) < \infty\), no unbounded profit with bounded risk exists.
+
+(b) Rewrite the constrained maximization using nonnegative multipliers
+\(M \in L^1_+(\Plaw)\) (noting \(\inf_{M\ge 0}\E^{\Plaw}[M\,\theta^\top Y_T] = 0\)
+if \(\theta^\top Y_T \ge 0\) a.s.\ and \(-\infty\) otherwise):
+\[
+  \kappa(p)
+  \;=\; \sup_{\theta\in\R^K}\inf_{M \in L^1_+(\Plaw)}
+        \Big\{\theta^\top\big(\E^{\Plaw}[M Y_T] - p\big) - C(\theta)\Big\}.
+\]
+The primal minimization \(\inf_{\theta : \theta^\top Y_T \ge 0}\{\theta^\top p + C(\theta)\}\)
+is convex with everywhere-finite objective on \(\R^K\); on a finite state
+space, polyhedral linear constraints satisfy Rockafellar's constraint
+qualification automatically, and on a general probability space the existence
+of \(\theta_0\) with \(\theta_0^\top Y_T \ge \delta > 0\) a.s.\ provides a
+Slater interior point in \(L^\infty(\Plaw)\). Thus strong duality holds:
+\[
+  \kappa(p)
+  \;=\; \inf_{M \in L^1_+(\Plaw)} \sup_{\theta\in\R^K}
+        \Big\{\theta^\top\big(\E^{\Plaw}[M Y_T] - p\big) - C(\theta)\Big\}
+  \;=\; \inf_{M \in L^1_+(\Plaw)} C^*\!\big(\E^{\Plaw}[M Y_T] - p\big).
+\]
+Because \(C\) is superlinear on \(\R^K\), its convex conjugate \(C^*\) is
+finite and continuous on all of \(\R^K\). For any \(M \in L^1_+(\Plaw)\),
+the sequence \(M_n \equiv M + 1/n > 0\) satisfies
+\(\E^{\Plaw}[M_n Y_T] \to \E^{\Plaw}[M Y_T]\) in \(\R^K\), so continuity of
+\(C^*\) gives \(C^*(\E^{\Plaw}[M_n Y_T] - p) \to C^*(\E^{\Plaw}[M Y_T] - p)\),
+proving \(\inf_{M>0} C^*(\E^{\Plaw}[MY_T]-p) = \inf_{M\ge 0} C^*(\E^{\Plaw}[MY_T]-p) = \kappa(p)\).
+
+(c) Direct Fenchel conjugation:
+(i) for \(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\), \(\theta^* = \Lambda^{-1}u\)
+gives \(C^*(u) = \tfrac{1}{2}u^\top\Lambda^{-1}u\);
+(ii) for \(C(\theta) = \sum_k \tfrac{2}{3}\eta_k |\theta_k|^{3/2}\),
+first-order condition \(|u_k| = \eta_k |\theta_k|^{1/2}\) gives
+\(|\theta_k^*| = u_k^2/\eta_k^2\) and
+\(C^*(u) = \sum_k (|u_k|^3/\eta_k^2 - \tfrac{2}{3}|u_k|^3/\eta_k^2) = \sum_k |u_k|^3/(3\eta_k^2)\);
+(iii) for \(C(\theta) = \sum_k (\phi_k|\theta_k| + \tfrac{1}{2}\lambda_k\theta_k^2)\),
+soft-thresholding gives \(\theta_k^* = \lambda_k^{-1}\operatorname{sign}(u_k)\max(|u_k|-\phi_k,0)\)
+and \(C^*(u) = \sum_k \frac{(\max(|u_k|-\phi_k,0))^2}{2\lambda_k}\).
+(d) When \(C \equiv 0\), \(C^*(u) = 0\) iff \(u = 0\) and \(+\infty\) otherwise,
+recovering classical FTAP.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:five_limit}]
+Follows by combining \Cref{thm:riesz,thm:rf_breakdown,thm:multiperiod,thm:epistemic_collapse,thm:rmt_collapse,thm:ftap_fc}
+with \Cref{thm:flow_multiplier,thm:no_rep_sdf}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~3 (Layer~I Pathwise Identities)}
+
+\begin{proof}[Proof of \Cref{prop:compounding}]
+Factor \(R_t = (P_t + D_t)/P_{t-1} = (v_t/v_{t-1})(F_t/F_{t-1})(1 + y_t)\),
+multiply over \(t = 1,\dots,T\) to telescope \(v_T/v_0\) and \(F_T/F_0\),
+take logarithms, and divide by \(T\) to obtain \eqref{eq:pathwise_compounding}.
+Boundedness \(v_t \in [\underline{v},\overline{v}]\) gives \eqref{eq:reval_decay}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:spt_master}]
+Positive 1-homogeneity of \(\Phi\) yields \(\sum_i \mu_{i,t}\partial_i\Phi(\mu_t) = \Phi(\mu_t)\)
+by Euler's theorem, so \(\pi_t \in \Delta_+^N\). Using
+\(\mu_{i,t+1} = \mu_{i,t} R_{i,t+1}/R_{m,t+1}\),
+\[
+  \frac{V_{t+1}^\pi/V_t^\pi}{V_{t+1}^m/V_t^m}
+  = \sum_{i=1}^N \pi_{i,t}\frac{\mu_{i,t+1}}{\mu_{i,t}}
+  = \frac{\nabla\Phi(\mu_t)^\top \mu_{t+1}}{\Phi(\mu_t)}
+  = \frac{\Phi(\mu_{t+1})}{\Phi(\mu_t)}\cdot\frac{\nabla\Phi(\mu_t)^\top\mu_{t+1}}{\Phi(\mu_{t+1})}.
+\]
+By concavity of \(\Phi\) and Euler's identity,
+\(\Phi(\mu_{t+1}) \le \Phi(\mu_t) + \nabla\Phi(\mu_t)^\top(\mu_{t+1} - \mu_t) = \nabla\Phi(\mu_t)^\top\mu_{t+1}\),
+so \(\Gamma_t^\Phi \ge 0\). Taking logs and summing over \(t = 0,\dots,T-1\)
+telescopes \(\log(\Phi(\mu_T)/\Phi(\mu_0))\), proving \eqref{eq:spt_master}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~4 (Layer~II Num{\'e}raire-Free Primal Valuation)}
+
+\begin{proof}[Proof of \Cref{thm:finite_cap_exist}]
+(a) For each fixed \(c, q\), the map
+\(\theta \mapsto W_T(W_0 + c, \theta) - qX\) is concave because \(\calB_0\)
+is concave and nondecreasing while \(-C(\theta)\) is concave. Since
+\(\log(\cdot)\) is strictly increasing and concave on \((0,\infty)\),
+\(\Phi(\theta, \Plaw) \equiv \E^{\Plaw}[\log((W_T(W_0+c,\theta) - qX)/W_0)]\)
+is concave in \(\theta \in \Theta_{\mathrm{adm}}\) and affine, weakly
+continuous in \(\Plaw \in \calP(\varepsilon)\) (which is weakly compact in
+\(L^1(\Plaw_0)\) by Dunford--Pettis). By \citet{Sion1958}'s minimax theorem,
+at \((c, q) = (0, 0)\) a saddle point \((\theta^*, \Plaw^*)\) exists with
+\(W_T^* = W_T(W_0, \theta^*) > 0\) a.s. Define the value function
+\[
+  F(c, q, X) \;\equiv\; \sup_{\theta \in \Theta_{\mathrm{adm}}(W_0+c,\,qX)}
+             \inf_{\Plaw \in \calP(\varepsilon)}
+             \E^{\Plaw}\!\left[\log\frac{W_T(W_0+c,\theta) - qX}{W_0}\right].
+\]
+Since \((c, qX, \theta) \mapsto W_T(W_0+c,\theta) - qX\) is jointly concave,
+\(F(c, q, X)\) is jointly concave in \((c, qX)\) (supremum over \(\theta\)
+of a jointly concave infimum of concave functions) and strictly increasing in
+\(c\). Therefore the sublevel epigraph
+\(\{(qX, c) : F(c, q, X) \ge g^*(W_0)\}\) is convex, proving convexity of
+\(\Pi_{\mathrm{G}}^+(X; q, W_0)\) in \((X, q)\). Monotonicity follows from
+monotonicity of \(\log\), and \(\Pi_{\mathrm{G}}^-(X; q, W_0) \le \Pi_{\mathrm{G}}^+(X; q, W_0)\)
+follows from convexity and \(\Pi_{\mathrm{G}}^+(0; q, W_0) = 0\). If no
+\((c, \theta)\) keeps \(W_T(W_0+c,\theta) - qX > \underline{W}\) a.s., the
+feasible set in \eqref{eq:growth_primal_def} is empty and \(\Pi_{\mathrm{G}}^+ = +\infty\).
+
+(b) Let \(R_f\) be the local marginal funding factor at \(b^* = W_0 - \theta^{*\top}p_0 - C(\theta^*)\),
+so \(\partial_c W_T = R_f\). By Danskin's envelope theorem applied to the
+concave--convex saddle \(F(c, q, X)\) at \((0, 0)\),
+\[
+  \frac{\partial F}{\partial c}(0, 0) = \E^{\Plaw^*}\!\left[\frac{R_f}{W_T^*}\right]
+  \quad\text{and}\quad
+  \frac{\partial F}{\partial q}(0, 0^+) = -\sup_{\Plaw^* \in \calP^*(0)} \E^{\Plaw^*}\!\left[\frac{X}{W_T^*}\right]
+\]
+(when \(\calP^*(0)\) is non-singleton, directional differentiation along
+\(c = q\pi\) requires
+\(\inf_{\Plaw^*\in\calP^*(0)}\E^{\Plaw^*}[(R_f\pi - X)/W_T^*] = 0\), which
+solves to \(\pi = \sup_{\Plaw^*\in\calP^*(0)}\frac{\E^{\Plaw^*}[X/W_T^*]}{\E^{\Plaw^*}[R_f/W_T^*]}\)
+since \(\E^{\Plaw^*}[R_f/W_T^*] > 0\)). Applying the same argument to \(-X\)
+gives the bid formula in \eqref{eq:endog_deflator}. For \(X \equiv 1\), the
+ratio cancels identically to \(1/R_f\). When \(C \equiv 0\), the baseline
+optimality conditions \(\E^{\Plaw^*}[(Y_T - R_f p_0)/W_T^*] = 0\) imply
+\[
+  \E^{\Plaw^*}\!\left[\frac{W_T^*}{W_T^*}\right] = 1
+  = W_0\,\E^{\Plaw^*}\!\left[\frac{R_f}{W_T^*}\right]
+    + \theta^{*\top}\E^{\Plaw^*}\!\left[\frac{Y_T - R_f p_0}{W_T^*}\right]
+  = W_0\,\E^{\Plaw^*}\!\left[\frac{R_f}{W_T^*}\right],
+\]
+so \(\E^{\Plaw^*}[R_f/W_T^*] = 1/W_0\) and \eqref{eq:endog_deflator} reduces
+to \(W_0\E^{\Plaw^*}[X/W_T^*]\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:finite_cap_expand}]
+Fix singleton \(\Plaw_0\) and \(C \equiv 0\). Write \(W_T^* = W_0 R_T^*\)
+where \(\E[R_f/W_T^*] = 1/W_0\) and \(\E[(Y_T - R_f p_0)/W_T^*] = 0\). For
+small \(q\), expand \(\Pi_{\mathrm{G}}^+(q) = c_1 q + \tfrac{1}{2}c_2 q^2 + O(q^3)\)
+and the optimal hedge adjustment \(\theta^*(q) = \theta^*(0) + q\delta_1 + \tfrac{1}{2}q^2\delta_2 + O(q^3)\).
+Then terminal wealth is \(W_T(q) = W_T^* + q\Delta_1 + \tfrac{1}{2}q^2\Delta_2 + O(q^3)\) with
+\[
+  \Delta_1 = R_f c_1 + \delta_1^\top(Y_T - R_f p_0) - X, \qquad
+  \Delta_2 = R_f c_2 + \delta_2^\top(Y_T - R_f p_0).
+\]
+Taylor expanding \(\E[\log(W_T(q)/W_0)]\) around \(q = 0\) gives
+\[
+  \E\!\left[\log\frac{W_T(q)}{W_0}\right] - g^*(W_0)
+  = q\,\E\!\left[\frac{\Delta_1}{W_T^*}\right]
+    + \frac{q^2}{2}\left(\E\!\left[\frac{\Delta_2}{W_T^*}\right]
+                         - \E\!\left[\left(\frac{\Delta_1}{W_T^*}\right)^2\right]\right)
+    + O(q^3).
+\]
+Using the GOP Euler identities \(\E[(Y_T - R_f p_0)/W_T^*] = 0\) and
+\(\E[R_f/W_T^*] = 1/W_0\):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item At order \(q^1\): \(\E[\Delta_1/W_T^*] = c_1/W_0 - \E[X/W_T^*] = 0 \implies c_1 = \E[X/R_T^*]\).
+  \item At order \(q^2\): \(\E[\Delta_2/W_T^*] = c_2/W_0\) identically for all
+    \(\delta_2\). Maximizing the \(O(q^2)\) growth increment over \(\delta_1 \in \R^K\)
+    is equivalent to minimizing \(\E[(\Delta_1/W_T^*)^2]\), which selects the
+    \(L^2(\Plaw_0)\)-optimal hedge \(\delta_1^*\) leaving residual
+    \(\Delta_1^* = -X_\perp^{\mathrm{hedged}}\). Setting the maximized
+    \(O(q^2)\) coefficient to zero gives
+    \[
+      \frac{c_2}{W_0} = \E\!\left[\left(\frac{X_\perp^{\mathrm{hedged}}}{W_0 R_T^*}\right)^2\right]
+      \implies c_2 = \frac{1}{W_0}\E\!\left[\left(\frac{X_\perp^{\mathrm{hedged}}}{R_T^*}\right)^2\right].
+    \]
+\end{itemize}
+Dividing \(\Pi_{\mathrm{G}}^+(q) = c_1 q + \tfrac{1}{2}c_2 q^2 + O(q^3)\)
+by \(q\) (and replacing \(X\) with \(-X\) for the bid) establishes
+\eqref{eq:finite_cap_drag}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:primal_dual}]
+Write \(M_{\Plaw} = (1/S_T^*)(d\Plaw/d\Plaw_0) \in \calM_{\mathrm{ep}}(\varepsilon)\)
+and define \(L(\theta, M) \equiv q\,\E^{\Plaw_0}[MX] - (\theta^\top(\E^{\Plaw_0}[MY_T] - p_0) - C(\theta))\).
+By convexity and superlinear growth of \(u\log u\),
+\(\calM_{\mathrm{ep}}(\varepsilon)\) is convex and weakly compact in
+\(L^1(\Plaw_0)\) (Dunford--Pettis), and \(L(\theta, M)\) is affine and
+weakly continuous in \(M\), convex, lower semicontinuous, and coercive in
+\(\theta\). By \citet{Sion1958}'s minimax theorem,
+\begin{align*}
+  \Pi^+(X;q)
+  &= \inf_\theta \sup_M L(\theta, M)
+   = \sup_{M \in \calM_{\mathrm{ep}}(\varepsilon)} \inf_{\theta\in\R^K} L(\theta, M) \\
+  &= \sup_{M \in \calM_{\mathrm{ep}}(\varepsilon)}
+     \Big\{q\,\E^{\Plaw_0}[MX] - C^*\!\big(\E^{\Plaw_0}[MY_T] - p_0\big)\Big\},
+\end{align*}
+proving \eqref{eq:primal_dual}. Convexity, monotonicity, \(\Pi^- \le \Pi^+\),
+and specializations (a)--(c) follow directly by evaluating \(C^*\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:gaussian_primal}]
+(a) For Gaussian \(Z = q(\widetilde{X} - \tilde{\theta}^\top\widetilde{Y})\),
+evaluating \eqref{eq:dv_formula} over \(\beta > 0\) yields
+\(\beta^* = \sqrt{2\varepsilon}/(q\sqrt{\tilde{v}(\tilde{\theta})})\) and
+the primal side of \eqref{eq:gauss_primal}. The exponential tilt
+\(d\Plaw^*/d\Plaw_0 \propto e^{\beta^* Z}\) of a Gaussian vector is a
+Gaussian mean shift \(\Delta m = (\Delta m_X, \Delta m_Y)\) with
+\(\DKL = \tfrac{1}{2}\Delta m^\top \Sigma^{-1}\Delta m\), giving the dual
+side of \eqref{eq:gauss_primal}.
+
+(b) When \(\sigma_\perp = 0\), the directional derivative of
+\(f(\tilde{\theta}) = \tfrac{q}{2}\tilde{\theta}^\top\Lambda\tilde{\theta} + \sqrt{2\varepsilon}\,\|\Sigma_{YY}^{1/2}(\tilde{\theta}-\theta_{\mathrm{MV}})\|_2\)
+at \(\theta_{\mathrm{MV}}\) in direction \(\delta\) is
+\(q(\Lambda\theta_{\mathrm{MV}})^\top\delta + \sqrt{2\varepsilon}\|\Sigma_{YY}^{1/2}\delta\|_2\).
+Setting \(u = \Sigma_{YY}^{1/2}\delta\) and applying Cauchy--Schwarz shows
+this is nonnegative for all \(\delta\) iff \(q \le q_{\mathrm{crit}}\)
+in \eqref{eq:q_crit}. For \(q > q_{\mathrm{crit}}\), smoothness at
+\(\tilde{v} > 0\) gives the FOC
+\(\tilde{\theta}^*(\alpha^*) = (\Sigma_{YY} + \alpha^*\Lambda)^{-1}\Sigma_{YX}\)
+with unique positive fixed point
+\(\alpha^* = \frac{q}{\sqrt{2\varepsilon}}\sqrt{\tilde{v}(\tilde{\theta}^*(\alpha^*))}\).
+
+(c) For \(\sigma_\perp > 0\), the envelope theorem at \(q = 0\) gives
+\eqref{eq:four_term}, and \(\alpha^* \sim q\sigma_X/\sqrt{2\varepsilon} \to \infty\)
+as \(q \to \infty\) yields \(\tilde{\theta}^*(q) = O(q^{-1}) \to 0\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:time_consistency} and \Cref{cor:linear_horizon}]
+(a) Associativity of operator composition immediately gives
+\(\Pi_{t,T}^+(X;q) = (\calT_t \circ \cdots \circ \calT_{s-1}) \circ (\calT_s \circ \cdots \circ \calT_{T-1})(qX) = \Pi_{t,s}^+(\Pi_{s,T}^+(X;q); 1)\).
+(b) Follows from the rectangularity characterization of dynamic monetary
+risk measures \citep{EpsteinSchneider2003,Riedel2004,CheriditoDelbaenKupper2006}.
+For \Cref{cor:linear_horizon}, at each step \(t\), choosing \(\theta_t^* = b_m\)
+eliminates \(b_m e_{m,t+1}\) exactly by conditional Jensen's inequality and
+adds the constant \(\inf_{\beta>0}\frac{1}{\beta}(\varepsilon + \log\E^{\Plaw_0}[e^{\beta b_u e_{u,1}}])\);
+iterating \(T\) times proves \eqref{eq:linear_T}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~5 (Layer~III Capital Ecology and Stochastic Selection)}
+
+\begin{proof}[Proof of \Cref{thm:flow_multiplier}]
+Differentiating \(P_t = \sum_k D_k(P_t) + F_t\) with respect to \(F_t\) gives
+\(\frac{dP_t}{dF_t} = \big(1 - \sum_k \partial D_k/\partial P_t\big)^{-1}\).
+Using \(\partial D_k/\partial P_t = -s_{k,t}\tilde{\zeta}_k\),
+\(\sum_k s_{k,t} = 1\), and \(\sum_k w_{k,t} = 1\) gives
+\(1 - \sum_k \partial D_k/\partial P_t = \sum_k s_{k,t}(1 + \tilde{\zeta}_k) = \sum_k w_{k,t}\widehat{\zeta}_k\),
+establishing \eqref{eq:flow_multiplier}. For a fixed-weight passive fund with
+\(n_k = s_{k,t}\), \(\partial D_k/\partial P_t = \bar{\phi}_k s_{k,t}\),
+yielding \(1 + \tilde{\zeta}_k = 1 - \bar{\phi}_k\) (zero for \(\bar{\phi}_k = 1\)).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:no_rep_sdf}]
+(a) Dividing clearing by \(D_t\) shows \(v_t = P_t/D_t\) depends on flow
+shocks \(u_t\) and balance-sheet state \((v_{t-1}, w_{2,t-1})\); by
+\Cref{prop:compounding}, returns inherit non-fundamental variance and
+conditional predictability orthogonal to i.i.d.\ \(\log(D_t/D_{t-1})\),
+ruling out any dividend-only SDF.
+(b) Below \(w_{\mathrm{crit}}\), when \(\phi_{2,\mathrm{raw}} \ge L_{\max}(w_{2,t})\),
+\(\partial\phi_2/\partial P_t = L_{\max}'(w_{2,t})\partial w_{2,t}/\partial P_t > 0\)
+turns pro-cyclical, shrinking the clearing denominator in
+\Cref{thm:flow_multiplier} and amplifying crash volatility and kurtosis.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:darwinian}]
+From \(dW/W = (g_1(1-w_2) + g_2 w_2 + \nu)dt\), the quotient rule gives
+\(\dot{w}_2 = (g_2 w_2 + \nu) - w_2(g_1(1-w_2) + g_2 w_2 + \nu) = (1-w_2)(\nu - \Delta g\cdot w_2)\).
+For \(\nu \neq \Delta g\), setting \(u = (\nu - \Delta g\,w_2)/(1-w_2)\)
+yields \(\dot{u} = -(\Delta g - \nu)u\), giving the closed-form solution and
+global convergence to \(\min(\nu/\Delta g, 1)\); for \(\nu = \Delta g\),
+\(\dot{w}_2 = \nu(1-w_2)^2\) integrates directly to
+\(w_2(t) = 1 - (1-w_2(0))/(1 + \nu(1-w_2(0))t) \to 1\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:stoch_crowding}]
+(a) Applying It{\^o}'s lemma to \eqref{eq:stoch_wealth_sde}---noting that the
+finite-variation drift inflow \(\nu(W_1+W_2)\,dt\) does not alter quadratic
+variation \(d\langle W_2\rangle_t = \sigma_2^2 W_2^2\,dt\)---yields
+\[
+  d\log W_1 = g_1\,dt + \sigma_1\,dB_1, \qquad
+  d\log W_2 = \Big(g_2 + \nu\frac{W_1 + W_2}{W_2}\Big)dt + \sigma_2\,dB_2
+            = \big(g_2 + \nu(1 + Y_t)\big)dt + \sigma_2\,dB_2.
+\]
+Subtracting gives \(du_t = d\log(W_1/W_2) = (\Delta g - \nu - \nu e^{u_t})dt + (\sigma_1 dB_1 - \sigma_2 dB_2)\).
+Since \(\Var(\sigma_1 dB_1 - \sigma_2 dB_2) = \sigma_{\mathrm{rel}}^2 dt\),
+there exists a standard Brownian motion \(\widetilde{B}_t\) yielding the
+first SDE of \eqref{eq:stoch_sde_Y}. Applying It{\^o}'s lemma to
+\(Y_t = e^{u_t}\) adds \(\tfrac{1}{2}\sigma_{\mathrm{rel}}^2 Y_t\,dt\),
+yielding the second SDE of \eqref{eq:stoch_sde_Y}.
+
+(b) The stationary Fokker--Planck equation for \(Y_t\) with drift
+\(b(y) = y(\Delta g - \nu + \tfrac{1}{2}\sigma_{\mathrm{rel}}^2 - \nu y)\)
+and diffusion \(a(y) = \sigma_{\mathrm{rel}}^2 y^2\) satisfies the zero-flux
+ODE \(b(y)p_Y(y) = \tfrac{1}{2}\frac{d}{dy}[a(y)p_Y(y)]\), i.e.,
+\[
+  \frac{p_Y'(y)}{p_Y(y)}
+  = \frac{2 b(y) - a'(y)}{a(y)}
+  = \frac{2(\Delta g - \nu + \tfrac{1}{2}\sigma_{\mathrm{rel}}^2 - \nu y) - 2\sigma_{\mathrm{rel}}^2}{\sigma_{\mathrm{rel}}^2 y}
+  = \frac{\alpha - 1}{y} - \beta,
+\]
+where \(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\) and
+\(\beta = 2\nu/\sigma_{\mathrm{rel}}^2 > 0\). Integrating gives
+\(p_Y(y) \propto y^{\alpha - 1} e^{-\beta y}\) on \((0,\infty)\), which is
+integrable iff \(\alpha > 0 \iff \nu < \Delta g\), yielding the exact
+\(\mathrm{Gamma}(\alpha,\beta)\) density \eqref{eq:gamma_law} with
+\(\E[Y_\infty] = \alpha/\beta = (\Delta g - \nu)/\nu\). For \(\nu \ge \Delta g\),
+the scale function integrates to \(\infty\) at \(+\infty\) and stays finite
+at \(0^+\) (or recurrent null at \(\nu = \Delta g\)), so no stationary
+probability measure exists and \(Y_t \to 0\) (\(w_{2,t} \to 1\)).
+
+(c) For \(\zeta_2 = 0\), \(1 - w_2 = Y/(1+Y)\), so
+\(\Mel = \frac{1}{(1-w_2)\zeta_1} = \zeta_1^{-1}(1 + Y^{-1})\). Hence for
+\(m > \zeta_1^{-1}\),
+\begin{align*}
+  \Plaw(\Mel > m)
+  &= \Plaw\!\left(Y < \frac{1}{\zeta_1 m - 1}\right)
+   = \frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^{(\zeta_1 m - 1)^{-1}} y^{\alpha-1} e^{-\beta y}\,dy \\
+  &\sim\; \frac{\beta^\alpha}{\Gamma(\alpha+1)}\,(\zeta_1 m)^{-\alpha}
+   \qquad (m \to \infty),
+\end{align*}
+proving \eqref{eq:power_law_tail}. Because \(Y^{-1}\) is Inverse-Gamma with
+shape \(\alpha\), its \(k\)-th moment \(\E[Y^{-k}] = \frac{\beta^k}{(\alpha-1)\cdots(\alpha-k)}\)
+is finite iff \(\alpha > k\). Setting \(k = 1\) gives \(\E[\Mel] < \infty\)
+iff \(\alpha > 1 \iff \nu < \Delta g - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2\)
+and yields \eqref{eq:exact_E_Mel}; setting \(k = 2\) gives
+\(\Var(\Mel) < \infty\) iff \(\alpha > 2 \iff \nu < \Delta g - \sigma_{\mathrm{rel}}^2\),
+establishing all four regimes (i)--(iv).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:nasset_master}]
+In Layer~II, the active balance sheet with finite capital \(W_{2,t}\) chooses
+dollar holdings \(D_{2,t} \in \R^N\) to maximize its second-order
+finite-capital robust growth rate
+\[
+  \frac{D_{2,t}^\top(\mu_{R,t} - R_{f,t}\ones)}{W_{2,t}}
+  - \frac{1}{2 W_{2,t}^2}\,D_{2,t}^\top\Sigma_{R,t} D_{2,t}
+  - \frac{\sqrt{2\varepsilon_t}}{W_{2,t}}\sqrt{D_{2,t}^\top\Sigma_{R,t} D_{2,t}}
+  - \frac{1}{2 W_{2,t}}\,\Delta D_{2,t}^\top \Lambda_t \Delta D_{2,t}
+\]
+subject to the Minsky collateral constraint \(h_t^\top |D_{2,t}| \le W_{2,t}\)
+with multiplier \(\psi_{\mathrm{surv},t}/W_{2,t} \ge 0\). Multiplying the
+first-order condition by \(W_{2,t}\) yields
+\[
+  \mu_{R,t} - R_{f,t}\ones
+  = \frac{1}{W_{2,t}}\Sigma_{R,t} D_{2,t}
+    + \Lambda_t \Delta D_{2,t}
+    + \sqrt{2\varepsilon_t}\frac{\Sigma_{R,t} D_{2,t}}{\sqrt{D_{2,t}^\top\Sigma_{R,t} D_{2,t}}}
+    + \psi_{\mathrm{surv},t}\big(h_t \odot \operatorname{sign}(D_{2,t})\big).
+\]
+Substituting market clearing
+\(D_{2,t} = (1 - s_{1,t})P_t - \Delta F_t = M_{\mathrm{tot},t}(1 - s_{1,t})\mu_t - \Delta F_t\)
+(with \(\Delta D_{2,t} = -\Delta F_t\) relative to pre-flow equilibrium)
+immediately gives \eqref{eq:nasset_master} with
+\(\gamma_{\mathrm{eff}}(w_t) = \frac{(1 - s_{1,t})M_{\mathrm{tot},t}}{W_{2,t}}\).
+Differentiating expected return clearing with respect to a marginal flow
+shock \(\delta F_t\) yields price-return sensitivity
+\(\frac{\partial \log P_t}{\partial F_t} \propto W_{2,t}^{-1}\Sigma_{R,t}\),
+closing \(\Lambda_t^{\mathrm{eq}}(w_t) \propto W_{2,t}^{-1}\Sigma_{R,t}\);
+substituting into \eqref{eq:q_crit} gives \(q_{\mathrm{crit},t} \propto W_{2,t}\).
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~6 (Epistemic Calibration)}
+
+\begin{proof}[Proof of \Cref{thm:min_entropy} and \Cref{prop:dark_matter}]
+Existence, uniqueness, and Gibbs--Boltzmann form \eqref{eq:gibbs_tilt} of
+the I-projection follow from Theorems~2.1 and~3.1 of \citet{Csiszar1975}.
+For any \(\Qlaw_M \in \calC_{\mathrm{obs}}\) with \(\E^{\Qlaw_M}[h(X)] = c\),
+writing \(Z^* = \E^{\Plaw_0}[e^{\lambda^{*\top} h(X)}]\),
+\[
+  \DKL(\Qlaw_M\|\Plaw_0) - \DKL(\Qlaw_M\|\Plaw^*)
+  = \E^{\Qlaw_M}\!\left[\lambda^{*\top} h(X) - \log Z^*\right]
+  = \lambda^{*\top} c - \log Z^*
+  = \DKL(\Plaw^*\|\Plaw_0),
+\]
+proving \eqref{eq:pythagorean_dm}; Gibbs's inequality gives \(\DDM(M) \ge 0\)
+with equality iff \(\Qlaw_M = \Plaw^*\) a.s.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:merton_eps}]
+The MLE drift \(\widehat{\mu} = X_{T_{\mathrm{hist}}}/T_{\mathrm{hist}} \sim \mathcal{N}(\mu, \Sigma/T_{\mathrm{hist}})\)
+is strictly invariant to sampling mesh \(\delta t\) \citep{Merton1980},
+giving \(T_{\mathrm{hist}}(\mu - \widehat{\mu})^\top\Sigma^{-1}(\mu - \widehat{\mu}) \sim \chi^2_d\).
+Since \(\DKL(\mathcal{N}(\mu\Delta t, \Sigma\Delta t)\,\|\,\mathcal{N}(\widehat{\mu}\Delta t, \Sigma\Delta t)) = \frac{\Delta t}{2}(\mu - \widehat{\mu})^\top\Sigma^{-1}(\mu - \widehat{\mu})\),
+the \((1-\alpha)\) confidence ellipsoid maps identically into the KL ball
+of radius \eqref{eq:merton_eps}. Substituting into \eqref{eq:four_term}
+as \(q \downarrow 0\) yields \eqref{eq:merton_corridor}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Proofs for Section~7 (Grand Nesting and Operational Rules)}
+
+\begin{proof}[Proof of \Cref{thm:grand_nesting} and \Cref{prop:operational_rules}]
+Each classical limit follows directly:
+(1)~Setting \(C\equiv 0\) (\(\kappa_0 = 0\) in \Cref{thm:ftap_fc}),
+\(q/W_0\to 0\) (\Cref{thm:finite_cap_exist}(b)), \(\varepsilon\to 0\),
+\(r^- = r^+\), complete spanning, and NFLVR collapses Layer~II to the unique
+linear SDF \(M = 1/R_T^*\) with \(\E[M] = 1/R_f\);
+(2)~Specializing (1) to a continuous diffusive market recovers
+Black--Scholes--Merton \(\Qlaw\)-valuation;
+(3)~Dropping NFLVR while retaining \(\mathrm{NA}_1\) leaves
+\(\E^{\Plaw_0}[X/R_T^*]\) well-defined under bubbles (and in Layer~III,
+\(\nu = 0\) drives \(w_2 \to 0\) by \Cref{thm:darwinian});
+(4)~Sending \(q/W_0 \to 0\) and \(\Lambda \to 0\) with proportional spreads
+recovers \Cref{thm:primal_dual}(b) conic bounds;
+(5)~Layer~I alone is \Cref{prop:spt_master};
+(6)~Freezing \(w_t\) in \eqref{eq:ecology_clearing} gives static
+demand-system clearing (\Cref{thm:flow_multiplier});
+(7)~Setting \(s_1 = 0, \Delta F = 0, \varepsilon = 0, \psi_{\mathrm{surv}} = 0, \gamma_{\mathrm{eff}} = 1\)
+in \eqref{eq:nasset_master} gives \(\E_t[R_{t+1} - R_{f,t}\ones] = \Sigma_{R,t}\mu_t\).
+\Cref{prop:operational_rules} follows immediately from
+\Cref{thm:ftap_fc,thm:finite_cap_exist,thm:stoch_crowding,thm:nasset_master,thm:min_entropy,thm:merton_eps}.
+\end{proof}

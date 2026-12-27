@@ -1,0 +1,402 @@
+% ==============================================================================
+% SECTION 4: LAYER II — NUMERAIRE-FREE PRIMAL GROWTH VALUATION
+% ==============================================================================
+\section{Layer~II: Num{\'e}raire-Free Primal Valuation under \texorpdfstring{\(\Plaw\)}{P} and Ambiguity}\label{sec:layer2}
+
+We now construct the operational heart of Capital-Dynamics Asset Pricing.
+A subtle danger when moving from risk-neutral \(\Qlaw\)-valuation to physical
+\(\Plaw\)-valuation is \emph{num{\'e}raire circularity}: if a primal pricing
+formula takes the true growth-optimal portfolio \(S_T^*(\Plaw_0)\) as an
+exogenous input while simultaneously admitting epistemic uncertainty over
+\(\Plaw \in \calP(\varepsilon)\), it re-imports an unobservable
+\(\Plaw_0\)-dependent deflator through the back door.
+
+Layer~II eliminates that circularity completely. We define valuation purely
+from \emph{finite balance-sheet capital \(W_0 > 0\) and worst-case compound
+capital growth} under \(\calP(\varepsilon)\)---with zero external
+num{\'e}raire and zero utility parameters---and prove that both inverse-GOP
+pricing and convex size-dependent risk charges emerge \emph{endogenously}
+from the primal growth problem itself.
+
+\subsection{Num{\'e}raire-Free Finite-Capital Primal Growth Valuation}
+
+Let an institution hold finite initial capital \(W_0 > 0\) on
+\((\Omega,\calF,\Plaw_0)\) with compact Kullback--Leibler epistemic ball
+\begin{equation}\label{eq:kl_ball}
+  \calP(\varepsilon) \;\equiv\; \Big\{ \Plaw \ll \Plaw_0 \;:\; \DKL(\Plaw \,\|\, \Plaw_0) \le \varepsilon \Big\},
+  \qquad \varepsilon \ge 0,
+\end{equation}
+liquid tradeable hedging payoffs \(Y_T \in \R^K\) priced at \(p_0 \in \R^K\),
+funding operator \(\calB_0\) from \Cref{def:funding}, and closed convex
+execution cost \(C:\R^K \to [0,\infty)\) with \(C(0) = 0\), such as
+\begin{equation}\label{eq:friction_cost}
+  C(\theta) \;=\; \sum_{k=1}^K \phi_k |\theta_k| \;+\; \frac{1}{2}\,\theta^\top \Lambda \theta,
+  \qquad \phi_k \ge 0,\quad \Lambda \succ 0.
+\end{equation}
+For initial cash endowment \(W\) and hedge \(\theta \in \R^K\), terminal
+wealth before delivering an external obligation is
+\(W_T(W,\theta) \equiv \calB_0(W - \theta^\top p_0 - C(\theta)) + \theta^\top Y_T\).
+Enforcing a solvency floor \(\underline{W} \ge 0\) (set \(\underline{W} = 0\)
+for baseline survival), the admissible set for delivering claim \(qX\) is
+\(\Theta_{\mathrm{adm}}(W, qX) \equiv \{\theta\in\R^K : W_T(W,\theta) - qX > \underline{W}\text{ a.s.}\}\).
+
+\begin{definition}[Num{\'e}raire-Free Primal Growth-Equivalent Ask and Bid Prices]\label{def:growth_primal}
+Define the institution's baseline attainable worst-case log-growth rate on
+capital \(W_0\) (with zero external num{\'e}raire and zero preference
+parameters) by
+\begin{equation}\label{eq:robust_growth_rate}
+  g^*(W_0;\, \calP(\varepsilon))
+  \;\equiv\; \sup_{\theta \in \Theta_{\mathrm{adm}}(W_0, 0)}
+             \inf_{\Plaw \in \calP(\varepsilon)}
+             \E^{\Plaw}\!\left[\log\frac{W_T(W_0,\theta)}{W_0}\right].
+\end{equation}
+For any contingent claim \(X\) of block size \(q > 0\), the \emph{primal
+growth-equivalent ask price} \(\Pi_{\mathrm{G}}^+(X; q, W_0)\) is the
+minimum cash compensation \(c \in \R\) ensuring that delivering \(qX\) does
+not degrade the institution's worst-case compound growth rate:
+\begin{align}\label{eq:growth_primal_def}
+  \Pi_{\mathrm{G}}^+(X; q, W_0)
+  \;\equiv\; \inf\Bigg\{ c \in \R \;:\;
+    &\sup_{\theta \in \Theta_{\mathrm{adm}}(W_0+c,\, qX)}
+     \inf_{\Plaw \in \calP(\varepsilon)}
+     \E^{\Plaw}\!\left[\log\frac{W_T(W_0+c,\theta) - qX}{W_0}\right] \nonumber\\
+    &\qquad \ge\; g^*(W_0;\, \calP(\varepsilon))
+  \Bigg\},
+\end{align}
+with bid price \(\Pi_{\mathrm{G}}^-(X; q, W_0) \equiv -\Pi_{\mathrm{G}}^+(-X; q, W_0)\)
+and per-unit quotes \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0) \equiv \Pi_{\mathrm{G}}^{\pm}(X; q, W_0)/q\).
+\end{definition}
+
+Definition~\ref{def:growth_primal} satisfies Desiderata~\textbf{(D1)--(D4)}
+at once. Because \(\log(u) = -\infty\) for \(u \le 0\), Minskyan solvency is
+enforced automatically: any obligation threatening insolvency on a
+positive-probability event requires sufficient collateral cash \(c\) (or
+infinite capital if unbounded) to keep \(W_T > \underline{W}\) everywhere.
+More strikingly, both the growth-optimal portfolio and the worst-case
+physical law emerge \emph{endogenously} as a minimax saddle point, and finite
+capital \(W_0\) itself creates convex risk pricing without a single utility
+parameter.
+
+\begin{theorem}[Endogenous Saddle-Point Deflator and Automatic Survival]\label{thm:finite_cap_exist}
+Let \(X\) and \(Y_T\) be bounded on \((\Omega,\calF,\Plaw_0)\), with locally
+symmetric funding rate \(R_f > 0\) at the baseline optimum.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Existence, convexity, and survival.} The saddle problem
+    \eqref{eq:robust_growth_rate} admits a minimax saddle point
+    \((\theta^*, \Plaw^*) \in \Theta_{\mathrm{adm}}(W_0,0) \times \calP(\varepsilon)\)
+    with endogenous optimal terminal wealth \(W_T^* = W_T(W_0,\theta^*) > 0\).
+    The primal ask functional \(\Pi_{\mathrm{G}}^+(X; q, W_0)\) is monotone,
+    convex in \((X, q)\), satisfies \(\Pi_{\mathrm{G}}^-(X; q, W_0) \le \Pi_{\mathrm{G}}^+(X; q, W_0)\),
+    and equals \(+\infty\) whenever no finite cash-and-hedge pair prevents
+    ruin.
+  \item \emph{Endogenous emergence of the robust frictional deflator.} Let
+    \(\calP^*(0) \subset \calP(\varepsilon)\) be the compact set of worst-case
+    measures attaining the baseline saddle at \(q = 0\). Then the marginal
+    per-unit ask and bid quotes at \(q \downarrow 0\) satisfy
+    \begin{equation}\label{eq:endog_deflator}
+      \lim_{q\downarrow 0} \pi_{\mathrm{G}}^+(X; q, W_0)
+      \;=\; \sup_{\Plaw^* \in \calP^*(0)} \frac{\E^{\Plaw^*}[X / W_T^*]}{\E^{\Plaw^*}[R_f / W_T^*]},
+      \qquad
+      \lim_{q\downarrow 0} \pi_{\mathrm{G}}^-(X; q, W_0)
+      \;=\; \inf_{\Plaw^* \in \calP^*(0)} \frac{\E^{\Plaw^*}[X / W_T^*]}{\E^{\Plaw^*}[R_f / W_T^*]}.
+    \end{equation}
+    In particular, any riskless payoff (\(X \equiv 1\)) is normalized
+    identically to \(1/R_f\) even with frictions \(C > 0\) and ambiguity
+    \(\varepsilon > 0\); in the frictionless limit (\(C \equiv 0\)), the
+    Euler identity \(\E^{\Plaw^*}[R_f / W_T^*] = 1/W_0\) reduces
+    \eqref{eq:endog_deflator} directly to inverse-GOP pricing
+    \(W_0\E^{\Plaw^*}[X / W_T^*]\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite-Capital Volatility-Drag Law: Risk Pricing Without Utility]\label{thm:finite_cap_expand}
+Specialize \Cref{thm:finite_cap_exist} to zero epistemic ambiguity
+(\(\varepsilon = 0\), singleton \(\Plaw_0\)) and zero explicit impact
+(\(C \equiv 0\)), letting \(R_T^* \equiv W_T^*/W_0\) be the endogenous
+frictionless growth-optimal return and \(c_1 \equiv \E^{\Plaw_0}[X / R_T^*]\).
+Define the \(L^2(\Plaw_0)\)-optimal marginal hedge
+\(\delta_1^* \equiv \argmin_{\delta\in\R^K}\E^{\Plaw_0}\!\big[\big((X - R_f c_1 - \delta^\top(Y_T - R_f p_0))/R_T^*\big)^2\big]\)
+and the hedged unspanned residual
+\(X_\perp^{\mathrm{hedged}} \equiv X - R_f c_1 - \delta_1^{*\top}(Y_T - R_f p_0)\).
+Then for every finite balance sheet \(W_0 \in (0,\infty)\), the exact
+second-order expansion in block size \(q\) is
+\begin{equation}\label{eq:finite_cap_drag}
+  \pi_{\mathrm{G}}^{\pm}(X; q, W_0)
+  \;=\; \underbrace{\E^{\Plaw_0}\!\left[\frac{X}{R_T^*}\right]}_{\text{Endogenous GOP price}}
+        \;\pm\; \underbrace{\frac{q}{2\,W_0}\,\E^{\Plaw_0}\!\left[\left(\frac{X_\perp^{\mathrm{hedged}}}{R_T^*}\right)^2\right]}_{\text{Finite-capital volatility-drag spread}}
+        \;+\; O\!\left(\frac{q^2}{W_0^2}\right).
+\end{equation}
+Thus \emph{finite balance-sheet capital \(W_0\) alone} breaks the Law of One
+Price and generates an operational bid--ask spread proportional to \(q / W_0\):
+effective absolute risk aversion equals \(1 / W_0\) purely from multiplicative
+compounding, with zero arbitrary utility curvature.
+\end{theorem}
+
+\Cref{fig:finite_cap} verifies \Cref{thm:finite_cap_exist,thm:finite_cap_expand}
+on a five-state incomplete market (\(R_f = 1.03\), \(W_0 = 10.0\), unspanned
+claim \(X\)). At \(\varepsilon = 0\), the endogenous growth-optimal portfolio
+satisfies both Euler identities to \(4.34\times 10^{-19}\); the exact
+first-order GOP price (\(1.02380483\)) matches the primal root to
+\(4.41\times 10^{-11}\), and the exact second-order volatility-drag slope
+(\(0.00571582\)) matches the numerical curvature to \(2.35\times 10^{-7}\).
+Turning on epistemic ambiguity (\(\varepsilon = 0.05\)) simultaneously opens
+a wide \(q \downarrow 0\) epistemic bid--ask gap (\([0.9657, 1.0873]\))
+while preserving convex upward curvature as block size \(q/W_0\) rises
+toward the solvency boundary.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block-to-Capital Ratio \(q / W_0\)},
+  ylabel={Per-Unit Quote \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0)\)},
+  title={(a) Pure Finite-Capital Drag (\(\varepsilon = 0\))},
+  xmin=0, xmax=0.52, ymin=1.005, ymax=1.042,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=qRatio, y=Ask0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Exact primal ask \(\pi_{\mathrm{G}}^+\)}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=qRatio, y=AskLin] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{2nd-order law \eqref{eq:finite_cap_drag}}
+  \addplot[labInk, line width=1.1pt] table[x=qRatio, y=Bid0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Exact primal bid \(\pi_{\mathrm{G}}^-\)}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block-to-Capital Ratio \(q / W_0\)},
+  ylabel={Per-Unit Quote \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0)\)},
+  title={(b) Robust Finite-Capital (\(\varepsilon = 0.05\))},
+  xmin=0, xmax=0.52, ymin=0.935, ymax=1.125,
+  legend style={at={(0.03,0.52)}, anchor=west},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=qRatio, y=AskRob] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Robust ask (\(\varepsilon = 0.05\))}
+  \addplot[labInk, line width=1.1pt] table[x=qRatio, y=BidRob] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Robust bid (\(\varepsilon = 0.05\))}
+  \addplot[labSlate, dotted, line width=0.9pt] table[x=qRatio, y=Ask0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{\(\varepsilon = 0\) ask}
+\end{axis}
+\end{tikzpicture}
+\caption{Num{\'e}raire-free finite-capital primal growth valuation (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}, \(W_0 = 10.0\), zero utility parameters, zero explicit impact). Panel~(a): At \(\varepsilon = 0\), finite capital \(W_0\) alone splits bid and ask linearly at small \(q/W_0\) via \eqref{eq:finite_cap_drag} and bends convexly at large \(q/W_0\). Panel~(b): Adding KL ambiguity (\(\varepsilon = 0.05\)) opens a finite-sample epistemic corridor already at \(q \downarrow 0\) plus finite-capital curvature.}
+\label{fig:finite_cap}
+\end{figure}
+
+\subsection{Local Benchmarked Tangent, Fenchel--Rockafellar Inversion, and Hedging Phase Transition}
+
+Linearizing the num{\'e}raire-free growth functional \eqref{eq:growth_primal_def}
+around its endogenous baseline optimal wealth \(W_T^* = W_0 R_T^*\)
+(setting \(S_T^* \equiv R_T^*\) with \(S_0^* = 1\), now \emph{derived} from
+\Cref{thm:finite_cap_exist} rather than externally assumed) while retaining
+the full convex execution cost \(C(\theta)\) and epistemic ball
+\(\calP(\varepsilon)\) produces the exact tractable \emph{local benchmarked
+primal capital-cost functional}:
+\begin{equation}\label{eq:primal_def}
+  \Pi^+(X; q)
+  \;\equiv\; \inf_{\theta \in \R^K}
+  \left\{ \theta^\top p_0 \;+\; C(\theta)
+          \;+\; \sup_{\Plaw \in \calP(\varepsilon)}
+                \E^{\Plaw}\!\left[\frac{qX - \theta^\top Y_T}{S_T^*}\right]
+  \right\},
+\end{equation}
+with bid \(\Pi^-(X;q) = -\Pi^+(-X;q)\) and per-unit quotes
+\(\pi^{\pm}(X;q) = \Pi^{\pm}(X;q)/q\). By the \citet{DonskerVaradhan1975}
+variational formula, the inner worst-case expectation evaluates directly
+through the cumulant generating function of \(Z(\theta) = (qX - \theta^\top Y_T)/S_T^*\):
+\begin{equation}\label{eq:dv_formula}
+  \sup_{\Plaw \in \calP(\varepsilon)} \E^{\Plaw}[Z(\theta)]
+  \;=\; \inf_{\beta > 0}\; \frac{1}{\beta}
+        \left(\varepsilon + \log \E^{\Plaw_0}\!\left[e^{\beta Z(\theta)}\right]\right),
+\end{equation}
+automatically pricing skewness and tail risk through higher cumulants.
+Defining the convex conjugate
+\(C^*(u) \equiv \sup_{\theta\in\R^K}\{\theta^\top u - C(\theta)\}\) and the
+weak*-compact set of epistemic deflators
+\(\calM_{\mathrm{ep}}(\varepsilon) \equiv \{M_{\Plaw} = (1/S_T^*)(d\Plaw/d\Plaw_0) : \Plaw \in \calP(\varepsilon)\}\),
+the classical SDF re-emerges strictly as a dual shadow object.
+
+\begin{theorem}[Fenchel--Rockafellar Primal--Dual Inversion Theorem]\label{thm:primal_dual}
+Suppose \(X/S_T^*\) and \(Y_{k,T}/S_T^*\) (\(k=1,\dots,K\)) possess finite
+exponential moments under \(\Plaw_0\) on a neighborhood of zero (or are
+bounded), and let \(C(\theta)\) be proper, closed, convex, and coercive.
+Then \(\Pi^+(X; q)\) is finite, monotone, convex in \((X, q)\), satisfies
+\(\Pi^-(X; q) \le \Pi^+(X; q)\), and admits the exact zero-duality-gap
+representation
+\begin{equation}\label{eq:primal_dual}
+  \Pi^+(X; q)
+  \;=\; \sup_{M \in \calM_{\mathrm{ep}}(\varepsilon)}
+        \Big\{ q\,\E^{\Plaw_0}[M X] \;-\; C^*\!\big(\E^{\Plaw_0}[M Y_T] - p_0\big) \Big\}.
+\end{equation}
+In particular: (a) \(C \equiv 0\) enforces hard calibration
+\(\E^{\Plaw_0}[M Y_T] = p_0\); (b) \(C(\theta) = \sum_k \phi_k|\theta_k|\)
+recovers \citet{JouiniKallal1995} conic bounds \(|\E^{\Plaw_0}[MY_T] - p_0| \le \phi\);
+and (c) \(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\) yields the
+finite-capacity quadratic dual penalty
+\(\tfrac{1}{2}(\E^{\Plaw_0}[MY_T] - p_0)^\top \Lambda^{-1}(\E^{\Plaw_0}[MY_T] - p_0)\).
+\end{theorem}
+
+\begin{proposition}[Exact Gaussian Solution and Complete-Spanning Phase Transition]\label{prop:gaussian_primal}
+Suppose \((\widetilde{X}, \widetilde{Y}) \sim \mathcal{N}(\mu, \Sigma)\) under
+\(\Plaw_0\) with \(\mu_Y = p_0\), \(\Sigma_{YY} \succ 0\), and
+\(C(\theta) = \tfrac{1}{2}\theta^\top \Lambda \theta\) (\(\Lambda \succ 0\)).
+Let \(\theta_{\mathrm{MV}} \equiv \Sigma_{YY}^{-1}\Sigma_{YX}\) and
+\(\sigma_\perp^2 \equiv \sigma_X^2 - \Sigma_{YX}^\top \Sigma_{YY}^{-1}\Sigma_{YX} \ge 0\).
+Then for every \(q > 0\) and \(\varepsilon > 0\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact primal--dual per-unit ask quote:} With
+    \(\tilde{\theta} = \theta/q\) and
+    \(\tilde{v}(\tilde{\theta}) = \sigma_X^2 - 2\tilde{\theta}^\top\Sigma_{YX} + \tilde{\theta}^\top \Sigma_{YY}\tilde{\theta}\),
+    \begin{align}\label{eq:gauss_primal}
+      \pi^+(X; q)
+      &\;=\; \mu_X + \inf_{\tilde{\theta}\in\R^K}\left\{\frac{q}{2}\,\tilde{\theta}^\top\Lambda\tilde{\theta}
+             + \sqrt{2\varepsilon\,\tilde{v}(\tilde{\theta})}\right\} \nonumber\\
+      &\;=\; \mu_X + \max_{\frac{1}{2}\Delta m^\top \Sigma^{-1}\Delta m \le \varepsilon}
+             \left\{\Delta m_X - \frac{1}{2q}\,\Delta m_Y^\top \Lambda^{-1}\Delta m_Y\right\}.
+    \end{align}
+  \item \emph{Complete-spanning phase transition (\(\sigma_\perp = 0\)):}
+    Define the critical block capacity
+    \begin{equation}\label{eq:q_crit}
+      q_{\mathrm{crit}}
+      \;\equiv\; \frac{\sqrt{2\varepsilon}}{\left\|\Sigma_{YY}^{-1/2}\Lambda\,\theta_{\mathrm{MV}}\right\|_2}.
+    \end{equation}
+    For all \(q \le q_{\mathrm{crit}}\), the unique optimum locks onto exact
+    full replication \(\tilde{\theta}^*(q) = \theta_{\mathrm{MV}}\) with
+    \(\pi^+(X; q) = \mu_X + \tfrac{1}{2}q\,\theta_{\mathrm{MV}}^\top \Lambda \theta_{\mathrm{MV}}\).
+    For all \(q > q_{\mathrm{crit}}\), marginal market impact exceeds marginal
+    epistemic risk: the institution deliberately under-hedges,
+    \(\tilde{\theta}^*(q) = (\Sigma_{YY} + \alpha^*\Lambda)^{-1}\Sigma_{YX}\)
+    where \(\alpha^* > 0\) uniquely solves
+    \(\alpha^* = \frac{q}{\sqrt{2\varepsilon}}\sqrt{\tilde{v}(\tilde{\theta}^*(\alpha^*))}\),
+    and \(\pi^+(X; q)\) saturates concavely toward \(\mu_X + \sqrt{2\varepsilon}\,\sigma_X\).
+  \item \emph{Incomplete spanning (\(\sigma_\perp > 0\)):} For small \(q\),
+    \begin{equation}\label{eq:four_term}
+      \pi^{\pm}(X; q)
+      \;=\; \underbrace{\mu_X}_{\text{Endogenous benchmark}}
+            \;\pm\; \underbrace{\sqrt{2\varepsilon}\,\sigma_\perp}_{\text{Epistemic/incompleteness}}
+            \;\pm\; \underbrace{\frac{q}{2}\,\theta_{\mathrm{MV}}^\top\Lambda\theta_{\mathrm{MV}}}_{\text{Capacity impact}}
+            \;+\; O(q^2),
+    \end{equation}
+    while as \(q \to \infty\), \(\tilde{\theta}^*(q) = O(q^{-1}) \to 0\) and
+    \(\pi^{\pm}(X; q) \to \mu_X \pm \sqrt{2\varepsilon}\,\sigma_X\).
+\end{enumerate}
+\end{proposition}
+
+\Cref{fig:primal_size} verifies \Cref{thm:primal_dual} and
+\Cref{prop:gaussian_primal} across 150 \((q, \rho)\) pairs
+(\(\mu_X = 1.00\), \(\sigma_X = 0.25\), \(\sigma_Y = 0.20\), \(\Lambda = 0.06\),
+\(\varepsilon = 0.3051\) calibrated via \Cref{thm:merton_eps} to \(d=10\),
+\(T_{\mathrm{hist}} = 30\)\,yr, \(95\%\) confidence). Across all 150 cases,
+the primal--dual gap is at most \(2.67\times 10^{-15}\); for complete
+spanning (\(\rho = 1.0\)), the hedge ratio locks at \(100\%\) of
+\(\theta_{\mathrm{MV}}\) up to \(q_{\mathrm{crit}} = 2.0831\) and drops to
+\(41.7\%\) by \(q = 5.00\). On a five-state skewed crash-tailed discrete
+market, primal and dual agree to \(2.22\times 10^{-16}\) (\(1.092945\) vs.\
+nominal \(1.006000\)), automatically pricing a \(+112.4\)\,bp higher-cumulant
+tail surcharge above the Gaussian approximation (\(1.081705\)).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block Size \(q\)},
+  ylabel={Per-Unit Quote \(\pi^{\pm}(X; q)\)},
+  title={(a) Primal Bid--Ask Corridor vs.\ Size \(q\)},
+  xmin=0, xmax=5.0, ymin=0.78, ymax=1.23,
+  legend pos=south east,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x=q, y=Ask10] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 1.0\))}
+  \addplot[labInk, line width=1.1pt] table[x=q, y=Ask08] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 0.8\))}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=q, y=Ask04] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 0.4\))}
+  \addplot[labIndigo, line width=0.9pt, forget plot] table[x=q, y=Bid10] {\datdir/fig_primal_size.dat};
+  \addplot[labInk, line width=0.9pt, forget plot] table[x=q, y=Bid08] {\datdir/fig_primal_size.dat};
+  \addplot[labSlate, dashed, line width=0.8pt, forget plot] table[x=q, y=Bid04] {\datdir/fig_primal_size.dat};
+  \addplot[labRule, dotted, line width=0.8pt, domain=0:5.0, forget plot] {1.0};
+  \draw[labIndigo, dotted, line width=0.8pt] (axis cs:2.0831,0.78) -- (axis cs:2.0831,1.23);
+  \node[font=\scriptsize, text=labIndigo, anchor=south east] at (axis cs:2.03,0.79) {\(q_{\mathrm{crit}} = 2.08\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block Size \(q\)},
+  ylabel={Hedge Ratio \(\tilde{\theta}^*(q)/\theta_{\mathrm{MV}}\)},
+  title={(b) Endogenous Hedging Phase Transition},
+  xmin=0, xmax=5.0, ymin=0.25, ymax=1.08,
+  legend pos=north east,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=q, y=H10] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 1.0\) (kink at \(q_{\mathrm{crit}}\))}
+  \addplot[labInk, line width=1.1pt] table[x=q, y=H08] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 0.8\)}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=q, y=H04] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 0.4\)}
+  \draw[labIndigo, dotted, line width=0.8pt] (axis cs:2.0831,0.25) -- (axis cs:2.0831,1.08);
+\end{axis}
+\end{tikzpicture}
+\caption{Exact Gaussian Primal--Dual Inversion (\Cref{thm:primal_dual,prop:gaussian_primal}), verified to duality gap \(\le 2.67\times 10^{-15}\). Panel~(a) displays the nonlinear ask and bid quotes \(\pi^{\pm}(X; q)\); Panel~(b) shows the sharp hedging phase transition at \(q_{\mathrm{crit}} = 2.0831\) under complete spanning.}
+\label{fig:primal_size}
+\end{figure}
+
+\subsection{Multi-Period Dynamic Consistency via Recursive Capital Operators}
+
+To eliminate the multiplicative multi-period pathologies of
+\Cref{thm:multiperiod}, Layer~II defines multi-period capital valuation by
+backward dynamic programming over one-step operational capital operators,
+incorporating funding schedules and interim Minsky survival constraints
+natively at every date \citep{EpsteinSchneider2003,Riedel2004,CheriditoDelbaenKupper2006}.
+For each \(t \in \{0,\dots,T-1\}\), let \(\calP_t(\varepsilon_t)\) be the
+one-step conditional KL ball around \(\Plaw_{0,t}(\cdot\mid\calF_t)\) and
+define
+\begin{equation}\label{eq:bellman_op}
+  \calT_t(V_{t+1})
+  \;\equiv\; \inf_{\theta_t \in \Theta_t(\calB_t)}
+  \left\{ \theta_t^\top p_t + C_t(\theta_t)
+          + S_t^*\,\sup_{\Plaw_t \in \calP_t(\varepsilon_t)}
+            \E_t^{\Plaw_t}\!\left[\frac{V_{t+1} - \theta_t^\top Y_{t+1}}{S_{t+1}^*}\right]
+  \right\},
+\end{equation}
+with backward recursion \(V_T = qX\) and
+\(V_t = \Pi_{t,T}^+(X; q) \equiv \calT_t(V_{t+1})\).
+
+\begin{theorem}[Multi-Period Dynamic Consistency and Rectangularity]\label{thm:time_consistency}
+Assume each one-step operator \(\calT_t\) is finite and monotone on
+\(L^\infty(\calF_{t+1})\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Strong time consistency.} For every \(0 \le t < s < T\),
+    \(\Pi_{t,T}^+(X; q) = \Pi_{t,s}^+(\Pi_{s,T}^+(X; q);\, 1)\).
+  \item \emph{Rectangular dual characterization.} In the frictionless-hedge
+    benchmark (\(C_t \equiv 0\), unconstrained \(\Theta_t\)), the recursion
+    coincides with the supremum over the \(m\)-stable rectangular product set
+    \(\calP^{\mathrm{rect}}_{0,T} = \bigotimes_{t=0}^{T-1}\calP_t(\varepsilon_t)\),
+    requiring zero ad hoc multi-period SDF dark matter while enforcing
+    interim survival constraints \(V_t \ge \underline{V}_t\) at every step.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Linear-in-Horizon Scaling of Epistemic Pricing Corridors]\label{cor:linear_horizon}
+In a stationary incomplete multi-period market with additive benchmarked
+innovations \(b_m e_{m,t} + b_u e_{u,t}\) (spanned \(e_{m,t}\), unspanned
+\(e_{u,t}\)), frictionless one-step hedge \(Y_{t+1} = e_{m,t+1}\), and
+constant per-step KL radius \(\varepsilon_t \equiv \varepsilon\),
+\begin{equation}\label{eq:linear_T}
+  \Pi_{0,T}^+(X; 1) - \E_0^{\Plaw_0}[X]
+  \;=\; T \cdot \inf_{\beta > 0}\frac{1}{\beta}\left(\varepsilon + \log\E^{\Plaw_0}\!\left[e^{\beta b_u e_{u,1}}\right]\right)
+  \;=\; \Theta(T).
+\end{equation}
+\end{corollary}
+
+Our 10-period recombining tree verification (\(b_m = 0.12\), \(b_u = 0.08\),
+\(\varepsilon = 0.02\)) confirms \Cref{thm:time_consistency} to exact machine
+zero (\(0.00\)) and \Cref{cor:linear_horizon} to \(7.77\times 10^{-16}\):
+the 10-period ask surcharge is \(+15.95\%\), exactly \(\sqrt{10} = 3.162\times\)
+wider than independent \(\sqrt{T}\) scaling (\(+5.04\%\)).

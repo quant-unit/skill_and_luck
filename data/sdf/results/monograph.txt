@@ -1,0 +1,190 @@
+Beyond the Stochastic Discount Factor (v2) — Monograph Verification Suite
+NumPy 2.4.0 | Output dir: /Users/christausch/github/skill_and_luck/data/sdf/results
+==============================================================================
+SECTION 2: STRUCTURAL CRITIQUE OF THE STOCHASTIC DISCOUNT FACTOR
+==============================================================================
+
+[1A] Theorem 2.1: Riesz Projection & Unspanned Indeterminacy
+  Min-2nd-moment SDF M* = [ 2.64552  0.57559 -0.13504  0.49811  0.45162  1.73343]
+  Max pricing residual |E[M* R] - 1| = 1.066e-14
+  Unspanned claim Y: M*-implied price = 0.927575
+  Arbitrage-free SDF interval (p_lo, p_hi) = (0.700549, 1.029741), width = 0.329191
+  Relative width (p_hi - p_lo) / p_Mstar   = 35.4895%
+
+[1B] Theorem 2.2: 3D-Bessel Bubble Violation E[M_{0,T}] = erf(R0 / sqrt(2T)) < 1
+  T= 1.0y (r_f=0, R0=2.0): exact E[M_T]=0.954500, MC=0.955756 +/- 0.001203, shortfall=0.045500
+  T= 5.0y (r_f=0, R0=2.0): exact E[M_T]=0.628907, MC=0.628801 +/- 0.000912, shortfall=0.371093
+  T=10.0y (r_f=0, R0=2.0): exact E[M_T]=0.472911, MC=0.472538 +/- 0.000693, shortfall=0.527089
+  T=20.0y (r_f=0, R0=2.0): exact E[M_T]=0.345279, MC=0.345114 +/- 0.000506, shortfall=0.654721
+  T=30.0y (r_f=0, R0=2.0): exact E[M_T]=0.284999, MC=0.285108 +/- 0.000413, shortfall=0.715001
+  Funding spread check: R_T=1.0325, R_repo=1.0400 => 1/R_repo=0.961538 < 1/R_T=0.968523, gap=0.006985
+
+[1C] Theorem 2.3(a): Multi-Period SDF Misspecification Amplification
+  T= 1y: E[M_T](R0=2)=0.9545, KL(sig=0.10)=0.0050, HJ-L2(0.10)=0.1003, HJ-L2(0.15)=0.1508
+  T= 5y: E[M_T](R0=2)=0.6289, KL(sig=0.10)=0.0250, HJ-L2(0.10)=0.2264, HJ-L2(0.15)=0.3451
+  T=10y: E[M_T](R0=2)=0.4729, KL(sig=0.10)=0.0500, HJ-L2(0.10)=0.3243, HJ-L2(0.15)=0.5023
+  T=20y: E[M_T](R0=2)=0.3453, KL(sig=0.10)=0.1000, HJ-L2(0.10)=0.4705, HJ-L2(0.15)=0.7539
+  T=30y: E[M_T](R0=2)=0.2850, KL(sig=0.10)=0.1500, HJ-L2(0.10)=0.5915, HJ-L2(0.15)=0.9819
+
+[1D] Theorem 2.3(b): Permanent-Component Non-Identification Family
+  Eigenfunction exponent c = -0.150000, Ross-recovery shift theta_Ross = -0.337500
+  theta=-0.3375 => lam=-0.0375, gamma_perm=+0.0000, max|dBond|=2.22e-16, 30y-bond prem=+0.1340%, eq-prem=-0.6750%
+  theta=+0.0000 => lam=+0.3000, gamma_perm=-0.3375, max|dBond|=0.00e+00, 30y-bond prem=-1.0720%, eq-prem=+5.4000%
+  theta=+0.3000 => lam=+0.6000, gamma_perm=-0.6375, max|dBond|=2.22e-16, 30y-bond prem=-2.1440%, eq-prem=+10.8000%
+  theta=+0.6000 => lam=+0.9000, gamma_perm=-0.9375, max|dBond|=8.88e-16, 30y-bond prem=-3.2160%, eq-prem=+16.2000%
+
+[1E] Theorem 2.3(c): Interim Minsky Survival-Constraint Valuation Gap
+  V1_u=126.0000, V1_d=81.3750 (floor=90.0, haircut=25%)
+  Frictionless linear SDF price p0_lin  = 96.075000
+  Survival-constrained price    p0_surv = 83.868750
+  Valuation wedge (p0_lin - p0_surv)    = 12.206250 (12.70%)
+
+==============================================================================
+SECTION 3: LAYER I — PATHWISE ACCOUNTING & CAPITAL-DIVERSITY MECHANICS
+==============================================================================
+
+[2A] Proposition 3.1: Exact Pathwise Yield + Growth + Revaluation Identity
+  H= 1y: max|LHS-RHS|=5.00e-16, SD(g_bar)=16.5841%, Var(reval)/Var(tot)=95.62%, Var(fund+yld)/Var(tot)=9.34%
+  H= 5y: max|LHS-RHS|=1.94e-16, SD(g_bar)=5.5820%, Var(reval)/Var(tot)=96.05%, Var(fund+yld)/Var(tot)=16.89%
+  H=10y: max|LHS-RHS|=1.25e-16, SD(g_bar)=3.0860%, Var(reval)/Var(tot)=93.58%, Var(fund+yld)/Var(tot)=28.49%
+  H=20y: max|LHS-RHS|=1.04e-16, SD(g_bar)=1.7538%, Var(reval)/Var(tot)=75.43%, Var(fund+yld)/Var(tot)=47.05%
+  H=30y: max|LHS-RHS|=8.33e-17, SD(g_bar)=1.3020%, Var(reval)/Var(tot)=61.60%, Var(fund+yld)/Var(tot)=58.39%
+
+[2B] Proposition 3.2: Measure-Free Discrete SPT Master Equation (Diversity p=0.5)
+  N=20 assets, T=250 steps, diversity p=0.5:
+  log(V_T^pi / V_T^m) = 0.14280721
+  log(Phi_T/Phi_0)    = -0.07000099, cum L-div Gamma = 0.21280820
+  Exact pathwise residual |LHS - RHS| = 8.327e-17, min_t Gamma_t = 2.808e-04
+
+==============================================================================
+SECTIONS 4 & 6: PRIMAL-DUAL INVERSION, TIME CONSISTENCY & EPISTEMIC BAND
+==============================================================================
+
+[3A] Theorem 4.1: Primal-Dual Corridor vs Trade Size q (Complete & Incomplete Spanning)
+  Merton-Chi2 calibration (d=10, T_hist=30y, 95%): chi2=18.3070, eps=0.305117, sqrt(2*eps)=0.781175
+  Complete spanning (rho=1.0) exact hedging phase transition threshold: q_crit = 2.083134
+  Max Primal-Dual gap across all 150 (q, rho) problems = 2.665e-15
+  q=0.05: [rho=1.0] ask=1.0023 h/hMV=1.000 | [rho=0.8] ask=1.1187 h/hMV=0.986 | [rho=0.4] ask=1.1794 h/hMV=0.978
+  q=0.96: [rho=1.0] ask=1.0450 h/hMV=1.000 | [rho=0.8] ask=1.1396 h/hMV=0.776 | [rho=0.4] ask=1.1840 h/hMV=0.701
+  q=1.97: [rho=1.0] ask=1.0923 h/hMV=1.000 | [rho=0.8] ask=1.1541 h/hMV=0.610 | [rho=0.4] ask=1.1869 h/hMV=0.531
+  q=2.98: [rho=1.0] ask=1.1270 h/hMV=0.699 | [rho=0.8] ask=1.1632 h/hMV=0.491 | [rho=0.4] ask=1.1886 h/hMV=0.425
+  q=5.00: [rho=1.0] ask=1.1546 h/hMV=0.417 | [rho=0.8] ask=1.1734 h/hMV=0.343 | [rho=0.4] ask=1.1905 h/hMV=0.303
+
+[3B] Theorem 4.1 (Non-Gaussian Fat-Tailed Discrete Check): Donsker-Varadhan vs Dual
+  Nominal benchmark price p_X0 = 1.006000, optimal hedge theta* = -0.717922
+  Exact non-Gaussian Primal = 1.09294496, Dual = 1.09294496, gap = 2.22e-16
+  Gaussian 2nd-moment approx = 1.08170451 (tail/skewness surcharge = +0.011240)
+
+[3C] Theorem 4.2 & Corollary 4.3: Multi-Period Recursive Capital Operator
+  T=10 recursive ask price Pi_{0,10}^+ = 1.15946433 (nominal = 1.000000)
+  Time-consistency residual |Pi_{0,10} - Pi_{0,5}(Pi_{5,10})| = 0.00e+00
+  Exact linear-in-T scaling: T * inc = 0.15946433, |spread - T*inc| = 7.77e-16
+  vs. sqrt(T) independent scaling = 0.05042705 (ratio = 3.162x)
+
+[3D] Theorem 6.3: Finite-Sample Merton-Chi2 Epistemic Pricing Corridor
+  T_hist= 10y (sig_perp=15%): full bid-ask width (%) => d=1: 18.59%, d=5: 31.56%, d=10: 40.59%, d=25: 58.21%
+  T_hist= 30y (sig_perp=15%): full bid-ask width (%) => d=1: 10.74%, d=5: 18.22%, d=10: 23.44%, d=25: 33.61%
+  T_hist= 50y (sig_perp=15%): full bid-ask width (%) => d=1:  8.32%, d=5: 14.12%, d=10: 18.15%, d=25: 26.03%
+  T_hist=100y (sig_perp=15%): full bid-ask width (%) => d=1:  5.88%, d=5:  9.98%, d=10: 12.84%, d=25: 18.41%
+
+==============================================================================
+SECTION 5: LAYER III — INELASTIC CAPITAL ECOLOGY & DARWINIAN SELECTION
+==============================================================================
+
+[4A] Theorems 5.1 & 5.3: Exact Crowding-Out ODE & Steady-State Macro Multiplier
+  nu=0.015 (nu/dg=0.60): w2(150) RK4=0.54977006, exact=0.54977006, err=1.22e-15, w_inf=0.6000, M_el(w_inf)=1.961x
+  nu=0.025 (nu/dg=1.00): w2(150) RK4=0.80000000, exact=0.80000000, err=1.22e-15, w_inf=1.0000, M_el(w_inf)=20.000x
+  nu=0.030 (nu/dg=1.20): w2(150) RK4=0.87851177, exact=0.87851177, err=1.89e-15, w_inf=1.0000, M_el(w_inf)=20.000x
+
+[4B] Theorem 5.2: Multi-Period Capital Ecology Simulation (i.i.d. Gaussian Dividends)
+  Fundamental i.i.d. Gaussian dividend vol = 5.95%, endogenous return vol = 16.18% (excess vol ratio = 2.72x)
+  Return moments: skewness = -0.018, excess kurtosis = +2.629, Corr(|r_t|,|r_{t+1}|) = +0.218
+  Corr(return, dividend shock) = 0.179, 1m predictability R^2(log v, w2) = 3.20%
+  Minsky stress regime (w2 < 0.25): frequency = 12.79%
+  Calm regime:   ann vol = 13.43%, mean multiplier M_el = 1.44x
+  Stress regime: ann vol = 28.56%, mean multiplier M_el = 2.45x
+
+==============================================================================
+SECTION 6: MINIMUM-ENTROPY PHYSICAL CALIBRATION VS DARK-MATTER SDF
+==============================================================================
+  I-projection P*: lam = (-0.4850, +2.5956), constraint residual = 1.23e-17
+  Minimum required relative entropy KL(P* || P0) = 0.016582
+  delta= 0.0: KL(Q||P0)=0.016582, D_DM=KL(Q||P*)=0.000000, Pyth_err=0.00e+00, tail-claim=1.083% (vs P*=1.083%)
+  delta=10.0: KL(Q||P0)=0.019496, D_DM=KL(Q||P*)=0.002914, Pyth_err=1.04e-17, tail-claim=1.222% (vs P*=1.083%)
+  delta=20.0: KL(Q||P0)=0.028612, D_DM=KL(Q||P*)=0.012030, Pyth_err=6.23e-15, tail-claim=1.363% (vs P*=1.083%)
+  delta=30.0: KL(Q||P0)=0.043927, D_DM=KL(Q||P*)=0.027345, Pyth_err=3.47e-17, tail-claim=1.500% (vs P*=1.083%)
+  delta=40.0: KL(Q||P0)=0.064787, D_DM=KL(Q||P*)=0.048205, Pyth_err=9.71e-17, tail-claim=1.630% (vs P*=1.083%)
+
+==============================================================================
+V2 BREAKTHROUGH 1: FINITE-CAPACITY FTAP (FTAP-FC)
+==============================================================================
+  [Quadratic Kyle impact lam=[0.02, 0.05, 0.05]]
+    Primal theta* = [-0.043735 -0.568558  0.568558], min_s(theta^T Y) = -5.606e-10
+    Primal Arbitrage Capacity kappa(p) = 0.0161820332
+    Dual inf_{M>=0} C*(E[MY]-p)        = 0.0161820331 (gap = 7.52e-11)
+    Strictly positive M+1e-10 value    = 0.0161820331 (m* = [1.22468 1.11591 0.78922 0.73466])
+  [Bouchaud 3/2-power impact eta=[0.1, 0.15, 0.15]]
+    Primal theta* = [-0.00273  -0.035496  0.035496], min_s(theta^T Y) = -2.510e-09
+    Primal Arbitrage Capacity kappa(p) = 0.0006735132
+    Dual inf_{M>=0} C*(E[MY]-p)        = 0.0006735133 (gap = 1.35e-10)
+  [Spread + Quadratic impact phi=[0.005, 0.01, 0.01]]
+    Primal kappa(p) = 0.0066674054, Dual = 0.0066674054, gap = 2.20e-11
+
+==============================================================================
+V2 BREAKTHROUGH 2: HIGH-DIMENSIONAL RANDOM-MATRIX COLLAPSE OF SAMPLE SDF
+==============================================================================
+  N=  5 (c=0.042): Var_OOS exact=   0.341 MC=   0.347 (rel=1.69%) | HJ-MSE=   0.064 | Corr^2 MC=0.8536 RMT=0.8214
+  N= 10 (c=0.083): Var_OOS exact=   0.446 MC=   0.455 (rel=2.01%) | HJ-MSE=   0.145 | Corr^2 MC=0.7142 RMT=0.6875
+  N= 20 (c=0.167): Var_OOS exact=   0.748 MC=   0.753 (rel=0.77%) | HJ-MSE=   0.390 | Corr^2 MC=0.5178 RMT=0.5000
+  N= 35 (c=0.292): Var_OOS exact=   1.603 MC=   1.601 (rel=0.13%) | HJ-MSE=   1.136 | Corr^2 MC=0.3391 RMT=0.3269
+  N= 50 (c=0.417): Var_OOS exact=   3.597 MC=   3.600 (rel=0.07%) | HJ-MSE=   2.972 | Corr^2 MC=0.2325 RMT=0.2187
+  N= 65 (c=0.542): Var_OOS exact=   9.063 MC=   9.140 (rel=0.85%) | HJ-MSE=   8.190 | Corr^2 MC=0.1557 RMT=0.1447
+  N= 80 (c=0.667): Var_OOS exact=  28.710 MC=  28.754 (rel=0.15%) | HJ-MSE=  27.394 | Corr^2 MC=0.1019 RMT=0.0909
+  N= 95 (c=0.792): Var_OOS exact= 150.157 MC= 147.531 (rel=1.75%) | HJ-MSE= 147.820 | Corr^2 MC=0.0601 RMT=0.0500
+  N=105 (c=0.875): Var_OOS exact= 938.997 MC= 947.088 (rel=0.86%) | HJ-MSE= 934.670 | Corr^2 MC=0.0365 RMT=0.0278
+
+==============================================================================
+V2 BREAKTHROUGH 3: NUMERAIRE-FREE FINITE-CAPITAL PRIMAL GROWTH VALUATION
+==============================================================================
+  [eps=0, W0=10.0] Endogenous GOP theta*=9.747522, g*=0.042384
+    Euler residuals: |E[Rf/W*]-1/W0|=0.00e+00, |E[(Y-Rf p)/W*]|=4.34e-19
+    1st-order endogenous GOP price: exact=1.02380483, num=1.02380483 (err=4.41e-11)
+    2nd-order finite-capital drag:  exact=0.00571582, num=0.00571558 (err=2.35e-07)
+  [eps=0.05, W0=10.0] Robust endogenous theta*=0.000453, g*=0.029557
+    q/W0=0.005: [eps=0] bid=1.02366 ask=1.02395 (2nd-ord=1.02395) | [eps=0.05] bid=0.96565 ask=1.08725
+    q/W0=0.100: [eps=0] bid=1.02097 ask=1.02668 (2nd-ord=1.02666) | [eps=0.05] bid=0.96226 ask=1.09082
+    q/W0=0.250: [eps=0] bid=1.01679 ask=1.03106 (2nd-ord=1.03095) | [eps=0.05] bid=0.95780 ask=1.09570
+    q/W0=0.500: [eps=0] bid=1.01004 ask=1.03851 (2nd-ord=1.03809) | [eps=0.05] bid=0.95112 ask=1.10327
+
+==============================================================================
+V2 BREAKTHROUGH 4: EXACT STOCHASTIC CROWDING-OUT (GAMMA / INVERSE-GAMMA)
+==============================================================================
+  Parameters: dg=3.000%, sig_rel=14.0% (s2=0.0196, 0.5*s2=0.0098)
+  Exact phase boundaries: Regime I/II (alpha=2): nu=0.0104; Regime II/III (alpha=1, E[M_el]=inf): nu=0.0202; Regime III/IV (alpha=0): nu=0.0300
+  Regime I (alpha>2, finite mean & var): nu=0.006, alpha=2.449, beta=0.612
+    Y=W1/W2 mean: exact=4.0000, MC=3.9669 (rel=0.83%)
+    M_el mean:    exact=1.4225x, MC=1.4214x (det=1.2500x), p99=3.31x
+  Regime II (1<alpha<=2, finite mean, inf var): nu=0.014, alpha=1.633, beta=1.429
+    Y=W1/W2 mean: exact=1.1429, MC=1.1474 (rel=0.40%)
+    M_el mean:    exact=3.2581x, MC=3.0699x (det=1.8750x), p99=17.91x
+  Regime III (0<alpha<=1, survives YET E[M_el]=inf!): nu=0.024, alpha=0.612, beta=2.449
+    Y=W1/W2 mean: exact=0.2500, MC=0.2568 (rel=2.71%), median=0.1397
+    M_el: exact E[M_el]=+INF (det=5.0000x), MC median=8.16x, p99=3289.0x, sample mean=830.8x
+
+==============================================================================
+V2 BREAKTHROUGH 5: CLOSED-LOOP N-ASSET CAPITAL-DYNAMICS EQUILIBRIUM
+==============================================================================
+  [Calm Equilibrium (W2=40, s1=0.55, psi=0)] gamma_eff=1.125, lam_MegaCap=0.00049, q_crit_index=109.09
+    MegaCap   : E[R-Rf]=+7.16% = CAPM(+2.31%) + Flow(-0.01%) + Epist(+4.86%) + Minsky(+0.00%)
+    Growth    : E[R-Rf]=+10.69% = CAPM(+3.47%) + Flow(-0.04%) + Epist(+7.26%) + Minsky(+0.00%)
+    Value     : E[R-Rf]=+7.31% = CAPM(+2.28%) + Flow(+0.08%) + Epist(+4.94%) + Minsky(+0.00%)
+    SmallIlliq: E[R-Rf]=+10.34% = CAPM(+3.21%) + Flow(+0.15%) + Epist(+6.98%) + Minsky(+0.00%)
+    HighBeta  : E[R-Rf]=+14.27% = CAPM(+4.54%) + Flow(+0.06%) + Epist(+9.67%) + Minsky(+0.00%)
+  [Minsky Stress   (W2=18, s1=0.68, psi=0.045)] gamma_eff=1.778, lam_MegaCap=0.00109, q_crit_index=49.09
+    MegaCap   : E[R-Rf]=+9.15% = CAPM(+3.65%) + Flow(-0.02%) + Epist(+4.84%) + Minsky(+0.68%)
+    Growth    : E[R-Rf]=+13.74% = CAPM(+5.48%) + Flow(-0.08%) + Epist(+7.22%) + Minsky(+1.12%)
+    Value     : E[R-Rf]=+9.67% = CAPM(+3.61%) + Flow(+0.19%) + Epist(+4.98%) + Minsky(+0.90%)
+    SmallIlliq: E[R-Rf]=+14.69% = CAPM(+5.07%) + Flow(+0.33%) + Epist(+7.05%) + Minsky(+2.25%)
+    HighBeta  : E[R-Rf]=+19.02% = CAPM(+7.17%) + Flow(+0.14%) + Epist(+9.68%) + Minsky(+2.02%)
+
+ALL V1 + V2 ASSERTIONS PASSED.

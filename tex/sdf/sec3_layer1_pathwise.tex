@@ -1,0 +1,173 @@
+% ==============================================================================
+% SECTION 3: LAYER I — PATHWISE ACCOUNTING, FUNDING & CAPITAL DIVERSITY
+% ==============================================================================
+\section{Layer~I: Pathwise Accounting, Funding Geometry, and Capital Diversity}\label{sec:layer1}
+
+A useful asset pricing theory should extract every exact structural law that
+holds \emph{before} postulating a probability measure \(\Plaw\), a risk-neutral
+measure \(\Qlaw\), or a utility function. Layer~I establishes three such
+observable foundations: funding-separated accounting, exact finite-horizon
+return decomposition, and measure-free capital-diversity mechanics on the
+market simplex.
+
+\subsection{Separating Funding Geometry from Risk Valuation}
+
+The first step in unwinding the compression inside \(\E[M] = 1/R_f\)
+(\Cref{thm:rf_breakdown}) is to treat intertemporal funding as an explicit,
+observable balance-sheet operator rather than a scalar constant.
+
+\begin{definition}[Observable Funding and Collateral Schedule]\label{def:funding}
+At each date \(t \in \{0,\dots,T-1\}\), the market's funding geometry is
+specified by an \(\calF_t\)-measurable tuple
+\(\calB_t = (r_t^-, r_t^+, h_t, \underline{V}_t)\), where:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \(r_t^- \le r_t^+\) are the observable one-period lending/Treasury
+    and unsecured/repo borrowing rates (with spread \(s_t^{\mathrm{fund}} = r_t^+ - r_t^- \ge 0\));
+  \item \(h_t \in [0,1]^N\) is the vector of collateral haircuts on risky
+    assets, restricting leveraged holdings \(\theta_t\) on wealth \(V_t\) to
+    the margin-feasible set \(\sum_{i=1}^N h_{i,t} |\theta_{i,t} p_{i,t}| \le V_t\);
+  \item \(\underline{V}_t \ge 0\) is the institutional cash/solvency survival
+    floor \citep{Minsky1986,GarleanuPedersen2011}.
+\end{itemize}
+For any cash position \(b_t \in \R\), the one-period funding payoff is the
+piecewise-linear concave operator
+\(\calB_t(b_t) = (1 + r_t^-) b_t^+ - (1 + r_t^+) b_t^-\), where
+\(b_t^{\pm} = \max(\pm b_t, 0)\).
+\end{definition}
+
+Because \(\calB_t(b_t)\) is concave rather than linear whenever
+\(r_t^- < r_t^+\), the cost of carrying capital across time is intrinsically
+asymmetric between long cash positions and leveraged funding.
+
+\subsection{The Exact Pathwise Multi-Period Compounding Identity}
+
+Multi-period SDF models obscure why short-horizon returns are noisy while
+long-horizon compounding tracks cash-flow fundamentals. The following exact
+accounting identity makes this separation completely model-free, extending
+the log-linear approximation of \citet{CampbellShiller1988} into an exact
+pathwise law.
+
+\begin{proposition}[Exact Pathwise Compounding Decomposition]\label{prop:compounding}
+Consider any asset with strictly positive price \(P_t > 0\), fundamental
+cash-flow base \(F_t > 0\) (e.g., dividends, free cash flow, or book equity),
+cash distribution \(D_t \ge 0\), valuation multiple \(v_t \equiv P_t / F_t\),
+fundamental growth factor \(G_t \equiv F_t / F_{t-1}\), and realized
+cash-flow yield \(y_t \equiv D_t / P_t\). On every realized sample path and
+over every finite horizon \(T \ge 1\), the continuously compounded gross
+return \(\bar{g}_{0,T} \equiv \frac{1}{T}\sum_{t=1}^T \log\!\big((P_t + D_t)/P_{t-1}\big)\)
+satisfies the exact identity
+\begin{equation}\label{eq:pathwise_compounding}
+  \bar{g}_{0,T}
+  \;=\; \underbrace{\frac{1}{T}\log\frac{v_T}{v_0}}_{\text{Revaluation multiple}}
+        \;+\; \underbrace{\frac{1}{T}\sum_{t=1}^T \log G_t}_{\text{Fundamental growth}}
+        \;+\; \underbrace{\frac{1}{T}\sum_{t=1}^T \log(1 + y_t)}_{\text{Cash-flow yield}}.
+\end{equation}
+In particular, on any sample path remaining inside a bounded valuation
+corridor \(v_t \in [\underline{v}, \overline{v}] \subset (0,\infty)\), the
+revaluation component obeys the deterministic bound
+\begin{equation}\label{eq:reval_decay}
+  \left|\frac{1}{T}\log\frac{v_T}{v_0}\right|
+  \;\le\; \frac{1}{T}\log\frac{\overline{v}}{\underline{v}}
+  \;=\; O(T^{-1}),
+\end{equation}
+regardless of the probability law governing \(v_t\).
+\end{proposition}
+
+\Cref{prop:compounding} immediately diagnoses why multi-period SDF thinking
+misleads practitioners. In our calibrated stationary multiple economy
+(\(v_0 = 20\), \(\phi_v = 0.85\), \(\sigma_v = 0.16\), \(g_{\mathrm{mean}} = 4.5\%\),
+\(\sigma_g = 5.0\%\), payout ratio \(\delta = 0.50\)), \eqref{eq:pathwise_compounding}
+holds pathwise to \(5.0\times 10^{-16}\): at a \(1\)-year horizon,
+revaluation multiples account for \(95.62\%\) of return variance versus
+\(9.34\%\) for fundamental growth plus cash-flow yield (with negative
+covariance between multiple compression and yield reinvestment), whereas by
+\(H = 30\) years the annualized total volatility drops from \(16.58\%\) to
+\(1.30\%\) and fundamentals plus yield rise to \(58.39\%\) of total variance
+(\Cref{tab:layer1_decomp}). In Capital-Dynamics Asset Pricing, short-horizon
+variation in \(v_t\) is governed by Layer~III's capital-flow clearing, while
+long-horizon compounding is anchored by Layer~I's cash-flow growth and yield.
+
+\begin{table}[htbp]
+\centering
+\caption{Horizon profile of the exact pathwise compounding decomposition (\Cref{prop:compounding}) across 10,000 simulated paths. Variance shares exceed 100\% in sum because valuation-multiple expansion lowers subsequent cash-flow yield \(y_t = \delta/v_t\), creating negative covariance. Source: \texttt{code/sdf/check\_monograph.py}.}
+\label{tab:layer1_decomp}
+\small
+\begin{tabularx}{\textwidth}{@{}rYYYY@{}}
+\toprule
+Horizon \(H\) & \(\max|\mathrm{LHS}-\mathrm{RHS}|\) & \(\SD(\bar{g}_{0,H})\) & Reval.\ Var.\ Share & Fund.+Yld.\ Share \\
+\midrule
+ 1\,yr & \(5.00\times 10^{-16}\) & \(16.58\%\) & \(95.62\%\) & \(9.34\%\) \\
+ 5\,yr & \(1.94\times 10^{-16}\) &  \(5.58\%\) & \(96.05\%\) & \(16.89\%\) \\
+10\,yr & \(1.25\times 10^{-16}\) &  \(3.09\%\) & \(93.58\%\) & \(28.49\%\) \\
+20\,yr & \(1.04\times 10^{-16}\) &  \(1.75\%\) & \(75.43\%\) & \(47.05\%\) \\
+30\,yr & \(8.33\times 10^{-17}\) &  \(1.30\%\) & \(61.60\%\) & \(58.39\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Measure-Free Capital-Diversity Mechanics on the Simplex}
+
+A second exact structural law governs cross-sectional capital dynamics
+without assuming any probability measure or SDF. Following Stochastic
+Portfolio Theory \citep{Fernholz2002,FernholzKaratzas2009} and its
+discrete-time information-geometric formulation
+\citep{PalWong2016,CuchieroSchachermayerWong2019}, let \(N\) assets have
+strictly positive market capitalizations \(S_{i,t} > 0\) and observable
+market weights \(\mu_{i,t} = S_{i,t} / \sum_{j=1}^N S_{j,t}\) lying in the
+open unit simplex \(\Delta_+^N\).
+
+\begin{proposition}[Measure-Free Discrete Master Equation of Relative Compounding]\label{prop:spt_master}
+Let \(\Phi:\R_+^N \to (0,\infty)\) be any differentiable, strictly increasing,
+concave function that is positively homogeneous of degree one---for example,
+the diversity function \(\Phi_p(\mu) = (\sum_{i=1}^N \mu_i^p)^{1/p}\) for
+\(p \in (0,1)\). Define the self-financing functionally generated portfolio
+with date-\(t\) weights
+\begin{equation}\label{eq:fgp_weights}
+  \pi_{i,t} \;\equiv\; \frac{\mu_{i,t}\,\partial_i \Phi(\mu_t)}{\Phi(\mu_t)},
+  \qquad i = 1,\dots,N.
+\end{equation}
+Then \(\pi_t \in \Delta_+^N\) at every \(t\), and on \emph{every} realized
+sequence of positive gross asset returns \((R_t)_{t=1}^T\), the wealth
+\(V_T^\pi\) of \(\pi\) relative to the capitalization-weighted market
+portfolio \(V_T^m\) satisfies the exact pathwise identity
+\begin{equation}\label{eq:spt_master}
+  \log\frac{V_T^\pi}{V_T^m}
+  \;=\; \log\frac{\Phi(\mu_T)}{\Phi(\mu_0)}
+        \;+\; \sum_{t=0}^{T-1} \Gamma_t^\Phi(\mu_t, \mu_{t+1}),
+  \qquad
+  \Gamma_t^\Phi(\mu_t,\mu_{t+1}) \;\equiv\; \log\frac{\nabla\Phi(\mu_t)^\top \mu_{t+1}}{\Phi(\mu_{t+1})} \;\ge\; 0.
+\end{equation}
+The rebalancing gain \(\Gamma_t^\Phi\) is the multiplicative \(L\)-divergence
+of \(\Phi\) on \(\Delta_+^N\) and is strictly positive whenever
+\(\mu_{t+1} \neq \mu_t\) and \(\Phi\) is strictly concave on \(\Delta_+^N\).
+\end{proposition}
+
+Notice the epistemological force of \Cref{prop:spt_master}. In a 20-asset,
+250-period market with zero expected drift differences and diversity
+parameter \(p = 0.5\), \eqref{eq:spt_master} holds identically to
+\(8.33\times 10^{-17}\), accumulating a strictly positive pathwise
+rebalancing drift \(\sum_t \Gamma_t^\Phi = +0.2128\) (with
+\(\min_t \Gamma_t^\Phi = 2.81\times 10^{-4} > 0\)) that produces net relative
+outperformance \(\log(V_T^\pi/V_T^m) = +0.1428\) despite a slight decline in
+market diversity (\(\log(\Phi_T/\Phi_0) = -0.0700\)). Cross-sectional
+compounding gain is an intrinsic geometric consequence of rebalancing in a
+diverse market---completely independent of utility functions, expected-return
+forecasts, or an SDF.
+
+\subsection{Observable Cash-Flow Horizon Curves}
+
+Finally, Layer~I replaces the infinite-dimensional state-space kernel
+\(M_{0,T}(\omega)\) as an empirical coordinate system with an observable
+\emph{horizon-indexed physical yield curve}. Just as fixed-income practice
+prices bonds through forward yield curves rather than a macro SDF, any
+multi-period cash-flow stream \(\{D_{t+h}\}_{h=1}^H\) admits a direct
+horizon representation in terms of dividend-strip prices
+\citep{vanBinsbergenBrandtKoijen2012} and observable physical required
+compounding rates \(\rho_t(h; a)\) indexed by horizon \(h\) and observable
+asset attributes \(a\) (cash-flow volatility, collateral haircut, liquidity):
+\begin{equation}\label{eq:strip_curve}
+  P_t \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}.
+\end{equation}
+Layer~I provides the exact accounting coordinate system; Layer~II now
+determines the operational bid--ask valuation bounds and optimal allocations
+on top of it.
