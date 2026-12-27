@@ -87,8 +87,9 @@ The laws and their foundation replace five habits of the field.
 % ------------------------------------------------------------------------------
 \subsection{Nine Predictions and Four Open Problems}\label{subsec:concl_predictions}
 
-Four predictions come from the laws. They need a proxy for growth-optimal
-capital and for the portfolio of everyone else.
+Four predictions come from Laws~2, 3 and~5. They need a proxy for growth-optimal
+capital and for the portfolio of everyone else, so each test is also a test of
+the proxy. Law~1 is an identity. Data can measure it but not reject it.
 \begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt]
   \item \textbf{Two covariances price the cross section
     (\Cref{thm:price_of_risk}(a)).} At each date, regress expected excess returns
@@ -96,10 +97,11 @@ capital and for the portfolio of everyone else.
     \(m-p\). The first slope should be one and the second \(1/w-1\). The second
     slope should rise when the active share falls.
   \item \textbf{The flow sets the average price of scarcity
-    (\Cref{prop:flow_alpha,thm:price_of_risk}(c)).} Over long samples, active
-    capital should outgrow the market by its net outflow rate. Outside deep
-    troughs, the mean square of the scarcity price \(\Theta\) should move with \(2\nu\) and not with the
-    volatility of the gap.
+    (\Cref{thm:price_of_risk}(c)).} The fragility price of risk
+    \(\Theta = (1/w-1)\,s\), with \(s\) the volatility of the gap, can be computed
+    from holdings and return covariances, without estimating expected returns.
+    Outside deep troughs, its mean square should move with \(2\nu\) and not with
+    \(s\).
   \item \textbf{Troughs are more likely than any date suggests
     (\Cref{thm:peaks}(b)).} With a constant flow, the chance that the active share
     touches a low level \(x\) within a period should be proportional to \(x\) and

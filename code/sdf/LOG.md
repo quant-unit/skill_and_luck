@@ -158,4 +158,5 @@
   - The tail indices differ by two only for a constant bet below twice the GOP.
   - Laws 2 to 4 were stated without the steady state, and Law 4 was said to rule out a risk-neutral measure without bounded market volatility.
   - The exponential error of multi-period kernels needs i.i.d. one-period errors.
+  - P2 first asked whether active capital outgrows the market by its net outflow. That is Law 1, an identity, so no data can reject it. P2 now tests only the average in Law 2.
 - **Open:** the laws have not been tested on market data; P1 to P4 need a proxy for growth-optimal capital.
