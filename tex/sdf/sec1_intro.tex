@@ -42,17 +42,20 @@ hyperplane} of a five-way degenerate limit (\Cref{thm:five_limit}):
     \(R_f\), without haircuts or claim-dependent liquidation costs;
   \item \emph{No free lunch with vanishing risk (NFLVR) and complete spanning:} no
     strict-local-martingale bubble violates the cash normalization, and every cash
-    flow is replicated by traded assets;
+    flow is spanned by traded assets;
   \item \emph{A known physical law \(\Plaw\):} investors face neither
     finite-sample estimation error nor structural ambiguity;
   \item \emph{Representative aggregation:} heterogeneous balance sheets collapse
     into a pricing rule that is invariant to the distribution of wealth.
 \end{enumerate}
-Relaxing (1)--(3) breaks the existence, the uniqueness or the cash normalization of a linear
-SDF outright. Relaxing (4) leaves an empirical kernel that cannot be told apart from
+Each condition is necessary for the property that it secures. Without (1) or (2) no kernel
+reproduces what trades cost, and without (3) the cash normalization or the uniqueness of the SDF is
+lost. Relaxing (4) leaves an empirical kernel that cannot be told apart from
 distorted beliefs and whose out-of-sample variance explodes like \((1-N/T)^{-3}\) as the number of
 assets \(N\) approaches the sample length \(T\)
-(\Cref{thm:epistemic_collapse,thm:rmt_collapse}). Relaxing (5) makes every
+(\Cref{thm:epistemic_collapse,thm:rmt_collapse}). No estimator recovers it without restrictions
+across assets unless \(N/T\) is small (\Cref{thm:five_limit}(d); compare
+\citealp{Marchand1993,Pav2014,DaNagelXiu2024}). Relaxing (5) makes every
 pricing kernel a function of who holds the wealth.
 
 The Fundamental Theorem of Asset Pricing (FTAP), which equates the absence of arbitrage with the existence of
@@ -291,5 +294,6 @@ Complete proofs appear in \Cref{app:proofs}, those of the equilibrium results in
 reduced-form model of crowding-out. The numbers are reproduced by the scripts in
 \texttt{code/sdf/}: those in \Cref{sec:layer3,app:fragility} by
 \texttt{check\_sec5\_theorems.py}, \texttt{check\_sec5\_laws.py} and
-\texttt{check\_app\_fragility.py}, all others by \texttt{check\_monograph.py} and the
+\texttt{check\_app\_fragility.py}, those on \Cref{thm:five_limit} by
+\texttt{check\_sec2\_conditions.py}, all others by \texttt{check\_monograph.py} and the
 scripts that it runs.

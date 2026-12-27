@@ -19,7 +19,7 @@ equivalence of no arbitrage and a positive linear pricing rule presupposes that
 every trade can be scaled at constant prices. Where it cannot, the equivalence
 gives way to a quantitative statement, the \emph{Finite-Capacity Fundamental
 Theorem of Asset Pricing} (\Cref{thm:ftap_fc}). \Cref{thm:five_limit} then
-collects the conditions under which the classical theory survives. Proofs are in
+proves which conditions the classical theory cannot do without. Proofs are in
 \Cref{app:proofs}. The numerical examples of this and the following sections are
 computed by the scripts in \texttt{code/sdf}, which also confirm the exact
 identities up to rounding error.
@@ -418,7 +418,12 @@ treated as a matter of statistical practice. It is a property of the object bein
 estimated. Translated into pricing kernels, the finite-sample portfolio analytics of
 \citet{KanZhou2007} (Eqs.~18--19, 24--27, 41--44) show how the plug-in Riesz kernel
 degenerates once the number of assets \(N\) is a non-negligible fraction of the sample
-length \(T\).
+length \(T\). The squared correlation of an estimated kernel with the true one is the squared
+ratio of the out-of-sample Sharpe ratio of the estimated portfolio to the maximal Sharpe ratio.
+For the sample portfolio, \citet{AoLiZheng2019} (Eq.~1) give the limit of this ratio, and
+\citet{KanWangZheng2024} (Proposition~1) derive its exact distribution for all \(N\) and \(T\).
+The next theorem states what these results imply for the pricing kernel, including the cost of
+centering it at the sample mean.
 
 \begin{theorem}[High-Dimensional Dual Collapse Theorem]\label{thm:rmt_collapse}
 Let excess returns \(r_1,\dots,r_T \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(\mu,\Sigma)\)
@@ -458,7 +463,8 @@ unchanged.)
       \Corr_{\mathrm{OOS}}\!\left(\widehat{M}^*,\, M^*\right)^2
       \;\xrightarrow{\;\Plaw\;}\; \frac{\theta_*^2}{\theta_*^2 + c}\,(1 - c),
     \end{equation}
-    which vanishes in the iterated singular limit \(c \to 1^-\). While
+    where the second limit is that of \citet{AoLiZheng2019} and
+    vanishes as \(c \to 1^-\). While
     positive scalar rescaling \(\tau \widehat{b}\) reduces variance and MSE,
     \(\Corr_{\mathrm{OOS}}(\tau\widehat{b}^\top(r-\mu), M^*)^2\) is strictly
     invariant to \(\tau > 0\) (matching the efficiency ratio of
@@ -485,13 +491,15 @@ correlation with the true kernel loses a factor \(1-c\) to the same inversion an
 factor \(\theta_*^2/(\theta_*^2 + c)\) to the estimation of means. Since the correlation
 does not depend on the scale of \(\widehat{b}\), shrinking the kernel towards a constant
 reduces its variance and leaves its direction as wrong as before. Improvement has to
-come from restrictions across assets.
+come from restrictions across assets, and \Cref{thm:five_limit}(d) shows that this holds for
+every estimator.
 
 \Cref{fig:rmt_ftap}(a) compares the limits with 2,500 Monte Carlo trials at
 \(T = 120\), the length of ten years of monthly data, and \(\theta_*^2 = 0.25\). With
 \(N=65\) assets (\(N/T = 0.542\)), the out-of-sample variance of the kernel is \(9.06\)
 instead of \(0.25\) (\(9.14\) in the simulation), and its squared correlation with the
-true SDF is \(0.156\) (asymptotic formula \eqref{eq:rmt_asymp}: \(0.145\)). The feasible
+true SDF is \(0.156\), in agreement with the exact mean in \citet{KanWangZheng2024} (Lemma~1;
+asymptotic formula \eqref{eq:rmt_asymp}: \(0.145\)). The feasible
 kernel \(\widehat{M}^*_{\mathrm{feas}}\), which is centered at the sample mean, is worse.
 Its mean exceeds one by \(1.216\), which violates \(\E[M]=1\) by over \(120\%\), and the
 centering error adds \(1.608\) to the squared Hansen--Jagannathan distance, for a total of
@@ -761,39 +769,117 @@ The results of this section attack different properties. Some of
 \Cref{thm:riesz,thm:rf_breakdown,thm:multiperiod,thm:epistemic_collapse,thm:rmt_collapse,thm:ftap_fc}
 remove the \emph{existence} of a normalized linear SDF. Others leave its existence intact and
 remove its \emph{uniqueness, identifiability, or invariance to the distribution of wealth}. The
-next theorem sorts the conditions accordingly.
+next theorem states, property by property, which condition the classical theory cannot do
+without.
 
 \begin{theorem}[Conditions behind the Classical SDF]\label{thm:five_limit}
 \leavevmode
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Structural preconditions for a normalized linear SDF.} A market
-    admits a strictly positive, time-consistent linear pricing functional
-    \(p_t(X) = \E_t^{\Plaw}[M_{t,t+1} X]\) satisfying
-    \(\E_t^{\Plaw}[M_{t,t+1}] = 1/R_{f,t}\) on traded payoffs only if:
-    \textbf{(L1)}~execution exhibits zero nonlinear price impact (\(C \equiv 0\)
-    and conic scalability on traded payoffs);
-    \textbf{(L2)}~riskless funding is symmetric (\(r_t^- = r_t^+\)) with no
-    claim-dependent interim survival haircuts; and
-    \textbf{(L3a)}~NFLVR holds (excluding strict-local-martingale bubbles
-    where minimal replication of cash costs strictly less than \(1/R_f\)).
-  \item \emph{Additional preconditions for uniqueness, empirical
-    identifiability, and representative aggregation.} Even when a normalized
-    linear SDF exists under (L1)--(L3a)---for instance, on a complete binary
-    tree with observable wealth-share-dependent Arrow prices
-    \(a(w_t) = \tfrac{1}{4} + \tfrac{1}{2}w_t\), where
-    \(M_{t,t+1} = (2a(w_t), 2[1-a(w_t)])\) is unique, positive, normalized,
-    and time-consistent despite time-varying wealth shares---recovering the
-    classical empirical representative-agent SDF requires three further
-    conditions:
-    \textbf{(L3b)}~complete spanning (for uniqueness off \(\calX\),
-    \Cref{thm:riesz});
-    \textbf{(L4)}~known physical law \(\Plaw\) or low-dimensional
-    identifiability \(N/T \to 0\) (to avoid belief--preference equivalence
-    and RMT collapse, \Cref{thm:epistemic_collapse,thm:rmt_collapse}); and
-    \textbf{(L5)}~representative aggregation (for \(M_{t,t+1}\) to be
-    invariant to balance-sheet wealth shares \(w_t\)).
+  \item \emph{Execution and funding.} In a one-period market, let the payoff
+    \(\theta^\top Y_T\) cost \(\theta^\top p + C(\theta)\) for every order
+    \(\theta \in \R^K\), where \(C \ge 0\) and \(C(0) = 0\), and let a sure cash flow
+    \(a \in \R\) cost \(a^+/R_f^- - a^-/R_f^+\), where \(0 < R_f^- \le R_f^+\). A kernel
+    \(M > 0\) with \(\E[M(1+\|Y_T\|)] < \infty\) reproduces the cost of all these trades if
+    and only if
+    \textbf{(L1)}~\(C \equiv 0\) and \(p = \E[MY_T]\), and
+    \textbf{(L2)}~\(R_f^- = R_f^+ = 1/\E[M]\).
+    In general, every kernel misstates the cost of \(\theta\) or of \(-\theta\) by at least
+    \(\tfrac{1}{2}[C(\theta) + C(-\theta)]\), and the cost of lending or of borrowing one unit
+    by at least \(\tfrac{1}{2}(1/R_f^- - 1/R_f^+)\). A claim-independent kernel gives the
+    survival-constrained value \eqref{eq:minsky_wedge} of all claims only if
+    \(\underline{V}_1 \le 0\) almost surely, so that the haircut never applies.
+  \item \emph{Cash normalization.} Let trading on \([0,T]\) be continuous and frictionless,
+    with trivial initial information, money account \(B > 0\), \(B_0 = 1\), and locally bounded
+    discounted prices \(S^i/B\). A process \(M > 0\) with \(M_0 = 1\) such that \(MB\) and all \(MS^i\) are local
+    martingales and \(\E[M_T B_T] = 1\) exists if and only if \textbf{(L3a)}~NFLVR holds.
+  \item \emph{Uniqueness.} Let \(M\) be a strictly positive SDF for the payoff space
+    \(\calX\) of \Cref{thm:riesz}. If it is the only one, then
+    \textbf{(L3b)}~\(\calX\) is dense in \(L^1\) under the measure with density \(M/\E[M]\).
+    On a finite probability space with \(\Plaw(\{\omega\}) > 0\) everywhere, this means that
+    every payoff is traded, and the condition is also sufficient.
+  \item \emph{Identification.} \textbf{(L4)}~Prices identify \(M\) only if \(\Plaw\) is known:
+    under any equivalent law \(\widetilde{\Plaw} \neq \Plaw\) the kernel
+    \(M\,d\Plaw/d\widetilde{\Plaw} \neq M\) generates the same prices. Nor do returns identify it in
+    high dimension. Let \(r_1,\dots,r_T\) be i.i.d.\ \(\mathcal{N}(\mu,\Sigma)\) in \(\R^N\), \(N \ge 2\),
+    let \(M^*\) be the SDF of \Cref{thm:rmt_collapse} and \(\theta_* > 0\), and let
+    \(\widehat{b}\) be any function of the sample, and possibly of \(\Sigma\). Then some mean
+    vector \(\mu\) with \(\mu^\top\Sigma^{-1}\mu = \theta_*^2\) satisfies
+    \begin{equation}\label{eq:no_estimator}
+      \E\!\left[\Corr_{\mathrm{OOS}}\!\big(\widehat{b}^\top r,\, M^*\big)^2\right]
+      \;\le\; \E\!\left[\frac{(\sqrt{T}\,\theta_* + \xi)^2}{(\sqrt{T}\,\theta_* + \xi)^2 + \chi^2_{N-1}}\right]
+      \;\le\; \frac{1 + T\theta_*^2}{N + T\theta_*^2},
+    \end{equation}
+    where \(\xi \sim \mathcal{N}(0,1)\) and \(\chi^2_{N-1}\) are independent. The first
+    inequality is an equality for \(\widehat{b} = \Sigma^{-1}\widehat{\mu}\) and every such \(\mu\).
+    Both bounds converge to \(\theta_*^2/(\theta_*^2 + c)\) if \(T \to \infty\) and \(N/T \to c\). As
+    \(T \to \infty\), an estimator whose squared correlation tends to one in probability for
+    all sequences of such \(\mu\) exists if and only if \(N/T \to 0\).
+  \item \emph{Invariance.} In a one-period market, let investor \(k\) with wealth \(W_k\)
+    demand \(\theta_k(p, W_k)\) units of the traded assets, continuously differentiable in
+    \(W_k\), and let \(p\) clear the market. The same \(p\) clears the market for all
+    distributions of the same total wealth in a connected open neighborhood if and only if
+    \textbf{(L5)}~\(\partial\theta_k/\partial W_k\) is there the same for all \(k\). If
+    portfolio weights do not depend on wealth, all investors then hold the market portfolio.
 \end{enumerate}
 \end{theorem}
+
+Part (a) is elementary. A linear functional changes its sign with the order, and a cost does
+not. What survives under price impact is a kernel that \emph{supports} the quoted prices,
+\(\E[MY_T] - p \in \partial C(0)\), which is the condition NMA of \Cref{thm:ftap_fc}(d). Such a
+kernel can exist for any impact cost. If \(C\) is strictly convex, it gives the correct cost of
+no order except the empty one. The cost \(C\) is to be read as the cost under the best available
+execution, and \Cref{prop:slicing_mp} states when slicing removes it.
+
+Part (b) locates the content of the risk-neutral representation in the normalization. Without
+it, and with continuous prices, the weaker \(\mathrm{NA}_1\) suffices, and \(M\) is a deflator and
+not the density of a measure \citep{KaratzasKardaras2007}. NFLVR protects the price of cash alone.
+A nonnegative asset satisfies \(\E[M_T S_T] = S_0\) only if its discounted price is a true
+martingale under the measure that \(M\) defines. In the equilibrium of \Cref{sec:layer3}, no SDF
+achieves this for the market portfolio (\Cref{thm:fundamental}).
+
+Part (c) is usually stated with complete spanning. On an infinite probability space this is more
+than uniqueness requires, since a payoff that is not traded may still be a limit of traded payoffs
+in the sense of (L3b). The proof gives an example.
+
+Part (d) closes the escape that \Cref{thm:rmt_collapse} leaves open. The collapse of the sample
+kernel might be blamed on the inverse of the sample covariance matrix. Here the covariance matrix
+is known and the estimator is arbitrary. With \(N = 65\) assets, \(T = 120\) months and
+\(\theta_*^2 = 0.25\), no estimator can guarantee an expected squared correlation above \(0.322\). The
+last expression in \eqref{eq:no_estimator} is \(0.326\).
+
+As a statement about estimated portfolios, the bound has predecessors. \citet{Pav2014}
+(Theorem~2.4) obtains the same limit from a Cram{\'e}r--Rao inequality on the sphere, for estimators
+whose expected correlation and whose estimation error do not depend on the direction of the mean
+vector. \citet{DaNagelXiu2024} (Theorem~1 and Corollary~1) bound the Sharpe ratio of every
+feasible arbitrage strategy in a factor model with many assets and random pricing errors. If the
+ratios of pricing errors to volatilities are normally distributed, their formula gives the same limit
+again. The method of proof is older than both. \citet{Marchand1993} (Theorems~2.1 and~3.1) places a uniform
+prior on the sphere to find the minimax estimator of a normal mean of known length under quadratic
+loss, and his covariance argument yields the last expression in \eqref{eq:no_estimator}. Applied to
+multiples of a unit vector, his results already show that no estimator can guarantee an expected
+correlation above the square root of that expression. Part~(d) adds the exact bound for the squared correlation and
+its consequence for the SDF. Unless \(N/T\) is small, returns alone do not identify the kernel, whatever the
+method of estimation.
+
+The restrictions that raise the bound are not in the data. If only two of the \(65\) standardized
+means differ from zero, soft thresholding of the sample means at \(1.5\) standard errors attains
+\(0.73\). Averaged over all directions of the mean vector it attains \(0.18\), little more than the
+sample kernel with its \(0.156\). With a suitable restriction the loss can disappear altogether.
+\citet{AoLiZheng2019} (Theorem~1) attain the maximal Sharpe ratio in the limit, although \(N/T\) does not
+vanish, if the absolute weights of the optimal portfolio have a bounded sum.
+
+Part (e) is the aggregation condition of \citet{Gorman1953}, applied to portfolios. It concerns
+the marginal dollar. Investors with constant absolute risk aversion and common beliefs hold
+different portfolios, yet a transfer of wealth between them moves no price, because each of them
+adjusts the riskless position alone. Index funds, benchmarked mandates and growth-optimal capital
+hold weights that do not depend on their wealth. Among such investors the condition requires that
+everyone hold the market portfolio, so that the gap of \Cref{sec:layer3} is zero. Existence of an SDF
+does not need it. Let two investors with logarithmic utility assign the probabilities
+\(\tfrac{3}{4}\) and \(\tfrac{1}{4}\) to the first of two states, which has physical probability
+\(\tfrac{1}{2}\), and let the aggregate payoff be one in both states. If \(w\) is the
+wealth share of the first investor, the state prices are \(a(w) = \tfrac{1}{4} + \tfrac{1}{2}w\) and
+\(1 - a(w)\). The SDF \((2a(w), 2[1-a(w)])\) is unique, positive and normalized, and it changes
+with every transfer of wealth.
 
 These conditions concern execution, funding, estimation and the distribution of wealth. No
 further refinement of the utility function behind \(M\) addresses them. Nor are they

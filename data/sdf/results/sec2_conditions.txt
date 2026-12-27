@@ -1,0 +1,53 @@
+== (a) execution costs ==
+  [ok] quadratic: smallest worst error / average cost of the pair = 1.0001, theory >= 1
+  [ok] 3/2-power: smallest worst error / average cost of the pair = 1.0002, theory >= 1
+  [ok] bid-ask 1%/3%: smallest worst error / average cost of the pair = 1.0013, theory >= 1
+  funding 1.0325/1.0400: half the gap = 34.9 bp per unit
+== (a) survival haircut, value per unit of claim at scale c ==
+  c = 0.50:   72.0563   (linear 96.0750)
+  c = 0.90:   83.8688   (linear 96.0750)
+  c = 1.00:   83.8688   (linear 96.0750)
+  c = 1.10:   83.8688   (linear 96.0750)
+  c = 1.20:   96.0750   (linear 96.0750)
+  c = 5.00:   96.0750   (linear 96.0750)
+  [ok] not proportional to the claim, linear value only for large claims
+== (c) M = 1, X = h-perp, h standard normal: positive SDFs are 1 + t h ==
+    5 Gauss-Hermite states: price range of h is (-0.3500, 0.3500)
+   20 Gauss-Hermite states: price range of h is (-0.1312, 0.1312)
+   80 Gauss-Hermite states: price range of h is (-0.0595, 0.0595)
+  200 Gauss-Hermite states: price range of h is (-0.0366, 0.0366)
+  the range shrinks to the single price 0 as the support of h becomes unbounded
+== (d) best guaranteed squared correlation, theta^2 = 0.25 ==
+  N=   65 T=   120 N/T=0.5417: exact 0.3220 (se 0.0001)  closed form 0.3263  limit 0.3158  Pav 0.3191  sample kernel 0.1558, limit 0.1447
+  N=  105 T=   120 N/T=0.8750: exact 0.2272 (se 0.0001)  closed form 0.2296  limit 0.2222  Pav 0.2239  sample kernel 0.0367, limit 0.0278
+  N=  650 T=  1200 N/T=0.5417: exact 0.3164 (se 0.0000)  closed form 0.3168  limit 0.3158  Pav 0.3161  sample kernel 0.1458, limit 0.1447
+  N= 2600 T=  4800 N/T=0.5417: exact 0.3160 (se 0.0000)  closed form 0.3161  limit 0.3158  Pav 0.3159  sample kernel 0.1450, limit 0.1447
+  N=  100 T= 10000 N/T=0.0100: exact 0.9619 (se 0.0000)  closed form 0.9619  limit 0.9615  Pav 0.9619  sample kernel 0.9524, limit 0.9519
+  N=  100 T=100000 N/T=0.0010: exact 0.9961 (se 0.0000)  closed form 0.9961  limit 0.9960  Pav 0.9961  sample kernel 0.9951, limit 0.9950
+  N=  500 T=   600 N/T=0.8333: exact 0.2318 (se 0.0000)  closed form 0.2323  limit 0.2308  Pav 0.2311  sample kernel 0.0403, limit 0.0385
+  [ok] exact bound <= (1 + T theta^2) / (N + T theta^2) in all twelve cases
+  [ok] Da-Nagel-Xiu bound with normal signal-to-noise ratios = theta^2 / (theta^2 + N/T)
+  [ok] no estimator beats the bound on average over all directions
+  N=65, T=120, 4000 samples; bound 0.3217
+    mean, known cov  average over all directions 0.3216 (se 0.0014)   if only two means differ from zero 0.3216
+    sample kernel    average over all directions 0.1558 (se 0.0011)   if only two means differ from zero 0.1557
+    ridge 0.5        average over all directions 0.2661 (se 0.0013)   if only two means differ from zero 0.2659
+    ridge 5          average over all directions 0.3176 (se 0.0014)   if only two means differ from zero 0.3176
+    soft threshold   average over all directions 0.1798 (se 0.0013)   if only two means differ from zero 0.7327
+    10 largest       average over all directions 0.1845 (se 0.0012)   if only two means differ from zero 0.4778
+  [ok] sample kernel: simulated mean agrees with Kan, Wang and Zheng (0.1558)
+  [ok] smallest N E[s^2] over posteriors = 0.99999, theory >= 1
+  [ok] E[s^2] increases with the length of the sample mean
+== (e) price of the up state for active wealth shares .1 .3 .5 .7 .9 ==
+  log, beliefs 3/4 and 1/4: 0.300000 0.400000 0.500000 0.600000 0.700000
+     difference of marginal portfolios 1.000000, of average portfolios 1.000000
+  [ok] price = 1/4 + w/2
+  CRRA 1 and 5, same beliefs: 0.165253 0.256795 0.310869 0.346380 0.371202
+     difference of marginal portfolios 0.495518, of average portfolios 0.495518
+  [ok] price moves iff marginal portfolios differ
+  CRRA 3 and 3, same beliefs: 0.189000 0.189000 0.189000 0.189000 0.189000
+     difference of marginal portfolios 0.000000, of average portfolios 0.000000
+  [ok] price moves iff marginal portfolios differ
+  CARA 1 and 4, same beliefs: 0.401312 0.401312 0.401312 0.401312 0.401312
+     difference of marginal portfolios 0.000000, of average portfolios 0.358977
+  [ok] price moves iff marginal portfolios differ

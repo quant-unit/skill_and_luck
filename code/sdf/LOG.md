@@ -195,3 +195,37 @@
   - The caption of Figure 10 said the corridor grows roughly like sqrt(d). At d = 5, 10, 25 the ratios to d = 1 are 1.70, 2.18, 3.13, not 2.24, 3.16, 5.00. The caption now claims this for large d only.
 - **Wrong turn:** a first draft explained the Bessel bubble by the need for an unlimited credit line. A bounded credit line is enough to break it; the text now says so.
 - **Open:** the proof of Theorem 2.10 treats sufficiency under (a) and necessity under (b), while the statement has them the other way round. Not changed.
+
+## Entry 12 — 2026-12-27: Theorem 2.10, necessity of the five conditions
+
+- **Question:** Theorem 2.10 said that a normalized linear SDF exists "only if" (L1), (L2) and (L3a) hold. The proof only cited results in which dropping a condition can break the SDF. Is each condition necessary?
+- **Command:** `uv run --no-project python code/sdf/check_sec2_conditions.py` (3 s). Output: `sec2_conditions.txt`.
+- **Results:**
+  - (L1) and (L2) are necessary and sufficient for a kernel to reproduce what trades cost. Every kernel misstates the cost of an order or of its reverse by at least the average execution cost of the two.
+  - Survival haircuts: a claim-independent kernel exists only if the floor is never positive (scale the claim up and down). This also closes a gap in the proof of Theorem 2.4(c), which asserted the nonlinearity without proving that no kernel represents the value.
+  - (L3a) is equivalent to an SDF with the cash normalization, for locally bounded discounted prices.
+  - (L4) holds for every estimator, even with a known covariance matrix. At N = 65, T = 120, squared Sharpe ratio .25, no estimator guarantees a squared correlation above .3220 (limit .3158). The sample kernel has .156. Soft thresholding has .73 if two standardized means differ from zero and .18 on average over all directions.
+  - (L5) is equality of marginal portfolios (Gorman 1953). Two log investors with beliefs 3/4 and 1/4 give the state price 1/4 + w/2, the example that the old theorem used without an economy behind it.
+- **Claims withdrawn or weakened:**
+  - (L1) is not necessary for an SDF that supports quoted prices. Such a kernel exists under any impact cost if NMA holds. The theorem now speaks of the cost of trades.
+  - (L3b): complete spanning is not necessary on an infinite probability space. With payoffs orthogonal to a standard normal h and p(x) = E[x], M = 1 is the only positive SDF although h is not traded. Necessary is density of the payoffs in L1 under the pricing measure.
+  - (L5) was stated as invariance itself, which is circular. Invariance does not require equal portfolios: with CARA investors prices do not react to transfers although portfolios differ.
+- **Wrong turn:** the first version of the haircut check used invented payoffs. It now uses the two-period example of Section 2.3 (96.075 and 83.869).
+- **Place in the paper:** Theorem 2.10 with parts (a) to (e), its discussion and proof. Introduction, Section 2.5 and the conclusion now say that no estimator recovers the kernel without restrictions across assets.
+- **Open:** the uniform prior on a sphere is a standard device in statistics. No search was made for an earlier statement of the bound for SDFs, and the text claims no novelty. (Done in Entry 13.)
+
+## Entry 13 — 2026-12-27: Is the bound of Theorem 2.10(d) new?
+
+- **Question:** has the bound on the squared correlation of any estimated SDF with the true one been published before?
+- **Answer:** in substance, yes. The squared correlation is the squared ratio of out-of-sample to maximal Sharpe ratio, and in that form the limit theta^2/(theta^2 + N/T) is known.
+  - Marchand (1993), Theorems 2.1 and 3.1: minimax estimator of a normal mean of known length under quadratic loss, by the uniform prior on the sphere, for all estimators. Applied to multiples of a unit vector this bounds the expected correlation that any estimator can guarantee by the square root of (1 + T theta^2)/(N + T theta^2).
+  - Pav (2014, arXiv:1409.5936), Theorem 2.4: squared, T theta^2/(N - 1 + T theta^2), by a Cramer-Rao inequality on the sphere, for estimators that satisfy his directional and residual independence.
+  - Da, Nagel and Xiu (NBER 33070, version of June 2025), Theorem 1 and Corollary 1: bound for all feasible arbitrage strategies with random, weak alphas. With normal signal-to-noise ratios it equals theta^2/(theta^2 + N/T). They do not state this case in the parts read.
+  - Didisheim, Ke, Kelly and Malamud (2026, Theorem 2), Chernov, Kelly, Malamud and Schwab (2026, Proposition 4): ridge portfolios only. Chen, Kelly and Malamud (2025, Theorem 2): predictors linear in the outcome, mean squared error.
+- **Also known:** the limit of the squared correlation of the sample kernel in Theorem 2.6(b) is Eq. (1) of Ao, Li and Zheng (2019). Kan, Wang and Zheng (2024, Proposition 1 and Lemma 1) have the exact distribution and mean.
+- **What remains:** the exact bound for the squared correlation, attained by the sample mean if Sigma is known, and the reading for the SDF. No claim of novelty for the bound.
+- **New in the theorem:** the closed form (1 + T theta^2)/(N + T theta^2), by Marchand's covariance argument applied to the second moment of the posterior. At N = 65, T = 120, theta^2 = .25 it is .3263 against the exact .3220.
+- **Command:** `uv run --no-project --python 3.11 --with numpy==2.4.6 python code/sdf/check_sec2_conditions.py` (3 s). Output: `sec2_conditions.txt`. New checks: closed form in twelve cases, sample kernel against Kan, Wang and Zheng (.1558), the formula of Da, Nagel and Xiu, monotonicity of the posterior second moment.
+- **Wrong turn:** after reading Pav (2014) and Da, Nagel and Xiu, the freedom from restrictions on the estimator seemed to be new. Marchand (1993) already has it.
+- **Place in the paper:** Theorems 2.6 and 2.10(d), their discussion and proofs, introduction and conclusion.
+- **Open:** Pav's book "The Sharpe Ratio" (2021) was not available. The two long working papers were read in their main results only.

@@ -147,7 +147,8 @@ property gives
 which is strictly smaller than \(\E_0[M_{0,1}M_{1,2}X_2]\) whenever
 \(\Plaw_0(E_1) > 0\) and \(M_{0,1}V_1^{\mathrm{lin}} > 0\) on \(E_1\) (and
 because the event \(E_1\) depends on \(X_2\), the composite map
-\(X_2 \mapsto p_0^{\mathrm{surv}}(X_2)\) is nonlinear).
+\(X_2 \mapsto p_0^{\mathrm{surv}}(X_2)\) is nonlinear). The scaling argument in the proof of
+\Cref{thm:five_limit}(a) shows that no claim-independent kernel represents it.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:epistemic_collapse}]
@@ -212,7 +213,9 @@ yields \eqref{eq:rmt_mse}. (Note that the unbiased-divisor plug-in
 whereas the exact empirical Riesz solution uses divisor \(T\) and rescales
 \(\widehat{b}\) by \(T/(T-1)\).)
 
-(b) Along any sequence \(N, T \to \infty\) with \(N/T \to c \in (0,1)\) and
+(b) The limit of the squared correlation is Eq.~(1) of \citet{AoLiZheng2019}. We derive it here
+together with the limit of the variance.
+Along any sequence \(N, T \to \infty\) with \(N/T \to c \in (0,1)\) and
 bounded convergent signal \(\theta_{*,N}^2 \to \theta_*^2 \in (0,\infty)\),
 let \(\widetilde{W}/n = U\,\operatorname{diag}(\lambda_1,\dots,\lambda_N)U^\top\)
 be its spectral decomposition. By the Marchenko--Pastur and Bai--Yin laws,
@@ -368,21 +371,118 @@ in probability and the zero-claim superhedging dual yields
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:five_limit}]
-(a) Under (L1)--(L5) on a finite complete frictionless market with known
-\(\Plaw_0\) and time-invariant clearing parameters, \Cref{thm:ftap_fc}(d)
-and \Cref{thm:finite_cap_exist}(b) yield a unique strictly positive
-normalized linear SDF \(M = 1/R_T^*\) with \(\E^{\Plaw_0}[M] = 1/R_f\),
-observable from traded prices and invariant across wealth-share states.
-(b) Dropping each condition independently breaks its corresponding structural
-property as proved in \Cref{thm:ftap_fc} (L1: finite capacity without an SDF),
-\Cref{thm:rf_breakdown} (L2: funding sublinearity and strict-local-martingale
-bubbles), \Cref{thm:riesz} (L3: non-unique SDF intervals off \(\calX\)),
-\Cref{thm:epistemic_collapse,thm:rmt_collapse} (L4: epistemic non-identification
-and cubic sample collapse), and \Cref{thm:flow_multiplier,thm:no_rep_sdf}
-(L5: state-dependent wealth-share pricing; note that a complete binary tree
-with observable \(w_t\)-dependent Arrow prices \(a(w_t)\) still admits the
-valid linear SDF \(M_{t,t+1} = (2a(w_t), 2(1-a(w_t)))\), proving that (L5)
-governs wealth-share invariance rather than linear SDF existence).
+(a) For a kernel \(M\), let
+\(e(\theta) \equiv \theta^\top p + C(\theta) - \E[M\,\theta^\top Y_T]\) be the error in the cost of
+\(\theta\). The linear terms cancel in the sum
+\(e(\theta) + e(-\theta) = C(\theta) + C(-\theta)\), so that one of the two errors is at least
+\(\tfrac{1}{2}[C(\theta) + C(-\theta)]\) in absolute value. In the same way, the errors for the
+cash flows \(1\) and \(-1\) are \(1/R_f^- - \E[M]\) and \(\E[M] - 1/R_f^+\), with sum
+\(1/R_f^- - 1/R_f^+\). If \(M\) reproduces all costs, every error is zero. Then
+\(C(\theta) + C(-\theta) = 0\), hence \(C \equiv 0\) because \(C \ge 0\), and
+\(\theta^\top p = \E[M\,\theta^\top Y_T]\) for all \(\theta\) gives \(p = \E[MY_T]\). The cash flows
+\(\pm 1\) give \(1/R_f^- = \E[M] = 1/R_f^+\). The converse is immediate.
+
+For the survival constraint, suppose that a kernel \(K\) satisfies
+\(p_0^{\mathrm{surv}}(X_2) = \E_0[K X_2]\) for all claims \(X_2\) admitted in
+\Cref{thm:multiperiod}(c). With \(X_2\), every multiple \(cX_2\), \(c > 0\), is admitted, and its
+continuation value is \(cV_1^{\mathrm{lin}}\). Dividing \eqref{eq:minsky_wedge} for \(cX_2\) by \(c\)
+yields
+\[
+  \E_0[K X_2] \;=\; \E_0[M_{0,1}M_{1,2}X_2]
+  - \lambda_{\mathrm{liq}}\,\E_0\big[M_{0,1}V_1^{\mathrm{lin}}\mathbf{1}_{\{cV_1^{\mathrm{lin}} < \underline{V}_1\}}\big]
+  \qquad \text{for all } c > 0 .
+\]
+As \(c \to \infty\), the last expectation tends to zero by dominated convergence, because
+\(V_1^{\mathrm{lin}} > 0\). Since it does not depend on \(c\), it is zero for every \(c\). As
+\(c \downarrow 0\), it increases to
+\(\E_0[M_{0,1}V_1^{\mathrm{lin}}\mathbf{1}_{\{\underline{V}_1 > 0\}}]\), which is therefore zero, and
+\(\underline{V}_1 \le 0\) a.s.
+
+(b) Let \(M\) have the stated properties. The positive local martingale \(Z \equiv MB\) is a
+supermartingale with \(\E[Z_T] = Z_0 = 1\), hence a martingale, and \(d\Qlaw \equiv Z_T\,d\Plaw\)
+defines an equivalent probability measure. Since \(Z\,(S^i/B) = MS^i\) is a local
+\(\Plaw\)-martingale, \(S^i/B\) is a local \(\Qlaw\)-martingale. The gains process of an
+admissible strategy is a stochastic integral with respect to these local martingales that is
+bounded from below. It is therefore a \(\Qlaw\)-supermartingale, so that
+\(\E^{\Qlaw}[g] \le 0\) for every bounded \(g\) that is dominated by the terminal gain of an
+admissible strategy, and the inequality passes to limits in \(L^\infty\). A nonnegative limit
+is thus zero, which is NFLVR. Conversely, under NFLVR there is a measure
+\(\Qlaw \sim \Plaw\) under which the locally bounded processes \(S^i/B\) are local martingales
+\citep{DelbaenSchachermayer1994}. With \(Z_t = \E_t[d\Qlaw/d\Plaw]\), the process \(M = Z/B\) has
+the stated properties.
+
+(c) Let \(d\Qlaw = M/\E[M]\,d\Plaw\). If \(\calX\) is not dense in \(L^1(\Qlaw)\), the Hahn--Banach
+theorem yields a bounded \(g\), not a.s.\ zero, with \(\E[M g x] = 0\) for all \(x \in \calX\). For
+\(0 < \epsilon < 1/\|g\|_\infty\), the kernel \(M(1 + \epsilon g)\) belongs to \(L^2(\Plaw)\), is
+strictly positive, prices \(\calX\) correctly and differs from \(M\). On a finite probability
+space with positive probabilities, a dense subspace is the whole space, and if every payoff is
+traded, \(\E[(M' - M)x] = 0\) for all \(x\) implies \(M' = M\).
+
+Complete spanning, \(\calX = L^2(\Plaw)\), is not necessary in general. Let \(h\) be standard
+normal, \(\calX = \{x \in L^2(\Plaw) : \E[hx] = 0\}\) and \(p(x) = \E[x]\). By \Cref{thm:riesz}, the
+SDFs are \(1 + th\), \(t \in \R\). Since \(h\) is unbounded in both directions, \(M = 1\) is the only
+positive one, although \(h\) is not traded.
+
+(d) The kernel \(M\,d\Plaw/d\widetilde{\Plaw}\) generates the same prices under
+\(\widetilde{\Plaw}\) by \eqref{eq:belief_pref_equiv}. It equals \(M > 0\) only if
+\(d\Plaw/d\widetilde{\Plaw} = 1\).
+
+The proof of \eqref{eq:no_estimator} transfers the argument of \citet{Marchand1993} from quadratic loss
+to the squared correlation. Use the whitened quantities of the proof of \Cref{thm:rmt_collapse}. The
+sample is \(\tilde{r}_t \sim \mathcal{N}(\tilde{\mu}, I_N)\) with \(\|\tilde{\mu}\| = \theta_*\), and with
+\(\tilde{b} = \Sigma^{1/2}\widehat{b}\) the squared correlation is
+\((\tilde{b}^\top\tilde{\mu})^2/(\|\tilde{b}\|^2\theta_*^2)\), or zero if \(\tilde{b} = 0\). Let
+\(\tilde{\mu}\) be uniformly distributed on the sphere of radius \(\theta_*\). Given the sample, its
+density on the sphere is proportional to \(\exp(T\,\tilde{\mu}^\top\widehat{\tilde{\mu}})\) and thus
+rotationally symmetric around \(e = \widehat{\tilde{\mu}}/\|\widehat{\tilde{\mu}}\|\). Hence
+\[
+  \theta_*^{-2}\,\E\big[\tilde{\mu}\tilde{\mu}^\top \,\big|\, \tilde{r}_1,\dots,\tilde{r}_T\big]
+  \;=\; A\,ee^\top + \frac{1-A}{N-1}\,(I_N - ee^\top),
+  \qquad
+  A = \E\big[s^2 \,\big|\, \tilde{r}_1,\dots,\tilde{r}_T\big],
+\]
+where \(s = e^\top\tilde{\mu}/\theta_*\) has a density on \([-1,1]\) proportional to
+\(e^{\kappa s}(1-s^2)^{(N-3)/2}\) with \(\kappa = T\theta_*\|\widehat{\tilde{\mu}}\| \ge 0\). The law of
+\(|s|\) has a density proportional to \(\cosh(\kappa s)(1-s^2)^{(N-3)/2}\). For \(\kappa' > \kappa\) the
+ratio \(\cosh(\kappa' s)/\cosh(\kappa s)\) increases in \(|s|\), as does \(s^2\), and Chebyshev's
+association inequality shows that \(A\) is a nondecreasing function of \(\kappa\). At \(\kappa = 0\) it equals
+\(1/N\). Therefore \(A \ge 1/N\), hence \(A \ge (1-A)/(N-1)\), the largest eigenvalue of the
+matrix is \(A\), and no \(\tilde{b}\) has a larger conditional expected squared correlation than
+\(e\). The average of the expected squared correlation over the sphere is thus at most
+that of the sample mean \(\widehat{\tilde{\mu}}\). The latter does not depend on the direction of
+\(\tilde{\mu}\). Decomposing
+\(\sqrt{T}\,\widehat{\tilde{\mu}} \sim \mathcal{N}(\sqrt{T}\,\tilde{\mu}, I_N)\) into its components
+along and orthogonal to \(\tilde{\mu}\) gives the expectation in
+the middle of \eqref{eq:no_estimator}. An average over the sphere is attained or undercut at some point of it,
+which proves the first inequality, and for \(\widehat{b} = \Sigma^{-1}\widehat{\mu}\), that is
+\(\tilde{b} = \widehat{\tilde{\mu}}\), it is an equality at every point.
+
+For the second inequality let \(R^2 = T\|\widehat{\tilde{\mu}}\|^2\). Under the uniform prior the
+middle of \eqref{eq:no_estimator} is \(\E[A]\). Since \(\kappa = \sqrt{T}\,\theta_* R\), both \(A\) and
+\(R^2\) are nondecreasing functions of \(R\), so that \(\E[A]\,\E[R^2] \le \E[AR^2]\). Here
+\(\E[R^2] = N + T\theta_*^2\). Moreover, \(AR^2\) is the conditional expectation of
+\((\sqrt{T}\,\widehat{\tilde{\mu}}^\top\tilde{\mu}/\theta_*)^2\) given the sample, and given \(\tilde{\mu}\)
+the variable in parentheses has the law \(\mathcal{N}(\sqrt{T}\,\theta_*, 1)\). Hence
+\(\E[AR^2] = 1 + T\theta_*^2\), which proves the claim. If \(N/T \to c\), the last expression in
+\eqref{eq:no_estimator} converges to \(\theta_*^2/(\theta_*^2+c)\). So does the middle one by bounded
+convergence, because \((\sqrt{T}\,\theta_* + \xi)^2/T \to \theta_*^2\) and \(\chi^2_{N-1}/T \to c\) in
+probability.
+
+If \(N/T \not\to 0\), then \(N/T \to c \in (0,\infty]\) along a subsequence, and for the mean vectors
+of \eqref{eq:no_estimator} the expected squared correlation is bounded away from one, where
+\(\theta_*^2/(\theta_*^2+c) = 0\) for \(c = \infty\). If \(N/T \to 0\), then \eqref{eq:rmt_var} and
+\eqref{eq:rmt_mse} give
+\(\E\|\widehat{M}^* - M^*\|^2_{L^2(\Plaw)} \to \theta_*^2 - 2\theta_*^2 + \theta_*^2 = 0\) uniformly in
+\(\mu\) and \(\Sigma\), so that the squared correlation of the sample kernel tends to one in
+probability.
+
+(e) At fixed \(p\), total demand is \(D(W) = \sum_k \theta_k(p, W_k)\). A transfer from \(j\) to \(k\)
+changes it at the rate \(\partial\theta_k/\partial W_k - \partial\theta_j/\partial W_j\). On a connected
+open subset of \(\{W : \sum_k W_k = \bar{W}\}\), \(D\) is therefore constant, and equal to the supply,
+if and only if these differences vanish. If portfolio weights do not depend on wealth, then
+\(\theta_k(p, W_k) = W_k\,x_k(p)\) and (L5) gives \(x_k = x\) for all \(k\). Total
+demand \(\bar{W}x\) equals the supply, so that investor \(k\) holds the fraction \(W_k/\bar{W}\) of the supply of every
+asset.
 \end{proof}
 
 % ------------------------------------------------------------------------------
