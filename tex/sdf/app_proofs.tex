@@ -145,10 +145,10 @@ Applying the linear pricing operators \(M_{0,1}, M_{1,2}\) by the tower
 property gives
 \(p_0^{\mathrm{surv}}(X_2) = \E_0[M_{0,1}V_1^{\mathrm{lin}}(1 - \lambda_{\mathrm{liq}}\mathbf{1}_{E_1})] = \E_0[M_{0,1}M_{1,2}X_2] - \lambda_{\mathrm{liq}}\E_0[M_{0,1}V_1^{\mathrm{lin}}\mathbf{1}_{E_1}]\),
 which is strictly smaller than \(\E_0[M_{0,1}M_{1,2}X_2]\) whenever
-\(\Plaw_0(E_1) > 0\) and \(M_{0,1}V_1^{\mathrm{lin}} > 0\) on \(E_1\) (and
+\(\Plaw_0(E_1) > 0\), because \(M_{0,1}V_1^{\mathrm{lin}} > 0\) (and
 because the event \(E_1\) depends on \(X_2\), the composite map
 \(X_2 \mapsto p_0^{\mathrm{surv}}(X_2)\) is nonlinear). The scaling argument in the proof of
-\Cref{thm:five_limit}(a) shows that no claim-independent kernel represents it.
+\Cref{thm:five_limit}(a) shows that a claim-independent kernel represents it on all multiples of a claim only if \(\underline{V}_1 \le 0\) a.s.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:epistemic_collapse}]
@@ -163,11 +163,11 @@ derivative prices) is identical across \(j = 1, 2\). By contrast, physical
 growth-optimal portfolios
 \(\pi_t^{*(j)} = (\sigma_t\sigma_t^\top)^{-1}(\mu_t^{(j)} - r_t\ones)\)
 and physical optimal growth rates
-\(r_t + \tfrac{1}{2}\|\lambda_t^{(j)}\|^2\) differ whenever
-\(\mu^{(1)} \neq \mu^{(2)}\) (note that opposite Sharpe ratios give equal
-optimal growth rates yet opposite optimal positions, and deterministic
-\((r_t,\sigma_t)\) is essential because state-dependent \(r_t(W_t)\) changes
-law under drift shifts).
+\(r_t + \tfrac{1}{2}\|\lambda_t^{(j)}\|^2\) differ whenever \(\|\lambda_t^{(1)}\| \neq \|\lambda_t^{(2)}\|\), without a bound on the difference. (Opposite Sharpe
+ratios give equal optimal growth rates and opposite optimal positions.) If the wealth of a constant-weight strategy with a volatility that is not zero has a log drift that ranges over \(\R\), the probability that it
+breaches \(\underline{W} < W_0\) before \(T\) ranges over \((0,1)\). Two different drift paths can still give the same probability, for instance if two Sharpe ratios are
+exchanged between two halves of the horizon and the barrier is checked at \(T\) only. That the volatility does not depend on the state is essential,
+because the risk-neutral law of a state-dependent volatility \(\sigma_t(W_t)\) or rate \(r_t(W_t)\) changes with the drift.
 (b) For any \(M X \in L^1(\Plaw)\) and positive density
 \(L = d\widetilde{\Plaw}/d\Plaw > 0\), change of measure gives
 \(\E^{\widetilde{\Plaw}}[(M/L)X] = \E^{\Plaw}[L(M/L)X] = \E^{\Plaw}[MX]\)
@@ -359,10 +359,11 @@ With permanent linear impact \(\alpha Q\)
 \(\tfrac{1}{2}\alpha\|Q\|_2^2\) uniformly across all slicing horizons
 \(T \le \infty\), yielding the upper bound
 \(\inf_{M>0}\tfrac{1}{2}\alpha^{-1}\|u(M)\|_2^2\).
-(b) Under the no-recession-arbitrage closedness condition of
-\citet{Pennanen2012} (Theorem~1: no nonzero adapted strategy
-\(\theta\) with \(\sum_t S_t^\infty(\Delta\theta_t) \le 0\) a.s.\ and
-zero terminal position) and the integrability condition of
+(b) The financing constraints \(S_t(\Delta\theta_t) + c_t \le 0\) with \(c_0 = c\) and \(c_t = 0\) for \(t \ge 1\) have the multipliers \(M_t \ge 0\), and
+the requirement \(\theta_T = 0\) for adapted positions has the martingale \(v\) as its multiplier. Under the closedness condition of
+\citet{Pennanen2012} (Theorem~1: every adapted strategy
+\(\theta\) with \(S_t^\infty(\Delta\theta_t) \le 0\) a.s.\ at each date and
+zero terminal position belongs to the linearity space) and the integrability condition of
 \citet{Pennanen2012} (Lemma~4), the attainable terminal claim set is closed
 in probability and the zero-claim superhedging dual yields
 \eqref{eq:ftap_fc_mp} using the exact perspective conjugate
@@ -502,7 +503,7 @@ Under the separate pathwise boundedness hypothesis
 Because \(\Phi\) is positively 1-homogeneous, coordinatewise non-decreasing,
 and concave on \(\R_{++}^N\), \(\nabla\Phi(\mu_t) \ge 0\) and Euler's
 theorem gives \(\sum_i \mu_{i,t}\partial_i\Phi(\mu_t) = \Phi(\mu_t)\), so
-\(\pi_t \in \Delta_+^N\). In a closed total-return universe
+the weights \(\pi_t\) are nonnegative and sum to one. (They need not be positive: \(\Phi(x) = x_1\) holds the first asset alone.) In a closed total-return universe
 \(S_{i,t+1} = S_{i,t} R_{i,t+1}\) (with equal initial wealths
 \(V_0^\pi = V_0^m\); otherwise add \(\log(V_0^\pi/V_0^m)\)),
 \(\mu_{i,t+1} = \mu_{i,t} R_{i,t+1}/R_{m,t+1}\), whence
@@ -542,16 +543,21 @@ on \(\Theta_{\mathrm{adm}}(W_0,0) \times \calP(\varepsilon)\). If
 \(\underline{W} = 0\), any \(\theta\) satisfying
 \(\inf_{\Plaw\in\calP(\varepsilon)}\Phi(\theta,\Plaw) \ge \Phi(0, \Plaw_0)\)
 obeys \(\Phi(\theta, \Plaw_0) \ge \log R_f\), which with
-\(\Plaw_0(\{\omega\}) > 0\) and uniform upper bound \(M_W = \max_{\omega,\theta\in\Theta_{\mathrm{adm}}} W_T(W_0,\theta) < \infty\)
+\(\Plaw_0(\{\omega\}) > 0\) and uniform upper bound \(M_W = \sup_{\omega,\theta\in\Theta_{\mathrm{adm}}} W_T(W_0,\theta) < \infty\)
 enforces a uniform strictly positive lower bound
-\(\min_\omega W_T(W_0, \theta)(\omega) \ge \delta_0 > 0\); hence the
-superlevel set \(K_{\mathrm{sup}} \equiv \{\theta \in \Theta_{\mathrm{adm}}(W_0,0) : \min_\omega W_T(W_0,\theta) \ge \delta_0\}\)
+\(\min_\omega W_T(W_0, \theta)(\omega) \ge 2\delta_0 > 0\); hence the
+set \(K_{\mathrm{sup}} \equiv \{\theta \in \Theta_{\mathrm{adm}}(W_0,0) : \min_\omega W_T(W_0,\theta) \ge \delta_0\}\)
 is nonempty, convex, and compact in \(\R^K\). In both cases,
 \citet{Sion1958}'s minimax theorem on the compact convex product
 \(K_{\mathrm{sup}} \times \calP(\varepsilon)\) (where \(\Phi\) is concave
 in \(\theta\), affine in \(\Plaw\), and jointly continuous) yields a minimax
 saddle point \((\theta^*, \Plaw^*)\) with finite
-\(g^*(W_0; \calP(\varepsilon))\). Setting
+\(g^*(W_0; \calP(\varepsilon))\), where \(K_{\mathrm{sup}} = \Theta_{\mathrm{adm}}(W_0,0)\) if \(\underline{W} > 0\). If \(\underline{W} = 0\), the
+inequality \(\Phi(\theta,\Plaw^*) \le \Phi(\theta^*,\Plaw^*)\) extends from \(K_{\mathrm{sup}}\) to all admissible \(\theta\). Indeed,
+\(\inf_{\Plaw}\Phi(\theta^*,\Plaw) \ge \Phi(0,\Plaw_0)\) implies \(\min_\omega W_T^* \ge 2\delta_0\), so that a neighborhood of \(\theta^*\) belongs to
+\(K_{\mathrm{sup}}\). There \(\theta^*\) maximizes the concave function \(\Phi(\cdot,\Plaw^*)\), and a local maximum of a concave function is
+global. As a supremum of continuous affine functions, \(\Plaw \mapsto \sup_\theta\Phi(\theta,\Plaw)\) is convex and lower semicontinuous, so that the set
+\(\calP_{\mathrm{sp}}(0)\) of its minimizers is nonempty, compact and convex. Setting
 \(v(c, qX) \equiv \sup_{\theta \in \Theta_{\mathrm{adm}}(W_0+c, qX)} \inf_{\Plaw\in\calP(\varepsilon)} \E^{\Plaw}[\log((W_T(W_0+c,\theta) - qX)/W_0)]\),
 joint concavity of \((c, qX, \theta) \mapsto W_T(W_0+c,\theta) - qX\) makes
 \(v(c, qX)\) jointly concave in \((c, qX)\) and non-decreasing in \(c\), so
@@ -570,8 +576,8 @@ Because \(\min_{\omega\in\Omega} W_T^*(\omega) > \underline{W}\) and
 \(\min_{\Plaw\in\calP(\varepsilon)}\Phi(\theta,\Plaw;0,0)\), choose
 \(\delta > 0\) small enough that the closed ball
 \(B_\delta(\theta^*) \subset \operatorname{int}\Theta_{\mathrm{adm}}(W_0+c, qX)\)
-for all small \((c, q)\) and that every near-optimizer lies in
-\(B_\delta(\theta^*)\) by concavity. By Sion's minimax theorem on
+for all small \((c, q)\). Since the objective is concave in \(\theta\) and converges uniformly on \(B_\delta(\theta^*)\) as \((c,q) \to 0\), its maximizers
+over the ball lie in the interior for small \((c,q)\) and are then global. By Sion's minimax theorem on
 \(B_\delta(\theta^*) \times \calP(\varepsilon)\),
 \(v(c, q) = \min_{\Plaw\in\calP(\varepsilon)} h(\Plaw; c, q)\) where
 \(h(\Plaw; c, q) \equiv \max_{\theta\in B_\delta(\theta^*)}\Phi(\theta, \Plaw; c, q)\)
@@ -579,7 +585,8 @@ is jointly continuous by Berge's Maximum Theorem and concave in \((c, q)\).
 Fix any slope \(\dot{c} \in \R\).
 \emph{Upper bound:} For every \(\Plaw^* \in \calP_{\mathrm{sp}}(0)\),
 \(v(q\dot{c}, q) \le h(\Plaw^*; q\dot{c}, q)\) with
-\(h(\Plaw^*; 0, 0) = v(0, 0)\). Because \(\Theta^*(\Plaw^*) = \{\theta^*\}\)
+\(h(\Plaw^*; 0, 0) = v(0, 0)\). (By concavity, an interior maximizer of \(\Phi(\cdot,\Plaw^*)\) over the ball is a maximizer over all admissible hedges, so
+that the two definitions of a saddle-point law agree.) Because \(\Theta^*(\Plaw^*) = \{\theta^*\}\)
 is a singleton in the interior of \(B_\delta(\theta^*)\), the concave
 envelope theorem gives
 \(\lim_{q\downarrow 0}(h(\Plaw^*; q\dot{c}, q) - v(0,0))/q = \E^{\Plaw^*}[(R_f\dot{c} - X)/W_T^*]\).
@@ -618,6 +625,14 @@ the ratio cancels identically to \(1/R_f\). When \(C \equiv 0\) and
 \(\E^{\Plaw^*}[(Y_T - R_f p_0)/W_T^*] = 0\) implies
 \(1 = \E^{\Plaw^*}[W_T^*/W_T^*] = W_0\E^{\Plaw^*}[R_f/W_T^*]\), reducing
 \eqref{eq:endog_deflator} to \(W_0\E^{\Plaw^*}[X/W_T^*]\).
+
+It remains to verify the two sufficient conditions for uniqueness. If \(C\) is strictly convex, terminal wealth is strictly concave in \(\theta\) in every state, and so is
+\(\Phi(\cdot,\Plaw)\) for every \(\Plaw\). If \(\Plaw^*\) has full support, two maximizers \(\theta^1 \ne \theta^2\) of \(\Phi(\cdot,\Plaw^*)\) yield
+the same wealth in every state, because the logarithm is strictly concave. Then \((\theta^1-\theta^2)^\top Y_T\) is constant, which is excluded if no nontrivial combination
+of the payoffs is riskless. Finally, let \(\Plaw\)
+vanish on \(\omega\). The chain rule for relative entropy gives
+\(\DKL(\Plaw\|\Plaw_0) = -\log(1-\Plaw_0(\{\omega\})) + \DKL(\Plaw\|\Plaw_0(\,\cdot \mid \Omega\setminus\{\omega\}))\), and the last term is zero for the
+conditional law itself. The ball thus contains a law without full support if and only if \(\varepsilon \ge \min_\omega[-\log(1-\Plaw_0(\{\omega\}))]\).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:finite_cap_expand} and \Cref{cor:ks_uniqueness}]
@@ -672,7 +687,7 @@ process \(R(W_0)\) across all finite markets holds iff \(U\) is HARA
 qualitative regularity properties (with full rank under Assumptions~1 and~4
 for non-redundant unspanned claims). Requiring universal zero measure
 distortion \(\widehat{\mathbb{R}}(W_0) \equiv \Plaw_0\) across all finite
-models (including any non-degenerate two-state market whose optimal terminal
+models (including any non-degenerate arbitrage-free two-state market whose optimal terminal
 wealth takes arbitrary positive values \(w_1, w_2 \in (0,\infty)\)) forces
 \(R_T(W_0) U'(W_T^*) = -(U'(w))^2 / U''(w) \equiv c_1 > 0\) identically on
 \((0,\infty)\). Integrating \((1/U'(w))' = -U''(w)/(U'(w))^2 = 1/c_1\) yields
@@ -733,7 +748,7 @@ specializations (a)--(c) follow directly from \(\Delta C_{\theta^*}^*\).
 spans all of \(\calP(\varepsilon)\). For Gaussian
 \(Z = q(\widetilde{X} - \tilde{h}^\top\widetilde{Y})\) with variance
 \(q^2\tilde{v}(\tilde{h})\), evaluating \eqref{eq:dv_formula} yields
-\(\sqrt{2\varepsilon\,q^2\tilde{v}(\tilde{h})}\) (for \(\tilde{v} > 0\),
+\(q(\mu_X - \tilde{h}^\top\mu_Y) + \sqrt{2\varepsilon\,q^2\tilde{v}(\tilde{h})}\), where the cost \(q\tilde{h}^\top\tilde{p}_0\) of the hedge cancels its mean (for \(\tilde{v} > 0\),
 attained at \(\beta^* = \sqrt{2\varepsilon}/(q\sqrt{\tilde{v}})\); for
 \(\tilde{v} = 0\), \(Z\) is constant a.s.\ and the infimum over \(\beta > 0\)
 is \(0\)), proving the primal side of \eqref{eq:gauss_primal}. For the dual
@@ -828,7 +843,7 @@ law given \(\calF_{t-1}\)) with
 at step \(t = T - 1\) conditional Jensen's inequality gives
 \(\E_{T-1}^{\Plaw_0}[e^{\beta(b_u e_{u,T} + (b_m - \theta_{T-1})e_{m,T})}] \ge \E^{\Plaw_0}[e^{\beta b_u e_{u,1}}]\)
 for all \(\theta_{T-1} \in \R\) and \(\beta > 0\), with equality at
-\(\theta_{T-1}^* = b_m\), yielding a deterministic constant increment
+\(\theta_{T-1}^* = b_m\), which is admissible by assumption, yielding a deterministic constant increment
 \(c_1(\varepsilon) \equiv \inf_{\beta>0}\frac{1}{\beta}(\varepsilon + \log\E^{\Plaw_0}[e^{\beta b_u e_{u,1}}]) > 0\)
 (strictly positive because \(b_u \neq 0\), \(\Var^{\Plaw_0}(e_{u,1}) > 0\),
 and \(\varepsilon > 0\)). By \(\calF_t\)-translation invariance and backward
@@ -840,15 +855,16 @@ two-point increments \(e_{u,t} = \pm\sigma_u\sqrt{\Delta t}\) with
 yields \(\beta^* = \sqrt{2\bar{\varepsilon}}/\sigma_u + O(\sqrt{\Delta t})\)
 and step premium \(\sqrt{2\bar{\varepsilon}}\,\sigma_u\Delta t + O(\Delta t^2)\),
 converging as \(\Delta t \downarrow 0\) over \(T/\Delta t\) steps to
-\(T\sqrt{2\bar{\varepsilon}}\,\sigma_u\).
+\(T\sqrt{2\bar{\varepsilon}}\,\sigma_u\). The residual of the claim is \(b_ue_{u,t}\), which multiplies the limit by \(|b_u|\).
 \end{proof}
 
 % ------------------------------------------------------------------------------
-\subsection{Proofs for Section~5 and Appendix~C (Clearing with Frictions and Stochastic Selection)}
+\subsection{Proofs for Section~5 and Appendix~D (Clearing with Frictions and Stochastic Selection)}
 
 \begin{proof}[Proof of \Cref{thm:flow_multiplier}]
 Differentiating \(P_t = \sum_k D_k(P_t) + F_t\) with respect to \(F_t\)
-under local differentiability and \(1 - \sum_k D_k'(P_t) > 0\) gives
+is justified by the implicit function theorem, because the demands are continuously differentiable near \(P_t\) and
+\(1 - \sum_k D_k'(P_t) > 0\). On the branch of solutions through \(P_t\) it gives
 \(\frac{dP_t}{dF_t} = \big(1 - \sum_k D_k'(P_t)\big)^{-1}\). Using
 \(D_k'(P_t) = -s_{k,t}\tilde{\zeta}_k\) (for \(D_k > 0\)),
 \(\sum_k s_{k,t} = 1\), and \(\sum_k w_{k,t} = 1\) gives
@@ -874,7 +890,7 @@ so \(\Mel\) rises strictly as \(w_{\mathrm{arb}}\downarrow\), diverging to
 \begin{proof}[Proof of \Cref{thm:no_rep_sdf}]
 (a) With \(F_t \equiv 0\), clearing \(P_t = W_{1,t}(\bar{\phi}_1 + u_t) + W_{2,t}\phi_{2,t}(v_t)\)
 satisfies \(\partial v_t/\partial u_t = (W_{1,t}/D_t)/(1 - \sum D_k'(P_t)) > 0\)
-under clearing regularity \(1 - \sum D_k' > 0\), so \(v_t\) depends
+under clearing regularity \(1 - \sum D_k' > 0\) and positive passive wealth, so \(v_t\) depends
 nontrivially on \((u_t, w_{2,t})\). In the benchmark where \(v_{t+1}\) is
 conditionally independent of \(G_{t+1} = D_{t+1}/D_t\) given \(\calF_t\),
 for any strictly positive dividend-only kernel \(M(G_{t+1})\) with finite
@@ -884,17 +900,18 @@ for any strictly positive dividend-only kernel \(M(G_{t+1})\) with finite
   \;=\; \frac{1}{v_t}\,\E_t\!\left[M(G_{t+1})\,G_{t+1}\,(v_{t+1} + 1)\right]
   \;=\; \frac{c_M}{v_t}\,\big(1 + \E_t[v_{t+1}]\big).
 \]
-Because \(u_t\) is a stationary mean-reverting AR(1) with \(\rho_u \in (0,1)\)
-and \(\sigma_u > 0\), \((1 + \E_t[v_{t+1}])/v_t\) varies strictly with
-\(u_t\) and cannot equal \(1/c_M\) identically across all states, ruling out
-every positive dividend-only SDF.
-(b) On a region where the leverage cap binds strictly
-(\(\phi_{2,\mathrm{raw}} > L_{\max}(w_{2,t})\)), \(\partial_{P_t} w_{2,t} > 0\),
-and \(L_{\max}'(w_{2,t}) > 0\), elastic price absorption
-\(-\zeta_{\mathrm{arb}}v^*/v_t^2 < 0\) is replaced by
-\(\partial\phi_2/\partial P_t = L_{\max}'(w_{2,t})\partial_{P_t} w_{2,t} > 0\),
-strictly lowering the clearing denominator \(1 - \sum D_k'(P_t)\) in
-\Cref{thm:flow_multiplier} and amplifying \(\Mel(w_t)\).
+Suppose that this equals one in all states. Then \(v_t = c_M(1 + \E_t[v_{t+1}])\), and taking expectations gives
+\(c_M = \E[v]/(1 + \E[v]) < 1\). Subtracting the mean and using that conditional expectations are contractions in \(L^1\) and that \(v\) is stationary,
+\[
+  \E\big|v_t - \E[v]\big| \;\le\; c_M\,\E\big|v_{t+1} - \E[v]\big| \;=\; c_M\,\E\big|v_t - \E[v]\big| .
+\]
+Hence \(v\) is constant, although by assumption it varies with \(u\). No positive dividend-only kernel prices the asset in all states.
+
+(b) Where the two rules prescribe the same weight, \(\phi_{2,t}\) and therefore the part \(W_{2,t}'(P)\,\phi_{2,t}\) of \(D_2'(P)\) coincide on both sides. The remaining part
+\(W_{2,t}\,\partial\phi_2/\partial P_t\) is \(-W_{2,t}\,\zeta_{\mathrm{arb}}v^*/(v_t^2D_t) < 0\) under the elastic rule and
+\(W_{2,t}\,L_{\max}'(w_{2,t})\,\partial_{P_t} w_{2,t} > 0\) under the cap. The clearing denominator \(1 - \sum D_k'(P_t)\) of
+\Cref{thm:flow_multiplier} is strictly smaller under the cap. Away from such a state, \(W_{2,t}'(P)\,\phi_{2,t}\) differs as well, and the comparison is not
+determined by the signs alone.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:darwinian}]
@@ -1045,10 +1062,41 @@ Applying the Implicit Function Theorem to the market-clearing map
 Left-multiplying by \(\operatorname{diag}(P)^{-1}\) and using
 \(\frac{\partial\log P}{\partial F} = \operatorname{diag}(P)^{-1}\frac{\partial P}{\partial F}\)
 with \(\mu_{\mathrm{gross},i} = \bar{X}_i/P_i\) yields
-\eqref{eq:ift_jacobian}. Holding \((P, s_1, \Sigma_R, \bar{\varepsilon})\)
-fixed, decreasing \(W_2\) increases \(A_{\mathrm{curv}}\) in the Loewner
-order, strictly reducing \(A_{\mathrm{curv}}^{-1}\) and increasing clearing
-sensitivity.
+\eqref{eq:ift_jacobian}.
+
+Let \(G = \operatorname{diag}(\mu_{\mathrm{gross}})\). Then
+\(J_{\mathrm{clear}}\,G^{-1} = \big((1-s_1)\,G\operatorname{diag}(P) + G A_{\mathrm{curv}}^{-1}G\big)^{-1}\) is the inverse of a symmetric
+positive-definite matrix, which we denote by \(S\). A decline in \(W_2\) at given \(D_2\) adds a positive multiple of
+\(\Sigma_R\) to \(A_{\mathrm{curv}}\). Inversion reverses the Loewner order, so that \(A_{\mathrm{curv}}^{-1}\) falls and at given \((P, s_1, G)\) the matrix
+\(S\) rises, strictly in both cases. The own-price impact \(J_{\mathrm{clear},ii} = G_{ii}S_{ii}\) rises with it.
+
+If \(W_2\) falls at given \((P,F)\), clearing fixes \(D_2\), and the first-order condition moves \(G\) by
+\(dG = \operatorname{diag}(\Sigma_R D_2)\,du\) with \(u = 1/W_2\). Let \(\alpha = u + \sqrt{2\bar{\varepsilon}}/s\) and
+\(q = 1 - \sqrt{2\bar{\varepsilon}}/(\alpha s) = u/\alpha\). By the Sherman--Morrison formula
+\(\Sigma_RA_{\mathrm{curv}}^{-1} = \alpha^{-1}I + \beta\,\Sigma_RD_2D_2^\top\) with \(\beta = \sqrt{2\bar{\varepsilon}}/(\alpha^2 s^3 q) \ge 0\). Since
+\(G = (1+r_f)I + \alpha\operatorname{diag}(\Sigma_RD_2)\) and \(A_{\mathrm{curv}}^{-1}\Sigma_RD_2 = D_2/u\),
+\begin{align*}
+  \frac{\partial J_{\mathrm{clear}}}{\partial u}
+  &\;=\; J_{\mathrm{clear}}\,A_{\mathrm{curv}}^{-1}\big[\Sigma_RA_{\mathrm{curv}}^{-1}G - \operatorname{diag}(\Sigma_RD_2)\big]J_{\mathrm{clear}} \\
+  &\;=\; \frac{1+r_f}{\alpha}\,J_{\mathrm{clear}}\,A_{\mathrm{curv}}^{-1}J_{\mathrm{clear}} + \frac{\beta}{u}\,S\,GD_2D_2^\top G\,S\,G .
+\end{align*}
+The diagonal elements of the last matrix are nonnegative. With \(J_{\mathrm{clear}} = SG\) and \(S^{-1} = (1-s_1)G\operatorname{diag}(P) + GA_{\mathrm{curv}}^{-1}G\),
+\[
+  \big(J_{\mathrm{clear}}A_{\mathrm{curv}}^{-1}J_{\mathrm{clear}}\big)_{ii}
+  \;=\; \big(S\,GA_{\mathrm{curv}}^{-1}G\,S\big)_{ii} + (1-s_1)\sum_j P_j\,S_{ij}^2\,(G_{jj} - G_{ii}) .
+\]
+The first term is positive and the second vanishes if all gross returns are equal, which proves the last claim.
+
+(c) With \(\psi_{\mathrm{surv}} > 0\) and \(D_{2,i} \ne 0\) for all \(i\), the constraint binds and the signs of the positions are constant near the clearing point. The
+first-order condition and the constraint are \(\mu_R(P) - r_f\ones = F_{\mathrm{FOC}}(D_2) + \psi_{\mathrm{surv}}\,n\) and \(n^\top D_2 = W_2\). Their differentials are
+\[
+  A_{\mathrm{curv}}\,dD_2 + n\,d\psi_{\mathrm{surv}} \;=\; d\mu_R, \qquad n^\top dD_2 \;=\; 0 .
+\]
+The system has a unique solution because \(A_{\mathrm{curv}} \succ 0\) and \(n \ne 0\). Eliminating \(d\psi_{\mathrm{surv}}\) gives \(dD_2 = \widehat{A}\,d\mu_R\) with
+\(\widehat{A}\) from \eqref{eq:constrained_jacobian}, and by continuity the multiplier stays positive nearby. From here on the argument of part~(b) applies with \(\widehat{A}\) in the place of
+\(A_{\mathrm{curv}}^{-1}\). The matrix \(\widehat{A}\) is positive semidefinite, since \(x^\top\widehat{A}x\) is the squared norm of the projection of \(A_{\mathrm{curv}}^{-1/2}x\)
+on the orthogonal complement of \(A_{\mathrm{curv}}^{-1/2}n\). It is therefore the inverse of a positive-definite matrix that is required in \eqref{eq:constrained_jacobian}, and
+\(\widehat{A} \preceq A_{\mathrm{curv}}^{-1}\) yields the comparison.
 \end{proof}
 
 % ------------------------------------------------------------------------------
@@ -1131,8 +1179,17 @@ on \((-\beta_0, \beta_0)\) (with \(\kappa_{U_\perp}(0) = 0\),
 \(\kappa''_{U_\perp}(0) = (\sigma^*_{U\perp h})^2\)) yields
 \(\kappa_{U_\perp}(s\beta) = \tfrac{1}{2}\beta^2(\sigma^*_{U\perp h})^2 + O(\beta^3)\);
 substituting \(\beta = \sqrt{2\DDM(M)}/\sigma^*_{U\perp h} < \beta_0\) for
-small \(\DDM(M) \downarrow 0\) yields
-\(\sqrt{2\DDM(M)}\,\sigma^*_{U\perp h} + o(\sqrt{\DDM(M)})\).
+small \(\DDM(M) \downarrow 0\) shows that the infimum is at most
+\(\sqrt{2\DDM(M)}\,\sigma^*_{U\perp h} + o(\sqrt{\DDM(M)})\). For the converse write \(d = \DDM(M)\), \(\sigma = \sigma^*_{U\perp h} > 0\), and let
+\(0 < \eta < \sigma^2/2\). There is a \(\beta_\eta\) with \(\kappa_{U_\perp}(s\beta) \ge (\sigma^2/2 - \eta)\beta^2\) for \(\beta \le \beta_\eta\), so that for these
+\(\beta\) the objective is at least \(2\sqrt{d\,(\sigma^2/2-\eta)}\). Since \(\kappa_{U_\perp}\) is convex and vanishes at zero, \(\kappa_{U_\perp}(s\beta)/\beta\) is nondecreasing, and
+for \(\beta \ge \beta_\eta\) the objective is at least \((\sigma^2/2-\eta)\beta_\eta\), which exceeds the first bound for small \(d\). Letting
+\(\eta \downarrow 0\) proves the asymptotic equality.
+
+Let \(U_\perp\) be bounded. For small \(|t|\) the density \(1 + tU_\perp\) defines a law \(\Qlaw_t\) relative to \(\Plaw^*\). It satisfies
+\(\E^{\Qlaw_t}[h(X)] = c\), because \(U_\perp\) is orthogonal to \(h\) under \(\Plaw^*\),
+\(\DKL(\Qlaw_t\|\Plaw^*) = \tfrac{1}{2}t^2\sigma^2 + O(|t|^3)\), and \(\E^{\Qlaw_t}[U] - \E^{\Plaw^*}[U] = t\,\sigma^2\). Choosing \(|t|\) as the largest value with
+divergence at most \(d\) gives a shift of \(\sigma\sqrt{2d} + o(\sqrt{d})\), which is \eqref{eq:dispersion}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:merton_eps}]
@@ -1169,19 +1226,24 @@ We establish each reduction separately under its stated market hypotheses:
     with symmetric funding \(R_f\), \(C \equiv 0\) satisfying NA/NMA
     (\Cref{thm:ftap_fc}(d)), \(\varepsilon = 0\), and interior baseline
     solvency \(\min_\omega W_T^* > \underline{W}\), \Cref{thm:finite_cap_exist}(b)
-    gives \(\pi_{\mathrm{G}}^+(X; 0^+, W_0) = \pi_{\mathrm{G}}^-(X; 0^+, W_0) = \E^{\Plaw_0}[X/R_T^*]\)
+    gives the marginal quotes \(\E^{\Plaw_0}[X/R_T^*]\)
     with \(M = 1/R_T^* > 0\) and \(\E^{\Plaw_0}[M] = 1/R_f\); completeness
     (every \(X \in \R^\Omega\) spanned by \((R_f, Y_T)\)) forces
-    \(M\) to be unique.
+    \(M\) to be unique. Let \(q > 0\). The payoff \(qX\) can be replicated at the cost \(q\,\E^{\Plaw_0}[MX]\). An institution that receives
+    \(c\) and delivers \(qX\) therefore has the same attainable terminal wealths as one with capital \(W_0 + c - q\,\E^{\Plaw_0}[MX]\) and no obligation. The
+    optimal growth rate is concave in capital with the positive derivative \(\E^{\Plaw_0}[R_f/W_T^*]\) at \(W_0\), so that it reaches
+    \(g^*(W_0)\) if and only if \(c \ge q\,\E^{\Plaw_0}[MX]\). The same argument for \(-X\) gives the bid.
   \item \emph{Complete-Diffusion Risk-Neutral Replication:} In a complete
     continuous-time diffusion satisfying NFLVR with admissible frictionless
     replication strategies, Girsanov's theorem yields a unique EMM \(\Qlaw\)
-    and exact replication cost
-    \(\E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\) for every integrable claim \(X\)
+    and the replication cost
+    \(\E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\) for every claim \(X\) whose discounted value is integrable under \(\Qlaw\) and whose
+    replicating strategy has a discounted value that is a \(\Qlaw\)-martingale
     (reducing to Black--Scholes--Merton for geometric Brownian dynamics).
   \item \emph{Benchmark / GOP:} Under \(\mathrm{NA}_1\) over nonnegative
-    admissible wealth processes, the supermartingale deflator \(1/S_t^*\)
-    gives minimal superreplication price \(\E_0^{\Plaw_0}[X/S_T^*]\) even
+    admissible wealth processes, every nonnegative wealth process divided by \(S^*\) is a supermartingale, so that
+    superreplicating \(X \ge 0\) costs at least \(\E_0^{\Plaw_0}[X/S_T^*]\) for \(S_0^* = 1\). If a strategy with terminal wealth \(X\) exists whose
+    value divided by \(S^*\) is a martingale, it attains this bound, even
     when \(1/S^*\) is a strict local martingale (\Cref{thm:rf_breakdown}(c),
     \eqref{eq:bessel_violation}, distinct from finite-state interior cash
     pricing in \Cref{thm:finite_cap_exist}(b)). Separately, setting
@@ -1194,8 +1256,8 @@ We establish each reduction separately under its stated market hypotheses:
     \Cref{thm:primal_dual}(a)--(b) yields positively homogeneous conic quotes
     matching \citet{MadanCherny2010} (Theorem~2.1) via \(\alpha_{\mathrm{KL}}\)
     (\Cref{rem:kl_acceptability}) and the KL-restricted
-    \citet{JouiniKallal1995} consistent-price-system bounds (recovering the
-    unrestricted bounds as \(\varepsilon \to \infty\)).
+    \citet{JouiniKallal1995} consistent-price-system bounds. On a finite space every law has finite divergence from \(\Plaw_0\), so that the
+    unrestricted bounds are the limits as \(\varepsilon \to \infty\).
   \item \emph{Stochastic Portfolio Theory:} Retaining only Layer~I's
     total-return simplex \(\Delta_+^N\) and concave \(\Phi\) with equal
     initial wealths directly gives \Cref{prop:spt_master}.
@@ -1233,13 +1295,10 @@ generates strictly positive worst-case benchmarked surplus.
 (b) By \Cref{thm:ftap_fc}, \(\kappa(p)\) equals the maximum riskless dollar
 surplus extractable under \(C(\theta)\) over the specified strategy class, so
 positive net extraction requires \(\kappa(p)\) to exceed fixed operational
-costs; conversely, any risky claim with negative payoff on at least one
-positive-probability state has zero riskless extraction (\(\kappa = 0\)) yet
-can still satisfy \(P < \pi^-\) and strictly increase expected log-growth.
-(c) Follows directly from \Cref{thm:nasset_master}(a)--(b) (binding
-\(h_t^\top|D_{2,t}| = W_{2,t}\) activates \(\psi_{\mathrm{surv},t} > 0\) via
-KKT complementary slackness and lower \(W_{2,t}\) raises \(A_{\mathrm{curv}}\)
-and \(J_{\mathrm{clear}}\)) combined with the stationary tail exponent
+costs. The capacity is a property of the whole set of trades: a claim with a negative payoff in some state may be part of a riskless position together with others. If no such
+position exists, \(\kappa(p) = 0\), and a claim offered at \(P < \pi^-\) still raises the worst-case growth rate.
+(c) Follows from \Cref{thm:nasset_master}(a)--(c), since \(\psi_{\mathrm{surv},t} > 0\) implies
+\(h_t^\top|D_{2,t}| = W_{2,t}\) by complementary slackness, combined with the stationary tail exponent
 \(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\) of
 \Cref{thm:stoch_crowding}(c).
 \end{proof}

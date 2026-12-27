@@ -1,0 +1,12 @@
+threshold min -log(1-P0) = 0.2877; min -log P0 = 1.3863
+  [ok] eps = 0.05: robust optimum at a hedge of 0.000
+  [ok] eps = 0.25: robust optimum at a hedge of 0.000
+  [ok] eps = 0.7: robust optimum at a hedge of 0.000
+  [ok] eps = 1.2: robust optimum at a hedge of 0.000
+  [ok] law on the two middle states: divergence 0.6931 < 0.7
+  [ok] every hedge has the same growth rate under it
+  [ok] sup over hedges under 2326 random laws of the ball is at least 2.5e-09, and zero under the middle law
+  [ok] law on the last three states (divergence 0.2877): growth rises to 0.231049 = log(2)/3 at the open end of the hedges
+  [ok] state with probability 0.01: conditioning on the others costs -log(1-p)
+  [ok] state with probability 0.1: conditioning on the others costs -log(1-p)
+  [ok] state with probability 0.4: conditioning on the others costs -log(1-p)

@@ -1,0 +1,14 @@
+  law 0, d = 1e-02: largest shift up 0.122710, down 0.121756, sigma sqrt(2d) = 0.122306
+  law 0, d = 1e-04: largest shift up 0.012235, down 0.012226, sigma sqrt(2d) = 0.012231
+  law 0, d = 1e-06: largest shift up 0.001223, down 0.001223, sigma sqrt(2d) = 0.001223
+  [ok] ratio to the first-order bound 1.0033, 1.0004, 1.0000
+  law 1, d = 1e-02: largest shift up 0.089718, down 0.091020, sigma sqrt(2d) = 0.090408
+  law 1, d = 1e-04: largest shift up 0.009034, down 0.009047, sigma sqrt(2d) = 0.009041
+  law 1, d = 1e-06: largest shift up 0.000904, down 0.000904, sigma sqrt(2d) = 0.000904
+  [ok] ratio to the first-order bound 1.0068, 1.0007, 1.0001
+  law 2, d = 1e-02: largest shift up 0.108736, down 0.103621, sigma sqrt(2d) = 0.106316
+  law 2, d = 1e-04: largest shift up 0.010657, down 0.010606, sigma sqrt(2d) = 0.010632
+  law 2, d = 1e-06: largest shift up 0.001063, down 0.001063, sigma sqrt(2d) = 0.001063
+  [ok] ratio to the first-order bound 1.0228, 1.0024, 1.0002
+  rare event, d = .02: prices in [0.0458, 0.1649]; worst error 0.0649 at the minimum-entropy price .1, 0.0595 at 0.1054
+  [ok] the minimum-entropy price is not in the middle of the range

@@ -1,0 +1,5 @@
+paths: explicit market value against an Euler scheme with steps that shrink with w
+  phi=0.0: root mean square error of log V^m 0.01790 (h=0.02), 0.00877 (h=0.005)
+  [ok] error is small and falls with the step
+  phi=0.6: root mean square error of log V^m 0.00801 (h=0.02), 0.00395 (h=0.005)
+  [ok] error is small and falls with the step

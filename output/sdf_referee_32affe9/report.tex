@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{475B69}
+\definecolor{amber}{HTML}{913F19}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Referee report on Beyond the Stochastic Discount Factor},pdfauthor={Independent review of revision 32affe9}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}REFEREE REPORT\enspace /\enspace MATHEMATICAL FINANCE}
+\fancyhead[R]{\sffamily\small\color{muted}Revision \texttt{32affe9}}
+\fancyfoot[L]{\sffamily\small\color{muted}Beyond the Stochastic Discount Factor}
+\fancyfoot[R]{\sffamily\small\color{sea}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\hd}[1]{\par\addvspace{5pt}{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\loc}[1]{{\sffamily\small\color{muted}#1\par}\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\small\color{sea}#1\par}\nobreak}
+\newcommand{\topic}[3]{\clearpage\hypertarget{pg#1}{}\pdfbookmark[1]{#2}{pg#1}\tagline{#1}\vspace{1pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\loc{#3}\vspace{2pt}}
+\newcommand{\fix}[1]{{\sffamily\bfseries\color{amber}#1}}
+\newcommand{\good}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\pdfbookmark[1]{Recommendation}{start}
+\tagline{INDEPENDENT REVIEW\quad / \quad 27 DECEMBER 2026}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Beyond the Stochastic Discount Factor\par}
+{\sffamily\large\color{amber}\bfseries Recommendation\quad Major revision\par}
+\vspace{2pt}
+I would retain Theorem 5.4 as the central result. Its most interesting feature is the quantifier over \emph{every} positive local martingale deflator, even when active investors do not maximize growth. The share identity forces any putative market-numeraire measure to put positive probability on an impossible event. I give an independent proof with an explicit bound on page~2. The Gaussian minimax bound in \hyperlink{pgE}{Theorem 2.10(d)} is correct.
+
+The manuscript's main inference goes further. Sections 1 and 2 say that failure of wealth aggregation brings down NFLVR. Theorem 5.4 requires a uniform gap and a flow restriction. Its further conclusion about cash uses control of market volatility. With unbounded market volatility a uniform gap, a strict market bubble, a unique normalized deflator and NFLVR can coexist. Conversely, the bounded-volatility tree admits a positive kernel fitting the two buy-and-hold payoffs at a given horizon even though no dynamic deflator prices the market exactly. I would recast the five conditions as separate results. No common limiting model is specified.
+
+\hd{What I would ask the author to change first}
+\begin{tabularx}{\linewidth}{@{}p{.225\linewidth}Y@{}}
+\toprule
+\textsf{\textbf{Location}}&\textsf{\textbf{Decision and reason}}\\ \midrule
+\hyperlink{pgA}{5.4 and 7.1} & Keep the strict inequality and decay estimate. State the trading class and give the replicating strategy. Remove the general equality under $\mathrm{NA}_1$ in 7.1(3).\\[3pt]
+\hyperlink{pgC}{1, 2.10, 5 and 8} & Separate static representation, dynamic deflation, statistical recovery and equilibrium invariance. Delete the implication from failure of L5 alone to failure of L3a.\\[3pt]
+\hyperlink{pgF}{5.1--5.7 and B} & Keep the occupation-density and heterogeneous-investor arguments. Supply the uniform starting-state step in 5.7 and limit the finite-sample reading of the CLT.\\[3pt]
+\hyperlink{pgI}{4, 5.9, 6 and 7} & Correct the KL support condition, derive the collateral derivative on its actual domain, and withdraw the minimax prediction P9.\\
+\bottomrule
+\end{tabularx}
+
+\hd{Contribution and fit}
+For \emph{Econometrica}, the central question is which preferences, mandates, financing arrangements and entry rules make the gap persist. The paper establishes restrictions conditional on a clearing allocation. The \hyperlink{pgN}{example on page~15} shows why an investor might hold an asset with a cheaper replica. For the \emph{Annals of Applied Probability}, the strongest paper would connect the all-deflator result, non-Markov stationary tail theorem and finite-horizon bounds for heterogeneous capital. Compare \href{https://doi.org/10.1016/j.jfineco.2014.10.001}{Hugonnier and Prieto (2015), Proposition 4}. They already obtain strictness of the weighting process and a stock bubble in a specified equilibrium. The distinctive question here is what clearing forces across an entire class of allocations and deflators.
+
+{\small\color{muted}\hyperlink{pgO}{Predictions are assessed on page 16} and \hyperlink{pgP}{numerical checks on page 17}. Scope covers Sections 1--8 and Appendices A--C at commit \texttt{32affe973894b8b71feea72b65d0a5e89a17ebdc}. Line references use that snapshot. The review concerns correctness and interpretation. It makes no priority claim for the bound in 2.10(d).\par}
+
+\topic{A}{Why the market loses deflated value}{Theorem 5.4(a) \enspace / \enspace Section 5, lines 25--59, 78--80, 251--266 \enspace / \enspace Appendix B, lines 122--142, 253--266}
+\good{I accept the result.} Work in money-account units throughout. Take positive, self-financing unit values $V^a,V^m$ with locally integrable drift and locally square-integrable Brownian exposures. Exclude flows from the unit values. Assume a continuous share strictly between zero and one throughout the horizon, finite integrated flows, and the usual filtration conditions. The gap bound can hold $dt\,d\Prob$-almost everywhere. Say explicitly that both strategies are in the deflator's trading class.
+
+Set $D=ZV^m$, $X=e^A w=w_0 V^a/V^m$. Both $D$ and $DX=w_0ZV^a$ are positive local martingales. Clearing fixes quadratic variation even without the growth-optimal portfolio (GOP),
+\[
+ d[X]_t=(e^{A_t}-X_t)^2s_t^2\,dt,\qquad
+ s_t=\lvert\sigma_t^\top(m_t-p_t)\rvert .
+\]
+If $D$ had terminal mean one, the measure with density $D_T$ would make $X$ a local martingale. Before hitting $b\in(w_0,1)$ its clock runs at least at rate $q=(1-b)^2\underline s^2$. A Brownian motion from $w_0$ can hit zero before $b$ by time $qT$ with positive probability. The stopped time change would force $X$ to hit zero. This proves the claimed contradiction. Absolute continuity suffices to inherit the path restrictions.
+
+\hd{A short independent proof with a quantitative bound}
+For $t<T$ and $x>0$ define
+\[
+ f(t,x)=\erf\!\left(\frac{x}{\sqrt{2q(T-t)}}\right),\qquad
+ \tau=T\wedge\inf\{t:X_t\ge b\}.
+\]
+Then $f_t+q f_{xx}/2=0$ and $f_{xx}\le0$. In the product rule for $Df(t,X)$ the first-order stochastic terms can be written as $(f-X f_x)dD+f_x\,d(DX)$. The remaining term is
+\[
+ D_{-}\big(f_t\,dt+\tfrac12 f_{xx}\,d[X]\big)\le0
+\]
+up to $\tau$. The stopped product is a nonnegative local supermartingale. Use localization and conditional Fatou with $f(T,x)=1$ for $x>0$ (the function extends smoothly there). At exit $f(\tau,X_\tau)\ge f(0,b)$. Optional sampling for $D$ gives
+\[
+ \boxed{\quad \E_0[D_T]\ \le\ \E_0[D_\tau]\ \le\
+ \frac{\erf(w_0/\sqrt{2qT})}{\erf(b/\sqrt{2qT})}<1 .\quad}
+\]
+This handles nontrivial initial information by working on $\{w_0<b\}$ for rational $b$ and taking the union. It also permits jumps in $Z$ because $X$ is continuous. The manuscript's proof needs a sentence here. Strictness of a supermartingale's \emph{unconditional} mean alone only proves conditional strictness on some event. One can instead restrict the hypothetical density to any positive-probability $\F_0$ event of conditional equality.
+
+The proof uses $A_t\ge0$ throughout. This slightly relaxes the pointwise sign on $\nu$ for a fixed origin. A sign on the final cumulative flow alone would not justify the clock bound.
+
+\topic{B}{Cash, decay and the cost of replication}{Theorem 5.4(a)--(c) \enspace / \enspace Appendix B, lines 154--169, 262--284 \enspace / \enspace Theorem 7.1(2)--(3)}
+\hd{The extra step for cash}
+If $\Q\ll\Prob$ were a local martingale measure for discounted gains, $V^a$ and $V^m$ would be positive local martingales under $\Q$. The requisite integrability transports by absolute continuity and the unchanged quadratic variations. Bounded market volatility bounds the bracket of the stochastic logarithm of $V^m$. Novikov therefore makes it a true martingale. Tilting by $V_T^m$ yields the impossible law of $X$ on page~2. The same restriction-to-an-event argument excludes $\E_0[Z_T]=1$ on any set of positive probability. With nominal prices the conclusion is $\E_0[Z_T B_T]<1$ for money account $B$. Only predetermined $B_T$ permits pulling it outside the expectation.
+
+\hd{The decay estimate survives adapted flows}
+Under the GOP put $U=1/w$, $R=V^m/V^a$. Then $\Pi_0(T)=w_0\E_0[e^{-A_T}U_T]$. The lower bound follows from $U_T\ge1$. Restart the discounted recovery estimate at $T-1$ with $A$ reset to zero. This gives
+\[
+ \Pi_0(T)\le w_0\left(2+\sqrt{8/\pi}/\underline s\right)\E_0[e^{-A_{T-1}}]
+ \le w_0 e^{\bar\nu}\left(2+\sqrt{8/\pi}/\underline s\right)\E_0[e^{-A_T}].
+\]
+There is no independence step. Constant flow gives the claimed log rate. For random flows the comparison gives an $O(1/T)$ difference of log yields, without guaranteeing that either yield converges. The stationary weighted identity additionally uses $\E U<\infty$.
+
+\hd{Give the missing trading strategy in part (c)}
+Carry the GOP assumption into (c) explicitly. Write $\lambda=\sigma^\top a$ and $Z=1/V^a$. For $H=V_T^m$, $L_t=\E_t[Z_T H]$ is a positive, continuous martingale. Brownian representation after localization gives $dL=\xi^\top dB$ even if only $L^1$ integrability is known. Put $\mathcal W=L/Z$ and choose risky weights $\pi$ by
+\[
+ \sigma^\top\pi=\lambda+\xi/L .
+\]
+Positivity and continuity on the compact horizon allow localization away from zero. The exposure is locally square integrable and $b=\sigma\lambda$ supplies the drift by It\^o's rule. Thus $\mathcal W$ is self-financing and ends at $H$. Every nonnegative superhedge costs at least $L_0$ by the supermartingale inequality. Compare \href{https://arxiv.org/pdf/1010.4987#page=7}{Fernholz and Karatzas, Section 6, assumptions A and B and (6.2)}.
+
+\hd{A counterexample to Theorem 7.1(3)}
+\fix{The equality under $\mathrm{NA}_1$ alone is false.} With unit cash and a driftless geometric stock driven by $B^1$, include independent $B^2$ in the filtration. The GOP is cash. For $H=\ind_{\{B_T^2>0\}}$ the proposed price is $1/2$. Tilt only $B^2$ to have drift $n$. Each equivalent law leaves the stock a local martingale and gives a lower bound $\Q_n(H=1)\to1$ on nonnegative superhedging cost. Cash attains one. This model even satisfies NFLVR. Require representation as above. In 7.1(2) specify integrable discounted claims with admissible replicating martingales and use the local martingale formulation of NFLVR.
+
+\topic{C}{Three distinctions that change the thesis}{Abstract, lines 134--157 \enspace / \enspace Section 1, lines 34--96 \enspace / \enspace Section 2, lines 884--888 \enspace / \enspace Section 5, lines 12--17, 275--287}
+\hd{1. Market pricing and cash normalization}
+Take a Brownian filtration, unit cash, no flows and one outstanding stock $S=U$, where
+\[
+ dU=U(U-1)\,dB,\quad U_0>1,\quad W^a=1,\quad W^p=U-1 .
+\]
+Up to localization, $U-1$ is a stochastic exponential times its initial value, so it cannot reach zero while $U$ is bounded. The nonnegative stopped local martingale bound $\Prob(\tau_K\le T)\le U_0/K$ rules out explosion. Active capital holds cash, the GOP. Passive capital holds the whole stock financed by borrowing one. Both wealth processes stay positive. Thus
+\[
+ m=1,\quad w=1/U,\quad a=0,\quad p=U/(U-1),\quad \sigma=U-1,\quad s=1 .
+\]
+The gap is uniform under the manuscript's norm definition, which allows leverage. At fixed price let passive weight follow the displayed price rule, so marginal portfolios differ. The physical law is an equivalent local martingale measure, and $Z=1$ is the unique normalized deflator by Brownian representation and nonzero volatility. Nevertheless $\E[U_T/U_0]<1$ by page~2. Market volatility is unbounded. This is a counterexample to the unrestricted inference about L3a, fully consistent with 5.4. Here SDF volatility is zero, illustrating the extra market-volatility hypothesis in 5.3(a).
+
+\hd{2. Terminal fitting and dynamic deflation}
+Now use the paper's bounded-volatility tree with $\phi=\nu=0$, unit cash and GOP active investors. Passive cash is constant. Clearing gives $V_T^m=(1-w_0)/(1-w_T)$ and
+\[
+ dw=\sigma^2(1-w)^2 w^{-1}dt+\sigma(1-w)dB .
+\]
+The interior diffusion reaches either side of $w_0$ at $T$ with positive probability. For instance, transform by $-\log(1-w)$ and stop in a compact interior interval. The drift is bounded and volatility constant there, so Brownian paths to either side have positive probability. Write $Y=V_T^m$. Tilt first by a normalized $1/(1+Y)$, then reweight $\{Y<1\}$ and $\{Y>1\}$ by positive constants to make the mean one. The resulting bounded positive $M_T$ satisfies $\E M_T=\E[M_TY]=1$. It fits the static span of cash and stock. It cannot extend to a dynamic deflator pricing the market exactly. An equation for \emph{all} traded strategies would also have to price the cheaper replica from 5.4(c).
+
+\hd{3. Marginal demand and portfolio levels}
+L5 is a derivative test at fixed prices. For example, risky dollar demands $xW_a+d$ and $xW_p-d$ have identical wealth derivatives but different weights. Conversely, different fixed weights can differ by arbitrarily little. A uniform gap is a global constraint on an entire path of risk exposures. It is not equivalent to failure of L5. Wealth-independent portfolio weights at fixed prices allow the marginal inference. State the uniform bound, flow sign and market-volatility hypothesis separately. The two-log-investor example at 2.10(e) already illustrates that failed aggregation permits a normalized kernel.
+
+\topic{D}{What Theorem 2.10 establishes}{Section 2, lines 766--891 \enspace / \enspace Appendix A, lines 373--486 \enspace / \enspace Theorem 2.4(c), lines 225--245}
+\good{The earlier reversal of necessity and sufficiency has been fixed.} This theorem collects valid statements in different models. Its parts cannot be conjoined into an equivalence or a convergence theorem without a common domain, price concept and limiting experiment.
+
+\hd{(a) All-in costs and the survival floor}
+The order and its reverse cancel the linear terms. The two signed errors sum to $C(\theta)+C(-\theta)$, so their largest magnitude is at least half the sum. Nonnegativity forces $C\equiv0$ for exact agreement. The cash argument is identical. A supporting price satisfying a subgradient inequality has a different purpose. A differentiable marginal price at zero can coexist with large finite-order impact.
+
+The scaling proof for the haircut works for a finite floor, a nonempty scale-stable class with a strictly positive continuation value and $M_{0,1}>0$ a.s. Include the last assumption in 2.4(c). With $M_{0,1}$ zero on one state and the floor positive only there, every haircut has zero initial value. If the floor is everywhere nonpositive, the map in 2.4(c) is linear, so its unconditional nonlinearity sentence needs a positive-probability trigger for some admissible scale.
+
+\hd{(b) NFLVR}
+The equivalence is correct for locally bounded discounted gain semimartingales with the usual lower-bounded admissibility. $MB$ is a positive local martingale whose terminal mean equals its initial value, hence a true density process. Local Bayes and the converse construction from an equivalent local martingale measure establish both directions. Delbaen and Schachermayer (1994), Corollary 1.2, p.~468, explicitly distinguish a local martingale measure here. Section 5, line 276 incorrectly equates L3a with absence of strict local martingales. The example on page~4 even has a unique equivalent local martingale measure.
+
+\hd{(c) Uniqueness}
+For $M\in L^2(\Prob)$ the payoff space embeds in $L^1(\Q)$ with $d\Q=M\,d\Prob/\E M$. A bounded annihilator of its closure gives $M(1+\epsilon g)>0$ for small $\epsilon$, preserving prices and $L^2$. The finite-space converse and the Gaussian hyperplane example work. The latter directly contradicts Section 1, lines 43--53, where full spanning is declared necessary. Distinguish uniqueness among positive representers from uniqueness among signed representers. In the example $1+th$ is another signed representer for every $t\ne0$.
+
+\hd{(e) Redistribution}
+The connected-neighborhood proof is correct with fixed supply and a clearing allocation in the neighborhood. Derivatives along transfers span the tangent space. Wealth-independent risky weights imply common proportional holdings at positive prices. The conclusion says that this price remains a clearing price. To deduce invariance of a selected price or of every kernel, specify equilibrium selection, payoff invariance, the physical law and uniqueness separately. The two-state example correctly gives first-state price $1/4+w/2$.
+
+\topic{E}{The Gaussian bound and identification}{Theorem 2.10(d) \enspace / \enspace Section 2, lines 800--816, 844--869 \enspace / \enspace Appendix A, lines 426--477}
+\good{Both inequalities, the equality case and the sequence result are correct.} This assessment concerns the stated loss and estimators. There is no need to reopen the historical attribution.
+
+\hd{Independent derivation}
+Write $u=\Sigma^{-1/2}\mu/\theta_*$, $Y=\sqrt T\,\Sigma^{-1/2}\widehat\mu$, and $\delta=\sqrt T\,\theta_*$. At fixed $\Sigma\succ0$, $Y\sim N(\delta u,I)$, and the other sample coordinates are ancillary and independent of $Y$. The conditional out-of-sample squared correlation with the target is $(d^\top u)^2$ for the unit direction of $\Sigma^{1/2}\widehat b$. Define the score as zero for the zero vector, as the proof does. Put this convention in the statement.
+
+Under a uniform prior on $u$ the posterior is proportional to $\exp(\delta Y^\top u)$. Its second moment has axial eigenvalue $A=\E[(e^\top u)^2\mid Y]$, $e=Y/\|Y\|$, and transverse eigenvalues $(1-A)/(N-1)$. Weighting the prior distribution of $|e^\top u|$ by the increasing function $\cosh(\delta\|Y\|\,|e^\top u|)$ increases its second moment, so $A\ge1/N$, including $N=2$. Choosing $e$ is Bayes optimal. Its frequentist performance is constant on the sphere and therefore maximizes the worst-case expected score. This proves the first inequality for every measurable coefficient rule, including randomized ones with independent randomness.
+
+For an independent check of the second inequality let $J\sim\operatorname{Poisson}(T\theta_*^2/2)$. The axial square is a noncentral chi-square, a mixture of $\chi^2_{1+2J}$, independent of the transverse $\chi^2_{N-1}$. The ratio conditional on $J$ is beta distributed. Hence the exact value and the concavity bound are
+\[
+ V_{N,T}=\E\left[\frac{1+2J}{N+2J}\right]\le
+ \frac{1+T\theta_*^2}{N+T\theta_*^2}.
+\]
+The covariance argument in Appendix A also works. At fixed positive signal the two expressions converge to $\theta_*^2/(\theta_*^2+c)$ if $N/T\to c$, with value zero at infinity. If the aspect ratio does not vanish, select adverse means on a subsequence bounded away from zero in aspect ratio, and extend arbitrarily elsewhere. Bounded scores rule out convergence to one in probability. For vanishing aspect ratio the moment identities of 2.6 give consistency even with covariance estimated. Replacing the intercept leaves correlation unchanged.
+
+\hd{Three restrictions on the interpretation}
+The population Gaussian law identifies $\mu$ and $\Sigma$ at each dimension. The bound concerns uniform estimation as dimension grows. It addresses a linear return score, insensitive to scale, sign and intercept. The Gaussian minimum-variance projection itself takes negative values with positive probability. Keep these distinctions in the introduction, particularly when moving to positive dynamic deflators.
+
+The change-of-law identity holds for $MX\in L^1$. Equivalence alone need not preserve the $L^2$ class of 2.1. With $M=1$, uniform $x\in(0,1)$ and likelihood $2x$, the transformed kernel $1/(2x)$ has infinite second moment under the new law. State the unrestricted pricing identity in its own integrability class.
+
+\topic{F}{Flows, sampling error and running peaks}{Lemma 5.1 and Theorems 5.2--5.3 \enspace / \enspace Appendix B, lines 19--195 \enspace / \enspace Prediction P2}
+\hd{The corrected cutoff identity works}
+Removing the reinvested unit returns from total and active wealth leaves the relative compounded flow $e^A$. This is an accounting result with positive wealth, predictable holdings at jumps and absolutely continuous flows. At discrete conversion dates define $A$ by the exact log adjustment, for example $-\log(1-g)$ for conversion fraction $g$. Stationary endpoints suffice for the long-horizon statement in probability.
+
+Under the GOP, $dw/w=(\Theta^2-\nu)dt+\vartheta^\top dB$. The bounded test function $g_k=\log(w/k)+k/w-1$ above $k$, zero below, has matching first derivatives. There is no local time term. After stopping, monotone convergence on the variance term and domination on the flow term give exactly
+\[
+ \E[\Theta^2\ind_{\{w>k\}}]=2\E[\nu(1-k/w)_+] .
+\]
+This resolves the old trimmed-moment objection. In Remark B.2 require stationary joint marginals including $\kappa$ or $\nu-\kappa$. Integrability of the difference alone does not permit subtracting two infinite means. The signed $\kappa$ need not be a growth loss. That loss is the quadratic $\delta$ in B.7.
+
+\hd{A CLT does not give a universal finite-sample error bar}
+Put $Q_T=\int_0^T\Theta^2dt$, $N_T=\int_0^T\vartheta^\top dB$, $\Delta=\log(w_T/w_0)$. The identity $Q_T/2=A_T+\Delta-N_T$ and $N_T=\beta_{Q_T}$ give $Q_T/T\to 2\bar\nu$ in probability. Indeed $|\beta_q|\le q/4+C$ a.s. for a finite random $C$, giving tightness first. Brownian rescaling and continuity at the deterministic limiting clock give the stated CLT without independence. The statistic is centered on \emph{realized} $2A_T/T$.
+
+For a concrete correction, take the stationary constant-flow scalar tree. Its normalized speed law is reversible (the generator is in divergence form with zero current) and $\log w$ is square integrable. Time reversal fixes $Q_T$ and negates $\Delta$, so $\E[(Q_T-2\nu T)\Delta]=0$. Since $\E N_T^2=2\nu T$, squaring $N_T=\Delta-(Q_T-2\nu T)/2$ gives
+\[
+ \boxed{\quad\var(Q_T/T)=8\nu/T-4\,\E[\Delta^2]/T^2.\quad}
+\]
+The correction is strictly negative for every finite $T$. In the general CLT, convergence of variances requires moment control. Use an asymptotic scale, specify continuous observation, and withdraw the categorical conclusion about the power of every feasible test.
+
+\hd{Running maxima}
+The stopped identity, initial overshoot correction and strictness argument are valid. The recovery comparison has the right sign since $g_{xx}\le0$, and the small-$M$ residual integrates to at most two. At stationarity 5.3(b) assumes invariant $(w,\nu)$ only. In B, lines 188--194, integrate the lower bound $\underline s^2(U-2)$ over time before invoking stationarity. Equality of the pointwise mean involving $s_t$ holds only a.e. without more regularity. Use time-essential suprema for volatility processes, which need not attain maxima.
+
+\topic{G}{Tail exponents and heterogeneous investors}{Theorems 5.5--5.7 \enspace / \enspace Section 5, lines 317--412 \enspace / \enspace Appendix B, lines 289--481}
+\hd{5.5 is the strongest probability contribution}
+Let $\gamma=1/f$ and $\alpha=2\gamma-1$. I get the same drift ratio $\mu/v=(1-\gamma)/U+r$ with $r=O(U^{-1-\varepsilon})$. Using test functions with compactly supported \emph{derivative} is important. It gives the distributional identity $H'=2\rho H$ for $H(du)=\E[v\ind_{\{U\in du\}}]$ without an undetermined current. To justify the density step, locally integrate the measure $2\rho H$. The primitive is of bounded variation and differs from $H$ as a distribution by a constant. Thus $H$ has a density, now locally absolutely continuous by the equation. The integrating factor gives positivity and $h(u)\sim C u^{1-\alpha}$.
+
+Dividing by the conditional variance rate gives a density of order $u^{-3-\alpha}$ at infinity. Only two-sided bounds are justified on a date with arbitrary bounded gap volatility. For the test with $\Phi'=u^{\alpha-1}$ in the tail, the \emph{combined} drift is integrable since the leading powers cancel. Integrating $(\Phi'h)'/2$ gives $C/2$. For $\alpha<0$ a bounded test contradicts stationarity. Otherwise stopping and discarding the negligible initial tail gives
+\[
+ \Prob(\min_{t\le T}w_t\le x)\sim
+ \begin{cases}
+  C\alpha T x^\alpha/2,&\alpha>0,\\
+  CT/(2\log(1/x)),&\alpha=0 .
+ \end{cases}
+\]
+The mean-peak threshold $f=1$ and the scalar tree boundary classification follow. Near $U=1$ the leading \emph{log} scale density is $2\nu/[s^2(U-1)]$ with lower-order logarithms. Avoid a literal constant-ratio equivalent there. For $f>2$ specify killing at first exit. Beyond that time the positive-share economy has ceased to be defined.
+
+\hd{5.6 gives bounds of matching order under joint assumptions}
+The inverse-share power for one investor cancels the quadratic Sharpe term. Its relative drift is $\alpha[\nu+(1-g)(|\sigma^m|^2/g-m^\top b)]$, as printed. Take $\bar\nu\ge0$ or replace $C_g$ by its positive part. On a finite interval with $g=1$, $a=p=m$ equal to the GOP, $z=w=w_0 e^{rt}<1$ and $\nu=\bar\nu=-r<0$, the asserted bound at $x=z_0$ would be below one. This is a sign convention easily fixed.
+
+In (b) the stopped change of law is valid. The negative drift $-j$ helps the hit. Use the same adapted coefficients along the original path when dropping $j$, so $Y\ge w$ up to exit. Under the drift-removing tilt the Brownian event has a uniform positive lower bound. The second moment of the likelihood is bounded by $\exp(TK_2^2/[(1-b)^2\underline s^2])$. The $w\log w-w$ estimate controls the return likelihood uniformly. These steps justify $c_T$ at fixed $w_0$. The exact order needs both parts, including the premium sign for $g<1$, bounded market exposure and a positive initial stake. It does not give a universal finite-level ordering of slopes.
+
+\topic{H}{Selection, boundary cases and Appendix B}{Theorem 5.7 \enspace / \enspace Appendix B, lines 197--249, 370--385, 451--666}
+\hd{5.7 needs a uniform entrance argument}
+The small-power drift estimate rules out explosion by stopping at $K$ and letting $K\to\infty$. One may also stop when any individual share vanishes. On bounded $U$-intervals the log wealth ratios have bounded coefficients, and positive flow keeps passive wealth positive. Require each listed investor to have positive initial wealth. Since $\lambda\ge\sigma/\max_i f_i$, relative quadratic variation against the GOP diverges and the negative half-bracket dominates the martingale. This proves almost sure selection.
+
+Lines 471--473 invoke an entrance boundary for a process with a random, adapted fraction. Here is a uniform proof. In the tree set $d=1-\phi>0$, $s=\sigma d$, $\gamma_t=1/F_t$. The share drift for a fraction $F_t$ is
+\[
+ b_{\gamma_t}(w)=-\nu w+\gamma_t s^2(1-w)^2/w+
+       (\gamma_t-1)\sigma s(1-w).
+\]
+For $\widehat F_t=\max(F_t,1-\epsilon)$ and $0<\epsilon\le1/2$, this drift is at most $b_2(w)$. The volatility is $s(1-w)$ for both processes. By scalar comparison up to hitting $1/2$, the share starting anywhere above $1/2$ is bounded above by the constant-$\gamma=2$ share from one driven by the same Brownian increments. The comparison uses Lipschitz coefficients on $[1/2,1]$ and applies to an adapted lower drift.
+
+The upper process has drift $-\nu$ at one. For $y=1-w$ the diffusion is proportional to $y$ and the drift is positive near zero, so variation of constants gives immediate entry. From an interior point transform by $-\log(1-w)$ and localize to obtain positive probability of hitting $1/2$ within any positive time. This gives a common lower bound by $T/2$. From $w\le1/2$ use $b=3/4$ in 5.6(b), allowing immediate success if already below $x$. Its constants are uniform for $\gamma\in[1,2]$ in the comparison exponent. The selection error vanishes at fixed $K,\epsilon$. Then send $\epsilon\downarrow0$ and use Fatou over $K$. I accept the result with this addition.
+
+\hd{What survives outside the main diffusion}
+B.4 handles jumps by domination and a stationary first-moment contradiction, with continuity needed for the level bound. Takaoka (2003), Theorem 1 and Remark (ii), supports the continuous tail calculation after subtracting $U_0$ when it is integrable. B.6's ambiguity argument works for the instantaneous unconstrained first-order condition. B.7's balance and weighted Jensen bound work under its boundedness assumptions. The entry example at line 630 has unbounded $\nu_t$ near zero, so verify its balance directly.
+
+B.8's scalar scale and speed test is sound. In \href{https://arxiv.org/pdf/0905.3701#page=7}{Mijatovi\'c and Urusov, Corollary 2.2}, nonexit of the original diffusion matters. The extra drift $Uv^2$ contributes $u^{-2}$ to scale as claimed. Restrict B.5's power threshold to a regular connected scalar diffusion with the relevant nonexit assumptions. Tail behavior near an unreachable region cannot by itself diagnose a bubble.
+
+\topic{I}{Finite capital and the two quote operators}{Section 4, lines 97--151, 185--275, 337--452, 494--554, 624--755 \enspace / \enspace Appendix A, lines 527--844}
+\hd{4.2(b) gives a false support threshold}
+For an event $A$ the cheapest way in forward KL to delete $A$ is to condition the reference law on $A^c$. Decomposing relative entropy against that conditional law gives, for full support on a finite space with at least two states,
+\[
+ \text{every law in the ball has full support}
+ \quad\Longleftrightarrow\quad
+ \varepsilon<\min_i[-\log(1-P_{0i})].
+\]
+The printed $\min_i(-\log P_{0i})$ measures the cost of concentrating on a single atom.
+
+Take four equiprobable states, $W_0=R_f=p_0=1$, $Y=(0,1,1,2)$, no costs, zero floor and $\varepsilon=.7<\log4$. Admissible positions satisfy $-1<\theta<1$. The physical expectation of log wealth is $\frac14\log(1-\theta^2)$, so the robust optimum is uniquely zero with value zero. Yet $(0,1/2,1/2,0)$ costs $\log2$, is a saddle law, and gives every admissible position value zero. This disproves the parenthetical uniqueness guarantee. Also $(0,1/3,1/3,1/3)$ costs $\log(4/3)$ and gives $\frac13\log(1+\theta)$, whose supremum is unattained. The inner maximum in the definition of the saddle-law set is undefined for this law.
+
+\good{Repair.} Use a supremum in that definition. Apply Sion with the compact probability set and the convex hedge domain. The dual supremum over hedges is lower semicontinuous in the law, so it attains its minimum. The full-support reference and uniform wealth upper bound ensure primal attainment. Write $\sup$ also for $M_W$ in A, line 545. Take symmetric funding globally for this proof or distinguish the funding rate on positive cash from the local slope at the optimum. Alternatively, shrink the proof's auxiliary floor strictly below the guaranteed optimizer buffer, then use concavity to extend the saddle inequality to the full domain. On the local ball in part (b), an optimizer at its center for a minimizing law is global by concavity. With the stated uniqueness assumption the directional-envelope proof works.
+
+\hd{Which valuation formulas I would retain}
+The second-order coefficient in 4.4(a) follows by differentiating the hedge condition and projecting the first variation in inverse-wealth units. The semimartingale signs and $1/(2W_0)$ agree with Kramkov and S\^irbu (2006), Theorems 8 and A.1, equations (121)--(123) and (138)--(141), with their admissibility and claim assumptions. Keep the two-state argument in 4.5 in finite arbitrage-free markets. A reservation spread on an untraded risk does not violate the Law of One Price for identical traded payoffs.
+
+The minimax exchange in 4.6 works with the Orlicz-heart assumption. For an arbitrary fixed benchmark, $\E_0[M_P/\widetilde M_*]=1$ persists as the KL radius grows. Qualify the unrestricted spread limit by specifying the cash anchor and finite-state approximation conditions. In A, lines 731--739, add $\E Z$ to the Gaussian worst-case expectation. The hedge's linear cost cancels its hedge mean, so 4.8's displayed formula and threshold stand. Only a residual with unbounded losses after every hedge forces infinite collateral. A spanned Gaussian can be canceled exactly.
+
+\topic{J}{Representation, capacity and accounting}{Sections 2.1--2.6 and 3 \enspace / \enspace Appendix A, lines 16--371, 491--522}
+\hd{Which claims follow from the calculations}
+\textbf{2.1 and 2.3.} The projection, affine extension, finite-state interval and unbounded-normal examples work. Off-span values unrestricted over signed representers need not vary at all under positivity on an infinite space. The funding slopes and Bessel replica are correct. To establish minimality, divide any nonnegative wealth by the Bessel asset to get a supermartingale, and apply the terminal lower bound. The cheaper cash hedge also yields a bounded-below zero-cost arbitrage by borrowing its initial cost. This explains NFLVR failure alongside viability under a different admissibility test. In the inverse-Bessel example at A, line 99, the physical measure is a local martingale measure.
+
+\textbf{2.4--2.5.} The likelihood error identity needs nondegenerate errors for strict exponential growth. The affine family preserves the risk-neutral transition law of the specified state, as claimed. In 2.5(a) impose common deterministic volatility as in the proof. If $\sigma_t=2+\tanh W_t$ and $\mu_t=k\sigma_t$ at zero rate, then $W_t$ has drift $-k$ under the pricing law. Expected quadratic variation of log price changes with $k$. Restrict claims to common functionals of the traded path. Even with $r=0,\sigma=1$, the bounded Brownian claim $\ind_{\{W_T>0\}}$ has different prices under different constant physical drifts $\mu$, since under the pricing law $W_T\sim N(-\mu T,T)$. The stock paths have the same pricing law. For ruin probabilities specify the strategy and quantifiers. With $r=0$ the optimal log wealth for deterministic Sharpe ratio is a Brownian motion with drift $1/2$ on the integrated squared-Sharpe clock. Interchanging Sharpe ratios 1 and 2 across the two half-horizons preserves the barrier probability despite unequal instantaneous growth rates.
+
+\textbf{2.6.} The inverse-Wishart moments, centering term and aspect-ratio limits agree. Scale invariance of correlation holds, but arbitrary positive scaling does not reduce MSE. The reported $L^2$ distance to a particular minimum-norm kernel is generally different from minimum distance to the affine pricing set. With a traded constant and all returns in the span, the plug-in kernel lies in that span and the distances coincide. Specify the space.
+
+\hd{Arbitrage capacity}
+The compact-budget, bipolar and conjugacy arguments of 2.8 work for one aggregate order. In the bond case the normalization by rescaling the approximating densities is valid. Keep the distinction between nonnegative terminal delivery and net profit after financing. For example, $Y\equiv2$, $p=1$, $C(\theta)=\theta^2/2$ gives capacity zero without a funding trade and $1/2$ with unit borrowing. Any dollar interpretation must fix the opportunity set.
+
+In 2.9(a) the urgent correction $JT|u|$ follows from Donier et al., equation (59), evaluated at $\mathcal L u^2/2$. The patient coefficient follows by conjugating the constant-rate quadratic cost. Keep the spread available throughout execution and distinguish these schedule asymptotics from optimal dynamic capacity. See the next page for the multiperiod financing issue.
+
+\hd{Pathwise returns}
+Both telescoping identities hold. In 3.3, $\Phi(x)=x_1$ satisfies all stated hypotheses but gives $(1,0,\ldots,0)$, outside the open simplex. Use the closed simplex for portfolios or require positive partials. The strip decomposition also assumes additive strip prices and a positive price-to-forecast ratio.
+
+\topic{K}{Financing, flow demand and collateral}{Proposition 2.9(b) \enspace / \enspace Theorems 5.8--5.9 \enspace / \enspace Proposition 7.2(b)--(c) \enspace / \enspace Predictions P4 and P8}
+\hd{Make the multiperiod primal explicit}
+The dual in 2.9(b) corresponds to date-by-date solvency of cash flows. State the primal inequalities $S_t(\Delta\theta_t)+c_t\le0$ at each node, with $c_0$ the extraction and later $c_t=0$, or include a traded account that carries balances. Pennanen (2012), Theorem 1 and Lemma 4, pp.~174--176, uses date-by-date recession inequalities and a support function on claim processes. The summed recession condition and the words about liquidation do not specify which financing is possible.
+
+For instance let $T=1$, $p_0=1$, $p_1=2$ deterministically and $C_i(x)=x^2/2$. After free borrowing and storage, terminal net profit is $x-x^2$ with maximum $1/4$. The printed dual without a cash asset gives zero by taking $M=(1,1/2)$ and $v=(1,1)$. This agrees with date-by-date extraction without borrowing. Adding frictionless unit cash forces $M$ to be a martingale and removes the discrepancy. Give the two-state example promised at lines 700--702 or drop the infinite-gap claim. In 7.2(b)'s proof, a payoff negative somewhere can be offset by other trades. Its sign alone never certifies zero capacity for the whole market.
+
+\hd{What the derivatives measure}
+The scalar derivative in 5.8 is correct on a regular branch with differentiable demand. Use a $C^1$ neighborhood for a local inverse, or specify branch selection. Lines 515--517 confuse a flat dollar demand with zero absorption. If $D'_p=0$, $\widehat\zeta_p=1$. The singular $1/w$ case needs $D'_p=w_p$. A fixed all-equity weight under mark-to-market accounting can do this. It differs from a fixed dollar order.
+
+The 5.9(a) KKT terms have the right signs with the multiplier scaled by capital. In (b) hold the short rate fixed too. The displayed interior Jacobian follows. For nonzero ambiguity, the norm Hessian has rank $N-1$, with a rank-one subtraction. For fixed prices and excess-return anchors, interior demand scales with $W_2$. Writing $G=\diag(1+\mu_R)$, $D=(1-s_1)\diag(P)$, $A=A_{\rm curv}$, one has
+\[
+ GJ^{-1}=GD+GA^{-1}G,\qquad JG^{-1}=(GD+GA^{-1}G)^{-1}.
+\]
+It is the latter symmetric matrix that increases in Loewner order as $W_2$ falls. This implies larger own responses, without entrywise monotonicity. Set $D=I$, $G=2I$, zero rate and ambiguity, and $\Sigma^{-1}$ with diagonal 2 and off-diagonal 1 in dimension two. Choose flows to clear at fixed prices. As $W_2$ falls from $.2$ to $.1$, $|J_{12}|$ falls from $.12987$ to $.10417$.
+
+\fix{7.2(c) uses the slack formula at a binding constraint.} Equality does not force a positive multiplier. In one asset with $h=W_2=\Sigma=D_2=1$, excess return one and zero costs and ambiguity, the unconstrained optimum just touches the cap with $\psi=0$. On a fixed smooth strictly binding face of normal $n=h\odot y$, replace $A^{-1}$ by $A^{-1}-A^{-1}n(n^\top A^{-1}n)^{-1}n^\top A^{-1}$ by differentiating the bordered KKT system at fixed $W_2$. Tangent directions may be unchanged. Provide one-sided analysis at switches.
+
+\topic{L}{Entropy, time consistency and prediction P9}{Section 4, lines 624--755 \enspace / \enspace Section 6, lines 38--162, 247--311 \enspace / \enspace Appendix A, lines 1086--1136}
+\begingroup\setlength{\parskip}{3.2pt}
+\hd{4.9 and 4.10}
+Calibration and the zero hedge bound the operator between conditional baseline mean and conditional maximum. Minimax on the feasible cost domain gives the stated conjugate. Paste optimizers node by node and stop penalties at exercise. Composition gives time consistency. The obstacle models exercise. Solvency in a dynamic log program is a separate problem.
+
+In 4.10 allow the hedge $b_m$ at each node. Conditional mean orthogonality and Jensen minimize the exponential moment there. Zero covariance is insufficient. Residual premia add over steps. Multiply the raw Brownian mesh limit by $|b_u|$ for the claim.
+
+\hd{6.1--6.3}
+For a short existence argument in 6.1 take $2J$ finite-entropy laws with means $c\pm\delta e_j$ and maximum entropy cost $K$. The entropy inequality gives
+\[
+ \psi(\lambda)-\lambda^\top c\ge\delta\|\lambda\|_\infty-K .
+\]
+The extended objective is lower semicontinuous by Fatou. Its minimizer lies in the open finite domain. Strict convexity gives uniqueness, differentiation gives matching, and integrating the affine log likelihood gives 6.2. The information ratio in 6.3(a) follows with the stated null-direction convention. The comparison to structural estimation requires the stated matching of both information matrices.
+
+The entropy bound in 6.3(b) holds. Substituting a trial $\beta$ gives only the upper asymptotic for the \emph{bound}. For the lower one, for either sign use $\kappa(s\beta)\ge(\sigma_\perp^2/2-\eta)\beta^2$ near zero. Away from zero $\kappa(s\beta)/\beta$ is positive and nondecreasing. Minimize the quadratic approximation divided by $\beta$, then send $\eta$ to zero.
+
+\hd{P9 confuses an entropy projection with a minimax center}
+Let $H$ be a fair coin, $U$ an independent rare-event indicator with probability $.1$, and calibrate only $\E H=1/2$. Then $P^*=P_0$. Consider absolute error in pricing $U$ against calibrated laws $Q$ with $\KL(Q\|P^*)\le .02$. By marginalization, and attainability by independent product laws, the possible prices $z$ are precisely
+\[
+ z\log(z/.1)+(1-z)\log((1-z)/.9)\le .02,\quad
+ z\in[.04584247,.16494130]\quad\text{(rounded)} .
+\]
+The worst error at $.1$ is $.06494130$. The calibrated midpoint $.10539188$ lowers it to $.05954941$. Even without the KL restriction the minimax center is $1/2$. \fix{Replace P9} by the bound on dispersion about a specified reference. On a finite space this envelope is sharp to first order. The densities $1+tU_\perp$ relative to $P^*$ preserve calibration for small $|t|$, cost $t^2\sigma_\perp^2/2+O(|t|^3)$ and shift the price by $t\sigma_\perp^2$. Thus the maximal absolute shift at budget $d$ is $\sigma_\perp\sqrt{2d}+o(\sqrt d)$.
+
+\hd{6.5}
+The Gaussian confidence calculation and width are correct for known covariance. An independent residual with known mean must be held fixed in the drift experiment. A full joint KL ball can tilt it. Replace the last claim of strict widening by weak widening for nested sets. A fixed linear Gaussian exposure has the same optimal extreme drift at every step, giving equality.\par\endgroup
+
+\topic{M}{Mandates, discrete trading and learning}{Appendix C, lines 20--94, 139 onward \enspace / \enspace Appendix A, lines 874--898 \enspace / \enspace Appendix B, lines 580--636}
+\begingroup\setlength{\parskip}{4pt}
+\hd{C.1(a) needs a restriction on the valuation multiple}
+The partial derivative of $v_t$ is positive at fixed positions on a regular branch with positive passive wealth. The factorization needs dividend growth independent of the past and conditionally independent of the next multiple. Mean reversion of $u$ alone does not prove strict variation of $(1+\E_t v_{t+1})/v_t$.
+
+Assume a positive integrable stationary multiple varying with the shock. Dividend-only pricing requires $v_t=c(1+\E_t v_{t+1})$ with $c=\E[M(G)G]$. Thus $c=\E v/(1+\E v)<1$. Center and take norms,
+\[
+ \|v_t-\E v\|_1 \le c\|v_{t+1}-\E v\|_1 .
+\]
+Stationarity forces $v$ to be constant, a contradiction. Verify existence and positivity for the benchmark, especially with unbounded Gaussian mandates.
+
+\hd{C.1(b) and the simulation}
+Compare one-sided slopes at a switch where the levels agree. At fixed holdings $W_2\partial_P\phi_2$ rises when the decreasing rule gives way to the increasing cap. Away from the switch $W_2'\phi_2$ changes too.
+
+In \texttt{check\_monograph.py}, lines 889--941, passive weights are clipped to $[.45,.90]$, wealth is floored at $10^{-6}$, reported multipliers are clipped to $[.3,30]$, and balances receive deposits and withdrawals. The binding flag also requires $w_2<w_{\rm crit}$. Lines 998--1016 select a 20-year window by maximizing the multiplier range over eligible windows. Disclose that in the caption.
+
+I repeated the four specifications for seeds 20261228--20261239 using 4,800 post-burn-in months each (\texttt{clearing\_seeds.csv}). No clips or wealth floors activated at clearing. With shocks and the compressing cap, annual volatility ranged from $14.64\%$ to $16.18\%$ (published seed at the top). Excess kurtosis ranged from $1.51$ to $3.64$, versus $-.055$ to $.273$ with shocks and fixed cap. The effect persists in this experiment.
+
+\hd{C.2--C.4}
+The ODE solution works with positive initial active wealth. The all-passive boundary is absorbing. I recover the Gamma speed law, the shifted inverse-Gamma tail and moment thresholds. At criticality the reversal argument gives convergence in probability for the original process. The density change of variables and mode criterion in C.4 agree.
+
+\hd{B.9 and the learning row}
+The tower argument rules out finite stationary mean. Distinguish finite branching from finitely many possible shares. The binary exponent assumes a power tail. The one-step recursion alone permits log-scale oscillations.
+
+\fix{Remove the learning verdict at line 628.} The simulation in \texttt{check\_app\_fragility.py}, lines 112--126, estimates a terminal mean from a fixed start. Under the prior predictive normal law, substituting the coded $a$ makes the exponential multiplier of $U-1$ have conditional mean one. Thus $\E U_k=U_0e^{\nu kh}$ and $\E\max_{k\le n}U_k\le\sum_{k=0}^n\E U_k<\infty$ on this grid. Even the fixed prior-mean experiment has bounded likelihood relative to the prior mixture on a finite sample. Neither experiment establishes infinite stationary or continuous-time peaks.\par\endgroup
+
+\topic{N}{What an equilibrium example can establish}{Sections 1 and 5, especially lines 8--18 and 275--308 of Section 5 \enspace / \enspace Section 8, lines 15--25, 117--140}
+\hd{A possible addition for the economics reader}
+The theorem quantifies over allocations that can be sustained. Its proof need not solve a fixed point. The title claim nevertheless invites a question about optimality. Who voluntarily owns an asset that can be replicated more cheaply? The following finite-horizon specialization of the paper's tree makes the answer explicit.
+
+In a Brownian filtration take the interior diffusion on page~4 with $\sigma>0$ constant and $0<w_0<1$. Set $S_t=1/(1-w_t)$. This can be specified from primitives by defining terminal output to be the Brownian functional $S_T$ computed from that auxiliary diffusion. Let one share of the tree deliver this output at $T$ with no intermediate dividends. Take the price process $S$, a zero-rate account in zero net supply, and no intermediate consumption. The change of variable gives
+\[
+ dS_t/S_t=(\sigma^2/w_t)\,dt+\sigma\,dB_t .
+\]
+The diffusion is well defined. In the coordinate $y=-\log(1-w)$ the drift is $\sigma^2/(e^y-1)+\sigma^2/2$ and volatility $\sigma$. Scale diverges at zero and the drift is bounded at large $y$.
+
+Give the passive investor a cash-only mandate and initial wealth one. Give the active investor the remaining wealth $S_0-1$, log utility of terminal wealth and access to all nonnegative self-financing strategies. For example, endow the two investors with the corresponding fractions of the tree before date-zero trade. The passive investor lends one. The active investor owns the tree and owes one. Their portfolios clear at every date. Active wealth $S-1$ stays positive, with risky weight $1/w$, exactly the GOP.
+
+For optimality let $V^a=(S-1)/(S_0-1)$. Any nonnegative competitor with the same initial capital, normalized to start at one, satisfies $\E[V_T/V_T^a]\le1$. This follows by the deflated wealth property. Taking logs and using Jensen proves optimality. The comparison is well defined. The negative part of $\log V_T^a$ is bounded by $1/V_T^a$, and the positive part is controlled by a constant plus $\log S_T$. Stopping the share equation gives
+\[
+ \sigma^2\E\int_0^T (1-w_t)^2/w_t\,dt\le1-w_0 ,
+\]
+which bounds $\E\int_0^T 1/w_t\,dt$ and hence $\E\log S_T$.
+
+\hd{Why the constraint matters}
+A passive lender allowed to implement the cheaper cash replica could consume strictly more at $T$ by investing the difference in cash. The mandate excludes that strategy. The active investor cannot add an arbitrary long-replica, short-account trade to wealth while preserving nonnegativity in all states. This distinction between an admissible positive investment and a financed zero-cost trade explains how the theorem coexists with optimal behavior. The construction imposes participation and designs the terminal endowment. It does not derive mandates, entry or the gap from unrestricted preferences.
+
+I would use an example like this to state the main economic result as a conditional incompatibility between persistent risk allocation and dynamic pricing. It is consistent with the FTAP. In particular, Brownian representation can coexist with failure of NFLVR. Specify exactly this sense of completeness when advertising the result.
+
+\topic{O}{Reductions and empirical content}{Sections 7--8 \enspace / \enspace Appendix A, lines 1155 onward \enspace / \enspace Open items in \texttt{code/sdf/LOG.md}}
+\hd{Which reductions are exact}
+In 7.1(1) the equality is stronger than stated. Let $X=d R_f+\eta^\top Y$, $p_X=d+\eta^\top p$. In the stated frictionless finite market, shifting the hedge by $q\eta$ and initial cash by $q p_X$ leaves wealth after delivery unchanged, in both directions. The feasible net wealth sets coincide. Strict monotonicity in cash gives the common quote $q p_X$ at \emph{every} size. The interior baseline identifies the inverse log-optimal return as the unique kernel. For the errors in (2)--(3) see page~3, and for normalization in (4) see page~10.
+
+Items (5)--(6) select identities. In (7) the displayed CAPM restriction is algebraically exact. Keep the more ambitious margin and macro comparisons explicitly as analogies. In 7.2(a) the outside-quote improvement follows with strict cash monotonicity for growth and translation for the normalized quote. A chi-square radius transferred from a known-covariance Gaussian experiment to an arbitrary calibrated model loses the stated coverage guarantee.
+
+\hd{How I would revise the nine predictions}
+\textbf{P1.} With nonsingular $c$ and $m\ne0$, the two vectors have rank two precisely when $p$ is not proportional to $m$. Inserting clearing gives $b=ca$. Prespecify the classification of investors using holdings, estimate $w,p,c$ independently of future returns and test the predicted conditional excess returns on held-out dates. Constructing $a$ from estimated premia would make this circular. In 5.2(a) define $\lambda$ by the loading $-\lambda$ of $dZ/Z$. The minimum norm concerns the Brownian projection, allowing an orthogonal martingale component.
+
+\textbf{P2--P3.} Test the cutoff moment with observed flows and a specified observation grid. Discrete returns can miss excursions. Use the realized flow center on page~7. For exponents require stationarity, bounded exposures and a two-sided gap bound. State the two-power difference for $f<2$, the logarithmic exception at two and nonexistence above two. The heterogeneous bounds alone give no sign for bias at moderate thresholds.
+
+\textbf{P4--P5.} Require $0<\nu<\Delta g$ and zero passive absorption in P4. A strictly positive constant passive absorption bounds the multiplier. In P5 specify an executable hedged direction and the aggregate cost of the order. The scaling comes from maximizing $\delta x-C(x)$ on that ray. Finite depth, funding, changing dislocations or order slicing change the experiment.
+
+\textbf{P6--P7.} Distinguish the local $q/W_0$ log-growth markup from the Gaussian benchmark hedge. The latter is exactly full below the threshold with $1/q$ decay asymptotically for a nonzero hedge. Use the chi-square quantile in 6.5 for exact width and the dimension proxy only asymptotically.
+
+\textbf{P8--P9.} Condition the haircut term on position sign and strict complementarity. Use the constrained derivative on page~12. Replace P9 as on page~13.
+
+\hd{Open problems}
+Measurement, endogenous flows and volatility, global clearing with impact, and the transport questions in 6.4 remain explicit research problems. One correction to item (ii) matters. B.4 already yields an infinite expected peak of $1/w$ at stationarity under persistent outflow even with closing gaps. The peak of $\Theta$ can be bounded at the same time.
+
+\topic{P}{Numerical verification and scope}{Companion script \texttt{checks.py} \enspace / \enspace Run with \texttt{python3 checks.py} \enspace / \enspace Standard library only}
+\vspace{-1pt}
+\setlength{\parskip}{3.5pt}\setlength{\topsep}{3pt}
+For 2.10(d) I summed the Poisson mixture on page~6 with a geometric remainder bound below $10^{-32}$. At $T=120,\ \theta_*^2=.25$ I get
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$&Minimax score&Upper bound&Fixed-ratio limit\\ \midrule
+65 & .321843289 & .326315789 & .315789474\\
+105& .227106219 & .229629630 & .222222222\\
+\bottomrule
+\end{tabular}
+\end{center}
+The simulation labeled exact in \texttt{check\_sec2\_conditions.py} estimates the exact expression. Its $.3220$ is consistent with the sum at simulation precision.
+
+For 5.2(b) I integrated the stationary speed density in log odds, splitting at $k=.01$. With $\sigma=.16$, $\nu=.02$ and $\phi=.95$, the excluded mass is $.004315984$ and both sides are $.031767718$. This confirms the revised check and refines the earlier review's $.03191$. With $\phi=.6$ the mass is $.000011079$ and the trimmed moment $.038658795$.
+
+\hd{5.4 by a second numerical method}
+In the GOP tree with $w_0=.3$, $\sigma=.16$ and $s=(1-\phi)\sigma$, the market and cash expectations are survival probabilities to time $T$ for the auxiliary share killed at zero,
+\[
+ dw=\big[-\nu w-\ind_{\rm cash}\,\sigma s(1-w)\big]dt+s(1-w)\,dB .
+\]
+Indeed, stop the respective density process $ZV^m$ or $Z$ at $w=1/n$. Its Brownian integrand relative to level is then bounded. Girsanov gives the displayed drift until stopping. The original expectation restricted to survival above $1/n$ equals that stopped-law probability. Let $n\to\infty$ using positivity of the original path and uniqueness up to exit. For the market the drift is also independent of any fixed positive GOP fraction for which the tree survives. The survival identity in \texttt{check\_sec5\_theorems.py} needs this extra stopped argument.
+
+I solved the backward equation with $n$ space intervals, extrapolating implicit Euler with $n$ and $2n$ time steps. The first row has the reflection-formula check $.735502280$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Payoff & $\phi$ & $\nu$ & Years & $400$ & $800$ & $1600$ \\ \midrule
+Market & 0 & 0 & 5 & .735504 & .735503 & .735502\\
+Market & 0 & .02 & 5 & .708835 & .708835 & .708835\\
+Market & .6 & .02 & 30 & .570269 & .570270 & .570271\\
+Cash & .6 & .02 & 30 & .264332 & .264329 & .264329\\
+\bottomrule
+\end{tabular}
+\end{center}
+The results support the reported $57\%$ and $26\%$. The grid errors are uncertified.
+
+\hd{Reproducibility}
+{\small I reran five \texttt{code/sdf/check\_*.py} programs in isolation with NumPy 2.4.6. The suffixes were \texttt{monograph}, \texttt{sec2\_conditions}, \texttt{sec5\_theorems}, \texttt{app\_fragility} and \texttt{sec5\_laws}. All 20 figure data files matched byte for byte. Text differences concerned timing and environment. I checked selected references and revisited the earlier review of \texttt{b1497c8}. This review excludes priority searches and market-data tests.\par}
+\end{document}

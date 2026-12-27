@@ -54,5 +54,5 @@ S7  balance sheets, three assets, return-chasing passive investors, performance-
     steps min(0.02, 0.01/Theta^2): E[Theta^2] = 0.04801 (s.e. 0.00034), 2E[nu] = 0.04771; active minus market growth 0.02389 (s.e. 0.00002), E[nu] = 0.02386
     trading at fixed dates every 0.02 years: E[Theta^2] = 0.10105 (s.e. 0.02522), 2E[nu] = 0.04772; active minus market growth 0.05038 (s.e. 0.01253), E[nu] = 0.02386
     trading at fixed dates every 0.01 years: E[Theta^2] = 0.59408 (s.e. 0.53696), 2E[nu] = 0.04772; active minus market growth 0.29690 (s.e. 0.26823), E[nu] = 0.02386
-    smallest gap volatility 2.39%; at fixed dates E[Theta^2] is infinite (Prop. B.8)
+    smallest gap volatility 2.39%; at fixed dates E[Theta^2] is infinite (Prop. B.13)
 FIG rms Theta against sqrt(2 nu), 21 economies: largest relative error 5.7e-09

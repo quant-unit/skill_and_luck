@@ -1,0 +1,7 @@
+  compressing cap: seed of Table 6: volatility 16.18%, excess kurtosis 2.629, autocorrelation of |r| 0.218
+  compressing cap: 20 other seeds: volatility 14.31% to 16.02%, kurtosis 1.53 to 6.04 (median 2.82), autocorrelation 0.108 to 0.224; passive weight clipped in 4 months
+  fixed cap: seed of Table 6: volatility 12.64%, excess kurtosis 0.090, autocorrelation of |r| 0.018
+  fixed cap: 20 other seeds: volatility 11.83% to 13.17%, kurtosis -0.01 to 0.23 (median 0.13), autocorrelation -0.012 to 0.054; passive weight clipped in 4 months
+  [ok] the seed of the table reproduces the table
+  [ok] excess kurtosis larger with the compressing cap for every seed
+  [ok] volatility clustering stronger with the compressing cap for every seed

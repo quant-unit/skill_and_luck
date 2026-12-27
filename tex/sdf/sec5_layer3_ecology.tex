@@ -1,6 +1,6 @@
 % ==============================================================================
 % SECTION 5: LAYER III --- MARKET CLEARING AND THE FAILURE OF RISK-NEUTRAL PRICING
-% Proofs: Appendix B (app_fragility.tex) and Appendix A.4.
+% Proofs: app_fragility.tex and app_proofs.tex. Example with optimizing investors: app_equilibrium.tex.
 % Numbers: code/sdf/check_sec5_theorems.py, check_sec5_laws.py, check_app_fragility.py
 % ==============================================================================
 \section{Layer~III: Market Clearing and the Endogenous Failure of Risk-Neutral Pricing}\label{sec:layer3}
@@ -9,12 +9,13 @@ Layer~II values claims for a single balance sheet that maximizes growth and take
 market prices as given. Layer~III closes the loop: the demand of growth-optimal
 capital must clear the market against all other capital, and money moves between the
 two. One state variable, the wealth share \(w\) of growth-optimal capital, then enters
-every risk premium, and the conditions that \Cref{thm:five_limit} lists separately
-turn out to be linked. We show that a persistent difference between the market
-portfolio and the portfolio of the other investors, which is a failure of aggregation
-(L5), destroys the risk-neutral representation (L3a). No friction, no estimation
-error and no incompleteness is needed. In this equilibrium every SDF assigns the market
-portfolio less than its price.
+every risk premium, and two conditions that \Cref{thm:five_limit} states separately
+turn out to be linked. Suppose that some investors hold persistently less of some risk than the
+market contains. If portfolio weights do not depend on wealth, this is a failure of aggregation (L5) that
+does not die out. Unless money returns to those who carry the risk, it destroys the representation of
+prices by a measure. Every SDF then assigns the market portfolio less than its price. If, in addition, the
+other investors take in the aggregate no more market risk than the market itself, or if market volatility is
+bounded, NFLVR (L3a) fails as well. No friction, no estimation error and no incompleteness is needed.
 
 The results hold for any number of assets and do not specify how the other investors
 behave, except where the text says so. Proofs are in \Cref{app:fragility}.
@@ -36,7 +37,9 @@ value of the risky assets divided by total wealth, clearing requires
 The difference \(m_t - p_t\) is the part of the market that passive capital does not
 carry in proportion to its wealth. We call it the \emph{gap} and write
 \(s_t = |\sigma_t^\top(m_t-p_t)|\) for its volatility. We say that the gap is
-\emph{uniform} if \(s_t \ge \underline s\) for a constant \(\underline s > 0\).
+\emph{uniform} if \(s_t \ge \underline s\) for a constant \(\underline s > 0\). All coefficients are such that
+the integrals below exist, \(w\) is continuous, and bounds on coefficients are meant to hold for almost
+every date, almost surely.
 
 Pool \(j\) receives net flows at rate \(q^j_t\) per unit of its wealth, including
 payouts, consumption and conversions between pools. The net relative flow to passive
@@ -68,16 +71,20 @@ its share vanishes.
 
 For numerical illustrations we use the \emph{tree economy}: one tree with volatility
 \(\sigma\), a bond in zero net supply, equal consumption rates in both pools, a constant
-passive stock weight \(\phi < 1\) and constant \(\nu\). For \(\phi = \nu = 0\) this is the
+passive stock weight \(\phi < 1\) and constant \(\nu\). It is the equilibrium of optimizing investors with logarithmic utility if
+\(\phi \ge 0\) is an upper limit on the stock weight of passive capital (\Cref{prop:equilibrium}). For \(\phi = \nu = 0\) this is the
 economy of \citet{BasakCuoco1998} with logarithmic utility. The baseline is
 \(\sigma = 16\%\), \(\phi = 0.6\), \(\nu = 2\%\).
 
 % ------------------------------------------------------------------------------
 \subsection{The Price of Risk in Equilibrium}\label{subsec:price_of_risk}
 
-An \emph{SDF} is here a positive process, started at one, that turns the deflated value of
-every traded portfolio into a local martingale. This is a weak notion. It does
-not require that the pricing equation \(p = \E[Mx]\) holds.
+All values are expressed in units of the money account. An \emph{SDF} is here a positive process \(Z\) with
+\(Z_0 = 1\) such that \(ZV\) is a local martingale for the value \(V\) of every self-financing strategy whose
+value stays positive. The money account, the market portfolio and the active portfolio are such strategies, so
+\(Z\), \(ZV^m\) and \(ZV^a\) are local martingales. This is a weak notion. It does not require that the pricing
+equation \(p = \E[Mx]\) holds. With nominal prices and money account \(\beta\), the process \(Z\) corresponds to
+the nominal SDF multiplied by \(\beta\).
 
 \begin{theorem}[The price of risk]\label{thm:price_of_risk}
 Let active capital hold the GOP and let \eqref{eq:two_pool_clearing} hold.
@@ -86,9 +93,9 @@ Let active capital hold the GOP and let \eqref{eq:two_pool_clearing} hold.
     \begin{equation}\label{eq:gap_premium}
       b_t \;=\; c_t\,m_t \;+\; \Big(\frac{1}{w_t}-1\Big)\,c_t\,(m_t-p_t).
     \end{equation}
-    The process \(1/V^a\) is an SDF. Its volatility vector
-    \(\sigma_t^\top m_t + (\tfrac1{w_t}-1)\,\sigma_t^\top(m_t-p_t)\) is the smallest that any
-    SDF can have.
+    The process \(1/V^a\) is an SDF. Up to its sign, its volatility vector is
+    \(\sigma_t^\top m_t + (\tfrac1{w_t}-1)\,\sigma_t^\top(m_t-p_t)\), and no SDF has a loading on \(B\) with a
+    smaller norm.
   \item \emph{Mean.} Let
     \begin{equation}\label{eq:theta_def}
       \Theta_t \;=\; \Big(\frac{1}{w_t}-1\Big)\,s_t
@@ -135,11 +142,11 @@ In an economy with three assets, a passive rule that reacts to the state and a f
 varies with it, the two sides of \eqref{eq:cutoff} agree within sampling error
 at every cutoff we tried.
 
-Part (c) limits what can be learned from this. For \(\nu = 2\%\) the standard error of the
-average of \(\Theta^2\) over \(T\) years is \(0.4/\sqrt T\). After a century it is \(0.04\), as
-large as the mean itself. This holds in every such economy, since the asymptotic variance
-does not depend on its details. The stationary price of risk is thus pinned down by
-theory and practically invisible in a time series.
+Part (c) limits what can be learned from this. For \(\nu = 2\%\) and long samples, the standard deviation of the
+average of \(\Theta^2\) around twice the realized average flow is close to \(0.4/\sqrt T\) after \(T\) years. After a century
+it is about \(0.04\), as large as the mean itself. The asymptotic variance is the same in every such economy. In the stationary tree economy the exact
+variance is \(8\nu/T - 4\,\E[\log^2(w_T/w_0)]/T^2\), so that finite samples are somewhat more precise than the limit suggests (\Cref{rem:finite_variance}). The stationary price of risk is pinned down
+by theory, and a single history of realistic length says little about it.
 
 \begin{figure}[htbp]
 \centering
@@ -198,7 +205,8 @@ Let active capital hold the GOP, let the gap be uniform and let
 \(0 \le \nu_t \le \bar\nu\). Then for every initial share \(w_0 \in (0,1)\) and every
 \(T > 0\):
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \(R = V^m/V^a\) is a strict local martingale, \(\E_0[R_T] < 1\), and
+  \item \(R = V^m/V^a\) is a strict local martingale, \(\E_0[R_T] < 1\), and with essential suprema over
+    dates
     \begin{equation}\label{eq:infinite_max}
       \E_0\Big[\max_{t\le T}\frac1{w_t}\Big] = \infty, \qquad
       \E_0\Big[\max_{t\le T}\Theta_t\Big] = \infty .
@@ -210,7 +218,8 @@ Let active capital hold the GOP, let the gap be uniform and let
       \frac1x\,\Plaw_0\Big(\min_{t\le T}w_t \le x\Big) \;\longrightarrow\; \ell_0(T)
       \;=\; \frac1{w_0} + \E_0\int_0^T\frac{\nu_t}{w_t}\,dt - \E_0\Big[\frac1{w_T}\Big] \;>\; 0 .
     \end{equation}
-    If the law of \((w_t,\nu_t)\) does not depend on \(t\), then
+    At every level \(0 < x \le w_0\) the probability is at least
+    \((x/w_0)\,[1-\calG_1(w_0,\underline s^2T)]\), with the function \(\calG_1 < 1\) of \eqref{eq:G_def} below. If the law of \((w_t,\nu_t)\) does not depend on \(t\), then
     \(\E[1/w_t] \le 2 + \bar\nu/\underline s^2\) and
     \begin{equation}\label{eq:peak_stationary}
       \Plaw\Big(\min_{t\le T}w_t \le x\Big) \;\sim\; T\,\E\Big[\frac{\nu_t}{w_t}\Big]\,x .
@@ -249,62 +258,100 @@ The argument for \eqref{eq:peak_law} is that of \citet{ElworthyLiYor1997} and
 \subsection{The Failure of Risk-Neutral Pricing}\label{subsec:no_rn}
 
 \begin{theorem}[No SDF prices the market portfolio]\label{thm:fundamental}
-Let the gap be uniform and \(\nu_t \ge 0\).
+Let the gap be uniform and let \(A_t \ge 0\) for all \(t \le T\), so that on net no money has returned to active
+capital since date zero. Active capital may hold any portfolio that keeps its wealth positive. For \(k \ge 1\) let
+\begin{equation}\label{eq:G_def}
+  \calG_k(w,v) \;=\; \mathsf N\!\Big(\frac{kv/2 + y}{\sqrt v}\Big) - (1-w)^k\,\mathsf N\!\Big(\frac{kv/2 - y}{\sqrt v}\Big),
+  \qquad y = -\log(1-w),
+\end{equation}
+where \(\mathsf N\) is the standard normal distribution function. This is the probability that a Brownian motion with
+drift \(k/2\) that starts at \(y\) stays positive up to time \(v\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Nonexistence.} Let active capital hold any portfolio with positive wealth. Then for every SDF \(Z\) and
-    every \(T > 0\),
+  \item \emph{Market portfolio.} Every SDF \(Z\) satisfies
     \begin{equation}\label{eq:no_sdf_prices}
-      \E_0\big[Z_T\,V^m_T\big] \;<\; V^m_0 = 1 .
+      \E_0\big[Z_T\,V^m_T\big] \;\le\; \calG_1(w_0,\,\underline s^2T) \;<\; 1 \;=\; V^m_0 .
     \end{equation}
-    If \(|\sigma_t^\top m_t|\) is bounded, then also \(\E_0[Z_T] < 1\) in units of the money
-    account, and no equivalent or absolutely continuous local martingale measure exists on
-    \([0,T]\).
-  \item \emph{Decay.} Let active capital hold the GOP, \(\nu_t \le \bar\nu\), and let
-    \(\Pi_0(T) = \E_0[V^m_T/V^a_T]\) be the value of the market portfolio at \(T\) under the
-    growth-optimal deflator. For \(T \ge 1\),
+    The bound decreases in \(T\) from one to \(w_0\). It is attained in the tree economy without flow.
+  \item \emph{Money account.} Suppose that \((p_t-m_t)^\top c_t\,m_t \le \bar m\,s_t\) for a constant \(\bar m \ge 0\). Then
+    every SDF satisfies
+    \begin{equation}\label{eq:no_normalization}
+      \E_0[Z_T] \;\le\; \calG_k(w_0,\,\underline s^2T) \;<\; 1, \qquad k = 1 + 2\bar m/\underline s ,
+    \end{equation}
+    and no equivalent or absolutely continuous local martingale measure exists on \([0,T]\). The condition holds with
+    \(\bar m = 0\) if the passive portfolio has a market beta of at most one,
+    \(p_t^\top c_t m_t \le m_t^\top c_t m_t\), and with \(\bar m = \sup|\sigma_t^\top m_t|\) if the volatility of the market
+    is bounded.
+  \item \emph{Decay.} Let \(0 \le \underline\nu \le \nu_t \le \bar\nu\) and \(K = 2 + \sqrt{8/\pi}/\underline s\). For
+    \(T \ge 1\) every SDF satisfies
+    \begin{equation}\label{eq:decay_all}
+      \E_0\big[Z_T\,V^m_T\big] \;\le\; K\,w_0\,e^{-\underline\nu(T-1)} .
+    \end{equation}
+    If active capital holds the GOP, the value \(\Pi_0(T) = \E_0[V^m_T/V^a_T]\) of the market portfolio at \(T\) under the
+    growth-optimal deflator satisfies
     \begin{equation}\label{eq:fundamental}
-      w_0\,\E_0\big[e^{-A_T}\big] \;\le\; \Pi_0(T) \;\le\;
-      w_0\,e^{\bar\nu}\Big(2+\frac{\sqrt{8/\pi}}{\underline s}\Big)\,\E_0\big[e^{-A_T}\big] .
+      w_0\,\E_0\big[e^{-A_T}\big] \;\le\; \Pi_0(T) \;\le\; K\,e^{\bar\nu}\,w_0\,\E_0\big[e^{-A_T}\big] .
     \end{equation}
-  \item \emph{Replication.} If the filtration is generated by \(B\) and \(\sigma_t\) is
-    invertible, then \(\Pi_0(T)\) is the smallest initial capital from which a strategy with
+  \item \emph{Replication.} If the filtration is generated by \(B\), \(\sigma_t\) is
+    invertible and the GOP exists, the inverse value of the GOP is the only SDF, and \(\E_0[Z_TV^m_T]\) is the smallest initial capital from which a strategy with
     nonnegative wealth delivers \(V^m_T\).
 \end{enumerate}
 \end{theorem}
 
-Part (a) is the point at which the dual paradigm breaks down from within. In
-\Cref{thm:five_limit} the absence of strict local martingales (L3a) and aggregation (L5) appear as
-separate conditions, and most of the literature on bubbles treats the first as a property of exogenous
-price processes \citep[for example][]{JarrowProtterShimbo2010}. In equilibrium they are not separate. If some investors persistently
-hold less of some risk than the market contains, clearing forces the others into a position whose
-value, measured in units of the market portfolio, would have to reach zero under any measure that prices
+Part (a) is the point at which the dual paradigm breaks down from within. The gap is a statement about quantities, and
+clearing turns it into a statement about every SDF. If some investors persistently
+hold less of some risk than the market contains, the others are forced into a position whose
+value, measured in units of the market portfolio, would have to reach zero with positive probability under any measure that prices
 the market. Since wealth stays positive, there is no such measure. The equation
-\(p = \E[Mx]\) fails for the market portfolio itself, and with bounded market volatility the normalization
-\(\E[M] = 1/R_f\) fails too, on every horizon and for every SDF. \Cref{thm:rf_breakdown}(c)
-exhibited this failure in a constructed Bessel market. Here equilibrium
-produces it, with frictionless trading, a known law \(\Plaw\) and, if one wishes, complete markets. What survives is a
-deflator, not a pricing measure, and the deflator that is singled out is the inverse wealth of
-growth-optimal capital.
+\(p = \E[Mx]\) fails for the market portfolio itself, on every horizon and for every SDF.
+\Cref{thm:rf_breakdown}(c) exhibited such a failure in a constructed Bessel market, for cash. Here equilibrium
+produces it, with frictionless trading, a known law \(\Plaw\) and, if one wishes, complete markets.
 
-Part (b) measures the failure. The part of today's price that is backed by the portfolio's value at \(T\)
-decays like the price of a zero-coupon bond whose short rate is the flow. If
+The bound contains the active share, the volatility of the gap and the horizon, and nothing else. Let active capital own
+\(30\%\) of wealth, let the other investors hold cash, let the market have a volatility of \(16\%\), and let no money return to active capital on net. Then no SDF
+values the portfolio's worth in thirty years at more than \(44\%\) of its price today. As the horizon grows, the
+limit is the active share itself. By part (d), the same number bounds the cost of replication in complete markets. What survives
+is a deflator, not a pricing measure, and the deflator that is singled out is the inverse wealth of growth-optimal capital.
+
+Part (b) concerns the normalization \(\E[M] = 1/R_f\) and hence NFLVR, which protects the price of cash alone. Most of the
+literature on bubbles treats its failure as a property of exogenous price
+processes \citep[for example][]{JarrowProtterShimbo2010}. In equilibrium it is a property of portfolios. The natural case is the first
+one in (b). If those who are not growth-optimal take in the aggregate no more market risk than the market itself, no assumption
+on volatility is needed.
+
+The theorem has three limits. A failure of (L5) that dies out is not enough. If the gap closes at least in proportion to the
+active share, \(R\) can be a true martingale (\Cref{rem:closing_gap}). Nor can the condition in
+(b) be dropped. \Cref{rem:levered_passive} describes an economy with a uniform gap, a levered passive sector and unbounded market
+volatility in which the physical law is itself a risk-neutral measure, while the market portfolio still trades above its
+value under every SDF. Finally, the theorem speaks of processes that price every strategy at every date. At a single horizon a positive random variable
+may well assign the right prices to cash and to the market portfolio (\Cref{rem:static_fit}). It then misprices the
+strategies that trade between the two.
+
+Part (c) measures the failure over long horizons. The part of today's price that is backed by the portfolio's value at \(T\)
+decays at least at the rate of the flow, whichever SDF is used. Under the growth-optimal deflator it decays like the price of a
+zero-coupon bond whose short rate is the flow. If
 \(\nu_t \equiv \nu\), then \(-\tfrac1T\log\Pi_0(T) \to \nu\) from every starting point. If in addition the economy
 starts in its steady state, the mean of \(\Pi_0(T)\) with weights \(1/w_0\) is exactly
 \(e^{-\nu T}\), because \(\Pi_0(T)/w_0 = e^{-\nu T}\,\E_0[1/w_T]\). For \(\nu = 2\%\) this is \(55\%\) at
 \(30\) years. In the baseline economy with \(w_0 = 0.3\), a claim on the market portfolio's value in
 \(30\) years can be replicated for \(57\%\) of its price and a claim on the money account's value for
 \(26\%\). The difference is a bubble in the sense of \citet{LoewensteinWillard2000} and
-\citet{Hugonnier2012}. Active capital does not remove it. Selling the market short against
-the replicating strategy can require unbounded credit before \(T\), and growth-optimal capital
-already holds its best position. In the Markovian case \eqref{eq:frag_identity} is the factorization of
+\citet{Hugonnier2012}. In the Markovian case \eqref{eq:frag_identity} is the factorization of
 \citet{HansenScheinkman2009} for \(R\), with eigenvalue \(-\nu\), eigenfunction \(w\) and a trivial
 martingale component \citep[see also][]{QinLinetsky2017}.
+
+Why does anyone hold an asset that can be replicated for less? \Cref{app:equilibrium} answers with an equilibrium in which all investors maximize
+expected logarithmic utility and differ only in that some of them may not hold more than a fixed fraction of their wealth in the stock. The others own more than
+their share of the market and are right to do so. Selling the market against
+the replicating strategy yields a sure gain at \(T\), but however small the position, adding it to the growth-optimal portfolio
+leads to insolvency before \(T\) with positive probability. The constrained investors would gain by the trade and may not enter it. The gap in this
+section is thus the trace of mandates, benchmarks and
+constraints in the portfolios of those who are not growth-optimal. The theorem says what clearing makes of it.
 
 Bubbles under limited participation are known in economies with one tree and specified agents
 \citep{Hugonnier2012,HugonnierPrieto2015}. \citet{BasakCuoco1998} show that the weighting process
 of their equilibrium is a local martingale and leave open whether it is a martingale. \Cref{thm:fundamental}(a) requires neither a specification
-of preferences on either side nor growth-optimal active capital. A uniform gap and a
-nonnegative flow are enough.
+of preferences on either side nor growth-optimal active capital. A uniform gap without a net return of money
+is enough, and the bound that results is the best possible.
 
 % ------------------------------------------------------------------------------
 \subsection{Tail Exponents}\label{subsec:tails}
@@ -333,14 +380,15 @@ Let \(a_t = f_tc_t^{-1}b_t\) with \(1/f_t\) bounded and
   \item \(\E[\max_{t\le T}1/w_t] < \infty\) if and only if \(f < 1\).
 \end{enumerate}
 In the tree economy with constant \(\nu > 0\) and \(f_t \equiv f\), a steady state exists if and only if
-\(f \le 2\). For \(f > 2\) active capital is wiped out in finite time with probability one.
+\(f \le 2\). For \(f > 2\) active capital is wiped out in finite time with probability one, and the economy ends there.
 \end{theorem}
 
 The exponents depend on the fraction alone (\Cref{fig:critical}(a)). The number of assets, their covariances, the flow and
 the behavior of passive capital enter only through the constants. On a date and within a period, the exponents
 differ by two, because the time that active capital spends at a share of order \(x\) is of order \(x^2\).
 The GOP is the boundary between finite and infinite expected maxima, and at more than twice the GOP active capital cannot
-persist, although premia rise without bound as it shrinks. In the literature, power laws for wealth
+persist, although premia rise without bound as it shrinks. On a date and with a gap whose volatility varies within bounds, only the
+order of the tail is determined. In the literature, power laws for wealth
 usually come from multiplicative shocks with an exponent that solves an equation in the parameters of the model
 \citep{BeareToda2022}. Here the clearing condition makes volatility proportional to
 \(1/w\), and the parameters drop out.
@@ -354,7 +402,7 @@ fraction. In a trough, the most cautious investors lose least. The next result s
 horizon the second force determines the extremes, however small the cautious investor is.
 
 \begin{theorem}[The most cautious investor sets the tail]\label{thm:cautious}
-Let \(\nu_t \le \bar\nu\) and \(|\sigma_t^\top m_t| \le \bar m\).
+Let \(\nu_t \le \bar\nu\) with \(\bar\nu \ge 0\) and \(|\sigma_t^\top m_t| \le \bar m\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Upper bound.} Let one active investor with the share \(z_0 > 0\) of total wealth hold the
     constant fraction \(g \in (0,1]\) of the GOP and lose money at the relative rate \(\nu_t\). If
@@ -369,7 +417,7 @@ Let \(\nu_t \le \bar\nu\) and \(|\sigma_t^\top m_t| \le \bar m\).
       \E_0\Big[\max_{t\le T}\frac1{w_t}\Big] \;\le\;
       \frac{2-g}{2(1-g)}\;\frac{e^{(\bar\nu+(1-g)\bar m^2/g)\,T}}{z_0} \;<\; \infty .
     \end{equation}
-  \item \emph{Lower bound.} Let active capital consist of investors with constant fractions, the smallest
+  \item \emph{Lower bound.} Let active capital consist of finitely many investors with positive wealth and constant fractions, the smallest
     of which is \(g \in (0,1]\), and with common outflow rates. Let \(|\nu_t| \le \bar\nu\) and \(0 < \underline s \le s_t \le \bar s\). Then there is
     a constant \(c_T > 0\) with
     \begin{equation}\label{eq:cautious_lower}
@@ -384,13 +432,13 @@ individual price of risk dominates in extreme states. \Cref{thm:cautious} turns 
 bound with explicit constants, for any number of assets and in the presence of passive capital. The caveat is quantitative. The bound
 \eqref{eq:cautious_mean} is inversely proportional to the wealth of the cautious investor and diverges as
 \(g \to 1\). For \(g = 0.5\), \(z_0 = 1\%\), \(\nu = 2\%\) and \(\sigma = 16\%\) it equals \(237\) at ten years, and for
-\(g = 0.99\) it exceeds \(6{,}000\). At shares that are not extreme, a small cautious investor
-changes little (\Cref{fig:critical}(b)).
+\(g = 0.99\) it exceeds \(6{,}000\). The theorem concerns extreme shares. It implies no ordering of the slopes that one would measure at moderate ones, where
+a small cautious investor changes little (\Cref{fig:critical}(b)).
 
 The ordering is reversed when time goes to infinity first.
 
 \begin{theorem}[Selection and late maxima]\label{thm:selection}
-In the tree economy with constant \(\nu > 0\), let active capital consist of investors with constant fractions
+In the tree economy with constant \(\nu > 0\), let active capital consist of investors with positive initial wealth and constant fractions
 \(f_1,\dots,f_n \in (0,2)\), exactly one of them equal to one, and with common outflow rates.
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item Active capital is never wiped out, and the share of active capital held by the growth-optimal
@@ -479,8 +527,8 @@ with exogenous demand \(F_t\) and inflows \(\Delta F_{k,t+1}\)
 \begin{theorem}[Endogenous Macro Flow Multiplier]\label{thm:flow_multiplier}
 Consider an aggregate risky market with capitalization \(P_t > 0\) cleared by
 \eqref{eq:ecology_clearing} at \(F_t = 0\). Assume each pool's dollar demand
-\(D_k(P) \equiv W_{k,t}(P)\phi_{k,t}(P)\) is strictly positive and locally
-differentiable at \(P_t\) (at a binding leverage cap, left and right
+\(D_k(P) \equiv W_{k,t}(P)\phi_{k,t}(P)\) is strictly positive and continuously
+differentiable in a neighborhood of \(P_t\) (at a binding leverage cap, left and right
 one-sided derivatives apply to sell and buy shocks respectively), and assume
 the clearing regularity condition \(1 - \sum_{k=1}^K D_k'(P_t) > 0\). Denote
 pool \(k\)'s share of equity capitalization by \(s_{k,t} \equiv D_k(P_t)/P_t\)
@@ -489,7 +537,7 @@ pool \(k\)'s share of equity capitalization by \(s_{k,t} \equiv D_k(P_t)/P_t\)
 its wealth-normalized price-stabilizing absorption by
 \(\widehat{\zeta}_k \equiv 1 - \frac{1}{w_{k,t}}\frac{\partial D_k}{\partial P_t}\).
 Then an infinitesimal exogenous dollar inflow \(dF_t\) shifts the clearing
-price by
+price, on the branch of solutions through \(P_t\), by
 \begin{align}\label{eq:flow_multiplier}
   \frac{d\log P_t}{dF_t / P_t}
   &\;=\; \Mel(w_t)
@@ -512,24 +560,19 @@ or rising toward the finite limit \(\widehat{\zeta}_{\mathrm{pass}}^{-1}\) when
 \(\widehat{\zeta}_{\mathrm{pass}} > 0\)).
 \end{theorem}
 
-If passive demand does not react to prices and active absorption per unit of
-wealth is constant, \(\Mel\) is proportional to \(1/w\). Under the assumptions of \Cref{thm:peaks} its
-expected maximum is then infinite as well. If passive demand has some elasticity, \(\Mel\) stays bounded.
+What matters is how the demand of passive capital follows the price, not how large it is. An all-equity index fund whose wealth is marked to market demands more
+in proportion as prices rise and absorbs nothing, \(\widehat{\zeta}_{\mathrm{pass}} = 0\). If active absorption per unit of
+wealth is constant, \(\Mel\) is then proportional to \(1/w\), and under the assumptions of \Cref{thm:peaks} its
+expected maximum is infinite. A pool that spends a fixed amount of money on the asset has an absorption of one and keeps \(\Mel\) bounded.
 \Cref{app:reduced_form} simulates this channel with leverage caps and solves
 a reduced-form version in closed form.
 
 \subsection{Ambiguity, Trading Costs and Collateral}\label{subsec:nasset_eq}
 
-We now connect Layer~II balance-sheet optimization directly to \(N\)-asset
-cross-sectional market clearing. Crucially, the exact quadratic variance term
-in log-growth optimization holds in the \emph{continuous-time diffusive
-It{\^o} limit} (in discrete time with large jumps, exact log-growth
-\(\E[\log(1 + D(R-1))]\) differs from mean--variance at third and higher
-orders: e.g.\ for \(R = (1/2, 3/2)\) with probabilities \((1/4, 3/4)\) and
-\(W_2 = R_f = 1\), exact discrete log-optimality at \(D = 1\) gives
-\(\E[R - 1] = 25\%\) whereas \(\Var(R) = 18.75\%\)). Working directly in the
-continuous-time diffusive limit makes the cross-sectional first-order
-conditions exact with zero approximation error.
+We now place the balance sheet of Layer~II in a market with \(N\) assets. If prices follow diffusions, the growth rate of wealth is exactly quadratic in
+the position, and so the first-order conditions below are exact. In discrete time and with large price changes, a quadratic objective is only an approximation. Let
+\(R\) take the values \(\tfrac12\) and \(\tfrac32\) with probabilities \(\tfrac14\) and \(\tfrac34\), and let \(W_2 = R_f = 1\). The position \(D = 1\) is then growth-optimal at a premium
+of \(25\%\), whereas the mean--variance formula would put the premium at \(\Var(R) = 18.75\%\).
 
 \begin{theorem}[Diffusive \(N\)-Asset Expected-Return Master Equation and Exact Clearing Jacobian]\label{thm:nasset_master}
 Consider \(N\) risky assets in unit supply with capitalization vector
@@ -590,14 +633,14 @@ and riskless short rate \(r_{f,t}\). The market is cleared by:
     for \(D_{2,t} \neq 0\) and
     \(g_{\mathrm{ep}}(0) \in \Sigma_{R,t}^{1/2}\overline{B}_2\) at
     \(D_{2,t} = 0\).
-  \item \emph{Exact Implicit Function Theorem clearing Jacobian.} Suppose
+  \item \emph{Exact clearing Jacobian.} Suppose
     fundamental expected payoff anchors \(\bar{X}_i > 0\) are locally fixed
     (\(1 + \mu_{R,i}(P_i) = \bar{X}_i/P_i\)) alongside locally fixed
-    \((s_1, W_2, \Sigma_R, \bar{\varepsilon})\) at a regular interior
+    \((r_f, s_1, W_2, \Sigma_R, \bar{\varepsilon})\) at a regular interior
     clearing point \(H(P, F) \equiv (1-s_1)P - D_2^*(P) - F = 0\) with
     \(D_2^* \neq 0\), \(\Lambda = 0\), and slack collateral (\(\psi_{\mathrm{surv}} = 0\)).
-    Define the symmetric positive-definite active demand curvature matrix
-    (including the rank-1 epistemic Hessian)
+    Define the symmetric positive-definite active demand curvature matrix, whose second term is the Hessian of the
+    ambiguity penalty and has rank \(N-1\) for \(\bar{\varepsilon} > 0\),
     \begin{equation}\label{eq:active_curv}
       A_{\mathrm{curv}}(D_2)
       \;\equiv\; \frac{1}{W_2}\Sigma_R
@@ -613,48 +656,44 @@ and riskless short rate \(r_{f,t}\). The market is cleared by:
       \;=\; \Big((1 - s_1)\operatorname{diag}(P) + A_{\mathrm{curv}}(D_2)^{-1}\operatorname{diag}(\mu_{\mathrm{gross}})\Big)^{-1},
     \end{equation}
     where \(\mu_{\mathrm{gross},i} = \bar{X}_i/P_i = 1 + \mu_{R,i}\).
-    In particular, \(J_{\mathrm{clear}}\) is generically \emph{neither
-    symmetric nor proportional to \(W_2^{-1}\Sigma_R\)} because of the
-    diagonal capitalization weighting \((1-s_1)\operatorname{diag}(P)\) and
-    the rank-1 epistemic curvature correction in \eqref{eq:active_curv};
-    holding \((P, s_1, \Sigma_R, \bar{\varepsilon})\) locally fixed, a
-    decline in \(W_2\) strictly increases \(A_{\mathrm{curv}}\) (reducing
-    active absorption \(A_{\mathrm{curv}}^{-1}\operatorname{diag}(\mu_{\mathrm{gross}})\))
-    and elevates price impact.
+    In general \(J_{\mathrm{clear}}\) is neither symmetric nor proportional to \(W_2^{-1}\Sigma_R\). The normalized matrix
+    \(J_{\mathrm{clear}}\operatorname{diag}(\mu_{\mathrm{gross}})^{-1}\) is symmetric and positive definite. At given
+    \((P, s_1, \mu_{\mathrm{gross}})\) it rises strictly in the Loewner order if \(W_2\) falls. The impact
+    \(J_{\mathrm{clear},ii}\) of a flow into an asset on the price of the same asset then rises for every asset, whereas the impact on the prices of
+    other assets can fall. If \(W_2\) falls at given \((P, F)\), required returns rise as well. Own-price impacts still rise in all assets if
+    their gross returns are sufficiently close to one another.
+  \item \emph{Binding collateral.} Let the assumptions of part~(b) hold, except that the collateral constraint binds with a positive multiplier
+    \(\psi_{\mathrm{surv}} > 0\), and let \(D_{2,i} \ne 0\) for all \(i\). With \(n = h \odot \operatorname{sign}(D_2)\),
+    \begin{equation}\label{eq:constrained_jacobian}
+      J_{\mathrm{clear}} \;=\; \Big((1 - s_1)\operatorname{diag}(P) + \widehat{A}\,\operatorname{diag}(\mu_{\mathrm{gross}})\Big)^{-1},
+      \qquad
+      \widehat{A} \;=\; A_{\mathrm{curv}}^{-1} - \frac{A_{\mathrm{curv}}^{-1}n\,n^\top A_{\mathrm{curv}}^{-1}}{n^\top A_{\mathrm{curv}}^{-1}n} .
+    \end{equation}
+    Since \(\widehat{A} \preceq A_{\mathrm{curv}}^{-1}\), no own-price impact is smaller than in \eqref{eq:ift_jacobian} with the same
+    \(A_{\mathrm{curv}}\) and \(\mu_{\mathrm{gross}}\). If the constraint holds with equality but \(\psi_{\mathrm{surv}} = 0\), the derivatives for inflows and outflows can differ, and neither
+    formula need apply to both.
 \end{enumerate}
 \end{theorem}
 
-\Cref{tab:nasset_eq} illustrates \eqref{eq:nasset_master} on a five-asset
-cross section (MegaCap, Growth, Value, SmallIlliq, HighBeta) with fixed
-regulatory haircuts \(h = (0.30, 0.45, 0.35, 0.80, 0.70)\) across both
-regimes, verifying exact KKT stationarity (\(< 10^{-14}\)) and exact
-complementary slackness (\(\psi_{\mathrm{surv}}(W_2 - h^\top|D_2|) = 0.00\)).
-In the Calm equilibrium (\(W_2 = 40.000\), \(s_1 = 0.55\)), required margin
-\(h^\top|D_2| = 19.4025\) leaves positive slack \(20.60\), forcing
-\(\psi_{\mathrm{surv}} = 0.000\); the exact IFT clearing Jacobian
-\eqref{eq:ift_jacobian} matches nonlinear finite-difference market clearing
-to \(\|\text{FD} - J_{\mathrm{clear}}\| = 6.44\times 10^{-11}\)
-(\(J_{\mathrm{clear},11} = 0.000603\), MegaCap flow elasticity \(0.024\times\)).
-In Minsky Stress (\(s_1 = 0.68\)), active capital compresses to the exact
-binding boundary \(W_2 = h^\top|D_2| = 13.9230\) (zero slack,
-\(\psi_{\mathrm{surv}} = 0.045\), \(|\psi_{\mathrm{surv}}\cdot\text{slack}| = 0.00\)):
-gross risky leverage doubles from \(1.125\times\) to \(2.298\times\),
-exogenous rebalancing cost scale \(\Lambda_{11} = \tfrac{1}{2}\Sigma_{11}/W_2\)
-rises from \(0.00025\) to \(0.00070\), and high-haircut SmallIlliq expected
-excess return surges by \(+728\)\,bp (\(10.34\% \to 17.62\%\)), driven
-jointly by balance-sheet leverage repricing (\(+335\)\,bp) and the binding
-Minsky collateral shadow price (\(+360\)\,bp).
+\Cref{tab:nasset_eq} evaluates \eqref{eq:nasset_master} for five assets with given haircuts in two states of the market.
+In the calm state active capital is \(W_2 = 40\), the passive pool holds \(55\%\) of the market, the margin requirement is \(h^\top|D_2| = 19.4\), and collateral
+has no price. Central differences of the market-clearing prices agree with \eqref{eq:ift_jacobian}. In the stressed state the passive pool holds \(68\%\), and active
+capital has fallen to \(W_2 = 13.9\), which is just what the margin requires. Its leverage doubles from \(1.13\) to \(2.30\), and collateral carries the shadow price
+\(\psi_{\mathrm{surv}} = 0.045\). The illiquid small stock, which has the highest haircut, responds most strongly in relation to its CAPM premium. Its expected excess return rises
+from \(10.3\%\) to \(17.6\%\). Of these \(7.3\) percentage points, \(3.4\) are compensation for the higher leverage of active capital and \(3.6\) are the price of
+collateral. The flow term, which contains the trading costs \(\Lambda = \Sigma_R/(2W_2)\), stays below half a percentage point. Ambiguity contributes about as much in
+one state as in the other, because its price depends on the direction of the position and not on its size.
 
 \begin{table}[htbp]
 \centering
-\caption{Five-asset diffusive KKT cross-sectional decomposition (\Cref{thm:nasset_master}, fixed haircuts \(h = (0.30, 0.45, 0.35, 0.80, 0.70)\)) in Calm (\(W_2 = 40.000\), slack \(= 20.60\), \(\psi = 0\), gross lev.\ \(1.125\times\)) vs.\ binding Minsky Stress (\(W_2 = 13.923\), slack \(= 0.00\), \(\psi = 0.045\), \(|\psi\cdot\text{slack}| = 0.00\), gross lev.\ \(2.298\times\)). Source: \texttt{code/sdf/check\_v2\_breakthroughs.py}.}
+\caption{Expected excess returns of five assets and their components by \eqref{eq:nasset_master}, with haircuts \(h = (0.30, 0.45, 0.35, 0.80, 0.70)\). Calm state: slack collateral, leverage \(1.125\). Stressed state: binding collateral, leverage \(2.298\). Source: \texttt{code/sdf/check\_v2\_breakthroughs.py}.}
 \label{tab:nasset_eq}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}Yrrrrr|rrrrr@{}}
 \toprule
- & \multicolumn{5}{c|}{Calm Equilibrium (\(W_2 = 40.000,\; \psi = 0.000\))} & \multicolumn{5}{c}{Binding Minsky Stress (\(W_2 = 13.923,\; \psi = 0.045\))} \\
+ & \multicolumn{5}{c|}{Calm state (\(W_2 = 40.0,\; \psi = 0\))} & \multicolumn{5}{c}{Stressed state (\(W_2 = 13.9,\; \psi = 0.045\))} \\
 \cmidrule(lr){2-6}\cmidrule(l){7-11}
-Asset & \(\mu_R - r_f\) & CAPM & Flow & Epist. & Minsky & \(\mu_R - r_f\) & CAPM & Flow & Epist. & Minsky \\
+Asset & \(\mu_R - r_f\) & CAPM & Flow & Ambig. & Collat. & \(\mu_R - r_f\) & CAPM & Flow & Ambig. & Collat. \\
 \midrule
 MegaCap    & \(+7.16\%\)  & \(+2.31\%\) & \(-0.01\%\) & \(+4.86\%\) & \(0.00\%\) & \(+10.88\%\) & \(+4.71\%\) & \(-0.02\%\) & \(+4.84\%\) & \(+1.35\%\) \\
 Growth     & \(+10.69\%\) & \(+3.47\%\) & \(-0.04\%\) & \(+7.26\%\) & \(0.00\%\) & \(+16.22\%\) & \(+7.08\%\) & \(-0.11\%\) & \(+7.22\%\) & \(+2.02\%\) \\
@@ -675,7 +714,8 @@ does not. A fixed ambiguity about the drift scales the position down by the fact
 \(1-\sqrt{2\bar\varepsilon}/S\), where \(S\) is the Sharpe ratio of the GOP, and \(S\) grows without bound as
 active capital becomes scarce. The fraction returns to one exactly where the tail is determined, so the exponents
 are those of the GOP and the expected maximum stays infinite (\Cref{prop:frag_doubt}). A collateral
-constraint works in the opposite direction, because it binds in the trough itself.
+constraint works in the opposite direction, because it binds in the trough itself. There active capital can no longer add to its positions as a whole, its demand
+absorbs a flow only by substitution between assets, and by part~(c) prices react more strongly to flows.
 
 % ------------------------------------------------------------------------------
 \subsection{Scope and Testability}\label{subsec:scope}
@@ -703,8 +743,8 @@ can fail. \Cref{subsec:frag_attacks} drops them one at a time. Four limits matte
 
 What can data say? \Cref{prop:flow_alpha} is an identity and cannot be rejected. Given a proxy for the wealth
 of growth-optimal investors, it decomposes every change in their share into performance and flow. The stationary mean
-\eqref{eq:theta_law} is a sharp restriction, but \eqref{eq:clt} shows that a time average cannot test it
-within any realistic sample. The extreme quantiles are rarer still. The testable
+\eqref{eq:theta_law} is a sharp restriction, but by \eqref{eq:clt} the time average over a realistic sample is an imprecise estimate
+of it. The extreme quantiles are rarer still. The testable
 content lies in the cross section. At each date \eqref{eq:gap_premium} prices all assets with two covariances. The
 coefficient on the covariance with the market is one, the coefficient on the covariance with the gap is
 \(1/w-1\), and the two can be told apart unless passive weights are proportional to market

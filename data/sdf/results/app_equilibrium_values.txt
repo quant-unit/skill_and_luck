@@ -1,0 +1,10 @@
+values: closed forms against quadrature over the law of w_T
+  phi=0.0 T= 1: market 0.9785, constrained strategy 0.9692, money account 0.9692
+  phi=0.0 T= 5: market 0.7355, constrained strategy 0.6221, money account 0.6221
+  phi=0.0 T=10: market 0.6030, constrained strategy 0.4328, money account 0.4328
+  phi=0.0 T=30: market 0.4423, constrained strategy 0.2033, money account 0.2033
+  phi=0.6 T= 1: market 1.0000, constrained strategy 1.0000, money account 1.0000
+  phi=0.6 T= 5: market 0.9894, constrained strategy 0.9849, money account 0.9749
+  phi=0.6 T=10: market 0.9350, constrained strategy 0.9071, money account 0.8498
+  phi=0.6 T=30: market 0.7436, constrained strategy 0.6338, money account 0.4457
+  [ok] largest difference between closed form and quadrature 7.0e-11

@@ -425,7 +425,7 @@ def main():
             what = f"steps min({k[0]}, {k[1]}/Theta^2)" if k[1] else f"trading at fixed dates every {k[0]} years"
             say(f"    {what}: E[Theta^2] = {z[0].mean():.5f} (s.e. {se[0]:.5f}), 2E[nu] = {2*z[1].mean():.5f}; "
                 f"active minus market growth {z[2].mean():.5f} (s.e. {se[2]:.5f}), E[nu] = {z[1].mean():.5f}")
-        say(f"    smallest gap volatility {min(q[4] for q in res):.2%}; at fixed dates E[Theta^2] is infinite (Prop. B.8)")
+        say(f"    smallest gap volatility {min(q[4] for q in res):.2%}; at fixed dates E[Theta^2] is infinite (Prop. B.13)")
         rows = av.result()
         say(f"FIG rms Theta against sqrt(2 nu), 21 economies: largest relative error "
             f"{max(abs(v / (10 * math.sqrt(2 * r[0])) - 1) for r in rows for v in r[1:]):.1e}")

@@ -7,7 +7,7 @@ N1  pathwise identity 1/w_t = (1/w_0) exp(A_t) V^m_t/V^a_t with jumps, two-sided
 N2  worked steady states: constant coefficients (GOP), under-betting, entry of active capital
 N3  clearing economy: density, mean c/k, leakage = nu E[1/w]
 N4  scalar criterion: volatility v0 U^q of the market relative to the GOP; mean finite iff q > 0
-N5  learning: law holds on average over the prior, not for a fixed true drift
+N5  learning: law holds on average over the prior, not for a fixed true drift (no longer quoted in the paper)
 N6  discrete trading: one-step law exact, steady state exists, mean infinite, where the mass sits
 N7  capped log investor in discrete time: finite mean without a bubble
 N8  peak law: K P(max_{s<=T} 1/w_s >= K) -> nu T E[1/w], and the floor P(min w <= x) >= (1-exp(-nu T)) x

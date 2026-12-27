@@ -34,27 +34,27 @@ what happens to it when that balance sheet shrinks.
 The thesis of this monograph is sharp and constructive. A unique,
 identifiable linear SDF that satisfies \(\E_t[M_{t,t+1}] = 1/R_{f,t}\) and does not depend on who
 owns the wealth is not a primitive law of finance. It is the \emph{local dual tangent
-hyperplane} of a five-way degenerate limit (\Cref{thm:five_limit}):
+hyperplane} of a degenerate case in which five conditions hold at once:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item \emph{Zero price impact and conic scalability:} trades and capital
     flows can be scaled arbitrarily without moving execution prices;
   \item \emph{Symmetric funding:} borrowing and lending occur at one unique rate
     \(R_f\), without haircuts or claim-dependent liquidation costs;
-  \item \emph{No free lunch with vanishing risk (NFLVR) and complete spanning:} no
-    strict-local-martingale bubble violates the cash normalization, and every cash
-    flow is spanned by traded assets;
+  \item \emph{No free lunch with vanishing risk (NFLVR) and a determinate kernel:} no bubble in the money account
+    violates the cash normalization, and traded payoffs determine the kernel, as they do under complete spanning;
   \item \emph{A known physical law \(\Plaw\):} investors face neither
     finite-sample estimation error nor structural ambiguity;
   \item \emph{Representative aggregation:} heterogeneous balance sheets collapse
     into a pricing rule that is invariant to the distribution of wealth.
 \end{enumerate}
-Each condition is necessary for the property that it secures. Without (1) or (2) no kernel
+\Cref{thm:five_limit} states each condition in the model to which it belongs and proves that it is necessary for the property that it
+secures. Without (1) or (2) no kernel
 reproduces what trades cost, and without (3) the cash normalization or the uniqueness of the SDF is
 lost. Relaxing (4) leaves an empirical kernel that cannot be told apart from
 distorted beliefs and whose out-of-sample variance explodes like \((1-N/T)^{-3}\) as the number of
 assets \(N\) approaches the sample length \(T\)
 (\Cref{thm:epistemic_collapse,thm:rmt_collapse}). No estimator recovers it without restrictions
-across assets unless \(N/T\) is small (\Cref{thm:five_limit}(d); compare
+across assets, uniformly over the possible expected returns, unless \(N/T\) is small (\Cref{thm:five_limit}(d); compare
 \citealp{Marchand1993,Pav2014,DaNagelXiu2024}). Relaxing (5) makes every
 pricing kernel a function of who holds the wealth.
 
@@ -70,8 +70,8 @@ replaced by a quantity, the \emph{finite dollar arbitrage capacity} (\Cref{thm:f
 These objections leave the orthodoxy one line of defense. The five conditions may be
 idealizations, but each of them could be repaired separately, and in a frictionless market with a
 known law and complete spanning the dual representation would be safe. This monograph shows
-that it is not. The five conditions are not independent, and the last one brings down the
-third.
+that it is not. Clearing connects the conditions. Where some investors persistently leave a part of the market's risk to
+others, aggregation fails, and with it the representation of prices by a measure.
 
 % ------------------------------------------------------------------------------
 \subsection{The Paradigm Fails in Its Own Equilibrium}\label{subsec:intro_laws}
@@ -87,14 +87,15 @@ investing has made the demand for individual stocks less elastic
 \Cref{sec:layer3} derives what this implies for the discount factor when trading is continuous and frictionless. We
 summarize the results here and state their assumptions precisely there.
 
-\emph{No SDF prices the market portfolio.} If the volatility of the gap stays above a positive constant and money does not flow back to
+\emph{No SDF prices the market portfolio.} If the volatility of the gap stays above a positive constant and money does not return to
 active capital on net, then every process that turns traded wealth into local martingales assigns the
 market portfolio strictly less than its price, on every horizon
-(\Cref{thm:fundamental}). If the volatility of the market portfolio is bounded, no risk-neutral measure exists, and
-\(\E[M] = 1/R_f\) fails for every SDF. The result allows for any number of assets, complete or incomplete markets and any portfolio of
-active capital. It is a statement about clearing. The equation \(p = \E[Mx]\) fails for
+(\Cref{thm:fundamental}). The theorem gives the sharp upper bound for this value, which depends on the active share, the volatility of
+the gap and the horizon alone and falls to the active share itself. If the portfolio of passive capital has a market beta of at most one, or if market volatility is
+bounded, then \(\E[M] = 1/R_f\) fails for every SDF as well and no risk-neutral measure exists. The result allows for any number of assets, complete or
+incomplete markets and any portfolio of active capital. It is a statement about clearing. The equation \(p = \E[Mx]\) fails for
 the most important asset of the theory, in an equilibrium that satisfies conditions
-(1), (2) and (4).
+(1), (2) and (4). A gap that closes when active capital becomes scarce is not enough, and we state precisely what is.
 
 \emph{The price of risk is set by flows, not by preferences.} Let active capital hold the growth-optimal
 portfolio (GOP), and let \(c\) denote the return covariance. Clearing gives the premia
@@ -107,11 +108,11 @@ passive rule and the size of the gap (\Cref{thm:price_of_risk}). A net flow of \
 root mean square of \(20\%\). In such an economy, a risk aversion calibrated to this premium
 measures a flow.
 
-\emph{Moments do not reveal extremes.} The expected maximum of \(\Theta\), and with it that of the volatility of every SDF, is
-infinite over every horizon and from every initial state (\Cref{thm:peaks}). The gap alone
+\emph{Moments do not reveal extremes.} The expected maximum of \(\Theta\), and with it that of the volatility of every SDF if the market itself is
+not extremely volatile, is infinite over every horizon and from every initial state (\Cref{thm:peaks}). The gap alone
 produces this, and no flow is needed. The time average of \(\Theta^2\) obeys a central limit theorem whose
-variance \(8\nu\) is again free of all other parameters. At a flow of \(2\%\) a year, the standard error after a century
-of data is as large as the mean.
+variance \(8\nu\) is again free of all other parameters. At a flow of \(2\%\) a year, the standard deviation of this average after a century
+is about as large as its mean.
 
 \emph{The most cautious investor governs the tail.} If active capital holds the fraction \(f\) of
 the GOP, its wealth share has the tail exponents \(2/f+1\) on a date and \(2/f-1\) within a period
@@ -125,13 +126,14 @@ themes
 \citep{BasakCuoco1998,LoewensteinWillard2000,ChienColeLustig2011,Hugonnier2012,HeKrishnamurthy2013,BrunnermeierSannikov2014,HugonnierPrieto2015}.
 Those papers specify all agents, usually with one risky asset, and solve for the equilibrium. We do not specify
 passive capital at all, and we take the covariance of returns as given. In exchange we obtain
-statements that hold in all such equilibria at once. To our knowledge the following are new: the nonexistence result at this
-level of generality, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
+statements that hold in all such equilibria at once. \Cref{app:equilibrium} shows that the assumptions are compatible with investors who
+optimize. To our knowledge the following are new: the nonexistence result at this
+level of generality and its sharp bound, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
 assumptions on flows beyond their sign, the exponents for many assets, and the bounds for heterogeneous
 active capital. The probabilistic tools are known and credited where they are used.
 
-The results have limits, which \Cref{subsec:scope} discusses. They need a gap that does not close and no net
-return of money to active capital. With trading on fixed dates and finitely many states a risk-neutral measure exists, although the
+The results have limits, which \Cref{subsec:no_rn,subsec:scope} discuss. They need a gap that does not close and no net
+return of money to active capital, and they say what clearing makes of such a gap, not why it persists. With trading on fixed dates and finitely many states a risk-neutral measure exists, although the
 infinite expected maximum remains. And we have tested the results in
 models and simulations, not yet on market data.
 
@@ -252,7 +254,7 @@ market clearing.
 
   \node[lim, below=0.52cm of L3] (Lim) {%
     \textbf{Degenerate Benchmark Limits (\Cref{thm:five_limit,thm:grand_nesting}):}\\
-    \(r^-=r^+,\;\; C\equiv 0\text{ (NMA)},\;\; \text{NFLVR},\;\; \text{complete spanning},\;\; \varepsilon\to 0,\;\; w\text{-invariant}\)\\
+    \(r^-=r^+,\;\; C\equiv 0\text{ (NMA)},\;\; \text{NFLVR},\;\; \text{determinate kernel},\;\; \varepsilon\to 0,\;\; w\text{-invariant}\)\\
     \(\Longrightarrow\quad\) Unique, Identifiable, Wealth-Invariant Linear SDF \(p_t = \E_t[M_{t,t+1}x_{t+1}]\)};
 
   \draw[arr] ([xshift=-4.8cm]L1.south) -- ([xshift=-4.8cm]L2.north)
@@ -285,15 +287,15 @@ impact, ambiguity, trading costs and collateral
 (\Cref{thm:flow_multiplier,thm:nasset_master}). \Cref{sec:epistemic} anchors calibration
 via minimum-entropy \(I\)-projection, Csisz{\'a}r's Pythagorean dark-matter
 divergence, and the finite-sample Merton--\(\chi^2\) epistemic radius.
-\Cref{sec:unification} recovers seven existing paradigms as special cases and derives
+\Cref{sec:unification} shows which results of seven existing paradigms follow under explicit restrictions and derives
 operational decision rules. \Cref{sec:conclusion} closes with a manifesto, falsifiable
 predictions and open problems.
 
 Complete proofs appear in \Cref{app:proofs}, those of the equilibrium results in
-\Cref{app:fragility}. \Cref{app:reduced_form} contains a simulated clearing economy and a
+\Cref{app:fragility}. \Cref{app:equilibrium} constructs an equilibrium with optimizing investors. \Cref{app:reduced_form} contains a simulated clearing economy and a
 reduced-form model of crowding-out. The numbers are reproduced by the scripts in
 \texttt{code/sdf/}: those in \Cref{sec:layer3,app:fragility} by
 \texttt{check\_sec5\_theorems.py}, \texttt{check\_sec5\_laws.py} and
-\texttt{check\_app\_fragility.py}, those on \Cref{thm:five_limit} by
-\texttt{check\_sec2\_conditions.py}, all others by \texttt{check\_monograph.py} and the
+\texttt{check\_app\_fragility.py}, those in \Cref{app:equilibrium} by \texttt{check\_app\_equilibrium.py}, those on \Cref{thm:five_limit} by
+\texttt{check\_sec2\_conditions.py}, the examples that delimit the theorems by \texttt{check\_examples.py}, all others by \texttt{check\_monograph.py} and the
 scripts that it runs.

@@ -1,0 +1,8 @@
+one period, nothing else traded: capacity 0.0000
+  [ok] zero
+one period with borrowing at zero interest: capacity 0.500000 at x = 1.000
+  [ok] 1/2
+two periods with cash: capacity 0.250000 at x = 0.500
+  [ok] 1/4
+two periods, every date finances itself: capacity 0.000000
+  [ok] zero

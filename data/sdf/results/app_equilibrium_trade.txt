@@ -1,0 +1,7 @@
+trade: growth-optimal wealth plus eps units of (short market, long replica, cash), phi=0
+  [ok] the gain after ten years is 0.3970 on every path
+  [ok] largest loss before that 0.7000, bound 0.7000
+  [ok] mean of w_0/w_T 0.6019, closed form 0.6030
+  [ok] eps=1.0: insolvent before T with probability 0.11206
+  [ok] eps=0.1: insolvent before T with probability 0.01345
+  [ok] eps=0.01: insolvent before T with probability 0.00141

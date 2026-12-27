@@ -1,0 +1,9 @@
+Theorem 5.9(b),(c), 150 random economies with 2 to 5 assets, central differences of market-clearing prices
+  [ok] slack collateral: largest relative error 3.5e-09
+  [ok] binding collateral: largest relative error 2.6e-10
+  [ok] J diag(mu_gross)^-1 symmetric: 4.5e-15
+  [ok] own impacts smaller under the binding constraint: 0 economies
+  [ok] own impacts that do not rise as W_2 falls by 10%, gross returns given: 0 economies
+  the same with returns that adjust at given (P, F): 0 economies (no general statement in the theorem)
+  two assets, Sigma^-1 = [[2,1],[1,2]], mu_gross = 2: W_2 from .2 to .1 moves the own impact from 0.58442 to 0.72917, the cross impact in absolute value from 0.12987 to 0.10417
+  [ok] own impact rises, cross impact falls

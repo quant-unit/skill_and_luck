@@ -23,33 +23,37 @@ growth valuation \(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) and the normalized benchmar
 diffusive \(N\)-asset KKT equilibrium of Layer~III.
 
 \begin{theorem}[Structural Reduction Map]\label{thm:grand_nesting}
-Under the hypotheses stated in each item, the pricing and dynamics equations of the following
-seven paradigms are exact special cases of the modules of \(\calS\):
+Under the hypotheses stated in each item, the following equations of
+seven paradigms are obtained from the modules of \(\calS\). Items (1)--(4) reduce valuation results. Items (5) and (6) keep a single module, an accounting identity and a
+clearing condition. Item (7) yields the CAPM exactly and an analogue of the pricing equations with collateral.
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*,itemsep=2pt]
   \item \textbf{Classical linear SDF and FTAP \citep{HarrisonKreps1979,HansenRichard1987,DelbaenSchachermayer1994,Cochrane2005}.}
     Restrict Layer~II (\Cref{thm:finite_cap_exist}) to a finite \emph{complete}
     market, in which \((R_f, Y_T)\) spans every payoff \(X \in \R^\Omega\), with
     symmetric funding \(r^- = r^+\), zero impact \(C \equiv 0\) and
     no arbitrage / NMA (\Cref{thm:ftap_fc}(d)), no ambiguity
-    \(\varepsilon = 0\), interior baseline solvency
-    \(\min_\omega W_T^*(\omega) > \underline{W}\), and \(q/W_0 \to 0\). Then
-    \(\pi_{\mathrm{G}}^+(X; 0^+, W_0) = \pi_{\mathrm{G}}^-(X; 0^+, W_0) = \E^{\Plaw_0}[M X]\)
-    for the unique strictly positive SDF \(M = 1/R_T^*\), which satisfies
+    \(\varepsilon = 0\), and interior baseline solvency
+    \(\min_\omega W_T^*(\omega) > \underline{W}\). Then
+    \(\pi_{\mathrm{G}}^+(X; q, W_0) = \pi_{\mathrm{G}}^-(X; q, W_0) = \E^{\Plaw_0}[M X]\)
+    at every size \(q > 0\) for the unique strictly positive SDF \(M = 1/R_T^*\), which satisfies
     \(\E^{\Plaw_0}[M] = 1/R_f\).
   \item \textbf{Risk-neutral replication in complete diffusions \citep{BlackScholes1973,HarrisonPliska1981}.}
     In a complete continuous-time diffusion market that satisfies NFLVR and admits
     frictionless dynamic replication, Girsanov's theorem yields a unique equivalent
     martingale measure \(\Qlaw\). Without frictions and ambiguity, the superreplication
     corridor collapses to
-    \(\Pi_{t,T}^+(X;q)/q = \Pi_{t,T}^-(X;q)/q = \E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\),
+    \(\Pi_{t,T}^+(X;q)/q = \Pi_{t,T}^-(X;q)/q = \E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\) for every claim whose discounted payoff is integrable under
+    \(\Qlaw\) and is replicated by a strategy with a discounted value that is a \(\Qlaw\)-martingale,
     and to the Black--Scholes--Merton formula when asset dynamics are geometric Brownian
     with deterministic parameters.
   \item \textbf{Benchmark approach and growth-optimal pricing \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007}.}
     Two separate mechanisms lead to GOP formulas. First, in a frictionless continuous-time
     market that satisfies \(\mathrm{NA}_1\), where NFLVR may fail through
-    strict-local-martingale bubbles, the minimal superreplication cost over nonnegative wealth
-    processes equals \(\E_0^{\Plaw_0}[X/S_T^*]\) (\Cref{thm:rf_breakdown}(c),
-    Eq.~\eqref{eq:bessel_violation}). It strictly undercuts a traded unit bond when \(1/S^*\)
+    strict-local-martingale bubbles, the minimal superreplication cost of a claim \(X \ge 0\) over nonnegative wealth
+    processes is at least \(\E_0^{\Plaw_0}[X/S_T^*]\), with \(S_0^* = 1\), and equals it if \(X\) can be replicated by a strategy whose value divided by \(S^*\) is a
+    martingale (\Cref{thm:rf_breakdown}(c),
+    Eq.~\eqref{eq:bessel_violation}). For claims that cannot be replicated the difference can be large. If the interest rate is zero and the only stock is driven by one Brownian motion without drift, a claim that pays one if an
+    independent Brownian motion ends above zero has the GOP value \(\tfrac{1}{2}\) and the superreplication cost \(1\). For cash, the GOP value strictly undercuts a traded unit bond when \(1/S^*\)
     is a strict local martingale, whereas \Cref{thm:finite_cap_exist}(b) always prices a sure
     unit at \(1/R_f\) on a finite interior market. Second, in the deterministic
     reduced-form selection equation (\Cref{thm:darwinian}), setting inflows to zero
@@ -65,8 +69,8 @@ seven paradigms are exact special cases of the modules of \(\calS\):
     bid--ask corridors are then positively homogeneous. They recover \citet{MadanCherny2010}
     Theorem~2.1 on the frictionless linear hedge space through the index
     \(\alpha_{\mathrm{KL}}\) (\(\gamma^* = 0\)), and the KL-restricted subset of the consistent
-    price systems of \citet{JouiniKallal1995}, whose unrestricted bounds are obtained as
-    \(\varepsilon \to \infty\). The reduction applies to \eqref{eq:primal_def}. It is not a
+    price systems of \citet{JouiniKallal1995}, whose unrestricted bounds are obtained on a finite space as
+    \(\varepsilon \to \infty\), with cash traded without a spread. The reduction applies to \eqref{eq:primal_def}. It is not a
     general \(W_0 \to \infty\) limit of \eqref{eq:growth_primal_def} when \(\varepsilon > 0\)
     (\Cref{subsec:benchmarked_risk}).
   \item \textbf{Stochastic Portfolio Theory \citep{Fernholz2002,PalWong2016}.}
@@ -110,9 +114,9 @@ stops.
 \toprule
 Paradigm & Active Module(s) & Market Hypotheses / Parameter Restrictions & Limits Outside These Restrictions \\
 \midrule
-Classical SDF / FTAP & Layer~II (finite) & Complete market, \(r^-=r^+, C=0\) (NMA), \(\varepsilon=0, q/W_0\to 0\) & Indeterminate off \(\calX\); cubic divergence in high dimension; fails under impact or bubbles \\
+Classical SDF / FTAP & Layer~II (finite) & Complete market, \(r^-=r^+, C=0\) (NMA), \(\varepsilon=0\) & Indeterminate off \(\calX\); cubic divergence in high dimension; fails under impact or bubbles \\
 Complete Diffusion (\(\Qlaw\)) & Layer~II (cont.) & Complete diffusion, NFLVR, frictionless dynamic replication & Contains no physical drift \(\mu\); inapplicable to allocation or XVA \\
-Benchmark / GOP & Layer~II or III & \(\mathrm{NA}_1\) nonnegative-wealth superhedging; or ODE \(\nu=0, t\to\infty\) & Finite-sample GOP unidentifiable; crowding-out for \(\nu > 0\) \\
+Benchmark / GOP & Layer~II or III & \(\mathrm{NA}_1\), nonnegative wealth, replicable claims; or ODE \(\nu=0, t\to\infty\) & Finite-sample GOP unidentifiable; crowding-out for \(\nu > 0\) \\
 Conic / Good-Deal & Layer~II \eqref{eq:primal_def} & Standalone \eqref{eq:primal_def}, \(\Lambda=0\), proportional \(C\) around \(\theta^*=0\) & Omits finite-capital volatility drag, impact \(\Lambda\), and clearing \\
 Stochastic Portfolio Th. & Layer~I & Measure-free simplex identity (total-return weights) & Does not price cash-flow streams or balance-sheet clearing \\
 Demand-System / IMH & Layer~III (static) & Fixed \(w_t\), static clearing elasticity \eqref{eq:flow_multiplier} & Lacks primal replication bounds and stochastic selection dynamics \\
@@ -135,7 +139,7 @@ Under the modules of Capital-Dynamics Asset Pricing \(\calS\):
     to clearly identified physical or benchmarked constraints
     (\Cref{thm:min_entropy}) and set the epistemic radius to
     \(\varepsilon_{1-\alpha} = \frac{\Delta t}{2T_{\mathrm{hist}}}\chi^2_{d,1-\alpha}\)
-    (\Cref{thm:merton_eps}). Obtain the quotes \([\pi^-, \pi^+]\) either from the growth
+    (\Cref{thm:merton_eps}). The confidence level presupposes a constant drift and a known covariance matrix. Obtain the quotes \([\pi^-, \pi^+]\) either from the growth
     program \eqref{eq:growth_primal_def}, at an interior solvent baseline where the objective
     is strictly increasing in cash \(c\), or from the normalized benchmarked functional
     \eqref{eq:primal_def}, whose normalization \(\Pi^\pm(0;q) = 0\) ensures
@@ -146,9 +150,9 @@ Under the modules of Capital-Dynamics Asset Pricing \(\calS\):
     Evaluate the riskless dollar arbitrage capacity \(\kappa(p)\) of \Cref{thm:ftap_fc} under
     an empirical impact cost \(C(\theta)\), quadratic or of the Bouchaud \(3/2\)-power type,
     and for a specified class of admissible strategies. Arbitrage infrastructure is worth its
-    cost only when \(\kappa(p)\) exceeds the fixed operational costs. A risky opportunity with
-    positive expected growth can have \(\kappa(p) = 0\) and still lie outside the corridor
-    in~(a).
+    cost only when \(\kappa(p)\) exceeds the fixed operational costs. The capacity belongs to the market as a whole. That a single
+    payoff is negative in some state does not show that \(\kappa(p) = 0\), because other positions may offset it. Conversely, an opportunity in a market with
+    \(\kappa(p) = 0\) can lie outside the corridor in~(a) and raise the worst-case growth rate.
   \item \emph{Cross-sectional expected returns and fragility.}
     Decompose instantaneous expected excess returns by the four terms of the diffusive Master
     Equation \eqref{eq:nasset_master}. Track the collateral slack
@@ -156,8 +160,7 @@ Under the modules of Capital-Dynamics Asset Pricing \(\calS\):
     with the stationary tail index of the reduced form,
     \(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\)
     (\Cref{thm:stoch_crowding}). The index describes the tail of the stationary multiplier
-    under fixed parameters. It does not time crises. When collateral slack is exhausted,
-    \(\psi_{\mathrm{surv},t} > 0\) becomes active and the local price sensitivity
-    \eqref{eq:ift_jacobian} rises.
+    under fixed parameters. It does not time crises. A positive multiplier \(\psi_{\mathrm{surv},t}\) shows that the collateral constraint binds strictly. Prices then react to
+    flows by \eqref{eq:constrained_jacobian} and no longer by \eqref{eq:ift_jacobian}. That the slack has just reached zero does not imply a positive multiplier.
 \end{enumerate}
 \end{proposition}

@@ -229,3 +229,37 @@
 - **Wrong turn:** after reading Pav (2014) and Da, Nagel and Xiu, the freedom from restrictions on the estimator seemed to be new. Marchand (1993) already has it.
 - **Place in the paper:** Theorems 2.6 and 2.10(d), their discussion and proofs, introduction and conclusion.
 - **Open:** Pav's book "The Sharpe Ratio" (2021) was not available. The two long working papers were read in their main results only.
+
+## Entry 14 — 2026-12-28: Revision after the independent referee report on commit 32affe9
+
+- **Question:** the report (major revision) accepts the central theorems and objects to the scope of the central claim, to several statements and proofs, and to the missing economics behind a persistent gap. Which objections hold, and can Theorem 5.4 be made stronger instead of only narrower?
+- **Verdict:** all main objections hold. The claim now reads: if the gap has a volatility bounded away from zero and money does not return to active capital on net, no SDF prices the market portfolio. The failure is a consequence of clearing. It does not follow from arbitrary persistent limits on participation.
+- **Commands** (`uv run --no-project --python 3.11 --with numpy==2.4.6 python ...`, parts run in parallel, 1 to 40 s each):
+  - `code/sdf/check_sec5_theorems.py variance bound jacobian` (new parts)
+  - `code/sdf/check_app_equilibrium.py values paths optimality trade cost` (new)
+  - `code/sdf/check_examples.py financing support calibration nesting seeds` (new)
+- **New results:**
+  - Theorem 5.4: sharp bound `G_1(w0, s^2 T)` for the value of the market portfolio under every SDF, attained in the tree economy, with limit `w0`. For w0 = .3 and a gap of 16%: .7355 after five years, .4423 after thirty. Simulated .7369 (s.e. .0015) for the GOP and .7079 (.0136) at half the GOP. Random economies with flow, state-dependent volatility and a second risk factor stay below their bounds. The bound for the money account needs a condition on the passive portfolio. Without it there is a counterexample with levered passive capital (.4154 against .4143 after one year, .3176 against .3175 after five).
+  - Appendix C: full equilibrium with logarithmic investors, some of whom may hold at most the fraction phi in the stock and some of whom become constrained at the rate nu. It is the tree economy used in Section 5. Values of the market, the constrained strategy and cash in closed form (7e-11 against quadrature). The equilibrium decisions beat all tested alternatives. The arbitrage gains .3970 after ten years and leads to insolvency with probability .112, .0135 and .0014 at scales 1, .1 and .01. The constraint costs 3.17% growth a year.
+  - Theorem 5.9(c): clearing Jacobian under binding collateral (finite differences agree to 3e-10, slack case 4e-9). Own impacts are never smaller than without the constraint.
+  - Finite samples (Remark B.3): the variance of the average of `Theta^2` is `8 nu/T - 4 E[log^2(w_T/w_0)]/T^2` in the tree economy. At T = 100 the standard deviation is .0391 (asymptotically .0400).
+  - Theorem 6.3(b): the shift `sigma sqrt(2d)` is attained to first order (ratio 1.0000 to 1.0002 at d = 1e-6).
+- **Claims withdrawn or corrected:**
+  - 2.8 and 2.9: capacity depends on financing. The same trade is worth 1/2 or 0 at one date, 1/4 or 0 at two.
+  - 2.10: conditions stated separately, each in its own model.
+  - 4.2: the condition for full support is eps < min -log(1 - P0), .288 instead of 1.386 in the example.
+  - 5.8 and 5.9(b): sign statements only where the derivative determines the sign. Cross impacts can fall when active capital falls (.12987 to .10417).
+  - 7.1(3): the GOP value is the superreplication cost only for claims that can be replicated. For an independent claim it is 1/2 against 1.
+  - 7.1(1) became stronger: in a complete market bid and ask are equal at every size.
+  - P9 (smallest worst case at the minimum-entropy law) is false. With a rare event of probability .1 and d = .02 the worst error is .0649 there and .0595 at .1054. The new P9 concerns the dispersion of prices.
+  - P2 and P3 restated for long samples and for stationary economies. P5 to P8 name the hypotheses they need.
+  - D.1(b): comparison only where the two rules prescribe the same weight.
+- **Simulation in Appendix D:** the caption now discloses the bounds on weights and multipliers and that Figure 12 shows the window with the widest range of the multiplier. Twenty other seeds: excess kurtosis 1.53 to 6.04 with the compressing cap, -.01 to .23 with the fixed cap.
+- **Wrong turns:**
+  - The report's bound for the market portfolio is .66 after thirty years in the baseline economy. The comparison argument gives the sharp .4423, so the weaker bound was dropped.
+  - A first text said the arbitrage can lose more than any given capital. For phi = 0 the loss is bounded by .7 per unit. The text now gives the probabilities of insolvency.
+  - A first version of 5.9(b) claimed that own impacts always rise when active capital falls at given prices. Gross returns move as well, and the proof only covers gross returns that are close to each other. No counterexample in 150 random economies.
+  - The Euler scheme with fixed steps failed in troughs of the active share (error .46 to .78); steps now shrink with `1/Theta^2`.
+  - The first variance check failed by up to a factor of two, because rates of 1e15 swamped the small eigenvalues. A higher lower end of the grid leaves an error proportional to this end, which is removed by extrapolation.
+- **Renumbering:** Appendix C is new. The old Appendix C is Appendix D (C.1 to C.4 are now D.1 to D.4). Older entries keep the old numbers.
+- **Open:** the limits on constrained investors are exogenous; volatility of the general theorem is taken as given; no test on market data.

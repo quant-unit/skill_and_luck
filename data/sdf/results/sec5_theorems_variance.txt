@@ -1,0 +1,21 @@
+Variance of (1/T) int Theta^2 dt in a sample of T years, tree economy, GOP, flow nu = 2% (Remark on finite samples)
+left: spectral decomposition of the reversible chain; right: 8 nu/T - 4 E[(log w_T/w_0)^2]/T^2
+The chain ends at w = lo. The left side then misses a part proportional to lo, which is removed by extrapolation from two ends.
+  phi=0.0, T= 10: 0.010858 (0.010778 and 0.010818 at the two ends) against 0.010866; standard deviation 0.1042, asymptotic 0.1265
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance
+  phi=0.0, T= 40: 0.003549 (0.003528 and 0.003539 at the two ends) against 0.003551; standard deviation 0.0596, asymptotic 0.0632
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance
+  phi=0.0, T=100: 0.001526 (0.001518 and 0.001522 at the two ends) against 0.001527; standard deviation 0.0391, asymptotic 0.0400
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance
+  phi=0.6, T= 10: 0.009292 (0.009165 and 0.009228 at the two ends) against 0.009306; standard deviation 0.0965, asymptotic 0.1265
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance
+  phi=0.6, T= 40: 0.003294 (0.003260 and 0.003277 at the two ends) against 0.003297; standard deviation 0.0574, asymptotic 0.0632
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance
+  phi=0.6, T=100: 0.001479 (0.001465 and 0.001472 at the two ends) against 0.001480; standard deviation 0.0385, asymptotic 0.0400
+  [ok] equal within 0.5%
+  [ok] below the asymptotic variance

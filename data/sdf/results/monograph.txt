@@ -1,5 +1,5 @@
 Beyond the Stochastic Discount Factor (v4) — Monograph Verification Suite
-NumPy 2.4.0 | Output dir: /Users/christausch/github/skill_and_luck/data/sdf/results
+NumPy 2.4.6 | Output dir: /Users/christausch/github/skill_and_luck/data/sdf/results
 ==============================================================================
 SECTION 2: STRUCTURAL CRITIQUE OF THE STOCHASTIC DISCOUNT FACTOR
 ==============================================================================

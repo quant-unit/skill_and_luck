@@ -1,5 +1,5 @@
 % ==============================================================================
-% APPENDIX C: CLEARING SIMULATION AND REDUCED-FORM CROWDING-OUT
+% APPENDIX D: CLEARING SIMULATION AND REDUCED-FORM CROWDING-OUT
 % Numbers: code/sdf/check_monograph.py, check_v2_breakthroughs.py, check_v3_audit.py
 % ==============================================================================
 \section{Clearing Simulation and Reduced-Form Crowding-Out}\label{app:reduced_form}
@@ -36,57 +36,43 @@ where \(v_t = P_t/D_t\) and \(L_{\max}(w_{2,t})\) compresses strictly below
     with \(\partial v_t/\partial u_t > 0\). In the fixed-share or equal-leverage
     benchmark where \(v_{t+1}\) is conditionally independent of
     \(G_{t+1} = D_{t+1}/D_t\) given \(\calF_t\), every positive dividend-only
-    kernel \(M(G_{t+1})\) yields
-    \(\E_t[M(G_{t+1})R_{t+1}] = \E[M(G)G]\,(1 + \E_t[v_{t+1}])/v_t\),
-    which varies strictly with the mean-reverting shock \(u_t\) and therefore
-    cannot equal \(1\) across all states.
-  \item \emph{Local amplification at binding leverage caps.} Whenever the cap
-    \(L_{\max}(w_{2,t})\) binds strictly on a region where
-    \(\partial_{P_t} w_{2,t} > 0\) and \(L_{\max}'(w_{2,t}) > 0\), elastic
-    price absorption \(\zeta_{\mathrm{arb}}\) shuts off and pro-cyclical
-    deleveraging reduces the clearing denominator \(1 - \sum D_k'\),
-    amplifying the local flow multiplier \(\Mel(w_t)\).
+    kernel \(M(G_{t+1})\) with \(\E[M(G)G] < \infty\) yields
+    \(\E_t[M(G_{t+1})R_{t+1}] = \E[M(G)G]\,(1 + \E_t[v_{t+1}])/v_t\). If \(v\) is positive, integrable and stationary and varies with
+    \(u\), this cannot equal \(1\) in all states.
+  \item \emph{Local amplification at binding leverage caps.} Consider, at given holdings, a state in which the elastic rule and the cap
+    \(L_{\max}(w_{2,t})\) prescribe the same weight, with \(\partial_{P_t} w_{2,t} > 0\) and \(L_{\max}'(w_{2,t}) > 0\). On the side on which the
+    cap binds, the elastic response \(\zeta_{\mathrm{arb}}\) is absent and active capital sells as the price falls. The one-sided clearing denominator
+    \(1 - \sum D_k'\) is smaller there than on the other side, and the local flow multiplier \(\Mel(w_t)\) is larger, as long as the denominator stays positive.
 \end{enumerate}
 \end{proposition}
 
-\Cref{tab:ecology_sim} reports a transparent \(2\times 2\) factorial
-simulation of \Cref{thm:no_rep_sdf} (5,000 months, 200-month burn-in,
-identical dividend draws with \(\sigma_D = 5.95\%\)\,p.a.), isolating the
-separate contributions of the independent passive-flow shock
-(\(\sigma_u = 0.024\) vs.\ \(0\)) and the compressing Minsky leverage cap
-(\(L_{\max}(w_2)\) vs.\ fixed \(L_{\max} = 3\)). Two findings stand out.
-First, the realistic market volatility (\(16.18\%\)) does \emph{not} arise
-from Gaussian dividends alone: shutting off the flow shock (\(\sigma_u = 0\))
-collapses annualized volatility to \(2.42\%\) and excess kurtosis to
-\(0.361\), because elastic pool~2 stabilizes pure dividend shocks. Second,
-the stationary Gaussian flow shock alone (with a fixed cap) produces base
-volatility (\(12.64\%\)) with virtually zero excess kurtosis (\(0.090\)) and
-negligible volatility clustering (\(0.018\)). Only the \emph{interaction} of
-Gaussian passive-flow shocks with binding Minsky leverage caps (\(368\)
-binding months out of \(614\) low-\(w_2\) months) generates fat tails
-(excess kurtosis \(+2.629\)) and strong volatility clustering (\(+0.218\)).
-Using strictly \emph{lagged} predictive states \(w_{2,t-1} < 0.25\)
-(\(12.81\%\) of months, avoiding contemporaneous look-ahead classification),
-next-month annualized volatility more than doubles from \(13.42\%\)
-(\(\Mel = 1.44\times\)) in calm months to \(28.56\%\) (\(\Mel = 2.45\times\))
-in Minsky stress months.
+\Cref{tab:ecology_sim} separates the two mechanisms of \Cref{thm:no_rep_sdf} in a simulation of 5,000 months, of which the first 200 are discarded. The four
+specifications share the same dividends, whose volatility is \(5.95\%\) a year, and differ in the mandate shock (\(\sigma_u = 0.024\) or \(0\)) and in the leverage cap,
+which tightens as intermediary capital falls or stays at \(L_{\max} = 3\).
+
+Without mandate shocks the volatility of returns is \(2.4\%\) to \(2.9\%\), less than that of dividends, because the elastic pool leans against
+valuations. Mandate shocks raise it to \(12.6\%\) under the fixed cap. Returns then remain close to Gaussian, with an excess kurtosis of \(0.09\) and almost no
+volatility clustering. Under the tightening cap the same Gaussian shocks produce a volatility of \(16.2\%\), an excess kurtosis of \(2.63\) and an autocorrelation
+of absolute returns of \(0.22\). Neither ingredient does this alone. The state is predictive as well. In months that begin with
+\(w_{2,t-1} < 0.25\), which are \(12.8\%\) of all months, the annualized volatility is \(28.6\%\) and the average multiplier \(2.45\), against \(13.4\%\) and \(1.44\)
+otherwise. With twenty other seeds, the
+excess kurtosis lies between \(1.53\) and \(6.04\) with the tightening cap and between \(-0.01\) and \(0.23\) with the fixed cap, and volatility clustering is
+stronger with the tightening cap for every seed (\texttt{code/sdf/check\_examples.py}).
 
 \begin{table}[htbp]
 \centering
-\caption{\(2\times 2\) factorial decomposition of the 5,000-month two-pool clearing simulation (\Cref{thm:no_rep_sdf}, 4,800 post-burn-in months, \(\sigma_D = 5.95\%\)\,p.a., single-seed comparison). Stationary Gaussian flow shocks generate base excess volatility; binding Minsky leverage caps generate excess kurtosis and volatility clustering. Predictive regimes use strictly lagged \(w_{2,t-1} < 0.25\). Source: \texttt{code/sdf/check\_monograph.py}.}
+\caption{Two-pool clearing economy of \Cref{thm:no_rep_sdf}, 4,800 months, one seed. The last two columns count the months with \(w_{2} < 0.25\) and those in which the cap binds as well. Passive weights are restricted to \([0.45, 0.90]\), wealth is bounded below by \(10^{-6}\), and reported multipliers are restricted to \([0.3, 30]\). Source: \texttt{code/sdf/check\_monograph.py}.}
 \label{tab:ecology_sim}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
 \toprule
-Specification (Flow \(\sigma_u\), Cap Rule) & Ann.\ Vol & Excess Kurt. & \(\Corr(|r_t|,|r_{t+1}|)\) & 1m \(R^2\) & \(w_2 < 0.25\) & Binding \\
+Specification & Volatility & Exc.\ kurtosis & \(\Corr(|r_t|,|r_{t+1}|)\) & \(R^2\), 1 month & \(w_2 < 0.25\) & Binding \\
 \midrule
-Gaussian dividends (benchmark) & \(5.95\%\) & \(0.000\) & \(0.000\) & \(0.00\%\) & --- & --- \\
-\(\sigma_u = 0.024\) + Compressing Minsky cap & \(16.18\%\) & \(+2.629\) & \(+0.218\) & \(3.20\%\) & \(614\) & \(368\) \\
-\(\sigma_u = 0.024\) + Fixed cap (\(L_{\max}=3\)) & \(12.64\%\) & \(+0.090\) & \(+0.018\) & \(3.03\%\) & \(0\) & \(0\) \\
-\(\sigma_u = 0.000\) + Compressing Minsky cap & \(2.42\%\) & \(+0.361\) & \(+0.014\) & \(2.96\%\) & \(4{,}800\) & \(747\) \\
-\(\sigma_u = 0.000\) + Fixed cap (\(L_{\max}=3\)) & \(2.93\%\) & \(+0.417\) & \(+0.045\) & \(0.59\%\) & \(3{,}775\) & \(0\) \\
-\midrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{Strictly lagged predictive split (\(\sigma_u = 0.024\), Minsky cap): Calm (\(w_{2,t-1} \ge 0.25\), \(87.19\%\)): vol \(13.42\%\), mean \(\Mel = 1.44\times\); Stress (\(w_{2,t-1} < 0.25\), \(12.81\%\)): vol \(28.56\%\), mean \(\Mel = 2.45\times\).} \\
+Dividends & \(5.95\%\) & \(0.000\) & \(0.000\) & \(0.00\%\) & --- & --- \\
+\(\sigma_u = 0.024\), tightening cap & \(16.18\%\) & \(+2.629\) & \(+0.218\) & \(3.20\%\) & \(614\) & \(368\) \\
+\(\sigma_u = 0.024\), fixed cap & \(12.64\%\) & \(+0.090\) & \(+0.018\) & \(3.03\%\) & \(0\) & \(0\) \\
+\(\sigma_u = 0\), tightening cap & \(2.42\%\) & \(+0.361\) & \(+0.014\) & \(2.96\%\) & \(4{,}800\) & \(747\) \\
+\(\sigma_u = 0\), fixed cap & \(2.93\%\) & \(+0.417\) & \(+0.045\) & \(0.59\%\) & \(3{,}775\) & \(0\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -114,13 +100,13 @@ Gaussian dividends (benchmark) & \(5.95\%\) & \(0.000\) & \(0.000\) & \(0.00\%\)
   width=0.44\textwidth, height=4.9cm,
   xlabel={Simulated Time (years)},
   ylabel={Local Flow Multiplier \(\Mel(w_t)\)},
-  title={(b) Endogenous Multiplier Spikes},
+  title={(b) Local Flow Multiplier},
   xmin=0, xmax=20, ymin=1.20, ymax=2.50,
 ]
   \addplot[labInk, line width=1.0pt] table[x=Year, y=Mult] {\datdir/fig_ecology_sim.dat};
 \end{axis}
 \end{tikzpicture}
-\caption{Twenty-year window from the baseline flow-and-cap simulation (\(\sigma_u = 0.024\), Minsky cap; \Cref{thm:no_rep_sdf}, \Cref{tab:ecology_sim}). Whenever intermediary capital \(w_{2,t}\) drops below \(w_{\mathrm{crit}} = 0.25\) and leverage caps bind (Panel~a), local flow multipliers \(\Mel(w_t)\) spike sharply (Panel~b).}
+\caption{Twenty years of the simulation with mandate shocks and a tightening cap (\Cref{tab:ecology_sim}). The local flow multiplier (Panel~b) peaks where the intermediary share (Panel~a) is lowest and the cap binds. The window is not typical. Among those with \(w_{2,t} < 0.25\) in \(12\%\) to \(45\%\) of the months, it is the one with the widest range of the multiplier.}
 \label{fig:ecology_sim}
 \end{figure}
 

@@ -1,0 +1,9 @@
+optimality: mean log wealth after ten years (phi=0.6, nu=2%), relative to the equilibrium decision
+  [ok] unconstrained, weight 0.5a: -0.1482 (z = -79)
+  [ok] unconstrained, weight 0.8a: -0.0241 (z = -29)
+  [ok] unconstrained, weight 1.2a: -0.0228 (z = -24)
+  [ok] unconstrained, weight 1: -0.1958 (z = -93)
+  [ok] unconstrained, weight min(a,3): -0.0279 (z = -18)
+  [ok] constrained, weight 0: -0.2669 (z = -257)
+  [ok] constrained, weight phi-0.2: -0.0787 (z = -227)
+  [ok] constrained, weight phi-1/a: -0.2131 (z = -197)

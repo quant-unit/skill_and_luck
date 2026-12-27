@@ -96,8 +96,8 @@ preference parameter is left to be calibrated.
 
 \begin{theorem}[Endogenous Saddle-Point Deflator and Survival]\label{thm:finite_cap_exist}
 Work on a finite probability space \((\Omega, 2^\Omega, \Plaw_0)\) with
-\(\Plaw_0(\{\omega\}) > 0\) for all \(\omega \in \Omega\), locally symmetric
-funding rate \(R_f > 0\) on a neighborhood of the baseline cash balance, and
+\(\Plaw_0(\{\omega\}) > 0\) for all \(\omega \in \Omega\), symmetric
+funding \(\calB_0(a) = R_f\,a\), \(R_f > 0\), and
 feasible initial capital \(W_0 > \underline{W}/R_f\). Assume that either
 \textup{(i)} the frictionless market admits no arbitrage under \(\Plaw_0\)
 with non-redundant \(Y_T - R_f p_0\), or \textup{(ii)} the convex cost \(C\)
@@ -121,15 +121,15 @@ exceeding linear slope).
   \item \emph{The endogenous deflator.}
     Let \(\Phi(\theta,\Plaw) \equiv \E^{\Plaw}[\log(W_T(W_0,\theta)/W_0)]\)
     and let
-    \(\calP_{\mathrm{sp}}(0) \equiv \argmin_{\Plaw\in\calP(\varepsilon)}\max_{\theta\in\Theta_{\mathrm{adm}}(W_0,0)}\Phi(\theta, \Plaw)\)
+    \(\calP_{\mathrm{sp}}(0) \equiv \argmin_{\Plaw\in\calP(\varepsilon)}\sup_{\theta\in\Theta_{\mathrm{adm}}(W_0,0)}\Phi(\theta, \Plaw)\)
     denote the nonempty compact convex set of baseline saddle-point measures.
     Assume that the baseline optimum satisfies strict interior solvency
     \(\min_{\omega\in\Omega} W_T^*(\omega) > \underline{W}\) and that
     \(\theta^*\) is the unique maximizer of \(\Phi(\cdot, \Plaw^*)\) for
     every \(\Plaw^* \in \calP_{\mathrm{sp}}(0)\) (which holds automatically
-    whenever \(C\) is strictly convex, or whenever \(Y_T - R_f p_0\) is
-    non-redundant and \(\varepsilon < \min_{\omega\in\Omega}(-\log\Plaw_0(\{\omega\}))\)
-    so every \(\Plaw \in \calP(\varepsilon)\) has full support). Then the
+    whenever \(C\) is strictly convex, or whenever no nontrivial combination of the payoffs \(Y_T\) is
+    riskless and \(\varepsilon < \min_{\omega\in\Omega}\big[-\log\big(1-\Plaw_0(\{\omega\})\big)\big]\),
+    which is the condition under which every \(\Plaw \in \calP(\varepsilon)\) has full support). Then the
     marginal per-unit ask and bid quotes at \(q \downarrow 0\) satisfy
     \begin{equation}\label{eq:endog_deflator}
       \lim_{q\downarrow 0} \pi_{\mathrm{G}}^+(X; q, W_0)
@@ -151,7 +151,7 @@ exceeding linear slope).
 \end{theorem}
 
 \begin{remark}[Sharpness of the Hypotheses]\label{rem:layer2_sharpness}
-Four examples show that the hypotheses of \Cref{thm:finite_cap_exist} cannot simply be
+Five examples show that the hypotheses of \Cref{thm:finite_cap_exist} cannot simply be
 dropped.
 
 \emph{Closed floors.} With a positive floor \(\underline{W} > 0\), an \emph{open} solvency
@@ -180,6 +180,13 @@ inner minimizers \(\argmin_{\Plaw\in\calP(\varepsilon)}\E^{\Plaw}[\log(W_T^*/W_0
 the inner objective, and \(Y_T\) would be priced at \(1.1283 > 1\). The restriction to
 \(\calP_{\mathrm{sp}}(0) = \{\Plaw\in\calP(\varepsilon) : \E^{\Plaw}[Y_T] = 1\}\) gives the
 correct ask \(1.000000\).
+
+\emph{Full support.} To remove a state from the support, a law has to be conditioned on the other states, which costs \(-\log(1-\Plaw_0(\{\omega\}))\)
+and is much cheaper than concentrating on a single state. With four equally likely states,
+\(Y_T = (0,1,1,2)\), \(p_0 = R_f = W_0 = 1\), \(C \equiv 0\) and \(\underline{W} = 0\), the threshold is \(\log\tfrac{4}{3} = 0.288\). The robust optimum is
+\(\theta^* = 0\) for every \(\varepsilon\). At \(\varepsilon = 0.7\) the ball contains the law that assigns probability \(\tfrac{1}{2}\) to each of the two middle states. It is a saddle-point law, every
+admissible hedge is optimal under it, and \(\theta^*\) is no longer the unique maximizer. For the law with probability \(\tfrac{1}{3}\) on each of the last three states, the
+supremum over hedges is not attained.
 \end{remark}
 
 \begin{theorem}[Finite-Capital Volatility Drag]\label{thm:finite_cap_expand}
@@ -227,8 +234,7 @@ actual solvency floor, \(\min_{\omega\in\Omega} W_T^*(\omega) > \underline{W}\).
     \end{equation}
 \end{enumerate}
 For every \emph{unspanned} claim (\(X_\perp^{\mathrm{hedged}} \not\equiv 0\)), finite
-capital \(W_0\) alone breaks the Law of One Price and generates a bid--ask spread
-proportional to \(q / W_0\). Perfectly replicable claims, riskless cash included
+capital \(W_0\) alone opens a spread proportional to \(q / W_0\) between the prices at which the institution would buy and sell. Perfectly replicable claims, riskless cash included
 (\(X_\perp^{\mathrm{hedged}} \equiv 0\)), carry no volatility-drag spread even at finite
 \(W_0\).
 \end{theorem}
@@ -238,7 +244,8 @@ of order \((q/W_0)^2\) to the return on capital, and variance lowers the growth 
 multiplicative process by one half of its amount. The quote compensates the institution for
 this loss. A model with utility would read the same spread as risk aversion and calibrate a
 parameter to it. Here the implied absolute risk aversion on unspanned risk is \(1/W_0\), a
-number that can be read off a balance sheet.
+number that can be read off a balance sheet. The Law of One Price is not violated, since it speaks of payoffs that are traded. For a payoff
+that is not, it is silent, and \eqref{eq:finite_cap_drag} says what an institution of a given size should quote.
 
 The next result characterizes the logarithm within the class of utility functions. Within
 this class it is the only objective that distorts physical probabilities in no market.
@@ -444,8 +451,8 @@ In particular: \textup{(a)} \(C \equiv 0\) enforces hard calibration
 \(\E^{\Plaw_0}[M Y_T] = p_0\) over \(\calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)\);
 \textup{(b)} \(C(\theta) = \sum_k \phi_k|\theta_k|\) around \(\theta^* = 0\)
 yields the KL-restricted \citet{JouiniKallal1995} consistent-price-system
-bounds \(|\E^{\Plaw_0}[MY_T] - p_0| \le \phi\) (recovering unrestricted
-Jouini--Kallal bounds as \(\varepsilon \to \infty\)); and \textup{(c)}
+bounds \(|\E^{\Plaw_0}[MY_T] - p_0| \le \phi\) (on a finite probability space, and with cash traded without a spread as in
+\eqref{eq:primal_def}, they tend to the unrestricted Jouini--Kallal bounds as \(\varepsilon \to \infty\)); and \textup{(c)}
 quadratic impact \(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\)
 (\(\Lambda \succ 0\)) yields \(\Delta C_{\theta^*}(h) = \tfrac{1}{2}h^\top\Lambda h\)
 and the finite-capacity quadratic dual penalty
@@ -500,10 +507,8 @@ spans all of \(\calP(\varepsilon)\)), where benchmarked payoffs
 \((\widetilde{X}, \widetilde{Y}) \equiv (\widetilde{M}_* X, \widetilde{M}_* Y_T) \sim \mathcal{N}(\mu, \Sigma)\)
 under \(\Plaw_0\) with \(\mu_Y = \tilde{p}_0\), \(\Sigma_{YY} \succ 0\), and
 \(\Delta C_{\theta^*}(h) = \tfrac{1}{2}h^\top \Lambda h\) (\(\Lambda \succ 0\)).
-\textup{(}By contrast, unbounded Gaussian obligations require infinite
-collateral under strict-solvency log-growth \eqref{eq:growth_primal_def},
-confirming that \eqref{eq:primal_def} is a distinct risk-measure operator on
-\(M^\Phi(\Plaw_0)\).\textup{)} Let
+\textup{(}Under the solvency constraint of \eqref{eq:growth_primal_def} an obligation whose residual has unbounded losses after every hedge, such as a
+Gaussian claim that is not spanned, would require infinite collateral. The operator \eqref{eq:primal_def} values it.\textup{)} Let
 \(\theta_{\mathrm{MV}} \equiv \Sigma_{YY}^{-1}\Sigma_{YX}\) and
 \(\sigma_\perp^2 \equiv \sigma_X^2 - \Sigma_{YX}^\top \Sigma_{YY}^{-1}\Sigma_{YX} \ge 0\).
 Then for every \(q > 0\) and \(\varepsilon > 0\):
@@ -721,11 +726,11 @@ Let \(\{(e_{m,t}, e_{u,t})\}_{t=1}^T\) be an i.i.d.\ sequence of centered
 finite-state innovations (constant conditional law given \(\calF_{t-1}\),
 \(\E^{\Plaw_0}[e_{m,t}] = \E^{\Plaw_0}[e_{u,t}] = 0\),
 \(\operatorname{Var}^{\Plaw_0}(e_{u,1}) > 0\)) with conditional mean
-orthogonality \(\E^{\Plaw_0}[e_{m,t} \mid \calF_{t-1}, e_{u,t}] = 0\).
+orthogonality \(\E^{\Plaw_0}[e_{m,t} \mid \calF_{t-1}, e_{u,t}] = 0\) (zero covariance is not enough).
 Consider the additive benchmarked claim
 \(\widetilde{X}_T = \sum_{t=1}^T (b_m e_{m,t} + b_u e_{u,t})\) with
 \(b_u \neq 0\), zero-cost frictionless one-step futures
-\(\widetilde{Y}_{t+1} = e_{m,t+1}\) (\(\widetilde{p}_t = 0\)), and constant
+\(\widetilde{Y}_{t+1} = e_{m,t+1}\) (\(\widetilde{p}_t = 0\)), hedges \(\theta_t = b_m \in \Theta_t\) allowed at every node, and constant
 per-step KL radius \(\varepsilon_t \equiv \varepsilon > 0\). Then
 \begin{equation}\label{eq:linear_T}
   \widetilde{\Pi}_{0,T}^+(\widetilde{X}_T) - \E_0^{\Plaw_0}[\widetilde{X}_T]
@@ -735,8 +740,7 @@ per-step KL radius \(\varepsilon_t \equiv \varepsilon > 0\). Then
 Moreover, for symmetric two-point Brownian increments
 \(e_{u,t} = \pm\sigma_u\sqrt{\Delta t}\) with step KL radius
 \(\varepsilon_t = \bar{\varepsilon}\,\Delta t\), the continuous-time mesh
-refinement limit satisfies
-\(\lim_{\Delta t\downarrow 0} (T/\Delta t)\cdot \mathrm{DV}_{\sup}(\pm\sigma_u\sqrt{\Delta t}; \bar{\varepsilon}\Delta t) = T\sqrt{2\bar{\varepsilon}}\,\sigma_u\).
+refinement limit of the surcharge \eqref{eq:linear_T} over a horizon of \(T\) years is \(T\sqrt{2\bar{\varepsilon}}\,|b_u|\,\sigma_u\).
 \end{corollary}
 
 The surcharge for unspanned risk grows linearly with the horizon and not with its square

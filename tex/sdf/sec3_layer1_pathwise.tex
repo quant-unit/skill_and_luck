@@ -129,7 +129,7 @@ with date-\(t\) weights
   \pi_{i,t} \;\equiv\; \frac{\mu_{i,t}\,\partial_i \Phi(\mu_t)}{\Phi(\mu_t)},
   \qquad i = 1,\dots,N.
 \end{equation}
-Then \(\pi_t \in \Delta_+^N\) at every \(t\), and on \emph{every} realized
+Then the weights are nonnegative and sum to one at every \(t\), and they are positive if all partial derivatives of \(\Phi\) are. On \emph{every} realized
 sequence of positive gross asset returns \((R_t)_{t=1}^T\) with equal initial
 wealth \(V_0^\pi = V_0^m\) (otherwise adding \(\log(V_0^\pi/V_0^m)\)), the
 wealth \(V_T^\pi\) of \(\pi\) relative to the capitalization-weighted
@@ -169,7 +169,7 @@ A last observable summarizes the pricing of cash flows by horizon. Let a cash-fl
 stream \(\{D_{t+h}\}_{h=1}^H\) have zero terminal value, or let the resale price
 \(P_{t+H}\) be included in \(D_{t+H}\). Given observed prices \(P_t^{(h)}\) of dividend
 strips \citep{vanBinsbergenBrandtKoijen2012} and an empirical physical forecast
-\(\widehat{\E}_t^{\Plaw}[D_{t+h}]\), each strip defines an implied compounding rate
+\(\widehat{\E}_t^{\Plaw}[D_{t+h}]\), both positive, and given that the prices of the strips add up to the price of the stream, each strip defines an implied compounding rate
 \(\rho_t(h; a) = -h^{-1}\log(P_t^{(h)}/\widehat{\E}_t^{\Plaw}[D_{t+h}])\) such that
 \begin{equation}\label{eq:strip_curve}
   P_t \;=\; \sum_{h=1}^H P_t^{(h)} \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}.

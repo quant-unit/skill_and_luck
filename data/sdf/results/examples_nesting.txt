@@ -1,0 +1,15 @@
+  q = 0.01: ask 0.3539215686, bid 0.3539215686, E[MX] = 0.3539215686
+  [ok] equal at this size
+  q = 0.5: ask 0.3539215686, bid 0.3539215686, E[MX] = 0.3539215686
+  [ok] equal at this size
+  q = 3.0: ask 0.3539215686, bid 0.3539215686, E[MX] = 0.3539215686
+  [ok] equal at this size
+  independent claim, T = 1, loading +0 on the second factor: value 0.500000 (closed form 0.500000)
+  [ok] agree
+  independent claim, T = 1, loading -1 on the second factor: value 0.841345 (closed form 0.841345)
+  [ok] agree
+  independent claim, T = 1, loading -2 on the second factor: value 0.977250 (closed form 0.977250)
+  [ok] agree
+  independent claim, T = 1, loading -4 on the second factor: value 0.999968 (closed form 0.999968)
+  [ok] agree
+  [ok] GOP value 1/2, supremum over SDFs and superreplication cost 1

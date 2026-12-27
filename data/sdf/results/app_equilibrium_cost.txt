@@ -1,0 +1,5 @@
+cost: growth forgone by constrained investors in the steady state
+  phi=0.6, nu=0.02: 3.17% a year, by the formula 3.17%
+  [ok] the two agree
+  phi=0.0, nu=0.02: 5.51% a year, by the formula 5.51%
+  [ok] the two agree

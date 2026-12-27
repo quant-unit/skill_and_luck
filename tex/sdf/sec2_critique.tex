@@ -228,7 +228,7 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
     \citep{Minsky1986,Mehrling2011} with forced-liquidation haircut
     \(\lambda_{\mathrm{liq}} \in (0,1)\) on the claim-dependent event
     \(E_1(X_2) = \{V_1^{\mathrm{lin}} < \underline{V}_1\}\), where
-    \(V_1^{\mathrm{lin}} = \E_1[M_{1,2} X_2] > 0\) a.s.\ and
+    \(V_1^{\mathrm{lin}} = \E_1[M_{1,2} X_2] > 0\) and \(M_{0,1} > 0\) a.s.\ and
     \(M_{0,1}V_1^{\mathrm{lin}} \in L^1(\Plaw)\). Applying the linear pricing
     operators by iterated conditioning to the liquidated cash-flow stream
     gives
@@ -240,9 +240,9 @@ Consider a discrete-time multi-period economy over horizons \(T \ge 1\).
     \end{equation}
     strictly whenever \(\Plaw_0(E_1(X_2)) > 0\). Because the liquidation
     trigger \(E_1(X_2)\) depends nonlinearly on \(X_2\), the composite
-    valuation map \(X_2 \mapsto p_0^{\mathrm{surv}}(X_2)\) violates
-    linearity and cannot be represented by a single claim-independent
-    multi-period SDF \(M_{0,2}\).
+    valuation map \(X_2 \mapsto p_0^{\mathrm{surv}}(X_2)\) is not linear. If the floor is positive with positive probability and all multiples
+    \(cX_2\), \(c > 0\), of a claim are admitted, no claim-independent
+    multi-period SDF \(M_{0,2}\) represents it.
 \end{enumerate}
 \end{theorem}
 
@@ -370,17 +370,17 @@ next theorem states what this sufficiency costs.
 \leavevmode
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Irrelevance of \(\Qlaw\) for physical-measure allocation.} Let
-    \(dS_t/S_t = \mu_t\,dt + \sigma_t\,dW_t\) on \([0,T]\) with deterministic
-    (state-independent) riskless rate \(r_t\) and invertible diffusion matrix
-    \(\sigma_t\). Any two bounded-Sharpe drift processes \(\mu^{(1)}\) and
-    \(\mu^{(2)}\) satisfying Novikov's condition induce the identical
+    \(dS_t/S_t = \mu_t\,dt + \sigma_t\,dW_t\) on \([0,T]\) with a deterministic
+    riskless rate \(r_t\) and a deterministic invertible volatility matrix
+    \(\sigma_t\). Any two drift processes \(\mu^{(1)}\) and
+    \(\mu^{(2)}\) that satisfy Novikov's condition induce the identical
     risk-neutral law of the price trajectory \(S\) and identical prices for
-    all attainable contingent claims, yet induce distinct growth-optimal
+    all claims on this trajectory. Yet if they differ, they induce distinct growth-optimal
     portfolios \(\pi^{*(j)}_t = (\sigma_t \sigma_t^\top)^{-1}(\mu_t^{(j)} - r_t\ones)\)
-    and arbitrarily different log-growth rates (whenever
-    \(\|\sigma_t^{-1}(\mu_t^{(1)} - r_t\ones)\| \neq \|\sigma_t^{-1}(\mu_t^{(2)} - r_t\ones)\|\))
-    and probabilities of breaching a positive solvency barrier
-    \(\underline{W} \in (0, W_0)\) on \([0,T]\).
+    and, whenever
+    \(\|\sigma_t^{-1}(\mu_t^{(1)} - r_t\ones)\| \neq \|\sigma_t^{-1}(\mu_t^{(2)} - r_t\ones)\|\),
+    different optimal log-growth rates, whose difference has no bound. The probability that a given strategy with a volatility different from zero breaches a solvency barrier
+    \(\underline{W} \in (0, W_0)\) on \([0,T]\) depends on the drift and can take any value in \((0,1)\).
   \item \emph{Unrestricted belief--preference observational equivalence.} For
     any physical measure \(\Plaw\), strictly positive SDF \(M > 0\), and
     strictly positive likelihood ratio \(L\) with \(\E^{\Plaw}[L] = 1\)
@@ -401,8 +401,9 @@ next theorem states what this sufficiency costs.
 
 Both parts are elementary changes of measure, and their simplicity is what makes them
 hard to escape. By part~(a), two investors can agree on \(\Qlaw\) and on the price of
-every attainable claim while they disagree on the optimal portfolio, on its growth rate
-and on the probability of ruin. What separates them is the drift, which only a
+every claim on the price path while they disagree on the optimal portfolio, on its growth rate
+and on the probability of ruin. The volatility has to be common and must not depend on the drift. If it varies with a state whose dynamics
+the drift affects, option prices do reveal something about \(\Plaw\). What separates them is the drift, which only a
 long calendar span can pin down \citep{Merton1980}. By part~(b), every pattern of
 prices that is attributed to risk aversion can be attributed to distorted beliefs
 instead. A utility specification is then identified only by the functional form imposed
@@ -441,9 +442,9 @@ and rescales \(\widehat{b}\) by \(T/(T-1)\), leaving all asymptotic limits
 unchanged.)
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Exact finite-sample moments \citep{KanZhou2007}.}
-    The expected out-of-sample variance and expected squared
-    Hansen--Jagannathan distance of \(\widehat{M}^*\) satisfy the exact
-    identities
+    Let a sure payoff be traded at the price one. Both kernels are then payoffs of portfolios, and their
+    \(L^2(\Plaw)\) distance is the Hansen--Jagannathan distance of \(\widehat{M}^*\) from the true SDFs. Its expected square and the expected
+    out-of-sample variance satisfy the exact identities
     \begin{align}
       \E\!\left[\Var_{\mathrm{OOS}}(\widehat{M}^*)\right]
       &\;=\; \frac{(T-1)^2(T-2)}{(T-N-1)(T-N-2)(T-N-4)}\left(\theta_{*,N}^2 + \frac{N}{T}\right),
@@ -464,8 +465,8 @@ unchanged.)
       \;\xrightarrow{\;\Plaw\;}\; \frac{\theta_*^2}{\theta_*^2 + c}\,(1 - c),
     \end{equation}
     where the second limit is that of \citet{AoLiZheng2019} and
-    vanishes as \(c \to 1^-\). While
-    positive scalar rescaling \(\tau \widehat{b}\) reduces variance and MSE,
+    vanishes as \(c \to 1^-\). A smaller scale \(\tau\widehat{b}\), \(0 < \tau < 1\), reduces the variance, and a suitable \(\tau\) reduces the
+    mean squared error, but
     \(\Corr_{\mathrm{OOS}}(\tau\widehat{b}^\top(r-\mu), M^*)^2\) is strictly
     invariant to \(\tau > 0\) (matching the efficiency ratio of
     \citealp{KanZhou2007}, Eq.~44), so no scalar shrinkage rescues
@@ -544,6 +545,11 @@ the trade:
   \;\equiv\; \sup \Big\{ -\theta^\top p - C(\theta) \;:\; \theta \in \R^K,\; \theta^\top Y_T \ge 0\text{ a.s.} \Big\}.
 \end{equation}
 \end{definition}
+
+The capacity depends on the opportunity set, and financing is part of it. For the sure payoff \(Y_T \equiv 2\) at \(p = 1\) with
+\(C(\theta) = \tfrac{1}{2}\theta^2\), \(\kappa(p) = 0\) if nothing else is traded, because the purchase cannot be paid for out of its own proceeds
+at date~0. If cash can be borrowed at a zero interest rate and without impact, the capacity is \(\tfrac{1}{2}\). Statements
+about dollars therefore presuppose that all available financing is listed among the payoffs \(Y_T\).
 
 Convex duality for illiquid markets is not new. In the multi-period theory of
 \citet{Pennanen2011} (Lemma~A.1, Theorems~5.2 and~5.4) and
@@ -651,15 +657,15 @@ Whether this succeeds depends on the memory and the permanence of price impact.
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Slicing regimes across microstructure models.}
     Consider locking a single-asset arbitrage mispricing \(u \in \R\) against
-    an offsetting frictionless hedge over horizon \(T\). Under instantaneous
+    an offsetting frictionless hedge over horizon \(T\), and let the mispricing remain available until the order is complete. Under instantaneous
     memoryless \(C^2\) temporary impact \citep{CetinJarrowProtter2004},
     continuous finite-variation order slicing drives cumulative liquidity
-    cost \(L_t \equiv 0\) identically (so impact alone imposes no finite cap
-    on a trade that can be executed at constant spread). In the empirical
+    cost \(L_t \equiv 0\) identically (so that impact alone imposes no finite cap
+    on such a trade). In the empirical
     locally linear order book (LLOB) of \citet{DonierEtAl2015} (Eqs.~9,
     12--15, 57--59; liquidity density \(\mathcal{L} = J/D\), impact scale
     \(\eta = \sqrt{2/\mathcal{L}}\)), executing size \(Q\) at constant rate
-    \(m = Q/T\) produces leading surplus bounds across two asymptotic regimes:
+    \(m = Q/T\) yields to leading order the following surplus in two asymptotic regimes, which bounds the capacity under optimal execution from below:
     \begin{equation}\label{eq:llob_slicing}
       \kappa_{\mathrm{LLOB}}^{\mathrm{const}}(u; T) \;\approx\;
       \begin{cases}
@@ -671,9 +677,8 @@ Whether this succeeds depends on the memory and the permanence of price impact.
     \end{equation}
     In the urgent \(T \downarrow 0\) limit, non-\(C^2\) \(\sqrt{Q}\) impact
     preserves finite cubic capacity matching \Cref{thm:ftap_fc}(c); in the
-    patient regime, constant-rate impact is locally quadratic in \(Q\) (while
-    non-uniform U-shaped schedules can reduce execution cost slightly
-    further) and capacity grows as \(\sqrt{T}\). Once permanent linear price
+    patient regime, constant-rate impact is locally quadratic in \(Q\) and the surplus grows like \(\sqrt{T}\), while
+    U-shaped schedules reduce execution costs somewhat further. Once permanent linear price
     impact \(\alpha Q\) (\(\alpha > 0\),
     \citealp{BankBaum2004,DonierEtAl2015}) acts on each asset
     (\(C_{\mathrm{perm}}(Q) \ge \tfrac{1}{2}\alpha\|Q\|_2^2\)), multi-asset
@@ -685,21 +690,19 @@ Whether this succeeds depends on the memory and the permanence of price impact.
     self-financing trading increments \(\Delta\theta_t \in \R^K\)
     (\(\theta_{-1} = \theta_T = 0\), full liquidation at \(T\)) incur adapted
     closed convex costs \(S_t(\Delta\theta_t) = \Delta\theta_t^\top p_t + C_t(\Delta\theta_t)\)
-    with \(C_t \ge 0, C_t(0) = 0\). Assume \citet{Pennanen2012}'s
-    no-scalable-arbitrage closedness condition (no nonzero adapted recession
-    strategy \(d\) with \(\sum_{t=0}^T S_t^\infty(\Delta d_t) \le 0\) outside
-    the linearity space, automatically satisfied when each \(C_t\) is
-    superlinear on bounded payoffs) and integrability. Then date-0 dollar
-    arbitrage capacity \(\kappa_0 = -\pi_{\sup}(0)\) satisfies the exact
+    with \(C_t \ge 0, C_t(0) = 0\). Every date has to finance itself: \(\kappa_0\) is the largest amount \(c\) for which some strategy satisfies
+    \(S_0(\Delta\theta_0) + c \le 0\) and \(S_t(\Delta\theta_t) \le 0\) for \(t = 1,\dots,T\). If balances can be carried between dates, cash is one of the
+    \(K\) assets. Assume \citet{Pennanen2012}'s closedness condition (every adapted
+    strategy \(d\) with \(S_t^\infty(\Delta d_t) \le 0\) for all \(t\) belongs to
+    the linearity space, which holds in particular if each \(C_t\) is
+    superlinear) and integrability. Then \(\kappa_0 = -\pi_{\sup}(0)\) satisfies the exact
     multi-period shadow-price dual
     \begin{equation}\label{eq:ftap_fc_mp}
       \kappa_0 \;=\; \inf_{\substack{M \in \calM^\infty_+,\; M_0 = 1 \\ v_t = M_t\tilde{p}_t\text{ martingale}}}
                      \sum_{t=0}^T \E^{\Plaw}\!\left[(M_t C_t)^*(v_t - M_t p_t)\right],
     \end{equation}
     where \((M_t C_t)^*(z) = M_t C_t^*(z/M_t)\) for \(M_t > 0\) and
-    \(\delta_{\{0\}}(z)\) for \(M_t = 0\). Without closedness,
-    \eqref{eq:ftap_fc_mp} can exhibit an infinite duality gap even with two
-    terminal states.
+    \(\delta_{\{0\}}(z)\) for \(M_t = 0\). If cash is traded without cost, \(M\) is a martingale.
 \end{enumerate}
 \end{proposition}
 
@@ -708,6 +711,10 @@ mispricing of a single asset in the LLOB calibration (\(\mathcal{L} = 400\),
 \(J = 0.04, D = 10^{-4}\)), the surplus under constant-rate execution is \(0.008353\) for
 \(T = 0.01\) and \(0.3323\) for \(T = 2500\) without permanent impact. A permanent impact of
 \(\alpha = 0.04\) caps it at \(\kappa_{\mathrm{perm}} = 0.031250\) for all \(T \le \infty\).
+
+Over several periods, financing matters as it does over one. Let an asset cost \(1\) today and \(2\) tomorrow with certainty, and let
+\(C_t(x) = \tfrac{1}{2}x^2\) at both dates. If cash can be borrowed and lent at a zero interest rate, buying \(x\) units earns \(x - x^2\), and the
+capacity is \(\tfrac{1}{4}\). If every date has to finance itself, the purchase cannot be paid for and the capacity is zero.
 
 \Cref{fig:rmt_ftap}(b) illustrates \eqref{eq:ftap_fc} in a four-state market in which
 Asset~3 dominates Asset~2 in every state (\(Y_3 = Y_2 + 0.08\)) and yet trades below parity
@@ -770,7 +777,8 @@ The results of this section attack different properties. Some of
 remove the \emph{existence} of a normalized linear SDF. Others leave its existence intact and
 remove its \emph{uniqueness, identifiability, or invariance to the distribution of wealth}. The
 next theorem states, property by property, which condition the classical theory cannot do
-without.
+without. Its parts are separate results. Each concerns the model in which the property is
+usually claimed, and there is no single market in which all five limits are taken.
 
 \begin{theorem}[Conditions behind the Classical SDF]\label{thm:five_limit}
 \leavevmode
@@ -799,10 +807,10 @@ without.
     every payoff is traded, and the condition is also sufficient.
   \item \emph{Identification.} \textbf{(L4)}~Prices identify \(M\) only if \(\Plaw\) is known:
     under any equivalent law \(\widetilde{\Plaw} \neq \Plaw\) the kernel
-    \(M\,d\Plaw/d\widetilde{\Plaw} \neq M\) generates the same prices. Nor do returns identify it in
+    \(M\,d\Plaw/d\widetilde{\Plaw} \neq M\) generates the same prices. Nor can it be estimated uniformly well from returns in
     high dimension. Let \(r_1,\dots,r_T\) be i.i.d.\ \(\mathcal{N}(\mu,\Sigma)\) in \(\R^N\), \(N \ge 2\),
     let \(M^*\) be the SDF of \Cref{thm:rmt_collapse} and \(\theta_* > 0\), and let
-    \(\widehat{b}\) be any function of the sample, and possibly of \(\Sigma\). Then some mean
+    \(\widehat{b}\) be any function of the sample, and possibly of \(\Sigma\), where the correlation counts as zero if \(\widehat{b} = 0\). Then some mean
     vector \(\mu\) with \(\mu^\top\Sigma^{-1}\mu = \theta_*^2\) satisfies
     \begin{equation}\label{eq:no_estimator}
       \E\!\left[\Corr_{\mathrm{OOS}}\!\big(\widehat{b}^\top r,\, M^*\big)^2\right]
@@ -845,7 +853,8 @@ Part (d) closes the escape that \Cref{thm:rmt_collapse} leaves open. The collaps
 kernel might be blamed on the inverse of the sample covariance matrix. Here the covariance matrix
 is known and the estimator is arbitrary. With \(N = 65\) assets, \(T = 120\) months and
 \(\theta_*^2 = 0.25\), no estimator can guarantee an expected squared correlation above \(0.322\). The
-last expression in \eqref{eq:no_estimator} is \(0.326\).
+last expression in \eqref{eq:no_estimator} is \(0.326\). The law of returns itself does determine \(\mu\) and \(\Sigma\), and for fixed \(N\) a sufficiently
+long sample reveals them. What cannot be had at realistic lengths is an estimate that is reliable for every direction of the mean vector.
 
 As a statement about estimated portfolios, the bound has predecessors. \citet{Pav2014}
 (Theorem~2.4) obtains the same limit from a Cram{\'e}r--Rao inequality on the sphere, for estimators
@@ -873,8 +882,9 @@ the marginal dollar. Investors with constant absolute risk aversion and common b
 different portfolios, yet a transfer of wealth between them moves no price, because each of them
 adjusts the riskless position alone. Index funds, benchmarked mandates and growth-optimal capital
 hold weights that do not depend on their wealth. Among such investors the condition requires that
-everyone hold the market portfolio, so that the gap of \Cref{sec:layer3} is zero. Existence of an SDF
-does not need it. Let two investors with logarithmic utility assign the probabilities
+everyone hold the market portfolio, so that the gap of \Cref{sec:layer3} is zero. If several prices clear the market, the condition applies to each of them, and
+the question of which one is selected comes on top. Existence of an SDF
+does not need (L5). Let two investors with logarithmic utility assign the probabilities
 \(\tfrac{3}{4}\) and \(\tfrac{1}{4}\) to the first of two states, which has physical probability
 \(\tfrac{1}{2}\), and let the aggregate payoff be one in both states. If \(w\) is the
 wealth share of the first investor, the state prices are \(a(w) = \tfrac{1}{4} + \tfrac{1}{2}w\) and
@@ -882,10 +892,10 @@ wealth share of the first investor, the state prices are \(a(w) = \tfrac{1}{4} +
 with every transfer of wealth.
 
 These conditions concern execution, funding, estimation and the distribution of wealth. No
-further refinement of the utility function behind \(M\) addresses them. Nor are they
-independent of each other. \Cref{sec:layer3} shows that (L3a) fails as a consequence of the
-failure of (L5): where active capital has to carry a persistent gap between the market and the
-passive portfolio, market clearing itself destroys the risk-neutral representation. The
+further refinement of the utility function behind \(M\) addresses them. Nor can they be relaxed one at a time.
+\Cref{sec:layer3} shows that a persistent failure of (L5) reaches the SDF itself. Where active capital has to carry a gap between the market and the
+passive portfolio that does not close, clearing makes every SDF value the market portfolio below its price, and unless passive capital is levered in a market of
+unbounded volatility, (L3a) fails as well. The
 following sections therefore rebuild valuation from observable accounting (Layer~I), from the
 capital of the institution that quotes a price (Layer~II) and from market clearing
 (Layer~III).

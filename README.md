@@ -74,14 +74,16 @@ Then run a script from the top folder, for example `uv run --no-project python c
 | superintelligence | `code/superintelligence/check_feedback.py` | Legacy baseline supporting `rem:stock_pick` single-stock hit rates (`appendix_c.txt`) | no |
 | superintelligence | `code/superintelligence/check_superintelligence.py`, `check_market_future.py`, `check_outage_kyle.py`, `check_topic_coverage.py` | Legacy pre-rewrite & notes-only audit scripts (see `code/superintelligence/LOG.md`) | no |
 | sdf | `code/sdf/check_monograph.py` | Main monograph: `monograph.txt` and seven `fig_*.dat` curves. Also runs the next three scripts | no |
-| sdf | `code/sdf/check_v2_breakthroughs.py` | Theorems 2.6, 2.8, 4.2, 4.4, 5.9 and C.3 (`fig_ftap_fc.dat`, `fig_rmt_sdf.dat`, `fig_finite_cap.dat`, `fig_stoch_*.dat`) | no |
-| sdf | `code/sdf/check_v3_audit.py` | Fixes after reading the primary sources: Theorems 2.6, 2.8, 4.9 and 6.3, Corollary C.4 (`fig_ergodic_*.dat`) | no |
+| sdf | `code/sdf/check_v2_breakthroughs.py` | Theorems 2.6, 2.8, 4.2, 4.4, 5.9 and D.3 (`fig_ftap_fc.dat`, `fig_rmt_sdf.dat`, `fig_finite_cap.dat`, `fig_stoch_*.dat`) | no |
+| sdf | `code/sdf/check_v3_audit.py` | Fixes after reading the primary sources: Theorems 2.6, 2.8, 4.9 and 6.3, Corollary D.4 (`fig_ergodic_*.dat`) | no |
 | sdf | `code/sdf/check_v4_referee.py` | Counterexamples from the referee report in `output/`, kept as regression checks | no |
 | sdf | `code/sdf/check_sec2_conditions.py` | Theorem 2.10: misstated costs, haircuts, unique SDF without spanning, bound for all estimators and its predecessors, wealth transfers (`sec2_conditions.txt`) | no |
-| sdf | `code/sdf/check_sec5_theorems.py` | Section 5 and Appendix B: Theorems 5.2 to 5.7, seven parts that run by name (`sec5_theorems_*.txt`, `fig_sec5_pool.dat`) | no |
+| sdf | `code/sdf/check_sec5_theorems.py` | Section 5 and Appendix B: Theorems 5.2 to 5.7 and 5.9, ten parts that run by name (`sec5_theorems_*.txt`, `fig_sec5_pool.dat`) | no |
+| sdf | `code/sdf/check_app_equilibrium.py` | Appendix C: equilibrium with optimizing investors, five parts that run by name (`app_equilibrium_*.txt`) | no |
+| sdf | `code/sdf/check_examples.py` | Examples and counterexamples in Sections 2, 4, 6 and 7, other seeds for the simulation in Appendix D, five parts that run by name (`examples_*.txt`) | no |
 | sdf | `code/sdf/check_app_fragility.py` | Appendix B: scalar steady states, discrete trading, Table 4 (`app_fragility.txt`, `fig_fragility_*.dat`) | no |
 | sdf | `code/sdf/check_sec5_laws.py` | Section 5: tree economy, recovery, replication cost, selection (`sec5_laws.txt`, `fig_sec5_*.dat`) | no |
-| sdf | `code/sdf/explore_loop_closure.py` | What Layer II implies for Theorem C.3, exploratory (`loop_closure_exploratory.txt`) | no |
+| sdf | `code/sdf/explore_loop_closure.py` | What Layer II implies for Theorem D.3, exploratory (`loop_closure_exploratory.txt`) | no |
 | sdf | `code/sdf/explore_fragility_bubble.py` | First version of the result in Appendix B, exploratory (`fragility_bubble_exploratory.txt`) | no |
 
 ## Where we write down what we did

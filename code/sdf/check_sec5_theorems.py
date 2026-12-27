@@ -5,20 +5,24 @@ Every check compares two computations that do not share a formula: the left
 side of a theorem is computed from the dynamics of the wealth shares, the right
 side from the statement. Run one part by name or all of them:
 
-    VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_sec5_theorems.py [average clt peaks decay measure tails pool]
+    VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_sec5_theorems.py [average clt variance peaks decay measure bound tails pool jacobian]
 
     average  cutoff identity for the mean square of the fragility price of risk
     clt      asymptotic law of its time average
+    variance exact variance of the time average in finite samples
     peaks    tail constant of the maximum, with and without flow
     decay    long-run decay of the fundamental value under a random flow
     measure  no SDF prices the market portfolio, whatever active capital holds
+    bound    sharp upper bound for the value of the market portfolio and of cash
     tails    tail exponents, three assets, fraction that varies with the state
     pool     the most cautious investor determines the extreme tail
+    jacobian price reactions to flows with slack and with binding collateral
 
 Output: data/sdf/results/sec5_theorems_<part>.txt and fig_sec5_pool.dat
 """
 import sys
 import time
+from math import erf
 from pathlib import Path
 
 import numpy as np
@@ -421,7 +425,181 @@ def measure():
         log.check(abs(z.mean() - ex) < 3 * se + .002, "equals the survival probability, below one")
 
 
-PARTS = dict(average=average, clt=clt, peaks=peaks, decay=decay, measure=measure, tails=tails, pool=pool)
+# ------------------------------------------------------------- finite samples
+def variance():
+    log = Log("variance")
+    nu = .02
+    log("Variance of (1/T) int Theta^2 dt in a sample of T years, tree economy, GOP, flow nu = 2% (Remark on finite samples)")
+    log("left: spectral decomposition of the reversible chain; right: 8 nu/T - 4 E[(log w_T/w_0)^2]/T^2")
+    log("The chain ends at w = lo. The left side then misses a part proportional to lo, which is removed by extrapolation from two ends.")
+
+    def both(s, lo, T, n=800):
+        # a much smaller lo is useless: rates grow like 1/w^2 and rounding would swamp the small eigenvalues
+        y, w, up, dn, p = chain(s, nu, n=n, lo=np.log(lo))
+        off, r = np.sqrt(up[:-1] * dn[1:]), np.sqrt(p)
+        lam, Q = np.linalg.eigh(np.diag(up + dn) - np.diag(off, 1) - np.diag(off, -1))
+        lam, Q = lam[1:], Q[:, 1:]                          # without the constant function
+        c, d = Q.T @ (r * (s * (1 / w - 1)) ** 2), Q.T @ (r * np.log(w))
+        return np.array([[2 * np.sum(c ** 2 * (t / lam + np.expm1(-lam * t) / lam ** 2)) / t ** 2,
+                          8 * nu / t + 8 * np.sum(d ** 2 * np.expm1(-lam * t)) / t ** 2] for t in T])
+
+    T = (10, 40, 100)
+    for phi in (0., .6):
+        b, a = (both(SIG * (1 - phi), lo, T) for lo in (2e-4, 1e-4))
+        for t, (l1, r1), (l2, r2) in zip(T, a, b):
+            left, right = 2 * l1 - l2, 2 * r1 - r2
+            log(f"  phi={phi}, T={t:3d}: {left:.6f} ({l2:.6f} and {l1:.6f} at the two ends) against {right:.6f}; "
+                f"standard deviation {right**.5:.4f}, asymptotic {(8*nu/t)**.5:.4f}")
+            log.check(abs(left / right - 1) < .005, "equal within 0.5%")
+            log.check(right < 8 * nu / t, "below the asymptotic variance")
+
+
+# ------------------------------------------------------- sharp bound, Thm 5.4
+def N(x):
+    return .5 * (1 + erf(x / 2 ** .5))
+
+
+def G(w, v, k=1.):
+    y, r = -np.log(1 - w), v ** .5
+    return N((k * v / 2 + y) / r) - (1 - w) ** k * N((k * v / 2 - y) / r)
+
+
+def bound():
+    log = Log("bound")
+    w0, M = .3, 100000
+    log("Value of the market portfolio and of cash under an SDF against the bounds G_k(w0, s^2 T); w0 = .3, physical law simulated")
+    log(f"  G_1 at a gap of 16%: " + ", ".join(f"T={T}: {G(w0, SIG**2*T):.4f}" for T in (1, 5, 10, 30, 100, 1000)))
+    log.check(abs(G(w0, SIG ** 2 * 30) - .44) < .005 and G(w0, 1e4) - w0 < 1e-6, "44% at thirty years; limit w0")
+    rng = np.random.default_rng(11)
+    one = np.ones_like
+    # name, T, passive weight, flow, fraction of the GOP, volatility, orthogonal loading of the SDF
+    cases = [
+        ("tree, passive in cash, no flow, GOP", 5., lambda w, b: 0 * w, lambda w: 0 * w, lambda w: one(w), lambda b: SIG + 0 * b, 0.),
+        ("same, half of the GOP", 5., lambda w, b: 0 * w, lambda w: 0 * w, lambda w: .5 * one(w), lambda b: SIG + 0 * b, 0.),
+        ("random passive weight and volatility, flow, f=.8, SDF loads on second factor", 5., lambda w, b: -.5 * (1 + np.tanh(b)),
+         lambda w: .05 * w, lambda w: .8 * one(w), lambda b: .16 + .08 * np.tanh(b) ** 2, .2),
+        ("passive weight rises with the share of active capital, flow", 5., lambda w, b: .5 * w, lambda w: .02 * one(w),
+         lambda w: 1.2 * one(w), lambda b: .16 + .08 * np.tanh(b) ** 2, 0.),
+    ]
+    for j, (name, T, ph, fl, fr, vol, orth) in enumerate(cases):
+        lw, lv, lz, b, t = np.full(M, np.log(w0)), np.zeros(M), np.zeros(M), np.zeros(M), np.zeros(M)
+        gap = 9.
+        while (k := np.nonzero(t < T)[0]).size:
+            w = np.exp(lw[k])
+            sg, p = vol(b[k]), ph(w, b[k])
+            a = 1 + (1 / w - 1) * (1 - p)
+            f, th = fr(w), sg * (a - 1)
+            lam = sg * a / f
+            gap = min(gap, ((1 - p) * sg).min())
+            d = np.minimum(np.minimum(.02, .004 / np.maximum(lam, th) ** 2), T - t[k] + 1e-15)
+            z, z2 = np.sqrt(d) * rng.standard_normal((2, len(k)))
+            lv[k] += (sg * lam - .5 * sg ** 2) * d + sg * z
+            lz[k] -= .5 * (lam ** 2 + orth ** 2) * d + lam * z + orth * z2
+            lw[k] = np.minimum(lw[k] + (th * (lam - sg) - .5 * th ** 2 - fl(w)) * d + th * z, -1e-12)
+            b[k] += z2
+            t[k] += d
+        for lab, x in (("market", np.exp(lz + lv)), ("cash", np.exp(lz))):
+            m, se, g = x.mean(), x.std() / M ** .5, G(w0, gap ** 2 * T)
+            log(f"  {name}: {lab} {m:.4f} (s.e. {se:.4f}), smallest gap {gap:.3f}, bound {g:.4f}")
+            log.check(m < g + 3 * se + .003, "not above the bound")
+            if j < 2 and lab == "market":
+                log.check(abs(m - g) < 3 * se + .003, "bound attained")
+    log("Levered passive capital (remark after Theorem 5.4): dS = S(S-1) dB under the SDF Z = 1, gap 1")
+    for T in (1., 5.):
+        n = 1500
+        dt, x = T / n, np.full(M, -np.log(1 - w0))      # x = -log(1 - 1/S), a diffusion that stays positive
+        for _ in range(n):
+            c = x + (1 / np.expm1(x) - 1 / x + .5) * dt + dt ** .5 * rng.standard_normal(M)
+            x = (c + np.sqrt(c * c + 4 * dt)) / 2
+        r = w0 / -np.expm1(-x)
+        log(f"  T={T:.0f}: E[S_T]/S_0 = {r.mean():.4f} (s.e. {r.std()/M**.5:.4f}), closed form {G(w0, T):.4f}")
+        log.check(abs(r.mean() - G(w0, T)) < 3 * r.std() / M ** .5 + .003, "equal")
+
+
+# -------------------------------------------------- clearing Jacobian, Thm 5.9
+def jacobian():
+    log = Log("jacobian")
+    rng = np.random.default_rng(5)
+
+    def solve(f, x):
+        for _ in range(60):
+            y = f(x)
+            H = np.empty((len(x), len(x)))
+            for i in range(len(x)):
+                h = 1e-6 * max(1, abs(x[i]))
+                e = np.zeros(len(x))
+                e[i] = h
+                H[:, i] = (f(x + e) - f(x - e)) / (2 * h)
+            step = np.linalg.solve(H, y)
+            x = x - step
+            if np.abs(step).max() < 1e-13 * np.abs(x).max():
+                break
+        return x
+
+    def curvature(Sig, W, eps, D):
+        s, v = (D @ Sig @ D) ** .5, Sig @ D
+        return Sig / W + (2 * eps) ** .5 / s * (Sig - np.outer(v, v) / s ** 2)
+
+    err, tight, own, sym, falls = [0, 0], 0, 0, 0, 0
+    trials = 150
+    for _ in range(trials):
+        n = rng.integers(2, 6)
+        X = rng.normal(size=(n, n))
+        Sig = .04 * X @ X.T / n + .005 * np.eye(n)
+        P, s1, W, eps, r = rng.uniform(5, 40, n), rng.uniform(0, .8), rng.uniform(5, 60), rng.uniform(1e-4, .1), .02
+        F = rng.normal(size=n)
+        D = (1 - s1) * P - F
+        n_ = rng.uniform(.2, .8, n) * np.sign(D)
+        J = []
+        for psi in (0., .05):
+            mg = 1 + r + Sig @ D / W + (2 * eps) ** .5 * Sig @ D / (D @ Sig @ D) ** .5 + psi * n_
+            Xbar, cap = mg * P, n_ @ D
+
+            def foc(x, F):                                # prices (and multiplier) that clear the market
+                p, q = x[:n], x[n] if psi else 0.
+                d = (1 - s1) * p - F
+                e = Xbar / p - 1 - r - Sig @ d / W - (2 * eps) ** .5 * Sig @ d / (d @ Sig @ d) ** .5 - q * n_
+                return np.append(e, n_ @ d - cap) if psi else e
+
+            x0, FD, h = np.append(P, psi) if psi else P, np.empty((n, n)), 1e-4
+            for i in range(n):
+                e = np.zeros(n)
+                e[i] = h
+                FD[:, i] = (np.log(solve(lambda x: foc(x, F + e), x0)[:n]) - np.log(solve(lambda x: foc(x, F - e), x0)[:n])) / (2 * h)
+            Ai = np.linalg.inv(curvature(Sig, W, eps, D))
+            if psi:
+                Ai = Ai - np.outer(Ai @ n_, Ai @ n_) / (n_ @ Ai @ n_)
+            Jt = np.linalg.inv((1 - s1) * np.diag(P) + Ai * mg)
+            err[bool(psi)] = max(err[bool(psi)], np.abs(FD - Jt).max() / np.abs(Jt).max())
+            S = Jt / mg
+            sym = max(sym, np.abs(S - S.T).max() / np.abs(S).max())
+            J.append((Ai, mg))
+        # same curvature and gross returns, with and without the constraint
+        free, bind = (np.diag(np.linalg.inv((1 - s1) * np.diag(P) + A * J[0][1])) for A in (J[0][0], J[1][0]))
+        tight += (bind < free - 1e-12).any()
+
+        def at(W_):                                       # W changes at given prices and flows, returns adjust
+            mg = 1 + r + Sig @ D / W_ + (2 * eps) ** .5 * Sig @ D / (D @ Sig @ D) ** .5
+            return np.linalg.inv((1 - s1) * np.diag(P) + np.linalg.inv(curvature(Sig, W_, eps, D)) * mg), mg
+
+        fixed = np.linalg.inv((1 - s1) * np.diag(P) + np.linalg.inv(curvature(Sig, .9 * W, eps, D)) * at(W)[1])
+        own += (np.diag(fixed) <= np.diag(at(W)[0])).any()
+        falls += (np.diag(at(.9 * W)[0]) <= np.diag(at(W)[0])).any()
+    log(f"Theorem 5.9(b),(c), {trials} random economies with 2 to 5 assets, central differences of market-clearing prices")
+    log.check(err[0] < 1e-5, f"slack collateral: largest relative error {err[0]:.1e}")
+    log.check(err[1] < 1e-5, f"binding collateral: largest relative error {err[1]:.1e}")
+    log.check(sym < 1e-10, f"J diag(mu_gross)^-1 symmetric: {sym:.1e}")
+    log.check(tight == 0, f"own impacts smaller under the binding constraint: {tight} economies")
+    log.check(own == 0, f"own impacts that do not rise as W_2 falls by 10%, gross returns given: {own} economies")
+    log(f"  the same with returns that adjust at given (P, F): {falls} economies (no general statement in the theorem)")
+    Si = np.array([[2., 1], [1, 2]])
+    J = [np.linalg.inv(np.eye(2) + 2 * W * Si) for W in (.2, .1)]
+    log(f"  two assets, Sigma^-1 = [[2,1],[1,2]], mu_gross = 2: W_2 from .2 to .1 moves the own impact from {J[0][0,0]:.5f} to {J[1][0,0]:.5f}, "
+        f"the cross impact in absolute value from {abs(J[0][0,1]):.5f} to {abs(J[1][0,1]):.5f}")
+    log.check(J[1][0, 0] > J[0][0, 0] and abs(J[1][0, 1]) < abs(J[0][0, 1]), "own impact rises, cross impact falls")
+
+
+PARTS = dict(average=average, clt=clt, variance=variance, peaks=peaks, decay=decay, measure=measure, bound=bound, tails=tails, pool=pool, jacobian=jacobian)
 if __name__ == "__main__":
     t0 = time.time()
     for k in sys.argv[1:] or PARTS:

@@ -154,12 +154,18 @@ that excess divergence can cause in the price of an unspanned claim.
       &\;=\; \sqrt{2\,\DDM(M)}\,\sigma^*_{U\perp h} + o\!\left(\sqrt{\DDM(M)}\right)
              \qquad (\DDM(M) \downarrow 0).
     \end{align}
+    The bound is sharp to first order. If \(U_\perp\) is bounded, for instance on a finite space,
+    \begin{equation}\label{eq:dispersion}
+      \sup\Big\{\big|\E^{\Qlaw}[U] - \E^{\Plaw^*}[U]\big| \;:\; \Qlaw \in \calC_{\mathrm{obs}},\ \DKL(\Qlaw\|\Plaw^*) \le d\Big\}
+      \;=\; \sigma^*_{U\perp h}\sqrt{2d} + o(\sqrt{d}) \qquad (d \downarrow 0).
+    \end{equation}
 \end{enumerate}
 \end{theorem}
 
 The integrability condition in part~(b) is needed. If \(U_\perp\) has lognormal right tails,
 the bound \eqref{eq:unspanned_dm_bound} fails, because infinitesimal KL perturbations can
-inflate \(\E^{\Qlaw_M}[U]\) arbitrarily.
+inflate \(\E^{\Qlaw_M}[U]\) arbitrarily. Equation \eqref{eq:dispersion} describes how far the prices of models with the same moments disperse around the
+minimum-entropy price. It does not say that this price is in the middle of the range, and in general it is not.
 
 \Cref{fig:dark_matter} shows how large the distortion becomes in practice. A 61-state
 distribution of equity returns is constrained to match the index price and the option-implied
@@ -305,10 +311,10 @@ of variance and tails, such as \(\mathcal{N}(\widehat{\mu}\Delta t, (1+\delta)\S
 with \(\tfrac{d}{2}(\delta - \log(1+\delta)) \le \varepsilon_{1-\alpha}\), which affect nonlinear
 payoffs such as \(X^2\) at first order in \(\sqrt{\varepsilon_{1-\alpha}}\). Second, the width
 \eqref{eq:merton_corridor} requires forward exposure to the estimated drifts. An independent
-residual with known mean carries no drift-estimation spread. Third, the recursion of
+residual with known mean carries no drift-estimation spread and has to be held fixed, since the full ball would tilt its law as well. Third, the recursion of
 \Cref{thm:time_consistency} with \(\varepsilon_t = \bar{\varepsilon}\,\Delta t\) allows a new law
-at every step, and its prices are strictly wider than those under uncertainty about a single
-constant drift.
+at every step. Its corridors are therefore at least as wide as those under uncertainty about a single
+constant drift, with equality for a fixed linear exposure to Gaussian risk, whose worst drift is the same at every step.
 
 \begin{figure}[htbp]
 \centering

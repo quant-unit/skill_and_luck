@@ -16,10 +16,11 @@ estimation error, and the distribution of wealth to peripheral
 The usual defense of this division of labor is that the frictionless benchmark is
 internally sound and that departures from it can be studied one at a time.
 \Cref{sec:layer3} removes the defense. Trading there is frictionless, the law \(\Plaw\) is known,
-and markets may be complete. It is enough that some investors hold persistently less of some risk than the
-market contains and that money does not flow back, on net, to those who carry it. Then no SDF prices the
-market portfolio: under every candidate its deflated value is a strict local martingale, a statement that follows from
-clearing alone. If market volatility is bounded, no risk-neutral measure exists. If active capital is growth-optimal, the
+and markets may be complete. It is enough that some investors persistently hold less of some risk than the
+market contains and that money does not return, on net, to those who carry it. Then no SDF prices the
+market portfolio. Under every candidate its deflated value is a strict local martingale, a statement that follows from
+clearing alone, and in the long run no SDF accounts for more of the price than the active share of wealth. If the others hold in
+the aggregate no more market risk than the market itself, no risk-neutral measure exists. If active capital is growth-optimal, the
 expected maximum of the price of risk is infinite on every horizon. The dual representation does not fail at the
 periphery, where frictions are. It fails at the center, for the market portfolio itself.
 
@@ -73,19 +74,21 @@ capital and for the portfolio of all other investors, so each test is also a tes
     At each date, expected excess returns should be linear in the covariance with the market
     portfolio \(m\), with a coefficient of one, and in the covariance with the gap \(m-p\), with a coefficient of
     \(1/w-1\). The second coefficient should rise when the wealth of active capital falls. The two are
-    identified unless passive weights are proportional to market weights.
+    identified unless passive weights are proportional to market weights. A test has to classify investors by their holdings and not by their
+    performance, measure \(w\), \(p\) and \(c\) without reference to average returns, and estimate premia from returns that were not used for the classification.
   \item \textbf{Sampling error of the price of scarcity (\Cref{thm:price_of_risk}(c)).}
     The fragility price of risk \(\Theta = (1/w-1)\,s\) can be computed from holdings and return covariances without
-    estimating expected returns. Over long samples of \(T\) years, the deviation of its mean square from twice the average flow should have a standard
-    deviation of \(\sqrt{8\nu/T}\) across markets, whatever their volatilities and passive portfolios. The mean itself
-    cannot be tested in a single market within a realistic sample.
+    estimating expected returns. Across markets with long samples of \(T\) years, the deviation of its mean square from twice the \emph{realized} average flow, \(2A_T/T\), should have
+    a standard deviation close to \(\sqrt{8\nu/T}\), whatever their volatilities and passive portfolios. The rate is asymptotic. Within a single market of realistic length the confidence band is wide.
   \item \textbf{Exponents that differ by two (\Cref{thm:critical}).}
-    If active capital holds a constant fraction of the growth-optimal portfolio, the tail exponent of its wealth share on a date
+    If active capital holds a constant fraction \(f < 2\) of the growth-optimal portfolio, and if the economy is stationary with a gap whose volatility is bounded
+    from below and above, the tail exponent of the active share on a date
     should exceed the exponent of its minimum within a period by two, whatever the assets, the flow and the
-    fraction. With heterogeneous active investors, exponents measured at moderate shares should overstate
-    the risk of extreme ones (\Cref{thm:cautious}).
+    fraction. At \(f = 2\) the minimum has a logarithmic tail. With heterogeneous active investors the extreme tail is that of the most cautious one
+    (\Cref{thm:cautious}), and an exponent measured at moderate shares need not reveal it.
   \item \textbf{Power-law tails of flow multipliers (\Cref{thm:stoch_crowding}).}
-    Where neither opportunities nor absorption per unit of wealth react to the active share, flow multipliers should
+    Where passive demand absorbs no flows, where neither opportunities nor active absorption per unit of wealth react to the active share, and where
+    \(0 < \nu < \Delta g\), flow multipliers should
     have a Pareto tail with index \(2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\), which falls when passive inflows \(\nu\) or
     the relative volatility \(\sigma_{\mathrm{rel}}\) rise.
 \end{enumerate}
@@ -93,25 +96,26 @@ Five predictions come from arbitrage capacity, primal valuation and calibration.
 \begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt,start=5]
   \item \textbf{Arbitrage capacity scales with the dislocation (\Cref{thm:ftap_fc}).}
     In cross-market dislocations \(\delta\) such as the Treasury basis, covered interest parity or ETF
-    spreads, traded in single orders or with permanent impact, the largest riskless profit should scale as
+    spreads, the largest riskless profit from an aggregate order in the hedged direction, net of its own impact and financing, should scale as
     \(\delta^2/\lambda\) under quadratic impact and as \(\delta^3/\eta^2\) under \(3/2\)-power impact.
   \item \textbf{Block markups and the hedging kink (\Cref{thm:finite_cap_expand,prop:gaussian_primal}).}
-    Markups on unspanned risk should grow linearly in \(q/W_0\). For exactly spanned Gaussian risk with locally
-    constant \((\Sigma,\varepsilon,\Lambda)\), hedge ratios should stay near \(100\%\) of the mean--variance hedge below
-    \(q_{\mathrm{crit}}\) and decay like \(1/q\) above it.
+    An institution that maximizes growth should charge a markup on unspanned risk that grows linearly in \(q/W_0\) for small blocks. An institution that quotes by
+    the benchmarked functional should hedge exactly spanned Gaussian risk in full below
+    \(q_{\mathrm{crit}}\) and by a ratio that decays like \(1/q\) far above it, at constant \((\Sigma,\varepsilon,\Lambda)\). The two are different hypotheses about how
+    quotes are formed.
   \item \textbf{Bid--ask corridors reflect sample length (\Cref{thm:merton_eps}).}
     For unspanned claims exposed to estimated drifts, corridors should scale as
-    \(\Delta t\sqrt{d/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\), and linearly with the horizon if innovations are i.i.d.\
+    \(\Delta t\sqrt{\chi^2_{d,1-\alpha}/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\), which for many estimated drifts grows like \(\sqrt{d}\), and linearly with the horizon if innovations are i.i.d.\
     and ambiguity is rectangular (\Cref{cor:linear_horizon}).
   \item \textbf{Binding collateral reprices the cross section (\Cref{thm:nasset_master}).}
     At given covariances and capitalization shares, a loss of intermediary capital \(W_{2,t}\) that makes
-    \(h_t^\top|D_{2,t}| \le W_{2,t}\) bind should raise \(\gamma_{\mathrm{eff}}\), add premia
-    \(\psi_{\mathrm{surv}}h_i\) on assets with high haircuts, and raise the price sensitivity in
-    \eqref{eq:ift_jacobian}.
-  \item \textbf{Calibration without dark matter has the smallest worst case (\Cref{prop:dark_matter,thm:fisher_pyth}(b)).}
-    Among models calibrated to the same liquid prices, the minimum-entropy law \(\Plaw^*\) minimizes the worst-case error on
-    unspanned tail claims. Against one particular law, the error need not rise with the dark-matter divergence
-    \(\DDM\).
+    \(h_t^\top|D_{2,t}| \le W_{2,t}\) bind strictly should raise \(\gamma_{\mathrm{eff}}\) and add \(\psi_{\mathrm{surv}}h_i\) to the premia of assets that
+    intermediaries hold long, most where haircuts are high. At equal capital and expected returns, no asset should react less to flows into the same asset
+    than under a slack constraint, by \eqref{eq:constrained_jacobian}. For the effect on the prices of other assets the theory predicts no sign.
+  \item \textbf{Disagreement about unspanned claims is limited by excess divergence (\Cref{prop:dark_matter,thm:fisher_pyth}(b)).}
+    Models that are calibrated to the same liquid prices and exceed the information in these prices by at most \(d\) nats can differ from the minimum-entropy price of
+    a claim by \(\sigma^*_{U\perp h}\sqrt{2d}\) to first order, and by no more. If the models used in a market carry similar amounts of such information for all claims, the dispersion of quotes across claims should line up with the residual volatility
+    \(\sigma^*_{U\perp h}\), and it should fall when a new liquid instrument reduces this volatility.
 \end{enumerate}
 
 % ------------------------------------------------------------------------------
@@ -121,10 +125,13 @@ Five predictions come from arbitrage capacity, primal valuation and calibration.
   \item \emph{Measurement.} The equilibrium results require a measured active share \(w\), net flow \(\nu\)
     and gap \(m-p\). Finding a proxy for growth-optimal capital is the first step toward rejecting or supporting
     them.
+  \item \emph{The origin of the gap.} \Cref{app:equilibrium} derives the gap and the flow from limits on the portfolios of some investors, and these limits are exogenous.
+    A theory of mandates and delegation that explains why such limits survive, although they cost a few percent of growth a year, would complete the argument.
   \item \emph{Endogenous volatility and flows.} We take the covariance of returns as given and let flows depend on the
     state in an arbitrary way. An equilibrium that also determines both, with elastic passive demand, entry of active
     capital and no-regret learning \citep{ShaferVovk2019}, would show when the gap closes in a trough and when
-    it does not. By \Cref{rem:closing_gap}, this decides whether the expected maximum is infinite.
+    it does not. In a steady state with growth-optimal active capital and a persistent outflow, the expected maximum of \(1/w\) is infinite in either case. Whether
+    the price of risk \(\Theta\) stays bounded depends on how fast the gap closes (\Cref{rem:closing_gap}).
   \item \emph{Existence with frictions.} The clearing Jacobian \eqref{eq:ift_jacobian} is local. Global existence,
     with execution costs \(\Lambda\) that are consistent with the prices they cause, is open.
   \item \emph{Computation.} For entropic martingale transport with frictions (\Cref{rem:femot}), attainment of the
