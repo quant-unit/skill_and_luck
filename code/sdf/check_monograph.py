@@ -238,14 +238,17 @@ def verify_section2() -> None:
         max_bond_diff = float(np.max(np.abs(A_th - A_base)) + np.max(np.abs(B_th - B_base)))
         assert max_bond_diff < 1e-13, f"Bond invariance violated: {max_bond_diff}"
         gamma_perm = c_eig * sig_x - lam_th
-        # Long-horizon bond holding-period log-return risk premium at maturity T=30:
-        # Innovation in log P_{t+1}^(T-1) is B_{T-1} * sig_x * eps_{t+1}
-        # Physical expected excess log return + 0.5 var = -Cov(m, r) = B_{T-1} * sig_x * lam_th
-        prem_30y = B_base[29] * sig_x * lam_th
-        # Equity claim with exposure beta_x = 0.18 to eps_{t+1}:
-        prem_eq = 0.18 * lam_th
+        # Long-horizon bond holding-period log expected gross-return ratio:
+        # log(E_t[R_{t+1}]/R_f) = B_{T-1} * sig_x * lam_th; arithmetic excess return = R_f * (exp(b*lam) - 1)
+        rf_0 = math.exp(delta0)
+        prem_30y_log = B_base[29] * sig_x * lam_th
+        prem_30y_arith = rf_0 * (math.exp(prem_30y_log) - 1.0)
+        # Equity claim with log-return exposure beta_x = 0.18 to eps_{t+1}:
+        prem_eq_log = 0.18 * lam_th
+        prem_eq_arith = rf_0 * (math.exp(prem_eq_log) - 1.0)
         log(f"  theta={th:+7.4f} => lam={lam_th:+7.4f}, gamma_perm={gamma_perm:+7.4f}, "
-            f"max|dBond|={max_bond_diff:.2e}, 30y-bond prem={prem_30y:+.4%}, eq-prem={prem_eq:+.4%}")
+            f"max|dBond|={max_bond_diff:.2e}, 30y-bond log-ratio={prem_30y_log:+.4%} (arith={prem_30y_arith:+.4%}), "
+            f"eq log-ratio={prem_eq_log:+.4%} (arith={prem_eq_arith:+.4%})")
 
     # Export curve of bond yields (identical) vs long-run physical bond risk premium across theta
     nonid_rows = []
@@ -844,12 +847,12 @@ def verify_section5() -> None:
     #       W_{k,t} = n_{k,t-1} * (P_t + D_t) + B_{k,t-1} * R_f + flow_{k,t}
     #   Solve exact market-clearing fixed point for P_t at every period t!
 
-    rng = np.random.default_rng(20261228)
+    # --- 4B. Theorem 5.2: Two-Pool Capital Ecology (Full 2x2 Factorial + Lagged Regimes) ---
+    log("\n[4B] Theorem 5.2: Two-Pool Capital Ecology (2x2 Factorial: Flow Shock x Minsky Cap)")
     T_sim = 5000
     g_D = 0.04 / 12.0               # monthly dividend growth (4% p.a.)
     sig_D = 0.06 / math.sqrt(12.0)  # smooth 6% annual fundamental cash-flow vol
     R_f = math.exp(0.02 / 12.0)
-    sig_flow = 0.024                # monthly reallocation flow shock in passive mandate
 
     phi_1 = 0.68                    # passive mandated equity weight
     v_star = 240.0                  # fundamental monthly P/D multiple (= 20x annual dividend)
@@ -858,137 +861,140 @@ def verify_section5() -> None:
     w_crit = 0.25                   # Minsky survival threshold for intermediary wealth share
     L_hi, L_lo = 3.00, 0.35         # leverage cap above vs. at distress floor
 
-    D = 1.0
-    P = v_star * D
-    # Initial wealth split: 72% passive, 28% elastic intermediary
-    W_tot0 = P / (0.72 * phi_1 + 0.28 * phi_2_bar)
-    W1 = 0.72 * W_tot0
-    W2 = 0.28 * W_tot0
-    n1 = (W1 * phi_1) / P
-    b1 = W1 - n1 * P
-    n2 = (W2 * phi_2_bar) / P
-    b2 = W2 - n2 * P
+    def run_ecology_spec(sig_flow: float, compress_cap: bool) -> dict:
+        rng = np.random.default_rng(20261228)
+        D = 1.0
+        P = v_star * D
+        W_tot0 = P / (0.72 * phi_1 + 0.28 * phi_2_bar)
+        W1 = 0.72 * W_tot0
+        W2 = 0.28 * W_tot0
+        n1 = (W1 * phi_1) / P
+        b1 = W1 - n1 * P
+        n2 = (W2 * phi_2_bar) / P
+        b2 = W2 - n2 * P
 
-    rets = np.zeros(T_sim)
-    div_gr = np.zeros(T_sim)
-    w2_hist = np.zeros(T_sim)
-    v_hist = np.zeros(T_sim)
-    mult_hist = np.zeros(T_sim)
-    bind_hist = np.zeros(T_sim)
+        rets = np.zeros(T_sim)
+        div_gr = np.zeros(T_sim)
+        w2_hist = np.zeros(T_sim)
+        v_hist = np.zeros(T_sim)
+        mult_hist = np.zeros(T_sim)
+        bind_hist = np.zeros(T_sim)
+        flow_state = 0.0
 
-    # Persistent passive-flow factor (AR(1) rho=0.88)
-    flow_state = 0.0
-    for t in range(T_sim):
-        eps_D = float(rng.standard_normal())
-        eps_F = float(rng.standard_normal())
-        D_new = D * math.exp(g_D + sig_D * eps_D)
-        div_gr[t] = g_D + sig_D * eps_D
-        flow_state = 0.88 * flow_state + sig_flow * eps_F
+        for t in range(T_sim):
+            eps_D = float(rng.standard_normal())
+            eps_F = float(rng.standard_normal())  # keep identical RNG stream across 2x2 cells
+            D_new = D * math.exp(g_D + sig_D * eps_D)
+            div_gr[t] = g_D + sig_D * eps_D
+            flow_state = 0.88 * flow_state + sig_flow * eps_F
 
-        def excess_demand(P_c: float) -> tuple[float, float, float, float, float, float]:
-            W1_c = max(1e-6, n1 * (P_c + D_new) + b1 * R_f)
-            W2_c = max(1e-6, n2 * (P_c + D_new) + b2 * R_f)
-            W_tot_c = W1_c + W2_c
-            w2_c = W2_c / W_tot_c
-            # Minsky survival deleveraging below w_crit
-            if w2_c >= w_crit:
-                L_cap = L_hi
-            else:
-                ratio_buf = max(0.0, (w2_c - 0.14) / (w_crit - 0.14))
-                L_cap = L_lo + (L_hi - L_lo) * (ratio_buf ** 2.2)
-            v_c = P_c / D_new
-            phi2_raw = phi_2_bar + zeta_arb * (v_star / v_c - 1.0)
-            phi2_c = min(max(phi2_raw, 0.0), L_cap)
-            bound_flag = 1.0 if (w2_c < w_crit and phi2_raw >= L_cap - 1e-9) else 0.0
-            phi1_eff = min(max(phi_1 + flow_state, 0.45), 0.90)
-            dem = W1_c * phi1_eff + W2_c * phi2_c
-            return dem - P_c, W1_c, W2_c, phi1_eff, phi2_c, bound_flag
+            def excess_demand(P_c: float) -> tuple[float, float, float, float, float, float]:
+                W1_c = max(1e-6, n1 * (P_c + D_new) + b1 * R_f)
+                W2_c = max(1e-6, n2 * (P_c + D_new) + b2 * R_f)
+                W_tot_c = W1_c + W2_c
+                w2_c = W2_c / W_tot_c
+                if (not compress_cap) or (w2_c >= w_crit):
+                    L_cap = L_hi
+                else:
+                    ratio_buf = max(0.0, (w2_c - 0.14) / (w_crit - 0.14))
+                    L_cap = L_lo + (L_hi - L_lo) * (ratio_buf ** 2.2)
+                v_c = P_c / D_new
+                phi2_raw = phi_2_bar + zeta_arb * (v_star / v_c - 1.0)
+                phi2_c = min(max(phi2_raw, 0.0), L_cap)
+                bound_flag = 1.0 if (w2_c < w_crit and phi2_raw >= L_cap - 1e-9) else 0.0
+                phi1_eff = min(max(phi_1 + flow_state, 0.45), 0.90)
+                dem = W1_c * phi1_eff + W2_c * phi2_c
+                return dem - P_c, W1_c, W2_c, phi1_eff, phi2_c, bound_flag
 
-        lo_p, hi_p = 0.15 * v_star * D_new, 5.0 * v_star * D_new
-        while excess_demand(lo_p)[0] < 0.0:
-            lo_p *= 0.5
-        while excess_demand(hi_p)[0] > 0.0:
-            hi_p *= 1.5
-        for _ in range(70):
-            mid_p = 0.5 * (lo_p + hi_p)
-            if excess_demand(mid_p)[0] > 0.0:
-                lo_p = mid_p
-            else:
-                hi_p = mid_p
-            if hi_p - lo_p < 1e-11 * max(1.0, mid_p):
-                break
-        P_new = 0.5 * (lo_p + hi_p)
-        ed, W1_new, W2_new, phi1_eff, phi2_new, bound_flag = excess_demand(P_new)
-        assert abs(ed) < 1e-7 * P_new, f"Clearing failure at t={t}: {ed}"
+            lo_p, hi_p = 0.15 * v_star * D_new, 5.0 * v_star * D_new
+            while excess_demand(lo_p)[0] < 0.0:
+                lo_p *= 0.5
+            while excess_demand(hi_p)[0] > 0.0:
+                hi_p *= 1.5
+            for _ in range(70):
+                mid_p = 0.5 * (lo_p + hi_p)
+                if excess_demand(mid_p)[0] > 0.0:
+                    lo_p = mid_p
+                else:
+                    hi_p = mid_p
+                if hi_p - lo_p < 1e-11 * max(1.0, mid_p):
+                    break
+            P_new = 0.5 * (lo_p + hi_p)
+            ed, W1_new, W2_new, phi1_eff, phi2_new, bound_flag = excess_demand(P_new)
+            assert abs(ed) < 1e-7 * P_new, f"Clearing failure at t={t}: {ed}"
 
-        ret_t = math.log((P_new + D_new) / P)
-        rets[t] = ret_t
-        w2_t = W2_new / (W1_new + W2_new)
-        w2_hist[t] = w2_t
-        v_hist[t] = P_new / D_new
-        bind_hist[t] = bound_flag
+            rets[t] = math.log((P_new + D_new) / P)
+            w2_hist[t] = W2_new / (W1_new + W2_new)
+            v_hist[t] = P_new / D_new
+            bind_hist[t] = bound_flag
 
-        # Local price elasticity multiplier M_el = d(log P) / d(F / P) = -1 / (d(dem - P)/dP)
-        dp = 1e-4 * P_new
-        ed_p = excess_demand(P_new + dp)[0]
-        ed_m = excess_demand(P_new - dp)[0]
-        d_ed_dP = (ed_p - ed_m) / (2.0 * dp)
-        mult_hist[t] = min(max(-1.0 / d_ed_dP, 0.3), 30.0)
+            dp = 1e-4 * P_new
+            d_ed_dP = (excess_demand(P_new + dp)[0] - excess_demand(P_new - dp)[0]) / (2.0 * dp)
+            mult_hist[t] = min(max(-1.0 / d_ed_dP, 0.3), 30.0)
 
-        # Post-clearing holdings (exact share clearing n1 + n2 = 1)
-        n1 = (W1_new * phi1_eff) / P_new
-        b1 = W1_new - n1 * P_new
-        n2 = (W2_new * phi2_new) / P_new
-        b2 = W2_new - n2 * P_new
-        # Stationary demographic inflows & consumption in cash:
-        W_tot_new = W1_new + W2_new
-        b1 += (0.019 / 12.0) * W_tot_new - (0.032 / 12.0) * W1_new
-        b2 += (0.0095 / 12.0) * W_tot_new - (0.048 / 12.0) * W2_new
+            n1 = (W1_new * phi1_eff) / P_new
+            b1 = W1_new - n1 * P_new
+            n2 = (W2_new * phi2_new) / P_new
+            b2 = W2_new - n2 * P_new
+            W_tot_new = W1_new + W2_new
+            b1 += (0.019 / 12.0) * W_tot_new - (0.032 / 12.0) * W1_new
+            b2 += (0.0095 / 12.0) * W_tot_new - (0.048 / 12.0) * W2_new
+            P, D = P_new, D_new
 
-        P = P_new
-        D = D_new
+        r_eval = rets[200:]
+        dg_eval = div_gr[200:]
+        w2_eval = w2_hist[200:]
+        w2_lag = w2_hist[199:-1]  # strictly pre-determined lagged state!
+        m_eval = mult_hist[200:]
+        b_eval = bind_hist[200:]
 
-    # Analyze simulation (after 200-step burn-in)
-    r_eval = rets[200:]
-    dg_eval = div_gr[200:]
-    w2_eval = w2_hist[200:]
-    m_eval = mult_hist[200:]
-    b_eval = bind_hist[200:]
+        vol_div = float(np.std(dg_eval) * math.sqrt(12.0))
+        vol_ret = float(np.std(r_eval) * math.sqrt(12.0))
+        r_c = r_eval - np.mean(r_eval)
+        sd_r = float(np.std(r_eval))
+        skew_r = float(np.mean(r_c**3) / (sd_r**3))
+        ex_kurt_r = float(np.mean(r_c**4) / (sd_r**4) - 3.0)
+        ac_abs = float(np.corrcoef(np.abs(r_eval[:-1]), np.abs(r_eval[1:]))[0, 1])
 
-    vol_div = float(np.std(dg_eval) * math.sqrt(12.0))
-    vol_ret = float(np.std(r_eval) * math.sqrt(12.0))
-    r_c = r_eval - np.mean(r_eval)
-    sd_r = float(np.std(r_eval))
-    skew_r = float(np.mean(r_c**3) / (sd_r**3))
-    ex_kurt_r = float(np.mean(r_c**4) / (sd_r**4) - 3.0)
-    ac_abs = float(np.corrcoef(np.abs(r_eval[:-1]), np.abs(r_eval[1:]))[0, 1])
+        X_reg = np.column_stack([np.ones(len(r_eval) - 1), np.log(v_hist[200:-1] / v_star), w2_eval[:-1]])
+        y_reg = r_eval[1:]
+        beta_reg = np.linalg.lstsq(X_reg, y_reg, rcond=None)[0]
+        r2_pred = 1.0 - float(np.var(y_reg - X_reg @ beta_reg) / np.var(y_reg))
 
-    # Conditional return predictability from valuation multiple v_t & wealth share w2_t (constant SDF test)
-    X_reg = np.column_stack([np.ones(len(r_eval) - 1), np.log(v_hist[200:-1] / v_star), w2_eval[:-1]])
-    y_reg = r_eval[1:]
-    beta_reg = np.linalg.lstsq(X_reg, y_reg, rcond=None)[0]
-    y_hat = X_reg @ beta_reg
-    r2_pred = 1.0 - float(np.var(y_reg - y_hat) / np.var(y_reg))
-    # Regime comparison: unconstrained (w2 >= w_crit) vs Minsky-stressed (w2 < w_crit)
-    mask_stress = w2_eval < w_crit
-    stress_frac = float(np.mean(mask_stress))
-    vol_calm = float(np.std(r_eval[~mask_stress]) * math.sqrt(12.0))
-    vol_stress = float(np.std(r_eval[mask_stress]) * math.sqrt(12.0)) if np.any(mask_stress) else float("nan")
-    m_calm = float(np.mean(m_eval[~mask_stress]))
-    m_stress = float(np.mean(m_eval[mask_stress])) if np.any(mask_stress) else float("nan")
-    corr_ret_div = float(np.corrcoef(r_eval, dg_eval)[0, 1])
+        mask_lag = w2_lag < w_crit
+        mask_contemp = w2_eval < w_crit
+        return dict(
+            vol_div=vol_div, vol_ret=vol_ret, skew=skew_r, kurt=ex_kurt_r, ac_abs=ac_abs,
+            corr_div=float(np.corrcoef(r_eval, dg_eval)[0, 1]), r2_pred=r2_pred,
+            stress_months=int(np.sum(mask_contemp)), bind_months=int(np.sum(b_eval > 0.5)),
+            lag_stress_frac=float(np.mean(mask_lag)),
+            vol_calm_lag=float(np.std(r_eval[~mask_lag]) * math.sqrt(12.0)) if np.any(~mask_lag) else float("nan"),
+            vol_stress_lag=float(np.std(r_eval[mask_lag]) * math.sqrt(12.0)) if np.any(mask_lag) else float("nan"),
+            m_calm_lag=float(np.mean(m_eval[~mask_lag])) if np.any(~mask_lag) else float("nan"),
+            m_stress_lag=float(np.mean(m_eval[mask_lag])) if np.any(mask_lag) else float("nan"),
+            w2_hist=w2_hist, mult_hist=mult_hist, v_hist=v_hist,
+        )
 
-    log(f"  Fundamental i.i.d. Gaussian dividend vol = {vol_div:.2%}, endogenous return vol = {vol_ret:.2%} "
-        f"(excess vol ratio = {vol_ret/vol_div:.2f}x)")
-    log(f"  Return moments: skewness = {skew_r:+.3f}, excess kurtosis = {ex_kurt_r:+.3f}, "
-        f"Corr(|r_t|,|r_{{t+1}}|) = {ac_abs:+.3f}")
-    log(f"  Corr(return, dividend shock) = {corr_ret_div:.3f}, 1m predictability R^2(log v, w2) = {r2_pred:.2%}")
-    log(f"  Minsky stress regime (w2 < {w_crit:.2f}): frequency = {stress_frac:.2%}")
-    log(f"  Calm regime:   ann vol = {vol_calm:.2%}, mean multiplier M_el = {m_calm:.2f}x")
-    log(f"  Stress regime: ann vol = {vol_stress:.2%}, mean multiplier M_el = {m_stress:.2f}x")
+    res_main = run_ecology_spec(0.024, True)
+    res_nocap = run_ecology_spec(0.024, False)
+    res_noflow = run_ecology_spec(0.0, True)
+    res_noflow_nocap = run_ecology_spec(0.0, False)
 
-    # Export a clean 240-month (20-year) illustrative window containing a stress episode for plotting
-    # Find a 240-month window with clear stress excursion
+    for lbl, res in [
+        ("Gaussian div + flow (sig_f=0.024) + Minsky cap", res_main),
+        ("Gaussian div + flow (sig_f=0.024) + Fixed cap ", res_nocap),
+        ("Gaussian div only   (sig_f=0.000) + Minsky cap", res_noflow),
+        ("Gaussian div only   (sig_f=0.000) + Fixed cap ", res_noflow_nocap),
+    ]:
+        log(f"  [{lbl}] vol={res['vol_ret']:.2%} (div={res['vol_div']:.2%}), skew={res['skew']:+.3f}, "
+            f"kurt={res['kurt']:+.3f}, ac(|r|)={res['ac_abs']:+.3f}, R2={res['r2_pred']:.2%}, "
+            f"low-w2={res['stress_months']}, bind={res['bind_months']}")
+    log(f"  [Main spec lagged predictive regimes w2_{{t-1}} < {w_crit:.2f}]: freq={res_main['lag_stress_frac']:.2%}, "
+        f"calm vol={res_main['vol_calm_lag']:.2%} (M_el={res_main['m_calm_lag']:.2f}x) vs "
+        f"stress vol={res_main['vol_stress_lag']:.2%} (M_el={res_main['m_stress_lag']:.2f}x), "
+        f"corr(r,d)={res_main['corr_div']:.3f}")
+
+    w2_hist, mult_hist, v_hist = res_main["w2_hist"], res_main["mult_hist"], res_main["v_hist"]
     best_start = 200
     best_score = -1.0
     for s0 in range(200, T_sim - 250, 20):
@@ -1109,7 +1115,7 @@ def verify_dark_matter() -> None:
 
 
 def main() -> None:
-    log("Beyond the Stochastic Discount Factor (v2) — Monograph Verification Suite")
+    log("Beyond the Stochastic Discount Factor (v4) — Monograph Verification Suite")
     log(f"NumPy {np.__version__} | Output dir: {RES_DIR}")
     verify_section2()
     verify_section3()
@@ -1123,7 +1129,15 @@ def main() -> None:
     v2.verify_finite_capital_primal(log)
     v2.verify_stochastic_crowding_out(log)
     v2.verify_closed_loop_nasset(log)
-    log("\nALL V1 + V2 ASSERTIONS PASSED.")
+    import check_v3_audit as v3
+    v3.verify_v3_ftap_and_slicing(log)
+    v3.verify_v3_rmt_feasible_bias(log)
+    v3.verify_v3_layer2_extensions(log)
+    v3.verify_v3_ergodic_bimodality(log)
+    v3.verify_v3_fisher_pythagorean(log)
+    import check_v4_referee as v4
+    v4.verify_v4_referee_regressions(log)
+    log("\nALL V1 + V2 + V3 + V4 ASSERTIONS PASSED.")
     out_txt = RES_DIR / "monograph.txt"
     with open(out_txt, "w") as f:
         f.write("\n".join(LOG_LINES) + "\n")

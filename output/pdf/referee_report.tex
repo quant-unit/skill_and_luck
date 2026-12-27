@@ -1,0 +1,437 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.93in,bottom=.88in,headheight=23pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{microtype,booktabs,tabularx,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{172735}
+\definecolor{muted}{HTML}{415B6B}
+\definecolor{line}{HTML}{B8C6CC}
+\definecolor{red}{HTML}{9F2622}
+\definecolor{blue}{HTML}{075D73}
+\definecolor{gold}{HTML}{8A4908}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,bookmarksopen=true,pdftitle={Referee report on Beyond the Stochastic Discount Factor}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}\textbf{REFEREE REPORT}\quad / \quad Beyond the Stochastic Discount Factor}
+\fancyhead[R]{\small\sffamily\color{muted}27 December 2026 draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}\hyperlink{lookup}{Index of results and proofs}\qquad All manuscript citations refer to the 52-page draft.}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom\linespread{1.105}\selectfont
+\DeclareMathOperator{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sub}[1]{\par\medskip{\large\sffamily\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pg\thepage}%
+{\small\sffamily\bfseries\color{blue}#1\par}\vspace{-2pt}%
+{\fontsize{21}{23}\selectfont\sffamily\bfseries #2\par}\vspace{2pt}}
+\newcommand{\entry}[5]{\par\addvspace{11pt}\hypertarget{#2#3}{}{\sffamily\bfseries\large\textcolor{#1}{#2 #3}\hspace{.7em}#4\par}\nobreak\vspace{-4pt}{\small\sffamily\color{muted}#5\par}\nobreak}
+\newcommand{\F}[3]{\entry{red}{Fatal}{#1}{#2}{#3}}
+\newcommand{\M}[3]{\entry{gold}{Major}{#1}{#2}{#3}}
+\newcommand{\n}[3]{\entry{blue}{Minor}{#1}{#2}{#3}}
+\newcommand{\src}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Editorial decision}{start}
+{\sffamily\small\bfseries\color{blue}EDITORIAL DECISION\quad / \quad APPLIED PROBABILITY AND ECONOMETRICS\par}
+{\sffamily\fontsize{26}{29}\selectfont\bfseries Beyond the Stochastic Discount Factor\par}
+{\sffamily\Large\bfseries\color{red}Reject at both journals\par}
+The central objects disagree even in a two-state economy. The supposed tangent to the institution's value assigns a negative ask to the zero claim. The purported equilibrium then replaces the institution's objective, assumes a trading response, and asserts a price derivative. The stress example violates complementary slackness.
+
+For \emph{Annals of Applied Probability}, the decisive objections include failure of attainment, a duality gap with two terminal states, and a false necessity theorem. For \emph{Econometrica}, the model supplies neither an equilibrium mapping from primitives to prices nor an identification argument for the physical law. Correcting a few hypotheses would leave both problems in place.
+
+\sub{Scope and locator convention}
+I checked all 29 named theorems, propositions and corollaries in Sections 2--7 against Appendix A. I rebuilt the 52-page manuscript separately and compared the page content streams with the supplied PDF. All 52 match. Parenthesized numbers refer to manuscript equations. For unnumbered claims I give the result and part, plus the relevant numbered equation where one exists. Appendix references include printed pages. The accompanying Python file reproduces selected tests, including the two tables central to the equilibrium argument.
+
+\textbf{Fatal} means a counterexample or missing derivation defeats a central claim. \textbf{Major} means a result needs substantive changes or the claimed contribution exceeds the evidence. \textbf{Minor} denotes a localized correction. The first five report pages give the grounds for rejection. The \hyperlink{lookup}{result index} links to all 9 fatal, 43 major and 10 minor findings.
+
+\F{01}{The five conditions are not necessary}{Theorem 2.10 (L1)--(L5), pp. 14--15, unnumbered. See (1), p. 3, Fig. 1, p. 6, and A.1, p. 43.}
+At each node of a binary tree let the two physical probabilities be $1/2$. Let the bond pay one and let the two traded Arrow prices be $a(w_t)$ and $1-a(w_t)$, where $a(w)=1/4+w/2$ and $w_t$ is an observed changing wealth share. The unique kernel is
+\[
+ M_{t,t+1}=(2a(w_t),\,2[1-a(w_t)]).
+\]
+It is positive, normalized and observable. Products give time-consistent prices by conditioning. Its dependence on wealth shares violates (L5). The construction even permits a contemporaneous flow response through $w_t$. The theorem quantifies over financial markets and imposes no equilibrium restriction excluding this one.
+
+Replacing $1/2$ by an unknown $p\in(0,1)$ changes the density to $(a/p,(1-a)/(1-p))$ while the replicating prices remain observable. This separates existence from estimation in (L4). The word \emph{operational} has no mathematical definition. The known-probability example already defeats necessity without that ambiguity. Appendix A cites earlier results which contain no such implication.
+
+\pg{GROUNDS FOR REJECTION\quad / \quad LAYER II}{The growth program and its alleged tangent}
+\F{02}{The baseline need not have an optimizer}{Theorem 4.2(a), (23)--(24), p. 19. Admissibility, p. 18. A.3, p. 43.}
+Set $W_0=R_f=p_0=1$, $C=0$, $\varepsilon=0$, $Y=(0,2)$ with probabilities $(0.1,0.9)$, and $\underline W=1/2$. The asset is nonredundant and admits strictly positive state prices. The strict floor imposes $-1/2<\theta<1/2$. The objective and its derivative are
+\[
+ g(\theta)=.1\log(1-\theta)+.9\log(1+\theta),\qquad
+ g'(\theta)=(.8-\theta)/(1-\theta^2)>0.
+\]
+Its finite supremum is excluded. The logarithm has no singularity at a positive floor. Sion's theorem cannot turn a bounded maximizing sequence into an admissible maximizer. A closed positive floor, feasible initial capital and an explicit treatment of binding constraints would change the theorem and its marginal pricing rule.
+
+The alternative hypothesis fails independently. With $W_0=R_f=p_0=1$, $Y=3$ and $C(\theta)=|\theta|$, the cost is coercive. Wealth for $\theta\ge0$ is $1+\theta$, so (23) is infinite. Require a net recession bound, for example superlinear cost for bounded payoffs. The parenthetical truncation argument also needs a limit theorem, including attainment on the measure side when the log is unbounded below.
+
+\F{03}{The benchmarked ask and bid cross at zero}{Theorems 4.2(b) and 4.6, (24)--(25), pp. 19--20, (28)--(30), pp. 21--22. A.3, pp. 44--45.}
+Take $W_0=R_f=1$, $p_0=1/2$, $\varepsilon=\underline W=0$, $C(\theta)=\theta^2/2$, $Y=(0,2)$ and probabilities $(5,13)/18$. At $\theta^*=1/2$ wealth is $(5,13)/8$. The first-order condition $\E[(Y-1)/W_T^*]=0$ and strict concavity certify the interior optimum. The frictionless quotes also admit positive state prices.
+
+By (24), both zero-claim prices are zero. Setting $S_T^*=W_T^*$ as instructed gives $\E[Y/S_T^*]=8/9$. Equations (28) and (30) therefore give
+\[
+ \Pi^+(0;q)=-\tfrac12(8/9-1/2)^2=-49/648,\qquad
+ \Pi^-(0;q)=49/648.
+\]
+All integrability and dual feasibility conditions hold. The gap comes from reoptimizing the entire hedge at its original cost and omitting the marginal cash normalization in (25). Increments cost $C(\theta^*+h)-C(\theta^*)$. For (30), ordering at zero requires $\inf_M C^*(\E_0[MY]-p_0)=0$. Under that condition convexity in the liability gives ordering everywhere. Finite dual feasibility alone imposes no such normalization. Even with this correction the differentiation problem on the next page remains.
+
+\pg{GROUNDS FOR REJECTION\quad / \quad LAYERS II AND III}{Two changes of model invalidate the pricing chain}
+\F{04}{The ambiguity limit fails even at zero trading cost}{Theorem 4.2(b), (25), pp. 19--20. Equations (28)--(30), p. 22. Theorem 7.1(4), p. 36. A.3, pp. 44--45, A.6, p. 48.}
+Set $W_0=R_f=p_0=1$, $Y=(1/2,2)$, $C=0$ and $\underline W=0$. Let $P_0=(1/9,8/9)$ and set $\varepsilon=\KL(P_*\Vert P_0)$ for $P_*=(1/3,2/3)$. The largest feasible low-state mass is $1/3$. Consequently $P_*$ minimizes expected log wealth at the all-stock portfolio $\theta=1$. Conversely $\E_*[(Y-1)/Y]=0$, so this is a saddle with $S_T^*=Y$.
+
+A sure unit costs exactly one on both sides of (24) for every size by cash substitution. The calibration constraint in (30) is vacuous because $Y/S_T^*=1$. Its bid for cash is at most $\E_0[1/Y]=2/3$. Increasing $W_0$ leaves the optimal return unchanged. Thus even the frictionless, infinite-capital limit claimed on p. 36 fails. Taking all KL laws in place of saddle laws changes the value. A benchmark-denominated cash account would also need explicit calibration.
+
+\F{05}{The master equation is false for exact log demand}{Theorem 5.6, pp. 30--31, (48), p. 31. Theorem 7.1(7), p. 37. A.4, p. 47, first two unnumbered displays, and A.6, p. 48.}
+Use the paper's own single-active-investor limit. There is one unit of stock priced at one, $W_2=1$, $R_f=1$, zero ambiguity, flows and costs, and slack collateral. Its gross total return is $R=(1/2,3/2)$ with probabilities $(1/4,3/4)$. Positive dividends and ex-dividend prices can split either payoff equally. Exact Layer II demand maximizes $\E\log(1+D(R-1))$. At $D=1$ the derivative is $1-\E[1/R]=0$. The objective is strictly concave, both wealth states are positive, and the stock and cash markets clear. Yet
+\[
+ \E[R-1]=1/4\qquad\text{while (48) requires}\qquad \Var(R)=3/16 .
+\]
+This test also works with a passive holder by scaling active wealth and its allocation proportionately. Page 47 starts from a mean--variance objective with a norm penalty. No error estimate links it to (23). A literal second-order expansion of $\log(1+z)$ uses $\E z^2$, which includes $(\E z)^2$. The KL support function of linear Gaussian risk does not evaluate worst-case log wealth. Even the usual CAPM allows the price of covariance risk $(\E R_m-R_f)/\Var(R_m)$ to differ from one. The example gives $4/3$.
+
+A further hypothesis is hidden in the transition from (32) to (48). Holding $\varepsilon$, hedge exposures and the relevant covariance fixed while setting $\Lambda=k\Sigma/W_2$ yields a conditional proportionality. An equilibrium shock can change all these quantities. Even $\gamma_{\rm eff}$ can fall when $W_2$ falls if the residual equity capitalization falls faster.
+
+\pg{GROUNDS FOR REJECTION\quad / \quad EQUILIBRIUM}{The clearing derivative and the stress experiment}
+\F{06}{The proof assumes the response needed to close the model}{Theorem 5.6, (37)--(38), p. 25, (48), p. 31. Figure 1, p. 6. A.4, p. 47, last four lines of the proof.}
+For a flow perturbation, clearing implies
+\[
+ dD_2=(1-s_1)dP-P\,ds_1-dF.
+\]
+The substitution $\Delta D_2=-\Delta F$ drops two terms while allowing prices to move. A net trade also requires inherited shares marked at current prices. The proof never defines $\Delta D_2$ in those units. An identity for a residual holding conditional on $P$ supplies no price Jacobian.
+
+Write $H(P,F)=P-D_1(P,F)-D_2(P,F)-F$. A differentiable regular solution satisfies $P_F=(I-D_{1,P}-D_{2,P})^{-1}(I+D_{1,F}+D_{2,F})$. No functions for the dependence of return moments, marked wealth, constraints and impact on prices are supplied. Even holding $\Sigma$ fixed, the derivative of the ambiguity term, divided by $\sqrt{2\varepsilon}$, contains
+\[
+ \frac{\Sigma}{s}-\frac{(\Sigma D)(\Sigma D)^\top}{s^3},
+ \qquad s^2=D^\top\Sigma D .
+\]
+It is generally not proportional to $\Sigma$. A price response need not be symmetric, whereas a quadratic cost uses a symmetric Hessian. Supply a price and execution model, an equilibrium existence argument and a fixed point for the impact feedback, or withdraw the claimed derivation of $\Lambda$ and $q_{\rm crit}$.
+
+\F{07}{The reported stress equilibrium violates its own KKT system}{Table 3 and (48), p. 31. A.4, p. 47. \code{code/sdf/check_v2_breakthroughs.py}, lines 539--586.}
+The stated data give $\Delta F=(1.2,.8,-.9,-.7,-.4)$ and $h=(.15,.25,.20,.50,.45)$. In stress $D_2=.32P-\Delta F=(11.6,7.2,6.66,2.94,3.6)$. Direct substitution gives
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Regime & $W_2$ & $h^\top|D_2|$ & Slack & Imposed $\psi$ & $\psi\times$slack\\\midrule
+Calm &40&11.0625&28.9375&0&0\\
+Stress&18&7.9620&10.0380&.045&.45171\\\bottomrule
+\end{tabular}
+\end{center}
+Complementary slackness forces $\psi=0$. The attributed 225 bp for SmallIlliq cannot occur at these holdings. The code inputs $\psi$ and evaluates the right side. It also uses $\Lambda=.5\Sigma/W_2$ in the flow term but $\Sigma_{11}/W_2$ for the hedge. The indicated SmallIlliq--MegaCap correlation is .50, incompatible with exact one-asset spanning. The reported thresholds assume unit exposure and zero residual. They cannot verify that hedge.
+
+\pg{GROUNDS FOR REJECTION\quad / \quad CONVEX DUALITY}{The two extensions of the capacity identity}
+\F{08}{No negative recession slope does not imply finite capacity}{Theorem 2.8(b), last sentence, pp. 12--13, following (12). A.1, p. 42, after the bipolar argument.}
+Take one asset with $Y_T=0$, $p=-1$ and $C(x)=|x|-\log(1+|x|)$. This is finite, closed, convex and nonnegative, with $C(0)=0$. Then $K_0=\R$ and $C^\infty(d)=|d|$. Hence $-d+|d|\ge0$ on $K_0$, while for $x>0$ the extraction is $\log(1+x)\uparrow\infty$. One can equivalently reverse both the position and price signs.
+
+The conjugate at the required boundary point is infinite even though that point is in the closure of its domain. Strict recession positivity on nonzero feasible directions suffices here. The finite-dimensional argument for (12) with everywhere-finite superlinear $C$ does not imply this extension.
+
+\F{09}{The multiperiod formula can have an infinite duality gap}{Proposition 2.9(b), (15), p. 14. A.1, p. 43, two-line reference to Pennanen.}
+Use the cited cash-flow superhedging convention with no separate cash account. At date zero buy $\theta=(x,y,z)$ at total cost $-x$. At date one liquidate with trade $a=-\theta$ in two equally probable states. Specify total costs
+\[
+ S_1^A(a)=\operatorname{dist}(-a,K),\quad S_1^B(a)=-a_y,\qquad
+ K=\{(x,y,z):y,z\ge0,\ yz\ge x^2\}.
+\]
+These are finite adapted convex costs of the stated form $p\cdot a+C(a)$ with nonnegative $C$ vanishing at zero. Terminal solvency requires $\theta\in K$ and $y\le0$, hence $x=0$. Capacity is zero.
+
+In (15) put $v=M\tilde p$. Finite penalty requires $v_0=-e_x$, $v_1^B=-M_1^B e_y$ and $v_1^A\in K^*$, the positive dual cone. The last condition follows by testing the conjugate on $-K$. It holds also at zero weight, where $v=0$. Martingality forces $v_{1,z}^A=0$. A vector in $K^*$ with zero $z$ component has zero $x$ component, by testing $(\pm t,1,t^2)$. Thus $\E v_{1,x}=0\ne-1$. The right side is infinite.
+
+The missing closedness is visible directly. Positions $(1,\delta,1/\delta)$ extract one with a shortfall tending to zero. The same counterexample works for two periods. Insert a date with no new information and the same linear cost as at date zero. An interim self-financing trade cannot reduce $x$, and martingality would still require the same date-zero expectation of the final vector. A cash account would change both the primal and the martingale constraints. The result needs a specified market and a closedness argument before it can invoke a support-function formula.
+
+\pg{MAJOR FINDINGS\quad / \quad SECTION 2}{Projection, bubbles and changes of measure}
+\M{01}{Strict positivity can give a closed price interval}{Theorem 2.1(c), p. 7, unnumbered. Pricing equation (1), p. 3. A.1, p. 40.}
+Let $U$ be uniform on $(0,1)$, $Z=1+\log U$, $\mathcal X=Z^\perp\subset L^2$, $p(x)=\E x$ and $Y=Z$. The bond is traded, $\E Z=0$, $\E Z^2=1$ and every representing variable is $1+tZ$. It is strictly positive a.s. exactly for $-1\le t\le0$. Both endpoints are allowed since $Z<1$ a.s. and has no lower bound. The resulting prices fill $[-1,0]$. Each endpoint gives a strictly positive extension to all of $L^2$. Convexity yields an interval, with no openness conclusion. The stated hypotheses do not even guarantee a positive representative. Restrict the openness assertion to a suitable finite market with existence.
+
+\M{02}{A deflator discount is confused with a traded price}{Theorem 2.3(b)--(c), (2) and the paragraph beneath it, p. 8. A.1, p. 40.}
+In the Bessel example, $f(t,r)=2\Phi_{\rm N}(r/\sqrt{T-t})-1$ solves $f_t+f_{rr}/2=0$. Holding $f_r(t,R_t)$ units of the traded Bessel process and the balance in cash gives $df=f_r\,dR$, with terminal value one a.s. The cost is $f(0,R_0)<1$. Borrow this cost at zero interest. The gain is bounded below and ends strictly positive. Thus the description as arbitrage-free is false under ordinary admissibility. Specify a narrower notion if intended. Equation (2) computes the cheaper hedge, while the traded bond still costs one.
+
+Conversely, a market with cash and a traded inverse Bessel process under its original law has a local martingale measure already. A strict local martingale stock is compatible with NFLVR and a normalized cash kernel. The bubble exclusion in (L3), p. 14, needs a separate argument.
+
+The integral on p. 40 establishes an expectation in this model. It does not prove general attainability of every benchmarked conditional expectation under $\mathrm{NA}_1$, or minimal valuation across arbitrary incomplete markets. Also NFLVR alone does not turn a selected signed Riesz representative into a probability density, as Remark 2.2 demonstrates.
+
+\M{03}{The entropy calculation uses the wrong reference law}{Theorem 2.4(a), (3), p. 8. A.1, p. 40. Figure 2, p. 9.}
+Take independent fair signs $U_1,U_2$, $e^{\varepsilon_i}=1+aU_i$, $M_1=1$, $M_2=1+bU_1U_2$, with $0<a,b<1$. Each error is independent of its own kernel and the true kernels are conditionally normalized. Yet $\E_Q L_2=1+ba^2$. The alleged likelihood need not even integrate to one under $Q$. Entropy requires $\E_Q[L_T\log L_T]$. Require an appropriate product law under $Q$ and normalization. Equation (3) is a physical relative error with a finite second moment. Calling it a Hansen--Jagannathan distance without a pricing set or a projection is unjustified.
+
+\pg{MAJOR FINDINGS\quad / \quad SECTION 2}{What changes when the physical drift changes}
+\M{04}{The reported return premium is on the wrong scale}{Theorem 2.4(b), (4), p. 9. Figure 3, p. 10. A.1, p. 41. \code{check_monograph.py}, lines 241--246.}
+For a one-period lognormal holding return with innovation loading $b$ and price of risk $\lambda$, the Euler equation gives $\E_t R/R_f=\exp(b\lambda)$. Thus arithmetic excess return is $R_f(e^{b\lambda}-1)$. The code computes $b\lambda$, the log of the expected gross-return ratio. Even expected log excess return subtracts $b^2/2$. For the bond use $b=B_{T-1}\sigma_x$. No equity payoff law appears in the theorem. Only the conditional pricing operator at a fixed state is invariant. The stationary physical mean of $x$ moves with $\mu_x/(1-\phi)$.
+
+\M{05}{Forced liquidation uses the tower property}{Theorem 2.4(c), (5), p. 9. A.1, p. 41.}
+The cash-flow stream now pays $(1-\lambda)V_1^{\rm lin}$ on liquidation at date one and $X_2$ on survival at date two. Applying the same linear pricing operators to that stream gives exactly (5) by iterated conditioning. The liquidation trigger depends on the claim, so the composite map can be nonlinear. Strict loss needs positive discounted recovery on the event, integrability and, if $\mathcal F_0$ is nontrivial, positive conditional event probability wherever strictness is asserted. The holder's constrained optimum is never derived.
+
+\M{06}{Novikov does not fix a common risk-neutral law}{Theorem 2.5(a)--(b), p. 10, unnumbered part (a) and (6). A.1, p. 41.}
+On one Brownian space put $\sigma=1$, $r_t=\mathbf1_{\{W_t>0\}}$, and $\mu_t^{(a)}=r_t+a$. Each constant market price of risk satisfies Novikov. Under $Q_a$, $W_t=W_t^{Q_a}-at$, so $Q_a(r_t=1)=\Phi_{\rm N}(-a\sqrt t)$. Coupling with a common $Q$-Brownian motion shows the discounted unit bond price increases strictly with $a$. The discounted bond payoff is bounded and hedgeable in this one-factor Brownian filtration. The displayed SDE on p. 41 hides the law of its coefficients.
+
+Even for deterministic coefficients the measures on the original space can differ. Equality of stock laws needs a common well-posed risk-neutral model for the relevant state. Opposite constant Sharpe ratios give identical optimal growth rates, and finite-horizon geometric wealth never hits zero. There is no ruin definition or infinite-horizon hypothesis. The identity (6) requires integrable products and proves unrestricted observational equivalence only. A fixed parametric utility family need not contain $M/L$.
+
+\pg{MAJOR FINDINGS\quad / \quad ESTIMATION AND PRIORITY}{The Gaussian result and Kan--Zhou}
+\M{07}{The stated asymptotics omit the signal sequence}{Theorem 2.6(b), (9)--(10), p. 11. Figure 4(a), p. 15. A.1, pp. 41--42.}
+The index $N$ changes the parameter space. Take $\Sigma_N=I_N$, $\mu_N=\mathbf 1$. The last term of the finite second-moment display on p. 42 tends to $c/(1-c)^3$, since $\theta_{*,N}^2=N$. Equation (10) omits this positive amount. For example, at $c=1/2$ the asserted limit is one and the actual limit is five. A bounded convergent signal with positive finite limit would avoid the problem.
+
+Page 41 asserts concentration from first moments. One needs control of inverse sample covariance quadratic forms, for example by conditioning on the eigenvalues, using rotational invariance, and controlling the bottom eigenvalue away from zero at fixed $c<1$. A subsequent limit $c\uparrow1$ is an iterated limit. A joint approach to the singular boundary needs its own rates. At $T=120,N=105$ the exact and fixed-ratio variances are about $939$ and $576$.
+
+\M{08}{The feasible plug-in does not solve sample pricing}{Theorem 2.6, (7)--(10), p. 11. Abstract, p. 1. A.1, pp. 41--42.}
+With the stipulated unbiased covariance,
+\[
+ T^{-1}\sum_{t=1}^T \widehat M_{\rm feas}(r_t)r_t
+ =\widehat\mu-\frac{T-1}{T}\widehat\Sigma\widehat b=\widehat\mu/T.
+\]
+Use the empirical covariance with divisor $T$ or multiply the slope by $T/(T-1)$ for the empirical Riesz solution. That changes the finite constants. The oracle-centered version uses unavailable $\mu$. Distinguish both from the actual empirical pricing kernel. Positive scalar rescaling cannot change correlation, but it does change variance, bias and expected loss. The claim that regularization must come from the proposed economics does not follow.
+
+\M{09}{The cubic variance factor is already in portfolio theory}{Theorem 2.6(a)--(b), (7)--(10), p. 11. A.1, p. 41. Abstract, p. 1, and conclusion, p. 38.}
+\src{10.1017/S0022109000004129}{Kan and Zhou (2007)}, p. 628, (18)--(19), supply the two inverse moments. Their (24)--(27), pp. 630--632, handle the divisor change and the estimated mean. Their (41)--(44), p. 635, identify the quadratic risk term and scalar efficiency. The negative quadratic term of (41), after rescaling, gives (7). Its cross term yields (8) by expansion. Equation (44) is an expected-utility efficiency ratio. It has the stated fixed-ratio limit, without itself proving convergence of random correlations. Isolate feasible centering and any independently proved concentration result as the incremental claims.
+
+\pg{MAJOR FINDINGS\quad / \quad MARKET FRICTIONS}{What the capacity duality actually measures}
+\M{10}{The definition switches between dated consumption and terminal wealth}{Definition 2.7 and Theorem 2.8(a),(d), (11)--(13), pp. 12--13. A.1, pp. 42--43.}
+Without cash transfer, take $Y_T=0$, $p=-1$, $C(x)=x^2/2$. Capacity is $1/2$ yet every terminal portfolio payoff is zero. A date-zero receipt violates a ban on free consumption at any date. To violate terminal $\mathrm{NA}_1$ one must exhibit a nonzero nonnegative terminal claim superhedgeable from every positive initial capital. Specify storage or a bond and the wealth family. A bond also changes capacity. For $Y=1,p=1/2,C(x)=x^2/2$, (11) gives zero while (13) with $R_f=1$ gives $1/8$.
+
+The compact-budget proof concerns a single aggregate order. If separate executions each pay the same cost schedule, splitting into $n$ copies costs $nC(x/n)$, which tends to zero for quadratic cost. The applicability of NUPBR therefore depends on admissible strategies. The description of every classical FTAP on pp. 11--12 also conflates NFLVR with $\mathrm{NA}_1$ despite the distinction on p. 8.
+
+\M{11}{The Pennanen results are both broader and more qualified}{Theorem 2.8(b),(d) and Proposition 2.9(b), (12)--(15), pp. 12--14. A.1, pp. 42--43.}
+\src{10.1007/s00780-009-0118-8}{Pennanen (2011)}, Theorems 5.2 and 5.4, pp. 71--72, already treats positive deflators for marginal and recession models. The converses carry finiteness and closure conditions. Lemma A.1, p. 76, gives a support-function bound and its equality condition. \src{10.1007/s10107-012-0573-4}{Pennanen (2012)}, Theorem 1 and Lemma 4, pp. 174--175, separates closedness under a linear recession-strategy condition from support-function evaluation under integrability. This is precisely the separation missing in (15). Use the perspective $(M_t S_t)^*(v_t)$ with the appropriate zero-weight convention, and specify liquidation, constraints and integrability.
+
+Equation (12) is a direct one-period specialization with a finite-dimensional closure argument. The new label and elementary conjugates do not establish an equilibrium invariant. For $Y=1$, $p=0$, $C(x)=x^2/2$, the strictly positive infimum is zero and unattained. The manuscript's $\delta$ formulation accommodates this fact. It cannot provide an exact positive calibrator. For general $C$, the zero-cost example on p. 13 has finite capacity but infinite strictly positive dual infimum, defeating the proposed hierarchy outside its continuity assumptions.
+
+\pg{MAJOR FINDINGS\quad / \quad EXECUTION AND ACCOUNTING}{Slicing, turnover and the Layer I interface}
+\M{12}{The patient coefficient presupposes a trading schedule}{Proposition 2.9(a), (14), pp. 13--14. A.1, p. 43. \code{check_v3_audit.py}, lines 150--180.}
+\src{10.1080/14697688.2015.1040056}{Donier et al. (2015)}, p. 1113, (9), (12)--(15), give the propagator and constant-rate regimes. In the slow linear approximation the execution cost, up to a positive constant, is
+\[
+ \int_0^T\!\int_0^t m(t)m(s)(t-s)^{-1/2}\,ds\,dt.
+\]
+At constant rate its first variation has weight proportional to $g(t)=\sqrt t+\sqrt{T-t}$. The volume-preserving perturbation $\bar g-g(t)$ has strictly negative directional derivative proportional to $-\int(g-\bar g)^2dt$. A sufficiently small perturbation preserves nonnegative rates. The cost conjugated on p. 43 is therefore not the optimized cost over schedules. For constant rate the patient expression is a leading approximation, with quadratic behavior at zero contradicting the asserted universal loss of $C^2$ there.
+
+The urgent correction follows to first order from Donier et al., p. 1121, (57)--(59). Evaluating the perturbation at $Q_0=\mathcal L u^2/2$ gives $JT|u|$. A uniform remainder and optimizer control are missing. The code substitutes both formulas and checks the zero-time leading term. A mechanical execution surplus also needs a locked spread and a hedge before it is riskless cash under (11). Vanishing liquidity cost for a continuous finite-variation strategy alone does not establish that the mispricing can be captured by that strategy.
+
+\M{13}{The three layers do not share a self-financing identity}{Definition 3.1, pp. 15--16. (16)--(19), pp. 16--17. (22)--(24), pp. 18--19. (34), p. 24. (37)--(38), p. 25. A.2, p. 43.}
+Equation (19) assumes $S_{i,t+1}=S_{i,t}R_{i,t+1}$. With fixed shares, $S=P$ and paid dividends, $P_{i,t}R_{i,t+1}=P_{i,t+1}+D_{i,t+1}$. Equal unchanged prices and unequal dividends leave capitalization weights unchanged while total-return weights move. Reinvestment, issuance and external flows require an explicit reconciliation. Neither the diversity gain nor (16) determines demand.
+
+The admissible set on p. 18 omits the haircut inequality. Equation (38) credits frictionless returns at one rate without execution debits, funding asymmetry or liquidation. A closure requires cash accounts, inherited units, collateral and a budget for external demand. The funding operator cannot be recovered by naming a feasible set in (34).
+
+\pg{MAJOR FINDINGS\quad / \quad LAYER II}{Indifference pricing and the uniqueness claim}
+\M{14}{Joint convexity is false for both ask definitions}{Theorems 4.2(a) and 4.6, (24), p. 19, (28)--(30), p. 22. A.3, pp. 43 and 45.}
+In cash units with $R_f=S_T^*=1$, no risky trading and a deterministic payoff $X=x$, both asks are $qx$. At $(x,q)=(1,3)$ and $(3,1)$ the values are three. At the midpoint the value is four. The proof on p. 43 uses the convex variable $qX$, then switches to the pair $(X,q)$. State convexity in total liability or separate convexity. A superlevel set of the value function need not be the entire closed epigraph if the compensation infimum is excluded.
+
+\M{15}{The envelope argument needs the local feasible graph}{Theorem 4.2(b), (25), pp. 19--20. Remark 4.3, p. 20. A.3, p. 44.}
+The minimization defining $F$ runs over the entire ball. Only the active set at the base point enters its derivative. Differentiability at active measures alone does not license the quoted Danskin step with a moving strict constraint. Establish local uniform expansions or a saddle sensitivity theorem with compactness, and justify the derivative of the reservation root. At an interior common saddle one can bound the optimized value above with supporting planes and below with admissible perturbations. Show the bounds match. Laws in a KL ball can vanish on states. Uniqueness under one such law does not give common almost-sure control.
+
+\M{16}{Equation (27) specializes an existing result}{Theorem 4.4, (26)--(27), p. 20. Corollary 4.5, pp. 20--21. A.3, p. 44.}
+\src{10.1214/105051606000000529}{Kramkov and S\^irbu (2006)}, Theorem 8, pp. 2181--2182, (121)--(123), and Theorem A.1, pp. 2187--2188, (138)--(141), already give the orthogonal residual and reservation-price Hessian. For logarithmic utility the risk-tolerance wealth equals optimal wealth, the tilted density equals one and $u''/u'=-1/W_0$. Substitution gives (27) with the stated sign change. The finite-state calculation tests this specialization. It cannot establish a new semimartingale theorem.
+
+Specify the admissible wealth class, value finiteness (their (19)), and normalized traded-gain space. Explain how the borrowed assumptions carry over from the one-period problem to continuous time. For (26), explicitly keep the optimum slack relative to the actual floor. A positive essential infimum alone does not mean a positive buffer above a positive floor. Replicable claims have zero residual at finite capital. The post-theorem claim that finite capital alone breaks one-price valuation fails already for cash.
+
+\pg{MAJOR FINDINGS\quad / \quad CONVEX PRICING}{What the dual formula can and cannot imply}
+\M{17}{The utility characterization fixes its conclusion in a premise}{Corollary 4.5(ii)--(iii), pp. 20--21, following (27). A.3, p. 44.}
+Requiring $-U'(w)/U''(w)=w$ at all attainable wealths already forces $U'(w)=c/w$. Constant-wealth markets with varying endowments suffice. Universal replicability is a weaker condition. \src{10.1214/105051606000000529}{Kramkov and S\^irbu}, Theorem 7, p. 2179, treats every \emph{finite} model under specified endpoint assumptions. Their Theorem 9(5), pp. 2182--2183, requires Assumptions 1 and 4 for full rank. Duplicate claims or a bond give a singular matrix. The corollary must retain that qualification.
+
+If equality to wealth is deleted, the distortion ODE on p. 44 allows $1/U'=w/c+b$. State the Inada condition used to remove $b$. Solvency by itself is not that condition. CRRA with constant optimal wealth also has zero distortion in that market, so distinguish a universal property from a pointwise comparison.
+
+\M{18}{The acceptability formula gives two values for the same payoff}{Remark 4.7, p. 22, unnumbered display following (30). Theorem 7.1(4), p. 36. A.6, p. 48.}
+For $Z=0$ every radius passes the first definition, giving $+\infty$, while the log-mgf formula gives zero. For $Z\ge0$ with $\Pr(Z=0)=a\in(0,1)$ the two answers are $+\infty$ and $-\log a$. Since $\theta=0$ is allowed, the stated $\gamma^*$ is infinite under the first definition. The code returns infinity for nonnegative payoffs, then tests only six nonzero positions and a different hedge, $(Y-R_fp)/R^*$ instead of $Y/R^*-p$ (\code{check_v3_audit.py}, lines 385--417).
+
+\src{10.1142/S0219024910006157}{Madan and Cherny (2010)}, pp. 1155--1156, (2.8)--(2.16), already give the intersection of test measures and calibrated measures for linear hedging. Explicitly exclude zero hedge payoffs when repairing the threshold, including redundant portfolios. Proportional spreads destroy that linear hedge space.
+
+\M{19}{The finite-capital attribution of (30) is unsupported}{Theorem 4.6 and Remark 4.7, (28)--(30), p. 22. A.3, pp. 44--45.}
+\src{10.1007/s007800200072}{F\"ollmer and Schied (2002)}, Theorem 6, p. 435, Propositions 16 and 20, pp. 443 and 446, give the robust penalty, constrained trading penalty and penalty addition. Here the KL constraint supplies an indicator and the execution cost a conjugate. For fixed $S^*$ the formula contains no separate $W_0$. A KL-restricted family also gives only a subset of unrestricted consistent price systems. Exact recovery requires a set equality or a proof of equal extrema.
+
+\pg{MAJOR FINDINGS\quad / \quad DYNAMIC VALUATION}{Gaussian hedging and recursive consistency}
+\M{20}{The Gaussian example can require infinite capital}{Proposition 4.8, (31)--(33), p. 23. Figure 6, p. 24. A.3, p. 45. See (24), p. 19.}
+Let $R_f=S_T^*=1$, $Y$ Gaussian with mean $p_0$ and positive variance, and $X$ independent standard normal. The all-cash baseline is optimal. Every $qX-\theta Y$ for $q>0$ has unbounded upper support, so no finite $c$ permits survival. Equation (24) has infinite ask, whereas (31) gives $\sqrt{2\varepsilon}$ per unit. The Gaussian problem is a separate risk functional. The original boundedness restriction excludes this example from Theorem 4.2, which is exactly why a transfer theorem is needed.
+
+At zero residual variance the optimizer in (29) for $\varepsilon>0$ escapes to $\beta=\infty$. The tilt written on p. 45 is undefined at full replication. Derive the mean ellipsoid by the entropy bound for arbitrary linear projections and exponential tilts of the vector. A single tilted constant residual cannot generate the ellipsoid.
+
+\M{21}{The Bellman proof reverses curvature and omits normalization}{Theorem 4.9, (34)--(35), p. 24. A.3, p. 45.}
+The ask is convex. With no trades and a KL ball containing both point masses it is the maximum of the two state values. It cannot be concave. Use the utility convention $U(V)=-\widetilde{\mathcal T}(-V)$ and address $\widetilde{\mathcal T}(0)$, which can be strictly negative by Fatal 03. \src{10.1214/EJP.v11-302}{Cheridito, Delbaen and Kupper (2006)}, Definition 3.1, p. 62, includes normalization. Their Proposition 4.9, p. 83, Theorems 4.19 and 4.22, pp. 92 and 95, and Sections 5.2--5.3 already treat composition, penalties and stopping. Backward composition of fixed maps is associative. It does not derive (34) from the wealth-dependent problem (24).
+
+\M{22}{The conditional dual requires measurability and pasting}{Theorem 4.9(b), (34)--(35), p. 24. A.3, p. 45.}
+Specify regular kernels or conditional densities, measurable constraint graphs and costs, integrable benchmarked payoffs, admissible measurable controls, essential extrema and measurable near-optimizers. Prove locality and stability under conditional concatenation, including zero-density histories. Abstract continuity on bounded values does not supply these hypotheses on the trading problem. If collateral depends on the value being computed, even translation invariance needs a new proof. A floor applied by a maximum defines an obstacle. Its value need not keep any trading portfolio solvent. A stopping dual must state the payoff at stopping and stop the penalty accumulation as well.
+
+\pg{MAJOR FINDINGS\quad / \quad HORIZONS AND CLEARING}{Stationarity is too weak for the claimed dynamics}
+\M{23}{A stationary counterexample to the linear horizon formula}{Corollary 4.10, (36), p. 25. A.3, p. 45.}
+Draw $A=1$ or $2$ with equal probability once. Set $e_{u,t}=A U_t$ for i.i.d. fair signs $U_t$ and use independent fair signs for the futures. Take $b_u=1,b_m=0$, a trivial initial information set and thereafter the observed history. These are stationary martingale differences with the asserted conditional mean independence. The first absolute innovation reveals $A$.
+
+For $T=2$, the last-step premium is $A\sqrt{2\varepsilon}+O(\varepsilon)$. At the first step its mean contributes $\E A\sqrt{2\varepsilon}$, while the first shock contributes $\sqrt{\E A^2}\sqrt{2\varepsilon}$. The finite-state KL expansion follows by Taylor expansion of the log-mgf. The total leading coefficient is $1.5+\sqrt{2.5}$, strictly below $2\sqrt{2.5}$ in (36). Require a constant conditional innovation law, centering, conditional orthogonality given the history and the unspanned innovation, and a nonzero finite premium. At $\varepsilon=0$ or $b_u=0$ the asserted $\Theta(T)$ fails. The two-point approximation establishes a Brownian limit only. Finite meshes have different values.
+
+\M{24}{The denominator can vanish or move in the opposite direction}{Theorem 5.1, (39), p. 26. A.4, p. 46.}
+Log elasticities need positive demands and the inverse requires differentiability and $1-\sum D'_k\ne0$. All-equity passive mandates can make it zero. At a binding cap even one-sided derivatives may differ. The fixed-weight calculation uses $W_k'(P)=n_k$, requiring a specified marking convention. For fixed absorption coefficients the denominator is $w_a\widehat\zeta_a+(1-w_a)\widehat\zeta_p$. If $\widehat\zeta_p>0$, the multiplier stays finite as $w_a\downarrow0$. If $\widehat\zeta_p>\widehat\zeta_a$, the multiplier falls. The appendix proves no part (b).
+
+\M{25}{Return predictability cannot exclude a dividend-only kernel}{Theorem 5.2(a), p. 26, unnumbered. Equations (37)--(39), pp. 25--26. A.4, p. 46.}
+The required condition is $\E_t[M(G)R_{t+1}]=1$ for dividend growth $G$. Choose bounded nonconstant $M(G)>0$ with $\E M=1$, and $Z=1-kM$, $k=\E M/\E M^2$. Then $\E[MZ]=0$ but $\E Z>0$. For small positive nonconstant predictable $a_t$, $R=1+a_t Z$ has changing conditional mean and volatility and is priced by this same kernel. This refutes the exact inference used on p. 46. A model-specific counterexample follows.
+
+\pg{MAJOR FINDINGS\quad / \quad EQUILIBRIUM EVIDENCE}{What drives the simulated crises}
+\M{26}{The stated clearing system permits a constant multiple}{Theorem 5.2(a)--(b), p. 26. Equations (37)--(38), p. 25. A.4, p. 46.}
+Let $G=D_{t+1}/D_t$ have the specified i.i.d. lognormal law. Set $P_t=v^*D_t$, $u_t=0$, both target weights $1/2$, and a compressing cap always above $1/2$. Let $R_f=(1+1/v^*)\E G$. Compute both wealth paths by (38) with zero pool inflows and returns $(1+1/v^*)G$. Specify the external flow process from the dividend history by $F_t=v^*D_t-(W_{1,t}+W_{2,t})/2$, where these wealth paths are the explicit products of the preceding return factors. This defines an adapted input before solving clearing. Nothing requires independence of flows. Initial wealth can give $F_0=0$.
+
+Then (37) clears and $M=1/R_f$ prices both assets. Log returns are i.i.d. Gaussian. To induce a threshold crossing, add a deterministic inflow to pool 1, use the same flow construction with updated wealth, and keep the cap slack. A compressing cap need never bind. Even when it binds, $\partial_P w_2$ need not be positive. Excluding these examples requires substantive restrictions on flows and a conditional pricing argument.
+
+\M{27}{Table 2 attributes a second shock to dividends}{Table 2, p. 26. Figure 7, p. 27. Equations (37)--(39), pp. 25--26. A.4, p. 46.}
+\code{code/sdf/check_monograph.py}, lines 847--905, adds an independent innovation to an AR(1) mandate with persistence .88 and shock scale .024. Lines 939--946 also apply transfers. I retained seed 20261228, both random draws each month, 5,000 months and the 200-month burn-in. A fixed cap means $L_{\max}=3$. The results are single-seed comparisons.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Flow scale & Cap & Ann.\ vol. & Excess kurt. & Lag 1 of $|r|$ & Stress months\\\midrule
+.024 & Compressing &16.18\%&2.629&.218&614\\
+.024 & Fixed &12.64\%&.090&.018&0\\
+0 & Compressing &2.42\%&.361&.014&4,800\\
+0 & Fixed &2.93\%&.417&.045&3,775\\\bottomrule
+\end{tabular}
+\end{center}
+The 16.18\% result needs the omitted shock in this experiment. Only 368 of the 614 low-share months have a binding cap. The stress statistics use contemporaneous shares (lines 972--978), so realized losses help classify their own regime. A predictive test would use lagged states. The simulation neither proves a distributional theorem nor identifies the effect of constraints in isolation.
+
+\pg{MAJOR FINDINGS\quad / \quad WEALTH SELECTION}{The stationary distribution belongs to another model}
+\M{28}{No equilibrium generates the stated diffusion coefficients}{Theorems 5.3--5.4, (40)--(45), pp. 27--28. Equations (37)--(39), pp. 25--26, and (48), p. 31. A.4, pp. 46--47.}
+The deterministic and stochastic selection experiments prescribe growth and relative volatility. The price system does not generate them. With unchanged coefficients in (41) one can choose different demands and multipliers in (39). Conversely the leverage, state dependence, transaction costs and ambiguity in (48) should affect relative drift and diffusion. No consistency condition connects the experiments.
+
+Even the transformation $M_{\rm el}=\zeta_1^{-1}(1+1/Y)$ requires $\zeta_1$ to be a constant \emph{wealth-normalized} absorption and $\widehat\zeta_2=0$. A passive all-equity mandate gives $D'_2=s_2$ under the marking assumption of Theorem 5.1. Thus $\widehat\zeta_2=1-s_2/w_2$, generally nonzero when total wealth differs from equity capitalization. Its contribution to the capitalization-weighted denominator can vanish while its wealth-normalized contribution does not. Impose these restrictions or withdraw the equilibrium interpretation of (44)--(45).
+
+\M{29}{Time averages do not establish the asserted marginal limit}{Theorem 5.4(c)(iv), (41)--(43), pp. 27--28. A.4, p. 46.}
+At $\nu=\Delta g$, a fraction-of-time statement is a Ces\`aro result. The claimed convergence in probability needs an additional argument. For $\sigma=\sigma_{\rm rel}$ and fixed $Y_0>0$, solving the reciprocal equation and reversing Brownian increments gives
+\[
+  Y_t^{-1}\ \stackrel{d}{=}\ Y_0^{-1}e^{-\sigma B_t}
+       +\nu\int_0^t e^{-\sigma B_s}\,ds .
+\]
+The integral diverges almost surely by Brownian occupation below zero. This supplies the missing marginal argument. In the recurrent regimes $Y_\infty$ denotes a random variable with the invariant law. It cannot denote an almost-sure limit of the diffusion.
+
+\M{30}{The crisis pole and the infinite mean have different boundaries}{Corollary 5.5(a)--(b), (44)--(47), pp. 28--29. Figure 8, p. 29. A.4, pp. 46--47.}
+At $\alpha=1$ the density tends to $\beta<\infty$ while $\E[1/Y]=\infty$. The pole requires $\alpha<1$. The pole-plus-mode criterion in (47) is a density calculation for a particular coordinate. The log-ratio density is proportional to $\exp(\alpha u-\beta e^u)$, strictly log-concave. A claim about long crisis durations would need hitting or exit times. Multiplying both drift and variance rates by the same positive constant preserves the density while changing every physical time scale.
+
+\pg{MAJOR FINDINGS\quad / \quad INFORMATION AND PRIORITY}{Stationary shape and economic identification}
+\M{31}{A similar density shape does not nest a macroeconomic equilibrium}{Corollary 5.5, (46)--(47), pp. 28--29. Figure 8, p. 29. Theorem 7.1(7), p. 37. A.4, pp. 46--47, A.6, p. 48.}
+\src{10.1257/aer.104.2.379}{Brunnermeier and Sannikov (2014)}, pp. 400--402, discuss the stationary density, Figure 4 and Proposition 3. Their proposition makes analytical statements about existence and boundary behavior. Calling the precedent simply numerical misdescribes it. Their state dynamics reflect equilibrium portfolios, valuations and risk sharing. This manuscript imposes two geometric wealth processes with a transfer and then changes variables. The discriminant in the manuscript is a criterion for the transformed density in (46). No parameter mapping, convergence of controls or matching price process establishes the asserted economic nesting. The same objection applies to the leap from a margin term in (48) to entire intermediary models.
+
+\M{32}{The proposed physical calibration imports pricing restrictions}{Section 6.1 and Theorem 6.1, (49)--(50), p. 32. See (6), p. 10, and Proposition 7.2(a), p. 37. A.5, p. 47.}
+With zero rates, a binary up-state Arrow security can cost $.4$ under physical probabilities $(.8,.2)$ and kernel $(.5,3)$. Treating the observed price as a physical up probability forces $.4$ even if the historical law is exactly right. This is the belief--discounting ambiguity in (6). Futures and options ordinarily constrain discounted pricing moments. A physical moment requires a justified conversion or an additional identifying restriction. The minimum-entropy convention supplies neither.
+
+The same issue appears already in (20), p. 18. An aggregate price gives one scalar equation for $H$ strip rates. Even observed strip prices require physical cash-flow expectations to infer those rates. Include terminal resale or a zero terminal value and explain additivity in a theory of nonlinear block quotes.
+
+\M{33}{The entropy decomposition is a pre-existing projection identity}{Theorem 6.1 and Proposition 6.2, (49)--(51), p. 32. A.5, p. 47.}
+\href{https://web.mit.edu/course/6/6.291/www/handouts/csiszar_Idiv.pdf}{Csisz\'ar (1975)}, Corollary 3.1, case A, and Theorem 3.3, pp. 153--156, provide the projection framework. For equalities, $\log(dP^*/dP_0)$ is affine in $h$, so all calibrated laws integrate it to the same value. Renaming the residual divergence cannot establish that it measures misspecification. The inequality extension also needs an existing finite projection. General convexity alone cannot guarantee one, as the next example shows.
+
+\pg{MAJOR FINDINGS\quad / \quad INFORMATION AND PRIORITY}{Two tail counterexamples and the Fisher comparison}
+\M{34}{Smooth likelihoods and finite covariance do not imply projection}{Theorem 6.3(a), (52), p. 33. A.5, p. 47. Compare Theorem 6.1, (49)--(50), p. 32.}
+Let $h$ be lognormal and $dQ_\epsilon/dP_0=1+\epsilon(\mathbf1_{\{h>1\}}-P_0(h>1))$. This is a smooth bounded likelihood perturbation with positive Fisher information and nonzero moment derivative. Its mean target exceeds $m=\E_0 h$ by some $d>0$ for every fixed small $\epsilon>0$. Put
+\[
+ P_n=(1-a_n)P_0+a_n P_0(\cdot\mid h>n),\qquad
+ a_n=\frac{d}{\E_0[h\mid h>n]-m}.
+\]
+It meets the target exactly. By convexity $\KL(P_n\Vert P_0)\le a_n\log(1/P_0(h>n))=O(\log^2 n/n)$. The infimum is zero and unattained. The example also applies to the closed numerical constraint $\E h\ge m+d$. Equation (52) needs local exponential integrability, existence and justified differentiation of moments and entropy. Importing Theorem 6.1 explicitly would exclude this example. In the rank-deficient case specify the convention when a direction keeps every observable moment unchanged and the denominator is identically zero.
+
+\M{35}{Finite residual variance cannot support the claimed local bound}{Theorem 6.3(b), (53), p. 33. A.5, pp. 47--48.}
+Use $P^*=P_0$ with a Bernoulli observable independent of a lognormal $U$. Then $U_\perp=U-\E U$ has finite variance but its positive mgf is infinite at every positive argument. Mix $P^*$ with $P^*(\cdot\mid U>n)$ at weight $n^{-1/2}$. The observable moments stay fixed, divergence tends to zero and the expectation difference grows at least as $(n-\E U)/\sqrt n$. The variational inequality can be vacuous. The expansion and the economic claim are false. Require a two-sided exponential neighborhood and meaningful expectations under candidate laws.
+
+\M{36}{The generalized eigenvalue matches only under additional restrictions}{Theorem 6.3(a), (52), pp. 32--33. A.5, p. 47. Abstract, p. 1, and conclusion, p. 38.}
+\src{10.1111/jofi.13317}{Chen, Dou and Kogan (2024)} compare baseline and full structural restrictions. Their \href{https://www.nber.org/system/files/working_papers/w26418/w26418.pdf}{NBER working version} (Definition 1 and equations (23)--(30)) uses long-run moment covariance and adjusts for nuisance parameters. Here the numerator uses full likelihood information and the baseline uses a static moment projection. Show $I_B=I_{\rm obs}$ and $I_F=I_{\rm tot}$, e.g. under correctly matched i.i.d. efficient moments spanning the score with nuisance effects removed. Identical eigenvalue algebra alone establishes no general equivalence.
+
+\pg{MAJOR FINDINGS\quad / \quad CALIBRATION}{What the confidence radius actually covers}
+\M{37}{The Gaussian confidence set is only a slice of the KL ball}{Theorem 6.5(a)--(b), (54), p. 34. Compare (21), p. 18. A.5, p. 48.}
+State the sampling experiment, for example $dX_t=\mu\,dt+\Sigma^{1/2}dB_t$ with known constant covariance and observed initial value, in additive return units. Under that experiment the sufficient statistic is $(X_T-X_0)/T$. The proof simply declares the normal sampling law and silently sets $X_0=0$. If drift and covariance are intended as exact constant semimartingale characteristics, say so and invoke the Brownian characterization.
+
+Under the Gaussian experiment the ellipsoid corresponds exactly to the fixed-covariance Gaussian members of (21). For a centered unit baseline, $N(0,1+\delta)$ also belongs to the ball whenever $(\delta-\log(1+\delta))/2\le\varepsilon$. It is outside the drift family for every $\delta\ne0$. Thus the phrase \emph{into} is defensible only as an injection. The optimization domain is strictly larger. The payoff $X^2$ distinguishes variance perturbations from drift shifts even at first order in $\sqrt\varepsilon$. State the coverage event separately from the choice of ambiguity set.
+
+\M{38}{A confidence region is not an irreducible trading spread}{Theorem 6.5(c), (55) and Figure 11, p. 35. Equations (31)--(33), p. 23, (35)--(36), pp. 24--25. A.5, p. 48.}
+The width follows for the stipulated Gaussian residual support problem. For drift uncertainty affecting only traded factors, an independent residual with known law has no drift-induced spread. Specify the forward exposure to the estimated parameters. The radius in (54) is dimensionless. If $\sigma_\perp$ is annual volatility, its horizon value is $\sigma_\perp\sqrt{\Delta t}$ in the additive Brownian model. Counting only the square root in (55) gives the wrong horizon scaling.
+
+One unknown fixed drift also does not produce the rectangular family in (35). For two independent increments with common drift, the expected difference of the increments is zero for every fixed drift. Stepwise re-selection can take opposite extreme drifts, giving a positive worst-case expectation. Equation (36) prices this additional option to change laws. Sampling invariance in (54) cannot justify it.
+
+\M{39}{The transport and HJB assertions have no proof}{Remark 6.4, pp. 33--34, unnumbered. Equations (30), (34)--(35), pp. 22 and 24.}
+A finite conjugate penalizes martingale error instead of enforcing equality. A KL ball can miss the marginal constraints entirely. Csisz\'ar's Theorem 3.2, p. 155, treats cyclic projections onto linear sets on a finite space. It does not imply attainment of dynamic hedges, convergence of this proposed algorithm or a continuous-time HJB limit. Specify the optimization problem, scaling, compactness and convergence arguments or remove these assertions.
+
+\pg{MAJOR FINDINGS\quad / \quad SECTIONS 7 AND 8}{The proposed limits and trading rules}
+\M{40}{A parameter list is not a family of equilibria}{Theorem 7.1(1)--(2),(5)--(7), (56), pp. 36--37. Table 4, p. 37. A.6, p. 48.}
+Replication of one claim ($X_\perp=0$) does not give market completeness. In a bond-only two-state market cash is replicated but infinitely many positive kernels price it. If full market completeness is intended, state the payoff space, strategy class and uniqueness result. An Euler identity under interior optimality is not by itself a proof of the FTAP converse. A complete diffusion gives a discounted replication formula under further integrability and market assumptions. It does not specify Black--Scholes dynamics. Parts (5)--(6) select pieces of (56) and discard other equations. No sequence of equilibria or convergence is defined. Parts (4) and (7) are contradicted by Fatal 04--06.
+
+\M{41}{The bubble limit conflicts with the cash identity}{Theorem 7.1(3), p. 36. Equations (2), (25) and (40), pp. 8, 19--20 and 27. A.6, p. 48.}
+For a sure unit, Theorem 4.2(b) gives one at zero rates. Equation (2) gives strictly less. Dropping NFLVR while invoking that same theorem cannot produce both results. A continuous-time choice between minimal replication, admissible borrowing and benchmark pricing needs its own admissible strategy set. If NMA is retained from limit (1), explain how it survives the example's arbitrage. Convergence of one wealth share in (40) implies no price convergence without continuity and a price mapping. In the stochastic experiment taking $\nu=0$ also removes the stationary Gamma law.
+
+\M{42}{The trading rules do not follow from the quoted results}{Proposition 7.2(a)--(c), pp. 37--38. Equations (11), (24), (28), (44), (48), (54). A.6, p. 48.}
+A direction-specific strict improvement in optimized worst-case log growth needs strict monotonicity and a well-defined reservation threshold. Using (28) can recommend both sides at once, even for zero. Capacity measures a sure extraction under a specified strategy set. A positive expected-growth opportunity may have zero such extraction. The stationary exponent concerns a fixed parameter vector and supplies no crisis timing or joint jump law.
+
+\M{43}{The claimed empirical implications exceed the restrictions}{Predictions P1--P7, p. 39. Equations (12), (32)--(33), (36), (43)--(44), (48), (51)--(55).}
+P1--P3 need an execution protocol, exact spanning for an exact kink, and an exposure model. P4 needs constant absorption and fixed growth advantage. P5's doubling does not follow from an arbitrary drawdown. P6 is false as a deduction. If the actual pricing law is any calibrated $Q\ne P^*$, that candidate has positive divergence but zero error against itself, while $P^*$ errs on a separating claim. The upper bound gives no ranking of realized errors. P7 explicitly describes an open problem.
+
+\pg{MINOR FINDINGS\quad / \quad APPENDIX A.1--A.3}{Notation, units and missing qualifications}
+\n{01}{Different price concepts are folded into one symbol}{Theorem 2.3(a)--(b), pp. 7--8, unnumbered. Definition 3.1, pp. 15--16. A.1, p. 40.}
+The inverse of the funding payoff is a piecewise-linear sublinear cost. Equality in subadditivity holds for same-sign amounts, so qualify \emph{strictly}. The two endpoint execution quotes differ from a set of supporting linear prices. Label the 73 bp yield estimate separately from the change in present value. A risk-free gross return $R_f$, its inverse price and a net rate $r_f$ have different units.
+
+\n{02}{Whitening changes the covariance and the estimators}{Theorem 2.6, (7)--(10), p. 11. A.1, pp. 41--42.}
+After applying $\Sigma^{-1/2}$ the proof writes $(T-1)\widehat\Sigma\sim\mathcal W_N(I,T-1)$ and $\delta\sim N(0,I/T)$ while retaining original notation. These laws apply to transformed estimators only. Define them explicitly and specify that out-of-sample expectations use an independent test draw. The correlations .156 and .0365 on p. 11 are Monte Carlo results. Formula (9) gives .1447 and .0278.
+
+\n{03}{The bond imposes an affine slice of the dual cone}{Theorem 2.8(d), (13), p. 13. A.1, pp. 42--43.}
+Continuity of $C^*$ used in (12) is lost in the bond coordinate. Approximate a minimizing cone point by strictly positive moments and rescale each density by its bond moment, which tends to one. Use continuity of the risky conjugate. In (13) require $\E_Q\|\widetilde Y\|<\infty$ or bounded densities with a truncation and normalization argument. Equivalence of laws need not preserve integrability.
+
+\n{04}{The pathwise converse needs the correct portfolio class}{Propositions 3.2--3.3, (16)--(19), pp. 16--17. A.2, p. 43.}
+The telescope for (19) assumes equal initial wealths. Otherwise add $\log(V_0^\pi/V_0^m)$. Euler's formula gives the sum of weights. Coordinatewise increase plus concavity gives positivity. The MCM converse is \src{10.1007/s11579-015-0159-z}{Pal and Wong (2016)}, Proposition 4, p. 270, in a broader supergradient class, with the decomposition in Lemma 7, p. 274. MCM need not produce a differentiable generator of the restricted class. In (17) bounded valuations are a separate pathwise hypothesis. A stationary lognormal multiple need not stay in one deterministic compact interval forever.
+
+\n{05}{The expansion changes the object called a slope}{Equation (26), p. 20. Figure 5 and preceding text, p. 21. A.3, p. 44.}
+The reported $.00571582$ is the total ask's second derivative, also the per-unit spread slope in $q$. The per-unit ask slope is $.00285791$, or $.0285791$ in the plotted $q/W_0$ coordinate. The code checks the full spread (\code{check_v2_breakthroughs.py}, lines 392--404).
+
+\pg{MINOR FINDINGS\quad / \quad APPENDIX A.3--A.6}{Numerical and proof corrections}
+\n{06}{The smallest plotted size is not the marginal quote}{Equations (24)--(25), p. 19. Figure 5, p. 21. A.3, p. 44. \code{check_v2_breakthroughs.py}, lines 248--276 and 407--424.}
+The minimum KL needed for $\E_P Y=1.03$ is $.01297535<.05$. Hence all cash is a robust optimum by Jensen. The saddle laws satisfy this mean constraint. Tilting by $\exp(aY+bX)$ to enforce calibration and KL $.05$ yields marginal bid $.96547709$ and ask $1.08741408$. The reported $[.9657,1.0873]$ tracks the row $q/W_0=.005$. A bounded search in $\log\beta$ can also miss the near-constant limit. The supplied script solves the marginal problem directly.
+
+\n{07}{Several minimax and asymptotic steps need explicit domains}{Theorem 4.6 and Proposition 4.8, (29)--(33), pp. 22--23. A.3, pp. 44--45.}
+Use $\operatorname{dom} C$ for a real-valued Sion argument. In the Young inequality choose a free positive parameter, control the integrated entropy term uniformly, then truncate the exponential tail. Reusing the radius fails at $\varepsilon=0$. Define $q_{\rm crit}=\infty$ when $\theta_{\rm MV}=0$. For (33) the envelope theorem alone gives $o(q)$. The positive-definite hedge Hessian at $\sigma_\perp>0$ permits the stronger smooth expansion.
+
+\n{08}{The recursion can discount the same value twice}{Theorem 4.9(a), (34)--(35), p. 24. A.3, p. 45.}
+Define $\widetilde\Pi$ on benchmarked terminal inputs or on nominal claims. If it divides a nominal argument by $S_s^*$, plugging in $\widetilde\Pi_{s,T}$ divides again. The nominal recursion avoids this. Calibration of successive one-step payoffs is a martingale condition only after specifying rolled gains and dividends.
+
+\n{09}{The active index changes, and a zero position is allowed}{Equations (39)--(41), pp. 26--27, (48), p. 31. A.4, pp. 46--47.}
+The active pool is 2 in Theorem 5.2, 1 in Theorems 5.3--5.4 and 2 again in Theorem 5.6. State the relabeling. At $D_2=0$ use the norm subgradient $\Sigma^{1/2}\overline B_2$ in (48). The margin sign convention does not fix that division by zero. The stated leverage also ignores net flow and shorts. Gross risky leverage is $\|D_2\|_1/W_2$.
+
+\n{10}{The wrong objective is minimized in the proof}{Theorem 6.1, (49)--(50), p. 32. A.5, p. 47. See also A.6, p. 48.}
+Page 47 assigns the minimizer to $\psi$ alone. The linear term in $\psi(\lambda)-\lambda^\top c$ is essential. The stationarity condition is $\nabla\psi=c$. A.6 should separately state the hypotheses for each limit. Its final citation list supplies no proof of Proposition 7.2.
+
+\pg{FINDING INDEX\quad / \quad SECTIONS 2--8}{Results and proof locations}
+\hypertarget{lookup}{}Select a finding number to jump to the discussion. Columns two and three use the printed pages of the manuscript. F denotes Fatal, M denotes Major and N denotes Minor.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+\textbf{Result} & \textbf{Statement} & \textbf{Appendix A} & \textbf{Finding numbers}\\\midrule
+2.1 & 6--7 & 40 & \hyperlink{Major01}{M01} \\
+2.3 & 7--8 & 40 & \hyperlink{Major02}{M02}\quad \hyperlink{Minor01}{N01} \\
+2.4 & 8--9 & 40--41 & \hyperlink{Major03}{M03}\quad \hyperlink{Major04}{M04}\quad \hyperlink{Major05}{M05} \\
+2.5 & 10 & 41 & \hyperlink{Major06}{M06}\quad \hyperlink{Major32}{M32} \\
+2.6 & 11 & 41--42 & \hyperlink{Major07}{M07}\quad \hyperlink{Major08}{M08}\quad \hyperlink{Major09}{M09}\quad \hyperlink{Minor02}{N02} \\
+2.8 & 12--13 & 42--43 & \hyperlink{Fatal08}{F08}\quad \hyperlink{Major10}{M10}\quad \hyperlink{Major11}{M11}\quad \hyperlink{Minor03}{N03} \\
+2.9 & 13--14 & 43 & \hyperlink{Fatal09}{F09}\quad \hyperlink{Major11}{M11}\quad \hyperlink{Major12}{M12} \\
+2.10 & 14--15 & 43 & \hyperlink{Fatal01}{F01}\quad \hyperlink{Major02}{M02} \\
+\addlinespace[2pt]
+3.2 & 16 & 43 & \hyperlink{Major13}{M13}\quad \hyperlink{Minor04}{N04} \\
+3.3 & 17 & 43 & \hyperlink{Major13}{M13}\quad \hyperlink{Minor04}{N04} \\
+\addlinespace[2pt]
+4.2 & 19--20 & 43--44 & \hyperlink{Fatal02}{F02}\quad \hyperlink{Fatal03}{F03}\quad \hyperlink{Fatal04}{F04}\quad \hyperlink{Major14}{M14}\quad \hyperlink{Major15}{M15}\quad \hyperlink{Minor06}{N06} \\
+4.4 & 20 & 44 & \hyperlink{Major16}{M16}\quad \hyperlink{Minor05}{N05} \\
+4.5 & 20--21 & 44 & \hyperlink{Major16}{M16}\quad \hyperlink{Major17}{M17} \\
+4.6 & 22 & 44--45 & \hyperlink{Fatal03}{F03}\quad \hyperlink{Fatal04}{F04}\quad \hyperlink{Major14}{M14}\quad \hyperlink{Major19}{M19}\quad \hyperlink{Minor07}{N07} \\
+4.8 & 23 & 45 & \hyperlink{Fatal07}{F07}\quad \hyperlink{Major20}{M20}\quad \hyperlink{Minor07}{N07} \\
+4.9 & 24 & 45 & \hyperlink{Major13}{M13}\quad \hyperlink{Major21}{M21}\quad \hyperlink{Major22}{M22}\quad \hyperlink{Minor08}{N08} \\
+4.10 & 25 & 45 & \hyperlink{Major23}{M23}\quad \hyperlink{Major38}{M38} \\
+\addlinespace[2pt]
+5.1 & 26 & 46 & \hyperlink{Major24}{M24}\quad \hyperlink{Major28}{M28} \\
+5.2 & 26 & 46 & \hyperlink{Major25}{M25}\quad \hyperlink{Major26}{M26}\quad \hyperlink{Major27}{M27}\quad \hyperlink{Minor09}{N09} \\
+5.3 & 27 & 46 & \hyperlink{Major28}{M28}\quad \hyperlink{Major41}{M41}\quad \hyperlink{Minor09}{N09} \\
+5.4 & 27--28 & 46 & \hyperlink{Major28}{M28}\quad \hyperlink{Major29}{M29}\quad \hyperlink{Major30}{M30}\quad \hyperlink{Minor09}{N09} \\
+5.5 & 28--29 & 46--47 & \hyperlink{Major30}{M30}\quad \hyperlink{Major31}{M31} \\
+5.6 & 30--31 & 47 & \hyperlink{Fatal05}{F05}\quad \hyperlink{Fatal06}{F06}\quad \hyperlink{Fatal07}{F07}\quad \hyperlink{Major13}{M13}\quad \hyperlink{Major28}{M28}\quad \hyperlink{Minor09}{N09} \\
+\addlinespace[2pt]
+6.1 & 32 & 47 & \hyperlink{Major32}{M32}\quad \hyperlink{Major33}{M33}\quad \hyperlink{Minor10}{N10} \\
+6.2 & 32 & 47 & \hyperlink{Major33}{M33}\quad \hyperlink{Major34}{M34}\quad \hyperlink{Major43}{M43} \\
+6.3 & 33 & 47--48 & \hyperlink{Major34}{M34}\quad \hyperlink{Major35}{M35}\quad \hyperlink{Major36}{M36} \\
+6.5 & 34--35 & 48 & \hyperlink{Major37}{M37}\quad \hyperlink{Major38}{M38} \\
+\addlinespace[2pt]
+7.1 & 36--37 & 48 & \hyperlink{Fatal04}{F04}\quad \hyperlink{Fatal05}{F05}\quad \hyperlink{Major18}{M18}\quad \hyperlink{Major31}{M31}\quad \hyperlink{Major40}{M40}\quad \hyperlink{Major41}{M41} \\
+7.2 & 37--38 & 48 & \hyperlink{Major32}{M32}\quad \hyperlink{Major42}{M42}\quad \hyperlink{Major43}{M43}\quad \hyperlink{Minor10}{N10} \\
+\addlinespace[2pt]
+Remark 4.7 & 22 & --- & \hyperlink{Major18}{M18}\quad \hyperlink{Major19}{M19} \\
+Remark 6.4 & 33--34 & --- & \hyperlink{Major39}{M39} \\
+Predictions & 39 & --- & \hyperlink{Major43}{M43} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Verification scope.} The numerical checks in \code{referee_checks.py} use the manuscript's parameters. Run with Python 3 and NumPy. I did not rerun every Monte Carlo exercise. For Chen--Dou--Kogan the equation references use the working paper. The comparisons concern the specified sources and do not claim priority over all prior research.
+\end{document}

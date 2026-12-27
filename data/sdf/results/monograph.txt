@@ -1,4 +1,4 @@
-Beyond the Stochastic Discount Factor (v2) — Monograph Verification Suite
+Beyond the Stochastic Discount Factor (v4) — Monograph Verification Suite
 NumPy 2.4.0 | Output dir: /Users/christausch/github/skill_and_luck/data/sdf/results
 ==============================================================================
 SECTION 2: STRUCTURAL CRITIQUE OF THE STOCHASTIC DISCOUNT FACTOR
@@ -28,10 +28,10 @@ SECTION 2: STRUCTURAL CRITIQUE OF THE STOCHASTIC DISCOUNT FACTOR
 
 [1D] Theorem 2.3(b): Permanent-Component Non-Identification Family
   Eigenfunction exponent c = -0.150000, Ross-recovery shift theta_Ross = -0.337500
-  theta=-0.3375 => lam=-0.0375, gamma_perm=+0.0000, max|dBond|=2.22e-16, 30y-bond prem=+0.1340%, eq-prem=-0.6750%
-  theta=+0.0000 => lam=+0.3000, gamma_perm=-0.3375, max|dBond|=0.00e+00, 30y-bond prem=-1.0720%, eq-prem=+5.4000%
-  theta=+0.3000 => lam=+0.6000, gamma_perm=-0.6375, max|dBond|=2.22e-16, 30y-bond prem=-2.1440%, eq-prem=+10.8000%
-  theta=+0.6000 => lam=+0.9000, gamma_perm=-0.9375, max|dBond|=8.88e-16, 30y-bond prem=-3.2160%, eq-prem=+16.2000%
+  theta=-0.3375 => lam=-0.0375, gamma_perm=+0.0000, max|dBond|=2.22e-16, 30y-bond log-ratio=+0.1340% (arith=+0.1382%), eq log-ratio=-0.6750% (arith=-0.6932%)
+  theta=+0.0000 => lam=+0.3000, gamma_perm=-0.3375, max|dBond|=0.00e+00, 30y-bond log-ratio=-1.0720% (arith=-1.0988%), eq log-ratio=+5.4000% (arith=+5.7174%)
+  theta=+0.3000 => lam=+0.6000, gamma_perm=-0.6375, max|dBond|=2.22e-16, 30y-bond log-ratio=-2.1440% (arith=-2.1858%), eq log-ratio=+10.8000% (arith=+11.7521%)
+  theta=+0.6000 => lam=+0.9000, gamma_perm=-0.9375, max|dBond|=8.88e-16, 30y-bond log-ratio=-3.2160% (arith=-3.2613%), eq log-ratio=+16.2000% (arith=+18.1216%)
 
 [1E] Theorem 2.3(c): Interim Minsky Survival-Constraint Valuation Gap
   V1_u=126.0000, V1_d=81.3750 (floor=90.0, haircut=25%)
@@ -97,12 +97,13 @@ SECTION 5: LAYER III — INELASTIC CAPITAL ECOLOGY & DARWINIAN SELECTION
   nu=0.030 (nu/dg=1.20): w2(150) RK4=0.87851177, exact=0.87851177, err=1.89e-15, w_inf=1.0000, M_el(w_inf)=20.000x
 
 [4B] Theorem 5.2: Multi-Period Capital Ecology Simulation (i.i.d. Gaussian Dividends)
-  Fundamental i.i.d. Gaussian dividend vol = 5.95%, endogenous return vol = 16.18% (excess vol ratio = 2.72x)
-  Return moments: skewness = -0.018, excess kurtosis = +2.629, Corr(|r_t|,|r_{t+1}|) = +0.218
-  Corr(return, dividend shock) = 0.179, 1m predictability R^2(log v, w2) = 3.20%
-  Minsky stress regime (w2 < 0.25): frequency = 12.79%
-  Calm regime:   ann vol = 13.43%, mean multiplier M_el = 1.44x
-  Stress regime: ann vol = 28.56%, mean multiplier M_el = 2.45x
+
+[4B] Theorem 5.2: Two-Pool Capital Ecology (2x2 Factorial: Flow Shock x Minsky Cap)
+  [Gaussian div + flow (sig_f=0.024) + Minsky cap] vol=16.18% (div=5.95%), skew=-0.018, kurt=+2.629, ac(|r|)=+0.218, R2=3.20%, low-w2=614, bind=368
+  [Gaussian div + flow (sig_f=0.024) + Fixed cap ] vol=12.64% (div=5.95%), skew=-0.035, kurt=+0.090, ac(|r|)=+0.018, R2=3.03%, low-w2=0, bind=0
+  [Gaussian div only   (sig_f=0.000) + Minsky cap] vol=2.42% (div=5.95%), skew=-0.071, kurt=+0.361, ac(|r|)=+0.014, R2=2.96%, low-w2=4800, bind=747
+  [Gaussian div only   (sig_f=0.000) + Fixed cap ] vol=2.93% (div=5.95%), skew=+0.093, kurt=+0.417, ac(|r|)=+0.045, R2=0.59%, low-w2=3775, bind=0
+  [Main spec lagged predictive regimes w2_{t-1} < 0.25]: freq=12.81%, calm vol=13.42% (M_el=1.44x) vs stress vol=28.56% (M_el=2.45x), corr(r,d)=0.179
 
 ==============================================================================
 SECTION 6: MINIMUM-ENTROPY PHYSICAL CALIBRATION VS DARK-MATTER SDF
@@ -149,8 +150,10 @@ V2 BREAKTHROUGH 3: NUMERAIRE-FREE FINITE-CAPITAL PRIMAL GROWTH VALUATION
   [eps=0, W0=10.0] Endogenous GOP theta*=9.747522, g*=0.042384
     Euler residuals: |E[Rf/W*]-1/W0|=0.00e+00, |E[(Y-Rf p)/W*]|=4.34e-19
     1st-order endogenous GOP price: exact=1.02380483, num=1.02380483 (err=4.41e-11)
-    2nd-order finite-capital drag:  exact=0.00571582, num=0.00571558 (err=2.35e-07)
-  [eps=0.05, W0=10.0] Robust endogenous theta*=0.000453, g*=0.029557
+    2nd-order spread slope (d(pi+-pi-)/dq): exact=0.00571582, num=0.00571558 (err=2.35e-07)
+    2nd-order per-unit ask slope (d pi+/dq = 0.5*c2): exact=0.00285791 (in q/W0: 0.02857908)
+  [eps=0.05, W0=10.0] Robust endogenous theta*=0.000453, g*=0.029557 (min cal KL=0.012975)
+    Exact marginal q->0+ quotes over P_sp(0): bid=0.96547709, ask=1.08741408
     q/W0=0.005: [eps=0] bid=1.02366 ask=1.02395 (2nd-ord=1.02395) | [eps=0.05] bid=0.96565 ask=1.08725
     q/W0=0.100: [eps=0] bid=1.02097 ask=1.02668 (2nd-ord=1.02666) | [eps=0.05] bid=0.96226 ask=1.09082
     q/W0=0.250: [eps=0] bid=1.01679 ask=1.03106 (2nd-ord=1.03095) | [eps=0.05] bid=0.95780 ask=1.09570
@@ -172,19 +175,82 @@ V2 BREAKTHROUGH 4: EXACT STOCHASTIC CROWDING-OUT (GAMMA / INVERSE-GAMMA)
     M_el: exact E[M_el]=+INF (det=5.0000x), MC median=8.16x, p99=3289.0x, sample mean=830.8x
 
 ==============================================================================
-V2 BREAKTHROUGH 5: CLOSED-LOOP N-ASSET CAPITAL-DYNAMICS EQUILIBRIUM
+V2/V4 BREAKTHROUGH 5: CLOSED-LOOP N-ASSET DIFFUSIVE KKT EQUILIBRIUM & JACOBIAN
 ==============================================================================
-  [Calm Equilibrium (W2=40, s1=0.55, psi=0)] gamma_eff=1.125, lam_MegaCap=0.00049, q_crit_index=109.09
+  [IFT Clearing Jacobian check (Calm, MegaCap shock)] ||FD - Exact|| = 6.44e-11, J_clear[0,0]=0.000603 (elasticity M_el,0=0.024x)
+  [Calm Equilibrium (W2=40.000, s1=0.55, psi=0.000)] margin=19.4025, slack=2.06e+01, |psi*slack|=0.00e+00, gamma_eff=1.125, gross_lev=1.125x, Lambda[0,0]=0.00025
     MegaCap   : E[R-Rf]=+7.16% = CAPM(+2.31%) + Flow(-0.01%) + Epist(+4.86%) + Minsky(+0.00%)
     Growth    : E[R-Rf]=+10.69% = CAPM(+3.47%) + Flow(-0.04%) + Epist(+7.26%) + Minsky(+0.00%)
     Value     : E[R-Rf]=+7.31% = CAPM(+2.28%) + Flow(+0.08%) + Epist(+4.94%) + Minsky(+0.00%)
     SmallIlliq: E[R-Rf]=+10.34% = CAPM(+3.21%) + Flow(+0.15%) + Epist(+6.98%) + Minsky(+0.00%)
     HighBeta  : E[R-Rf]=+14.27% = CAPM(+4.54%) + Flow(+0.06%) + Epist(+9.67%) + Minsky(+0.00%)
-  [Minsky Stress   (W2=18, s1=0.68, psi=0.045)] gamma_eff=1.778, lam_MegaCap=0.00109, q_crit_index=49.09
-    MegaCap   : E[R-Rf]=+9.15% = CAPM(+3.65%) + Flow(-0.02%) + Epist(+4.84%) + Minsky(+0.68%)
-    Growth    : E[R-Rf]=+13.74% = CAPM(+5.48%) + Flow(-0.08%) + Epist(+7.22%) + Minsky(+1.12%)
-    Value     : E[R-Rf]=+9.67% = CAPM(+3.61%) + Flow(+0.19%) + Epist(+4.98%) + Minsky(+0.90%)
-    SmallIlliq: E[R-Rf]=+14.69% = CAPM(+5.07%) + Flow(+0.33%) + Epist(+7.05%) + Minsky(+2.25%)
-    HighBeta  : E[R-Rf]=+19.02% = CAPM(+7.17%) + Flow(+0.14%) + Epist(+9.68%) + Minsky(+2.02%)
+  [Minsky Stress   (W2=13.923, s1=0.68, psi=0.045)] margin=13.9230, slack=0.00e+00, |psi*slack|=0.00e+00, gamma_eff=2.298, gross_lev=2.298x, Lambda[0,0]=0.00070
+    MegaCap   : E[R-Rf]=+10.88% = CAPM(+4.71%) + Flow(-0.02%) + Epist(+4.84%) + Minsky(+1.35%)
+    Growth    : E[R-Rf]=+16.22% = CAPM(+7.08%) + Flow(-0.11%) + Epist(+7.22%) + Minsky(+2.02%)
+    Value     : E[R-Rf]=+11.46% = CAPM(+4.67%) + Flow(+0.24%) + Epist(+4.98%) + Minsky(+1.57%)
+    SmallIlliq: E[R-Rf]=+17.62% = CAPM(+6.56%) + Flow(+0.42%) + Epist(+7.05%) + Minsky(+3.60%)
+    HighBeta  : E[R-Rf]=+22.29% = CAPM(+9.27%) + Flow(+0.18%) + Epist(+9.68%) + Minsky(+3.15%)
 
-ALL V1 + V2 ASSERTIONS PASSED.
+==============================================================================
+V3 AUDIT 1: FUNDING SPREAD, FRICTIONLESS BOND FTAP-FC & LLOB SLICING
+==============================================================================
+  [1A] Funding price gap (R_T=1.0325 vs R_repo=1.0400): 69.8454 bp (rounds to 69.8 bp)
+  [1B] C == 0 counterexample verified: Y_T=(1,0), p=0 => kappa(0)=0 yet NA fails (no M > 0).
+  [1C] Frictionless Bond FTAP-FC: primal=0.0162011834, dual=0.0162011834, closed=0.0162011834 (gap=2.85e-12, Q*=[0.3023 0.2649 0.2351 0.1977])
+  [1D] LLOB Slicing (u=0.05, L=400, J=0.04, D=0.0001, alpha_perm=0.04):
+       Urgent (T=0.01, sqrt(DT)=0.0010<<u): kappa_0=0.008333, kappa_LLOB=0.008353
+       Patient (T=2500, sqrt(DT)=0.50>>u): kappa_slow=0.3323 (diverges as sqrt(T))
+       Bank-Baum permanent linear impact cap (all T <= inf): kappa_perm=0.031250
+
+==============================================================================
+V3 AUDIT 2: KAN-ZHOU SCALE-INVARIANCE & FEASIBLE CENTERING BIAS (THM 2.6)
+==============================================================================
+  N=20 (c=0.167): E[M_feas]-1 exact=0.2024 MC=0.2030 (asymp=0.2000) | Bias^2 exact=0.0497 MC=0.0500 (asymp=0.0400) | Feas MSE exact=0.440 MC=0.441
+  N=50 (c=0.417): E[M_feas]-1 exact=0.7292 MC=0.7289 (asymp=0.7143) | Bias^2 exact=0.5809 MC=0.5815 (asymp=0.5102) | Feas MSE exact=3.553 MC=3.553
+  N=65 (c=0.542): E[M_feas]-1 exact=1.2162 MC=1.2145 (asymp=1.1818) | Bias^2 exact=1.6083 MC=1.6044 (asymp=1.3967) | Feas MSE exact=9.799 MC=9.778
+  N=80 (c=0.667): E[M_feas]-1 exact=2.0877 MC=2.0823 (asymp=2.0000) | Bias^2 exact=4.7810 MC=4.7483 (asymp=4.0000) | Feas MSE exact=32.175 MC=31.916
+
+==============================================================================
+V3 AUDIT 3: LAYER II COUNTEREXAMPLES, KRAMKOV-SIRBU VECTOR DRAG & DUALS
+==============================================================================
+  [3A] Boundary-solvency counterexample: th*=10, g'(10-)=+0.085>0, E[1/W*]=0.15!=1, naive ratio=0.6667!=0.1000
+  [3B] Saddle-point counterexample (eps=0.05): naive sup over inner minimizers=1.128287 > 1.0, exact saddle-point sup over P_sp(0)=1.000000
+  [3C] Kramkov-Sirbu Log-Growth Uniqueness: KL(R_hat||P0) = 0.00e+00 (log) vs 0.003216 (CRRA R=2)
+       2-claim Sigma_KW = [[0.057158, -0.013156], [-0.013156, 0.034848]]
+       Cross-claim curvature check: exact=-0.01315555, num=-0.01315555 (err=3.69e-09)
+  [3D] Madan-Cherny KL-Acceptability: gamma*(endog GOP) = 0.00e+00 (exact 0!), alpha_KL(5% discount claim) = 0.019339 nats
+  [3E] Multi-Period Frictional Convex Dual (T=2, lam=(0.15,0.25), eps=0.03): Primal=1.0477112215, Dual=1.0477112215, gap=5.55e-15
+  [3F] Merton-chi2 Discretization Invariance (T=10y, sig_u=15%, eps_bar=0.3051):
+       N=1: 0.47436, N=4: 0.94869, N=12: 1.11891, N=52: 1.16015, N=252: 1.16939, N=2520: 1.17153 -> cont. limit 1.17176
+
+==============================================================================
+V3 AUDIT 4: CLOSED-FORM ERGODIC INSTABILITY & BIMODALITY (THM 5.4 / BS 2014)
+==============================================================================
+  [Unimodal Calm] nu=0.006, alpha=1.20, beta=0.30, kappa_g=1.50, thresh=inf, int=1.00000000, roots=(-0.1155, 0.8655)
+  [Bimodal Ergodic Instability] nu=0.012, alpha=0.90, beta=0.60, kappa_g=1.50, thresh=2.1056, int=1.00000000, roots=(0.0740, 0.6760)
+  [Monotone Crisis Pole] nu=0.021, alpha=0.45, beta=1.05, kappa_g=1.50, thresh=0.9024, int=1.00000000, no interior roots (strictly decreasing from +inf)
+  [Bimodal SDE MC (40k paths, T=1200y)] E[Y]=1.4748 (ex=1.5000), avg density: crisis[0,0.02]=1.009 > valley[0.05,0.10]=0.856 < calm[0.65,0.70]=1.418
+
+==============================================================================
+V3 AUDIT 5: LOCAL FISHER-PYTHAGOREAN EQUIVALENCE (CDK rho) & TAIL BOUND
+==============================================================================
+  [5A] Local Fisher-Pythagorean Theorem: exact lambda_max(I_obs^-1 I_tot - I) = 0.14321897
+       Direct D_DM / KL_obs ratios: eps=1e-02: 0.14318543, eps=1e-03: 0.14321548, eps=1e-04: 0.14322382 (rel err=3.38e-05)
+  [5B] delta= 2.0: D_DM=0.000112, |E^Q[U]-E^*[U]|=0.0274%, exact DV bound(+/-)=(0.0291%, 0.0292%) max=0.0292%, local sqrt(2 D_DM)sig_perp=0.0292%
+  [5B] delta=10.0: D_DM=0.002914, |E^Q[U]-E^*[U]|=0.1389%, exact DV bound(+/-)=(0.1484%, 0.1495%) max=0.1495%, local sqrt(2 D_DM)sig_perp=0.1489%
+  [5B] delta=20.0: D_DM=0.012030, |E^Q[U]-E^*[U]|=0.2795%, exact DV bound(+/-)=(0.3010%, 0.3056%) max=0.3056%, local sqrt(2 D_DM)sig_perp=0.3025%
+  [5B] delta=40.0: D_DM=0.048205, |E^Q[U]-E^*[U]|=0.5464%, exact DV bound(+/-)=(0.6035%, 0.6199%) max=0.6199%, local sqrt(2 D_DM)sig_perp=0.6055%
+       Unspanned residual SD under P*: sig*_{U perp h} = 1.9501%
+
+==============================================================================
+V4 REFEREE REGRESSION SUITE (F01-F09 & KEY MAJOR FIXES)
+==============================================================================
+  [F01] Verified binary tree w_t-dependent linear SDF M=(2a(w), 2(1-a(w))) => Thm 2.10 split cleanly.
+  [F02] Closed floor attains th*=0.5 (g*=0.295604); superlinear C yields finite g*=1.098612.
+  [F03] Normalized incremental functional on 2-state counterexample: E[M0_tilde]=1.0, |E[M0_tilde*Y]-p_tilde|=0.00e+00, Pi^+(0)=Pi^-(0)=0.000000 (crossing eliminated!).
+  [F04] Cash-calibrated dual on 2-state ambiguity test (eps=0.174416): unique calibrated P*=(0.3333,0.6667), Pi^+(1)=Pi^-(1)=1.00000000.
+  [F05] Confirmed discrete binary log-opt gap (25% vs 18.75%) => Thm 5.6 stated explicitly in continuous-time Ito limit.
+  [F08] Strict recession positivity verified: delta=0.25 yields finite kappa=0.636294 (x*=3.0).
+  [M18] Corrected piecewise alpha_KL returns +inf consistently for all Z >= 0 a.s. (and excludes trivial zero hedges from gamma*).
+
+ALL V1 + V2 + V3 + V4 ASSERTIONS PASSED.

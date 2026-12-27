@@ -62,9 +62,10 @@ satisfies the exact identity
         \;+\; \underbrace{\frac{1}{T}\sum_{t=1}^T \log G_t}_{\text{Fundamental growth}}
         \;+\; \underbrace{\frac{1}{T}\sum_{t=1}^T \log(1 + y_t)}_{\text{Cash-flow yield}}.
 \end{equation}
-In particular, on any sample path remaining inside a bounded valuation
-corridor \(v_t \in [\underline{v}, \overline{v}] \subset (0,\infty)\), the
-revaluation component obeys the deterministic bound
+In particular, on any realized sample path remaining inside a bounded
+valuation corridor \(v_t \in [\underline{v}, \overline{v}] \subset (0,\infty)\)
+(a pathwise hypothesis, distinct from stochastic stationarity of unbounded
+lognormal multiples), the revaluation component obeys the deterministic bound
 \begin{equation}\label{eq:reval_decay}
   \left|\frac{1}{T}\log\frac{v_T}{v_0}\right|
   \;\le\; \frac{1}{T}\log\frac{\overline{v}}{\underline{v}}
@@ -117,8 +118,12 @@ market weights \(\mu_{i,t} = S_{i,t} / \sum_{j=1}^N S_{j,t}\) lying in the
 open unit simplex \(\Delta_+^N\).
 
 \begin{proposition}[Measure-Free Discrete Master Equation of Relative Compounding]\label{prop:spt_master}
-Let \(\Phi:\R_+^N \to (0,\infty)\) be any differentiable, strictly increasing,
-concave function that is positively homogeneous of degree one---for example,
+Let \(S_{i,t+1} = S_{i,t} R_{i,t+1}\) evolve in a closed, dividend-reinvested
+total-return universe (\(S_{i,t} > 0\), noting that price-only market caps
+with un-reinvested payouts or net issuance require an explicit cash-flow
+reconciliation term), and let \(\Phi:\R_{++}^N \to (0,\infty)\) be any
+differentiable, coordinatewise nondecreasing, concave function on the open
+positive orthant that is positively homogeneous of degree one---for example,
 the diversity function \(\Phi_p(\mu) = (\sum_{i=1}^N \mu_i^p)^{1/p}\) for
 \(p \in (0,1)\). Define the self-financing functionally generated portfolio
 with date-\(t\) weights
@@ -127,9 +132,10 @@ with date-\(t\) weights
   \qquad i = 1,\dots,N.
 \end{equation}
 Then \(\pi_t \in \Delta_+^N\) at every \(t\), and on \emph{every} realized
-sequence of positive gross asset returns \((R_t)_{t=1}^T\), the wealth
-\(V_T^\pi\) of \(\pi\) relative to the capitalization-weighted market
-portfolio \(V_T^m\) satisfies the exact pathwise identity
+sequence of positive gross asset returns \((R_t)_{t=1}^T\) with equal initial
+wealth \(V_0^\pi = V_0^m\) (otherwise adding \(\log(V_0^\pi/V_0^m)\)), the
+wealth \(V_T^\pi\) of \(\pi\) relative to the capitalization-weighted
+total-return market portfolio \(V_T^m\) satisfies the exact pathwise identity
 \begin{equation}\label{eq:spt_master}
   \log\frac{V_T^\pi}{V_T^m}
   \;=\; \log\frac{\Phi(\mu_T)}{\Phi(\mu_0)}
@@ -137,9 +143,15 @@ portfolio \(V_T^m\) satisfies the exact pathwise identity
   \qquad
   \Gamma_t^\Phi(\mu_t,\mu_{t+1}) \;\equiv\; \log\frac{\nabla\Phi(\mu_t)^\top \mu_{t+1}}{\Phi(\mu_{t+1})} \;\ge\; 0.
 \end{equation}
-The rebalancing gain \(\Gamma_t^\Phi\) is the multiplicative \(L\)-divergence
-of \(\Phi\) on \(\Delta_+^N\) and is strictly positive whenever
-\(\mu_{t+1} \neq \mu_t\) and \(\Phi\) is strictly concave on \(\Delta_+^N\).
+The rebalancing gain \(\Gamma_t^\Phi\) coincides identically with the
+\(L\)-divergence of \citet{PalWong2016} (Definition~3) induced by the
+restricted concave generating function \(\Phi|_{\Delta_+^N}\) and is
+strictly positive whenever \(\mu_{t+1} \neq \mu_t\) and \(\Phi\) is strictly
+concave on \(\Delta_+^N\); conversely, within the broader supergradient class
+of concave generating functions, \citet{PalWong2016} (Proposition~4, Lemma~7,
+and Theorems~8--9) prove that functional generation is equivalent to
+multiplicative cyclical monotonicity and connects directly to optimal
+transport with cost \(c(\mu, h) = \log\sum_i e^{h_i}\mu_i\).
 \end{proposition}
 
 Notice the epistemological force of \Cref{prop:spt_master}. In a 20-asset,
@@ -156,18 +168,19 @@ forecasts, or an SDF.
 
 \subsection{Observable Cash-Flow Horizon Curves}
 
-Finally, Layer~I replaces the infinite-dimensional state-space kernel
-\(M_{0,T}(\omega)\) as an empirical coordinate system with an observable
-\emph{horizon-indexed physical yield curve}. Just as fixed-income practice
-prices bonds through forward yield curves rather than a macro SDF, any
-multi-period cash-flow stream \(\{D_{t+h}\}_{h=1}^H\) admits a direct
-horizon representation in terms of dividend-strip prices
-\citep{vanBinsbergenBrandtKoijen2012} and observable physical required
-compounding rates \(\rho_t(h; a)\) indexed by horizon \(h\) and observable
-asset attributes \(a\) (cash-flow volatility, collateral haircut, liquidity):
+Finally, as an empirical summary coordinate (rather than a nonlinear
+block-pricing law), any multi-period cash-flow stream
+\(\{D_{t+h}\}_{h=1}^H\) with zero terminal value (or terminal resale
+\(P_{t+H}\) folded into \(D_{t+H}\)) can be represented via observed
+dividend-strip prices \(P_t^{(h)}\) \citep{vanBinsbergenBrandtKoijen2012};
+given an empirical physical forecast \(\widehat{\E}_t^{\Plaw}[D_{t+h}]\),
+each strip defines an implied horizon compounding rate
+\(\rho_t(h; a) = -h^{-1}\log(P_t^{(h)}/\widehat{\E}_t^{\Plaw}[D_{t+h}])\)
+satisfying
 \begin{equation}\label{eq:strip_curve}
-  P_t \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}.
+  P_t \;=\; \sum_{h=1}^H P_t^{(h)} \;=\; \sum_{h=1}^H \widehat{\E}_t^{\Plaw}[D_{t+h}]\, e^{-h\,\rho_t(h; a)}
 \end{equation}
-Layer~I provides the exact accounting coordinate system; Layer~II now
-determines the operational bid--ask valuation bounds and optimal allocations
-on top of it.
+(where an aggregate price \(P_t\) alone does not identify the \(H\) strip
+rates without traded strip markets, and finite-block nonlinearity enters in
+Layer~II). Layer~I provides the accounting coordinate system; Layer~II now
+constructs operational bid--ask valuation bounds.

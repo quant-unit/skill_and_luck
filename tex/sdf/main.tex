@@ -129,52 +129,57 @@
 \begin{document}
 \maketitle
 
-\vspace{-0.5em}
-\begin{abstract}\fontsize{10.0}{12.0}\selectfont\noindent
-For four decades, asset pricing has organized itself around one linear
-identity, \(p_t = \E_t[M_{t,t+1} x_{t+1}]\), supported by risk-neutral
-valuation under \(\Qlaw\), conic-scalability no-arbitrage theorems, and an
-expanding catalogue of representative-agent utilities. This monograph proves
-that the stochastic discount factor (SDF) is not a primitive law of finance
-but the local dual tangent of a five-way degenerate limit---infinite demand
-elasticity, zero trading and funding frictions, complete spanning, known
-physical probabilities, and frozen wealth shares. We establish seven
-structural breakdown results, culminating in two foundational replacements
-for classical theory: a \emph{High-Dimensional Dual Collapse Theorem} showing
-exact cubic \((1-N/T)^{-3}\) variance explosion of the empirical Riesz SDF,
-and a \emph{Finite-Capacity Fundamental Theorem of Asset Pricing (FTAP-FC)}
-showing that under superlinear price impact (quadratic Kyle or empirical
-Bouchaud \(3/2\)-power), conic scalability fails, every price vector is
-viable without an SDF, and bounded dollar \emph{arbitrage capacity}
-\(\kappa(p) \le \kappa_0\) holds if and only if
-\(\inf_{M>0} C^*(\E[MY_T] - p) \le \kappa_0\).
+\vspace{-1.1em}
+\begin{abstract}\fontsize{8.9}{10.4}\selectfont\noindent
+For four decades, asset pricing has centered on one linear identity,
+\(p_t = \E_t[M_{t,t+1} x_{t+1}]\), supported by risk-neutral valuation under
+\(\Qlaw\), conic no-arbitrage theorems, and representative-agent utilities.
+This monograph shows that a unique, estimable, dynamically stable linear
+stochastic discount factor (SDF) is not a primitive law of finance but a
+fragile local dual tangent that breaks whenever any of five structural
+conditions fails---linear price-taking, frictionless trading and symmetric
+funding, complete spanning, known physical probabilities, or stable
+wealth-weighted pricing regimes. We synthesize seven structural breakdown
+results, anchored by two foundational pillars: an exact
+\emph{High-Dimensional Dual Collapse Theorem} quantifying the cubic
+\((1-N/T)^{-3}\) variance explosion, scale-invariance impossibility, and
+\(+c/(1-c)\) feasible centering bias of the empirical Riesz SDF; and a
+\emph{Finite-Capacity Fundamental Theorem of Asset Pricing (FTAP-FC)} proving
+that under superlinear price impact (quadratic Kyle or Bouchaud
+\(3/2\)-power), conic scalability fails, NUPBR decouples from \(\mathrm{NA}_1\),
+strict recession positivity ensures finite dollar \emph{arbitrage capacity}
+without an SDF, and \(\kappa(p) \le \kappa_0\) holds iff
+\(\inf_{M>0} C^*(\E[MY_T] - p) \le \kappa_0\) (with LLOB slicing and
+multi-period shadow-price extensions).
 
-We build a non-circular, physical-measure replacement---\emph{Capital-Dynamics
-Asset Pricing}---coupling three mathematical layers into one closed-loop
-\(N\)-asset equilibrium. \emph{Layer~I} separates asymmetric funding geometry
-from exact pathwise compounding and measure-free simplex diversity identities.
-\emph{Layer~II} eliminates external num{\'e}raires entirely through
-\emph{num{\'e}raire-free finite-capital primal growth valuation}
-\(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\), proving that finite balance-sheet
-capital \(W_0\) alone generates convex bid--ask pricing via multiplicative
-volatility drag \(\frac{q}{2W_0}\E[(X_\perp^{\mathrm{hedged}}/R_T^*)^2]\)
-with zero utility parameters, while inverse-GOP pricing emerges endogenously
-as \(q/W_0 \to 0\); its Fenchel--Rockafellar dual exposes an exact hedging
-phase transition at \(q_{\mathrm{crit}}\), strongly time-consistent Bellman
-capital recursion, and finite-sample Merton--\(\chi^2\) epistemic corridors.
-\emph{Layer~III} closes the \(N\)-asset loop: Layer~II balance sheets clear
-the market, endogenize the impact matrix \(\Lambda_t \propto W_{2,t}^{-1}\),
-and yield a closed-form \emph{Cross-Sectional Expected-Return Master Equation}.
-In continuous time, stochastic wealth selection with passive inflows \(\nu\)
-yields an exact \(\mathrm{Gamma}(\alpha,\beta)\) stationary law for
-active-to-passive capital and an Inverse-Gamma power-law tail
-\(\Plaw(\Mel > m) \sim C m^{-\alpha}\) with
-\(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\), uncovering a
-\emph{stochastic fragility phase} (\(\Delta g - \tfrac{1}{2}\sigma_{\mathrm{rel}}^2 \le \nu < \Delta g\))
-in which active capital survives forever yet \(\E[\Mel] = +\infty\). A Grand
-Nesting Theorem recovers classical SDF, Black--Scholes, Benchmark/GOP, Conic
-Finance, Stochastic Portfolio Theory, Demand-System Asset Pricing, and CAPM
-as exact degenerate limits.
+We construct a non-circular, physical-measure replacement---\emph{Capital-Dynamics
+Asset Pricing}---coupling three mathematical layers. \emph{Layer~I} separates
+asymmetric funding geometry from exact pathwise compounding and measure-free
+simplex diversity identities. \emph{Layer~II} eliminates external num{\'e}raires
+via \emph{num{\'e}raire-free finite-capital primal growth valuation}
+\(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) on finite probability spaces, showing
+that logarithmic growth is the unique regular utility on \((0,\infty)\)
+combining strict Minsky survival, universal risk-tolerance replicability, and
+zero utility-measure distortion, and generates convex multi-claim
+Kunita--Watanabe risk pricing \(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\)
+with zero preference parameters while inverse-GOP pricing emerges as
+\(q/W_0 \to 0\). A standalone normalized benchmarked convex risk functional
+extends Conic Finance to a non-conic Law of Two Prices (\(\Pi^\pm(0;q) = 0\))
+with a hedging phase transition at \(q_{\mathrm{crit}}\), finite-state
+frictional Bellman duality, Csisz{\'a}r \(I\)-projection dark-matter
+diagnostics, and Merton--\(\chi^2\) epistemic corridors. \emph{Layer~III}
+closes the \(N\)-asset balance-sheet loop in the diffusive It{\^o} limit,
+yielding an explicit Implicit Function Theorem clearing Jacobian and a
+closed-form \emph{Cross-Sectional Expected-Return Master Equation} with exact
+KKT complementary slackness; in a reduced-form stochastic wealth-selection
+diffusion with passive inflows \(\nu\), active-to-passive capital obeys an
+exact \(\mathrm{Gamma}(\alpha,\beta)\) stationary law, giving an
+Inverse-Gamma elasticity tail \(\Plaw(\Mel > m) \sim C m^{-\alpha}\)
+(\(\alpha = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\)), a fragility phase
+(\(\alpha \in (0,1]\)) with surviving active capital yet \(\E[\Mel] = +\infty\),
+and an analytical criterion for boundary pole plus interior mode. A
+\emph{Structural Reduction Map} recovers seven major paradigms as explicit
+special cases.
 \end{abstract}
 
 {\small

@@ -15,87 +15,122 @@ epistemic estimation limits, and wealth-share dynamics to peripheral
 
 \subsection{A Five-Point Manifesto for Useful Asset Pricing}
 
-This monograph has proven formally why those peripheral forces \emph{are}
-the foundation, establishing five structural shifts to \emph{Capital-Dynamics
+This monograph has established formally why those peripheral forces belong at
+the foundation, organizing five structural shifts into \emph{Capital-Dynamics
 Asset Pricing}:
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
   \item \textbf{From Conic No-Arbitrage to Finite-Capacity FTAP.}
     Replace binary infinite-liquidity FTAP with quantitative dollar arbitrage
     capacity \(\kappa(p) = \inf_{M>0} C^*(\E[MY_T] - p)\)
-    (\Cref{thm:ftap_fc}), recognizing that bounded mispricings are generically
-    viable under superlinear Kyle or Bouchaud \(3/2\)-power impact.
-  \item \textbf{From Dual Shadow Price and Utility Zoos to Num{\'e}raire-Free Primal Growth Valuation.}
+    (\Cref{thm:ftap_fc}, specializing \citealp{Pennanen2011,Pennanen2012} to
+    superlinear price impact under strict recession positivity) and
+    continuous-time LLOB/permanent-impact slicing bounds
+    (\Cref{prop:slicing_mp}), recognizing that bounded mispricings satisfy
+    single-order NUPBR (decoupled from \(\mathrm{NA}_1\)) under superlinear
+    Kyle or empirical Bouchaud \(3/2\)-power impact.
+  \item \textbf{From Dual Shadow Prices and Utility Zoos to Num{\'e}raire-Free Primal Growth Valuation.}
     Start from finite balance-sheet capital \(W_0\) and worst-case compound
     growth \(\Pi_{\mathrm{G}}^{\pm}(X;q,W_0)\) (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}).
-    Finite capital alone generates convex risk pricing via multiplicative
-    volatility drag \(\frac{q}{2W_0}\E[(X_\perp^{\mathrm{hedged}}/R_T^*)^2]\)
-    with zero utility parameters; inverse-GOP and SDF pricing drop out
-    endogenously only as \(q/W_0 \to 0\).
+    Among regular utilities on \((0,\infty)\) with Inada solvency,
+    logarithmic capital growth is uniquely characterized across finite models
+    by universal risk-tolerance replicability (\citealp{KramkovSirbu2006})
+    and zero utility-measure distortion (\Cref{cor:ks_uniqueness}),
+    generating convex Kunita--Watanabe risk pricing
+    \(\pm\tfrac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\) on unspanned
+    claims with zero preference parameters, complemented by a standalone
+    normalized benchmarked convex risk functional (\Cref{thm:primal_dual})
+    with exact zero-claim and riskless-cash normalization.
   \item \textbf{From Multiplicative \(M_{0,T}\) to Recursive Capital Operators and Pathwise Laws.}
     Replace fragile multiplicative kernels---whose \(L^2\) error explodes
-    exponentially and whose permanent component is unidentifiable across all
-    bond maturities (\Cref{thm:multiperiod})---with exact pathwise compounding
-    and simplex diversity laws (\Cref{prop:compounding,prop:spt_master}) plus
-    strongly time-consistent Bellman operators enforcing period-by-period
-    Minsky survival constraints (\Cref{thm:time_consistency}).
+    exponentially and whose permanent component is unidentifiable across bond
+    maturities (\Cref{thm:multiperiod})---with exact pathwise compounding and
+    simplex diversity laws (\Cref{prop:compounding,prop:spt_master}) plus
+    strongly time-consistent finite-state Bellman operators with normalized
+    incremental costs (\Cref{thm:time_consistency}).
   \item \textbf{From Dark Matter and Dual RMT Explosion to Information-Thermodynamic Parsimony.}
-    Replace ill-posed high-dimensional dual projections (whose variance blows
-    up as \((1 - N/T)^{-3}\), \Cref{thm:rmt_collapse}) and dark-matter SDF
-    patches with minimum-entropy I-projection (\Cref{thm:min_entropy}),
-    exact Csisz{\'a}r dark-matter diagnostics (\Cref{prop:dark_matter}), and
-    finite-sample Merton--\(\chi^2\) epistemic corridors (\Cref{thm:merton_eps}).
-  \item \textbf{From Representative Agents to Closed-Loop Stochastic Capital Ecologies.}
-    Close micro and macro valuation via the \(N\)-asset Master Equation
-    (\Cref{thm:nasset_master}), recognizing that exogenous passive inflows
-    \(\nu\) coupled with tracking volatility \(\sigma_{\mathrm{rel}}\) govern
-    exact Gamma wealth ratios and Inverse-Gamma power-law multiplier tails
-    (\Cref{thm:stoch_crowding})---including an infinite-mean multiplier phase
-    even while active capital survives forever.
+    Replace ill-posed high-dimensional dual projections (whose exact Wishart
+    variance blows up as \((1 - N/T)^{-3}\) following \citealp{KanZhou2007},
+    whose feasible centering biases \(\E[M]\) by \(+c/(1-c)\), and whose
+    out-of-sample correlation collapse cannot be rescued by scalar shrinkage,
+    \Cref{thm:rmt_collapse}) with Csisz{\'a}r minimum-entropy calibration
+    (\Cref{thm:min_entropy}), Pythagorean excess-divergence diagnostics
+    matching \citet{ChenDouKogan2024}'s \(\varrho(\theta_0)\) under
+    score-spanning i.i.d.\ moments (\Cref{prop:dark_matter,thm:fisher_pyth}),
+    and finite-sample Merton--\(\chi^2\) epistemic corridors
+    (\Cref{thm:merton_eps}).
+  \item \textbf{From Representative Agents to Balance-Sheet Clearing and Stochastic Capital Ecologies.}
+    Couple active Layer~II balance sheets to cross-sectional pricing in the
+    diffusive It{\^o}-limit \(N\)-asset Master Equation with exact IFT
+    clearing Jacobian (\Cref{thm:nasset_master}), while reduced-form
+    stochastic wealth selection with passive inflows \(\nu\) and tracking
+    volatility \(\sigma_{\mathrm{rel}}\) reveals exact Gamma wealth ratios,
+    Inverse-Gamma power-law multiplier tails (\Cref{thm:stoch_crowding}),
+    and a closed-form density-shape criterion for boundary pole plus interior
+    mode (\Cref{cor:ergodic_bimodal})---including an infinite-mean multiplier
+    phase even while active capital remains positive recurrent.
 \end{enumerate}
 
-\subsection{Seven Falsifiable Predictions and Open Problems}
+\subsection{Six Falsifiable Predictions and an Open Mathematical Program}
 
-Unlike utility-based SDF models, Capital-Dynamics Asset Pricing makes seven
-sharp, testable predictions and poses concrete mathematical problems:
+Capital-Dynamics Asset Pricing yields six testable empirical predictions
+(stated with their exact theoretical scope conditions) and highlights an open
+mathematical research program:
 \begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt]
   \item \textbf{Quantitative arbitrage capacity scaling (\Cref{thm:ftap_fc}):}
-    Across cross-market dislocations (Treasury basis, CIP, ETF--NAV spreads),
-    maximum realized arbitrage profits before dislocation closure should scale
-    as \(\delta^2/\lambda\) in quadratic-impact regimes and \(\delta^3/\eta^2\)
-    in empirical Bouchaud \(3/2\)-power regimes.
+    Across cross-market dislocations (Treasury basis, CIP, ETF--NAV spreads)
+    executed under single-order or non-vanishing permanent impact, maximum
+    realized riskless arbitrage profits before dislocation closure should
+    scale as \(\delta^2/\lambda\) in quadratic-impact regimes and
+    \(\delta^3/\eta^2\) in empirical Bouchaud \(3/2\)-power regimes.
   \item \textbf{Finite-capital bid--ask curvature and hedging kink \(q_{\mathrm{crit}}\):}
-    Block-trade markups should grow linearly in \(q/W_0\) for unspanned risk
-    (\Cref{thm:finite_cap_expand}), while closely spanned dealer hedge ratios
-    should remain near \(100\%\) of \(\theta_{\mathrm{MV}}\) below
-    \(q_{\mathrm{crit}} \propto W_2\) and fall as \(O(q^{-1})\) above it
-    (\Cref{prop:gaussian_primal,thm:nasset_master}).
-  \item \textbf{Merton--\(\chi^2\) scaling of illiquid valuation corridors:}
-    Secondary private-market and esoteric credit spreads should scale with
-    \(\sqrt{d/T_{\mathrm{hist}}}\,\sigma_\perp\) and linearly with
-    unspanned duration \(T\) (\Cref{cor:linear_horizon,thm:merton_eps}).
+    Block-trade markups on unspanned risk (\(X_\perp \not\equiv 0\)) should
+    grow linearly in \(q/W_0\) (\Cref{thm:finite_cap_expand}), while in
+    exactly spanned Gaussian hedging regimes (\(\sigma_\perp = 0\)) with
+    locally constant \((\Sigma, \varepsilon, \Lambda)\), dealer hedge ratios
+    should lock near \(100\%\) of \(\theta_{\mathrm{MV}}\) below
+    \(q_{\mathrm{crit}}\) and decay as \(O(q^{-1})\) above it
+    (\Cref{prop:gaussian_primal}).
+  \item \textbf{Merton--\(\chi^2\) scaling of drift-exposed illiquid corridors:}
+    For unspanned private-market and credit exposures carrying direct forward
+    exposure to estimated return drifts, valuation bid--ask corridors should
+    scale as \(\Delta t\sqrt{d/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\)
+    (\Cref{thm:merton_eps}), and linearly with horizon \(T\) under i.i.d.\
+    stepwise rectangular ambiguity (\Cref{cor:linear_horizon}).
   \item \textbf{Power-law tails of macro flow multipliers (\Cref{thm:stoch_crowding}):}
-    Estimated time-series distributions of market-level price-impact
-    multipliers \(\Mel\) should exhibit heavy Pareto right tails whose tail
-    index \(\widehat{\alpha}\) decreases monotonically as structural passive
-    inflow rates \(\nu\) rise or active tracking error \(\sigma_{\mathrm{rel}}\)
-    widens.
-  \item \textbf{Closed-loop cross-sectional repricing during intermediary drawdowns (\Cref{thm:nasset_master}):}
-    Drops in aggregate intermediary capital \(W_{2,t}\) should simultaneously
-    elevate \(\gamma_{\mathrm{eff}}\), widen high-haircut collateral spreads
-    \(\psi_{\mathrm{surv}} h_i\), double execution impact \(\Lambda_t^{\mathrm{eq}}\),
-    and compress dealer hedging thresholds \(q_{\mathrm{crit},t}\).
-  \item \textbf{Out-of-sample dominance of zero-dark-matter calibration (\Cref{prop:dark_matter}):}
-    Among pricing models calibrated to identical liquid index and option
-    observables, out-of-sample pricing errors on unspanned tail claims should
-    increase monotonically with Csisz{\'a}r dark-matter divergence \(\DDM(M)\).
-  \item \textbf{Dynamic multi-asset stochastic crowding-out with endogenous \(\Delta g(w_t)\) (open problem):}
-    Extending \Cref{thm:stoch_crowding} to state-dependent growth advantages
-    \(\Delta g(w_t)\) and multi-asset simplex diffusions coupled to
-    game-theoretic no-regret learning protocols \citep{ShaferVovk2019}.
+    In markets well-approximated by constant wealth-normalized absorption and
+    stable active growth advantage \(\Delta g\), time-series distributions of
+    market-level flow multipliers \(\Mel\) should exhibit Pareto right tails
+    whose tail index \(\widehat{\alpha} = 2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\)
+    decreases as structural passive inflow rates \(\nu\) rise or active
+    tracking error \(\sigma_{\mathrm{rel}}\) widens.
+  \item \textbf{Cross-sectional repricing during collateral-binding intermediary drawdowns (\Cref{thm:nasset_master}):}
+    Holding local return covariances and capitalization shares comparable,
+    drawdowns in aggregate intermediary capital \(W_{2,t}\) that push
+    \(h_t^\top|D_{2,t}|\) to its binding boundary should simultaneously
+    elevate \(\gamma_{\mathrm{eff}}\), activate high-haircut collateral
+    spreads \(\psi_{\mathrm{surv}} h_i\), and increase local price
+    sensitivity via the IFT clearing Jacobian \eqref{eq:ift_jacobian}.
+  \item \textbf{Minimax worst-case unspanned tail control of zero-dark-matter calibration (\Cref{prop:dark_matter,thm:fisher_pyth}(b)):}
+    Among pricing models calibrated to identical observable liquid moments,
+    the minimum-entropy projection \(\Plaw^*\) (\(\DDM = 0\)) minimizes the
+    \emph{worst-case} unspanned tail-pricing distortion across all calibrated
+    data-generating laws (whereas realized out-of-sample error against a
+    single arbitrary calibrated law \(\Qlaw \neq \Plaw^*\) need not rank
+    monotonically with \(\DDM\)).
+  \item \textbf{Open mathematical program:}
+    Three foundational extensions remain open: (i)~coupling
+    \Cref{thm:stoch_crowding} to endogenous state-dependent growth advantages
+    \(\Delta g(w_t)\) and multi-asset simplex diffusions with game-theoretic
+    no-regret learning \citep{ShaferVovk2019}; (ii)~proving global existence
+    and fixed-point self-consistency for symmetric execution costs \(\Lambda\)
+    and endogenous clearing Jacobians \eqref{eq:ift_jacobian} under full
+    multi-layer self-financing accounting; and (iii)~establishing dual hedge
+    attainment, iterative-algorithm convergence, and continuous-time HJB
+    limits for Frictional Entropic MOT (\Cref{rem:femot}).
 \end{enumerate}
 
 Asset pricing no longer needs another cosmetic epicycle on \(p = \E[Mx]\).
 By replacing infinite-liquidity dual shadows with finite-capacity arbitrage,
 num{\'e}raire-free finite-capital primal growth valuation, and closed-loop
-stochastic capital ecologies, mathematical finance gains a foundation that is
-as operational in real markets as it is rigorous in proof.
+balance-sheet clearing dynamics, mathematical finance gains a foundation that
+is as operational in real markets as it is rigorous in proof.
