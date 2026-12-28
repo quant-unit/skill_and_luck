@@ -1,0 +1,11 @@
+example: nobody's weight is limited; private variance eta sigma^2/w with eta = 2/3, so that 1/(1+eta) = 0.6
+  [ok] the growth-maximizing weight of unverified investors is .6 at every share
+  [ok] the stock market clears
+  [ok] verification always raises growth, by sigma^2 a (a - phi)/2
+  private volatility of wealth: w=30%: 14.3%, w=10%: 24.8%, w=1%: 78.4%
+  [ok] unverified, weight 0.4: mean log wealth after ten years -0.0147 against the weight .6 (z = -21)
+  [ok] unverified, weight 0.8: mean log wealth after ten years -0.0142 against the weight .6 (z = -20)
+  [ok] unverified, weight 1: mean log wealth after ten years -0.0572 against the weight .6 (z = -41)
+  [ok] unverified, weight a/2: mean log wealth after ten years -0.0413 against the weight .6 (z = -12)
+  [ok] discounted growth from verification rises with the intensity: e=0.0%: 0.0000, e=1.5%: 0.0117, e=3.0%: 0.0225
+  value of the market without lapses, w_0 = .3, return at 3%: T=10: 99.80%, T=30: 99.63%

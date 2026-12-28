@@ -7,12 +7,13 @@ the active share w, whose dynamics are given in Proposition C.1.
 
 Run one part by name or all of them:
 
-    VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_app_equilibrium.py [values paths optimality trade cost]
+    VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_app_equilibrium.py [values paths optimality trade solvency cost]
 
     values      closed-form replication costs against quadrature over the exact law of w_T
     paths       the explicit market value against an Euler scheme for the original equations
     optimality  expected log wealth of the equilibrium decisions against alternatives
-    trade       insolvency of the short-market, long-replica position
+    trade       gain and largest loss of the short-market, long-replica position
+    solvency    probability that the position becomes insolvent when added to growth-optimal wealth
     cost        growth cost of the constraint in the steady state
 
 Output: data/sdf/results/app_equilibrium_<part>.txt
@@ -160,9 +161,9 @@ def optimality():
 
 
 def trade():
-    say("trade: growth-optimal wealth plus eps units of (short market, long replica, cash), phi=0")
+    say("trade: one unit of (short market, long replica, cash), phi=0")
     rng = np.random.default_rng(7)
-    s, T, M = SIG, 10.0, 200000
+    s, T, M = SIG, 10.0, 100000
     # y/s is the norm of a three-dimensional Brownian motion with a drift of length s/2 (Rogers and Pitman),
     # so the scheme is exact at its dates. The dates are weekly and denser when w is small.
     r0, mu = -np.log(1 - W0) / s, s / 2
@@ -170,7 +171,6 @@ def trade():
     u = np.log(np.exp(-c) + rng.random(M) * 2 * np.sinh(c)) / c        # cosine with density prop. to exp(c u)
     X = r0 * np.vstack([u, np.sqrt(1 - u * u), np.zeros(M)])
     delta = 1 - G(W0, s * s * T, 1)
-    low = {e: np.zeros(M, bool) for e in (1.0, 0.1, 0.01)}
     worst, t, on, last, wT = 0.0, np.zeros(M), np.arange(M), np.zeros(M), np.zeros(M)
     while on.size:
         dt = np.minimum(np.minimum(1 / 50, 0.05 * (X[:, on] ** 2).sum(0)), T - t[on])
@@ -185,16 +185,49 @@ def trade():
         rep = W0 * Va + (1 - W0) * np.where(end, 1.0, G_array(w, s * s * np.where(end, 1.0, left), -1))
         gain = delta + rep - Vm
         worst = min(worst, (rep - Vm).min())
-        for e in low:
-            low[e][on] |= Va + e * gain < 0
         last[on[end]], wT[on[end]] = gain[end], w[end]
         on = on[~end]
     check(np.allclose(last, delta), f"the gain after ten years is {delta:.4f} on every path")
     check(worst >= -(1 - W0) - 1e-9, f"largest loss before that {-worst:.4f}, bound {1 - W0:.4f}")
     m, z = (W0 / wT).mean(), (W0 / wT).std() / np.sqrt(M)
     check(abs(m - G(W0, s * s * T, 1)) < 4 * z, f"mean of w_0/w_T {m:.4f}, closed form {G(W0, s * s * T, 1):.4f}")
-    for e, b in low.items():
-        check(b.mean() > 0, f"eps={e}: insolvent before T with probability {b.mean():.5f}")
+
+
+def solvency():
+    say("solvency: probability that growth-optimal wealth plus eps units of the trade becomes negative before T = 10, checked at every instant")
+    rng = np.random.default_rng(8)
+    s, T = SIG, 10.0
+    delta = 1 - G(W0, s * s * T, 1)
+    # The position is negative when y is below a boundary b(t) that falls to zero at T.
+    # With density w_0/w removed, y is a Brownian motion with drift 1/2 in the time s^2 t, and a path that meets
+    # the boundary at b has the physical mass (1-exp(-b))/w_0. Between dates the crossing probability of a
+    # Brownian bridge is used, so the result does not depend on how often solvency is checked.
+    y0, V, M = -log(1 - W0), s * s * T, 150000
+    for e in (1.0, 0.1, 0.01):
+        est = []
+        for n in (150, 600):
+            u = V * (1 - (1 - np.linspace(0, 1, n + 1)) ** 2)
+            lo, hi = np.full(n, 1e-12), np.full(n, 1.0)
+            left = V - u[:-1]
+            for _ in range(60):
+                b = (lo + hi) / 2
+                w = -np.expm1(-b)
+                Vm = np.exp(b - y0)
+                neg = w * Vm / W0 + e * (delta - Vm + W0 * w * Vm / W0 + (1 - W0) * G_array(w, left, -1)) < 0
+                lo, hi = np.where(neg, b, lo), np.where(neg, hi, b)
+            b = np.append((lo + hi) / 2, 0.0)
+            y, on, mass = np.full(M, y0), np.ones(M, bool), np.zeros(M)
+            for i in range(n):
+                dt = u[i + 1] - u[i]
+                z = y + dt / 2 + sqrt(dt) * rng.standard_normal(M)
+                c = np.exp(-2 * np.maximum(y - b[i], 0) * np.maximum(z - b[i + 1], 0) / dt)
+                hit = on & (rng.random(M) < c)
+                mass[hit] = -np.expm1(-(b[i] + b[i + 1]) / 2) / W0
+                on &= ~hit
+                y = z
+            est.append((mass.mean(), mass.std() / sqrt(M)))
+        check(abs(est[0][0] - est[1][0]) < 4 * (est[0][1] + est[1][1]) + 1e-5,
+              f"eps={e}: insolvent before T with probability {est[1][0]:.5f} (s.e. {est[1][1]:.5f}), with a quarter of the dates {est[0][0]:.5f}")
 
 
 def cost():
@@ -211,7 +244,7 @@ def cost():
 
 
 if __name__ == "__main__":
-    parts = {f.__name__: f for f in (values, paths, optimality, trade, cost)}
+    parts = {f.__name__: f for f in (values, paths, optimality, trade, solvency, cost)}
     for name in sys.argv[1:] or parts:
         LINES.clear()
         parts[name]()

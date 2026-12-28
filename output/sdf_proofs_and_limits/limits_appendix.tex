@@ -1,0 +1,476 @@
+% Standalone reader supplied as limits.tex. For insertion after Appendix D
+% the manuscript preamble suffices. The two layout hooks are optional.
+\providecommand{\limbreak}{}
+\providecommand{\limtitle}[1]{\subsection*{#1}}
+\section{When Can Investors Lift Their Limits?}\label{app:release_speed}
+
+A temporary restriction can have the same strict pricing consequence as a permanent one. The relevant comparison is between two speeds. Capital can return to active management through a change in status. It can also grow while active investors carry the stock others decline to hold. The units matter. A hazard per dollar awaiting release and a return flow per dollar already active differ by a factor that diverges in a trough.
+
+We first allow flows in either direction, without specifying preferences. We then derive mandates and their release rates in two versions of a tree economy. One uses the support of private losses. The other permits every stock weight and derives a constant target from the precision of account records. The owner can change instructions and replace the manager at any time. Removing an uninsured liability requires verification. The main economic restriction will be on the ability to transfer this liability.
+
+\subsection{A cumulative bound on returns to active capital}
+
+Use the trading class and notation of Theorem~5.4. In money-account units $Z$ deflates all strictly positive self-financing values to local martingales. Let $u=\underline s>0$, $A_t=\int_0^t\nu_v\,dv$ and $0<w_0<1$. Write $\E_0$ for conditional expectation given initial information.
+
+\begin{proposition}[A bound on any initial interval]\label{prop:relprefix}
+Suppose $A_t\ge-C$ simultaneously on $[0,d]$ for a deterministic $C\ge0$, with $0<d\le T$. On $\{e^Cw_0<1\}$ every SDF satisfies
+\[
+ \E_0[Z_T V_T^m]\le\calG_1(e^Cw_0,u^2d),\qquad
+ \E_0[Z_T]\le\calG_{1+2\bar m/u}(e^Cw_0,u^2d).
+\]
+The second assertion uses $(p-m)^\top c_t m\le\bar m s_t$ as in Theorem~5.4(b). Elsewhere one can use one. If such bounds $C(d)$ tend to zero along a deterministic sequence $d\downarrow0$, both applicable inequalities give strict shortfalls on every horizon.
+\end{proposition}
+
+\begin{proof}
+Set $X=e^{A+C}w$, $N=ZV^m$. Both $N$ and $NX=e^C w_0 ZV^a$ are local martingales. The Brownian coefficient of $X$ is $(e^{A+C}-X)\sigma^\top(m-p)$. Its norm on $X<1$ is at least $u(1-X)$. The product calculation of Lemma~B.4 therefore applies with initial argument $e^Cw_0$ and time to go $u^2(d-t)$. It gives the claims at $d$. Both deflated values are nonnegative supermartingales beyond $d$. Take a countable infimum, which also handles random initial shares. Under an absolutely continuous local martingale measure the same calculation with $Z=1$ contradicts the strict cash bound, since $w_0<1$ also holds under that measure.
+\end{proof}
+
+For example, $\nu\ge-K$ gives $C(d)=Kd$. A bounded release intensity per passive dollar need not give this inequality. Even a very small constant intensity can produce arbitrarily large negative $\nu$. For this case the next test is exact.
+
+\limbreak
+\subsection{An exact test in the growth-optimal tree}
+
+There is one stock of volatility $\sigma>0$ with aggregate weight one. At share $x$ let the passive weight be $p(x)$, $s(x)=\sigma(1-p(x))$, $\ell(x)=(1-x)s(x)$ and $a(x)=1+\ell(x)/(\sigma x)$. The excess drift is $\sigma^2a$. Assume $s$ is locally $C^1$ on $(0,1)$, bounded above and bounded below by a positive constant. Active status lapses at rate $\delta\ge0$. Release per passive dollar occurs at rate $h(x)\ge0$, locally Lipschitz and bounded near one. Equal consumption rates cancel. Define
+\begin{align}
+ j(x)&=(1-x)h(x),\qquad \nu(x)=\delta-j(x)/x,\qquad \Theta(x)=\ell(x)/x,\nonumber\\
+ dw&=\{\ell(w)^2/w+j(w)-\delta w\}\,dt+\ell(w)\,dB .\label{eq:relshare}
+\end{align}
+This follows by dividing active wealth by total wealth. Denote the generator in \eqref{eq:relshare} by $L_h$. For any fixed $b\in(0,1)$ put
+\begin{equation}\label{eq:relscale}
+ q(x)=\frac{2x(j(x)-\delta x)}{\ell(x)^2},\qquad
+ P(x)=\exp\left(\int_x^b q(z)\frac{dz}{z}\right).
+\end{equation}
+
+\begin{proposition}[The release threshold]\label{prop:reltest}
+The physical share stays in $(0,1)$. For every interior initial share and every $T>0$, all SDFs strictly underprice both market and cash, and there is no absolutely continuous local martingale measure, if
+\begin{equation}\label{eq:relcriterion}
+                         \int_0^b P(x)\,dx<\infty .
+\end{equation}
+If this integral diverges, $Z^*=1/V^a$ prices both exactly on every finite horizon and defines an equivalent local martingale measure there. The result holds in any filtration in which $B$ remains Brownian and the initial share is known at time zero.
+\end{proposition}
+
+\begin{proof}
+Local strong uniqueness holds until exit. For stopped times $\tau\le T$ before compact exit, It\^o's formula gives
+\[
+ \E_0[-\log w_\tau]+\E_0\int_0^\tau
+       \big(\Theta^2/2+j(w)/w\big)dt
+ \le -\log w_0+\delta T .
+\]
+This excludes zero in the limit of compact exhaustion. The drift of $-\log(1-w)$ is $s\Theta+s^2/2+h-\delta w/(1-w)$. It is bounded above near one, with bounded volatility. On any attempted upper exit use the last crossing of a fixed interior level, bounding the martingale increment by twice its running absolute maximum. Thus upper exit is impossible too.
+
+For stock weight $\xi$ constant, $Z^*V^\xi$ is the stochastic exponential with loading $\sigma(\xi-a)$. Stop on compact subintervals. Each stopped density has mean one, and under it the drift of $w$ up to exit becomes
+\begin{equation}\label{eq:relaux}
+                 j(x)-\delta x-(1-\xi)\sigma\ell(x).
+\end{equation}
+The diffusion coefficient remains $\ell$. By uniqueness up to compact exit, the expectation of the original density on paths not exiting the compact by $T$ equals the corresponding auxiliary probability. Increase the compacts to obtain $\E_0[Z_T^* V_T^\xi]=\widehat{\Plaw}^{\,\xi}_{w_0}(\zeta>T)$, where $\zeta$ is auxiliary lifetime.
+
+\limbreak
+\limtitle{Which boundary can lose probability?}
+The same upper-end argument applies to \eqref{eq:relaux}. For the market, $\xi=1$, the derivative of a scale function $S_m$ is $P$. Indeed the generator kills $S_m$ by differentiation of \eqref{eq:relscale}. For cash, $\xi=0$, the extra factor in the scale derivative is $\exp(\int_b^x 2\sigma/\ell(z)\,dz)$, bounded above and away from zero near zero. In either case the derivative is bounded below there because $j\ge0$.
+
+For clarity, let $S$ denote either scale function. On $(d,r)$ with $0<d<x<r<1$, the probability of exiting below is $(S(r)-S(x))/(S(r)-S(d))$. Expected occupation before exit has density in $z$ equal to
+\[
+ \frac{(S(x\wedge z)-S(d))(S(r)-S(x\vee z))}{S(r)-S(d)}
+                 \frac{2}{\ell(z)^2 S'(z)} .
+\]
+The first formula follows by stopping $S$. For the second, integrating against a continuous test function gives zero boundary values and generator equal to minus that function, by differentiation. Taking the function one first proves finite mean compact exit time by stopped It\^o. Approximation then gives the occupation formula for nonnegative Borel functions.
+
+If $S(0)=-\infty$, let $d\downarrow0$ and then $r\uparrow1$ to exclude lower exit. If $S(0)$ is finite, the speed factor $2/(\ell^2 S')$ is bounded near zero. The limiting exit time from $(0,r)$ has finite mean tending to zero as $x\downarrow0$ by dominated convergence. The probability of lower exit tends to one. Hence from sufficiently small $x$ there is positive probability of lower exit within $T/2$. Such an $x$ is reachable from any larger interior start before $T/2$ with positive probability. On a compact neighborhood of the intervening segment the change of coordinate $\int^x dz/\ell(z)$ gives unit volatility and bounded drift, so stopped Brownian support suffices. Apply the strong Markov property.
+
+\limtitle{Why an enlargement cannot restore the lost mass}
+For any SDF, $H=ZV^a$ is a positive local martingale. Since $ZV^m=H(Z^*V^m)$ is local martingale and the continuous second factor has nonzero Brownian loading $-\Theta$, $[H,B]=0$. For a bounded nonnegative terminal variable $F$ measurable in the initial share and the Brownian path, its conditional martingale in that smaller filtration is a Brownian integral plus its initial value. It remains so in the full filtration. Its product with $H$ is a nonnegative local martingale. Thus $\E_0[H_T F]\le\E_0[F]$. Truncation applies this also to $F=Z_T^* V_T^\xi$. Strong uniqueness makes this a functional of the required form. The maximum valuation is therefore attained by $Z^*$ even with additional martingale risks.
+
+Under any absolutely continuous local martingale measure for discounted gains, $B+\int_0^\cdot\sigma a\,dt$ must be Brownian, by taking the stochastic logarithm of the stock and using its bracket. Substitution in \eqref{eq:relshare} gives the cash diffusion. Its positive exit probability contradicts physical nonexit, an event of full measure also under absolute continuity. In the divergent case both canonical positive local martingales have constant expectation, and the strictly positive cash density implements the asserted measure.
+\end{proof}
+
+\limbreak
+\limtitle{The critical coefficient and the units of the flow}
+
+If $\limsup_{x\downarrow0}q(x)<1$, \eqref{eq:relcriterion} holds by comparison with an integrable power. If $\liminf_{x\downarrow0}q(x)>1$, the integral diverges. For $s(x)\to s_0>0$, the critical orders for the two gross rates are
+\[
+ \frac{j(x)}x\sim\frac{s_0^2}{2x^2}\quad\text{per active dollar},
+ \qquad h(x)\sim\frac{s_0^2}{2x}\quad\text{per passive dollar}.
+\]
+The first matches the leading log growth advantage $\Theta^2/2$. In particular bounded $h$ always leaves both shortfalls. At $q=1+O(x^\eta)$, $\eta>0$, $P(x)\sim C/x$ and the canonical prices are exact. This includes constant $s$ and $h=s^2/(2x)$ near zero. The leading equivalent alone gives no verdict. Take, near zero,
+\[
+ q(x)=1-\frac{\gamma}{\log(1/x)},\qquad
+ h(x)=\frac{\delta x+\ell(x)^2q(x)/(2x)}{1-x}.
+\]
+Extend $h$ smoothly for constant $s$ away from this neighborhood, nonnegative and bounded near one. Now $P=C/[x\log(1/x)^\gamma]$. Shortfalls occur exactly for $\gamma>1$. Even the logarithmic equality case $\gamma=1$ gives exact prices.
+
+\paragraph{Two failed inferences.}
+First, strictness does not preserve the old bound. For constant $s$, $\delta=0$ and constant $h>0$, the market auxiliary coordinate $-\log(1-w)$ has volatility $s$ and drift $s^2/2+h$. The exact market value is $\calG_{1+2h/s^2}(w_0,s^2T)>\calG_1(w_0,s^2T)$ by Brownian first passage. Second, strictness alone no longer implies an infinite expected maximum of $1/w$. For example take $q=q_0\in(0,1)$ near zero with the extension just given. For $1<r<1+q_0$,
+\[
+ L_h x^{-r}=\tfrac r2\ell^2 x^{-r-2}(r-1-q)
+\]
+is bounded above on the whole interval. Stopping at $w=1/K$ gives a probability at most $(w_0^{-r}+C T)K^{-r}$. Integration in $K$ proves the assertion. This example separates a failure of pricing from one possible diagnostic for it.
+
+\subsection{Which restrictions disappear in a trough?}
+Suppose owners have log utility, identical public investment opportunities and costless instantaneous switching in both directions. Suppose the only additional consequence of choosing the restricted portfolio is a contemporaneous service worth at most $K$ in log growth units per unit time. There is no effect on future opportunities or service rights. A price taker can use the GOP on any predictable set and resume the service afterwards. With proportional consumption the expected discounted gain from the change is the integral there of $\sigma^2(a-p)^2/2$ less forgone service, with a positive discount weight. Localize first to bounded coefficients. Optimality on all such sets implies $\sigma|a-p|\le\sqrt{2K}$ almost everywhere. The same bound passes to an average by convexity. Clearing gives $|s|\le w\sqrt{2K}$. Both $\sigma a$ and $\Theta$ are bounded, so the two canonical stochastic exponentials are true martingales on finite horizons. A reversible mandate of this kind rules out the proposed mechanism.
+
+\limbreak
+\subsection{Personal liability and costly verification}
+
+Consider an economy in which an owner can always change the instructions given to a dealer. A dealer can execute a trade immediately. Establishing clean title for the account takes work and time. Until then a settlement dispute can create a personal liability linked to the position. We model this risk symmetrically to separate the insurance problem from any expected transfer.
+
+\paragraph{Markets and information.}
+A tree in unit supply pays dividends at rate $D$ with $dD_t/D_t=\mu_Ddt+\sigma dB_t$. The money account is in zero net supply. Investors form an atomless population with positive wealth, initially owning the tree in shares summing to one. A fraction $w_0\in(0,1)$ of initial wealth has verified title, $I=1$. The rest has provisional title, $I=0$. Investors see the public Brownian history, prices and their own status, efforts and settlement histories. They take aggregate processes as given. Idiosyncratic primitives are independent across owners and of $B$.
+
+\paragraph{Contracts and solvency.}
+An owner chooses a predictable stock position $H=\theta W_-$ at the public price and puts the balance in the account. Borrowing and short sales are allowed. There is no stipulated portfolio bound. With provisional title a private cash flow $\pm\kappa H$ occurs at Poisson rate $\lambda>0$, each sign having probability one half, where $\kappa>1$. These are unanticipated gains or assessments, including damages that can exceed the underlying position. The stock itself remains a continuous public security. Verified accounts are exempt. Write $b$ for public excess drift and $J$ for a compound Poisson process with unit symmetric marks. Personal wealth satisfies
+\[
+ dW=(rW_-+b H-C)dt+\sigma H\,dB
+                  +(1-I_-)\kappa H\,dJ .
+\]
+We require nonnegative wealth, nonnegative consumption, local integrability of the drift and local square integrability of exposure. Zero wealth is absorbing. With finite log utility, ruin must be avoided.
+
+The cash flow belongs to the beneficial owner. The mark and personal balance sheet are unverifiable to other investors. There is no pledge of future receipts, cross-account guarantee, nominee trade or side market in insured exposures. The only transferable positions are the stock and account. A change of dealer, an offset and a retrade all leave the same technology on the owner's net position. An insurer conditioning only on a costless private report cannot elicit the loss by offering a higher payment for that report. This observation alone would not rule out a public derivative replicating the stock without assessment. Exclusion of such a bypass is a substantive market assumption.
+
+\paragraph{Timing and preferences.}
+Verification lapses at independent rate $\delta>0$. While provisional the owner chooses any predictable intensity $e\ge0$ for obtaining verification. Use independent Poisson random measures thinned at the respective intensities, with no wealth change on switching. Decisions can be revised continuously and immediately after any event for subsequent exposure. Neither a lump-sum purchase of status nor a transfer of verified status is available. The objective, in growth units, is
+\begin{equation}\label{eq:relutility}
+ \E\int_0^\infty e^{-\rho t}
+       \{\rho\log C_t-(1-I_{t-})c e_t^2/2\}\,dt,\qquad c,\rho>0 .
+\end{equation}
+
+\limbreak
+\limtitle{Equilibrium and the meaning of the mandate}
+Here $c$ is a scalar effort coefficient, measured in time. Effort uses personal time and does not absorb dividends. Take effort zero when verified, and locally square integrable. Over an interval of length $\Delta$, $(\int e\,dt)^2\le\Delta\int e^2dt$. Thus positive cumulative hazard in vanishing time requires unbounded cost. There is no upper bound on the instantaneous rate. A dealer can implement a desired long position by buying up to a revocable exposure limit. The problem below allows the owner to choose the position directly, including any revision of the limit. The model determines the exposure and the tight implementing limit. It does not explain a preference for delegation over direct trading.
+
+\begin{proposition}[A reversible choice of exposure with delayed release]\label{prop:relverification}
+There is a competitive equilibrium with $S=D/\rho$, $r=\rho+\mu_D-\sigma^2a(w)$, $C=\rho W$ and \eqref{eq:relshare}. Verified investors hold $a$, provisional investors hold $p$, and
+\begin{equation}\label{eq:relp}
+ 0<p(x)<1/\kappa,\qquad
+ \sigma^2\frac{1-p(x)}x=\frac{\lambda\kappa^2 p(x)}{1-\kappa^2p(x)^2},
+ \qquad a=p+(1-p)/x .
+\end{equation}
+Let
+\[
+ g(x)=\frac{s(x)^2}{2x^2}-\frac{\lambda}{2}\log(1-\kappa^2p(x)^2).
+\]
+The value of verified status relative to provisional status is the unique nonnegative $C^2(0,1)$ solution $F$ of at most logarithmic growth at zero and bounded near one of
+\begin{equation}\label{eq:relbellman}
+ L_{F/c}F-(\rho+\delta)F+g-F^2/(2c)=0.
+\end{equation}
+The equilibrium verification intensity is $h=F/c$. With $s_0=\sigma(1-1/\kappa)>0$, as $x\downarrow0$,
+\[
+ \frac1\kappa-p(x)=\frac{\lambda x}{2\sigma^2(1-1/\kappa)}+O(x^2),
+ \qquad F(x)\sim\log(1/x),\qquad
+ \nu(x)\sim-\frac{\log(1/x)}{cx}.
+\]
+The uniform gap survives every revision, and all SDFs strictly underprice both public portfolios, the stock with dividends reinvested and the money account.
+\end{proposition}
+
+\begin{proof}
+\emph{The choice of exposure.}
+When provisional, solvency itself imposes $|\theta|\le1/\kappa$ almost everywhere on positive wealth. An excursion beyond on a set of positive predictable measure gives a positive expected count of ruinous jumps by compensation, stopping at first ruin. Equality on such a set risks zero consumption forever. In the interior the instantaneous excess expected log growth at $b=\sigma^2a$ is
+\[
+ f_P(\theta)=\sigma^2(a\theta-\theta^2/2)+(\lambda/2)\log(1-\kappa^2\theta^2).
+\]
+This is strictly concave with infinite loss at both endpoints. Verified owners omit the logarithm and choose $a$. Combining $f_P'(p)=0$ with clearing gives \eqref{eq:relp}. Its sides are strictly decreasing and increasing in $p$, respectively, with opposite rankings at the endpoints. Hence the root is unique.
+
+\limbreak
+\limtitle{Existence of a consistent release policy}
+Implicit differentiation gives a smooth decreasing $p$ extending to both endpoints, using the equation after clearing denominators at zero. Expansion there gives the asserted coefficient. Also $a'=p'(1-1/x)-(1-p)/x^2<0$, as follows directly from $\sigma^2 a=\sigma^2p+\lambda\kappa^2p/(1-\kappa^2p^2)$. The difference $\sigma^2a^2/2-f_P(p)$ is $g$. Its derivative with respect to $a$ is $\sigma^2(a-p)>0$ by the first-order condition. Thus $g$ decreases in $x$ and
+\[
+ g=\frac{s_0^2}{2x^2}+O(x^{-1}+|\log x|),\qquad
+ g/(\Theta^2/2)\longrightarrow1\quad (x\downarrow0).
+\]
+
+\emph{Construction.}
+For a nonnegative function $d$, write $K_d=L_{d/c}-(\rho+\delta+d/(2c))$. Let $U=C+M\log(1/x)$ with $M>1$. Uniformly for $d\ge0$,
+\[
+ K_d U+g\le M(\delta-\Theta^2/2)-(\rho+\delta)C+g\le0
+\]
+for a sufficiently large $C$, by the preceding limit near zero and boundedness of $g$ on the remaining interval. On $[1/n,1-1/n]$, $n>2$, solve $K_F F+g=0$ with zero values at both ends. Here are details ensuring solvability despite the term $FF'$.
+
+In the coefficients of $K$ clip the trial value $F(x)$ to $[0,U(x)]$. Shoot from zero at the left endpoint with initial derivative $v$. The equation is locally Lipschitz in value and derivative, with at most linear growth on this compact, so the right value varies continuously with $v$. Along a solution the equation reads $F''+b_1 F'=b_2 F-b_3$ for uniformly bounded coefficients, $b_2,b_3>0$. Multiplying by the integrating factor for $b_1$, bounded above and away from zero independently of $v$, shows that sufficiently large positive $v$ keeps the derivative positive while $F\ge0$. Negative $v$ keeps it negative while $F\le0$. An intermediate slope hits zero at the right. With these coefficients fixed, a negative minimum or a positive maximum of $F-U$ contradicts the equation. Clipping is therefore inactive.
+
+On each smaller compact, the bound on $F$ gives a derivative bound at some point by the mean value theorem. The linear equation for $F'$ then bounds it throughout that compact, and bounds $F''$ as well. Diagonal extraction in $C^1$ and the equation give a $C^2$ solution on $(0,1)$, positive by the interior minimum test. The construction gives the upper estimate for each $M>1$ once uniqueness is proved.
+
+\emph{Lower estimate.}
+Fix $0<m<1$. Near zero $v_b(x)=m\log(b/x)$ satisfies $K_F v_b+g\ge0$ on $(0,b)$ for $b$ small. The leading term is $(1-m)s_0^2/(2x^2)$, whereas the added drift term is $O(\log(1/x)/x)$ and killing contributes at most $O(1+\log^2 x)$. For $0<r_0<1$, $K_F x^{-r_0}<0$ near zero by the power formula above and $q\to0$. Compare $v_b-\epsilon x^{-r_0}$ with $F$ at $b$ and arbitrarily small left endpoints. The maximum principle and then $\epsilon\downarrow0$ give $F\ge v_b$.
+
+\limbreak
+\limtitle{Why the solution is unique}
+\emph{Verification of the scalar equation.}
+For any candidate solution in the stated class, take the aggregate policy $h=F/c$ as fixed. For $0<r_0<1$ one has on $(0,1)$
+\[
+ L_h x^{-r_0}\le C_1-C_2 x^{-r_0-2},\qquad C_2>0,
+\]
+by the same power formula, since the nonnegative release term can only help. Stopping and using Fatou thus gives
+\[
+ \E_x w_\tau^{-r_0}+C_2\E_x\int_0^\tau w_t^{-r_0-2}\,dt
+                 \le x^{-r_0}+C_1 T,\qquad \tau\le T .
+\]
+This gives uniform integrability of any fixed power of $1+|\log w_\tau|$ on bounded stopping times, and discounted terminal expectations tend to zero. It also gives discounted integrability of $g$.
+
+In the next representation $e$ is a test control, with the path of $w$ held to its aggregate law. It ranges over all nonnegative locally square-integrable progressively measurable processes on a common Brownian space. Then
+\begin{equation}\label{eq:relinf}
+ F(x)=\inf_e\E_x\int_0^\infty
+ e^{-\int_0^t(\rho+\delta+e_v)\,dv}
+                   \{g(w_t)+ce_t^2/2\}\,dt .
+\end{equation}
+Indeed, applying It\^o to the correspondingly discounted $F$ and adding the discounted integrand leaves drift equal to the discount times $c(e-F/c)^2/2$. Stop on compacts and bounded accumulated effort cost. The preceding bounds let the terminal term pass to the limit, and monotone convergence applies to the nonnegative integrals. Equality is attained by $F(w)/c$. This infimum represents the value \emph{difference}. The individual's maximization is verified below.
+
+Two physical solutions with the same aggregate policy driven by the same Brownian path preserve their initial order by continuity and pathwise uniqueness. For a common test control the discount in \eqref{eq:relinf} is identical for both, and $g$ is decreasing. Taking the infimum over the same class shows $F'\le0$. If $F_1,F_2$ solve \eqref{eq:relbellman}, their difference $v$ satisfies
+\[
+ L_{F_1/c}v-
+ \left(\rho+\delta+\frac{F_1+F_2}{2c}-\frac{(1-x)F_2'}c\right)v=0 .
+\]
+The killing rate is at least $\rho+\delta$. Stop the discounted difference on compacts, remove the stops by the preceding estimate under $F_1/c$, and send the horizon to infinity. This gives $v=0$. The upper construction for every $M>1$ and the lower estimate for every $m<1$ prove $F/\log(1/x)\to1$. Uniqueness here is for this growth class and the proposed Markov form of equilibrium.
+
+\paragraph{The relevant horizon.}
+Had we equated the marginal cost of a higher intensity to the current growth loss $g$, the implied release rate would have been of order $x^{-2}$. An arrival changes the entire continuation value. Physical recovery from a deep trough is fast. The term $L_h\log(1/x)$ has leading term $-s_0^2/(2x^2)$ and offsets the current loss in \eqref{eq:relbellman}. This is why the two orders differ.
+
+\limbreak
+\limtitle{Optimality against joint deviations}
+\emph{Trading and consumption given a status history.}
+Freeze any deviating owner's predictable effort process on the underlying noise space. This includes processes computed from the deviating strategy. Use the same clocks, marks and status for a reference strategy with $\theta^*=Ia+(1-I)p$ evaluated at left limits and $C^*=\rho W^*$. This comparison keeps an adapted signal fixed and does not condition on future switches. The reference wealth is strictly positive on every finite interval by compact containment of $w$, finite jump counts, and $1-\kappa p>0$.
+
+For any admissible alternative starting with the same wealth, the process
+\[
+ e^{-\rho t}\frac{W_t}{W_t^*}
+       +\int_0^t e^{-\rho u}\frac{C_u}{W_{u-}^*}\,du
+\]
+is a nonnegative local martingale. In the verified state the continuous portfolio drift cancels. In the provisional state that drift per unit ratio is $\sigma^2(a-p)(\theta-p)$. At a mark the multiplier of the ratio is $(1\pm\kappa\theta)/(1\pm\kappa p)$. Its mean increment times intensity is $-\lambda\kappa^2p(\theta-p)/(1-\kappa^2p^2)$, exactly the opposite by \eqref{eq:relp}. The calculation can be written in dollars at zero wealth. There is no jump in wealth at a status change. Localization and Fatou give $\E\int_0^\infty e^{-\rho t} C_t/W_{t-}^*\,dt\le1$. Thus $\log z\le z-1$ with $z=C/C^*$ proves the global consumption comparison, including for unbounded positions allowed by solvency.
+
+The log of reference wealth has finite discounted absolute integral in expectation uniformly over status rules for fixed initial state. Indeed $a^2\le C_3(1+\Theta^2)$, and both absolute log jump sizes are bounded by $C_4(1+|\log w|)$ by \eqref{eq:relp}. The estimates above bound the expected integrated absolute drift and jump variation on $[0,T]$ by a polynomial in $T$, and the Brownian term by the square root of its expected bracket. This justifies discounted Fubini, the zero mean of the martingale terms on finite horizons, and the positive part of the preceding log comparison. Infinite expected discounted effort cost cannot improve utility.
+
+\emph{Choice of effort.}
+Integrating log reference wealth first in time gives \eqref{eq:relutility} as $\log W_0+\log\rho-1$ plus
+\[
+ \E\int_0^\infty e^{-\rho t}
+ \{r+f_P(p)+I g-(1-I)ce^2/2\}\,dt .
+\]
+Add to the last two, status-dependent reward terms the drift of $e^{-\rho t}I_t F(w_t)$ divided by the discount. In state one the sum is $g+L_hF-(\rho+\delta)F=F^2/(2c)$. In state zero it is $eF-ce^2/2\le F^2/(2c)$ with equality at $e=F/c$. Compensators apply at the unpredictable switching times. Stop as above and remove the stops by the moment bounds and finite expected discounted cost, using $eF\le ce^2/2+F^2/(2c)$. The discounted terminal term vanishes. The common upper bound is attained, and the initial status term is $I_0F(w_0)$. This proves both optimality and the asserted interpretation of $F$. The argument restarts at any finite stopping time, so revising instructions in the trough is already allowed.
+
+\limbreak
+\limtitle{Aggregation, public prices and the scope of the result}
+\emph{Clearing.}
+Use exact cross-sectional aggregation within each initial status, with equal initial wealth per person in each cohort. Specifically the empirical law of whole private noise paths, conditional on the public path, is their common law. This convention can be realized by a uniform label for the private path on a standard probability space. Take all Lebesgue-measure-preserving maps of the unit interval to itself as profiles of labels. Give the trace of the coordinate product sigma field independent uniform product probabilities. This works since every product event uses countably many coordinates, whose arbitrary assignments extend by the identity off that set. Decode labels into private Poisson paths, independently of the public noise. This construction uses measurable cross sections and individual random variables without claiming ordinary joint product measurability for a continuum of independent variables.
+
+For the optimal rules, cross-sectional wealth equals conditional mean wealth in each status. To see the projection explicitly, stop the public state in a compact. The two portfolio coefficients, the jump multipliers and the switching rates are bounded there. The linear individual equations give bounded second moments on bounded horizons by It\^o and Gronwall. Projecting on the Brownian history replaces integrands against $dt,dB$ by their conditional means, first for simple predictable integrands and then by square-integrable approximation. Compensated private integrals project to zero by independence of the driving measures. Conditional path functionals can also be formed by concatenating the two public wealth exponentials between successive private events, which gives measurable cross sections. Remove public stops by nonexit. Fair marks cancel within the provisional pool. With $h=F/c$, the resulting equations are
+\begin{align*}
+ dW^a&=W^a[(r+\sigma^2a^2-\rho)dt+a\sigma\,dB]+(hW^p-\delta W^a)dt,\\
+ dW^p&=W^p[(r+\sigma^2ap-\rho)dt+p\sigma\,dB]-(hW^p-\delta W^a)dt .
+\end{align*}
+At $S=D/\rho$ the dividend yield is $\rho$, giving excess drift $\sigma^2a$. Substitution of \eqref{eq:relshare} shows that $wS,(1-w)S$ solve these linear equations with the prescribed initial wealth. Thus stock demand in dollars is $S$, account demand is zero and consumption is $D$. The net rate is $\nu$ in \eqref{eq:relshare} and has the claimed equivalent. Finally $q=O(x\log(1/x))$, hence $0<P(0)<\infty$ by \eqref{eq:relscale}. Proposition~\ref{prop:reltest} gives strictness.
+\end{proof}
+
+\paragraph{What has been assumed.}
+The hard solvency ceiling $1/\kappa$ is economically a limit supplied by the support of private losses. The optimal extra margin, its state dependence and the speed of release are derived. One cannot present the size of the limiting gap as a consequence of log preferences or verification costs alone. If $0<\kappa<1$, the same static equation gives $1-p=O(x)$, since its right side stays bounded for $p\le1$. The canonical prices are then exact. At $\kappa=1$ the equation gives $(1-p)^2\sim\lambda x/(2\sigma^2)$, so the uniform-gap argument also stops. A frictionless insured substitute available to everyone would remove the assessment. An instant upgrade at any fixed finite utility cost would be taken in a sufficiently deep trough at these prices, since $F$ diverges.
+
+
+\limbreak
+\subsection{A constant optimal weight without a solvency ceiling}\label{subsec:relprecision}
+
+There is a second way to sustain the gap. It avoids putting a worst possible loss per dollar into the contract. Its empirical cost is a prediction about the variance of private account errors.
+
+\paragraph{A common service with scarce capacity.}
+Keep the public securities, information about prices and status, timing, verification technology, initial holdings and preferences of \eqref{eq:relutility}. Replace the Poisson assessments entirely. Each dollar of verified wealth supplies one unit of reconciliation capacity through the records it makes available. The common register must process a dollar of records per dollar of total wealth, including verified accounts. It spreads capacity evenly. Thus the precision available per dollar of records is $wS/S=w$. This is a joint product of verified status. It costs the owner nothing to supply and has no separate market. A single household cannot purchase priority. Its effort buys the chance of obtaining its own definitive records.
+
+Provisional owners have to rely on the register. A remaining error induces a private gain or loss on their net risky position. Variance per unit time per squared dollar of exposure is inversely proportional to precision, as when independent measurements are averaged. Specifically, replace $(1-I_-)\kappa H\,dJ$ in the wealth equation by
+\[
+           (1-I_-)H\sqrt{v(w)}\,dB^i,\qquad
+           v(x)=\eta\sigma^2/x,\qquad\eta>0 .
+\]
+The Brownian motions $B^i$ are private, observed by the respective owners, mutually independent and independent of public noise and status clocks. All accounts of one beneficial owner share the same error. Any finite stock weight is attainable, long or short. Errors have zero conditional mean in aggregate. The market restrictions on insurance and transfers remain. In particular a public stock trade cannot be routed around the owner's records. Both capacity allocation and the variance law are primitives. Scarcity alone does not determine the variance law.
+
+\begin{proposition}[Unrestricted weights]\label{prop:reluncapped}
+In this economy the equilibrium of Proposition~\ref{prop:relverification} continues to hold with the following replacements for the portfolio rule, floor and instantaneous value of status,
+\begin{equation}\label{eq:relconstant}
+ p=\frac1{1+\eta},\qquad a=p+\frac{1-p}{x},\qquad
+ s=s_0=\sigma(1-p),\qquad g=\frac{\sigma^2}2 a(a-p).
+\end{equation}
+In particular \eqref{eq:relbellman} with this $g$ determines release uniquely in the same class, $h(x)\sim\log(1/x)/c$, and both pricing failures persist. The private position can be lifted instantly to the GOP weight without violating solvency. Lifting it is strictly suboptimal while provisional.
+\end{proposition}
+
+\begin{proof}
+For any continuous nonnegative local variance schedule $v$, provisional excess log growth is $f_P(\theta)=\sigma^2a\theta-(\sigma^2+v)\theta^2/2$. Its maximizer satisfies $(\sigma^2+v)p=\sigma^2 a$. Combining this with clearing yields
+\[
+ p(x)=\frac{\sigma^2}{\sigma^2+xv(x)},\qquad
+ \sigma^2 a^2/2-f_P(p)=\sigma^2a(a-p)/2 .
+\]
+This gives \eqref{eq:relconstant}. Under the specified $v$ a proportional strategy even at weight $a(w)$ has strictly positive wealth on every finite interval without consumption or with proportional consumption, by compact containment and the continuous stochastic exponential.
+
+\limbreak
+\limtitle{Renegotiation, insurance and a test of the mechanism}
+Given any effort signal, use the reference wealth comparison with the same private Brownian motion. In the provisional state, the continuous ratio drift due to a change in portfolio is now
+\[
+ (\theta-p)\{\sigma^2(a-p)-v p\}=0 .
+\]
+The verified drift still vanishes. The reference wealth estimates require one additional bracket term $v p^2$, bounded by a constant times $1+\Theta^2$. The budget inequality and log comparison therefore prove global optimality over all admissible strategies. For a direct check on revisions, the loss from choosing the public GOP in a provisional account in place of its optimum is $(\sigma^2+v)(a-p)^2/2$ per unit time. This does not vanish when the dealer is replaced.
+
+The new $g$ is positive, decreasing, bounded near one and equal to $s_0^2/(2x^2)+O(1/x)$ near zero. These are precisely the properties used in constructing and verifying \eqref{eq:relbellman}. The power estimate, comparison of the two status values and effort verification are unchanged. For aggregation, on a stopped compact the new coefficients are bounded and the private integral projects to zero, first for simple integrands and then by the isometry. The independent labels can also encode entire private Brownian paths. Conditional on the public path and switch times, the extra wealth multiplier is a stochastic exponential with deterministic integrand and mean one. A measurable version follows by simple-function approximation of that integrand in squared time norm. Hence the same two aggregate wealth equations clear the markets. The boundary test applies since again $q=O(x\log(1/x))$.
+\end{proof}
+
+All of the following conclusions for Section~5 apply to both economies. With scarce precision the paths of the public variables obey exactly the constant-gap tree equations with the endogenous signed flow. The private cash flows change the incentives of a provisional owner. The public market is still a diffusion with one source of aggregate risk.
+
+\paragraph{How much has the mechanism explained?}
+Every owner could revoke a portfolio mandate. In the second economy the provisional owner's unconstrained target is itself a constant below one. This rationalizes a standing instruction to hold that weight. A delegated implementation by a dealer instructed to maximize public expected log growth subject to a revocable ceiling also selects it, since $a>p$. There is no agency conflict or independent reason to pay a manager. The owner's nontransferable private risk keeps the instruction optimal.
+
+The formula for general $v$ isolates the restriction. A uniform gap is equivalent to $\inf_{0<x<1}xv(x)>0$ for continuous $v$ on a full-support interior state space. If outsourcing caps $v$ at a fixed constant, $\Theta=\sigma(1-x)v/(\sigma^2+xv)$ stays bounded. Whenever such an interior equilibrium exists, the canonical deflator then prices cash and the market exactly. An upper bound on the risk \emph{per position dollar} is enough to overturn the mechanism. Pooling private errors across owners through an enforceable mutual guarantee would be particularly damaging. A continuum could diversify them away.
+
+The stronger explanation thus exchanges a hard exposure ceiling for a quantitative prediction about uninsurable variance. One can test that prediction using beneficial-owner account reconciliations, unexpected transfers and the wealth of intermediaries able to verify positions. A measured variance that stays small as verified wealth contracts would undermine this explanation even if reported policy limits never change.
+
+\limbreak
+\subsection{Which conclusions of Section 5 survive?}
+
+\paragraph{Accounting and premia (5.1 and 5.2).}
+These apply to the public securities. The private assessments are endowment shocks and cancel in aggregate. Active capital holds the public GOP, and $s_0\le s\le\sigma$. The physical scale derivative is $P(x)/x^2$. Both scale endpoints are infinite in absolute value. At zero this follows from $P(0)>0$, and at one $\log P(x)\sim 2\delta/[s(1)^2(1-x)]$. The invariant density is
+\begin{equation}\label{eq:relpi}
+ \pi(x)=\frac{2x^2}{M\ell(x)^2P(x)},\qquad
+ M=\int_0^1\frac{2x^2}{\ell(x)^2P(x)}\,dx<\infty .
+\end{equation}
+For a direct argument take two interior levels $d<r$. The scale hitting probabilities give almost sure passages in both directions. In the occupation formula send the lower boundary to zero for the passage from $d$ to $r$, and the upper boundary to one for the reverse. Adding gives the physical speed density times the scale distance between the levels. Thus return cycles have finite mean. Normalizing their occupation gives \eqref{eq:relpi}. Invariance follows by shifting the occupation integral by any fixed time and cancelling the two end pieces by the strong Markov property. Independent successive cycles and the strong law give time averages from every interior start for integrable functions, with the last incomplete cycle negligible by finite mean absolute cycle reward.
+
+In stationarity, $|\nu|$, $|\nu|/w$ and $\Theta^2$ are integrable. The cutoff identity, $\E_\pi\Theta^2=2\E_\pi\nu>0$ and the fluctuation law with realized centering $2A_T/T$ follow from Theorem~5.2. The fluctuation law also holds from fixed starts. Tightness follows from $L_h x^{-r_0}\le C-x^{-r_0}$ after increasing $C$, and the analogous bound near one for $(1-x)^{-1}$ since $\delta>0$ and $h$ is bounded there. Use their sum and stop after multiplication by $e^t$.
+
+\paragraph{Pricing and replication (5.4).}
+Both strict inequalities and the exclusion of absolutely continuous local martingale measures hold by the new test. Net flow has no deterministic lower rate bound. The original constants do not follow from these hypotheses. There is still exponential decay of the maximal market valuation. Near one the market auxiliary drift is at most $-\delta/2$, say on $[b_1,1)$. Stopping the coordinate at $b_1$ from above gives expected passage time at most $2/\delta$. Thus with probability at least one half it reaches $b_1$ by $4/\delta$. From any start below or at $b_1$ the probability of exit in one more year is at least the positive probability from $b_1$ by order preservation. Iteration over blocks of length $4/\delta+1$ bounds survival by a geometric sequence.
+
+The comparison in 5.4(c) survives with an economy-dependent constant. Write $\widehat{\E}$ for the market auxiliary law, absorbing at zero. There is a finite $K$ with $\widehat{\Plaw}_x(\zeta>1)\le Kx$. For $x<b_1$ bound this probability by the probability of reaching $b_1$ before zero plus the mean exit time from $(0,b_1)$. Both are $O(x)$ by the scale and occupation formulas since $P(0)\in(0,\infty)$. For $x\ge b_1$ the bound is immediate. Also $\widehat{\E}_x w_1\ge e^{-\delta}x$ by the nonnegative drift of $e^{\delta t}w_t$ before killing, stopping on compacts and using bounded convergence. Thus for $T\ge1$, conditioning one year before expiry gives
+\[
+ w_0\E_0 e^{-A_T}=\widehat{\E}_{w_0}w_T
+ \le \Pi_0(T)=\widehat{\Plaw}_{w_0}(\zeta>T)
+ \le K e^\delta w_0\E_0 e^{-A_T}.
+\]
+The first equality uses the stopped density on surviving paths and the flow identity.
+
+In the public Brownian filtration Theorem~5.4(d) applies to unrestricted trading. In a filtration including private risks the Brownian hedge for this public payoff still attains the lowest cost by the deflator lower bound. Extra martingales orthogonal to $B$ can destroy uniqueness. An individual's wealth subject to assessment need not implement that hedge. The public pricing result does not price personal endowment shocks.
+
+\limbreak
+\limtitle{Extremes with return flows (5.3 and 5.5)}
+Write $U=1/w$, $\tau_z=\inf\{t:w_t\le z\}$ and fix $w_0>z$. Under the physical law $dU=\nu U\,dt-U\Theta\,dB$. Stopping gives
+\[
+ z^{-1}\Plaw_0(\tau_z\le T)=
+ U_0+\E_0\int_0^{T\wedge\tau_z}\nu U\,dt
+                 -\E_0[U_T\ones_{\{\tau_z>T\}}].
+\]
+The right side has a finite limit as $z\downarrow0$. Indeed the power estimate in the proof of Proposition~\ref{prop:relverification} controls $\E_0\int_0^T|\nu|U\,dt$, since the singularity is at most $O(x^{-2}(1+|\log x|))$. Also $\E_0 U_T\le e^{\delta T}U_0$ by nonnegative local supermartingale comparison.
+
+Positivity requires a separate argument. The stopped market density $Z^*V^m=w_0 e^{-A}U$ is a true martingale up to $\tau_z$ on finite intervals since its loading there is bounded. Consequently
+\[
+ z^{-1}\Plaw_0(\tau_z\le T)
+   =U_0\widehat{\E}^{\,1}_{w_0}
+          [e^{A_{\tau_z}}\ones_{\{\tau_z\le T\}}]
+ \longrightarrow
+ U_0\widehat{\E}^{\,1}_{w_0}
+          [e^{A_{\zeta}}\ones_{\{\zeta\le T\}}]>0 .
+\]
+Here the flow integral on the right is formed on the auxiliary diffusion. It is finite up to a finite exit. In the occupation formula for $(0,r)$ the kernel near zero is $O(x)$ because $P(0)$ is finite and positive. Its product with $|\nu(x)|=O((1+|\log x|)/x)$ is integrable. Exhaust $r\uparrow1$ on paths exiting at zero. Dominated convergence now uses $A_t\le\delta T$ through time $T$. Denote the limit by $\ell_0(T)$. On $\{\zeta\le T\}$ one has $A_\zeta-A_{\tau_z}\le\delta T$. Thus $\Plaw_0(\tau_z\le T)\ge z e^{-\delta T}\ell_0(T)$ at every $0<z\le w_0$ in place of the old $\calG_1$ estimate.
+
+Thus Theorem~5.3(a) and the limiting coefficient in (b) survive. Integrating a positive $1/K$ tail gives infinite mean running maxima of $U$, $\Theta$ and the norm of every SDF's volatility, since the public Brownian loading is compulsory. Part (c) survives with $\bar\nu=\delta$, by scalar comparison with the same $s(x)$, same initial state and no releases. The latter diffusion has smaller drift and identical volatility, so its reciprocal dominates. The stationary mean bound follows also from $\E_\pi U\le1+\sqrt{2\delta}/s_0\le2+\delta/s_0^2$.
+
+For a stationary start use the stopped identity with initial value $U_0\wedge z^{-1}$, stopping immediately when $w_0\le z$. Integrability and stationarity cancel the endpoint expectations in the limit. Since $(1/P)'=q/(xP)$,
+\[
+ \Plaw_\pi(w_t\le z)\sim\frac{2z^3}{3M s_0^2P(0)},\qquad
+ \Plaw_\pi(\tau_z\le T)\sim Tz\,\E_\pi[\nu U]=\frac{Tz}{MP(0)} .
+\]
+These are the $f=1$ exponents of Theorem~5.5 despite unbounded signed flow. No conclusion for other fractions, heterogeneous selection, the flow multiplier or the multi-asset comparative statics of 5.6--5.9 is needed or implied.
+
+\limbreak
+\subsection{How large is the effect?}
+
+The following is a numerical illustration of the assessment economy, separate from the proofs. Take time in years and let
+\[
+ \sigma=.16,\quad \kappa=5/3,\quad\lambda=.01,\quad
+ \delta=.02,\quad c=10,\quad\rho=.04 .
+\]
+The tail support implies a limiting exposure of $.6$ and a volatility floor of $.064$. For comparison with the chosen hazard, let $h_1$ be the local value giving $q=1$,
+\[
+ h_1(x)=\frac{s(x)^2(1-x)}{2x}+\frac{\delta x}{1-x}.
+\]
+The critical leading term is $.002048/x$ per passive dollar per year. A crossing of $h_1$ in the interior is immaterial to the boundary classification.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Share $x$ & Weight $p$ & Weight $a$ & Loss $g$ & Release $h$ & $h_1$ & $q$\\
+\midrule
+$.30$   & .49507 & 2.178 & .04197 & .03486 & .01619 & 3.452\\
+$.10$   & .55748 & 4.983 & .26060 & .06243 & .02478 & 2.669\\
+$.01$   & .59519 & 41.08 & 21.00 & .16914 & .20785 & .814\\
+$.001$  & .59951 & 401.09 & 2,053 & .35256 & 2.05096 & .172\\
+$.0001$ & .59995 & 4,001.09 & 204,850 & .57296 & 20.48295 & .028\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The loss column is an instantaneous growth rate in log units per year. It would be misleading to capitalize it as though the share stayed at the trough for a year. At $x=.001$, verification is much more valuable than at $.30$, yet the chosen hazard remains well below the local critical rate. The large required positions of verified investors indicate a further empirical challenge for the frictionless active side of the economy.
+
+\paragraph{Strictness and economic size.}
+Numerical integration of \eqref{eq:relpi} gives a mean share of $.598$, mean net flow of $.00252$ per year and a stationary minimum tail coefficient $1/(MP(0))$ of about $4.13\,10^{-7}$ per year. From $w_0=.30$ the estimated maximal market valuation falls short of one by only $.00186$ at 30 years. In the constant-gap, no-flow equality example at the same floor, $1-\calG_1(.30,.064^2\cdot30)$ is $.25636$. This comparison changes the exposure rule as well as flows. The strict theorem can coexist with a small discrepancy at investment horizons.
+
+\paragraph{Numerical checks.}
+The accompanying \texttt{limits\_checks.py} solves \eqref{eq:relp} by bisection. In $y=\log(x/(1-x))$, put $B_0=s^2/(2x^2)$. The physical second-derivative and drift coefficients are $B_0$ and $B_0+h/x-\delta/(1-x)$. For market survival replace the latter's first term by $(2x-1)B_0$. The script uses tridiagonal Newton steps for \eqref{eq:relbellman} with endpoint slopes $-1,0$, quadrature for speed and implicit Euler for auxiliary exit with left value one and right slope zero. These are numerical truncations. The last two policy grids, $[-22,10]$ with 6,400 intervals and $[-24,10]$ with 13,600, differ by less than $4\,10^{-8}$ in the displayed hazards before rounding. Doubling time steps from 1,500 to 3,000 while widening and refining the state grid moves the shortfall from $.00186039$ to $.00186062$. These are stability checks without certified error bounds.
+
+\paragraph{An observation against the mechanism.}
+Track beneficial owners through mandate changes and include derivative and nominee exposures. If provisional owners can acquire insured market exposure immediately during drawdowns, the personal-liability mechanism fails. Even with exposure limits, a sustained release hazard above $(1+\epsilon)s_0^2/(2x)$ for all sufficiently small $x$ would put the economy on the exact-pricing side of the test. A high transfer rate at ordinary shares alone would not settle it.
+
+
+\limbreak
+\limtitle{How much private risk would sustain a 60 percent target?}
+For the unrestricted model choose $\eta=2/3$, retaining the same $\sigma,\delta,c,\rho$. Now $p=.6$ and $s=.064$ at every share. The intensity of verification rises as the active share falls. It initially exceeds the local reference rate $h_1$, then falls far behind it. Neither an average transfer rate nor a comparison at the initial share answers the pricing question.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=.92\linewidth,height=6.9cm,
+ymode=log,xmin=.5,xmax=4,ymin=.009,ymax=30,
+xtick={1,2,3,4},xticklabels={10\%,1\%,0.1\%,0.01\%},
+ytick={.01,.1,1,10},yticklabels={0.01,0.1,1,10},
+xlabel={Active share, decreasing to the right},ylabel={Rate per year},
+axis lines=left,tick align=outside,minor y tick num=0,
+ymajorgrids=true,grid style={black!12},axis line style={black!55},
+tick label style={font=\small},label style={font=\small},
+legend style={at={(.02,.98)},anchor=north west,draw=none,fill=white,font=\small},
+legend cell align=left]
+\addplot[teal!85!black,very thick,no marks] coordinates {
+(0.5,0.0283252) (0.6,0.0330830) (0.7,0.0383107) (0.8,0.0440351) (0.9,0.0502891)
+(1.0,0.0571109) (1.1,0.0645433) (1.2,0.0726315) (1.3,0.0814215) (1.4,0.0909574)
+(1.5,0.1012794) (1.6,0.1124209) (1.7,0.1244068) (1.8,0.1372514) (1.9,0.1509578)
+(2.0,0.1655170) (2.1,0.1809085) (2.2,0.1971014) (2.3,0.2140556) (2.4,0.2317236)
+(2.5,0.2500529) (2.6,0.2689877) (2.7,0.2884711) (2.8,0.3084463) (2.9,0.3288586)
+(3.0,0.3496560) (3.1,0.3707899) (3.2,0.3922159) (3.3,0.4138939) (3.4,0.4357880)
+(3.5,0.4578663) (3.6,0.4801011) (3.7,0.5024683) (3.8,0.5249468) (3.9,0.5475189)
+(4.0,0.5701692) 
+};
+\addlegendentry{Chosen release rate $h$}
+\addplot[orange!75!black,very thick,dashed,no marks] coordinates {
+(0.5,0.0136779) (0.6,0.0128142) (0.7,0.0132015) (0.8,0.0146408) (0.9,0.0171003)
+(1.0,0.0206542) (1.1,0.0254605) (1.2,0.0317575) (1.3,0.0398702) (1.4,0.0502247)
+(1.5,0.0633686) (1.6,0.0799997) (1.7,0.1010023) (1.8,0.1274941) (1.9,0.1608854)
+(2.0,0.2029540) (2.1,0.2559401) (2.2,0.3226651) (2.3,0.4066825) (2.4,0.5124663)
+(2.5,0.6456499) (2.6,0.8133258) (2.7,1.0244234) (2.8,1.2901844) (2.9,1.6247614)
+(3.0,2.0459720) (3.1,2.5762471) (3.2,3.2438259) (3.3,4.0842592) (3.4,5.1423034)
+(3.5,6.4743030) (3.6,8.1511919) (3.7,10.2622705) (3.8,12.9199616) (3.9,16.2657968)
+(4.0,20.4779540)
+};
+\addlegendentry{Local rate $h_1$ giving $q=1$}
+\end{axis}
+\end{tikzpicture}
+
+{\small Both axes are logarithmic. Each rate is measured per provisional dollar.}
+\end{center}
+
+The annualized standard deviation of \emph{private} gains as a fraction of provisional wealth is $p\sigma\sqrt{\eta/x}$. This excludes exposure to the public stock return. The following weights and volatility figures are direct substitutions. The chosen intensities are numerical solutions. The plot uses the finest policy grid.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Active share & Active weight & Private volatility & Chosen $h$ & Local $h_1$\\
+\midrule
+$30\%$ & 1.933 & $14.31\%$ & .02937 & .01335\\
+$10\%$ & 4.600 & $24.79\%$ & .05711 & .02065\\
+$1\%$  & 40.60 & $78.38\%$ & .16552 & .20295\\
+$0.1\%$ & 400.60 & $247.87\%$ & .34966 & 2.04597\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At an active share of one percent, provisional accounts would have to bear considerable diversifiable risk. A technology that allowed owners to pool these errors would be valuable. The case for uninsurability requires evidence about actual contracts even if the unconditional distribution rarely visits such states.
+
+Using the same grids as before gives a stationary mean active share of $.541$ and an estimated 30-year market shortfall from $w_0=.30$ of $.000606$. The last two time grids give $.00060559$ and $.00060570$. With the same constant weight and zero net flow the exact shortfall is $.25636$. Here the comparison holds the gap fixed. This example separates the qualitative consequence of scarcity from the size of the pricing error even more sharply than the assessment economy.
+

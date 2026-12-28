@@ -30,10 +30,10 @@ S3b doubt about the drift (radius eps, growth-optimal otherwise): indices stay a
     active share below 1.0%: date 1.108e-05, within a year 8.517e-04, days below per year with a visit 4.7
     active share below 0.1%: date 1.093e-08, within a year 6.877e-05, days below per year with a visit 0.1
 S4  recovery from a tiny active share
-    w0=0.01, h=1: E[1/w_h] = 13.052, bound 27.478
-    w0=0.01, h=10: E[1/w_h] = 4.912, bound 12.073
-    w0=0.0001, h=1: E[1/w_h] = 12.996, bound 27.478
-    w0=0.0001, h=10: E[1/w_h] = 4.873, bound 12.073
+    w0=0.01, h=1: E[1/w_h] = 13.052, bound 13.739
+    w0=0.01, h=10: E[1/w_h] = 4.912, bound 6.037
+    w0=0.0001, h=1: E[1/w_h] = 12.996, bound 13.739
+    w0=0.0001, h=10: E[1/w_h] = 4.873, bound 6.037
 S5  expected growth-optimal deflator, start w0 = 0.3
     market, T=10: 0.90000; steady-state average with weights 1/w: 0.81870 (law exp(-nu T) = 0.81873)
     market, T=10: 0.90005; steady-state average with weights 1/w: 0.81871 (law exp(-nu T) = 0.81873)

@@ -1,0 +1,11 @@
+value: growth lost under a limit and value of a release, in units of log wealth; gap 6.4%, lapses 2% a year, discount rate 4%
+  growth lost, s^2/(2 w^2) a year: w=30.0%: 2.3%, w=10.0%: 20.5%, w=1.0%: 2048.0%, w=0.1%: 204800.0%
+  return at 0% a year: value of a release w=30.0%: 0.834 (bound 2.346), w=10.0%: 1.830 (bound 3.611), w=1.0%: 4.152 (bound 6.179), w=0.1%: 6.462 (bound 8.691)
+    value at w=1% in months of the growth lost there: 2.43
+  [ok] discounted square of Theta and value of a release below their bounds
+  [ok] the value rises by 1.003 per unit of log(1/w) in deep troughs
+  return at 3% a year: value of a release w=30.0%: 0.264 (bound 2.346), w=10.0%: 0.686 (bound 3.611), w=1.0%: 2.507 (bound 6.179), w=0.1%: 4.753 (bound 8.691)
+    value at w=1% in months of the growth lost there: 1.47
+  [ok] discounted square of Theta and value of a release below their bounds
+  [ok] the value rises by 0.975 per unit of log(1/w) in deep troughs
+  effort cost c e^2/2 with c = 10: chosen intensity at most value/c: w=30.0%: 23% a year, w=10.0%: 36% a year, w=1.0%: 62% a year, w=0.1%: 87% a year

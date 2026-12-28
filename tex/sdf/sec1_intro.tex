@@ -87,15 +87,16 @@ investing has made the demand for individual stocks less elastic
 \Cref{sec:layer3} derives what this implies for the discount factor when trading is continuous and frictionless. We
 summarize the results here and state their assumptions precisely there.
 
-\emph{No SDF prices the market portfolio.} If the volatility of the gap stays above a positive constant and money does not return to
-active capital on net, then every process that turns traded wealth into local martingales assigns the
+\emph{No SDF prices the market portfolio.} If the volatility of the gap stays above a positive constant and money returns to
+active capital at a bounded rate, then every process that turns traded wealth into local martingales assigns the
 market portfolio strictly less than its price, on every horizon
 (\Cref{thm:fundamental}). The theorem gives the sharp upper bound for this value, which depends on the active share, the volatility of
-the gap and the horizon alone and falls to the active share itself. If the portfolio of passive capital has a market beta of at most one, or if market volatility is
+the gap, the rate of return and the horizon alone. If no money returns, it falls to the active share itself. If much money returns, the failure remains but becomes small, so that the quality of the risk-neutral
+approximation depends on the mobility of capital. If the portfolio of passive capital has a market beta of at most one, or if market volatility is
 bounded, then \(\E[M] = 1/R_f\) fails for every SDF as well and no risk-neutral measure exists. The result allows for any number of assets, complete or
 incomplete markets and any portfolio of active capital. It is a statement about clearing. The equation \(p = \E[Mx]\) fails for
 the most important asset of the theory, in an equilibrium that satisfies conditions
-(1), (2) and (4). A gap that closes when active capital becomes scarce is not enough, and we state precisely what is.
+(1), (2) and (4). A gap that closes when active capital becomes scarce is not enough, and neither is one that is met by return flows which rise fast enough in proportion to \(1/w\). \Cref{app:limits} gives the exact threshold.
 
 \emph{The price of risk is set by flows, not by preferences.} Let active capital hold the growth-optimal
 portfolio (GOP), and let \(c\) denote the return covariance. Clearing gives the premia
@@ -127,13 +128,14 @@ themes
 Those papers specify all agents, usually with one risky asset, and solve for the equilibrium. We do not specify
 passive capital at all, and we take the covariance of returns as given. In exchange we obtain
 statements that hold in all such equilibria at once. \Cref{app:equilibrium} shows that the assumptions are compatible with investors who
-optimize. To our knowledge the following are new: the nonexistence result at this
-level of generality and its sharp bound, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
+optimize, in an economy that extends the one of \citet{Hugonnier2012}. To our knowledge the following are new: the nonexistence result at this
+level of generality, its sharp bound and the speed of return flows at which it ends, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
 assumptions on flows beyond their sign, the exponents for many assets, and the bounds for heterogeneous
 active capital. The probabilistic tools are known and credited where they are used.
 
-The results have limits, which \Cref{subsec:no_rn,subsec:scope} discuss. They need a gap that does not close and no net
-return of money to active capital, and they say what clearing makes of such a gap, not why it persists. With trading on fixed dates and finitely many states a risk-neutral measure exists, although the
+The results have limits, which \Cref{subsec:no_rn,subsec:scope} discuss. They need a gap that does not close and a return of money
+to active capital that does not accelerate too much in a trough. They say what clearing makes of such a gap, not why it persists. \Cref{app:limits} shows that limits on portfolios which can be dropped at will do not support it, and that limits which take
+time to lift do. With trading on fixed dates and finitely many states a risk-neutral measure exists, although the
 infinite expected maximum remains. And we have tested the results in
 models and simulations, not yet on market data.
 
@@ -292,10 +294,10 @@ operational decision rules. \Cref{sec:conclusion} closes with a manifesto, falsi
 predictions and open problems.
 
 Complete proofs appear in \Cref{app:proofs}, those of the equilibrium results in
-\Cref{app:fragility}. \Cref{app:equilibrium} constructs an equilibrium with optimizing investors. \Cref{app:reduced_form} contains a simulated clearing economy and a
+\Cref{app:fragility}. \Cref{app:equilibrium} constructs an equilibrium with optimizing investors, and \Cref{app:limits} studies how long the limits on their portfolios must last. \Cref{app:reduced_form} contains a simulated clearing economy and a
 reduced-form model of crowding-out. The numbers are reproduced by the scripts in
 \texttt{code/sdf/}: those in \Cref{sec:layer3,app:fragility} by
 \texttt{check\_sec5\_theorems.py}, \texttt{check\_sec5\_laws.py} and
-\texttt{check\_app\_fragility.py}, those in \Cref{app:equilibrium} by \texttt{check\_app\_equilibrium.py}, those on \Cref{thm:five_limit} by
+\texttt{check\_app\_fragility.py}, those in \Cref{app:equilibrium,app:limits} by \texttt{check\_app\_equilibrium.py} and \texttt{check\_app\_limits.py}, those on \Cref{thm:five_limit} by
 \texttt{check\_sec2\_conditions.py}, the examples that delimit the theorems by \texttt{check\_examples.py}, all others by \texttt{check\_monograph.py} and the
 scripts that it runs.

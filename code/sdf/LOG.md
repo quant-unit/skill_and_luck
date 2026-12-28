@@ -263,3 +263,34 @@
   - The first variance check failed by up to a factor of two, because rates of 1e15 swamped the small eigenvalues. A higher lower end of the grid leaves an error proportional to this end, which is removed by extrapolation.
 - **Renumbering:** Appendix C is new. The old Appendix C is Appendix D (C.1 to C.4 are now D.1 to D.4). Older entries keep the old numbers.
 - **Open:** the limits on constrained investors are exogenous; volatility of the general theorem is taken as given; no test on market data.
+
+## Entry 15 — 2026-12-28: Second review of Theorem 5.4 and Appendix C; return flows; how long portfolio limits must last
+
+- **Question:** two points were left open in Entry 14. Nobody else had read the new proofs, and the limits on constrained investors were taken as given. A second model reviewed both against commit c932eb5 (`output/sdf_proofs_and_limits/`). What holds, and what belongs in the paper?
+- **Verdict:** Theorem 5.4 and Proposition C.1 stand. I reran the review's three scripts, recomputed its numbers independently and rewrote the proofs that the paper uses.
+- **Commands** (`VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.11 --with numpy==2.4.6 python ...`, at most 51 s each, run in groups):
+  - `code/sdf/check_app_limits.py threshold maxima value example` (new)
+  - `code/sdf/check_sec5_theorems.py returns` and `code/sdf/check_app_equilibrium.py solvency` (new parts)
+  - all other scripts of Sections 2 to 7 and of Appendices B and C again. All pass.
+- **Errors corrected** (new numbers of tables):
+  - Insolvency of the arbitrage in Appendix C: .1355 (s.e. .0004) and .0166 (.0001) at scales 1 and .1, not .112 and .0135. The old numbers looked at the position on a time grid only and missed insolvency between two dates.
+  - Table 6: .97847 is 97.8%, not 97.9% (rounded twice).
+  - Credit: for a fixed limit and no flow, Hugonnier (2012, Section 5, Proposition 6, Lemma A.5) already has the economy, both bubbles in closed form and the collateral argument. The first version of Appendix C did not say so.
+  - Remark B.7: a random variable that prices cash and the market at one horizon exists in the tree economy only up to a horizon if the constrained weight is positive (116 years in the baseline economy).
+  - Appendix C, loss bound: stated for the economy without conversions and for positions held without consumption.
+  - Table 5, row on entry: the gap in this example closes in proportion to w. The text now says so.
+- **New results:**
+  - Theorem 5.4 allows money to return at up to the rate H per unit of passive wealth. The bound stays sharp, with k = 1 + 2H/s^2 instead of 1. At w0 = .3 and thirty years: .442, .540, .710, .828 for H = 0, 1, 3, 5% with a gap of 16%, but .744, .918, .996, .9999 with a gap of 6.4%. The strict inequality survives every constant rate, the size does not. This is Table 2 and weakens the practical message of the theorem where the gap is small.
+  - Constants halved: `G_1(w,v) <= w (1 + sqrt(2/(pi v)))` by concavity. The bounds on E[1/w] after one and ten years are 13.7 and 6.0 (simulated 13.0 and 4.9), before 27.5 and 12.1. This replaces the old Lemma B.5.
+  - Proposition D.1: the failure ends exactly when the return per unit of passive wealth reaches s^2/(2w) in troughs.
+  - Proposition D.2: a constant rate leaves the expected maximum of 1/w infinite. A rate C/w makes it finite for every C > 0, although no SDF prices the market while C < s^2/2.
+  - Proposition D.3: limits that can be dropped at will cannot support a uniform gap. The growth lost under a limit would be 2,048% a year at an active share of 1% (gap 6.4%).
+  - Proposition D.4: being released from a limit is worth only about log(1/w), 4.15 units at a share of 1%. If a faster release costs more at the margin, the return stays below the critical speed.
+  - Proposition D.5: an equilibrium without limits on portfolios, with an uninsurable private risk that grows as active capital becomes scarce.
+- **Left out on purpose:** the review's other economy (assessments of investors), its existence proof for an endogenous release with quadratic cost, which I did not check, and its numerical certificates.
+- **Wrong turns:**
+  - The conjecture in the prompt was that every return below the critical order 1/w preserves the failure and every faster one ends it. At the order 1/w itself the factor decides.
+  - A first text of the introduction said that return flows of the order 1/w are enough to end the failure. They are only with a factor of at least s^2/2.
+  - A first version of the closing paragraph of Appendix D offered a rising private cost and a slow release as alternatives. The first needs the second as well, because investors would otherwise change their status at once.
+- **Renumbering:** Appendix D is new, the reduced form is now Appendix E (D.1 to D.4 are E.1 to E.4). Table 2 is new, so the old Tables 2 to 6 are Tables 3 to 7. Older entries keep the old numbers.
+- **Open:** why limits exist and why their release is slow. The private risk of Proposition D.5 is assumed and could be diversified by a mutual fund. No data on the speed at which mandates are revised in troughs. The proofs of Appendix D have been read by nobody else.

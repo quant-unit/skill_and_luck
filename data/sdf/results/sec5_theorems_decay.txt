@@ -1,5 +1,5 @@
 Fundamental value under a random flow: Pi(T) = w0 E[exp(-A_T)/w_T] against a bond with short rate nu
-  principal decay rate of the bond 0.02388; mean flow 0.02500; bound C e^nu = 28.0
+  principal decay rate of the bond 0.02388; mean flow 0.02500; bound C e^nu = 14.0
   T=30   w0=0.03: Pi/bond 0.113, rate 0.0942; w0=0.3: Pi/bond 1.068, rate 0.0194; w0=0.8: Pi/bond 1.870, rate 0.0007
   T=100  w0=0.03: Pi/bond 0.105, rate 0.0457; w0=0.3: Pi/bond 1.051, rate 0.0227; w0=0.8: Pi/bond 2.782, rate 0.0129
   T=300  w0=0.03: Pi/bond 0.105, rate 0.0311; w0=0.3: Pi/bond 1.050, rate 0.0234; w0=0.8: Pi/bond 2.801, rate 0.0202

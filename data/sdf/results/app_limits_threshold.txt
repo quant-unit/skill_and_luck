@@ -1,0 +1,15 @@
+threshold: h(w) = C/w, gap 16%, start .3, thirty years; probability of reaching x under the auxiliary law
+  2C/s^2      x=1e-02   x=1e-04   x=1e-08   x=1e-16      bound of the proof at the last level
+   0.0        0.56779   0.55781   0.55771   0.55771      1.4000
+   0.5        0.31913   0.27543   0.27131   0.27127      0.4146
+   0.9        0.15393   0.08250   0.05575   0.04722      0.0579
+   1.0        0.12325   0.05301   0.02473   0.01196      0.0141
+  [ok] not above the bound of the proof
+   1.5        0.03280   0.00261   0.00003   0.00000      0.0000
+  [ok] not above the bound of the proof
+  [ok] C=0: loss 0.55771 by the closed form
+  [ok] 2C/s^2 = .5: the probability settles at a positive value
+  [ok] 2C/s^2 >= 1: the probability vanishes, at the critical value like 1/log(1/x)
+  [ok] constant rate of 3%: loss 0.29002, closed form 0.29002
+  critical rate s^2/(2w) per unit of passive wealth, gap 6.4%: w=30%: 0.68% a year, w=10%: 2.05% a year, w=1%: 20.48% a year
+  critical rate s^2/(2w) per unit of passive wealth, gap 16%: w=30%: 4.27% a year, w=10%: 12.80% a year, w=1%: 128.00% a year

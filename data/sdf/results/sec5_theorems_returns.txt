@@ -1,0 +1,26 @@
+Theorem 5.4 with money that returns to active capital at up to H per unit of passive wealth: bound G_k(w0, s^2 T), k = 1 + 2H/s^2, w0 = .3
+  others hold 0% stocks, gap 16.0%, H = 0%: k =  1.00; T=10: 60.30%, T=30: 44.23%, limit 30.00%
+  others hold 0% stocks, gap 16.0%, H = 1%: k =  1.78; T=10: 66.44%, T=30: 54.05%, limit 47.02%
+  others hold 0% stocks, gap 16.0%, H = 3%: k =  3.34; T=10: 77.08%, T=30: 71.00%, limit 69.66%
+  others hold 0% stocks, gap 16.0%, H = 5%: k =  4.91; T=10: 85.18%, T=30: 82.80%, limit 82.62%
+  others hold 60% stocks, gap 6.4%, H = 0%: k =  1.00; T=10: 93.50%, T=30: 74.36%, limit 30.00%
+  others hold 60% stocks, gap 6.4%, H = 1%: k =  5.88; T=10: 97.59%, T=30: 91.77%, limit 87.73%
+  others hold 60% stocks, gap 6.4%, H = 3%: k = 15.65; T=10: 99.80%, T=30: 99.63%, limit 99.62%
+  others hold 60% stocks, gap 6.4%, H = 5%: k = 25.41; T=10: 99.99%, T=30: 99.99%, limit 99.99%
+  [ok] largest drift in 3,000 random cases 2.4e-07, zero or negative as in the proof
+  tree, passive in cash, constant return at 3%, GOP: market 0.7720 (s.e. 0.0020), smallest gap 0.160, bound 0.7708
+  [ok] not above the bound
+  [ok] bound attained
+  tree, passive in cash, constant return at 3%, GOP: cash 0.6327 (s.e. 0.0033), smallest gap 0.160, bound 0.7708
+  [ok] not above the bound
+  tree, passive in cash, constant return at 3%, f = .8: market 0.7678 (s.e. 0.0056), smallest gap 0.160, bound 0.7708
+  [ok] not above the bound
+  [ok] bound attained
+  tree, passive in cash, constant return at 3%, f = .8: cash 0.6276 (s.e. 0.0086), smallest gap 0.160, bound 0.7708
+  [ok] not above the bound
+  random passive weight and volatility, outflow of 2%, return at up to 4%, f = .9, SDF loads on second factor: market 0.5889 (s.e. 0.0026), smallest gap 0.225, bound 0.7239
+  [ok] not above the bound
+  random passive weight and volatility, outflow of 2%, return at up to 4%, f = .9, SDF loads on second factor: cash 0.4491 (s.e. 0.0032), smallest gap 0.225, bound 0.7239
+  [ok] not above the bound
+  [ok] gap 6.4%: largest G_1(w, s^2 h)/w relative to 1 + sqrt(2/pi)/(s sqrt h) for h = .1, 1, 10: 0.988, 0.963, 0.903
+  [ok] gap 16.0%: largest G_1(w, s^2 h)/w relative to 1 + sqrt(2/pi)/(s sqrt h) for h = .1, 1, 10: 0.970, 0.919, 0.825

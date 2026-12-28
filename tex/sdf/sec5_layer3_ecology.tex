@@ -1,6 +1,7 @@
 % ==============================================================================
 % SECTION 5: LAYER III --- MARKET CLEARING AND THE FAILURE OF RISK-NEUTRAL PRICING
 % Proofs: app_fragility.tex and app_proofs.tex. Example with optimizing investors: app_equilibrium.tex.
+% Return flows and portfolio limits: app_limits.tex.
 % Numbers: code/sdf/check_sec5_theorems.py, check_sec5_laws.py, check_app_fragility.py
 % ==============================================================================
 \section{Layer~III: Market Clearing and the Endogenous Failure of Risk-Neutral Pricing}\label{sec:layer3}
@@ -12,7 +13,7 @@ two. One state variable, the wealth share \(w\) of growth-optimal capital, then 
 every risk premium, and two conditions that \Cref{thm:five_limit} states separately
 turn out to be linked. Suppose that some investors hold persistently less of some risk than the
 market contains. If portfolio weights do not depend on wealth, this is a failure of aggregation (L5) that
-does not die out. Unless money returns to those who carry the risk, it destroys the representation of
+does not die out. As long as money returns to those who carry the risk at a bounded rate, it destroys the representation of
 prices by a measure. Every SDF then assigns the market portfolio less than its price. If, in addition, the
 other investors take in the aggregate no more market risk than the market itself, or if market volatility is
 bounded, NFLVR (L3a) fails as well. No friction, no estimation error and no incompleteness is needed.
@@ -49,7 +50,8 @@ capital is
   \qquad A_t \;\equiv\; \int_0^t \nu_u\,du .
 \end{equation}
 An inflow of \(\nu W\,dt\) to passive capital gives \(\nu_t = \nu\), and so does the
-conversion of a fraction \(\nu\) of active capital per year.
+conversion of a fraction \(\nu\) of active capital per year. If the fraction \(H\) of passive capital
+becomes active per year, \(\nu_t = -H(1/w_t-1)\).
 
 \begin{lemma}[Flow identity]\label{prop:flow_alpha}
 Let \(V^a\) and \(V^m\) be the values of one unit invested in the active pool and in the
@@ -72,8 +74,9 @@ its share vanishes.
 For numerical illustrations we use the \emph{tree economy}: one tree with volatility
 \(\sigma\), a bond in zero net supply, equal consumption rates in both pools, a constant
 passive stock weight \(\phi < 1\) and constant \(\nu\). It is the equilibrium of optimizing investors with logarithmic utility if
-\(\phi \ge 0\) is an upper limit on the stock weight of passive capital (\Cref{prop:equilibrium}). For \(\phi = \nu = 0\) this is the
-economy of \citet{BasakCuoco1998} with logarithmic utility. The baseline is
+\(\phi \ge 0\) is an upper limit on the stock weight of passive capital (\Cref{prop:equilibrium}). Without flow and for \(\phi \ge 0\) it is
+the economy of \citet[Section~5]{Hugonnier2012} with an infinite horizon, and for \(\phi = \nu = 0\) that of
+\citet{BasakCuoco1998} with logarithmic utility. The baseline is
 \(\sigma = 16\%\), \(\phi = 0.6\), \(\nu = 2\%\).
 
 % ------------------------------------------------------------------------------
@@ -227,7 +230,7 @@ Let active capital hold the GOP, let the gap be uniform and let
   \item From every state and for every \(h > 0\),
     \begin{equation}\label{eq:recovery}
       \E_t\Big[\frac{1}{w_{t+h}}\Big] \;\le\; e^{\bar\nu h}
-        \bigg(2 + \frac{\sqrt{8/\pi}}{\underline s\,\sqrt h}\bigg).
+        \bigg(1 + \frac{\sqrt{2/\pi}}{\underline s\,\sqrt h}\bigg).
     \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -245,7 +248,7 @@ on the depth of the trough. In the baseline economy the active share is below \(
 probability \(1.1\times10^{-5}\) on a given date, but with probability \(8.5\times10^{-4}\) at some
 time within a year. A year with such a visit spends \(4.7\) days below \(1\%\) on average.
 Starting from a share of \(0.01\%\), the expected value of \(1/w\) is \(13.0\) after one year and
-\(4.9\) after ten, against a stationary mean of \(3.35\). A long sample without a deep trough is
+\(4.9\) after ten, against bounds of \(13.7\) and \(6.0\) from \eqref{eq:recovery} and a stationary mean of \(3.35\). A long sample without a deep trough is
 therefore what the theory predicts, and it carries no information about the expected maximum. Good-deal bounds
 \citep{CochraneSaaRequejo2000}, which assume a bounded price of risk, exclude this equilibrium by
 fiat.
@@ -258,8 +261,12 @@ The argument for \eqref{eq:peak_law} is that of \citet{ElworthyLiYor1997} and
 \subsection{The Failure of Risk-Neutral Pricing}\label{subsec:no_rn}
 
 \begin{theorem}[No SDF prices the market portfolio]\label{thm:fundamental}
-Let the gap be uniform and let \(A_t \ge 0\) for all \(t \le T\), so that on net no money has returned to active
-capital since date zero. Active capital may hold any portfolio that keeps its wealth positive. For \(k \ge 1\) let
+Let the gap be uniform, and let money return to active capital on net at no more than a constant rate \(H \ge 0\) per unit of passive wealth,
+in the sense that
+\begin{equation}\label{eq:return_bound}
+  A_t \;\ge\; -H\int_0^t\Big(\frac1{w_u}-1\Big)du \qquad\text{for all } t \le T .
+\end{equation}
+Active capital may hold any portfolio that keeps its wealth positive. For \(k \ge 1\) let
 \begin{equation}\label{eq:G_def}
   \calG_k(w,v) \;=\; \mathsf N\!\Big(\frac{kv/2 + y}{\sqrt v}\Big) - (1-w)^k\,\mathsf N\!\Big(\frac{kv/2 - y}{\sqrt v}\Big),
   \qquad y = -\log(1-w),
@@ -269,19 +276,21 @@ drift \(k/2\) that starts at \(y\) stays positive up to time \(v\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Market portfolio.} Every SDF \(Z\) satisfies
     \begin{equation}\label{eq:no_sdf_prices}
-      \E_0\big[Z_T\,V^m_T\big] \;\le\; \calG_1(w_0,\,\underline s^2T) \;<\; 1 \;=\; V^m_0 .
+      \E_0\big[Z_T\,V^m_T\big] \;\le\; \calG_k(w_0,\,\underline s^2T) \;<\; 1 \;=\; V^m_0 ,
+      \qquad k = 1 + \frac{2H}{\underline s^2} .
     \end{equation}
-    The bound decreases in \(T\) from one to \(w_0\). It is attained in the tree economy without flow.
+    The bound decreases in \(T\) from one to \(1-(1-w_0)^k\), which is \(w_0\) if \(H = 0\). It is attained in the tree economy in which the fraction
+    \(H\) of passive capital becomes active every year and no active capital becomes passive.
   \item \emph{Money account.} Suppose that \((p_t-m_t)^\top c_t\,m_t \le \bar m\,s_t\) for a constant \(\bar m \ge 0\). Then
     every SDF satisfies
     \begin{equation}\label{eq:no_normalization}
-      \E_0[Z_T] \;\le\; \calG_k(w_0,\,\underline s^2T) \;<\; 1, \qquad k = 1 + 2\bar m/\underline s ,
+      \E_0[Z_T] \;\le\; \calG_k(w_0,\,\underline s^2T) \;<\; 1, \qquad k = 1 + \frac{2H}{\underline s^2} + \frac{2\bar m}{\underline s} ,
     \end{equation}
     and no equivalent or absolutely continuous local martingale measure exists on \([0,T]\). The condition holds with
     \(\bar m = 0\) if the passive portfolio has a market beta of at most one,
     \(p_t^\top c_t m_t \le m_t^\top c_t m_t\), and with \(\bar m = \sup|\sigma_t^\top m_t|\) if the volatility of the market
     is bounded.
-  \item \emph{Decay.} Let \(0 \le \underline\nu \le \nu_t \le \bar\nu\) and \(K = 2 + \sqrt{8/\pi}/\underline s\). For
+  \item \emph{Decay.} Let \(0 \le \underline\nu \le \nu_t \le \bar\nu\) and \(K = 1 + \sqrt{2/\pi}/\underline s\). For
     \(T \ge 1\) every SDF satisfies
     \begin{equation}\label{eq:decay_all}
       \E_0\big[Z_T\,V^m_T\big] \;\le\; K\,w_0\,e^{-\underline\nu(T-1)} .
@@ -302,15 +311,42 @@ clearing turns it into a statement about every SDF. If some investors persistent
 hold less of some risk than the market contains, the others are forced into a position whose
 value, measured in units of the market portfolio, would have to reach zero with positive probability under any measure that prices
 the market. Since wealth stays positive, there is no such measure. The equation
-\(p = \E[Mx]\) fails for the market portfolio itself, on every horizon and for every SDF.
+\(p = \E[Mx]\) fails for the market portfolio itself, on every horizon and for every SDF, and no constant rate at which
+money returns repairs it.
 \Cref{thm:rf_breakdown}(c) exhibited such a failure in a constructed Bessel market, for cash. Here equilibrium
 produces it, with frictionless trading, a known law \(\Plaw\) and, if one wishes, complete markets.
 
-The bound contains the active share, the volatility of the gap and the horizon, and nothing else. Let active capital own
+The bound contains the active share, the volatility of the gap, the rate of return flows and the horizon, and nothing else. Let active capital own
 \(30\%\) of wealth, let the other investors hold cash, let the market have a volatility of \(16\%\), and let no money return to active capital on net. Then no SDF
 values the portfolio's worth in thirty years at more than \(44\%\) of its price today. As the horizon grows, the
 limit is the active share itself. By part (d), the same number bounds the cost of replication in complete markets. What survives
 is a deflator, not a pricing measure, and the deflator that is singled out is the inverse wealth of growth-optimal capital.
+
+The size of the failure depends on the speed at which capital moves (\Cref{tab:return_flow}). If \(3\%\) of the money that others hold in cash changes to the active side every
+year, the bound rises from \(44\%\) to \(71\%\). If the others hold \(60\%\) of their wealth in the stock, the gap is less than half as volatile, and the same return
+flow leaves a shortfall of less than half a percent. Two questions that the dual theory does not separate thus have different answers. Whether an SDF prices the market is
+decided by clearing, and the answer is negative for every finite \(H\). Whether treating it as if it did is a tolerable approximation is
+an empirical question about the mobility of capital, a quantity for which the theory has no symbol.
+
+\begin{table}[htbp]
+\centering
+\caption{The largest value that any SDF can assign to the market portfolio at horizon \(T\), as a fraction of its price, when the fraction \(H\) of passive capital
+becomes active every year. Active share \(w_0 = 0.3\), market volatility \(16\%\). The bound \eqref{eq:no_sdf_prices} is attained in the tree economy. Source: \texttt{code/sdf/check\_sec5\_theorems.py}.}
+\label{tab:return_flow}
+\small
+\begin{tabularx}{0.92\textwidth}{@{}rYYYYYY@{}}
+\toprule
+ & \multicolumn{3}{c}{Others hold cash, \(\underline s = 16\%\)} & \multicolumn{3}{c}{Others hold \(60\%\) stocks, \(\underline s = 6.4\%\)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\(H\) & 10 years & 30 years & \(T \to \infty\) & 10 years & 30 years & \(T \to \infty\) \\
+\midrule
+\(0\%\) & \(60.3\%\) & \(44.2\%\) & \(30.0\%\) & \(93.5\%\) & \(74.4\%\) & \(30.0\%\) \\
+\(1\%\) & \(66.4\%\) & \(54.0\%\) & \(47.0\%\) & \(97.6\%\) & \(91.8\%\) & \(87.7\%\) \\
+\(3\%\) & \(77.1\%\) & \(71.0\%\) & \(69.7\%\) & \(99.8\%\) & \(99.6\%\) & \(99.6\%\) \\
+\(5\%\) & \(85.2\%\) & \(82.8\%\) & \(82.6\%\) & \(99.99\%\) & \(99.99\%\) & \(99.99\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 Part (b) concerns the normalization \(\E[M] = 1/R_f\) and hence NFLVR, which protects the price of cash alone. Most of the
 literature on bubbles treats its failure as a property of exogenous price
@@ -318,7 +354,10 @@ processes \citep[for example][]{JarrowProtterShimbo2010}. In equilibrium it is a
 one in (b). If those who are not growth-optimal take in the aggregate no more market risk than the market itself, no assumption
 on volatility is needed.
 
-The theorem has three limits. A failure of (L5) that dies out is not enough. If the gap closes at least in proportion to the
+The theorem has four limits. The rate at which money returns must not grow too fast when active capital becomes scarce. If active capital is growth-optimal and the gap has the constant
+volatility \(s\), the failure ends when the return per unit of passive wealth reaches \(s^2/(2w)\) in a trough. Active capital then receives as much from outside as it
+gains on the market by its own returns. Below this speed the failure persists, at or above it the growth-optimal deflator prices the market exactly
+(\Cref{prop:threshold}). Second, a failure of (L5) that dies out is not enough. If the gap closes at least in proportion to the
 active share, \(R\) can be a true martingale (\Cref{rem:closing_gap}). Nor can the condition in
 (b) be dropped. \Cref{rem:levered_passive} describes an economy with a uniform gap, a levered passive sector and unbounded market
 volatility in which the physical law is itself a risk-neutral measure, while the market portfolio still trades above its
@@ -345,13 +384,15 @@ their share of the market and are right to do so. Selling the market against
 the replicating strategy yields a sure gain at \(T\), but however small the position, adding it to the growth-optimal portfolio
 leads to insolvency before \(T\) with positive probability. The constrained investors would gain by the trade and may not enter it. The gap in this
 section is thus the trace of mandates, benchmarks and
-constraints in the portfolios of those who are not growth-optimal. The theorem says what clearing makes of it.
+constraints in the portfolios of those who are not growth-optimal. The theorem says what clearing makes of it. \Cref{app:limits} asks how long such constraints must
+last. They need not be permanent. It is enough that they are lifted at a limited speed.
 
 Bubbles under limited participation are known in economies with one tree and specified agents
-\citep{Hugonnier2012,HugonnierPrieto2015}. \citet{BasakCuoco1998} show that the weighting process
+\citep{Hugonnier2012,HugonnierPrieto2015}. For investors with logarithmic utility and a limit on the stock weight, \citet{Hugonnier2012} computes them in
+closed form, and for \(H = 0\) the bound in (a) is attained in his economy. \citet{BasakCuoco1998} show that the weighting process
 of their equilibrium is a local martingale and leave open whether it is a martingale. \Cref{thm:fundamental}(a) requires neither a specification
-of preferences on either side nor growth-optimal active capital. A uniform gap without a net return of money
-is enough, and the bound that results is the best possible.
+of preferences on either side nor growth-optimal active capital, and it allows money to move in both directions. A uniform gap and a bounded rate of return
+are enough, and the bound that results is the best possible.
 
 % ------------------------------------------------------------------------------
 \subsection{Tail Exponents}\label{subsec:tails}
@@ -727,8 +768,8 @@ can fail. \Cref{subsec:frag_attacks} drops them one at a time. Four limits matte
     active fund industry. All expectations are taken under \(\Plaw\). If active investors hold
     other beliefs, the results on their deflator hold under those beliefs. \Cref{thm:fundamental}(a) does not depend on
     their portfolio at all.
-  \item \emph{Entry and leverage limits.} If money returns to active capital when it is scarce, or if active
-    capital keeps a fixed distance from the GOP, the expected maximum can be finite. Under a
+  \item \emph{Entry and leverage limits.} If money returns to active capital ever faster as it becomes scarce, or if active
+    capital keeps a fixed distance from the GOP, the expected maximum can be finite. A bounded rate of return is not enough for this if the gap is uniform (\Cref{prop:return_max}). Under a
     steady outflow the second way costs log growth of at least \(\nu^2/(2\bar s^2)\) a
     year on average with weights \((1-w)/w\), if \(\bar s\) bounds the volatility of active against
     passive capital (\Cref{prop:frag_cost}).

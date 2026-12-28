@@ -2,7 +2,7 @@
 """
 Checks of the examples and counterexamples that delimit the theorems of
 "Beyond the Stochastic Discount Factor" in Sections 2, 4, 6 and 7 and in
-Appendix D. Run one part by name or all of them:
+Appendix E. Run one part by name or all of them:
 
     VECLIB_MAXIMUM_THREADS=1 python3 code/sdf/check_examples.py [financing support calibration nesting seeds]
 
@@ -10,7 +10,7 @@ Appendix D. Run one part by name or all of them:
   support      Theorem 4.2 and Remark 4.3: threshold for full support, saddle laws
   calibration  Theorem 6.3(b): largest shift of an unspanned price at a given divergence
   nesting      Theorem 7.1: exact replication cost at every size; a claim that cannot be replicated
-  seeds        clearing simulation of Appendix D (Table 6) with twenty other seeds
+  seeds        clearing simulation of Appendix E (Table 7) with twenty other seeds
 
 Writes data/sdf/results/examples_<part>.txt. Needs NumPy only; `seeds` takes about
 20 seconds, the others a second or two.
@@ -214,7 +214,7 @@ def nesting() -> None:
 
 # ---------------------------------------------------------------------------
 def seeds() -> None:
-    """Economy of check_monograph.py (Appendix D), solved for all seeds at once."""
+    """Economy of check_monograph.py (Appendix E), solved for all seeds at once."""
     log = Log("seeds")
     T, burn = 5000, 200
     all_seeds = [20261228, *range(1, 21)]
@@ -270,7 +270,7 @@ def seeds() -> None:
         out[compress] = sd * math.sqrt(12), (x**4).mean(0) / sd**4 - 3, ac
         lab = "compressing cap" if compress else "fixed cap"
         v, k, c = out[compress]
-        log(f"  {lab}: seed of Table 6: volatility {v[0]:.2%}, excess kurtosis {k[0]:.3f}, autocorrelation of |r| {c[0]:.3f}")
+        log(f"  {lab}: seed of Table 7: volatility {v[0]:.2%}, excess kurtosis {k[0]:.3f}, autocorrelation of |r| {c[0]:.3f}")
         log(f"  {lab}: 20 other seeds: volatility {v[1:].min():.2%} to {v[1:].max():.2%}, kurtosis {k[1:].min():.2f} to {k[1:].max():.2f} "
             f"(median {np.median(k[1:]):.2f}), autocorrelation {c[1:].min():.3f} to {c[1:].max():.3f}; passive weight clipped in {clipped} months")
     log.check(abs(out[True][0][0] - .1618) < 1e-4 and abs(out[True][1][0] - 2.629) < 1e-3, "the seed of the table reproduces the table")

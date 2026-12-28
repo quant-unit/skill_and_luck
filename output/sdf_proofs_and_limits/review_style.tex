@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{1C354B}
+\definecolor{teal}{HTML}{006862}
+\definecolor{ochre}{HTML}{8E401F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}BEYOND THE STOCHASTIC DISCOUNT FACTOR}
+\fancyhead[R]{\sffamily\small\color{navy}\runtitle\quad / \quad \texttt{c932eb5}}
+\fancyfoot[L]{\sffamily\small\color{teal}\footname}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\addvspace{4pt}{\sffamily\color{navy}\bfseries\large #1\par}\nobreak}
+\newcommand{\topline}[3]{\clearpage\pdfbookmark[1]{#2}{top#1}{\sffamily\small\bfseries\color{teal}#1\par}{\sffamily\fontsize{21}{24}\selectfont\bfseries\color{navy}#2\par}{\sffamily\small\color{navy}#3\par}\vspace{2pt}}
+\newcommand{\yes}[1]{{\sffamily\bfseries\color{teal}#1. Correct.}}
+\newcommand{\repair}[1]{{\sffamily\bfseries\color{ochre}#1. Correct after repair.}}
+\newcommand{\wrong}[1]{{\sffamily\bfseries\color{ochre}#1. Wrong.}}

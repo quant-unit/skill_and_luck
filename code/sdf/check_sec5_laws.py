@@ -7,7 +7,7 @@ f = fraction of the growth-optimal portfolio that active capital holds, gam = 1/
 S1  premium formula b = c m + (U-1) c (m-p), growth gaps, random N-asset markets
 S2  average laws E[(U-1)^2 s^2] = 2 E[nu] and E[s^2 (1-w)^2/w] = E[nu w]; closed form and two-regime economies
 S3  critical point: tail indices 2 gam + 1 (date) and 2 gam - 1 (peak), exact hitting rate, growth law for any f
-S4  recovery bound E[1/w_h] <= exp(nu h) (2 + sqrt(8/pi)/(s sqrt(h))) from any start
+S4  recovery bound E[1/w_h] <= exp(nu h) (1 + sqrt(2/pi)/(s sqrt(h))) from any start
 S5  no risk-neutral measure: E[deflator] < 1 for the bank account and for the market
 S3b doubt about the drift leaves the tail indices at three and one
 S6  selection: wealth-weighted Kelly fraction of competing active investors goes to one
@@ -275,7 +275,7 @@ def s4(job):
             res.append(v)
         v = 2 * res[1] - res[0]
         out.append((w0, h, float(np.interp(math.log(1 / w0 - 1), c, v)),
-                    math.exp(NU * h) * (2 + math.sqrt(8 / math.pi) / (s * math.sqrt(h)))))
+                    math.exp(NU * h) * (1 + math.sqrt(2 / math.pi) / (s * math.sqrt(h)))))
     return out
 
 

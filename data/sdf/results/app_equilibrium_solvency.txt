@@ -1,0 +1,4 @@
+solvency: probability that growth-optimal wealth plus eps units of the trade becomes negative before T = 10, checked at every instant
+  [ok] eps=1.0: insolvent before T with probability 0.13552 (s.e. 0.00035), with a quarter of the dates 0.13584
+  [ok] eps=0.1: insolvent before T with probability 0.01664 (s.e. 0.00005), with a quarter of the dates 0.01660
+  [ok] eps=0.01: insolvent before T with probability 0.00171 (s.e. 0.00001), with a quarter of the dates 0.00171

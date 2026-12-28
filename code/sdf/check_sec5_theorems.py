@@ -216,7 +216,7 @@ def decay():
     G = np.block([[blocks[0] - (rates[0] + sw) * I, sw * I], [sw * I, blocks[1] - (rates[1] + sw) * I]])
     B2 = np.array([[-rates[0] - sw, sw], [sw, -rates[1] - sw]])
     rate = -np.linalg.eigvalsh(B2).max()
-    C = 2 + np.sqrt(8 / np.pi) / s
+    C = 1 + np.sqrt(2 / np.pi) / s
     dt = .25
     M = np.linalg.inv(np.eye(2 * n) - dt * G)
     m = np.linalg.inv(np.eye(2) - dt * B2)
@@ -464,6 +464,28 @@ def G(w, v, k=1.):
     return N((k * v / 2 + y) / r) - (1 - w) ** k * N((k * v / 2 - y) / r)
 
 
+def deflated(rng, w0, M, T, ph, fl, fr, vol, orth):
+    """Terminal values Z_T V^m_T and Z_T under the physical law, and the smallest gap met on the way.
+    ph passive weight, fl net flow nu, fr fraction of the GOP, vol volatility, orth orthogonal loading of the SDF."""
+    lw, lv, lz, b, t = np.full(M, np.log(w0)), np.zeros(M), np.zeros(M), np.zeros(M), np.zeros(M)
+    gap = 9.
+    while (k := np.nonzero(t < T)[0]).size:
+        w = np.exp(lw[k])
+        sg, p = vol(b[k]), ph(w, b[k])
+        a = 1 + (1 / w - 1) * (1 - p)
+        f, th = fr(w), sg * (a - 1)
+        lam = sg * a / f
+        gap = min(gap, ((1 - p) * sg).min())
+        d = np.minimum(np.minimum(.02, .004 / np.maximum(lam, th) ** 2), T - t[k] + 1e-15)
+        z, z2 = np.sqrt(d) * rng.standard_normal((2, len(k)))
+        lv[k] += (sg * lam - .5 * sg ** 2) * d + sg * z
+        lz[k] -= .5 * (lam ** 2 + orth ** 2) * d + lam * z + orth * z2
+        lw[k] = np.minimum(lw[k] + (th * (lam - sg) - .5 * th ** 2 - fl(w)) * d + th * z, -1e-12)
+        b[k] += z2
+        t[k] += d
+    return np.exp(lz + lv), np.exp(lz), gap
+
+
 def bound():
     log = Log("bound")
     w0, M = .3, 100000
@@ -482,23 +504,8 @@ def bound():
          lambda w: 1.2 * one(w), lambda b: .16 + .08 * np.tanh(b) ** 2, 0.),
     ]
     for j, (name, T, ph, fl, fr, vol, orth) in enumerate(cases):
-        lw, lv, lz, b, t = np.full(M, np.log(w0)), np.zeros(M), np.zeros(M), np.zeros(M), np.zeros(M)
-        gap = 9.
-        while (k := np.nonzero(t < T)[0]).size:
-            w = np.exp(lw[k])
-            sg, p = vol(b[k]), ph(w, b[k])
-            a = 1 + (1 / w - 1) * (1 - p)
-            f, th = fr(w), sg * (a - 1)
-            lam = sg * a / f
-            gap = min(gap, ((1 - p) * sg).min())
-            d = np.minimum(np.minimum(.02, .004 / np.maximum(lam, th) ** 2), T - t[k] + 1e-15)
-            z, z2 = np.sqrt(d) * rng.standard_normal((2, len(k)))
-            lv[k] += (sg * lam - .5 * sg ** 2) * d + sg * z
-            lz[k] -= .5 * (lam ** 2 + orth ** 2) * d + lam * z + orth * z2
-            lw[k] = np.minimum(lw[k] + (th * (lam - sg) - .5 * th ** 2 - fl(w)) * d + th * z, -1e-12)
-            b[k] += z2
-            t[k] += d
-        for lab, x in (("market", np.exp(lz + lv)), ("cash", np.exp(lz))):
+        market, cash, gap = deflated(rng, w0, M, T, ph, fl, fr, vol, orth)
+        for lab, x in (("market", market), ("cash", cash)):
             m, se, g = x.mean(), x.std() / M ** .5, G(w0, gap ** 2 * T)
             log(f"  {name}: {lab} {m:.4f} (s.e. {se:.4f}), smallest gap {gap:.3f}, bound {g:.4f}")
             log.check(m < g + 3 * se + .003, "not above the bound")
@@ -514,6 +521,50 @@ def bound():
         r = w0 / -np.expm1(-x)
         log(f"  T={T:.0f}: E[S_T]/S_0 = {r.mean():.4f} (s.e. {r.std()/M**.5:.4f}), closed form {G(w0, T):.4f}")
         log.check(abs(r.mean() - G(w0, T)) < 3 * r.std() / M ** .5 + .003, "equal")
+
+
+def returns():
+    log = Log("returns")
+    w0, M = .3, 60000
+    log("Theorem 5.4 with money that returns to active capital at up to H per unit of passive wealth: bound G_k(w0, s^2 T), k = 1 + 2H/s^2, w0 = .3")
+    for phi in (0., .6):
+        s = (1 - phi) * SIG
+        for H in (0., .01, .03, .05):
+            k = 1 + 2 * H / s ** 2
+            log(f"  others hold {phi:.0%} stocks, gap {s:.1%}, H = {H:.0%}: k = {k:5.2f}; "
+                + ", ".join(f"T={T}: {100 * G(w0, s * s * T, k):.2f}%" for T in (10, 30)) + f", limit {100 * (1 - (1 - w0) ** k):.2f}%")
+    # sign of the drift of Z V^m G_k(X, s^2(T-t)) and Z G_k(X, s^2(T-t)) for random admissible coefficients
+    rng, worst = np.random.default_rng(11), -9.
+    for _ in range(3000):
+        s, H, mb, x, tau = rng.uniform(.03, .3), rng.uniform(0, .1), rng.uniform(0, .4) * rng.integers(2), rng.uniform(.02, .97), rng.uniform(.3, 30)
+        k, v, e = 1 + 2 * H / s ** 2 + 2 * mb / s, s * s * tau, 1e-4 * min(x, 1 - x)
+        J = np.exp(rng.exponential(.3) * rng.integers(2))                     # exp of the cumulative net outflow beyond the return
+        up, mid, lo = G(x + e, v, k), G(x, v, k), G(x - e, v, k)
+        gx, gxx, gv = (up - lo) / (2 * e), (up - 2 * mid + lo) / e ** 2, (G(x, v * 1.0001, k) - G(x, v * .9999, k)) / (2e-4 * v)
+        vol = (J - x) * s * (1 + rng.exponential(1.))
+        worst = max(worst, -s * s * gv + (H * (J - x) + mb * vol * rng.uniform(-1, 1)) * gx + .5 * vol ** 2 * gxx)
+    log.check(worst < 1e-6, f"largest drift in 3,000 random cases {worst:.1e}, zero or negative as in the proof")
+    zero, one = lambda w, b: 0 * w, np.ones_like
+    cases = [
+        ("tree, passive in cash, constant return at 3%, GOP", 10., .03, zero, lambda w: -.03 * (1 / w - 1), one, lambda b: SIG + 0 * b, 0., True),
+        ("tree, passive in cash, constant return at 3%, f = .8", 10., .03, zero, lambda w: -.03 * (1 / w - 1), lambda w: .8 * one(w), lambda b: SIG + 0 * b, 0., True),
+        ("random passive weight and volatility, outflow of 2%, return at up to 4%, f = .9, SDF loads on second factor", 5., .04,
+         lambda w, b: -.5 * (1 + np.tanh(b)), lambda w: .02 - .04 * (1 - w) * (1 / w - 1), lambda w: .9 * one(w), lambda b: .16 + .08 * np.tanh(b) ** 2, .2, False),
+    ]
+    for name, T, H, ph, fl, fr, vol, orth, attained in cases:
+        market, cash, gap = deflated(rng, w0, M, T, ph, fl, fr, vol, orth)
+        g = G(w0, gap ** 2 * T, 1 + 2 * H / gap ** 2)
+        for lab, x in (("market", market), ("cash", cash)):
+            m, se = x.mean(), x.std() / M ** .5
+            log(f"  {name}: {lab} {m:.4f} (s.e. {se:.4f}), smallest gap {gap:.3f}, bound {g:.4f}")
+            log.check(m < g + 3 * se + .003, "not above the bound")
+            if attained and lab == "market":
+                log.check(abs(m - g) < 3 * se + .003, "bound attained")
+    # linear bound behind Theorems 5.3(c) and 5.4(c)
+    w = np.logspace(-6, -.01, 500)
+    for s in (.064, .16):
+        r = [max(G(x, s * s * h) / x for x in w) / (1 + (2 / np.pi) ** .5 / (s * h ** .5)) for h in (.1, 1, 10)]
+        log.check(max(r) <= 1, f"gap {s:.1%}: largest G_1(w, s^2 h)/w relative to 1 + sqrt(2/pi)/(s sqrt h) for h = .1, 1, 10: " + ", ".join(f"{x:.3f}" for x in r))
 
 
 # -------------------------------------------------- clearing Jacobian, Thm 5.9
@@ -599,7 +650,7 @@ def jacobian():
     log.check(J[1][0, 0] > J[0][0, 0] and abs(J[1][0, 1]) < abs(J[0][0, 1]), "own impact rises, cross impact falls")
 
 
-PARTS = dict(average=average, clt=clt, variance=variance, peaks=peaks, decay=decay, measure=measure, bound=bound, tails=tails, pool=pool, jacobian=jacobian)
+PARTS = dict(average=average, clt=clt, variance=variance, peaks=peaks, decay=decay, measure=measure, bound=bound, returns=returns, tails=tails, pool=pool, jacobian=jacobian)
 if __name__ == "__main__":
     t0 = time.time()
     for k in sys.argv[1:] or PARTS:

@@ -131,16 +131,20 @@ variances requires moment conditions that \Cref{thm:price_of_risk}(c) does not i
 \subsection{The Value of the Market Portfolio under a Deflator}
 
 The next lemma contains \Cref{thm:fundamental}(a) and~(b). It compares the active share with that of the tree
-economy whose gap is the smallest one allowed. For \(w \ge 1\) set \(\calG_k(w,v) = 1\).
+economy that has the smallest gap and the fastest return of money allowed. For \(w \ge 1\) set \(\calG_k(w,v) = 1\).
 
 \begin{lemma}[Comparison with the tree economy]\label{lem:extinction}
-Let \(A_t \ge 0\) and \(s_t \ge \underline s > 0\) on \([0,T]\), and let \(\widetilde\Plaw\) be a probability measure that is
-absolutely continuous with respect to \(\Plaw\) on \(\calF_T\). Let \(Z > 0\) with \(Z_0 = 1\) be such that \(ZV^a\) and
+Let \(s_t \ge \underline s > 0\) on \([0,T]\), let \(H \ge 0\), and let
+\begin{equation}\label{eq:J_def}
+  J_t \;\equiv\; A_t + H\int_0^t\Big(\frac1{w_u}-1\Big)du \;\ge\; 0 \qquad\text{for all } t \le T .
+\end{equation}
+Let \(\widetilde\Plaw\) be a probability measure that is
+absolutely continuous with respect to \(\Plaw\) on \(\calF_T\), and let \(Z > 0\) with \(Z_0 = 1\) be such that \(ZV^a\) and
 \(ZV^m\) are local martingales under \(\widetilde\Plaw\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item Then \(\widetilde\E_0[Z_TV^m_T] \le \calG_1(w_0,\underline s^2T)\).
+  \item Then \(\widetilde\E_0[Z_TV^m_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2H/\underline s^2\).
   \item If \(Z\) is a local martingale as well and \((p_t-m_t)^\top c_tm_t \le \bar m s_t\) for a constant \(\bar m \ge 0\), then
-    \(\widetilde\E_0[Z_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2\bar m/\underline s\).
+    \(\widetilde\E_0[Z_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2H/\underline s^2+2\bar m/\underline s\).
 \end{enumerate}
 \end{lemma}
 
@@ -154,81 +158,83 @@ As \(\partial_v\calG_k \le 0\) and \(\partial_x\calG_k \ge 0\), \(\calG_k\) is c
 \(1-\calG_k\) and its derivatives vanish faster than every power of \(1-x\), uniformly for \(v\) in bounded sets. The
 extension by one is therefore smooth in \((x,v)\) for \(x > 0\) and \(v \ge 0\), with \(\calG_k(x,0) = 1\).
 
-\emph{The share.} The process \(X_t = e^{A_t}w_t = w_0V^a_t/V^m_t\) is positive and continuous. By \eqref{eq:frag_kappa} its
+\emph{The share.} The integral in \eqref{eq:J_def} is finite because \(w\) is continuous and positive. By \eqref{eq:frag_identity} the process
+\(X_t = e^{J_t}w_t\) satisfies
+\begin{equation}\label{eq:X_identity}
+  X_t \;=\; w_0\,e^{J_t-A_t}\,\frac{V^a_t}{V^m_t}, \qquad d(J_t-A_t) \;=\; H\Big(\frac1{w_t}-1\Big)dt ,
+\end{equation}
+and it is positive and continuous. By \eqref{eq:frag_kappa} its
 martingale part under \(\Plaw\) is \(\int e_t^\top dB_t\) with
 \[
-  e_t = (e^{A_t}-X_t)\,\sigma_t^\top(m_t-p_t), \qquad |e_t| = (e^{A_t}-X_t)\,s_t \;\ge\; (1-X_t)\,\underline s .
+  e_t = (e^{J_t}-X_t)\,\sigma_t^\top(m_t-p_t), \qquad |e_t| = (e^{J_t}-X_t)\,s_t \;\ge\; (e^{J_t}-X_t)\,\underline s \;\ge\; (1-X_t)\,\underline s .
 \]
 Quadratic covariations do not change under an absolutely continuous change of measure.
 
 \emph{The deflated process.} Let \(D = ZV^m\) in (a) and \(D = Z\) in (b). We claim that
 \begin{equation}\label{eq:girsanov_drift}
   \int D_-\,dX + [D,X] \;=\; \text{local martingale} + \int D_-\,\gamma\,dt, \qquad
-  \gamma = \begin{cases} 0 & \text{in (a)},\\ -\,e^\top\sigma^m & \text{in (b)}.\end{cases}
+  \gamma = \begin{cases} H(e^J-X) & \text{in (a)},\\ H(e^J-X) - e^\top\sigma^m & \text{in (b)}.\end{cases}
 \end{equation}
-In (a), \(DX = w_0ZV^a\) and \(D\) are local martingales, and the claim is integration by parts. For (b) apply (a) to
-\(N = ZV^m\) and use \(d[N,X] = V^m\,d[Z,X] + Z_-\,d[V^m,X]\) with \(d[V^m,X] = V^m\,e^\top\sigma^m\,dt\). In (b) the assumption gives
-\(\gamma = (e^{A}-X)\,(p-m)^\top cm \le \bar m|e|\).
+In (a), \(D\) and \(ZV^a\) are local martingales, and \(DX = w_0e^{J-A}ZV^a\) by \eqref{eq:X_identity}. Hence \(DX\) is a local martingale plus the integral of
+\(D_-X\,H(1/w-1) = D_-\,H(e^J-X)\), and the claim is integration by parts. For (b) apply (a) to
+\(N = ZV^m\) and use \(d[N,X] = V^m\,d[Z,X] + Z_-\,d[V^m,X]\) with \(d[V^m,X] = V^m\,e^\top\sigma^m\,dt\). The assumption in (b) gives
+\(-e^\top\sigma^m = (e^{J}-X)\,(p-m)^\top cm \le \bar m|e|\). With \(\mu = H/\underline s\) in (a) and \(\mu = H/\underline s+\bar m\) in (b), it follows that
+\(\gamma \le \mu\,|e|\), and \(k = 1+2\mu/\underline s\) in both cases.
 
-\emph{Conclusion.} Set \(k = 1\) and \(\bar m = 0\) in (a), and write \(G_t = \calG_k(X_t,\underline s^2(T-t))\). As \(X\) is
+\emph{Conclusion.} Write \(G_t = \calG_k(X_t,\underline s^2(T-t))\). As \(X\) is
 continuous, It{\^o}'s formula and \eqref{eq:girsanov_drift} show that \(DG\) is a local martingale plus the integral of
 \[
   D_-\big[-\underline s^2\,\partial_v\calG_k + \gamma\,\partial_x\calG_k + \tfrac12|e|^2\,\partial_{xx}\calG_k\big] .
 \]
 For \(X \ge 1\) the bracket is zero. For \(X < 1\) let \(\eta = \underline s(1-X) \le |e|\). By \eqref{eq:G_pde},
-\(\underline s^2\partial_v\calG_k = \tfrac12\eta^2\partial_{xx}\calG_k + \bar m\eta\,\partial_x\calG_k\), so the bracket is at most
+\(\underline s^2\partial_v\calG_k = \tfrac12\eta^2\partial_{xx}\calG_k + \mu\eta\,\partial_x\calG_k\), so the bracket is at most
 \[
-  (|e|-\eta)\big[\bar m\,\partial_x\calG_k + \tfrac12(|e|+\eta)\,\partial_{xx}\calG_k\big]
+  (|e|-\eta)\big[\mu\,\partial_x\calG_k + \tfrac12(|e|+\eta)\,\partial_{xx}\calG_k\big]
   \;\le\; \tfrac12(|e|-\eta)\,|e|\,\partial_{xx}\calG_k \;\le\; 0 .
 \]
-The first inequality holds because \(\partial_v\calG_k \le 0\) means \(\bar m\,\partial_x\calG_k \le -\tfrac12\eta\,\partial_{xx}\calG_k\).
+The first inequality holds because \(\partial_v\calG_k \le 0\) means \(\mu\,\partial_x\calG_k \le -\tfrac12\eta\,\partial_{xx}\calG_k\).
 Hence \(DG\) is a nonnegative local supermartingale and so a supermartingale. Since \(X_T > 0\), \(G_T = 1\), and
 \(\widetilde\E_0[D_T] = \widetilde\E_0[D_TG_T] \le D_0G_0 = \calG_k(w_0,\underline s^2T)\).
 \end{proof}
 
-\begin{lemma}[Recovery]\label{lem:recovery}
-Let \(\nu_t \ge 0\) and \(s_t \ge \underline s > 0\), let \(Z > 0\) with \(Z_0 = 1\) be such that \(L = ZV^a\) and \(ZV^m\) are local martingales, and let
-\(M = e^{-A}U\). Then for every \(h > 0\)
-\begin{equation}\label{eq:recovery_M}
-  \E_0[L_hM_h] \;\le\; 2 + \frac{\sqrt{8/\pi}}{\underline s\sqrt h} .
+\begin{lemma}[Linear bound]\label{lem:linear}
+For \(0 < w < 1\) and \(v > 0\),
+\begin{equation}\label{eq:linear_bound}
+  w \;\le\; \calG_1(w,v) \;\le\; w\,\Big(1 + \sqrt{\frac{2}{\pi v}}\Big) .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:frag_identity}, \(ZV^m = w_0LM\). Thus \(L\) and \(LM\) are local martingales, and the volatility of \(M \le U\) is
-\(\eta = M(U-1)s \ge \tfrac12\underline sM^2\) whenever \(M \ge 2\). Let
-\(g(\tau,x) = x\,\erf\big(\sqrt2/(x\sqrt\tau)\big)\). This is the expected
-value at time \(\tau\) of \(dN = \tfrac12N^2d\beta\) from \(N_0 = x\), because
-\(2/N\) is a three-dimensional Bessel process. Hence \(g(0,x) = x\),
-\(g_\tau = \tfrac18x^4g_{xx} \le 0\), and
-\(g(\tau,x) \le \sqrt{8/(\pi\tau)}\). As in \eqref{eq:girsanov_drift}(a), the drift of
-\(L_t\,g(\underline s^2(h-t),M_t)\) is \(L_-\) times
-\(-\underline s^2g_\tau + \tfrac12\eta^2g_{xx}\). It is nonpositive for
-\(M \ge 2\). For \(M < 2\) the bracket is at most \(\underline s^2|g_\tau(\cdot,2)|\),
-since \(|g_\tau|\) increases in \(x\), and this integrates to at most
-\(g(0,2) = 2\) over time. As \(\E_0[L_t] \le 1\), Fatou's lemma gives \eqref{eq:recovery_M}.
+The function \(\calG_1(w,\cdot)\) decreases to its limit \(1-(1-w) = w\). By \eqref{eq:G_pde}, \(\calG_1(\cdot,v)\) is concave, and it vanishes at zero. Hence it is at
+most \(w\) times its derivative at zero, which is
+\(\mathsf N(\tfrac12\sqrt v) + \sqrt{2/(\pi v)}\,e^{-v/8}\) by \eqref{eq:G_def}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:fundamental}]
-(a) The inequality is \Cref{lem:extinction}(a) with \(\widetilde\Plaw = \Plaw\). A Brownian motion with drift reaches zero before any positive time with
-positive probability, so the bound is below one. As \(v \to \infty\) it tends to \(1-(1-w_0) = w_0\). In the tree economy
-with \(\nu = 0\) and \(f_t \equiv f \le 2\), let \(\tau_n\) be the first time at which \(X = w \le 1/n\). Up to \(\tau_n\) the volatility of
-\(D = ZV^m\) is bounded, so \(D_{\cdot\wedge\tau_n}\) is the density of a measure under which \(dw = s(1-w)\,dB\) up to \(\tau_n\), with
-\(s = \underline s\). Hence
-\(\E_0[D_T;\tau_n>T]\) is the probability that this diffusion stays above \(1/n\) until \(T\). Let \(n \to \infty\) and use \(w > 0\).
+(a) Condition \eqref{eq:return_bound} is \eqref{eq:J_def}, and the inequality is \Cref{lem:extinction}(a) with \(\widetilde\Plaw = \Plaw\). A Brownian motion with drift reaches zero before any positive time with
+positive probability, so the bound is below one. As \(v \to \infty\), \(\calG_k(w_0,v) \to 1-(1-w_0)^k\).
+
+The bound is attained in the tree economy with \(\nu_t = -H(1/w_t-1)\) and \(f_t \equiv f \le 2\). For \(H = 0\) the share does not reach zero, as the scale density
+at the end of the proof of \Cref{thm:critical} shows, and the return flow only raises it. It does not reach one either, because the drift and the volatility of
+\(-\log(1-w)\) are bounded where \(w \ge \tfrac12\). Let \(Z\) be the SDF without a component orthogonal to \(B\), that is the inverse value of the GOP, let
+\(D = ZV^m\), and let \(\tau_n\) be the first time at which \(w \le 1/n\). Up to \(\tau_n\) the volatility of
+\(D\) is bounded, so \(D_{\cdot\wedge\tau_n}\) is the density of a measure. In \eqref{eq:girsanov_drift} we have \(J = 0\) and \(X = w\), so that under this measure
+\(dw = H(1-w)\,dt + s(1-w)\,dB\) up to \(\tau_n\), with \(s = \underline s\) and a Brownian motion that we denote by \(B\) again. Then \(-\log(1-w)\) has the drift
+\(H + \tfrac12s^2 = \tfrac12ks^2\) and the volatility \(s\). Hence
+\(\E_0[D_T;\tau_n>T]\) is the probability that this process stays above \(-\log(1-1/n)\) until \(T\). Let \(n \to \infty\) and use \(w > 0\).
 
 (b) The first inequality is \Cref{lem:extinction}(b). The two cases follow from the assumption on the beta and from
 \((p-m)^\top cm \le s\,|\sigma^m|\). Suppose that \(\Qlaw \ll \Plaw\) on \(\calF_T\) turns the values of traded portfolios into local
 martingales. Then \Cref{lem:extinction}(b) applies to \(\widetilde\Plaw = \Qlaw\) and \(Z \equiv 1\) and gives \(1 \le \calG_k(w_0,\underline s^2T) < 1\).
 
-(c) Write \(M = e^{-A}U\) and \(L = ZV^a\), so that \(ZV^m = w_0LM\). \Cref{lem:recovery}, applied from date \(T-1\) with \(h = 1\) and with \(A\) reset to zero, gives
+(c) Apply \Cref{lem:extinction}(a) with \(H = 0\) from date \(T-1\) on, with \(A\) and the unit values reset at this date. With \eqref{eq:linear_bound} and \eqref{eq:frag_identity},
 \[
-  \E_{T-1}\big[Z_TV^m_T\big] = w_0e^{-A_{T-1}}\,\E_{T-1}\big[L_T\,e^{-(A_T-A_{T-1})}U_T\big]
-  \le K\,w_0\,e^{-A_{T-1}}L_{T-1} .
+  \E_{T-1}\big[Z_TV^m_T\big] \;\le\; Z_{T-1}V^m_{T-1}\,\calG_1(w_{T-1},\underline s^2)
+  \;\le\; K\,w_{T-1}\,Z_{T-1}V^m_{T-1} \;=\; K\,w_0\,e^{-A_{T-1}}\,Z_{T-1}V^a_{T-1} .
 \]
-As \(A_{T-1} \ge \underline\nu(T-1)\) and \(\E_0[L_{T-1}] \le 1\), \eqref{eq:decay_all} follows. If active capital holds the GOP, take \(Z = 1/V^a\) and
-\(L = 1\), and use \(e^{-A_{T-1}} \le e^{\bar\nu}e^{-A_T}\). The lower bound in \eqref{eq:fundamental} is \(U_T \ge 1\) in
-\(\Pi_0(T) = w_0\,\E_0[e^{-A_T}U_T]\).
+As \(A_{T-1} \ge \underline\nu(T-1)\) and \(\E_0[Z_{T-1}V^a_{T-1}] \le 1\), \eqref{eq:decay_all} follows. If active capital holds the GOP, take \(Z = 1/V^a\)
+and use \(e^{-A_{T-1}} \le e^{\bar\nu}e^{-A_T}\). The lower bound in \eqref{eq:fundamental} is \(1/w_T \ge 1\) in
+\(\Pi_0(T) = w_0\,\E_0[e^{-A_T}/w_T]\).
 
 (d) By martingale representation every SDF is of the form \(dZ/Z = -\lambda^\top dB\) with \(\sigma\lambda = b\), so \(\lambda = \sigma^{-1}b\). Let
 \(\mathcal W \ge 0\) be the value of a strategy with
@@ -250,9 +256,11 @@ its market beta exceeds one, and the volatility of the market is unbounded.
 \end{remark}
 
 \begin{remark}[Prices at a single horizon]\label{rem:static_fit}
-\Cref{thm:fundamental} does not rule out a random variable that prices cash and the market portfolio, and nothing else, for one horizon \(T\). If
-\(V^m_T\) lies above one and below one with positive probability each, as in the tree economy, there is a bounded \(M_T > 0\) with
-\(\E_0[M_T] = \E_0[M_TV^m_T] = 1\). Start from \(1/(1+V^m_T)\) and multiply it by suitable constants on \(\{V^m_T < 1\}\) and on \(\{V^m_T > 1\}\).
+\Cref{thm:fundamental} does not rule out a random variable that prices cash and the market portfolio, and nothing else, for one horizon \(T\). Let the information at date zero be trivial. If
+\(V^m_T\) lies above one and below one with positive probability each, there is a bounded \(M_T > 0\) with
+\(\E_0[M_T] = \E_0[M_TV^m_T] = 1\). Start from \(1/(1+V^m_T)\) and multiply it by suitable constants on \(\{V^m_T < 1\}\) and on \(\{V^m_T > 1\}\). In the tree economy
+with \(f = 1\), \(\phi \ge 0\) and no flow, \eqref{eq:eq_market} shows that the condition holds at every horizon if \(\phi = 0\), and as long as \(\phi(1-\phi)\sigma^2T < -2\log(1-w_0)\) if \(\phi > 0\). For
+\(w_0 = 0.3\) and the baseline values of \(\sigma\) and \(\phi\) this means \(116\) years. Beyond this horizon the market portfolio beats cash with certainty, and no such \(M_T\) exists.
 With complete markets, such an \(M_T\) assigns the strategy in \Cref{thm:fundamental}(d) a value other than its cost, because both the strategy and the market
 portfolio are worth \(V^m_T\) at \(T\).
 \end{remark}
@@ -268,7 +276,9 @@ of \(U\) would dominate \(R\) and make it a martingale. Hence
 from \(\Theta_t \ge \underline s(U_t-1)\) and
 \(|\lambda_t| \ge \Theta_t - |\sigma^m_t|\).
 
-(c) This is \Cref{lem:recovery} with \(Z = 1/V^a\) and \(L = 1\), started at an arbitrary date, together with \(A_h \le \bar\nu h\).
+(c) \Cref{lem:extinction}(a) with \(Z = 1/V^a\), started at \(t\), and \eqref{eq:linear_bound} give
+\(\E_t[R_{t+h}/R_t] \le w_t\,\big(1+\sqrt{2/\pi}/(\underline s\sqrt h)\big)\). By \eqref{eq:frag_identity},
+\(1/w_{t+h} = (1/w_t)\,e^{A_{t+h}-A_t}R_{t+h}/R_t\), and \(A_{t+h}-A_t \le \bar\nu h\).
 
 (b) Write \(U_t = U_0 + \int_0^t\nu_uU_u\,du + N_t\) with a local martingale \(N\). As
 \(e^{-A}U\) is a supermartingale, \(\E_0[U_t] \le e^{\bar\nu t}U_0\). Let \(\tau\) be the
@@ -697,6 +707,9 @@ bad state and returns to a share of order one in the good state. If the tail is 
 falls, the infinite mean rests on ever smaller probabilities (\Cref{fig:fragility}), and
 in the continuous-time limit it moves from the law at a date to the law of the maximum.
 
+In the two rows of \Cref{tab:frag_attacks} on entry and on payouts, the volatility \(\sigma_{\mathrm{rel}}\) of the passive portfolio relative to the active one is constant. The gap then has the
+volatility \(\sigma_{\mathrm{rel}}\,w\) and closes in a trough. With a uniform gap the same rate of entry would leave the expected maximum infinite (\Cref{prop:return_max}).
+
 \begin{table}[htbp]
 \centering
 \caption{Equilibria that violate one assumption. Means are steady-state values of \(1/w\); GOP stands for growth-optimal active capital.}
@@ -712,7 +725,7 @@ Jumps in prices & Infinite & \Cref{thm:peak_fragility}(a),(b) allow jumps. Part 
 \addlinespace
 Ambiguity about the drift & Infinite & \Cref{prop:frag_doubt}. With \(\sqrt{2\bar\varepsilon} = 4.5\%\), \(10\%\) and \(20\%\) the computed exponents are \(3.000\) on a date and \(1.000\) within a period. \\
 \addlinespace
-Entry when active capital is scarce, \(\nu_t = \nu - \eta(1-w_t)/w_t\) & Finite & \(\nu = 2\%\), \(\eta = 1\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(2.414\). Here \(\nu_t\) is unbounded, and \(\E[\nu_t/w_t] = 0\) is computed from the stationary law. \\
+Entry when active capital is scarce, \(\nu_t = \nu - \eta(1-w_t)/w_t\) & Finite & \(\nu = 2\%\), \(\eta = 1\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(2.414\). Here \(\nu_t\) is unbounded, and \(\E[\nu_t/w_t] = 0\) is computed from the stationary law. The gap is not uniform (see text). \\
 \addlinespace
 Higher payouts of passive capital, by \(\delta\) a year & Finite & \(\nu_t = \nu - \delta(1-w_t)\). For \(\nu = 2\%\), \(\delta = 4\%\), \(\sigma_{\mathrm{rel}} = 20\%\), GOP: mean \(1 + \nu/(\delta-\nu) = 2\). \\
 \addlinespace

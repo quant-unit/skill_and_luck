@@ -8,8 +8,12 @@
 investors. All investors have the same preferences, consume, and maximize expected utility. They differ in one respect only. Some of
 them may not hold more than a fixed fraction of their wealth in the risky asset, as many mandates and
 regulations prescribe. The equilibrium is the tree economy of \Cref{subsec:clearing_el}, so that
-the theorems of \Cref{sec:layer3} apply to it without further assumptions. For \(\phi = \nu = 0\) it is the economy of \citet{BasakCuoco1998} with
-logarithmic utility, in which \citet{Hugonnier2012} finds bubbles on the stock and on the money account.
+the theorems of \Cref{sec:layer3} apply to it without further assumptions.
+
+Without conversions the economy is not new. \citet{BasakCuoco1998} exclude some investors from the stock market. \citet[Section~5]{Hugonnier2012} generalizes their model with logarithmic utility to
+an upper limit on the stock weight, solves it in closed form, also for an infinite horizon, and finds bubbles on the stock and on the money account. He also points out that
+the trades that would exploit them can lose money before they pay, and that the need to stay solvent limits their size. We add investors who anticipate that they will become constrained, which gives the
+economy a steady state, show that it satisfies the assumptions of \Cref{sec:layer3}, and compute what the trades cost at every size.
 
 \subsection{The Economy and Its Equilibrium}
 
@@ -53,6 +57,8 @@ Let unconstrained investors own the share \(w_0 \in (0,1)\) of wealth at date ze
     \(T \to \infty\), the first tends to \(w_0\) and the other two tend to zero.
 \end{enumerate}
 \end{proposition}
+
+Part (c) follows from Lemma~A.5 of \citet{Hugonnier2012}, where \(1-\phi\) is denoted by \(\varepsilon\). We give a short proof with the methods of \Cref{app:fragility}.
 
 \begin{proof}
 (a) The coefficients of \eqref{eq:eq_share} are locally Lipschitz on \((0,1)\), so that there is a unique strong solution
@@ -136,7 +142,7 @@ fraction of its price (\(\sigma = 16\%\), \(w_0 = 0.3\), \(\nu = 0\)). For \(\ph
 \cmidrule(lr){2-3}\cmidrule(l){4-6}
 Horizon \(T\) & Market & Money account & Market & Constrained strategy & Money account \\
 \midrule
-1\,yr & \(97.9\%\) & \(96.9\%\) & \(100.0\%\) & \(100.0\%\) & \(100.0\%\) \\
+1\,yr & \(97.8\%\) & \(96.9\%\) & \(100.0\%\) & \(100.0\%\) & \(100.0\%\) \\
 5\,yr & \(73.6\%\) & \(62.2\%\) & \(98.9\%\) & \(98.5\%\) & \(97.5\%\) \\
 10\,yr & \(60.3\%\) & \(43.3\%\) & \(93.5\%\) & \(90.7\%\) & \(85.0\%\) \\
 30\,yr & \(44.2\%\) & \(20.3\%\) & \(74.4\%\) & \(63.4\%\) & \(44.6\%\) \\
@@ -146,7 +152,8 @@ Horizon \(T\) & Market & Money account & Market & Constrained strategy & Money a
 
 \subsection{Why the Mispricing Persists}\label{subsec:eq_persist}
 
-An asset that can be replicated for less than its price invites a trade. Sell one unit of the market portfolio, buy the
+An asset that can be replicated for less than its price invites a trade. We describe it for the economy without conversions, \(\nu = 0\), and for positions that are held without
+consumption. Sell one unit of the market portfolio, buy the
 replicating strategy, whose value we denote by \(X\), and keep the difference \(\delta = 1 - X_0 > 0\) in the money account. The gain
 \(G_t = \delta + X_t - V^m_t\) starts at zero and ends at \(\delta\) with certainty. The equilibrium of \Cref{prop:equilibrium} survives this trade for a different
 reason for each group.
@@ -155,13 +162,13 @@ Unconstrained investors may enter the trade at any scale, and it is never worth 
 \(\epsilon > 0\). If the wealth \(V^a + \epsilon G\) stayed nonnegative, its ratio to \(V^a\) would be a supermartingale. Its expectation at \(T\), however,
 is \(1 + \epsilon\delta\,\E_0[1/V^a_T] > 1\). The combined position is therefore insolvent with positive probability before the gain is realized. With \(\phi = 0\) and a horizon of ten years, the
 trade yields \(0.40\) per unit sold without any initial capital. Entered at the scale of one unit per unit of capital, it leads to insolvency with a probability of
-\(11\%\), and at a tenth of this scale with a probability of \(1.3\%\). Insolvency occurs in a trough of the active share, where the wealth of growth-optimal
+\(13.6\%\), and at a tenth of this scale with a probability of \(1.7\%\). Insolvency occurs in a trough of the active share, where the wealth of growth-optimal
 capital has fallen to a small fraction of that of the others and the loss on the trade is close to its upper bound. This bound is finite. Since
 \(V^m = w_0V^a + (1-w_0)V^p\) and the replicating strategy is worth at least \(w_0V^a\),
 \begin{equation}\label{eq:eq_loss}
   V^m_t - X_t \;\le\; (1-w_0)\,V^p_t ,
 \end{equation}
-which for \(\phi = 0\) is the constant \(1-w_0\). An investor with a credit line of this size, granted regardless of the investor's own wealth, would have an arbitrage in the
+which for \(\phi = 0\) is the constant \(1-w_0\). In that case an investor with a credit line of this size, granted regardless of the investor's own wealth, would have an arbitrage in the
 classical sense. No investor of the model has one, because solvency is the only limit on borrowing and it binds exactly when the credit line would be
 drawn. The survival constraint, which \Cref{sec:layer2} imposes on an institution, thus supports the price of the market portfolio.
 
@@ -176,5 +183,6 @@ In the baseline economy this is \(3.2\%\) a year.
 
 The example settles a question of consistency and leaves another one open. The assumptions of \Cref{sec:layer3} do not require mistakes, noise traders or an
 unexplained taste for bad portfolios. A limit on risk in the portfolios of some investors is enough, and all others may be as rational as
-the orthodoxy demands. Why societies and institutions impose such limits at a cost of this size is not explained here. Nor does the example
+the orthodoxy demands. Why societies and institutions impose such limits at a cost of this size, and why they would keep them in a trough, is not explained here. \Cref{app:limits} says
+what an explanation has to deliver. Nor does the example
 claim realism in the trough, where growth-optimal capital borrows a multiple of its wealth that has no bound. \Cref{thm:nasset_master} shows what a collateral constraint changes.
