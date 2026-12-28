@@ -1,0 +1,34 @@
+% ==============================================================================
+% APPENDIX C: NESTED POSITIVE-WEALTH DISCRETE LOG-GROWTH DECOMPOSITION
+% Numbers: code/sdf/check_empirical_clearing.py (Part 4)
+% ==============================================================================
+\section{Nested Portfolio-Loss Decomposition Across Equity Universes}\label{app:portfolio}
+
+In \Cref{thm:master_conservation}, the active portfolio wedge \(\calW_T(M^*, a) = \E_0[\log(V^*_T/V^a_T)]\) separates the idealized unconstrained growth-optimal benchmark from the log-growth actually harvestable by a constrained, real-time active balance sheet. Comparing a continuous-time quadratic in-sample approximation \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) over a full sample directly against a differently regularized out-of-sample portfolio over a shorter sample conflates four distinct effects: (i) evaluation-window differences, (ii) discrete-time concavity and solvency limits, (iii) leverage-cap constraints, and (iv) real-time parameter estimation error.
+
+To isolate these components cleanly, \Cref{tab:nested_portfolio} evaluates every estimator on \emph{identical} post-burn-in monthly evaluation dates (after a 120-month initial estimation window) under a \emph{single} strictly concave discrete-time excess log-growth objective:
+\begin{equation}\label{eq:nested_obj}
+  \max_{d \in \R^N,\; \|d\|_1 \le L - 1}\;
+  \frac{12}{T}\sum_{t=1}^T \log\!\left(1 + \frac{d^\top E_t}{R^m_t}\right),
+\end{equation}
+where \(E_t \in \R^N\) is the vector of monthly excess returns over the risk-free rate, \(R^m_t = 1 + R_{f,t} + E_{m,t}\) is the gross market return, and \(d = a - m\) is the active tilt vector subject to the gross active-tilt cap \(\|d\|_1 \le L - 1\) and strict solvency \(1 + d^\top E_t / R^m_t > 0\). Moving across columns on the same evaluation sample cleanly separates: (a) the continuous-time quadratic approximation versus exact unconstrained discrete log-growth; (b) unconstrained versus leverage-capped in-sample discrete log-growth (the pure \emph{constraint loss}); and (c) in-sample versus real-time expanding-window out-of-sample log-growth under the exact same objective and cap, refit annually with zero insolvencies (the pure \emph{estimation loss}).
+
+\begin{table}[htbp]
+\centering
+\caption{Nested positive-wealth discrete log-growth decomposition across US equity universes (annualized excess log-growth over the US market, \%/yr). All columns for a given row are evaluated on the exact same post-burn-in monthly dates using the single concave objective \eqref{eq:nested_obj}; out-of-sample (OOS) portfolios are re-estimated annually on an expanding window with strict positive wealth on every month (zero insolvencies; zero transaction or shorting costs). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\label{tab:nested_portfolio}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
+\toprule
+Universe (Eval.\ Sample, \(T\)) & \(N\) & IS Quad.\ \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) & IS Disc.\ Uncap. & IS \(L{=}1.5\) & IS \(L{=}3.0\) & OOS \(L{=}1.5\) & OOS \(L{=}3.0\) \\
+\midrule
+US Market (1936--2026, \(1084\)m) & \(1\) & \(6.78\%\) & \(5.63\%\) & \(2.52\%\) & \(5.63\%\) & \(+1.94\%\) & \(+2.87\%\) \\
+US Market (1973--2026, \(640\)m) & \(1\) & \(5.88\%\) & \(5.04\%\) & \(2.35\%\) & \(5.04\%\) & \(+1.42\%\) & \(+2.81\%\) \\
+FF5 + Mom (1973--2026, \(640\)m) & \(6\) & \(59.29\%\) & \(45.40\%\) & \(3.12\%\) & \(10.33\%\) & \(+3.12\%\) & \(+8.35\%\) \\
+25 Size\(\times\)BM (1973--2026, \(640\)m) & \(25\) & \(98.61\%\) & \(82.35\%\) & \(4.98\%\) & \(13.91\%\) & \(+4.63\%\) & \(+10.42\%\) \\
+49 Industries (1979--2026, \(568\)m) & \(49\) & \(71.14\%\) & \(64.86\%\) & \(5.63\%\) & \(16.31\%\) & \(+2.33\%\) & \(+3.84\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three clean empirical patterns emerge from \Cref{tab:nested_portfolio}. First, on the aggregate US market (\(N = 1\)), in-sample unconstrained discrete log-growth is \(5.04\%\text{--}5.63\%\)/yr on the post-burn-in evaluation windows (matching \(L = 3.0\times\) because the unconstrained optimal static leverage lies below \(3\times\)), while capping leverage at \(L = 1.5\times\) yields \(2.35\%\text{--}2.52\%\)/yr in sample and \(1.42\%\text{--}1.94\%\)/yr out of sample---broadly consistent with the order of magnitude of the \(2\%\) outflow benchmark in \Cref{tab:capped_eq}. Second, in multi-asset factor and portfolio universes, the leverage cap accounts for the dominant share of the gap between unconstrained entropy and capped growth: restricting \(\|d\|_1 \le 0.5\) (\(L = 1.5\times\)) lowers in-sample discrete excess log-growth from \(45.40\%\) to \(3.12\%\) on FF5+Mom, from \(82.35\%\) to \(4.98\%\) on 25 Size\(\times\)BM, and from \(64.86\%\) to \(5.63\%\) on 49 Industries. Third, real-time estimation attrition under the exact concave positive-wealth objective is modest at tight caps on low-dimensional factor sets (\(3.12\% \to 3.12\%\) on FF5+Mom; \(4.98\% \to 4.63\%\) on 25 Size\(\times\)BM at \(L = 1.5\times\)) and widens sharply with portfolio dimension and leverage allowance, cutting 49 Industries from \(16.31\%\) in sample to \(3.84\%\) out of sample at \(L = 3.0\times\) (and omitting trading costs, shorting fees and market impact that further reduce realized active growth). Notice also that unlike crude quadratic mean--variance shrinkage, the strictly concave discrete log-growth objective avoids bankruptcies and preserves positive out-of-sample excess growth even on 49 Industries (\(+2.33\%\text{--}+3.84\%\)), reinforcing why portfolio-level growth attrition and cross-sectional intermediary beta pricing (\Cref{sec:empirical}) should be interpreted separately.

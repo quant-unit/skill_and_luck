@@ -1,18 +1,20 @@
-=== TABLE 1: LEVERAGE-CAPPED EQUILIBRIUM (sigma=16%, nu=2%, gamma_a=1) ===
-  gp= 3.0, L=1.5: w_bind= 50.0%, P_bind= 99.4%, E[b]= 7.20%, SR=0.450, RMS(Th)= 7.99%, RMS(gap)=29.26%, 0.5Th2=0.32%, Rcoll=1.68%, bar_gam_eff=3.63, alpha_cap=0.75
-  gp= 3.0, L=2.0: w_bind= 25.0%, P_bind= 63.3%, E[b]= 5.78%, SR=0.361, RMS(Th)=14.50%, RMS(gap)=21.60%, 0.5Th2=1.05%, Rcoll=0.95%, bar_gam_eff=1.45, alpha_cap=1.44
-  gp= 3.0, L=3.0: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.61
-  gp= 3.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.61
-  gp= 5.0, L=1.5: w_bind= 58.3%, P_bind= 84.1%, E[b]= 7.19%, SR=0.450, RMS(Th)= 7.76%, RMS(gap)=32.24%, 0.5Th2=0.30%, Rcoll=1.70%, bar_gam_eff=3.82, alpha_cap=8.75
-  gp= 5.0, L=2.0: w_bind= 37.5%, P_bind= 40.4%, E[b]= 5.70%, SR=0.356, RMS(Th)=12.98%, RMS(gap)=23.88%, 0.5Th2=0.84%, Rcoll=1.16%, bar_gam_eff=1.69, alpha_cap=5.44
-  gp= 5.0, L=3.0: w_bind= 16.7%, P_bind= 10.3%, E[b]= 5.27%, SR=0.330, RMS(Th)=17.75%, RMS(gap)=20.57%, 0.5Th2=1.58%, Rcoll=0.42%, bar_gam_eff=1.13, alpha_cap=2.61
-  gp= 5.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.22%, SR=0.326, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.90
-  gp=10.0, L=1.5: w_bind= 63.0%, P_bind= 60.6%, E[b]= 7.18%, SR=0.449, RMS(Th)= 7.33%, RMS(gap)=37.61%, 0.5Th2=0.27%, Rcoll=1.73%, bar_gam_eff=4.22, alpha_cap=28.75
-  gp=10.0, L=2.0: w_bind= 44.4%, P_bind= 25.8%, E[b]= 5.64%, SR=0.352, RMS(Th)=11.77%, RMS(gap)=27.56%, 0.5Th2=0.69%, Rcoll=1.31%, bar_gam_eff=1.94, alpha_cap=15.44
-  gp=10.0, L=3.0: w_bind= 25.9%, P_bind=  7.3%, E[b]= 5.14%, SR=0.321, RMS(Th)=16.00%, RMS(gap)=22.32%, 0.5Th2=1.28%, Rcoll=0.72%, bar_gam_eff=1.28, alpha_cap=7.61
-  gp=10.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.00%, SR=0.313, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.98
+=== TABLE 1: ELASTIC-PASSIVE LEVERAGE-CAPPED BENCHMARK (sigma=16%, nu=2%, gamma_a=1) ===
+  gp= 3.0, L=1.5: w_bind= 50.0%, P_bind= 99.4%, E[b]= 7.20%, slack=  0.0bps, SR=0.450, RMS(Th)= 7.99%, RMS(gap)=29.26%, 0.5Th2=0.32%, Rcoll=1.68%, bar_gam_eff=3.63, alpha_cap=0.75
+  gp= 3.0, L=2.0: w_bind= 25.0%, P_bind= 63.3%, E[b]= 5.78%, slack=  6.1bps, SR=0.361, RMS(Th)=14.50%, RMS(gap)=21.60%, 0.5Th2=1.05%, Rcoll=0.95%, bar_gam_eff=1.45, alpha_cap=1.44
+  gp= 3.0, L=3.0: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, slack= 60.7bps, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.61
+  gp= 3.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, slack=  0.0bps, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.61
+  gp= 5.0, L=1.5: w_bind= 58.3%, P_bind= 84.1%, E[b]= 7.19%, slack=  0.7bps, SR=0.450, RMS(Th)= 7.76%, RMS(gap)=32.24%, 0.5Th2=0.30%, Rcoll=1.70%, bar_gam_eff=3.82, alpha_cap=8.75
+  gp= 5.0, L=2.0: w_bind= 37.5%, P_bind= 40.4%, E[b]= 5.70%, slack= 14.0bps, SR=0.356, RMS(Th)=12.98%, RMS(gap)=23.88%, 0.5Th2=0.84%, Rcoll=1.16%, bar_gam_eff=1.69, alpha_cap=5.44
+  gp= 5.0, L=3.0: w_bind= 16.7%, P_bind= 10.3%, E[b]= 5.27%, slack= 84.6bps, SR=0.330, RMS(Th)=17.75%, RMS(gap)=20.57%, 0.5Th2=1.58%, Rcoll=0.42%, bar_gam_eff=1.13, alpha_cap=2.61
+  gp= 5.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.22%, slack=  0.0bps, SR=0.326, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.90
+  gp=10.0, L=1.5: w_bind= 63.0%, P_bind= 60.6%, E[b]= 7.18%, slack=  2.2bps, SR=0.449, RMS(Th)= 7.33%, RMS(gap)=37.61%, 0.5Th2=0.27%, Rcoll=1.73%, bar_gam_eff=4.22, alpha_cap=28.75
+  gp=10.0, L=2.0: w_bind= 44.4%, P_bind= 25.8%, E[b]= 5.64%, slack= 20.4bps, SR=0.352, RMS(Th)=11.77%, RMS(gap)=27.56%, 0.5Th2=0.69%, Rcoll=1.31%, bar_gam_eff=1.94, alpha_cap=15.44
+  gp=10.0, L=3.0: w_bind= 25.9%, P_bind=  7.3%, E[b]= 5.14%, slack= 98.4bps, SR=0.321, RMS(Th)=16.00%, RMS(gap)=22.32%, 0.5Th2=1.28%, Rcoll=0.72%, bar_gam_eff=1.28, alpha_cap=7.61
+  gp=10.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.00%, slack=  0.0bps, SR=0.313, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.98
 
-Dual-currency flip (phi=0.6, sigma=16%, nu=2%):
-  Fixed w_0 limit:      dkl_fixed = 0.0916 nats (30y: 0.31%/yr, 100y: 0.09%/yr)
-  Stationary w_0 ~ pi:  dkl_stat  = 0.1562 nats (30y: 0.52%/yr, 100y: 0.16%/yr)
-  Capped L=2.0 (gp=10): kl_cap2   = 3.80%/yr (bubble = 0.00%/yr)
+=== EXACT FINITE-HORIZON DUAL-CURRENCY FLIP (Prop. B.1 tree, s=6.4%, nu=2.0%) ===
+  Stationary constants: fixed-start lim DKL = 0.0916 nats, stationary-start lim DKL = 0.1562 nats
+  T=  5y | w0=30%: KL=1.217%, Shortfall=0.317%, Drift=-0.465% | Stat-start: KL=1.133%, Shortfall=0.867% (sum=2.000%)
+  T= 10y | w0=30%: KL=0.855%, Shortfall=1.053%, Drift=-0.092% | Stat-start: KL=0.877%, Shortfall=1.123% (sum=2.000%)
+  T= 30y | w0=30%: KL=0.312%, Shortfall=1.872%, Drift=+0.184% | Stat-start: KL=0.460%, Shortfall=1.540% (sum=2.000%)
+  T=100y | w0=30%: KL=0.092%, Shortfall=1.994%, Drift=+0.085% | Stat-start: KL=0.156%, Shortfall=1.844% (sum=2.000%)

@@ -1,0 +1,96 @@
+HKM monthly loaded: 197001..202505 (665 mos), duplicate rows deduplicated: 1
+
+=== PART 1: TIME-SERIES CREDIT, VOLATILITY & PREDICTABILITY (TABLE 3) ===
+  BAA-AAA Default Spread (1970-2025)     (N=665): Lin R2= 29.3% (t=-4.68) | 1/w R2= 43.6% (t= 5.50) | Joint t_w= +2.11, t_1/w= +4.06, R2= 45.9% | p10/p80=1.64/0.83
+    + Merton RV12: 1/w+RV R2= 50.9% (t_1/w=+5.11, t_RV=+4.25) | Joint+RV t_w=+1.34, t_1/w=+3.16, t_RV=+3.82, R2= 51.9%
+    12m Diff (N=653): d(1/w) R2= 37.4% (t=+5.88) | Joint t_dw=+1.60, t_d1/w=+4.64, R2= 38.3%
+  BAA-AAA Default Spread (Ex-GFC)        (N=641): Lin R2= 27.7% (t=-4.69) | 1/w R2= 37.0% (t= 5.18) | Joint t_w= +1.24, t_1/w= +3.20, R2= 37.8% | p10/p80=1.48/0.83
+  BAA-AAA Default Spread (NW 60 lags)    (N=665): Lin R2= 29.3% (t=-3.49) | 1/w R2= 43.6% (t= 4.94) | Joint t_w= +2.00, t_1/w= +3.84, R2= 45.9% | p10/p80=1.64/0.83
+  BAA-10Y Credit Spread (1970-2025)      (N=665): Lin R2=  2.9% (t=-1.26) | 1/w R2=  5.9% (t= 1.37) | Joint t_w= +0.99, t_1/w= +1.26, R2=  7.5% | p10/p80=2.38/2.11
+  CBOE VIX (1990-2025)                   (N=425): Lin R2=  0.8% (t=-0.55) | 1/w R2= 11.8% (t= 1.96) | Joint t_w=+10.73, t_1/w=+11.19, R2= 36.7% | p10/p80=29.34/22.07
+  CBOE VIX (Ex-GFC)                      (N=401): Lin R2=  0.6% (t= 0.64) | 1/w R2=  0.9% (t= 0.66) | Joint t_w= +6.86, t_1/w= +5.44, R2= 22.5% | p10/p80=24.84/22.49
+  VIX by w_t quintile: [25.12, 18.03, 16.96, 15.56, 22.07]
+  Stambaugh 1/w_t: AR(1) rho=0.9733, Corr(r_mkt, u_1/w)=-0.724
+  12m Fwd US Equity (N=653): Lin w R2=  3.7% (NW=-1.63, Hod=-1.35, OOS=-10.43%) | 1/w R2=  5.2% (NW=+2.13, Hod=+1.73, OOS= -4.39%) | Joint t_w=+0.31, t_1/w=+1.22, R2=  5.3%
+  36m Fwd US Equity (N=629): Lin w R2= 13.6% (NW=-2.32, Hod=-1.39, OOS=-31.06%) | 1/w R2=  9.5% (NW=+1.78, Hod=+1.30, OOS=-16.61%) | Joint t_w=-1.70, t_1/w=-0.53, R2= 14.1%
+
+  Finite-sample Hill simulation under uncapped full-Kelly null (Prop. B.1, T=665m, 5000 paths):
+    Paper tree (s=6.4%)            top 20%: obs=5.90, null med=5.17 [95%: 1.89, 16.24], P(sim>=obs)=41.7%
+    Paper tree (s=6.4%)            top 10%: obs=7.81, null med=6.29 [95%: 1.94, 21.13], P(sim>=obs)=37.6%
+    Paper tree (s=6.4%)            top  5%: obs=8.38, null med=7.83 [95%: 2.06, 29.32], P(sim>=obs)=46.1%
+    Mean-matched tree (s=0.836%)   top 20%: obs=5.90, null med=5.07 [95%: 1.77, 14.96], P(sim>=obs)=40.7%
+    Mean-matched tree (s=0.836%)   top 10%: obs=7.81, null med=6.47 [95%: 1.94, 21.75], P(sim>=obs)=39.0%
+    Mean-matched tree (s=0.836%)   top  5%: obs=8.38, null med=8.26 [95%: 2.13, 30.75], P(sim>=obs)=49.2%
+
+=== PART 2: CROSS-SECTIONAL ASSOCIATIONS & STRUCTURAL DIAGNOSTICS (TABLE 4) ===
+  US 25 Size x BM (1970-2025)        [icrf] (N= 25, T=665m, corr=0.749):
+    CAPM 0-int: R2_0= -69.1%, RMSE=2.76%
+    FC   0-int: R2_0=  22.3%, RMSE=1.87% | pi_m= 7.14%, pi_w=25.11% (t_FM=4.25, t_Sh=4.08) | q=(-5.10, +7.19) | unit-q R2_0=-188.2%
+    FC free-int: R2=  34.8%, RMSE=1.72% | a0=+9.48% (t_Sh=+2.11), pi_w=+8.51% (t_Sh=+0.92)
+  US 25 Size x BM (1970-2025)        [dlogw] (N= 25, T=664m, corr=0.754):
+    CAPM 0-int: R2_0= -72.0%, RMSE=2.76%
+    FC   0-int: R2_0=  21.6%, RMSE=1.86% | pi_m= 7.10%, pi_w=25.34% (t_FM=4.30, t_Sh=4.12) | q=(-5.26, +7.19) | unit-q R2_0=-201.0%
+    FC free-int: R2=  36.5%, RMSE=1.68% | a0=+9.74% (t_Sh=+2.14), pi_w=+8.38% (t_Sh=+0.91)
+  US 25 Size x BM (Ex-GFC)           [icrf] (N= 25, T=641m, corr=0.743):
+    CAPM 0-int: R2_0= -92.6%, RMSE=2.91%
+    FC   0-int: R2_0=  27.1%, RMSE=1.79% | pi_m= 7.68%, pi_w=27.39% (t_FM=4.62, t_Sh=4.37) | q=(-5.85, +8.38) | unit-q R2_0=-326.2%
+    FC free-int: R2=  40.1%, RMSE=1.62% | a0=+10.05% (t_Sh=+2.37), pi_w=+8.72% (t_Sh=+0.92)
+  US 49 Industries (1970-2025)       [icrf] (N= 49, T=665m, corr=0.749):
+    CAPM 0-int: R2_0= -75.5%, RMSE=2.50%
+    FC   0-int: R2_0= -75.2%, RMSE=2.50% | pi_m= 7.01%, pi_w= 8.47% (t_FM=1.77, t_Sh=1.76) | q=(+2.42, +0.31) | unit-q R2_0=-159.6%
+    FC free-int: R2=   0.1%, RMSE=1.89% | a0=+7.91% (t_Sh=+2.95), pi_w=+0.13% (t_Sh=+0.02)
+  US 25 Size x BM (1990-2025)        [icrf] (N= 25, T=419m, corr=0.731):
+    CAPM 0-int: R2_0= -86.4%, RMSE=2.53%
+    FC   0-int: R2_0= -34.2%, RMSE=2.15% | pi_m= 8.02%, pi_w=17.52% (t_FM=2.82, t_Sh=2.77) | q=(-0.43, +3.50) | unit-q R2_0=-489.7%
+    FC free-int: R2=  20.8%, RMSE=1.65% | a0=+14.28% (t_Sh=+2.83), pi_w=-2.57% (t_Sh=-0.31)
+  Europe 25 (Local Mkt, 1990-2025)   [icrf] (N= 25, T=419m, corr=0.651):
+    CAPM 0-int: R2_0=   2.9%, RMSE=1.98%
+    FC   0-int: R2_0=  16.3%, RMSE=1.83% | pi_m= 6.19%, pi_w=17.43% (t_FM=1.89, t_Sh=1.85) | q=(-1.32, +3.92) | unit-q R2_0=+0.7%
+    FC free-int: R2=  45.7%, RMSE=1.48% | a0=+25.68% (t_Sh=+2.52), pi_w=+18.51% (t_Sh=+1.68)
+  Japan 25 (Local Mkt, 1990-2025)    [icrf] (N= 25, T=419m, corr=0.355):
+    CAPM 0-int: R2_0=  -7.5%, RMSE=2.07%
+    FC   0-int: R2_0=  -5.1%, RMSE=2.04% | pi_m= 2.29%, pi_w= 6.78% (t_FM=0.56, t_Sh=0.56) | q=(+0.10, +1.25) | unit-q R2_0=-230.4%
+    FC free-int: R2=  22.0%, RMSE=1.76% | a0=+14.21% (t_Sh=+1.68), pi_w=-1.37% (t_Sh=-0.12)
+  Asia-Pac 25 (Local Mkt, 1990-25)   [icrf] (N= 25, T=419m, corr=0.571):
+    CAPM 0-int: R2_0=  -5.3%, RMSE=3.45%
+    FC   0-int: R2_0=  -5.2%, RMSE=3.45% | pi_m= 6.15%, pi_w= 7.02% (t_FM=0.54, t_Sh=0.54) | q=(+1.03, +0.82) | unit-q R2_0=-6.4%
+    FC free-int: R2=   5.8%, RMSE=3.26% | a0=+22.60% (t_Sh=+2.77), pi_w=-9.19% (t_Sh=-0.59)
+  GLOBAL 100 Pooled (Dev Global Mkt, 1990-2025, T=419m):
+    CAPM 0-int: R2_0=   5.3%, RMSE=3.46%
+    FC   0-int: R2_0=  52.7%, RMSE=2.44% | pi_m= 6.01%, pi_w=20.17% (t_FM=2.73, t_Sh=2.66) | q=(-2.67, +5.01) | unit-q R2_0=+8.0%
+    FC free-int: R2=  64.9%, RMSE=2.10% | a0=+10.80% (t_Sh=+1.70), pi_w=+12.40% (t_Sh=+1.12)
+
+  Exploratory State-Difference Block Bootstrap (5,000 circular 12m blocks, refitting median & both passes):
+    US 25 Size x BM (1970-2025)    (T=664): Low=+36.50%, High=+16.26%, Diff=+20.24pp [95% blk-CI: -19.31, +45.95] -> inconclusive
+    Global 100 Pooled (1990-2025)  (T=419): Low=+16.56%, High=+23.78%, Diff=-7.22pp [95% blk-CI: -31.27, +24.56] -> inconclusive
+  Quarterly Compounded PCE CCAPM (19701..20251, 221 qtrs): R2_0=-283.5%, implied gamma=337.3
+
+=== PART 3: Z.1 ACCOUNTING CHECK & VALUATION-BOUND SENSITIVITY (TABLE 5) ===
+  Fed Z.1 Open-End MF vs ETF (2005-01-01..2026-07-01, 86 qtrs = 21.50y, combined=$31.36T):
+    MF share: 95.3% -> 58.1%, log-share drift = -2.303%/yr
+    Exact log-flow outflow nu_end = +2.448%/yr -> implied relative growth: +0.145%/yr (end-qtr), +0.203%/yr (start-qtr)
+  Fed Z.1 Household Equity Share (1952-01-01..2026-07-01, 299 qtrs): mean=24.6%, min=9.5%, max=48.9%
+  HKM Proxy (US Equity proxy   ): uncond nu=-0.95%/yr, D1 mean H=0.683%/yr, min prefix H=4.348%/yr
+  HKM Proxy (T-Bill sensitivity): uncond nu=+5.19%/yr, D1 mean H=0.014%/yr, min prefix H=0.384%/yr
+
+  === TABLE 5: SENSITIVITY ANALYSIS OF THEOREM 3.1 VALUATION BOUND ===
+    Dealer-scale w0, low H (D1 proxy)           : w0= 6.3%, s= 6.0%, H= 0.68%, k= 4.80 | 10y= 38.8%, 30y= 30.9%, Shortfall30y= 69.1%
+    Dealer-scale w0, prefix-covering H          : w0= 6.3%, s= 6.0%, H= 4.35%, k=25.16 | 10y= 80.6%, 30y= 80.5%, Shortfall30y= 19.5%
+    Dealer-scale w0, rapid H = 10%              : w0= 6.3%, s= 6.0%, H=10.00%, k=56.56 | 10y= 97.5%, 30y= 97.5%, Shortfall30y=  2.5%
+    Dealer-scale w0, s = 8%, prefix H           : w0= 6.3%, s= 8.0%, H= 4.35%, k=14.59 | 10y= 61.6%, 30y= 61.2%, Shortfall30y= 38.8%
+    Broad-market w0 = 30%, s = 10%, H = 0.5%    : w0=30.0%, s=10.0%, H= 0.50%, k= 2.00 | 10y= 82.3%, 30y= 66.0%, Shortfall30y= 34.0%
+    Broad-market w0 = 30%, s = 10%, H = 1.0%    : w0=30.0%, s=10.0%, H= 1.00%, k= 3.00 | 10y= 85.7%, 30y= 73.5%, Shortfall30y= 26.5%
+    Broad-market w0 = 30%, s = 10%, H = 3.0%    : w0=30.0%, s=10.0%, H= 3.00%, k= 7.00 | 10y= 94.7%, 30y= 92.1%, Shortfall30y=  7.9%
+    High-gap market w0 = 30%, s = 16%, H = 0.5% : w0=30.0%, s=16.0%, H= 0.50%, k= 1.39 | 10y= 63.4%, 30y= 49.2%, Shortfall30y= 50.8%
+
+=== PART 4: NESTED POSITIVE-WEALTH LOG-GROWTH DECOMPOSITION (IDENTICAL OOS DATES) ===
+  US Market (1936-2026)      (193607..202610, N= 1, T=1084m):
+    IS quad 0.5|th|^2=  6.78% | IS disc uncap=  5.63% | IS L=1.5= 2.52%, L=3.0= 5.63% | OOS L=1.5=+1.94%, L=3.0=+2.87%
+  US Market (1973-2026)      (197307..202610, N= 1, T=640m):
+    IS quad 0.5|th|^2=  5.88% | IS disc uncap=  5.04% | IS L=1.5= 2.35%, L=3.0= 5.04% | OOS L=1.5=+1.42%, L=3.0=+2.81%
+  FF5 + Mom (1973-2026)      (197307..202610, N= 6, T=640m):
+    IS quad 0.5|th|^2= 59.29% | IS disc uncap= 45.40% | IS L=1.5= 3.12%, L=3.0=10.33% | OOS L=1.5=+3.12%, L=3.0=+8.35%
+  25 Size x BM (1973-2026)   (197307..202610, N=25, T=640m):
+    IS quad 0.5|th|^2= 98.61% | IS disc uncap= 82.35% | IS L=1.5= 4.98%, L=3.0=13.91% | OOS L=1.5=+4.63%, L=3.0=+10.42%
+  49 Industries (1979-2026)  (197907..202610, N=49, T=568m):
+    IS quad 0.5|th|^2= 71.14% | IS disc uncap= 64.86% | IS L=1.5= 5.63%, L=3.0=16.31% | OOS L=1.5=+2.33%, L=3.0=+3.84%

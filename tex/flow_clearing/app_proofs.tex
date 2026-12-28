@@ -9,7 +9,17 @@ This appendix provides complete, self-contained proofs of all results in \Cref{s
 \subsection{Proofs for Section~2 (Conservation Law and Constrained Clearing)}
 
 \begin{proof}[Proof of \Cref{lem:flow}]
-Total wealth earns the gross return of \(V^m\) (net of any aggregate trading costs) and grows through rate-based net external flows at rate \(q^m_t = w_t q^a_t + (1-w_t)q^p_t\). Active wealth earns the return of \(V^a\) and grows through flows at rate \(q^a_t\). Even when asset prices jump, the ratio \(W^a_t/V^a_t\) (and \(W_t/V^m_t\)) is continuous of finite variation, with \(d\log(W^a_t/V^a_t) = q^a_t\,dt\) and \(d\log(W_t/V^m_t) = q^m_t\,dt\). Subtracting gives \(q^m_t - q^a_t = (1-w_t)(q^p_t - q^a_t) = \nu_t\), so \(W_T/W^a_T = (W_0/W^a_0)\,e^{A_T}\,V^m_T/V^a_T\). Taking logarithms yields \eqref{eq:flow_id}. In discrete time, \eqref{eq:flow_id} holds directly from the definition of the relative flow factor \(e^{-A_T}\).
+In continuous time, total wealth earns the gross return of \(V^m\) (net of any aggregate trading costs) and grows through rate-based net external flows at rate \(q^m_t = w_t q^a_t + (1-w_t)q^p_t\). Active wealth earns the return of \(V^a\) and grows through flows at rate \(q^a_t\). Even when asset prices jump, the ratios \(W^a_t/V^a_t\) and \(W_t/V^m_t\) are continuous of finite variation, with \(d\log(W^a_t/V^a_t) = q^a_t\,dt\) and \(d\log(W_t/V^m_t) = q^m_t\,dt\). Subtracting gives \(q^m_t - q^a_t = (1-w_t)(q^p_t - q^a_t) = \nu_t\), so \(W_T/W^a_T = (W_0/W^a_0)\,e^{A_T}\,V^m_T/V^a_T\); taking logarithms yields \eqref{eq:flow_id}.
+
+In discrete time with end-of-period flows \(F^i_t\) and positive total returns \(R^i_t = (W^i_t - F^i_t)/W^i_{t-1} = (W^i_t/W^i_{t-1})(1 - F^i_t/W^i_t)\) (\(i \in \{a, m\}\)), taking logarithms and subtracting \(i = m\) from \(i = a\) gives
+\[
+  \log\frac{R^a_t}{R^m_t}
+  \;=\; \log\frac{w_t}{w_{t-1}}
+        \;+\; \log\!\left(1 - \frac{F^a_t}{W^a_t}\right)
+        \;-\; \log\!\left(1 - \frac{F^m_t}{W^m_t}\right)
+  \;=\; \log\frac{w_t}{w_{t-1}} + \Delta A_t
+\]
+by \eqref{eq:disc_flow_def}. Summing over \(t = 1,\dots,T\) yields \(\log(V^a_T/V^m_T) = A_T + \log(w_T/w_0)\), which is \eqref{eq:flow_id}. The start-of-period convention \(R^i_t = W^i_t/(W^i_{t-1} + F^i_t)\) gives the identical telescoping sum with \(\Delta A_t = \log(1 + F^m_t/W^m_{t-1}) - \log(1 + F^a_t/W^a_{t-1})\).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:master_conservation}]
@@ -19,17 +29,24 @@ Total wealth earns the gross return of \(V^m\) (net of any aggregate trading cos
   \;=\; \E_0[A_T] \;+\; \E_0\!\left[\log\frac{w_T}{w_0}\right]
         \;-\; \E_0\big[\log(M_{0,T}V^a_T)\big].
 \]
-For any positive integrable random variable \(X\) with \(\log X \in L^1(\Plaw)\) and tilted measure \(d\Qlaw_X/d\Plaw = X/\E_0[X]\),
+For any positive integrable random variable \(X\) with \(\log X \in L^1(\Plaw)\) and normalized tilt \(d\Qlaw_X/d\Plaw = X/\E_0[X]\),
 \[
   -\E_0[\log X]
   \;=\; \E_0\!\left[\log\frac{\E_0[X]}{X}\right] + \log\frac{1}{\E_0[X]}
   \;=\; \DKL(\Plaw\|\Qlaw_X) + \log\frac{1}{\E_0[X]}.
 \]
-Applying this identity to \(X = M_{0,T}V^m_T\) on the left and to \(X = M_{0,T}V^a_T\) on the right, and dividing by \(T\), gives \eqref{eq:master_conservation}. Since \(\DKL(\Plaw\|\Qlaw^a_T) \ge 0\) by Gibbs's inequality and \(\log(1/\E_0[M_{0,T}V^a_T]) \ge 0\) by \(\E_0[M_{0,T}V^a_T] \le 1\), we have \(\calW_T(M,a) \ge 0\).
+Applying this identity to \(X = M_{0,T}V^m_T\) on the left and to \(X = M_{0,T}V^a_T\) on the right, and dividing by \(T\), gives \eqref{eq:master_conservation} and \eqref{eq:wedge_def}. Since \(\DKL(\Plaw\|\Qlaw^a_T) \ge 0\) by Gibbs's inequality and \(\log(1/\E_0[M_{0,T}V^a_T]) \ge 0\) by \(\E_0[M_{0,T}V^a_T] \le 1\), we have \(\calW_T(M,a) \ge 0\), with equality if and only if both summands vanish: \(\DKL(\Plaw\|\Qlaw^a_T) = 0\) forces \(M_{0,T}V^a_T = c\) a.s.\ for a positive constant \(c\), and \(\log(1/\E_0[M_{0,T}V^a_T]) = -\log c = 0\) forces \(c = 1\), i.e.\ \(M_{0,T}V^a_T = 1\) a.s.
 
-(b) Because \(w^{(j)}_t = W^{(j)}_t/W_t\) and \(A^{(j)}_T\) measures net outflows of sub-pool \(j\) relative to aggregate market flow \(q^m_t\), \Cref{lem:flow} applies identically to each sub-pool \(j\). Under \(A^{(j)}_T, \log(w^{(j)}_T/w^{(j)}_0) \in L^1(\Plaw)\) and \(V^{(j)}_T > 0\) a.s., applying part~(a) to sub-pool \(j\) and dropping \(\calW_T(M,a^{(j)}) \ge 0\) gives the bound for pool \(j\); taking the maximum over \(j = 1,\dots,K\) yields \eqref{eq:multipool_bound}.
+(b) Because \(w^{(j)}_t = W^{(j)}_t/W_t\) and \(A^{(j)}_T\) measures net outflows of sub-pool \(j\) relative to aggregate market flow, \Cref{lem:flow} applies identically to each sub-pool \(j\). Applying part~(a) to sub-pool \(j\) and dropping \(\calW_T(M,a^{(j)}) \ge 0\) gives the lower bound for pool \(j\); taking the maximum over \(j = 1,\dots,K\) yields \eqref{eq:multipool_bound}.
 
-(c) For \(M^*_{0,T} = 1/V^*_T\), we have \(M^*_{0,T}V^a_T = V^a_T/V^*_T\) with \(\E_0[V^a_T/V^*_T] \le 1\) by the num{\'e}raire property of \(V^*\) \citep{Long1990,KaratzasKardaras2007}, so \(\calW_T(M^*,a) = \DKL(\Plaw\|\Qlaw^a_T) + \log(1/\E_0[V^a_T/V^*_T]) = \E_0[\log(V^*_T/V^a_T)] \ge 0\). Equality holds if and only if both nonnegative summands vanish: \(\DKL(\Plaw\|\Qlaw^a_T) = 0\) forces \(V^a_T/V^*_T = c\) a.s.\ for a positive constant \(c\), and \(\log(1/\E_0[V^a_T/V^*_T]) = -\log c = 0\) forces \(c = 1\), i.e.\ \(V^a_T = V^*_T\) a.s.
+(c) Since \(\log(M_{0,T}V^a_T) \in L^1(\Plaw)\) by part~(a) and \(\log(M_{0,T}V^*_T) \in L^1(\Plaw)\) by assumption, \(\log(V^*_T/V^a_T) = \log(M_{0,T}V^*_T) - \log(M_{0,T}V^a_T) \in L^1(\Plaw)\), and adding and subtracting \(\E_0[\log(M_{0,T}V^*_T)]\) gives
+\[
+  \calW_T(M,a)
+  \;=\; -\E_0\big[\log(M_{0,T}V^a_T)\big]
+  \;=\; \E_0\!\left[\log\frac{V^*_T}{V^a_T}\right]
+        \;+\; \big(-\E_0\big[\log(M_{0,T}V^*_T)\big]\big),
+\]
+which is \eqref{eq:wedge_split}. By Jensen's inequality, \(\E_0[\log(V^*_T/V^a_T)] = -\E_0[\log(V^a_T/V^*_T)] \ge -\log\E_0[V^a_T/V^*_T] \ge 0\) (using the num{\'e}raire property \(\E_0[V^a_T/V^*_T] \le 1\); \citealp{Long1990,KaratzasKardaras2007}) and \(-\E_0[\log(M_{0,T}V^*_T)] \ge -\log\E_0[M_{0,T}V^*_T] \ge 0\). For \(M^*_{0,T} = 1/V^*_T\), the second summand vanishes identically, leaving \(\calW_T(M^*,a) = \E_0[\log(V^*_T/V^a_T)]\), which vanishes if and only if \(V^a_T = V^*_T\) a.s.\ by part~(a).
 \end{proof}
 
 \begin{lemma}[Relative-wealth dynamics]\label{lem:rel_wealth}
@@ -82,19 +99,23 @@ Under hypothesis~(ii) (\(\kappa_t \in L^1\) of arbitrary sign), moving \((1-\del
   \;=\; 1 + \frac{\calR_t^{\mathrm{coll}}}{\Theta_t^2} \;>\; 1.
 \]
 
-(d) Set \(Q_T = \int_0^T \Theta_t^2\,dt\) and \(N_T = \int_0^T \vartheta_t^\top dB_t\). When \(a_t = a_t^{\mathrm{GOP}}\), \(\kappa_t = 0\), so \Cref{lem:rel_wealth} gives \(\tfrac{1}{2}Q_T = A_T + \log(w_T/w_0) - N_T\). By Dambis--Dubins--Schwarz, on an extended space \(N_T = \beta(Q_T)\) for a standard Brownian motion \(\beta\) satisfying \(|\beta(u)| \le \xi(1+u)^{3/4}\) for a finite random variable \(\xi\). Dividing by \(T\), tightness of \(w_T\) in \((0,1)\) and \(A_T/T \to \bar\nu\) in probability imply \(Q_T/T \to 2\bar\nu\) in probability. Scaling \(\beta^{(T)}(u) = T^{-1/2}\beta(Tu) \stackrel{d}{=} \beta^{(1)}(u)\), Anscombe's modulus-of-continuity argument yields \(\beta^{(T)}(Q_T/T) - \beta^{(T)}(2\bar\nu) \to 0\) in probability, so \(N_T/\sqrt{T} \Rightarrow \beta^{(1)}(2\bar\nu) \sim \mathcal{N}(0, 2\bar\nu)\). Hence \(\sqrt{T}(Q_T/T - 2A_T/T) = 2\log(w_T/w_0)/\sqrt{T} - 2N_T/\sqrt{T} \Rightarrow \mathcal{N}(0, 8\bar\nu)\).
+(d) Set \(Q_T = \int_0^T \Theta_t^2\,dt\) and \(N_T = \int_0^T \vartheta_t^\top dB_t\). When \(a_t = a_t^{\mathrm{GOP}}\), \(\kappa_t = 0\), so \Cref{lem:rel_wealth} gives \(\tfrac{1}{2}Q_T = A_T + \log(w_T/w_0) - N_T\). By Dambis--Dubins--Schwarz, on an extended space \(N_T = \beta(Q_T)\) for a standard Brownian motion \(\beta\) satisfying \(|\beta(u)| \le \xi(1+u)^{3/4}\) for a finite random variable \(\xi\). Dividing by \(T\), tightness of \(w_T\) in \((0,1)\) and \(A_T/T \to \bar\nu\) in probability imply \(Q_T/T \to 2\bar\nu\) in probability. Scaling \(\beta^{(T)}(u) = T^{-1/2}\beta(Tu) \stackrel{d}{=} \beta^{(1)}(u)\), Anscombe's modulus-of-continuity argument yields \(\beta^{(T)}(Q_T/T) - \beta^{(T)}(2\bar\nu) \to 0\) in probability, so \(N_T/\sqrt{T} \Rightarrow \beta^{(1)}(2\bar\nu) \sim \mathcal{N}(0, 2\bar\nu)\). Dividing \(\tfrac{1}{2}Q_T - A_T = \log(w_T/w_0) - N_T\) by \(\sqrt{T}\) yields
+\[
+  \sqrt{T}\!\left(\frac{Q_T}{2T} - \frac{A_T}{T}\right)
+  \;=\; \frac{\log(w_T/w_0)}{\sqrt{T}} - \frac{N_T}{\sqrt{T}}
+  \;\Longrightarrow\; \mathcal{N}(0,\, 2\bar\nu),
+\]
+proving \eqref{eq:clt}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:multi_ep}]
-(a) Since \(g_t\) is convex and positively 1-homogeneous (\(g_t(0) = 0\)), any subgradient \(\xi_t \in \partial g_t(a_t)\) satisfies \(g_t(x) \ge g_t(a_t) + \xi_t^\top(x - a_t)\) for all \(x \in \R^N\). Evaluating at \(x = 0\) and \(x = 2a_t\) gives Euler's identity \(a_t^\top \xi_t = g_t(a_t)\), and therefore \(x^\top \xi_t \le g_t(x)\) for all \(x \in \R^N\). Setting \(x = m_t\) gives \(m_t^\top \xi_t \le g_t(m_t) = 1/L\).
+(a) Since \(g_t\) is convex and positively 1-homogeneous (\(g_t(0) = 0\)), any subgradient \(\xi_t \in \partial g_t(a_t)\) satisfies \(g_t(x) \ge g_t(a_t) + \xi_t^\top(x - a_t)\) for all \(x \in \R^N\). Evaluating at \(x = 0\) and \(x = 2a_t\) gives Euler's identity \(a_t^\top \xi_t = g_t(a_t)\), and therefore \(x^\top \xi_t \le g_t(x)\) for all \(x \in \R^N\). Setting \(x = m_t\) gives \(m_t^\top \xi_t \le g_t(m_t) = 1/L\), hence \(1 - L m_t^\top \xi_t \ge 0\).
 
-Because \(\psi_t \ge 0\) and \(\psi_t(1 - g_t(a_t)) = 0\), we have \(\psi_t a_t^\top \xi_t = \psi_t\) and \(\calR_t^{\mathrm{coll}} = \psi_t(a_t - m_t)^\top \xi_t = \psi_t(1 - m_t^\top \xi_t) \ge 0\). Moreover, multiplying \(m_t^\top \xi_t \le 1/L\) by \(L > 1\) yields \((L-1)(m_t^\top \xi_t) \le 1 - m_t^\top \xi_t\), so on every state (binding or slack)
-\begin{equation}\label{eq:multi_kkt_ineq}
-  \psi_t(L - 1)(m_t^\top \xi_t) \;\le\; \psi_t(1 - m_t^\top \xi_t) \;=\; \calR_t^{\mathrm{coll}},
+Because \(\psi_t \ge 0\) and \(\psi_t(1 - g_t(a_t)) = 0\), we have \(\psi_t a_t^\top \xi_t = \psi_t\) and \(\calR_t^{\mathrm{coll}} = \psi_t(a_t - m_t)^\top \xi_t = \psi_t(1 - m_t^\top \xi_t) \ge 0\). Subtracting \(\psi_t(1 - L m_t^\top \xi_t) \ge 0\) gives the exact pointwise identity
+\begin{equation}\label{eq:multi_kkt_id}
+  \psi_t(L - 1)(m_t^\top \xi_t) \;=\; \calR_t^{\mathrm{coll}} \;-\; \psi_t(1 - L m_t^\top \xi_t) .
 \end{equation}
-with equality if and only if \(\psi_t(g_t(m_t) - m_t^\top \xi_t) = 0\).
-
-By \Cref{thm:flow_sharpe}(b)(i) (as \(m_t \in \interior(\calK_t)\)), \(\Theta_t^2, \calR_t^{\mathrm{coll}} \in L^1\) and \(\E[\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}] = \E[\nu_t]\). Because \(1 - m_t^\top \xi_t \ge 1 - 1/L > 0\), we immediately obtain \(0 \le \psi_t \le \frac{L}{L-1}\calR_t^{\mathrm{coll}} \in L^1\) and \(|\psi_t m_t^\top \xi_t| \le \max(1, \frac{1}{L-1})\calR_t^{\mathrm{coll}} \in L^1\). Writing \(z_t = L m_t - a_t = (L-1)m_t - d_t\), we have \(z_t^\top c_t z_t \le 2(L-1)^2\sigma_{m,t}^2 + 2\Theta_t^2 \in L^1\), and \(|m_t^\top c_t d_t| \le \sigma_{m,t}\Theta_t \in L^1\), so \(b_t^m = m_t^\top c_t a_t + \psi_t m_t^\top \xi_t \in L^1\) automatically.
+By \Cref{thm:flow_sharpe}(b)(i) (as \(m_t \in \interior(\calK_t)\)), \(\Theta_t^2, \calR_t^{\mathrm{coll}} \in L^1\) and \(\E[\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}] = \E[\nu_t]\). Because \(1 - m_t^\top \xi_t \ge 1 - 1/L > 0\), we immediately obtain \(0 \le \psi_t \le \frac{L}{L-1}\calR_t^{\mathrm{coll}} \in L^1\), \(|\psi_t m_t^\top \xi_t| \le \max(1, \frac{1}{L-1})\calR_t^{\mathrm{coll}} \in L^1\), and hence \(0 \le \psi_t(1 - L m_t^\top\xi_t) \in L^1\). Writing \(z_t = L m_t - a_t = (L-1)m_t - d_t\), we have \(z_t^\top c_t z_t \le 2(L-1)^2\sigma_{m,t}^2 + 2\Theta_t^2 \in L^1\) and \(|m_t^\top c_t d_t| \le \sigma_{m,t}\Theta_t \in L^1\), so \(b_t^m = m_t^\top c_t a_t + \psi_t m_t^\top \xi_t \in L^1\) automatically.
 
 Now factor the difference of quadratic forms using \(d_t + z_t = (L-1)m_t\) and \(d_t - z_t = 2a_t - (L+1)m_t\):
 \[
@@ -102,17 +123,18 @@ Now factor the difference of quadratic forms using \(d_t + z_t = (L-1)m_t\) and 
   \;=\; \tfrac{1}{2}(d_t + z_t)^\top c_t(d_t - z_t)
   \;=\; (L - 1)\Big(m_t^\top c_t a_t - \frac{L + 1}{2}\sigma_{m,t}^2\Big).
 \]
-Substituting \(m_t^\top c_t a_t = b_t^m - \psi_t(m_t^\top \xi_t)\) and applying \eqref{eq:multi_kkt_ineq} gives pointwise
+Substituting \(m_t^\top c_t a_t = b_t^m - \psi_t(m_t^\top \xi_t)\) and applying \eqref{eq:multi_kkt_id} gives the exact pointwise decomposition
 \[
   (L - 1)\Big(b_t^m - \frac{L + 1}{2}\sigma_{m,t}^2\Big)
-  \;=\; \tfrac{1}{2}\Theta_t^2 + \psi_t(L - 1)(m_t^\top \xi_t) - \tfrac{1}{2}z_t^\top c_t z_t
-  \;\le\; \big(\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}\big) - \tfrac{1}{2}z_t^\top c_t z_t .
+  \;=\; \big(\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}\big)
+        \;-\; \tfrac{1}{2}z_t^\top c_t z_t
+        \;-\; \psi_t(1 - L m_t^\top \xi_t) .
 \]
-Taking expectations, substituting \(\E[\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}] = \E[\nu_t]\), and dividing by \(L - 1 > 0\) proves \eqref{eq:multi_ep}. For \(g(a) = L^{-1}\ones^\top a\), \(\xi_t \equiv L^{-1}\ones\) so \(m_t^\top\xi_t = 1/L = g(m_t)\) identically; for \(g(a) = h^\top|a|\) with \(m_t \ge 0\) and \(a_t > 0\) on binding states, \(\xi_t = h\) so \(m_t^\top\xi_t = h^\top m_t = \bar h^m = 1/L\), giving exact equality in \eqref{eq:multi_kkt_ineq} and \eqref{eq:multi_ep}.
+Taking expectations, substituting \(\E[\tfrac{1}{2}\Theta_t^2 + \calR_t^{\mathrm{coll}}] = \E[\nu_t]\), and dividing by \(L - 1 > 0\) proves \eqref{eq:multi_ep}. Since \(\psi_t(1 - L m_t^\top \xi_t) \ge 0\), its expectation vanishes iff \(m_t^\top\xi_t = 1/L = g_t(m_t)\) a.s.\ on \(\{\psi_t > 0\}\). For \(g(a) = L^{-1}\ones^\top a\) (with \(\ones^\top m_t = 1\)), \(\xi_t \equiv L^{-1}\ones\) gives \(m_t^\top\xi_t = 1/L\) identically; for \(g(a) = h^\top|a|\) with \(m_t \ge 0\) and \(a_t > 0\) on binding states, \(\xi_t = h\) gives \(m_t^\top\xi_t = h^\top m_t = \bar h^m = 1/L\).
 
 (b) Under \(h^\top|a_t| \le 1\) with \(a_t > 0\) on binding states and constant \(\bar h^m = h^\top m_t < 1\), \(\calR_t^{\mathrm{coll}} = \psi_t(1 - \bar h^m)\). Taking expectations and using \eqref{eq:flow_cons_cont} yields \eqref{eq:haircut_basis}; subtracting the \(i\)-th and \(j\)-th components of \(b_t = c_t a_t + \psi_t h\) gives the basis identity.
 
-(c) Under \(\ones^\top a_t \le L\), \(\lambda_t = \psi_t L^{-1}\ones = \mu_t\ones\), so \(\calR_t^{\mathrm{coll}} = \mu_t(\ones^\top a_t - \ones^\top m_t) = \mu_t(L - 1)\) (vanishing when \(\mu_t = 0\)). Taking expectations via \eqref{eq:flow_cons_cont} gives \eqref{eq:bab_intercept}.
+(c) Under \(\ones^\top a_t \le L\) (\(\ones^\top m_t = 1\)), \(\lambda_t = \psi_t L^{-1}\ones = \mu_t\ones\), so \(\calR_t^{\mathrm{coll}} = \mu_t(\ones^\top a_t - \ones^\top m_t) = \mu_t(L - 1)\) (vanishing when \(\mu_t = 0\)). Taking expectations via \eqref{eq:flow_cons_cont} gives \eqref{eq:bab_intercept}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{cor:ep_law}]
@@ -122,7 +144,7 @@ With \(m_t = 1\), the active excess drift in \Cref{lem:rel_wealth} is \(g_t^{\ma
   \;=\; g_t^{\mathrm{rel}} - \frac{1}{2}(L - a_t)^2\sigma_t^2
         + (\gamma_a - 1)\,a_t(L - a_t)\sigma_t^2\,\mathbf{1}_{\{a_t < L\}} .
 \end{equation}
-On binding states (\(a_t = L\)), the last two terms vanish and \eqref{eq:slack_id} is an identity by pure accounting (independent of preferences). On slack states (\(a_t < L\)), the unconstrained interior FOC gives \(b_t = \gamma_a a_t \sigma_t^2\), so
+On binding states (\(a_t = L\)), the last two terms vanish and \eqref{eq:slack_id} is an algebraic identity independent of preferences. On slack states (\(a_t < L\)), the unconstrained interior FOC gives \(b_t = \gamma_a a_t \sigma_t^2\), so
 \begin{align*}
   (L-1)\Big(\gamma_a a_t - \frac{L+1}{2}\Big) - (a_t - 1)\Big(\gamma_a a_t - \frac{a_t+1}{2}\Big)
   &\;=\; (L - a_t)\Big(\gamma_a a_t - \frac{L + a_t}{2}\Big) \\
@@ -132,7 +154,7 @@ multiplying by \(\sigma_t^2\) confirms \eqref{eq:slack_id} identically. For \(\g
 \end{proof}
 
 % ------------------------------------------------------------------------------
-\subsection{Proofs for Section~3 (Frictionless Breakdown, Thresholds, and Dichotomy)}
+\subsection{Proofs for Section~3 (Uniform-Gap Breakdown, Thresholds, and Dichotomy)}
 
 For \(x \ge 1\), extend \(\calG_k(x,v) = 1\).
 
@@ -149,25 +171,29 @@ In the coordinate \(x = 1 - e^{-y}\), the backward equation for the survival pro
 \begin{equation}\label{eq:G_pde}
   \partial_v \calG_k \;=\; \tfrac{1}{2}(1-x)^2\,\partial_{xx}\calG_k \;+\; \tfrac{k-1}{2}(1-x)\,\partial_x\calG_k .
 \end{equation}
-Since \(\partial_v\calG_k \le 0\) and \(\partial_x\calG_k \ge 0\), \(\calG_k\) is concave in \(x \in (0,1)\). As \(\calG_k(0+,v) = 0\) and \(\calG_k(x,v) = 1\) for \(x \ge 1\), concavity yields \(\calG_k(x,v) - x\,\partial_x\calG_k(x,v) \ge 0\) for all \(x > 0, v > 0\), and the extension by \(1\) is smooth on \((0,\infty)\times(0,\infty)\) with \(\lim_{v\downarrow 0}\calG_k(x,v) = 1\).
+Since \(\partial_v\calG_k \le 0\) and \(\partial_x\calG_k \ge 0\), \(\calG_k\) is concave in \(x \in (0,1)\). As \(\calG_k(0+,v) = 0\) and \(\calG_k(x,v) = 1\) for \(x \ge 1\), concavity yields \(\calG_k(x,v) - x\,\partial_x\calG_k(x,v) \ge 0\) for all \(x > 0, v > 0\), and the extension by \(1\) is \(C^\infty\) on \((0,\infty)\times(0,\infty)\) with \(\lim_{v\downarrow 0}\calG_k(x,v) = 1\) and \(\lim_{v\downarrow 0}\partial_x\calG_k(x,v) = 0\) uniformly on \([\underline x, \infty)\) for every \(\underline x > 0\).
 
-By \eqref{eq:flow_id}, \(X_t \equiv e^{J_t}w_t = w_0 e^{J_t - A_t} V^a_t/V^m_t\) is continuous and positive, with \(d(J_t - A_t) = H(1/w_t - 1)\,dt\) and \(\Plaw\)-martingale part \(\int e_t^\top dB_t\) where \(e_t = (e^{J_t} - X_t)\sigma_t^\top(m_t - p_t)\) satisfies \(|e_t| = (e^{J_t} - X_t)s_t \ge (1 - X_t)\underline s\). Fix \(\epsilon > 0\) and set \(G_t = \calG_k(X_t, \underline s^2(T + \epsilon - t))\). Let \(D = MV^m\) in (a) and \(D = M\) in (b). Because \(X\) is continuous, integration by parts gives \(D_- dX + d[D,X] = d(DX) - X dD\), so It{\^o}'s formula yields
+By \eqref{eq:flow_id}, \(X_t \equiv e^{J_t}w_t = w_0 e^{J_t - A_t} V^a_t/V^m_t\) is continuous and strictly positive, with \(d(J_t - A_t) = H(1/w_t - 1)\,dt\) and \(\Plaw\)-martingale part \(\int e_t^\top dB_t\) where \(e_t = (e^{J_t} - X_t)\sigma_t^\top(m_t - p_t)\) satisfies \(|e_t| = (e^{J_t} - X_t)s_t \ge (1 - X_t)\underline s\). Fix \(\epsilon > 0\) and set \(G_t = \calG_k(X_t, \underline s^2(T + \epsilon - t))\). Let \(D = MV^m\) in (a) and \(D = M\) in (b). Because \(X\) is continuous, integration by parts gives \(D_- dX + d[D,X] = d(DX) - X dD\), so It{\^o}'s formula yields
 \[
   d(DG) \;=\; \big(G - X\,\partial_x\calG_k\big)dD + \partial_x\calG_k\,d(DX)
   + D_-\big[-\underline s^2\partial_v\calG_k + \tfrac{1}{2}|e|^2\partial_{xx}\calG_k\big]dt .
 \]
-In (a), \(DX = w_0 e^{J-A} MV^a\), so \(d(DX) = w_0 e^{J-A}\,d(MV^a) + D_- H(e^J - X)\,dt\). Since \(G - X\,\partial_x\calG_k \ge 0\) and \(\partial_x\calG_k\,w_0 e^{J-A} \ge 0\) are continuous adapted processes and \(D, MV^a\) are local supermartingales under \(\widetilde\Plaw\), \(DG\) is a local supermartingale plus the integral of \(D_-[-\underline s^2\partial_v\calG_k + \gamma\,\partial_x\calG_k + \tfrac{1}{2}|e|^2\partial_{xx}\calG_k]\) with \(\gamma = H(e^J - X)\). In (b), \(N = MV^m\), \(MV^a\) and \(D = M\) are local martingales; expanding \(d[N,X] = V^m d[M,X] + M_- V^m e^\top\sigma^m dt\) and dividing by \(V^m\) yields the same drift bracket with \(\gamma = H(e^J - X) - e^\top\sigma^m \le (H/\underline s + \bar m)|e|\).
+In (a), \(DX = w_0 e^{J-A} MV^a\), so \(d(DX) = w_0 e^{J-A}\,d(MV^a) + D_- H(e^J - X)\,dt\). Since \(G - X\,\partial_x\calG_k \ge 0\) and \(\partial_x\calG_k\,w_0 e^{J-A} \ge 0\) are continuous adapted processes and \(D, MV^a\) are local supermartingales under \(\widetilde\Plaw\), \(DG\) is a local supermartingale plus \(\int D_- B'_t\,dt\), where
+\begin{equation}\label{eq:Bprime_def}
+  B'_t \;\equiv\; -\underline s^2\partial_v\calG_k + \gamma_t\,\partial_x\calG_k + \tfrac{1}{2}|e_t|^2\partial_{xx}\calG_k
+\end{equation}
+with \(\gamma_t = H(e^{J_t} - X_t)\). In (b), \(N = MV^m\), \(MV^a\) and \(D = M\) are local martingales; expanding \(d[N,X] = V^m d[M,X] + M_- V^m e^\top\sigma^m dt\) and dividing by \(V^m\) yields the same drift bracket \(B'_t\) with \(\gamma_t = H(e^{J_t} - X_t) - e_t^\top\sigma^m_t \le (H/\underline s + \bar m)|e_t|\).
 
-With \(\mu = H/\underline s\) in (a) and \(\mu = H/\underline s + \bar m\) in (b), we have \(\gamma \le \mu|e|\) and \(k = 1 + 2\mu/\underline s\). For \(X \ge 1\) the bracket is zero. For \(X < 1\), set \(\eta = \underline s(1 - X) \le |e|\); using \eqref{eq:G_pde} and \(\partial_v\calG_k \le 0\) (so \(\mu\,\partial_x\calG_k \le -\tfrac{1}{2}\eta\,\partial_{xx}\calG_k\)), the bracket is at most
+With \(\mu = H/\underline s\) in (a) and \(\mu = H/\underline s + \bar m\) in (b), we have \(\gamma_t \le \mu|e_t|\) and \(k = 1 + 2\mu/\underline s\). For \(X_t \ge 1\), \(B'_t = 0\). For \(X_t < 1\), set \(\eta = \underline s(1 - X_t) \le |e_t|\); using \eqref{eq:G_pde} and \(\partial_v\calG_k \le 0\) (so \(\mu\,\partial_x\calG_k \le -\tfrac{1}{2}\eta\,\partial_{xx}\calG_k\)),
 \[
-  (|e| - \eta)\big[\mu\,\partial_x\calG_k + \tfrac{1}{2}(|e| + \eta)\partial_{xx}\calG_k\big]
-  \;\le\; \tfrac{1}{2}(|e| - \eta)|e|\,\partial_{xx}\calG_k \;\le\; 0 .
+  B'_t \;\le\; (|e_t| - \eta)\big[\mu\,\partial_x\calG_k + \tfrac{1}{2}(|e_t| + \eta)\partial_{xx}\calG_k\big]
+  \;\le\; \tfrac{1}{2}(|e_t| - \eta)|e_t|\,\partial_{xx}\calG_k \;\le\; 0 .
 \]
 Thus \(DG\) is a nonnegative local supermartingale, hence a supermartingale under \(\widetilde\Plaw\). Therefore \(\widetilde\E_0[D_T\,\calG_k(X_T,\underline s^2\epsilon)] \le \calG_k(w_0,\underline s^2(T+\epsilon))\); sending \(\epsilon \downarrow 0\) and applying Fatou's lemma proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:breakdown}]
-(a) Inequality \eqref{eq:Gk_bound} is \Cref{lem:extinction}(a) with \(\widetilde\Plaw = \Plaw\). Attainment in the tree economy with \(\nu_t = -H(1/w_t - 1)\) follows by localizing at \(\tau_n = \inf\{t : w_t \le 1/n\}\), under which \(\Rtilde_{\cdot\wedge\tau_n}\) defines a probability measure turning \(y_t = -\log(1-w_t)\) into a Brownian motion with drift \(\tfrac{1}{2}ks^2\) and volatility \(s\), and sending \(n \to \infty\) by monotone convergence.
+(a) Inequality \eqref{eq:Gk_bound} is \Cref{lem:extinction}(a) with \(\widetilde\Plaw = \Plaw\). Attainment in the tree economy with reverse conversion rate \(H \ge 0\) (\(\nu_t = -H(1/w_t - 1)\)) is verified in \Cref{app:equilibrium}.
 
 (b) Inequality \eqref{eq:Gk_cash} is \Cref{lem:extinction}(b). If \(\Qlaw \ll \Plaw\) turned traded wealth processes into local martingales, \Cref{lem:extinction}(b) with \(\widetilde\Plaw = \Qlaw\) and \(M \equiv 1\) would give \(1 \le \calG_k(w_0,\underline s^2T) < 1\), a contradiction.
 
@@ -178,7 +204,24 @@ Thus \(DG\) is a nonnegative local supermartingale, hence a supermartingale unde
 \]
 Taking expectations and using \(A_{T-1} \ge \underline\nu(T-1)\) and \(\E_0[M_{T-1}V^a_{T-1}] \le 1\) yields \(\E_0[M_T V^m_T] \le K w_0 e^{-\underline\nu(T-1)}\). When active capital holds the GOP, \(M = 1/V^a\) gives \(\Rtilde_T = (w_0/w_T)e^{-A_T} \ge w_0 e^{-A_T}\) for all \(T > 0\), while for \(T \ge 1\) the bound above with \(A_T - A_{T-1} \le \bar\nu\) gives \(\Pi_0(T) \le K e^{\bar\nu} w_0 \E_0[e^{-A_T}]\).
 
-(d) Under \(\mathrm{NA}_1\) on \([0,T]\), the num{\'e}raire portfolio (GOP) \(W^\rho > 0\) exists \citep[Theorem~4.12]{KaratzasKardaras2007}, and discounted prices \(\widetilde S = (1, S^1,\dots,S^N)/W^\rho\) are continuous local \(\Plaw\)-martingales, so the set \(\mathbf M(\widetilde S)\) of equivalent local martingale measures for \(\widetilde S\) is nonempty. Every \(\widetilde\Qlaw \in \mathbf M(\widetilde S)\) with density \(\widetilde D\) yields an SDF \(M = \widetilde D/W^\rho\). By optional decomposition \citep[Theorem~3.2]{Kramkov1996} applied to \(\widetilde S\) and \(\widetilde H = V^m_T/W^\rho_T\),
+(d) \emph{Constructive superreplication.} Set \(G_t = \calG_k(X_t, \underline s^2(T-t))\) for \(t \in [0,T)\) and \(G_T = 1\), with \(k = 1 + 2H/\underline s^2\). Because \(X_t = e^{J_t}w_t\) is continuous and strictly positive on compact \([0,T]\), \(\underline X \equiv \min_{t\in[0,T]} X_t > 0\) a.s. By the exponential Gaussian decay of \(\partial_x\calG_k(x,v)\) as \(v \downarrow 0\) uniformly on \([\underline x, \infty)\) for every \(\underline x > 0\), the nonnegative continuous adapted holdings
+\[
+  \theta^m_t \;\equiv\; G_t - X_t\,\partial_x\calG_k(X_t, \underline s^2(T-t)) \;\ge\; 0,
+  \qquad
+  \theta^a_t \;\equiv\; w_0 e^{J_t - A_t}\,\partial_x\calG_k(X_t, \underline s^2(T-t)) \;\ge\; 0
+\]
+extend continuously to \(t = T\) with \(\theta^m_T = 1\) and \(\theta^a_T = 0\), so the stochastic integrals \(\int_0^t \theta^m_u\,dV^m_u\) and \(\int_0^t \theta^a_u\,dV^a_u\) are well-defined continuous semimartingales on the closed interval \([0,T]\). Applying the product identity in \Cref{lem:extinction}(a) with \(D_t = V^m_t\) (\(M \equiv 1\)) on \([0,t]\) (\(t < T\)) yields
+\[
+  d(V^m_t G_t) \;=\; \theta^m_t\,dV^m_t + \theta^a_t\,dV^a_t + V^m_t B'_t\,dt,
+\]
+where \(B'_t \le 0\) is given by \eqref{eq:Bprime_def} with \(\gamma_t = H(e^{J_t} - X_t)\). Define the nondecreasing cash balance \(C_t \equiv -\int_0^t V^m_u B'_u\,du \ge 0\) on \([0,T)\) and total wealth
+\[
+  \widehat V_t \;\equiv\; V^m_t G_t + C_t \;=\; \theta^m_t V^m_t + \theta^a_t V^a_t + C_t
+  \;=\; \calG_k(w_0,\underline s^2 T) + \int_0^t \theta^m_u\,dV^m_u + \int_0^t \theta^a_u\,dV^a_u .
+\]
+(Here \(\theta^m_t V^m_t + \theta^a_t V^a_t = (G_t - X_t\partial_x\calG_k)V^m_t + (V^m_t X_t)\partial_x\calG_k = V^m_t G_t\).) Hence \(\widehat V_t\) is self-financing and strictly positive on \([0,T)\), starting at \(\widehat V_0 = \calG_k(w_0,\underline s^2 T) < 1\). As \(t \uparrow T\), both \(V^m_t G_t \to V^m_T\) and the right-hand stochastic integrals converge a.s., so \(C_T \equiv \lim_{t\uparrow T} C_t \in [0,\infty)\) a.s.\ and \(\widehat V_T = V^m_T + C_T \ge V^m_T\) a.s. Scaling \(\widehat V\) by \(1/\calG_k(w_0,\underline s^2 T) > 1\) produces a nonnegative self-financing strategy starting at \(1\) that strictly dominates \(V^m_T\) a.s., establishing short-horizon relative arbitrage directly.
+
+\emph{Dual equality under \(\mathrm{NA}_1\).} Under \(\mathrm{NA}_1\) on \([0,T]\), the num{\'e}raire portfolio (GOP) \(W^\rho > 0\) exists \citep[Theorem~4.12]{KaratzasKardaras2007}, and discounted prices \(\widetilde S = (1, S^1,\dots,S^N)/W^\rho\) are continuous local \(\Plaw\)-martingales, so the set \(\mathbf M(\widetilde S)\) of equivalent local martingale measures for \(\widetilde S\) is nonempty. Every \(\widetilde\Qlaw \in \mathbf M(\widetilde S)\) with density \(\widetilde D\) yields an SDF \(M = \widetilde D/W^\rho\). By optional decomposition \citep[Theorem~3.2]{Kramkov1996} applied to \(\widetilde S\) and \(\widetilde H = V^m_T/W^\rho_T\),
 \[
   \pi_{\sup}(V^m_T)
   \;=\; \sup_{\widetilde\Qlaw \in \mathbf M(\widetilde S)} \E^{\widetilde\Qlaw}\!\left[\frac{V^m_T}{W^\rho_T}\right]
@@ -186,39 +229,71 @@ Taking expectations and using \(A_{T-1} \ge \underline\nu(T-1)\) and \(\E_0[M_{T
   \;\le\; \sup_{M\text{ deflator}} \E_0[M_T V^m_T]
   \;\le\; \pi_{\sup}(V^m_T),
 \]
-so all equalities hold and are bounded by \(\calG_k(w_0,\underline s^2 T) < 1\) via part~(a). Since \(\pi_{\sup}(V^m_T) \ge \E_0[V^m_T/W^\rho_T] > 0\), rescaling the superreplicating strategy by \(1/\pi_{\sup}(V^m_T) > 1\) produces relative arbitrage on \([0,T]\), and failure of maximality of buy-and-hold \(V^m\) constitutes a strong bubble \citep[Definition~3.1, Theorem~3.7 and Corollary~4.7]{HerdegenSchweizer2016}.
+so all equalities hold and are bounded by \(\calG_k(w_0,\underline s^2 T) < 1\) via part~(a). When \(V^m\) is a buy-and-hold portfolio, failure of maximality constitutes a strong bubble \citep[Definition~3.1, Theorem~3.7 and Corollary~4.7]{HerdegenSchweizer2016}.
 
-(e) Under unconstrained GOP clearing with constant \(\nu > 0\) and \(M_T = 1/V^a_T\), we have \(M_T V^a_T \equiv 1\) so \(\calW_T(M,a) = 0\), and \(M_T V^m_T = \Rtilde_T = (w_0/w_T)e^{-\nu T}\). For fixed deterministic \(w_0 \in (0,1)\), \(\log w_0\) cancels in \(\DKL(\Plaw_0\|\Qlaw^m_T) = \log\E_0[\Rtilde_T] - \E_0[\log \Rtilde_T] = \log\E_0[1/w_T] + \E_0[\log w_T]\), which converges under the stated moment limits to \(\log\E_\pi[1/w] + \E_\pi[\log w] < \infty\). Moreover, part~(c) unconditionally gives \(w_0 e^{-\nu T} \le \E_0[\Rtilde_T] \le K e^\nu w_0 e^{-\nu T}\) for all \(T \ge 1\), forcing \(\tfrac{1}{T}\log(1/\E_0[\Rtilde_T]) \to \nu\). For a stationary initial draw \(w_0 \sim \pi\), stationarity gives \(\E[\log(w_0/w_T)] = 0\), so \(\DKL(\Plaw\|\Qlaw^m_T) = \log\E[\Rtilde_T] - \E[\log\Rtilde_T] = \log\E[w_0/w_T] \to \log\E_\pi[w] + \log\E_\pi[1/w] < \infty\) under mixing and uniform integrability, while \(\tfrac{1}{T}\log(1/\E[\Rtilde_T]) = \nu - \tfrac{1}{T}\log\E[w_0/w_T] \to \nu\). In both cases \(\tfrac{1}{T}\DKL(\cdot\|\Qlaw^m_T) = O(1/T) \to 0\).
+(e) Under unconstrained GOP clearing with constant \(\nu > 0\) and \(M_T = 1/V^a_T\), we have \(M_T V^a_T \equiv 1\) so \(\calW_T(M,a) = 0\), and \(M_T V^m_T = \Rtilde_T = (w_0/w_T)e^{-\nu T}\). For fixed deterministic \(w_0 \in (0,1)\) and every \(T \ge 1\), part~(c) gives \(w_0 e^{-\nu T} \le \E_0[\Rtilde_T] \le K e^\nu w_0 e^{-\nu T}\), so multiplying by \(e^{\nu T}/w_0\) yields \(1 \le \E_0[1/w_T] \le K e^\nu\). Because \(0 < -\log w_T \le 1/w_T \in L^1(\Plaw_0)\), \(\log w_T \in L^1(\Plaw_0)\) with \(\E_0[\log w_T] \le 0\), and canceling \(\log w_0\) gives
+\[
+  0 \;\le\; \DKL(\Plaw_0\|\Qlaw^m_T)
+    \;=\; \log\E_0[\Rtilde_T] - \E_0[\log\Rtilde_T]
+    \;=\; \log\E_0[1/w_T] + \E_0[\log w_T]
+    \;\le\; \log K + \nu
+\]
+without any stationarity assumption, proving \eqref{eq:statfree_kl}, \(\tfrac{1}{T}\DKL(\Plaw_0\|\Qlaw^m_T) = O(1/T) \to 0\), and \(\tfrac{1}{T}\log(1/\E_0[\Rtilde_T]) \to \nu\). Under the stated stationary moment limits, \(\DKL(\Plaw_0\|\Qlaw^m_T)\) converges to \(\log\E_\pi[1/w] + \E_\pi[\log w] < \infty\). For a stationary initial draw \(w_0 \sim \pi\), stationarity gives \(\E[\log(w_0/w_T)] = 0\) at every finite \(T\), so \(\DKL(\Plaw\|\Qlaw^m_T) = \log\E[\Rtilde_T] - \E[\log\Rtilde_T] = \log\E[w_0/w_T] \to \log\E_\pi[w] + \log\E_\pi[1/w] < \infty\) under mixing and uniform integrability, while \(\tfrac{1}{T}\log(1/\E[\Rtilde_T]) = \nu - \tfrac{1}{T}\log\E[w_0/w_T] \to \nu\).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:return_threshold}]
-(a) For any locally Lipschitz \(h : (0,1) \to [0,\infty)\) bounded on \([\tfrac{1}{2},1)\), define the scale derivative \(P_s(x) = \exp(\int_x^{1/2}\frac{2h(z)}{s^2(1-z)}dz)\) and \(I_s(h) = \int_0^{1/2} P_s(x)\,dx\). For \(h(x) = C/x\), \(P_s(x) = ((1-x)/x)^{2C/s^2}\), so \(I_s(h) < \infty\) iff \(C < s^2/2\).
+(a) For any locally Lipschitz \(h : (0,1) \to [0,\infty)\) bounded on \([\tfrac{1}{2},1)\), define the scale derivative \(P_s(x) = \exp(\int_x^{1/2}\frac{2h(z)}{s^2(1-z)}dz)\) and \(I_s(h) = \int_0^{1/2} P_s(x)\,dx\). For \(h(x) = C/x\), \(P_s(x) = ((1-x)/x)^{2C/s^2}\), so \(I_s(h) = \infty\) iff \(C \ge s^2/2\).
 
-If the return rate satisfies \(e_t \le \tilde h(w_t)\) where \(\tilde h\) is locally Lipschitz, bounded on \([\tfrac{1}{2},1)\), and \(\tilde h(w) \le c s^2/(2w)\) near zero with \(c < 1\), then \(I_s(\tilde h) < \infty\). Let \(u(x,T)\) be the survival probability up to \(T\) of \(dx_t = (1-x_t)\tilde h(x_t)\,dt + s(1-x_t)\,d\beta_t\) above \(0\). Because \(S(x) = \int_0^x P_s(z)\,dz\) is finite at \(0+\) and the speed density \(2/(s^2(1-z)^2 P_s(z))\) is bounded near \(0\), zero is hit before \(T\) with positive probability, so \(u(x,T) < 1\). On compact rectangles in \((0,1)\times(0,\infty)\), \(u\) is classical \(C^{2,1}\), solves \(\partial_T u = \tfrac{1}{2}s^2(1-x)^2\partial_{xx}u + (1-x)\tilde h(x)\partial_x u\), and satisfies \(\partial_x u \ge 0\) and \(\partial_{xx}u \le 0\). Because \(\partial_x u \ge 0\) and \(e_t \le \tilde h(w_t)\), localizing \(w\) on \([1/n, 1-1/n]\) and applying It{\^o}'s formula shows that \(M_t V^m_t u(w_t, T+\epsilon-t)\) is a nonnegative local supermartingale; sending \(n \to \infty\) and \(\epsilon \downarrow 0\) yields \(\E_0[M_T V^m_T] \le u(w_0, T) < 1\).
+\emph{Necessity (\(I_s(\tilde h) < \infty \implies\) strict underpricing by every deflator).} Suppose \(e_t \le \tilde h(w_t)\) where \(\tilde h : (0,1) \to [0,\infty)\) is locally Lipschitz, bounded on \([\tfrac{1}{2},1)\), and \(I_s(\tilde h) < \infty\) (which includes the deterministic case \(\tilde h = h\) when \(I_s(h) < \infty\)). Let \(u(x,T)\) be the survival probability up to \(T\) of the one-dimensional diffusion \(dx_t = (1-x_t)\tilde h(x_t)\,dt + s(1-x_t)\,d\beta_t\) above \(0\). Because \(\tilde h\) is bounded on \([\tfrac{1}{2},1)\), \(y_t = -\log(1-x_t)\) has bounded drift near \(+\infty\) and never explodes, so \(x\) does not hit \(1\). Near \(0\), \(P_s(x) \ge 1\), so the speed density \(m(x) = 2/(s^2(1-x)^2 P_s(x))\) is bounded on \((0,\tfrac{1}{2}]\), while \(S(x) = \int_0^x P_s(z)\,dz \le I_s(\tilde h) < \infty\). Hence \(0\) is an accessible (regular) Feller boundary hit before \(T\) with positive probability from every \(x \in (0,1)\), yielding \(0 < u(x,T) < 1\). On \((0,1)\times(0,\infty)\), \(u\) is classical \(C^{2,1}\), solves \(\partial_T u = \tfrac{1}{2}s^2(1-x)^2\partial_{xx}u + (1-x)\tilde h(x)\partial_x u\) with \(u(0+,T) = 0\) and \(\lim_{T\downarrow 0} u(x,T) = 1\), and satisfies \(\partial_x u \ge 0\) (by comparison of starting points) and \(\partial_T u \le 0\). Since \(\tilde h \ge 0\) and \(\partial_x u \ge 0\), the PDE immediately implies \(\tfrac{1}{2}s^2(1-x)^2\partial_{xx}u = \partial_T u - (1-x)\tilde h(x)\partial_x u \le 0\), so \(u\) is concave in \(x\) and \(u - x\,\partial_x u \ge 0\). Letting \(D = MV^m\) (so \(Dw = w_0 e^{-A} MV^a\) and \(d(-A_t) = e_t(1/w_t - 1)\,dt\)), localizing \(w\) on \([1/n, 1-1/n]\) and applying It{\^o}'s formula gives
+\begin{align*}
+  d\big(D_t u(w_t, T+\epsilon-t)\big)
+  &\;=\; (u - w_t\partial_x u)\,dD_t + w_0 e^{-A_t}\partial_x u\,d(M_t V^a_t) \\
+  &\qquad + D_{t-}(1 - w_t)\big(e_t - \tilde h(w_t)\big)\partial_x u\,dt .
+\end{align*}
+Because \(u - w_t\partial_x u \ge 0\), \(\partial_x u \ge 0\), \(e_t \le \tilde h(w_t)\), and \(D, MV^a\) are nonnegative local supermartingales, \(D_t u(w_t, T+\epsilon-t)\) is a nonnegative local supermartingale on \([0,T]\), hence a supermartingale. Letting \(n \to \infty\) and \(\epsilon \downarrow 0\) via Fatou's lemma yields \(\E_0[M_T V^m_T] \le u(w_0, T) < 1\).
 
-Conversely, if \(h(w) \ge s^2/(2w)\) on \((0,\eta)\) for some \(\eta \in (0,\tfrac{1}{2})\), choose a smooth lower bound \(\underline h \le h\) with \(\underline h(w) = s^2/(2w)\) on \((0,\eta/2)\) and \(\underline h \equiv 0\) on \([\eta,1)\), so \(I_s(\underline h) = \infty\) and \(S(x) \equiv \int_{1/2}^x P_s^{\underline h}(z)\,dz \in C^2(0,1)\) satisfies \(S(x) \to -\infty\) as \(x \downarrow 0\) and \(S(x) \le \tfrac{1}{2}\) on \((0,1)\). Up to \(\tau_n = \inf\{t : w_t \le 1/n\}\), \(\Rtilde_{\cdot\wedge\tau_n}\) defines a probability measure \(\Qlaw_n\) under which \(dw = -\nu_t w_t\,dt + (1-w_t)s\,dB^n\) with \(-\nu_t w_t = (1-w_t)h(w_t) \ge (1-w_t)\underline h(w_t)\), making \(S(w_{t\wedge\tau_n})\) a bounded submartingale. Thus \(S(w_0) \le S(1/n)\Qlaw_n(\tau_n \le T) + \tfrac{1}{2}\), so \(\Qlaw_n(\tau_n \le T) \le (\tfrac{1}{2}-S(w_0))/|S(1/n)| \to 0\). Since \(w\) stays in \((0,1)\) on \([0,T]\), monotone convergence gives \(\E_0[\Rtilde_T] = \lim_{n\to\infty}\Qlaw_n(\tau_n > T) = 1\).
+\emph{Sufficiency (\(I_s(h) = \infty \implies \E_0[\Rtilde_T] = 1\)).} Under the deterministic law \(h(w_t)\) with \(I_s(h) = \infty\), define the exact scale function \(S(x) \equiv \int_{1/2}^x P_s(z)\,dz \in C^2(0,1)\). Then \(S'(x) = P_s(x) > 0\), \(S''(x) = -\frac{2h(x)}{s^2(1-x)}S'(x)\), \(S(x) \to -I_s(h) = -\infty\) as \(x \downarrow 0\), and because \(h \ge 0\) implies \(P_s(z) \le 1\) on \([\tfrac{1}{2},1)\), we have \(S(x) \le \tfrac{1}{2}\) for all \(x \in (0,1)\). Let \(\tau_n = \inf\{t \in [0,T] : w_t \le 1/n\}\). Up to \(\tau_n\), \(\Theta_t = (1/w_t - 1)s \le (n-1)s\) is uniformly bounded, so by Novikov's criterion \(\Rtilde_{\cdot\wedge\tau_n}\) is a true martingale defining an equivalent probability measure \(\Qlaw_n \sim \Plaw\) on \(\calF_T\). By Girsanov's theorem and \Cref{lem:rel_wealth} (with \(\kappa_t = 0\) and \(-\nu_t w_t = (1-w_t)h(w_t)\)), on \([0,\tau_n]\) we have \(dw_t = (1-w_t)h(w_t)\,dt + w_t\vartheta_t^\top dB^n_t\) for a \(\Qlaw_n\)-Brownian motion \(B^n\), with quadratic variation \(s^2(1-w_t)^2\,dt\) and \(w_t \in [1/n,1)\) \(\Qlaw_n\)-a.s.\ (as \(\Qlaw_n \sim \Plaw\) and \(w_t \in (0,1)\) on \([0,T]\)). By It{\^o}'s formula, \(S(w_{t\wedge\tau_n})\) has identically zero drift under \(\Qlaw_n\) and lies in \([S(1/n), \tfrac{1}{2}]\), so it is a bounded true \(\Qlaw_n\)-martingale. Thus \(S(w_0) = \E^{\Qlaw_n}[S(w_{T\wedge\tau_n})] \le S(1/n)\Qlaw_n(\tau_n \le T) + \tfrac{1}{2}\), which for \(n \ge 3\) gives \(\Qlaw_n(\tau_n \le T) \le (\tfrac{1}{2} - S(w_0))/|S(1/n)| \to 0\) as \(n \to \infty\). Since \(w_t > 0\) on \([0,T]\) \(\Plaw\)-a.s., monotone convergence yields \(\E_0[\Rtilde_T] = \lim_{n\to\infty}\E_0[\Rtilde_{T\wedge\tau_n}\mathbf{1}_{\{\tau_n > T\}}] = \lim_{n\to\infty}\Qlaw_n(\tau_n > T) = 1\), so \(\Rtilde\) is a true martingale on \([0,T]\).
 
-(b) If constrained logarithmic investors can drop their cap instantaneously and costlessly (\(\Gamma \equiv 0\)), optimality requires \(|\sigma_t^\top(a_t - p^i_t)| = 0\) for every constrained investor, forcing \(s_t \equiv 0\) and ruling out a uniform gap. (With a reversible flow benefit \(\bar c > 0\) of remaining constrained, equilibrium similarly requires \(\tfrac{1}{2}|\sigma_t^\top(a_t - p^i_t)|^2 \le \bar c\), whence convexity and clearing give \(s_t \le \sqrt{2\bar c}\,w_t\), violating any uniform lower bound whenever \(w_t\) visits \((0, \underline s/\sqrt{2\bar c})\).)
+(b) If constrained logarithmic investors can drop their cap instantaneously and costlessly as a separate free exit action, optimality requires \(|\sigma_t^\top(a_t - p^i_t)| = 0\) for every constrained investor, forcing \(s_t \equiv 0\) and ruling out a uniform gap. (With a reversible flow benefit \(\bar c > 0\) of remaining constrained, equilibrium similarly requires \(\tfrac{1}{2}|\sigma_t^\top(a_t - p^i_t)|^2 \le \bar c\), whence convexity and clearing give \(s_t \le \sqrt{2\bar c}\,w_t\), violating any uniform lower bound whenever \(w_t\) visits \((0, \underline s/\sqrt{2\bar c})\).)
 
-For costly release with \(\nu_t \le \bar\nu\) (\(\bar\nu \ge 0\)), \Cref{lem:rel_wealth} implies that \(e^{-\rho t}\log(1/w_t) + \int_0^t e^{-\rho u}(\tfrac{1}{2}\Theta_u^2 - \bar\nu)\,du\) is a local supermartingale bounded below by \(-\bar\nu/\rho\), so Fatou's lemma yields
+For costly release with \(\Gamma \ge 0\), \(\Gamma(0) = 0\), and population net outflow bounded above (\(\nu_t \le \bar\nu\), \(\bar\nu \ge 0\)), \Cref{lem:rel_wealth} implies that \(e^{-\rho t}\log(1/w_t) + \int_0^t e^{-\rho u}(\tfrac{1}{2}\Theta_u^2 - \bar\nu)\,du\) is a local supermartingale bounded below by \(-\bar\nu/\rho\), so Fatou's lemma yields
 \[
   \E_0\int_0^\infty e^{-\rho t}\tfrac{1}{2}\Theta_t^2\,dt \;\le\; \log\frac{1}{w_0} + \frac{\bar\nu}{\rho}.
 \]
-Under the normalized objective \(\E\int_0^\infty e^{-\rho t}[\rho\log C_t - \Gamma(e_t)]\,dt\) with \(\Gamma(0) = 0\), choosing \(e \equiv 0\) is feasible, so the normalized value-function difference \(F_t \equiv J^u_t - J^c_t\) is bounded above by the normalized utility gain of permanent release:
+Under the normalized price-taking objective \(\E\int_0^\infty e^{-\rho t}[\rho\log C_t - \Gamma(e_t)]\,dt\) where \(e \equiv 0\) is feasible alongside the market-clearing constrained portfolio \(p_t\), the normalized value-function difference \(F_t \equiv J^u_t - J^c_t\) is bounded above by the normalized utility gain of permanent release:
 \[
   F_t \;\le\; \E_t\int_t^\infty e^{-\rho(u-t)}\tfrac{1}{2}\big|\sigma_u^\top(a_u - p_u)\big|^2 du
       \;=\; \E_t\int_t^\infty e^{-\rho(u-t)}\tfrac{1}{2}(\Theta_u + s)^2\,du
       \;\le\; (1 + \epsilon)\log\frac{1}{w_t} + K_\epsilon
 \]
-for every \(\epsilon > 0\) and a constant \(K_\epsilon < \infty\) (since \((\Theta + s)^2 \le (1+\epsilon)\Theta^2 + (1+1/\epsilon)s^2\)). At any interior optimal intensity \(e_t > 0\), first-order optimality requires \(\Gamma'(e_t) = F_t\). If \(\Gamma'(e) \ge M\log e\) for \(e \ge e_0\) with \(M > 1\), choose \(\epsilon > 0\) with \(r \equiv (1+\epsilon)/M < 1\); then \(M\log e_t \le (1+\epsilon)\log(1/w_t) + K_\epsilon\), whence \(e_t \le \tilde h(w_t) \equiv \max(e_0, C_\epsilon w_t^{-r})\). Because \(r < 1\), \(\tilde h(w) = o(s^2/(2w))\) as \(w \downarrow 0\), so part~(a) implies that every nonnegative supermartingale deflator strictly underprices \(V^m_T\) on every horizon \(T > 0\).
+for every \(\epsilon > 0\) and a constant \(K_\epsilon < \infty\) (since \((\Theta + s)^2 \le (1+\epsilon)\Theta^2 + (1+1/\epsilon)s^2\)). At any interior optimal individual release hazard \(e_t > 0\), first-order optimality requires \(\Gamma'(e_t) = F_t\). If \(\Gamma'(e) \ge M\log e\) for \(e \ge e_0\) with \(M > 1\), choose \(\epsilon > 0\) with \(r \equiv (1+\epsilon)/M < 1\); then \(M\log e_t \le (1+\epsilon)\log(1/w_t) + K_\epsilon\), whence \(e_t \le \tilde h(w_t) \equiv \max(e_0, C_\epsilon w_t^{-r})\). By the continuum law of large numbers, identical individual hazards aggregate to the population passive-to-active inflow rate. Because \(r < 1\), \(\int_0^{1/2} \frac{2\tilde h(z)}{s^2(1-z)}\,dz < \infty\), so \(P_s(x)\) is bounded on \((0,\tfrac{1}{2}]\) and \(I_s(\tilde h) < \infty\); part~(a) then implies that every nonnegative supermartingale deflator strictly underprices \(V^m_T\) on every horizon \(T > 0\).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{prop:dichotomy}]
-(a) Clearing \(w_t a_t + (1-w_t)p_t = 1\) gives \(1 - p_t = w_t(a_t - p_t)\) and \(d_t = a_t - 1\). Under \(|a_t| \le L\) we have \(|d_t| \le L + 1\), \(|1 - p_t| \le (L+1)w_t\) (for \(w_t \le \tfrac{1}{2}\), \(|1-p_t| = \frac{w_t}{1-w_t}|a_t-1|\); or under \(a_t \le L, p_t \in [0,1]\), \(0 \le 1 - p_t = w_t(a_t - p_t) \le L w_t\)), and \(\Theta_t = |d_t|\sigma_t \le \bar\sigma(L+1)\). When \(|b_t/\sigma_t| \le C\) is uniformly bounded, both the SDF \(M_t = \mathcal{E}(-\int (b_u/\sigma_u)\,dB_u)\) and \(M_t V^m_t = \mathcal{E}(\int (\sigma_u - b_u/\sigma_u)\,dB_u)\) have uniformly bounded stochastic-logarithm volatilities (\(\le C\) and \(\le C + \bar\sigma\)), so Novikov's criterion guarantees that both are true martingales (with \(\E_0[M_T] = \E_0[M_T V^m_T] = 1\)). In the slack case \(b_t = a_t\sigma_t^2\), \(|b_t/\sigma_t| = |a_t|\sigma_t \le \bar\sigma L\) holds automatically.
+(a) Clearing \(w_t a_t + (1-w_t)p_t = 1\) gives \(1 - p_t = \frac{w_t}{1-w_t}(a_t - 1)\) and \(d_t = a_t - 1\). Under \(|a_t| \le L\), we obtain \(|d_t| \le L + 1\), \(|1 - p_t| \le \frac{(L+1)w_t}{1-w_t}\) (at most \(2(L+1)w_t\) for \(w_t \le \tfrac{1}{2}\)), and \(\Theta_t = |d_t|\sigma_t \le \bar\sigma(L+1)\). Under \(a_t \le L\) and \(p_t \in [0,1]\), clearing forces \(a_t = 1 + (1-w_t)(1-p_t)/w_t \ge 1\), so \(0 \le 1 - p_t = w_t(a_t - p_t) \le L w_t\) and \(\Theta_t = (a_t - 1)\sigma_t \le \bar\sigma(L-1) \le \bar\sigma L\). Whenever \(|b_t/\sigma_t| \le C\) is uniformly bounded, both the SDF \(M_t = \mathcal{E}(-\int (b_u/\sigma_u)\,dB_u)\) and \(M_t V^m_t = \mathcal{E}(\int (\sigma_u - b_u/\sigma_u)\,dB_u)\) have uniformly bounded stochastic-logarithm volatilities (\(\le C\) and \(\le C + \bar\sigma\)), so Novikov's criterion guarantees that both are true martingales with \(\E_0[M_T] = \E_0[M_T V^m_T] = 1\). In the slack case \(b_t = a_t\sigma_t^2\), \(|b_t/\sigma_t| = |a_t|\sigma_t \le \bar\sigma L\) holds automatically.
 
-(b) If \(a_t \le L\) and \(p_t \le \phi < 1\), then \(w_t a_t + (1-w_t)p_t \le w_t L + (1-w_t)\phi < 1\) whenever \(w_t < (1-\phi)/(L-\phi) = w_{\min}\).
+(b) If \(a_t \le L\) and \(p_t \le \phi < 1\), then \(w_t a_t + (1-w_t)p_t \le w_t L + (1-w_t)\phi < 1\) whenever \(w_t < (1-\phi)/(L-\phi) = w_{\min}\). At \(w_t = w_{\min}\), clearing holds uniquely at \(a_t = L, p_t = \phi\), which does not by itself force \(\lambda_t > 0\) (e.g.\ \(b_t = L\sigma_t^2\) satisfies the unconstrained active FOC at \(a_t = L\)).
 
-(c) Write \(\gamma = 1/f\) and \(\alpha_0 = 2\gamma - 1\), so \(b_t = \gamma c_t a_t\) and \(\kappa_t = (\gamma - 1)\vartheta_t^\top(\vartheta_t + \sigma^m_t)\). By \Cref{lem:rel_wealth}, \(dU_t = \mu_t\,dt - U_t\vartheta_t^\top dB_t\) with \(v_t = U_t^2\Theta_t^2\) and \(\mu_t = [(1-\gamma)/U_t + r_t]v_t\) where \(|r_t| \le K U_t^{-2}\) for \(U_t \ge 2\). Let \(H(du) = \E[v_t; U_t \in du]\) on \((1,\infty)\). Applying It{\^o}'s formula to any smooth compactly supported \(\Phi\) with \(\Phi' = \varphi\) under stationarity gives \(H' = 2\rho H\) in the sense of distributions on \((1,\infty)\), where \(\rho(u) = (1-\gamma)/u + \bar r(u)\) is locally bounded. Hence the distributional derivative \(H'\) is a Radon measure, so \(H\) has a locally bounded-variation density \(h\) on \((1,\infty)\) with \(h' = 2\rho h \in L^1_{\mathrm{loc}}\), bootstrapping to \(h \in AC_{\mathrm{loc}}(1,\infty)\) and \(h(u) = h(u_0)\exp(\int_{u_0}^u 2\rho(z)\,dz)\). Because \(v_t > 0\) a.s.\ on \((1,\infty)\), \(H \not\equiv 0\), so \(h(u) > 0\) everywhere and \(h(u) \sim C u^{2-2\gamma} = C u^{1-\alpha_0}\) as \(u \to \infty\) with \(C > 0\). Since \(v_t \asymp U_t^4\), the stationary density \(p_U(u)\) of \(U_t\) satisfies \(p_U(u) \asymp h(u)u^{-4} \asymp u^{-3-\alpha_0}\), giving \(\Plaw(w_t < x) = \Plaw(U_t > 1/x) \asymp x^{\alpha_0 + 2} = x^{2/f + 1}\).
+(c) Write \(\gamma = 1/f\) and \(\alpha_0 = 2\gamma - 1\), so \(b_t = \gamma c_t a_t\) and \(\kappa_t = (\gamma - 1)\vartheta_t^\top(\vartheta_t + \sigma^m_t)\). By \Cref{lem:rel_wealth}, \(dU_t = \mu_t\,dt - U_t\vartheta_t^\top dB_t\) with \(v_t = U_t^2\Theta_t^2\) and \(\mu_t = [(1-\gamma)/U_t + r_t]v_t\), where \(r_t = [(1-\gamma)\vartheta_t^\top\sigma^m_t + \nu_t]/(U_t\Theta_t^2)\) satisfies \(|r_t| \le K U_t^{-2}\) on \(\{U_t \ge 2\}\). Let \(H(du) = \E[v_t; U_t \in du]\) on \((1,\infty)\). For \emph{every} test function \(\varphi \in C_c^\infty(1,\infty)\), define the bounded smooth primitive \(\Phi(u) \equiv \int_1^u \varphi(z)\,dz\). Because \(\Phi' = \varphi\) and \(\Phi'' = \varphi'\) are compactly supported in \((1,\infty)\), \(\Phi'(U_t)U_t\vartheta_t\) is uniformly bounded, so the stochastic integral \(\int_0^T \Phi'(U_t)U_t\vartheta_t^\top dB_t\) is a true square-integrable martingale. Applying It{\^o}'s formula under stationarity (\(\E[\Phi(U_T)] = \E[\Phi(U_0)]\)) yields
+\[
+  0 \;=\; \E\big[\varphi(U_t)\mu_t + \tfrac{1}{2}\varphi'(U_t)v_t\big]
+    \;=\; \int_1^\infty \big[\rho(u)\varphi(u) + \tfrac{1}{2}\varphi'(u)\big]\,H(du)
+  \qquad\forall\,\varphi \in C_c^\infty(1,\infty),
+\]
+where \(\rho(u) = (1-\gamma)/u + \bar r(u)\) is locally bounded with \(|\bar r(u)| \le K u^{-2}\) for \(u \ge 2\). Hence \(H' = 2\rho H\) in the sense of distributions on \((1,\infty)\) with no undetermined constant. Therefore \(H'\) is a Radon measure, so \(H\) has a locally bounded-variation density \(h\) on \((1,\infty)\) with \(h' = 2\rho h \in L^1_{\mathrm{loc}}\), bootstrapping to \(h \in AC_{\mathrm{loc}}(1,\infty)\) and \(h(u) = h(u_0)\exp(\int_{u_0}^u 2\rho(z)\,dz)\). Because \(v_t > 0\) a.s.\ on \((1,\infty)\), \(H \not\equiv 0\), so \(h(u) > 0\) everywhere and \(h(u) \sim C u^{2-2\gamma} = C u^{1-\alpha_0}\) as \(u \to \infty\) with \(C > 0\). Since \(v_t \asymp U_t^4\), the stationary density \(p_U(u)\) of \(U_t\) satisfies \(p_U(u) \asymp h(u)u^{-4} \asymp u^{-3-\alpha_0}\), giving \(\Plaw(w_t < x) = \Plaw(U_t > 1/x) \asymp x^{\alpha_0 + 2} = x^{2/f + 1}\).
 
-Choose smooth \(\Phi\) with \(\Phi' = 0\) near \(1\) and \(\Phi'(u) = u^{\alpha_0 - 1}\) for \(u \ge 3\). On \(\{U_t \ge 3\}\), the drift is \(L_t = \Phi'(U_t)\mu_t + \tfrac{1}{2}\Phi''(U_t)v_t = U_t^{\alpha_0 - 1} r_t v_t\), while on \(\{U_t < 3\}\) it is bounded; hence \(L_t \in L^1\) and integrating by parts against \(h\) gives \(\E[L_t] = \tfrac{1}{2}\lim_{u\to\infty} u^{\alpha_0 - 1}h(u) = \tfrac{1}{2}C > 0\). If \(f > 2\), then \(\alpha_0 < 0\), so \(\Phi\) is bounded on \((1,\infty)\) and \(\int_3^\infty (\Phi'(u))^2 h(u)\,du \sim C\int_3^\infty u^{\alpha_0 - 1}\,du < \infty\), making \(\int_0^T \Phi'(U_t)U_t\vartheta_t^\top dB_t\) a square-integrable martingale; stationarity then forces \(0 = \E[\Phi(U_T) - \Phi(U_0)] = T\E[L_t] = \tfrac{1}{2}CT > 0\), a contradiction. If \(f < 2\) (\(\alpha_0 > 0\)), note \(\E[\Phi(U_0)] < \infty\) since \(\Phi(u)p_U(u) \asymp u^{-3}\) on \([3,\infty)\); stopping at \(\tau_K = \inf\{t : U_t \ge K\}\) gives \(\Phi(K)\Plaw(\tau_K \le T) + \E[\Phi(U_T)\mathbf{1}_{\{\tau_K > T\}}] - \E[\Phi(U_0)] = \E\int_0^{T\wedge\tau_K} L_t\,dt \to \tfrac{1}{2}CT\), while \(\E[\Phi(U_T)\mathbf{1}_{\{\tau_K \le T\}}] \to 0\) and \(\Plaw(U_0 \ge K) \asymp K^{-\alpha_0-2} = o(K^{-\alpha_0})\), yielding \(\Plaw(\max_{t\le T} U_t \ge K) \sim CT/(2\Phi(K)) \asymp K^{-\alpha_0} = K^{-(2/f-1)}\). Finally, at \(f = 1\) with \(\nu_t \ge 0\) and any deterministic \(w_0 \in (0,1)\), \(\Rtilde_t = V^m_t/V^a_t\) is a strict local martingale by \Cref{thm:breakdown}(a) and \(U_t \ge U_0 \Rtilde_t\); an integrable maximum \(\max_{t\le T} U_t\) would dominate \(\Rtilde\) and force it to be a true martingale, so \(\E_0[\max_{t\le T} U_t] = \E_0[\max_{t\le T}\Theta_t] = \infty\).
+Choose smooth nondecreasing \(\Phi\) with \(\Phi(u) = 0\) near \(1\) and \(\Phi'(u) = u^{\alpha_0 - 1}\) for \(u \ge 3\). On \(\{U_t \ge 3\}\), the It{\^o} drift is \(L_t = \Phi'(U_t)\mu_t + \tfrac{1}{2}\Phi''(U_t)v_t = U_t^{\alpha_0 - 1} r_t v_t\), while on \(\{U_t < 3\}\) it is bounded; since \(u^{\alpha_0-1}\cdot u^{-2}\cdot h(u) \asymp u^{-2}\), \(L_t \in L^1\) and integrating by parts against \(h\) gives \(\E[L_t] = \tfrac{1}{2}\lim_{u\to\infty} u^{\alpha_0 - 1}h(u) = \tfrac{1}{2}C > 0\).
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item If \(f > 2\), then \(\alpha_0 < 0\), so \(\Phi\) is bounded on \((1,\infty)\) and \(\int_3^\infty (\Phi'(u))^2 h(u)\,du \sim C\int_3^\infty u^{\alpha_0 - 1}\,du < \infty\), making \(\int_0^T \Phi'(U_t)U_t\vartheta_t^\top dB_t\) a square-integrable martingale; stationarity then forces \(0 = \E[\Phi(U_T) - \Phi(U_0)] = T\E[L_t] = \tfrac{1}{2}CT > 0\), a contradiction.
+  \item If \(f < 2\) (\(\alpha_0 > 0\)), note \(\E[\Phi(U_0)] < \infty\) because \(\Phi(u)p_U(u) \asymp u^{-3}\) on \([3,\infty)\). Stop at \(\tau_K = \inf\{t \ge 0 : U_t \ge K\}\). Because \(\Phi'(U_t)U_t\vartheta_t\) is bounded on \([0,\tau_K]\) (and the stopped integral vanishes on \(\{U_0 \ge K\}\)), It{\^o}'s formula and stationarity \(\E[\Phi(U_0)] = \E[\Phi(U_T)]\) give the exact identity
+    \[
+      \Phi(K)\Plaw(\tau_K \le T)
+      \;+\; \E\!\big[\big(\Phi(U_0) - \Phi(K)\big)\mathbf{1}_{\{U_0 \ge K\}}\big]
+      \;-\; \E\!\big[\Phi(U_T)\mathbf{1}_{\{\tau_K \le T\}}\big]
+      \;=\; \E\!\int_0^{T\wedge\tau_K} L_t\,dt .
+    \]
+    As \(K \to \infty\), the right-hand side converges to \(\tfrac{1}{2}CT\) by dominated convergence, the exceedance term satisfies \(0 \le \E[(\Phi(U_0) - \Phi(K))\mathbf{1}_{\{U_0 \ge K\}}] \le \E[\Phi(U_0)\mathbf{1}_{\{U_0 \ge K\}}] = O(K^{-2}) \to 0\), and \(\E[\Phi(U_T)\mathbf{1}_{\{\tau_K \le T\}}] \to 0\) by dominated convergence. Hence \(\Plaw(\max_{t\le T} U_t \ge K) = \Plaw(\tau_K \le T) \sim CT/(2\Phi(K)) \asymp K^{-\alpha_0} = K^{-(2/f - 1)}\).
+  \item At the boundary \(f = 2\) (\(\alpha_0 = 0\)), conditional on a stationary interior law on \((1,\infty)\), \(\Phi'(u) = u^{-1}\) for \(u \ge 3\) gives \(\Phi(u) \sim \log u\), \(\Phi(u)p_U(u) \asymp u^{-3}\log u \in L^1\), and \(\E[L_t] = \tfrac{1}{2}C > 0\). The exact same stopped identity yields \(\E[(\Phi(U_0) - \Phi(K))\mathbf{1}_{\{U_0 \ge K\}}] = O(K^{-2}\log K) \to 0\) and \(\E[\Phi(U_T)\mathbf{1}_{\{\tau_K \le T\}}] \to 0\), whence \(\Plaw(\min_{t\le T} w_t < x) = \Plaw(\max_{t\le T} U_t > 1/x) \sim CT/(2\log(1/x))\) as \(x \downarrow 0\).
+  \item Finally, at \(f = 1\) with \(\nu_t \ge 0\) and any deterministic \(w_0 \in (0,1)\), \(\Rtilde_t = V^m_t/V^a_t\) is a strict local martingale by \Cref{thm:breakdown}(a) and \(U_t \ge U_0 \Rtilde_t\); an integrable maximum \(\max_{t\le T} U_t\) would dominate \(\Rtilde\) and force it to be a true martingale, so \(\E_0[\max_{t\le T} U_t] = \E_0[\max_{t\le T}\Theta_t] = \infty\). \qedhere
+\end{itemize}
 \end{proof}

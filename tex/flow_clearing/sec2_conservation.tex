@@ -1,21 +1,28 @@
 % ==============================================================================
-% SECTION 2: THE MASTER CONSERVATION LAW AND CONSTRAINED CLEARING
+% SECTION 2: THE CONSERVATION LAW AND CONSTRAINED CLEARING
 % ==============================================================================
 \section{The Conservation Law and Constrained Clearing}\label{sec:conservation}
 
-We begin with exact wealth accounting and market clearing, imposing no assumptions on investor preferences, market completeness or return distributions.
+We begin with exact accounting identities that hold for every portfolio rule and every deflator, then layer on portfolio optimization, collateral constraints and explicit passive demand schedules so that identities and equilibrium predictions remain strictly separated.
 
 \subsection{Accounting Identity and the Master Conservation Law}\label{subsec:master_law}
 
-Consider a market with total wealth \(W_t > 0\) split into two pools: \emph{active} capital, with wealth \(W^a_t = w_t W_t\) (\(w_t \in (0,1)\) a.s.) and cumulative unit-investment value \(V^a_t > 0\) (\(V^a_0 = 1\)), and \emph{passive} capital, comprising all other investors with wealth \((1 - w_t)W_t\). Let \(V^m_t > 0\) (\(V^m_0 = 1\)) denote the cumulative gross value of one unit invested in the aggregate market portfolio (net of any trading costs borne by aggregate wealth), with all values expressed in units of the money account. In continuous time, let \(q^a_t\) and \(q^p_t\) denote the locally integrable net external inflow rates per unit of wealth of the two pools (net of payouts, fees, consumption and conversions between pools). The net relative outflow from active capital is
+Consider a market with total wealth \(W_t > 0\) split into two pools: \emph{active} capital, with wealth \(W^a_t = w_t W_t\) (\(w_t \in (0,1)\) a.s.) and cumulative unit-investment value \(V^a_t > 0\) (\(V^a_0 = 1\)), and \emph{passive} capital, comprising all other investors with wealth \((1 - w_t)W_t\). Let \(V^m_t > 0\) (\(V^m_0 = 1\)) denote the cumulative gross value of one unit invested in the aggregate market portfolio (net of any trading costs borne by aggregate wealth), with all values expressed in units of the money account. In continuous time, let \(q^a_t\) and \(q^p_t\) denote locally integrable rate-based net external inflow rates per unit of wealth of the two pools (net of payouts, fees, consumption and conversions between pools). The net relative outflow from active capital is
 \begin{equation}\label{eq:nu_def}
   \nu_t \;\equiv\; (1 - w_t)\,(q^p_t - q^a_t),
   \qquad A_T \;\equiv\; \int_0^T \nu_t\,dt .
 \end{equation}
-An external transfer of \(\nu W\,dt\) into passive capital gives \(\nu_t = \nu\); a conversion of fraction \(H\) of passive capital per year into active capital gives \(\nu_t = -H(1/w_t - 1)\). In discrete time, the cumulative relative flow factor \(e^{-A_T}\) is defined by \(W^a_T/W_T = (W^a_0/W_0)\,e^{-A_T}\,V^a_T/V^m_T\).
+An external transfer of \(\nu W\,dt\) into passive capital gives \(\nu_t = \nu\); a conversion of fraction \(H\) of passive capital per year into active capital gives \(\nu_t = -H(1/w_t - 1)\).
+
+In discrete time, flows must be measured independently of returns to give the identity empirical content. For dated end-of-period net dollar inflows \(F^i_t\) and post-flow wealth balances \(W^i_t\) (\(i \in \{a, m\}\), with total return \(R^i_t \equiv (W^i_t - F^i_t)/W^i_{t-1} > 0\)), the period net relative outflow is
+\begin{equation}\label{eq:disc_flow_def}
+  \Delta A_t \;\equiv\; \log\!\left(1 - \frac{F^a_t}{W^a_t}\right) - \log\!\left(1 - \frac{F^m_t}{W^m_t}\right),
+  \qquad A_T \;\equiv\; \sum_{t=1}^T \Delta A_t
+\end{equation}
+(with start-of-period flows \(R^i_t = W^i_t/(W^i_{t-1} + F^i_t)\), \(\Delta A_t = \log(1 + F^m_t/W^m_{t-1}) - \log(1 + F^a_t/W^a_{t-1})\)). Notice that \(A_T\) measures \emph{net relative} flows across the two pools, which coincides with direct transfers between sectors only when total market net external flows \(F^m_t\) are zero.
 
 \begin{lemma}[Pathwise flow identity]\label{lem:flow}
-For every portfolio rule, every strictly positive price path (discrete or continuous, with or without price jumps) and every horizon \(T > 0\),
+For every portfolio rule, every strictly positive wealth and price path (discrete time under \eqref{eq:disc_flow_def}, or continuous time under rate-based flows \eqref{eq:nu_def}, with or without price jumps) and every horizon \(T > 0\),
 \begin{equation}\label{eq:flow_id}
   \frac{1}{w_T} \;=\; \frac{1}{w_0}\,e^{A_T}\,\frac{V^m_T}{V^a_T},
   \qquad\text{equivalently}\qquad
@@ -23,19 +30,19 @@ For every portfolio rule, every strictly positive price path (discrete or contin
 \end{equation}
 \end{lemma}
 
-The identity is pure accounting: to hold its share of total wealth steady under a net relative outflow \(A_T > 0\), active capital must outgrow the market portfolio by \(A_T\). If passive investors hold the market portfolio (\(p = m\)), then \(V^a = V^m\) by clearing and \(w_T = w_0 e^{-A_T}\), recovering \citet{Sharpe1991}.
+Equation~\eqref{eq:flow_id} is pure accounting: to hold its wealth share steady under a net relative outflow \(A_T > 0\), active capital must outgrow the market portfolio by \(A_T\). If passive investors hold the market portfolio (\(p = m\)), then \(V^a = V^m\) by clearing and \(w_T = w_0 e^{-A_T}\), recovering \citet{Sharpe1991}.
 
-Pairing \eqref{eq:flow_id} with any positive pricing kernel or supermartingale deflator yields the paper's central conservation law. For any strictly positive integrable random variable \(X > 0\) on \((\Omega,\calF_T,\Plaw)\), define the tilted probability measure \(d\Qlaw_X/d\Plaw \equiv X/\E_0[X]\). Recall the reverse Kullback--Leibler divergence (or entropy) \(\DKL(\Plaw\|\Qlaw_X) \equiv \E_0[\log(d\Plaw/d\Qlaw_X)] = \log\E_0[X] - \E_0[\log X] \ge 0\).
+Pairing \eqref{eq:flow_id} with any strictly positive deflator normalized at \(M_0 = 1\) delivers the master accounting identity. For any strictly positive integrable random variable \(X > 0\) on \((\Omega,\calF_T,\Plaw)\) with \(\log X \in L^1(\Plaw)\), define the normalized terminal tilt \(d\Qlaw_X/d\Plaw \equiv X/\E_0[X]\). Recall the reverse Kullback--Leibler divergence \(\DKL(\Plaw\|\Qlaw_X) \equiv \E_0[\log(d\Plaw/d\Qlaw_X)] = \log\E_0[X] - \E_0[\log X] \ge 0\). (Across horizons \(T\), the normalized terminal tilts \(\Qlaw^m_T\) need not form a consistent probability measure unless \(M_t V^m_t\) is a true martingale.)
 
-\begin{theorem}[Master Flow--Entropy--Bubble Conservation Law]\label{thm:master_conservation}
-Let \eqref{eq:flow_id} hold on \((\Omega,\calF_T,\Plaw)\) with \(w_0, w_T \in (0,1)\) and \(V^a_T, V^m_T > 0\) a.s., and let \(M_{0,T} > 0\) a.s.\ satisfy \(0 < \E_0[M_{0,T}V^m_T] \le 1\) and \(0 < \E_0[M_{0,T}V^a_T] \le 1\) (in particular, any SDF or nonnegative supermartingale deflator), with \(\log(M_{0,T}V^m_T)\), \(A_T\) and \(\log(w_T/w_0)\) integrable under \(\Plaw\) (which automatically implies \(\log(M_{0,T}V^a_T) \in L^1(\Plaw)\)). Define the normalized market-num{\'e}raire and active-num{\'e}raire probability measures
+\begin{theorem}[Master Flow--Entropy--Shortfall Conservation Law]\label{thm:master_conservation}
+Let \eqref{eq:flow_id} hold on \((\Omega,\calF_T,\Plaw)\) with \(w_0, w_T \in (0,1)\) and \(V^a_T, V^m_T > 0\) a.s., and let \(M_{0,T} > 0\) a.s.\ satisfy \(0 < \E_0[M_{0,T}V^m_T] \le 1\) and \(0 < \E_0[M_{0,T}V^a_T] \le 1\) (in particular, any strictly positive SDF or supermartingale deflator normalized at \(M_0 = 1\)), with \(\log(M_{0,T}V^m_T)\), \(A_T\) and \(\log(w_T/w_0)\) integrable under \(\Plaw\) (which implies \(\log(M_{0,T}V^a_T) \in L^1(\Plaw)\)). Define the normalized terminal tilts
 \[
   \frac{d\Qlaw^m_T}{d\Plaw} \;\equiv\; \frac{M_{0,T}V^m_T}{\E_0[M_{0,T}V^m_T]},
   \qquad
   \frac{d\Qlaw^a_T}{d\Plaw} \;\equiv\; \frac{M_{0,T}V^a_T}{\E_0[M_{0,T}V^a_T]}.
 \]
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Exact five-term conservation.} For every horizon \(T > 0\),
+  \item \emph{Exact five-term identity.} For every horizon \(T > 0\),
     \begin{equation}\label{eq:master_conservation}
       \frac{1}{T}\,\DKL\!\big(\Plaw\,\big\|\,\Qlaw^m_T\big)
       \;+\; \frac{1}{T}\log\frac{1}{\E_0[M_{0,T}V^m_T]}
@@ -43,26 +50,32 @@ Let \eqref{eq:flow_id} hold on \((\Omega,\calF_T,\Plaw)\) with \(w_0, w_T \in (0
       \;+\; \frac{1}{T}\,\E_0\!\left[\log\frac{w_T}{w_0}\right]
       \;+\; \frac{1}{T}\,\calW_T(M,a),
     \end{equation}
-    where the active balance-sheet wedge
+    where the second left-hand term is the \emph{deflator-specific valuation shortfall rate}, and the \emph{active wedge}
     \begin{equation}\label{eq:wedge_def}
-      \calW_T(M,a) \;\equiv\; \DKL\!\big(\Plaw\,\big\|\,\Qlaw^a_T\big) \;+\; \log\frac{1}{\E_0[M_{0,T}V^a_T]} \;\ge\; 0
+      \calW_T(M,a) \;\equiv\; \DKL\!\big(\Plaw\,\big\|\,\Qlaw^a_T\big) \;+\; \log\frac{1}{\E_0[M_{0,T}V^a_T]}
+      \;=\; -\E_0\big[\log(M_{0,T}V^a_T)\big] \;\ge\; 0
     \end{equation}
-    is nonnegative.
-  \item \emph{Multi-pool universal lower bound.} Suppose total wealth contains \(K\) sub-pools with shares \(w^{(j)}_t = W^{(j)}_t/W_t \in (0,1)\), unit values \(V^{(j)}_T > 0\) a.s.\ and relative outflows \(A^{(j)}_T\) (relative to aggregate market flows \(q^m_t\)) such that \(A^{(j)}_T, \log(w^{(j)}_T/w^{(j)}_0) \in L^1(\Plaw)\) and \(\E_0[M_{0,T}V^{(j)}_T] \le 1\) for each \(j\). Then
+    vanishes if and only if \(M_{0,T}V^a_T = 1\) a.s.
+  \item \emph{Multi-pool lower bound.} Suppose total wealth contains \(K\) sub-pools with shares \(w^{(j)}_t = W^{(j)}_t/W_t \in (0,1)\), unit values \(V^{(j)}_T > 0\) a.s.\ and relative outflows \(A^{(j)}_T\) (relative to aggregate market flows) such that \(A^{(j)}_T, \log(w^{(j)}_T/w^{(j)}_0) \in L^1(\Plaw)\) and \(\E_0[M_{0,T}V^{(j)}_T] \le 1\) for each \(j\). Then
     \begin{equation}\label{eq:multipool_bound}
       \frac{1}{T}\,\DKL\!\big(\Plaw\,\big\|\,\Qlaw^m_T\big)
       \;+\; \frac{1}{T}\log\frac{1}{\E_0[M_{0,T}V^m_T]}
       \;\ge\; \max_{j=1,\dots,K}\left\{\frac{1}{T}\,\E_0[A^{(j)}_T] \;+\; \frac{1}{T}\,\E_0\!\left[\log\frac{w^{(j)}_T}{w^{(j)}_0}\right]\right\}.
     \end{equation}
-  \item \emph{Growth-optimal num{\'e}raire.} When the market admits a growth-optimal portfolio \(V^*_T > 0\) (num{\'e}raire portfolio, with \(\E_0[V^m_T/V^*_T] \le 1\), \(\E_0[V^a_T/V^*_T] \le 1\), and \(\log(V^m_T/V^*_T) \in L^1(\Plaw)\)) and \(M^*_{0,T} = 1/V^*_T\), the wedge equals active capital's exact foregone log-growth, \(\calW_T(M^*,a) = \E_0[\log(V^*_T/V^a_T)] \ge 0\), vanishing if and only if \(V^a_T = V^*_T\) a.s.
+  \item \emph{Separation of portfolio loss and deflator choice.} When the market admits a growth-optimal (num{\'e}raire) portfolio \(V^*_T > 0\) satisfying \(\E_0[V^m_T/V^*_T] \le 1\), \(\E_0[V^a_T/V^*_T] \le 1\), \(\E_0[M_{0,T}V^*_T] \le 1\) and \(\log(V^m_T/V^*_T), \log(M_{0,T}V^*_T) \in L^1(\Plaw)\), the active wedge splits cleanly into portfolio log-growth loss plus deflator excess:
+    \begin{equation}\label{eq:wedge_split}
+      \calW_T(M,a) \;=\; \underbrace{\E_0\!\left[\log\frac{V^*_T}{V^a_T}\right]}_{\ge\, 0\text{ (portfolio loss)}}
+                         \;+\; \underbrace{\big(-\E_0\big[\log(M_{0,T}V^*_T)\big]\big)}_{\ge\, 0\text{ (deflator choice)}}.
+    \end{equation}
+    In particular, for \(M^*_{0,T} = 1/V^*_T\), \(\calW_T(M^*,a) = \E_0[\log(V^*_T/V^a_T)]\), vanishing if and only if \(V^a_T = V^*_T\) a.s.
 \end{enumerate}
 \end{theorem}
 
-The proof is four lines (\Cref{app:proofs}), yet \eqref{eq:master_conservation} reframes the entropy bounds of \citet{HansenJagannathan1991}, \citet{AlvarezJermann2005} and \citet{BackusChernovZin2014}. Those papers bound \(\DKL(\Plaw\|\Qlaw^m_T)\) from observed returns under the maintained assumption \(\E_0[M_{0,T}V^m_T] = 1\) and attribute high entropy to representative-agent utility. \Cref{thm:master_conservation} changes both sides of the ledger. First, whenever any surviving active sector maintains its wealth share (\(\tfrac{1}{T}\E_0[\log(w_T/w_0)] \to 0\)) under a persistent net outflow rate \(\bar\nu > 0\), every pricing kernel must pay the flow bill \(\bar\nu\) in one of exactly two currencies: \emph{non-CAPM SDF entropy} \(\tfrac{1}{T}\DKL(\Plaw\|\Qlaw^m_T)\), or a \emph{market bubble} \(\tfrac{1}{T}\log(1/\E_0[M_{0,T}V^m_T]) > 0\). Second, any constraint or friction preventing active capital from holding the unconstrained growth-optimal portfolio---leverage limits, collateral haircuts, risk aversion, epistemic drift uncertainty or price impact---adds a nonnegative wedge \(\calW_T(M,a)/T\) to the bill.
+The separation in~\eqref{eq:wedge_split} is essential. For a generic supermartingale deflator \(M\), \(\calW_T(M,a)\) reflects \emph{both} active capital's foregone log-growth and the choice of \(M\): taking \(V^a = V^*\) and \(M_t = e^{-\delta t}/V^*_t\) (\(\delta > 0\)) adds \(\delta\) to both the deflator shortfall rate and \(\calW_T/T\) even in a market with an exact pricing kernel. Consequently, \eqref{eq:master_conservation} alone records a \emph{deflator-specific} valuation shortfall; an economic market bubble requires bounding the shortfall uniformly over the entire class of admissible deflators, as established in \Cref{sec:breakdown}. Similarly, \eqref{eq:master_conservation} complements rather than replaces the nonparametric mean--standard-deviation frontier of \citet{HansenJagannathan1991} and the exact-pricing KL entropy bounds of \citet{AlvarezJermann2005} and \citet{BackusChernovZin2014}.
 
-\subsection{Constrained Flow--Sharpe Law and Observable Cross-Section}\label{subsec:flow_sharpe}
+\subsection{Stationary Flow--Sharpe Law and Observable Cross-Section}\label{subsec:flow_sharpe}
 
-To sharpen \eqref{eq:master_conservation} into explicit cross-sectional and time-series laws, consider a continuous-time market of \(N\) risky assets driven by a \(d\)-dimensional Brownian motion \(B\) (\(d \ge N\)), with instantaneous excess-return vector \(dR_t \equiv b_t\,dt + \sigma_t\,dB_t\) over the money account, nonsingular \(N \times N\) covariance matrix \(c_t \equiv \sigma_t\sigma_t^\top\), locally integrable coefficients, and market-clearing balance sheet
+Consider now a continuous-time market of \(N\) risky assets driven by a \(d\)-dimensional Brownian motion \(B\) (\(d \ge N\)), with instantaneous excess-return vector \(dR_t \equiv b_t\,dt + \sigma_t\,dB_t\) over the money account, nonsingular \(N \times N\) covariance matrix \(c_t \equiv \sigma_t\sigma_t^\top\), locally integrable progressively measurable coefficients, and market-clearing balance sheet
 \begin{equation}\label{eq:clearing}
   w_t\,a_t \;+\; (1 - w_t)\,p_t \;=\; m_t .
 \end{equation}
@@ -74,81 +87,82 @@ Call \(m_t - p_t\) the \emph{gap} left by passive capital and \(s_t \equiv |\sig
   \qquad
   \Theta_t \;\equiv\; |\vartheta_t| \;=\; \Big(\frac{1}{w_t} - 1\Big)s_t
 \]
-for active capital's excess position and tracking-error volatility against the market. Let \(a_t^{\mathrm{GOP}} \equiv c_t^{-1}b_t\) denote the unconstrained growth-optimal portfolio, \(\theta_t^{\mathrm{gap}} \equiv \sigma_t^\top(a_t^{\mathrm{GOP}} - m_t)\) the minimum-norm excess market price of risk above the log-CAPM benchmark \(c_t m_t\) (so \(|\theta_t^{\mathrm{gap}}|^2 = (b_t - c_t m_t)^\top c_t^{-1}(b_t - c_t m_t)\)), and \(\kappa_t \equiv d_t^\top(b_t - c_t a_t)\).
+for active capital's excess position and tracking-error volatility against the market. Let \(a_t^{\mathrm{GOP}} \equiv c_t^{-1}b_t\) denote the unconstrained growth-optimal portfolio, \(\theta_t^{\mathrm{gap}} \equiv \sigma_t^\top(a_t^{\mathrm{GOP}} - m_t)\) the minimum-norm excess market price of risk relative to the \emph{log-market benchmark} \(c_t m_t\) (so \(|\theta_t^{\mathrm{gap}}|^2 = (b_t - c_t m_t)^\top c_t^{-1}(b_t - c_t m_t)\); note that under ordinary CAPM \(b_t = \beta_t c_t m_t\), \(\theta_t^{\mathrm{gap}} = (\beta_t - 1)\sigma_t^\top m_t\) is generally nonzero whenever \(\beta_t \neq 1\)), and \(\kappa_t \equiv d_t^\top(b_t - c_t a_t)\).
 
-\begin{theorem}[Constrained Flow--Sharpe Law and Observable Cross-Section]\label{thm:flow_sharpe}
-Let \eqref{eq:clearing} hold in the continuous-time \(N\)-asset market with progressively measurable coefficients and \(\int_0^T \Theta_t^2\,dt < \infty\) a.s.
+\begin{theorem}[Stationary Flow--Sharpe Law and Observable Cross-Section]\label{thm:flow_sharpe}
+Let \eqref{eq:clearing} hold in the continuous-time \(N\)-asset market with \(\int_0^T \Theta_t^2\,dt < \infty\) a.s.
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Pointwise identity.} For \emph{any} active portfolio \(a_t\),
     \begin{equation}\label{eq:pointwise_sq}
       \frac{1}{2}\,\big|\theta_t^{\mathrm{gap}}\big|^2
       \;=\; \frac{1}{2}\,\Theta_t^2 \;+\; \kappa_t \;+\; \frac{1}{2}\,\big|\sigma_t^\top(a_t^{\mathrm{GOP}} - a_t)\big|^2 .
     \end{equation}
-  \item \emph{Stationary conservation and universal global floor.} Suppose \((w_t,\nu_t,\Theta_t,\kappa_t)\) is stationary with \(\nu_t \in L^1\), and either: (i) active capital maximizes instantaneous log-growth over a closed convex constraint set \(\calK_t \ni m_t\), so \(b_t - c_t a_t = \lambda_t \in N_{\calK_t}(a_t)\) and the \emph{collateral rent} \(\calR_t^{\mathrm{coll}} \equiv d_t^\top\lambda_t = \kappa_t \ge 0\); or (ii) \(\kappa_t \in L^1\). Then \(\Theta_t^2 \in L^1\) (and under (i), \(\calR_t^{\mathrm{coll}} \in L^1\)),
+  \item \emph{Stationary conservation and local entropy floor.} Suppose \((w_t,\nu_t,\Theta_t,\kappa_t)\) is stationary with \(\nu_t \in L^1\), and either: (i) active capital maximizes instantaneous log-growth over a closed convex constraint set \(\calK_t \ni m_t\), so \(b_t - c_t a_t = \lambda_t \in N_{\calK_t}(a_t)\) and the \emph{collateral rent} \(\calR_t^{\mathrm{coll}} \equiv d_t^\top\lambda_t = \kappa_t \ge 0\); or (ii) \(\kappa_t \in L^1\) (arbitrary sign). Then \(\Theta_t^2 \in L^1\) (and under (i), \(\calR_t^{\mathrm{coll}} \in L^1\)),
     \begin{equation}\label{eq:flow_cons_cont}
       \frac{1}{2}\,\E\big[\Theta_t^2\big] \;+\; \E[\kappa_t] \;=\; \E[\nu_t],
     \end{equation}
-    and therefore
+    and therefore the half-squared price of risk relative to the log-market benchmark obeys
     \begin{equation}\label{eq:hj_flow_floor}
-      \E\!\left[\big|\theta_t^{\mathrm{gap}}\big|^2\right]
-      \;=\; 2\,\E[\nu_t] \;+\; \E\!\left[\big|\sigma_t^\top(a_t^{\mathrm{GOP}} - a_t)\big|^2\right]
-      \;\ge\; 2\,\E[\nu_t],
+      \frac{1}{2}\,\E\!\left[\big|\theta_t^{\mathrm{gap}}\big|^2\right]
+      \;=\; \E[\nu_t] \;+\; \frac{1}{2}\,\E\!\left[\big|\sigma_t^\top(a_t^{\mathrm{GOP}} - a_t)\big|^2\right]
+      \;\ge\; \E[\nu_t],
     \end{equation}
-    with equality if and only if \(a_t = a_t^{\mathrm{GOP}}\) a.s. Under (i), \(\E[|\theta_t^{\mathrm{gap}}|^2] = 2\,\E[\nu_t] + \E[\lambda_t^\top c_t^{-1}\lambda_t]\); moreover, whenever \(s_t > 0\) a.s., the directional gap Sharpe ratio \(\mathrm{SR}_t^{\mathrm{gap}} \equiv d_t^\top(b_t - c_t m_t)/\Theta_t = \Theta_t + \calR_t^{\mathrm{coll}}/\Theta_t\) obeys \(\E[(\mathrm{SR}_t^{\mathrm{gap}})^2] = 2\,\E[\nu_t] + \E[(\calR_t^{\mathrm{coll}}/\Theta_t)^2] \ge 2\,\E[\nu_t]\).
-  \item \emph{Observable cross-sectional pricing.} If active capital maximizes \(a^\top b_t - \tfrac{1}{2}\gamma_a a^\top c_t a\) over \(\calK_t\) (\(\gamma_a > 0\)) with normal-cone multiplier \(\lambda_t \in N_{\calK_t}(a_t)\), clearing eliminates the unobserved passive portfolio \(p_t\) (because \(A_t\) has finite variation and zero quadratic covariation with \(R_t\)):
+    with equality if and only if \(a_t = a_t^{\mathrm{GOP}}\) a.s. Under (i), \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2] = \E[\nu_t] + \tfrac{1}{2}\E[\lambda_t^\top c_t^{-1}\lambda_t]\); moreover, whenever \(s_t > 0\) a.s., the directional gap Sharpe ratio \(\mathrm{SR}_t^{\mathrm{gap}} \equiv d_t^\top(b_t - c_t m_t)/\Theta_t = \Theta_t + \calR_t^{\mathrm{coll}}/\Theta_t\) obeys \(\tfrac{1}{2}\E[(\mathrm{SR}_t^{\mathrm{gap}})^2] = \E[\nu_t] + \tfrac{1}{2}\E[(\calR_t^{\mathrm{coll}}/\Theta_t)^2] \ge \E[\nu_t]\).
+  \item \emph{Observable cross-sectional pricing.} If active capital maximizes \(a^\top b_t - \tfrac{1}{2}\gamma_a a^\top c_t a\) over \(\calK_t\) (\(\gamma_a > 0\)) with normal-cone multiplier \(\lambda_t \in N_{\calK_t}(a_t)\) (so \(\kappa_t = (\gamma_a - 1)d_t^\top c_t a_t + d_t^\top\lambda_t\)), clearing eliminates the unobserved passive portfolio \(p_t\):
     \begin{equation}\label{eq:obs_cs}
       \begin{aligned}
         b_t &\;=\; \gamma_a\,c_t m_t \;+\; \gamma_a\Big(\frac{1}{w_t} - 1\Big)c_t(m_t - p_t) \;+\; \lambda_t \\
             &\;=\; \gamma_a\,\frac{\Cov_t(dR_t, d\log V^m_t)}{dt} \;+\; \gamma_a\,\frac{\Cov_t(dR_t, d\log w_t)}{dt} \;+\; \lambda_t .
       \end{aligned}
     \end{equation}
-    When \(\gamma_a = 1\), \(m_t \in \interior(\calK_t)\) and the constraint binds (\(\lambda_t \neq 0\)), both \(\Theta_t > 0\) and \(\calR_t^{\mathrm{coll}} > 0\) hold strictly, and the \(c_t^{-1}\)-weighted GLS cross-sectional slope of \(b_t - c_t m_t\) onto \(\Cov_t(dR_t, d\log w_t)/dt\) (equivalently, the excess return of the active-share mimicking tilt \(d_t\) per unit variance \(\Theta_t^2\)) yields the inflated effective risk aversion \(\gamma_{\mathrm{eff},t} = 1 + \calR_t^{\mathrm{coll}}/\Theta_t^2 > 1\).
-  \item \emph{Universal sampling error.} When \(a_t = a_t^{\mathrm{GOP}}\), the laws of \(w_t\) are tight in \((0,1)\) and \(A_T/T \to \bar\nu > 0\) in probability,
+    When \(\gamma_a = 1\), \(m_t \in \interior(\calK_t)\) and the constraint binds (\(\lambda_t \neq 0\)), both \(\Theta_t > 0\) and \(\calR_t^{\mathrm{coll}} > 0\) hold strictly, and the \(c_t^{-1}\)-weighted GLS cross-sectional slope of \(b_t - c_t m_t\) onto \(\Cov_t(dR_t, d\log w_t)/dt\) (equivalently, the excess return of the active-share mimicking tilt \(d_t\) per unit variance \(\Theta_t^2\)) equals \(\gamma_{\mathrm{eff},t} = 1 + \calR_t^{\mathrm{coll}}/\Theta_t^2 > 1\).
+  \item \emph{Sampling error of integrated tracking variance.} When \(a_t = a_t^{\mathrm{GOP}}\), the laws of \(w_t\) are tight in \((0,1)\) and \(A_T/T \to \bar\nu > 0\) in probability,
     \begin{equation}\label{eq:clt}
-      \sqrt{T}\left(\frac{1}{T}\int_0^T \Theta_t^2\,dt \;-\; \frac{2A_T}{T}\right)
-      \;\Longrightarrow\; \mathcal{N}(0,\, 8\bar\nu).
+      \sqrt{T}\left(\frac{1}{2T}\int_0^T \Theta_t^2\,dt \;-\; \frac{A_T}{T}\right)
+      \;\Longrightarrow\; \mathcal{N}(0,\, 2\bar\nu).
     \end{equation}
 \end{enumerate}
 \end{theorem}
 
-\Cref{thm:flow_sharpe} resolves two tensions in intermediary asset pricing. First, imposing a realistic leverage cap or collateral haircut (containing \(m_t\) in its interior whenever holding the market unlevered is strictly feasible) does \emph{not} weaken the flow--Sharpe floor \(2\,\E[\nu_t]\). Unconstrained log-growth is the unique global minimum of \(\E[|\theta_t^{\mathrm{gap}}|^2]\); every binding constraint compresses \(\Theta_t\), shifts the flow bill into collateral rent \(\calR_t^{\mathrm{coll}}\), strictly lifts the non-CAPM price of risk above \(\sqrt{2\bar\nu}\), and explains why empirical regressions on intermediary capital innovations estimate apparent risk aversion \(\bar\gamma_{\mathrm{eff}} \approx 4\text{--}7\) \citep{HeKellyManela2017} even when intermediaries maximize pure log growth (\(\gamma_a = 1\)). Because \(\log V^a_t = \log V^m_t + \log(w_t/w_0) + A_t\), the unconstrained (\(\lambda_t = 0\)) case of \eqref{eq:obs_cs} coincides with the two-factor intermediary pricing equation of \citet{HeKellyManela2017}; the collateral term \(\lambda_t\) adds both the state-dependent risk-price kink \(\gamma_{\mathrm{eff},t} > 1\) and a positive zero-beta intercept derived next. Second, part~(d) delivers the finite-sample dispersion of the half-variance entropy estimator \(\tfrac{1}{2T}\int_0^T\Theta_t^2\,dt\): its asymptotic variance is \(2\bar\nu/T\), giving a standard error of \(\sqrt{2\bar\nu/20} = 4.47\%\) over a twenty-year sample at \(\bar\nu = 2\%\)/yr (more than double the \(2\%\) mean).
+The cutoff proof of~\eqref{eq:flow_cons_cont} in \Cref{app:proofs} does not assume \(\log w_t \in L^1\), which is essential when \(w_t\) approaches zero with heavy left tails. Economically, \eqref{eq:hj_flow_floor} shows that unconstrained log-growth attains the unique global minimum of the local half-squared price-of-risk budget \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2]\) (distinguished from the normalized terminal KL rate in~\eqref{eq:master_conservation}, which can vanish as \(O(1/T)\) by \Cref{thm:breakdown}(e)). Any binding convex constraint containing \(m_t\) compresses \(\Theta_t\), shifts part of the flow bill into collateral rent \(\calR_t^{\mathrm{coll}}\), lifts \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2]\) strictly above \(\E[\nu_t]\), and raises the conditional GLS slope \(\gamma_{\mathrm{eff},t}\) above one. Note also that \eqref{eq:clt} centers the integrated tracking variance at the \emph{realized} flow average \(A_T/T\) under GOP clearing; centering at \(\bar\nu\) additionally requires \(\sqrt{T}(A_T/T - \bar\nu) \to 0\) in probability.
 
-\subsection{The Multi-Asset Preference-Free Equity Premium and Haircut-Basis Law}\label{subsec:ep_law}
+\subsection{Collateral-Constrained Multi-Asset Decomposition}\label{subsec:ep_law}
 
-A natural question is whether flow conservation pins down aggregate risk premia, cross-sectional funding bases and zero-beta intercepts in realistic \emph{multi-asset} markets with heterogeneous collateral haircuts or Value-at-Risk limits. Let active capital face any convex, positively homogeneous collateral constraint
+Now let active capital maximize instantaneous log-growth subject to any convex, positively homogeneous collateral constraint
 \begin{equation}\label{eq:coll_constraint}
   \calK_t \;=\; \big\{a \in \R^N : g_t(a) \le 1\big\},
   \qquad g_t(\alpha a) = \alpha g_t(a)\quad (\alpha \ge 0),
 \end{equation}
-with \(0 < g_t(m_t) < 1\) (so \(m_t \in \interior(\calK_t)\)). Equation~\eqref{eq:coll_constraint} nests four canonical institutional constraints simultaneously: a net leverage cap \(g(a) = L^{-1}\ones^\top a\), a gross leverage cap \(g(a) = L^{-1}\|a\|_1\), heterogeneous collateral haircuts \(g_t(a) = h_t^\top |a|\) \citep{GarleanuPedersen2011}, and a Value-at-Risk or volatility cap \(g_t(a) = \bar\sigma_{\mathrm{VaR}}^{-1}\sqrt{a^\top c_t a}\) \citep{BrunnermeierPedersen2009}. Define active capital's \emph{effective market leverage capacity} \(L_t \equiv 1/g_t(m_t) > 1\), the market excess return \(b_t^m \equiv m_t^\top b_t\), market variance \(\sigma_{m,t}^2 \equiv m_t^\top c_t m_t\), and the \emph{cross-sectional tilt and slackness vector} \(z_t \equiv L_t m_t - a_t\).
+with \(0 < g_t(m_t) < 1\) (so \(m_t \in \interior(\calK_t)\)). Equation~\eqref{eq:coll_constraint} covers a net leverage cap \(g(a) = L^{-1}\ones^\top a\) (with \(\ones^\top m_t = 1\)), a gross leverage cap \(g(a) = L^{-1}\|a\|_1\), heterogeneous collateral haircuts \(g_t(a) = h_t^\top |a|\) \citep{GarleanuPedersen2011}, and a Value-at-Risk or ellipsoidal norm cap \(g_t(a) = \bar\sigma_{\mathrm{VaR}}^{-1}\sqrt{a^\top c_t a}\) \citep{BrunnermeierPedersen2009}. Define active capital's \emph{effective market leverage capacity} \(L_t \equiv 1/g_t(m_t) > 1\), the market excess return \(b_t^m \equiv m_t^\top b_t\), market variance \(\sigma_{m,t}^2 \equiv m_t^\top c_t m_t\), and the \emph{tilt-and-slackness vector} \(z_t \equiv L_t m_t - a_t\).
 
-\begin{theorem}[Multi-Asset Equity Premium, Haircut-Basis, and Zero-Beta Law]\label{thm:multi_ep}
+\begin{theorem}[Multi-Asset Collateral Decomposition, Haircut Basis, and Zero-Beta Intercept]\label{thm:multi_ep}
 Consider the stationary continuous-time \(N\)-asset market of \Cref{thm:flow_sharpe} with \(\nu_t, \sigma_{m,t}^2 \in L^1\), where active capital maximizes instantaneous log-growth subject to \eqref{eq:coll_constraint} with KKT condition \(b_t = c_t a_t + \psi_t \xi_t\) (\(\psi_t \ge 0\), \(\xi_t \in \partial g_t(a_t)\), \(\psi_t(1 - g_t(a_t)) = 0\)). Suppose effective market leverage capacity is constant: \(L_t \equiv L = 1/g_t(m_t) > 1\). Then \(\psi_t, b_t^m, z_t^\top c_t z_t \in L^1\) automatically, and:
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item \emph{Multi-asset equity premium and cross-sectional alpha offset.}
+  \item \emph{Exact multi-asset decomposition.}
     \begin{equation}\label{eq:multi_ep}
-      \E[b_t^m] \;\le\; \frac{L + 1}{2}\,\E[\sigma_{m,t}^2]
+      \E[b_t^m] \;=\; \frac{L + 1}{2}\,\E[\sigma_{m,t}^2]
                        \;+\; \frac{\E[\nu_t]}{L - 1}
-                       \;-\; \frac{\E\big[(L m_t - a_t)^\top c_t (L m_t - a_t)\big]}{2(L - 1)},
+                       \;-\; \frac{\E\big[z_t^\top c_t z_t\big]}{2(L - 1)}
+                       \;-\; \frac{\E\big[\psi_t(1 - L m_t^\top \xi_t)\big]}{L - 1}.
     \end{equation}
-    with \emph{exact equality} whenever \(m_t^\top \xi_t = g_t(m_t)\) on binding states---in particular, always under a net leverage cap \(\ones^\top a_t \le L\), and on every long-only interior state (\(a_t > 0\)) under heterogeneous haircuts \(h^\top |a_t| \le 1\) with \(m_t \ge 0\) and constant market-weighted haircut \(\bar h^m \equiv h^\top m_t = 1/L < 1\).
-  \item \emph{Flow-pinned margin shadow price and haircut basis.} Under heterogeneous haircuts \(h^\top |a_t| \le 1\) with constant \(\bar h^m = h^\top m_t < 1\) and \(a_t > 0\) on binding states, flow conservation pins down the average funding shadow price directly from flows:
+    Both deductions are nonnegative (by homogeneity, \(m_t^\top \xi_t \le 1/L\)), so \(\E[b_t^m] \le \frac{L+1}{2}\E[\sigma_{m,t}^2] + \frac{\E[\nu_t]}{L-1}\). The constraint-geometry deduction vanishes if and only if \(m_t^\top \xi_t = g_t(m_t)\) on binding states---in particular, always under a net leverage cap \(\ones^\top a_t \le L\) (with \(\ones^\top m_t = 1\)), and on every long-only interior state (\(a_t > 0\)) under heterogeneous haircuts \(h^\top |a_t| \le 1\) with \(m_t \ge 0\) and constant \(\bar h^m \equiv h^\top m_t = 1/L < 1\).
+  \item \emph{Margin shadow price and haircut basis.} Under heterogeneous haircuts \(h^\top |a_t| \le 1\) with constant \(\bar h^m = h^\top m_t < 1\) and \(a_t > 0\) on binding states,
     \begin{equation}\label{eq:haircut_basis}
       \E[\psi_t] \;=\; \frac{\E[\nu_t] - \tfrac{1}{2}\E[\Theta_t^2]}{1 - \bar h^m}.
     \end{equation}
-    Hence any two assets with identical active-portfolio covariances \((c_t a_t)_i = (c_t a_t)_j\) and haircuts \(h_i > h_j\) obey the Law-of-One-Price basis \(\E[b_{i,t} - b_{j,t}] = (h_i - h_j)\,\E[\psi_t]\).
-  \item \emph{Flow-pinned zero-beta intercept (Betting Against Beta).} Under a uniform net leverage cap \(\ones^\top a_t \le L\) (\(L > 1\)), expected excess returns obey \(b_t = c_t a_t + \mu_t \ones\) with nonnegative zero-beta intercept \(\mu_t \equiv \psi_t/L\) whose stationary mean is pinned down by flows:
+    Any two assets with identical active-portfolio covariances \((c_t a_t)_i = (c_t a_t)_j\) and haircuts \(h_i > h_j\) obey the Law-of-One-Price basis \(\E[b_{i,t} - b_{j,t}] = (h_i - h_j)\,\E[\psi_t]\).
+  \item \emph{Zero-beta intercept (Betting Against Beta).} Under a uniform net leverage cap \(\ones^\top a_t \le L\) (\(L > 1, \ones^\top m_t = 1\)), expected excess returns obey \(b_t = c_t a_t + \mu_t \ones\) with nonnegative zero-beta intercept \(\mu_t \equiv \psi_t/L\) satisfying
     \begin{equation}\label{eq:bab_intercept}
       \E[\mu_t] \;=\; \frac{\E[\nu_t] - \tfrac{1}{2}\E[\Theta_t^2]}{L - 1}.
     \end{equation}
 \end{enumerate}
 \end{theorem}
 
-\Cref{thm:multi_ep} delivers three economic insights that are invisible in single-asset models. First, even when the leverage cap binds \(100\%\) of the time (\(\ones^\top a_t = L\)), \(z_t = L m_t - a_t\) is active capital's zero-cost cross-sectional tilt, and its variance \(\E[z_t^\top c_t z_t]/(2(L-1))\) enters \eqref{eq:multi_ep} \emph{negatively}: whenever active capital can pay part of its outflow bill \(\E[\nu_t]\) by harvesting cross-sectional alpha across assets, the aggregate equity premium \(\E[b_t^m]\) is compressed downward. Second, \eqref{eq:haircut_basis} grounds the margin-CAPM basis of \citet{GarleanuPedersen2011} in observable flows without specifying household utility. Third, \eqref{eq:bab_intercept} grounds the positive zero-beta intercept of \citet{FrazziniPedersen2014} directly in the gap between outflows \(\E[\nu_t]\) and realized active tracking error \(\tfrac{1}{2}\E[\Theta_t^2]\)---a prediction we verify directly in our global free-intercept regressions (\Cref{sec:empirical}). In a correlated three-asset numerical verification with \(h = (0.35, 0.42, 0.50)\), \(\bar h^m = 0.40\) (\(L = 2.49\)), \(\sigma_m = 14.82\%\) and \(\nu = 2.50\%\) (\texttt{code/sdf/check\_conservation\_law.py}), \eqref{eq:multi_ep} and \eqref{eq:haircut_basis} hold to \(10^{-8}\) (\(\E[b^m] = 5.182\% = 3.837\% + 1.674\% - 0.329\%\); \(\E[\psi] = 2.243\%\); haircut basis \((h_3 - h_1)\E[\psi] = 0.336\%\)/yr), and under \(\ones^\top a \le 2.0\) equation~\eqref{eq:bab_intercept} holds to \(10^{-8}\) (\(\E[\mu] = 1.730\%\)/yr).
+Retaining both nonnegative deductions in~\eqref{eq:multi_ep} makes the exact scope of identification transparent. The leverage benchmark \(\frac{L+1}{2}\E[\sigma_{m,t}^2] + \frac{\E[\nu_t]}{L-1}\) is an upper bound conditional on the allocation; the realized premium sits below it by two distinct channels: active cross-sectional tilts and slackness \(z_t = L m_t - a_t\), and non-planar constraint geometry whenever \(m_t^\top\xi_t < 1/L\) at a binding point (for example, with \(g(x) = \|x\|_2/2\), \(m = (1,0)\) and \(a = (0,2)\), one has \(L = 2\) yet \(m^\top\xi = 0\)). Similarly, \eqref{eq:haircut_basis}--\eqref{eq:bab_intercept} pin down the mean shadow prices given both outflows \(\E[\nu_t]\) and tracking variance \(\E[\Theta_t^2]\) under specific linear/haircut geometries. In three-asset numerical verifications (\texttt{code/sdf/check\_conservation\_law.py}, \(\sigma_m = 14.82\%, \nu = 2.50\%\)), all three parts hold to \(10^{-6}\text{--}10^{-8}\): under haircuts \(h = (0.35, 0.42, 0.50)\) (\(\bar h^m = 0.40, L = 2.49\)), \(\E[b^m] = 5.182\% = 3.837\% + 1.674\% - 0.329\%\) and \(\E[\psi] = 2.243\%\); under \(\ones^\top a \le 2.0\), \(\E[\mu] = 1.730\%\); and under an asymmetric ellipsoidal constraint \(g(a) = \|W a\|_2 \le 1\) (\(L = 2.51\)), both deductions are strictly positive (tilt \(-0.371\%\), constraint geometry \(-0.048\%\)), matching \(\E[b^m] = 5.092\%\) identically.
 
-Specializing to a single risky asset (\(N = 1, m_t = 1\)) and allowing arbitrary active risk aversion \(\gamma_a > 0\) clarifies the exact scope of preference invariance.
+Specializing to a single risky asset (\(N = 1, m_t = 1\)) and allowing arbitrary active risk aversion \(\gamma_a > 0\) gives the scalar counterpart:
 
-\begin{corollary}[Single-Asset Equity Premium Law for General Active Risk Aversion]\label{cor:ep_law}
+\begin{corollary}[Single-Asset Conditional Equity Premium Identity]\label{cor:ep_law}
 Let a single risky asset (\(m_t = 1\)) with volatility \(\sigma_t\) clear against arbitrary passive capital in a stationary equilibrium with \(\nu_t, \sigma_t^2 \in L^1\). Suppose active capital maximizes \(a b_t - \tfrac{1}{2}\gamma_a \sigma_t^2 a^2\) (\(\gamma_a > 0\)) subject to \(a_t \le L\) (\(L > 1\)), with \(b_t, \kappa_t \in L^1\) when \(\gamma_a \neq 1\). Then
 \begin{equation}\label{eq:ep_law}
   \E[b_t] \;=\; \frac{L + 1}{2}\,\E[\sigma_t^2]
@@ -156,19 +170,17 @@ Let a single risky asset (\(m_t = 1\)) with volatility \(\sigma_t\) clear agains
           \;-\; \frac{\E\big[(L - a_t)^2\sigma_t^2\big]}{2(L - 1)}
           \;+\; \frac{\gamma_a - 1}{L - 1}\,\E\big[a_t(L - a_t)\sigma_t^2\mathbf{1}_{\{a_t < L\}}\big].
 \end{equation}
-Whenever the leverage cap binds almost surely (\(a_t = L\) a.s.\ with \(b_t \in L^1\)), the last two terms vanish identically and \(\E[b_t] = \frac{L+1}{2}\E[\sigma_t^2] + \E[\nu_t]/(L-1)\) holds for \emph{any} preferences of both active and passive investors. For \(\gamma_a = 1\), the last term vanishes and the binding formula is an exact upper bound; for \(\gamma_a > 1\) with \(a_t \ge 0\) on slack states, active risk aversion strictly lifts \(\E[b_t]\) further. For constant \(\sigma > 0\) and \(\bar\nu = \E[\nu_t] > 0\), the binding premium \(\frac{L+1}{2}\sigma^2 + \frac{\bar\nu}{L-1}\) is strictly convex in \(L > 1\) with global minimum \(\sigma^2 + \sigma\sqrt{2\bar\nu}\) at \(L^* = 1 + \sqrt{2\bar\nu}/\sigma\).
+If \(a_t = L\) a.s.\ (with \(b_t \in L^1\)), the last two terms vanish and \(\E[b_t] = \frac{L+1}{2}\E[\sigma_t^2] + \E[\nu_t]/(L-1)\) holds for arbitrary active and passive preferences. For constant \(\sigma > 0\) and \(\bar\nu = \E[\nu_t] > 0\), the binding benchmark \(\frac{L+1}{2}\sigma^2 + \frac{\bar\nu}{L-1}\) is strictly convex in \(L > 1\), decreasing for \(L < L^* \equiv 1 + \sqrt{2\bar\nu}/\sigma\) and increasing for \(L > L^*\), with minimum \(\sigma^2 + \sigma\sqrt{2\bar\nu}\) at \(L^*\).
 \end{corollary}
 
-In the consumption-based equity premium puzzle \citep{MehraPrescott1985}, log utility (\(\gamma = 1\)) delivers an equity premium of \(\sigma^2 \approx 2.56\%\)/yr at \(\sigma = 16\%\). Under \Cref{cor:ep_law}, a realistic \(2\%\)/yr net active capital drain and a binding \(1.5\times\) leverage cap deliver
-\[
-  \E[b_t] \;=\; 1.25\,(0.16)^2 \;+\; \frac{0.02}{0.5} \;=\; 3.20\% + 4.00\% \;=\; 7.20\%/\text{yr},
-  \qquad \mathrm{SR} \;=\; 0.450,
-\]
-without invoking extreme utility curvature on either active or passive investors; raising \(\gamma_a > 1\) when the cap occasionally goes slack only lifts \(\E[b_t]\) further (verified to \(10^{-7}\) for \(\gamma_a \in [0.75, 3.0]\) in \texttt{code/sdf/check\_conservation\_law.py}).
+Two qualifications are important. First, in a constant-\((\sigma,\nu)\) benchmark on the open share interval \((0,1)\), an \emph{everywhere}-binding equilibrium (\(a_t = L\) a.e.) cannot exist: optimality would require \(b_t \ge \gamma_a L\sigma^2\), whence \Cref{lem:rel_wealth} implies \(\log w_t \ge \log w_0 + [(L-1)(\gamma_a L - \tfrac{L+1}{2})\sigma^2 - \nu]t + (L-1)\sigma B_t\), which turns positive with positive probability for any \(t > 0\), contradicting \(w_t < 1\). Thus the binding benchmark (\(7.20\%\) at \(L = 1.5, \sigma = 16\%, \bar\nu = 2\%\)) is an upper bound for log-active capital; in the actual equilibrium below, the cap goes slack near \(w = 1\), but the realized slack deduction is only \(0.0\text{--}2.2\)\,bps at \(L = 1.5\). Second, the sign of the \((\gamma_a - 1)\) term in~\eqref{eq:ep_law} holds at fixed allocations (strictly positive for \(\gamma_a > 1\) when \(0 < a_t < L\) occurs with positive probability); changing \(\gamma_a\) also shifts the stationary law and the quadratic deduction, so \eqref{eq:ep_law} alone does not imply a monotone comparative static.
 
-\subsection{Closed-Form Leverage-Capped Benchmark and the Risk-Free Rate}\label{subsec:closed_form}
+\subsection{Elastic vs.\ Capped Passive Demand: Why the Gap Determines Pricing}\label{subsec:closed_form}
 
-To verify \Cref{thm:flow_sharpe,cor:ep_law} in an explicit benchmark and examine preference sensitivity, consider a single risky asset (\(m_t = 1\), constant exogenous volatility \(\sigma = 16\%\), constant outflow \(\nu = 2\%\)/yr) alongside a linear storage technology fixing the real short rate \(r_t = \bar r\) (as in \citealp{GrombVayanos2018,KondorVayanos2019}). Active capital (\(\gamma_a = 1\)) maximizes instantaneous log-growth subject to \(a_t \le L\); short-horizon (myopic) passive households with risk aversion \(\gamma_p > 1\) demand \(p_t = b_t/(\gamma_p\sigma^2)\). Clearing \(w_t a_t + (1-w_t)p_t = 1\) has an exact closed-form solution with binding threshold \(w_{\mathrm{bind}} = \max\{0,(1/L - 1/\gamma_p)/(1 - 1/\gamma_p)\}\):
+Before turning to pricing failure in \Cref{sec:breakdown}, we place two explicit single-asset passive demand specifications side by side (\(\sigma = 16\%\), \(\nu = 2\%\)/yr, log-active capital \(\gamma_a = 1\)) alongside a linear storage technology fixing \(r_t = \bar r\) (as in \citealp{GrombVayanos2018,KondorVayanos2019}).
+
+\paragraph{Specification 1: Elastic passive demand (closing gap, exact martingale pricing even when \(L = \infty\)).}
+Let myopic CRRA passive households (\(\gamma_p > 1\)) demand \(p_t = b_t/(\gamma_p\sigma^2)\), while active capital faces \(a_t \le L\). Clearing \(w_t a_t + (1-w_t)p_t = 1\) has the closed-form solution with binding threshold \(w_{\mathrm{bind}} = \max\{0,(1/L - 1/\gamma_p)/(1 - 1/\gamma_p)\}\):
 \begin{equation}\label{eq:closed_eq}
   (a_t,\, b_t,\, \lambda_t) \;=\;
   \begin{cases}
@@ -176,48 +188,61 @@ To verify \Cref{thm:flow_sharpe,cor:ep_law} in an explicit benchmark and examine
     \left(L,\; \gamma_p\sigma^2\,\dfrac{1 - Lw_t}{1 - w_t},\; \sigma^2\!\left(\gamma_p\dfrac{1-Lw_t}{1-w_t} - L\right)\right), & w_t < w_{\mathrm{bind}}.
   \end{cases}
 \end{equation}
-Because \(b_t/\sigma^2 \le \gamma_p\) is uniformly bounded, Novikov's condition holds everywhere and the benchmark is completely free of strict-local-martingale bubbles. Writing \(L_{\mathrm{eff}} \equiv \min(L, \gamma_p)\), a stationary distribution on \((0,1)\) exists if and only if active capital outgrows \(\nu\) at household autarky (\(w \downarrow 0\)):
+For \(y = \log w\), write \(D(y) = \Theta^2\) and \(B(y) = \tfrac{1}{2}D(y) + \calR^{\mathrm{coll}} - \nu\). The stationary speed density in \(y\) is proportional to \(D(y)^{-1}\exp(\int^y 2B(u)/D(u)\,du)\). As \(y \uparrow 0\) (\(w \uparrow 1\)), \(D(y)\) vanishes quadratically while \(B(y) \to -\nu < 0\), yielding exponential suppression; as \(y \to -\infty\) (\(w \downarrow 0\)), the speed density behaves as \(C e^{\alpha_{\mathrm{cap}} y}\) with \(\alpha_{\mathrm{cap}} = 2[(L_{\mathrm{eff}}-1)(\gamma_p - \tfrac{L_{\mathrm{eff}}+1}{2})\sigma^2 - \nu]/[(L_{\mathrm{eff}}-1)^2\sigma^2]\) where \(L_{\mathrm{eff}} \equiv \min(L,\gamma_p)\). Hence a unique stationary distribution on \((0,1)\) exists if and only if \(\alpha_{\mathrm{cap}} > 0\):
 \begin{equation}\label{eq:stat_iff}
   (L_{\mathrm{eff}} - 1)\Big(\gamma_p - \frac{L_{\mathrm{eff}} + 1}{2}\Big)\sigma^2 \;>\; \nu
   \qquad\Big(\text{reducing to } \tfrac{1}{2}(\gamma_p - 1)^2\sigma^2 > \nu \text{ for } L \ge \gamma_p\Big).
 \end{equation}
 
+\emph{Crucial lesson from the \(L = \infty\) rows of \Cref{tab:capped_eq}:} Take \(L = \infty\) in~\eqref{eq:closed_eq} (e.g.\ \(\gamma_p = 3\), where \(5.12\% > 2\%\) satisfies~\eqref{eq:stat_iff}). Clearing gives
+\[
+  a_t = \frac{\gamma_p}{1 + (\gamma_p - 1)w_t},
+  \qquad
+  p_t = \frac{1}{1 + (\gamma_p - 1)w_t},
+  \qquad
+  s_t = \frac{\sigma(\gamma_p - 1)w_t}{1 + (\gamma_p - 1)w_t}.
+\]
+As \(w_t \downarrow 0\), elastic passive demand absorbs the entire market (\(p_t \uparrow 1\)), the passive gap closes linearly (\(s_t = O(w_t) \to 0\)), and the market price of risk \(b_t/\sigma = a_t\sigma \le \gamma_p\sigma\) stays uniformly bounded. Both the cash density \(M_t\) and \(M_t V^m_t\) are true martingales on every finite horizon. \emph{Removing the active leverage cap alone does not destroy risk-neutral pricing.}
+
+\paragraph{Specification 2: Capped passive demand (uniformly positive gap, \Cref{app:equilibrium}).}
+By contrast, when passive investors face a hard weight limit \(p_t \le \phi < 1\) (e.g.\ \(\phi = 0.60\), \(s = (1-\phi)\sigma = 6.4\%\)) and active capital is unrestricted, the passive gap never closes (\(s_t \equiv s > 0\)), active leverage diverges as \(a_t = 1 + (1-\phi)(1/w_t - 1)\), and \Cref{sec:breakdown} proves that every deflator strictly underprices the market portfolio on every horizon.
+
 \begin{table}[htbp]
 \centering
-\caption{Exact stationary moments of the leverage-capped benchmark \eqref{eq:closed_eq} (\(\sigma = 16\%\), \(\nu = 2\%\)/yr, \(\gamma_a = 1\)). Both \(\tfrac{1}{2}\E[\Theta^2] + \E[\calR^{\mathrm{coll}}] = \nu\) and \eqref{eq:ep_law} hold to \(10^{-6}\). The aggregate variance-weighted risk aversion is \(\bar\gamma_{\mathrm{eff}} \equiv 1 + \E[\calR^{\mathrm{coll}}]/\E[\Theta^2] = \E[d_t(b_t-\sigma^2)]/\E[\Theta_t^2]\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\caption{Exact stationary moments of the elastic-passive benchmark \eqref{eq:closed_eq} (\(\sigma = 16\%\), \(\nu = 2\%\)/yr, \(\gamma_a = 1\)). Both \(\tfrac{1}{2}\E[\Theta^2] + \E[\calR^{\mathrm{coll}}] = \nu\) and \eqref{eq:ep_law} hold to \(10^{-6}\). The \(L = \infty\) rows are uncapped equilibria with closing passive gaps and exact martingale pricing. Aggregate \(\bar\gamma_{\mathrm{eff}} \equiv 1 + \E[\calR^{\mathrm{coll}}]/\E[\Theta^2]\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
 \label{tab:capped_eq}
 \scriptsize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rr rrrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rr rrrrrrrrr@{}}
 \toprule
-\(\gamma_p\) & \(L\) & \(w_{\mathrm{bind}}\) & \(\Plaw(\text{bind})\) & \(\E[b]\) & \(\E[\mathrm{SR}]\) & \(\mathrm{RMS}(\Theta)\) & \(\mathrm{RMS}(\theta^{\mathrm{gap}})\) & \(\tfrac{1}{2}\E[\Theta^2] / \E[\calR^{\mathrm{coll}}]\) & \(\bar\gamma_{\mathrm{eff}}\) \\
+\(\gamma_p\) & \(L\) & \(w_{\mathrm{bind}}\) & \(\Plaw(\text{bind})\) & \(\E[b]\) & Slack & \(\E[\mathrm{SR}]\) & \(\mathrm{RMS}(\Theta)\) & \(\mathrm{RMS}(\theta^{\mathrm{gap}})\) & \(\tfrac{1}{2}\E[\Theta^2] / \E[\calR^{\mathrm{coll}}]\) & \(\bar\gamma_{\mathrm{eff}}\) \\
 \midrule
-\(3.0\) & \(1.5\) & \(50.0\%\) & \(99.4\%\) & \(7.20\%\) & \(0.450\) & \(7.99\%\) & \(29.26\%\) & \(0.32\% / 1.68\%\) & \(3.63\) \\
-\(3.0\) & \(2.0\) & \(25.0\%\) & \(63.3\%\) & \(5.78\%\) & \(0.361\) & \(14.50\%\) & \(21.60\%\) & \(1.05\% / 0.95\%\) & \(1.45\) \\
-\(3.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.51\%\) & \(0.345\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\(3.0\) & \(1.5\) & \(50.0\%\) & \(99.4\%\) & \(7.20\%\) & \(0.0\)\,bp & \(0.450\) & \(7.99\%\) & \(29.26\%\) & \(0.32\% / 1.68\%\) & \(3.63\) \\
+\(3.0\) & \(2.0\) & \(25.0\%\) & \(63.3\%\) & \(5.78\%\) & \(6.1\)\,bp & \(0.361\) & \(14.50\%\) & \(21.60\%\) & \(1.05\% / 0.95\%\) & \(1.45\) \\
+\(3.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.51\%\) & --- & \(0.345\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
 \midrule
-\(5.0\) & \(1.5\) & \(58.3\%\) & \(84.1\%\) & \(7.19\%\) & \(0.450\) & \(7.76\%\) & \(32.24\%\) & \(0.30\% / 1.70\%\) & \(3.82\) \\
-\(5.0\) & \(2.0\) & \(37.5\%\) & \(40.4\%\) & \(5.70\%\) & \(0.356\) & \(12.98\%\) & \(23.88\%\) & \(0.84\% / 1.16\%\) & \(1.69\) \\
-\(5.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.22\%\) & \(0.326\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\(5.0\) & \(1.5\) & \(58.3\%\) & \(84.1\%\) & \(7.19\%\) & \(0.7\)\,bp & \(0.450\) & \(7.76\%\) & \(32.24\%\) & \(0.30\% / 1.70\%\) & \(3.82\) \\
+\(5.0\) & \(2.0\) & \(37.5\%\) & \(40.4\%\) & \(5.70\%\) & \(14.0\)\,bp & \(0.356\) & \(12.98\%\) & \(23.88\%\) & \(0.84\% / 1.16\%\) & \(1.69\) \\
+\(5.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.22\%\) & --- & \(0.326\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
 \midrule
-\(10.0\) & \(1.5\) & \(63.0\%\) & \(60.6\%\) & \(7.18\%\) & \(0.449\) & \(7.33\%\) & \(37.61\%\) & \(0.27\% / 1.73\%\) & \(4.22\) \\
-\(10.0\) & \(2.0\) & \(44.4\%\) & \(25.8\%\) & \(5.64\%\) & \(0.352\) & \(11.77\%\) & \(27.56\%\) & \(0.69\% / 1.31\%\) & \(1.94\) \\
-\(10.0\) & \(3.0\) & \(25.9\%\) & \(7.3\%\) & \(5.14\%\) & \(0.321\) & \(16.00\%\) & \(22.32\%\) & \(1.28\% / 0.72\%\) & \(1.28\) \\
-\(10.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.00\%\) & \(0.313\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\(10.0\) & \(1.5\) & \(63.0\%\) & \(60.6\%\) & \(7.18\%\) & \(2.2\)\,bp & \(0.449\) & \(7.33\%\) & \(37.61\%\) & \(0.27\% / 1.73\%\) & \(4.22\) \\
+\(10.0\) & \(2.0\) & \(44.4\%\) & \(25.8\%\) & \(5.64\%\) & \(20.4\)\,bp & \(0.352\) & \(11.77\%\) & \(27.56\%\) & \(0.69\% / 1.31\%\) & \(1.94\) \\
+\(10.0\) & \(3.0\) & \(25.9\%\) & \(7.3\%\) & \(5.14\%\) & \(98.4\)\,bp & \(0.321\) & \(16.00\%\) & \(22.32\%\) & \(1.28\% / 0.72\%\) & \(1.28\) \\
+\(10.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.00\%\) & --- & \(0.313\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\Cref{tab:capped_eq} and \Cref{fig:core_theory}(a) reveal a sharp sufficiency property. Raising household risk aversion more than threefold from \(\gamma_p = 3\) to \(\gamma_p = 10\) alters where the wealth share sits, moves \(\Plaw(\text{bind})\) from \(99.4\%\) to \(60.6\%\), and shifts \(\mathrm{RMS}(\theta^{\mathrm{gap}})\) from \(29.26\%\) to \(37.61\%\); yet at \(L = 1.5\times\) it moves the equilibrium equity premium by only two basis points (\(7.20\%\) to \(7.18\%\)). Household preferences govern the wealth distribution and tail risk; \emph{capital flows} and the leverage limit \(L\) act as sufficient statistics for the long-run equity premium and generate apparent intermediary risk aversion \(\bar\gamma_{\mathrm{eff}} \in [3.63, 4.22]\). Moreover, the stationary left-tail exponent of \(w_t\) near \(0\) in \eqref{eq:closed_eq} is \(\alpha_{\mathrm{cap}} = 2[(L_{\mathrm{eff}}-1)(\gamma_p - \tfrac{L_{\mathrm{eff}}+1}{2})\sigma^2 - \nu]/[(L_{\mathrm{eff}}-1)^2\sigma^2]\), equaling \(8.75\) at \(\gamma_p = 5, L = 1.5\times\)---directly matching the empirical tail of primary-dealer capital in \Cref{sec:empirical}.
+\Cref{tab:capped_eq} and \Cref{fig:core_theory}(a) illustrate the precision of the binding bound at tight leverage caps: tripling household risk aversion from \(\gamma_p = 3\) to \(\gamma_p = 10\) changes \(\Plaw(\text{bind})\) from \(99.4\%\) to \(60.6\%\) and lifts \(\mathrm{RMS}(\theta^{\mathrm{gap}})\) from \(29.26\%\) to \(37.61\%\), yet the slack deduction at \(L = 1.5\times\) stays within \(0.0\text{--}2.2\)\,bps so \(\E[b]\) moves only from \(7.20\%\) to \(7.18\%\). By contrast, at looser caps (\(L = 3.0\)) slackness widens to \(98.4\)\,bps and preferences matter more directly.
 
 \begin{remark}[General-equilibrium risk-free rate and Weil's puzzle]\label{rem:risk_free}
-The benchmark \eqref{eq:closed_eq} fixes \(r_t = \bar r\) and \(\sigma_t = \sigma\) to isolate excess-return clearing. In a full Lucas-tree general equilibrium with endogenous consumption clearing \(C^a_t + C^p_t = D_t\) (as in \citealp{Chabakauri2013,Chabakauri2015}), \Cref{thm:flow_sharpe,thm:multi_ep,cor:ep_law} continue to hold unchanged for arbitrary endogenous stochastic volatility \(\sigma_t\), because their proofs depend only on return clearing and stationarity. By contrast, the risk-free rate \(r_t\) is \emph{not} preference-free: clearing aggregate consumption drift \(s_a \mu_{C_a} + s_p \mu_{C_p} = \mu_D\) with constrained log-utility active capital (\(\mu_{C_a} = r_t + a_t b_t - \rho_a = r_t + a_t^2\sigma_t^2 + L\lambda_t - \rho_a\)) and unconstrained CRRA passive households (up to intertemporal hedging terms) yields
+The benchmark \eqref{eq:closed_eq} fixes \(r_t = \bar r\) and \(\sigma_t = \sigma\). In a full Lucas-tree general equilibrium with endogenous consumption clearing \(C^a_t + C^p_t = D_t\) and zero net external transfers (transfers between pools cancel in aggregate consumption, while individual consumption drifts reflect each agent's own net transfer rate; cf.\ \citealp{Chabakauri2013,Chabakauri2015}), \Cref{thm:flow_sharpe,thm:multi_ep,cor:ep_law} continue to hold for arbitrary endogenous stochastic volatility \(\sigma_t\). By contrast, the risk-free rate \(r_t\) is preference-dependent. For unconstrained passive CRRA consumption \(dC_p/C_p = \mu_{C_p}\,dt + \sigma_{C_p}^\top dB\), the money-account Euler equation gives \(r_t = \rho_p + \gamma_p\mu_{C_p} - \tfrac{1}{2}\gamma_p(\gamma_p+1)|\sigma_{C_p}|^2\). Combining \(\mu_{C_p}\) with constrained log-active consumption drift \(\mu_{C_a} = r_t + a_t^2\sigma_t^2 + L\lambda_t - \rho_a\) (net of any internal transfer rate entering the two drifts symmetrically) in \(s_a\mu_{C_a} + s_p\mu_{C_p} = \mu_D\) yields
 \[
   r_t\!\left(s_a + \frac{s_p}{\gamma_p}\right)
   \;=\; \mu_D + s_a\rho_a + \frac{s_p}{\gamma_p}\rho_p
         - s_a\big(a_t^2\sigma_t^2 + L\lambda_t\big)
-        - s_p\frac{\gamma_p + 1}{2\gamma_p}\,\sigma_{C_p,t}^2 .
+        - s_p\frac{\gamma_p + 1}{2}\,|\sigma_{C_p,t}|^2 .
 \]
-Two structural lessons follow. On the positive side, binding collateral rent \(-s_a L\lambda_t < 0\) directly depresses \(r_t\), counteracting \citet{Weil1989}'s high risk-free rate puzzle when \(\gamma_p > 1\) and generating crisis flights to safety. On the cautionary side, unlike \(\E[b_t^m]\), the level and volatility of \(r_t\) remain sensitive to preferences and time preference---and in the pure log--log Lucas tree of \Cref{app:equilibrium} (\(\gamma_a = \gamma_p = 1\)), \(r_t = \rho + \mu_D - b_t\) becomes volatile and plunges deeply negative in severe troughs.
+Holding other terms fixed, the collateral term \(-s_a L\lambda_t\) enters negatively alongside precautionary savings, offsetting \citet{Weil1989}'s high-rate effect; however, a partial derivative with respect to \(\lambda_t\) does not establish a general-equilibrium flight to safety without solving jointly for endogenous \(s_a, \sigma_t\) and \(\sigma_{C_p,t}\), and in the log--log tree of \Cref{app:equilibrium} \(r_t = \rho + \mu_D - b_t\) becomes volatile and negative in troughs.
 \end{remark}
 
 \begin{figure}[htbp]
@@ -226,7 +251,7 @@ Two structural lessons follow. On the positive side, binding collateral rent \(-
   \begin{axis}[
     labaxis,
     width=0.47\textwidth, height=5.4cm,
-    title={(a) Equity Premium Invariance vs.\ Leverage Cap \(L\)},
+    title={(a) Equity Premium vs.\ Cap \(L\) (Elastic Passive)},
     xlabel={Active leverage cap \(L\)},
     ylabel={Equity premium \(\E[b]\) (\%/yr)},
     xmin=1.25, xmax=5.1, ymin=4.5, ymax=10.2,
@@ -249,27 +274,28 @@ Two structural lessons follow. On the positive side, binding collateral rent \(-
   \begin{axis}[
     labaxis,
     width=0.47\textwidth, height=5.4cm,
-    title={(b) Dual-Currency Flip in \eqref{eq:master_conservation}},
+    title={(b) Finite-Horizon Conservation (Tree, \(w_0{=}30\%\))},
     xlabel={Horizon \(T\) (years)},
     ylabel={Annualized rate (\%/yr)},
-    xmin=5, xmax=100, ymin=0, ymax=4.3,
-    legend pos=north east,
+    xmin=2, xmax=100, ymin=-0.8, ymax=2.4,
+    legend style={at={(0.98,0.50)}, anchor=east, font=\tiny, inner sep=1.5pt, row sep=-0.5pt},
   ]
-    \addplot[labSlate, line width=1.0pt, dashed]
-      table[x=T, y=kl_cap2]{\datdir/fig_fc_dual.dat};
-    \addlegendentry{Capped ($L=2$): KL rate (bubble $=0$)}
     \addplot[labIndigo, line width=1.2pt]
-      table[x=T, y=bub_uncon]{\datdir/fig_fc_dual.dat};
-    \addlegendentry{Uncapped: bubble rate}
+      table[x=T, y=bub_30]{\datdir/fig_fc_dual.dat};
+    \addlegendentry{Shortfall rate $B_T$ ($w_0=30\%$)}
     \addplot[labInk, line width=1.0pt]
-      table[x=T, y=kl_uncon]{\datdir/fig_fc_dual.dat};
-    \addlegendentry{Uncapped: KL rate}
-    \addplot[labSlate, dotted, line width=0.8pt] coordinates {(5,2.0) (100,2.0)};
-    \node[font=\tiny, text=labSlate, anchor=south east] at (axis cs:98,2.05) {Flow bill $\nu = 2.0\%$};
+      table[x=T, y=kl_30]{\datdir/fig_fc_dual.dat};
+    \addlegendentry{KL rate $K_T$ ($w_0=30\%$)}
+    \addplot[labSlate, line width=0.9pt, dashed]
+      table[x=T, y=drift_30]{\datdir/fig_fc_dual.dat};
+    \addlegendentry{Share drift $(\ell_T - \log w_0)/T$}
+    \addplot[labIndigo, line width=0.9pt, dashdotted]
+      table[x=T, y=bub_stat]{\datdir/fig_fc_dual.dat};
+    \addlegendentry{Stationary-start shortfall ($w_0\sim\pi$)}
+    \addplot[labSlate, dotted, line width=0.8pt] coordinates {(2,2.0) (100,2.0)};
+    \node[font=\tiny, text=labSlate, anchor=south east] at (axis cs:98,2.04) {Flow $\nu = 2.0\%$};
   \end{axis}
 \end{tikzpicture}
-\caption{Panel~(a): equilibrium equity premium \(\E[b]\) in \eqref{eq:closed_eq} for \(\gamma_p = 3\) and \(\gamma_p = 10\) (\(\sigma = 16\%\), \(\nu = 2\%\)) against the binding law \eqref{eq:ep_law}; curves coincide at \(L = 1.5\times\) (\(7.18\%\text{--}7.20\%\)). Panel~(b): exact conservation \(\tfrac{1}{T}\DKL(\Plaw_0\|\Qlaw^m_T) + \tfrac{1}{T}\log(1/\E_0[M_T V^m_T]) = \nu + o(1)\) in the unconstrained tree economy (\(\phi=0.6\), fixed \(w_0\)) versus the leverage-capped no-bubble benchmark (\(L=2, \gamma_p=10\)). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\caption{Panel~(a): equilibrium equity premium \(\E[b]\) in the elastic-passive benchmark \eqref{eq:closed_eq} (\(\sigma = 16\%\), \(\nu = 2\%\)) against the binding upper bound \eqref{eq:ep_law}; slack deductions at \(L = 1.5\times\) are \(0.0\text{--}2.2\)\,bps. Panel~(b): exact finite-horizon conservation \eqref{eq:master_conservation} in the uniform-gap tree economy (\Cref{app:equilibrium}, \(s = 6.4\%\), \(\nu = 2.0\%\), \(M_T = 1/V^a_T\)), computed via the exact reversible transition generator: at \(w_0 = 30\%\), \(K_T + B_T = \nu + (\ell_T - \log w_0)/T\) holds identically at every \(T\) (with \(O(1/T)\) share drift shown explicitly); under a stationary start \(w_0 \sim \pi\), share drift vanishes identically and \(K_T^{\mathrm{stat}} + B_T^{\mathrm{stat}} = \nu\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
 \label{fig:core_theory}
 \end{figure}
-
-This section established Arm~1 of the pincer: under realistic leverage and collateral limits, risk premia, funding bases and apparent risk aversion are pinned down by capital flows and collateral shadow prices rather than representative-agent utility. Could linear SDF pricing simply retreat to the frictionless limit \(L \to \infty\) by treating leverage limits as mere frictions? \Cref{sec:breakdown} proves that removing leverage caps closes the second arm of the pincer.
