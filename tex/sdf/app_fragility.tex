@@ -139,11 +139,10 @@ Let \(s_t \ge \underline s > 0\) on \([0,T]\), let \(H \ge 0\), and let
   J_t \;\equiv\; A_t + H\int_0^t\Big(\frac1{w_u}-1\Big)du \;\ge\; 0 \qquad\text{for all } t \le T .
 \end{equation}
 Let \(\widetilde\Plaw\) be a probability measure that is
-absolutely continuous with respect to \(\Plaw\) on \(\calF_T\), and let \(Z > 0\) with \(Z_0 = 1\) be such that \(ZV^a\) and
-\(ZV^m\) are local martingales under \(\widetilde\Plaw\).
+absolutely continuous with respect to \(\Plaw\) on \(\calF_T\), and let \(Z \ge 0\) be a c\`adl\`ag process with \(Z_0 = 1\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-  \item Then \(\widetilde\E_0[Z_TV^m_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2H/\underline s^2\).
-  \item If \(Z\) is a local martingale as well and \((p_t-m_t)^\top c_tm_t \le \bar m s_t\) for a constant \(\bar m \ge 0\), then
+  \item If \(ZV^a\) and \(ZV^m\) are nonnegative local supermartingales under \(\widetilde\Plaw\) (in particular, if \(Z\) is any nonnegative supermartingale deflator or any SDF), then \(\widetilde\E_0[Z_TV^m_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2H/\underline s^2\).
+  \item If \(Z > 0\) and \(Z\), \(ZV^a\) and \(ZV^m\) are local martingales under \(\widetilde\Plaw\) and \((p_t-m_t)^\top c_tm_t \le \bar m s_t\) for a constant \(\bar m \ge 0\), then
     \(\widetilde\E_0[Z_T] \le \calG_k(w_0,\underline s^2T)\) with \(k = 1+2H/\underline s^2+2\bar m/\underline s\).
 \end{enumerate}
 \end{lemma}
@@ -154,9 +153,9 @@ the higher it starts and the shorter the time. In the coordinate \(x = 1-e^{-y}\
 \begin{equation}\label{eq:G_pde}
   \partial_v\calG_k = \tfrac12(1-x)^2\,\partial_{xx}\calG_k + \tfrac{k-1}2\,(1-x)\,\partial_x\calG_k .
 \end{equation}
-As \(\partial_v\calG_k \le 0\) and \(\partial_x\calG_k \ge 0\), \(\calG_k\) is concave in \(x \in (0,1)\). When \(x \uparrow 1\),
+As \(\partial_v\calG_k \le 0\) and \(\partial_x\calG_k \ge 0\), \(\calG_k\) is concave in \(x \in (0,1)\). Since \(\calG_k(0+,v) = 0\) and \(\calG_k(x,v) = 1\) for \(x \ge 1\), concavity also gives \(\calG_k(x,v) - x\,\partial_x\calG_k(x,v) \ge 0\) for all \(x > 0\) and \(v > 0\). When \(x \uparrow 1\),
 \(1-\calG_k\) and its derivatives vanish faster than every power of \(1-x\), uniformly for \(v\) in bounded sets. The
-extension by one is therefore smooth in \((x,v)\) for \(x > 0\) and \(v \ge 0\), with \(\calG_k(x,0) = 1\).
+extension by one is therefore smooth in \((x,v)\) for \(x > 0\) and \(v > 0\), with \(\lim_{v\downarrow 0}\calG_k(x,v) = 1\) for every \(x > 0\).
 
 \emph{The share.} The integral in \eqref{eq:J_def} is finite because \(w\) is continuous and positive. By \eqref{eq:frag_identity} the process
 \(X_t = e^{J_t}w_t\) satisfies
@@ -170,31 +169,30 @@ martingale part under \(\Plaw\) is \(\int e_t^\top dB_t\) with
 \]
 Quadratic covariations do not change under an absolutely continuous change of measure.
 
-\emph{The deflated process.} Let \(D = ZV^m\) in (a) and \(D = Z\) in (b). We claim that
+\emph{The deflated process.} Fix \(\epsilon > 0\) and write \(G_t = \calG_k(X_t,\underline s^2(T+\epsilon-t))\), which stays in the smooth domain \((0,\infty)\times[\underline s^2\epsilon,\infty)\) on \([0,T]\). Let \(D = ZV^m\) in (a) and \(D = Z\) in (b). Since \(X\) is continuous, integration by parts gives
+\(D_-\,dX + d[D,X] = d(DX) - X\,dD\) and therefore, by It{\^o}'s formula for \(DG\),
 \begin{equation}\label{eq:girsanov_drift}
-  \int D_-\,dX + [D,X] \;=\; \text{local martingale} + \int D_-\,\gamma\,dt, \qquad
-  \gamma = \begin{cases} H(e^J-X) & \text{in (a)},\\ H(e^J-X) - e^\top\sigma^m & \text{in (b)}.\end{cases}
+  d(DG) \;=\; \big(G - X\,\partial_x\calG_k\big)\,dD + \partial_x\calG_k\,d(DX)
+  + D_-\big[-\underline s^2\,\partial_v\calG_k\,dt + \tfrac12|e|^2\,\partial_{xx}\calG_k\,dt\big] .
 \end{equation}
-In (a), \(D\) and \(ZV^a\) are local martingales, and \(DX = w_0e^{J-A}ZV^a\) by \eqref{eq:X_identity}. Hence \(DX\) is a local martingale plus the integral of
-\(D_-X\,H(1/w-1) = D_-\,H(e^J-X)\), and the claim is integration by parts. For (b) apply (a) to
-\(N = ZV^m\) and use \(d[N,X] = V^m\,d[Z,X] + Z_-\,d[V^m,X]\) with \(d[V^m,X] = V^m\,e^\top\sigma^m\,dt\). The assumption in (b) gives
+In (a), \(DX = w_0e^{J-A}ZV^a\) by \eqref{eq:X_identity}, so
+\(d(DX) = w_0e^{J-A}\,d(ZV^a) + D_-\,H(e^J-X)\,dt\). Since \(G - X\,\partial_x\calG_k \ge 0\) and \(\partial_x\calG_k\,w_0e^{J-A} \ge 0\) are continuous adapted processes and \(D\) and \(ZV^a\) are local supermartingales under \(\widetilde\Plaw\), \eqref{eq:girsanov_drift} expresses \(DG\) as a local supermartingale plus the integral of
+\(D_-\big[-\underline s^2\,\partial_v\calG_k + \gamma\,\partial_x\calG_k + \tfrac12|e|^2\,\partial_{xx}\calG_k\big]\) with \(\gamma = H(e^J-X)\).
+
+In (b), \(N = ZV^m\), \(ZV^a\) and \(D = Z\) are local martingales, so \(N_-\,dX + d[N,X] = d(NX) - X\,dN\) equals a local martingale differential plus \(N_-\,H(e^J-X)\,dt\). Using \(d[N,X] = V^m\,d[Z,X] + Z_-\,d[V^m,X]\) with \(d[V^m,X] = V^m\,e^\top\sigma^m\,dt\) and dividing by the continuous positive process \(V^m\) yields
+\(D_-\,dX + d[D,X] = \text{local martingale} + D_-\,\gamma\,dt\) with \(\gamma = H(e^J-X) - e^\top\sigma^m\), and It{\^o}'s formula gives the same drift bracket for \(DG\). The assumption in (b) gives
 \(-e^\top\sigma^m = (e^{J}-X)\,(p-m)^\top cm \le \bar m|e|\). With \(\mu = H/\underline s\) in (a) and \(\mu = H/\underline s+\bar m\) in (b), it follows that
 \(\gamma \le \mu\,|e|\), and \(k = 1+2\mu/\underline s\) in both cases.
 
-\emph{Conclusion.} Write \(G_t = \calG_k(X_t,\underline s^2(T-t))\). As \(X\) is
-continuous, It{\^o}'s formula and \eqref{eq:girsanov_drift} show that \(DG\) is a local martingale plus the integral of
-\[
-  D_-\big[-\underline s^2\,\partial_v\calG_k + \gamma\,\partial_x\calG_k + \tfrac12|e|^2\,\partial_{xx}\calG_k\big] .
-\]
-For \(X \ge 1\) the bracket is zero. For \(X < 1\) let \(\eta = \underline s(1-X) \le |e|\). By \eqref{eq:G_pde},
+\emph{Conclusion.} For \(X \ge 1\) the drift bracket is zero. For \(X < 1\) let \(\eta = \underline s(1-X) \le |e|\). By \eqref{eq:G_pde},
 \(\underline s^2\partial_v\calG_k = \tfrac12\eta^2\partial_{xx}\calG_k + \mu\eta\,\partial_x\calG_k\), so the bracket is at most
 \[
   (|e|-\eta)\big[\mu\,\partial_x\calG_k + \tfrac12(|e|+\eta)\,\partial_{xx}\calG_k\big]
   \;\le\; \tfrac12(|e|-\eta)\,|e|\,\partial_{xx}\calG_k \;\le\; 0 .
 \]
 The first inequality holds because \(\partial_v\calG_k \le 0\) means \(\mu\,\partial_x\calG_k \le -\tfrac12\eta\,\partial_{xx}\calG_k\).
-Hence \(DG\) is a nonnegative local supermartingale and so a supermartingale. Since \(X_T > 0\), \(G_T = 1\), and
-\(\widetilde\E_0[D_T] = \widetilde\E_0[D_TG_T] \le D_0G_0 = \calG_k(w_0,\underline s^2T)\).
+Hence \(DG\) is a nonnegative local supermartingale and so a supermartingale under \(\widetilde\Plaw\), giving
+\(\widetilde\E_0[D_T\,\calG_k(X_T,\underline s^2\epsilon)] \le \calG_k(w_0,\underline s^2(T+\epsilon))\). Since \(X_T > 0\), letting \(\epsilon \downarrow 0\) and applying Fatou's lemma yields \(\widetilde\E_0[D_T] \le \calG_k(w_0,\underline s^2T)\).
 \end{proof}
 
 \begin{lemma}[Linear bound]\label{lem:linear}
@@ -236,14 +234,19 @@ As \(A_{T-1} \ge \underline\nu(T-1)\) and \(\E_0[Z_{T-1}V^a_{T-1}] \le 1\), \eqr
 and use \(e^{-A_{T-1}} \le e^{\bar\nu}e^{-A_T}\). The lower bound in \eqref{eq:fundamental} is \(1/w_T \ge 1\) in
 \(\Pi_0(T) = w_0\,\E_0[e^{-A_T}/w_T]\).
 
-(d) By martingale representation every SDF is of the form \(dZ/Z = -\lambda^\top dB\) with \(\sigma\lambda = b\), so \(\lambda = \sigma^{-1}b\). Let
-\(\mathcal W \ge 0\) be the value of a strategy with
-\(\mathcal W_T \ge V^m_T\). Then \(Z\mathcal W\) is a nonnegative local martingale, hence
-a supermartingale, and \(\mathcal W_0 \ge \E_0[Z_TV^m_T]\). The positive martingale
-\(\Lambda_t = \E_t[Z_TV^m_T]\) has a representation \(d\Lambda = \xi^\top dB\). The strategy with initial capital \(\Lambda_0\) and risky weights
-\(\pi_t = (\sigma_t^\top)^{-1}(\lambda_t + \xi_t/\Lambda_t)\) has the value \(\Lambda/Z\), by It{\^o}'s formula and
-\(\pi^\top b = \lambda^\top\sigma^\top\pi\). It is positive and equals \(V^m_T\) at \(T\).
+(d) By \citet[Theorem~4.12 and Examples~3.12 and~3.17]{KaratzasKardaras2007}, in an unconstrained continuous market \(\mathrm{NA}_1\) on \([0,T]\) is equivalent to the existence of the num{\'e}raire portfolio (GOP) \(W^\rho > 0\) with \(W^\rho_0 = 1\) and \(W^\rho_T < \infty\) a.s.\ (which holds whenever \(\int_0^T b_t^\top c_t^{-1} b_t\,dt < \infty\) a.s.). Express prices in units of the tradable portfolio \(W^\rho\), setting \(\widetilde S = (1/W^\rho, S^1/W^\rho, \dots, S^N/W^\rho)\). Because \(W^\rho\) is unconstrained and prices are continuous, \(\widetilde S\) is a continuous (hence locally bounded) local \(\Plaw\)-martingale, so the set \(\mathbf M(\widetilde S)\) of equivalent local martingale measures for \(\widetilde S\) on \(\calF_T\) contains \(\Plaw\) and is nonempty. For every \(\widetilde\Qlaw \in \mathbf M(\widetilde S)\) with density process \(\widetilde Z_t = d\widetilde\Qlaw/d\Plaw|_{\calF_t}\), the process \(Z = \widetilde Z / W^\rho\) is a strictly positive SDF in the sense of \Cref{subsec:price_of_risk}, and \(V^m/W^\rho\) is a nonnegative local \(\widetilde\Qlaw\)-martingale, hence a supermartingale with \(\E^{\widetilde\Qlaw}[V^m_T/W^\rho_T] \le 1\). By the optional decomposition and superhedging theorem \citep[Theorem~3.2]{Kramkov1996} applied to \(\widetilde S\) stopped at \(T\) and the nonnegative claim \(\widetilde H = V^m_T/W^\rho_T\) (with trivial \(\calF_0\)), the minimal initial capital \(\pi_{\sup}(V^m_T)\) of a nonnegative self-financing portfolio superreplicating \(V^m_T\) satisfies
+\[
+  \pi_{\sup}(V^m_T)
+  \;=\; \sup_{\widetilde\Qlaw \in \mathbf M(\widetilde S)} \E^{\widetilde\Qlaw}\!\left[\frac{V^m_T}{W^\rho_T}\right]
+  \;=\; \sup_{\widetilde\Qlaw \in \mathbf M(\widetilde S)} \E_0\big[(\widetilde Z_T / W^\rho_T)\,V^m_T\big]
+  \;\le\; \sup_{Z\text{ SDF}} \E_0\big[Z_T V^m_T\big] .
+\]
+Since every SDF is a nonnegative supermartingale deflator and weak duality gives \(\E_0[Y_T V^m_T] \le \pi_{\sup}(V^m_T)\) for every nonnegative supermartingale deflator \(Y\), all three quantities coincide and are bounded above by \(\calG_k(w_0,\underline s^2T) < 1\) by \Cref{lem:extinction}(a). Because \(\pi_{\sup}(V^m_T) < 1 = V^m_0\), rescaling the superreplicating portfolio by \(1/\pi_{\sup}(V^m_T) > 1\) yields a nonnegative self-financing strategy starting from \(1\) that strictly dominates \(V^m_T\) a.s.\ (relative arbitrage on \([0,T]\)). When \(V^m\) is a buy-and-hold portfolio of primary assets, its failure of maximality implies that the market has a strong bubble in the sense of \citet[Definition~3.1, Theorem~3.7 and Corollary~4.7]{HerdegenSchweizer2016}.
+
+If in addition the filtration is generated by \(B\) and \(\sigma_t\) is invertible, martingale representation implies every SDF satisfies \(dZ/Z = -\lambda^\top dB\) with \(\sigma\lambda = b\), so \(\lambda = \sigma^{-1}b\) and \(Z = 1/W^\rho\) is the only SDF. The positive martingale \(\Lambda_t = \E_t[Z_TV^m_T]\) has a representation \(d\Lambda = \xi^\top dB\), and the strategy with initial capital \(\Lambda_0 = \E_0[Z_TV^m_T]\) and risky weights \(\pi_t = (\sigma_t^\top)^{-1}(\lambda_t + \xi_t/\Lambda_t)\) has the positive value \(\Lambda/Z\) and delivers \(V^m_T\) exactly at \(T\).
 \end{proof}
+
+In the F{\"o}llmer-measure theory of strict local martingales \citep[Theorem~2.1 and Definition~4.1]{KardarasKreherNikeghbali2015}, the martingale defect \(1 - \E_0[Z_TV^m_T]\) is the probability under the F{\"o}llmer measure associated with \(ZV^m\) that the active wealth share reaches zero before \(T\); \Cref{lem:extinction} bounds this probability uniformly away from zero across all deflators without constructing an individual F{\"o}llmer measure for each one.
 
 \begin{remark}[An economy with a uniform gap and a risk-neutral measure]\label{rem:levered_passive}
 The condition in \Cref{thm:fundamental}(b) cannot be dropped. Let the money account have zero interest, let one stock be outstanding, and let its price \(S\) solve
@@ -310,7 +313,7 @@ As \((1-w)^2/w \ge 1/w-2\), the left side is at least \(\underline s^2T(\E[U]-2)
 \end{proof}
 
 The stopping argument in (b) is that of \citet[Theorem~1]{ElworthyLiYor1997} and
-\citet[Theorem~1]{Takaoka2003}. If \(U_0\) is integrable, Takaoka's theorem, applied to \(U_t-U_0\), covers
+\citet[Theorem~1]{Takaoka2003}; see also \citet[Theorem~A.1]{CoxHobson2005} and, for the zero-flow constrained scalar diffusion \(\lambda_t = 1/w_t - 1\), \citet[Lemma~A.2]{Hugonnier2012}. If \(U_0\) is integrable, Takaoka's theorem, applied to \(U_t-U_0\), covers
 (b) directly; see his Remark~(ii). The equivalence between uniform integrability
 and a vanishing tail constant goes back to \citet{AzemaGundyYor1980}. Within a steady
 state, the maximum is infinite in expectation even if the gap closes or prices jump,
@@ -688,7 +691,7 @@ expectations contradicts stationarity unless the mean is infinite.
 
 The condition is the first-order condition of an unconstrained log investor.
 It holds if every period has finitely many outcomes and no arbitrage, where the optimum is
-interior. In such markets every nonnegative local martingale is a martingale, so a
+interior. In such markets every nonnegative finite-horizon local martingale with integrable initial value is a true martingale (\citealp[Theorem~47 and Corollary~7]{Protter2013}; \citealp[Proposition~4.3]{HerdegenSchweizer2016}), so a
 risk-neutral measure exists and \Cref{thm:fundamental}(a) has no counterpart. The
 infinite expected maximum remains, but for a different reason: the mean at a single
 date is already infinite. If the gap volatility \(s_t\) is bounded away from zero,

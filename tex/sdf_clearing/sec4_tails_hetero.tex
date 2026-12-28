@@ -1,0 +1,161 @@
+% ==============================================================================
+% SECTION 4: TAIL EXPONENTS AND HETEROGENEOUS ACTIVE INVESTORS
+% ==============================================================================
+\section{Tail Exponents and Heterogeneous Active Investors}\label{sec:tails}
+
+We now relax the assumption that active capital holds the exact growth-optimal portfolio and allow both constant-fraction deviations and heterogeneous active investors.
+
+\subsection{Tail Exponents}\label{subsec:tails}
+
+We now let active capital deviate from the GOP. It holds the fraction \(f_t\) of the
+GOP, \(a_t = f_t\,c_t^{-1}b_t\), as an investor with constant relative risk aversion \(1/f\) would in the
+absence of hedging demand. The fraction may vary with the state as long as it settles down when active
+capital becomes scarce.
+
+\begin{theorem}[Tail exponents of the active share]\label{thm:critical}
+Let \(a_t = f_tc_t^{-1}b_t\) with \(1/f_t\) bounded and
+\(|1/f_t - 1/f| \le K w_t^{\varepsilon}\) for constants \(f > 0\), \(K\) and
+\(0 < \varepsilon \le 1\). Let \(|\nu_t|\) and \(|\sigma_t^\top m_t|\) be bounded and
+\(0 < \underline s \le s_t \le \bar s\). Suppose the joint law of
+\((w_t,\nu_t,f_t,\sigma_t^\top m_t,\sigma_t^\top p_t)\) does not depend on \(t\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item Then \(f \le 2\). No steady state exists for \(f > 2\).
+  \item For \(f < 2\) there are constants \(0 < C_1 \le C_2\) and \(C_3 > 0\) such that, as
+    \(x \downarrow 0\),
+    \begin{equation}\label{eq:two_indices}
+      C_1\,x^{2/f+1} \le \Plaw(w_t < x) \le C_2\,x^{2/f+1},
+      \qquad
+      \Plaw\Big(\min_{t\le T}w_t \le x\Big) \sim C_3\,T\,x^{2/f-1}.
+    \end{equation}
+    For \(f = 2\) the second probability is of order \(T/\log(1/x)\).
+  \item \(\E[\max_{t\le T}1/w_t] < \infty\) if and only if \(f < 1\).
+\end{enumerate}
+In the tree economy with constant \(\nu > 0\) and \(f_t \equiv f\), a steady state exists if and only if
+\(f \le 2\). For \(f > 2\) active capital is wiped out in finite time with probability one, and the economy ends there.
+\end{theorem}
+
+The exponents depend on the fraction alone (\Cref{fig:critical}(a)). The number of assets, their covariances, the flow and
+the behavior of passive capital enter only through the constants. On a date and within a period, the exponents
+differ by two, because the time that active capital spends at a share of order \(x\) is of order \(x^2\).
+The GOP is the boundary between finite and infinite expected maxima, and at more than twice the GOP active capital cannot
+persist, although premia rise without bound as it shrinks. On a date and with a gap whose volatility varies within bounds, only the
+order of the tail is determined. In the literature, power laws for wealth
+usually come from multiplicative shocks with an exponent that solves an equation in the parameters of the model
+\citep{BeareToda2022}; for instance, in \citet[Proposition~5]{KondorVayanos2019}, CARA hedgers absorb risk as arbitrageur wealth vanishes, leaving multiplicative wealth dynamics near zero with a parameter-dependent lower-tail exponent. Here the clearing condition makes the volatility of \(\log w\) proportional to
+\(1/w\), and the parameters drop out.
+
+
+\subsection{Heterogeneous Active Investors}\label{subsec:hetero}
+
+Which fraction governs the tail if active investors differ? Two forces work against
+each other. In the long run, growth-optimal capital outgrows every other constant
+fraction. In a trough, the most cautious investors lose least. The next result shows that on any finite
+horizon the second force determines the extremes, however small the cautious investor is.
+
+\begin{theorem}[The most cautious investor sets the tail]\label{thm:cautious}
+Let \(\nu_t \le \bar\nu\) with \(\bar\nu \ge 0\) and \(|\sigma_t^\top m_t| \le \bar m\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Upper bound.} Let one active investor with the share \(z_0 > 0\) of total wealth hold the
+    constant fraction \(g \in (0,1]\) of the GOP and lose money at the relative rate \(\nu_t\). If
+    \(g < 1\), let the premium of the market portfolio be nonnegative, \(m_t^\top b_t \ge 0\). Whatever all other investors hold, with
+    \(\alpha = 2/g-1\) and \(C_g = \alpha\big[\bar\nu + (1-g)\bar m^2/g\big]\),
+    \begin{equation}\label{eq:cautious_upper}
+      \Plaw_0\Big(\min_{t\le T}w_t \le x\Big) \;\le\; e^{C_gT}\Big(\frac{x}{z_0}\Big)^{\!\alpha},
+      \qquad 0 < x \le z_0 ,
+    \end{equation}
+    and for \(g < 1\)
+    \begin{equation}\label{eq:cautious_mean}
+      \E_0\Big[\max_{t\le T}\frac1{w_t}\Big] \;\le\;
+      \frac{2-g}{2(1-g)}\;\frac{e^{(\bar\nu+(1-g)\bar m^2/g)\,T}}{z_0} \;<\; \infty .
+    \end{equation}
+  \item \emph{Lower bound.} Let active capital consist of finitely many investors with positive wealth and constant fractions, the smallest
+    of which is \(g \in (0,1]\), and with common outflow rates. Let \(|\nu_t| \le \bar\nu\) and \(0 < \underline s \le s_t \le \bar s\). Then there is
+    a constant \(c_T > 0\) with
+    \begin{equation}\label{eq:cautious_lower}
+      \Plaw_0\Big(\min_{t\le T}w_t \le x\Big) \;\ge\; c_T\,x^{\alpha}, \qquad 0 < x < w_0 .
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+An investor with one percent of wealth and half the growth-optimal position is enough to make the expected
+maximum finite. \citet{CvitanicJouiniMalamudNapp2012} show in a market with several agents that the one with the highest
+individual price of risk dominates in extreme states. \Cref{thm:cautious} turns this principle into an exponent and a
+bound with explicit constants, for any number of assets and in the presence of passive capital. The caveat is quantitative. The bound
+\eqref{eq:cautious_mean} is inversely proportional to the wealth of the cautious investor and diverges as
+\(g \to 1\). For \(g = 0.5\), \(z_0 = 1\%\), \(\nu = 2\%\) and \(\sigma = 16\%\) it equals \(237\) at ten years, and for
+\(g = 0.99\) it exceeds \(6{,}000\). The theorem concerns extreme shares. It implies no ordering of the slopes that one would measure at moderate ones, where
+a small cautious investor changes little (\Cref{fig:critical}(b)).
+
+The ordering is reversed when time goes to infinity first.
+
+\begin{theorem}[Selection and late maxima]\label{thm:selection}
+In the tree economy with constant \(\nu > 0\), let active capital consist of investors with positive initial wealth and constant fractions
+\(f_1,\dots,f_n \in (0,2)\), exactly one of them equal to one, and with common outflow rates.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item Active capital is never wiped out, and the share of active capital held by the growth-optimal
+    investor converges to one almost surely.
+  \item For every \(T > 0\), \(\displaystyle\lim_{t\to\infty}\E_0\Big[\max_{t\le u\le t+T}\frac1{w_u}\Big] = \infty\), although
+    this expectation is finite for every \(t\) if some \(f_i < 1\).
+\end{enumerate}
+\end{theorem}
+
+Part (a) is an instance of a classical result: growth-optimal capital outgrows all other
+strategies \citep{Kelly1956,BlumeEasley2006,EvstigneevHensSchenkHoppe2008,KaratzasKardaras2007}. Survival and price impact are
+distinct, as \citet{KoganRossWangWesterfield2006,KoganRossWangWesterfield2017} and \citet{CvitanicMalamud2011} stress, and a
+model with entry or recursive preferences can sustain heterogeneity forever
+\citep{GarleanuPanageas2015,Borovicka2020}. Part (b) adds that the two limits do not commute. At every date the
+cautious investors keep the expected maximum finite, and over time their protection vanishes. The process is slow. With
+fractions \(0.5\), \(1\) and \(1.5\) and equal initial wealth, the growth-optimal investor holds \(90\%\) of
+active capital after \(500\) years. On economic horizons, the composition of
+active capital is a state variable in its own right, and an asset pricing theory that aggregates it away
+loses exactly the information that decides whether extreme prices of risk have a finite mean.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.8cm,
+  xlabel={Fraction \(f\) of the GOP},
+  ylabel={Tail exponent},
+  title={(a) Tail Exponents},
+  xmin=0.4, xmax=2.4, ymin=0, ymax=6,
+  legend pos=north east,
+]
+  \addplot[labInk, line width=1.1pt, domain=0.4:2, samples=120] {2/x+1};
+  \addlegendentry{On a given date, \(2/f+1\)}
+  \addplot[labIndigo, line width=1.1pt, domain=0.4:2, samples=120] {2/x-1};
+  \addlegendentry{Within a period, \(2/f-1\)}
+  \addplot[labSlate, dashed, line width=0.8pt, forget plot] coordinates {(0.4,1) (2.4,1)};
+  \addplot[labSlate, dotted, line width=1.0pt, forget plot] coordinates {(2,0) (2,6)};
+  \addplot[labIndigo, only marks, mark=*, mark size=2.2pt, forget plot] coordinates {(1,1)};
+  \addplot[labInk, only marks, mark=o, mark size=2.0pt, forget plot] table[x=f, y=Date] {\datdir/fig_sec5_indices.dat};
+  \addplot[labIndigo, only marks, mark=o, mark size=2.0pt, forget plot] table[x=f, y=Peak] {\datdir/fig_sec5_indices.dat};
+  \node[font=\scriptsize, text=labIndigo, anchor=south west] at (axis cs:1.02,1.05) {GOP};
+  \node[font=\tiny, text=labSlate, anchor=north west, align=left] at (axis cs:0.40,1.0) {infinite expected\\[-1pt]maximum};
+  \node[font=\tiny, text=labSlate, anchor=west, align=left] at (axis cs:2.01,2.6) {no steady\\[-2pt]state};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  labaxis,
+  width=0.44\textwidth, height=5.8cm,
+  xlabel={Active share \(x\)},
+  ylabel={Probability within ten years},
+  title={(b) A Cautious Minority},
+  xmin=4.5e-5, xmax=0.12, ymin=1e-12, ymax=1,
+  ytick={1e-12,1e-9,1e-6,1e-3,1},
+  legend pos=south east,
+]
+  \addplot[labInk, line width=1.1pt] table[x=x, y=GOP] {\datdir/fig_sec5_pool.dat};
+  \addlegendentry{GOP only}
+  \addplot[labIndigo, dashed, line width=1.1pt] table[x=x, y=One] {\datdir/fig_sec5_pool.dat};
+  \addlegendentry{\(1\%\) at half the GOP}
+  \addplot[labSlate, dotted, line width=1.3pt] table[x=x, y=Ten] {\datdir/fig_sec5_pool.dat};
+  \addlegendentry{\(10\%\) at half the GOP}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Tail behavior of the active share in the tree economy. Panel~(a): exponents of \Cref{thm:critical}. An exponent of at most one within a period means an infinite expected maximum. Circles are computed from the exact steady state. Panel~(b): probability that the active share, \(30\%\) at the start, falls to \(x\) within ten years if all active capital holds the GOP, and if investors with \(1\%\) or \(10\%\) of total wealth hold half of it. The slopes approach one and three.}
+\label{fig:critical}
+\end{figure}
+

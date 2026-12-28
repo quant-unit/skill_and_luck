@@ -1,0 +1,759 @@
+% ==============================================================================
+% SECTION 4: LAYER II — NUMERAIRE-FREE PRIMAL GROWTH VALUATION
+% ==============================================================================
+\section{Layer~II: Num{\'e}raire-Free Primal Valuation under \texorpdfstring{\(\Plaw\)}{P} and Ambiguity}\label{sec:layer2}
+
+Layer~II derives the prices at which an institution with finite capital is willing to
+trade, and it does so under the physical measure. The step from \(\Qlaw\) to \(\Plaw\)
+carries a danger of its own, \emph{num{\'e}raire circularity}. A pricing formula that
+takes the true growth-optimal portfolio \(S_T^*(\Plaw_0)\) as an input, while admitting
+uncertainty over \(\Plaw \in \calP(\varepsilon)\), depends on an unobservable
+\(\Plaw_0\)-dependent deflator. It thereby reintroduces the object that it was meant to
+replace.
+
+We construct two operators. \Cref{subsec:finite_cap} defines prices through the
+\emph{worst-case compound growth of finite capital \(W_0 > 0\)} on a finite state space,
+with no external num{\'e}raire and no utility parameter. Inverse-GOP pricing and a
+convex charge for size are then results and not assumptions.
+\Cref{subsec:benchmarked_risk,subsec:dynamic_consistency} construct a \emph{normalized
+benchmarked convex risk functional} that is anchored at the saddle point of the first
+operator. It extends Conic Finance to execution costs with finite capacity, admits
+unbounded payoffs and closed-form hedges, and satisfies a strongly time-consistent
+recursion over many periods. The two operators agree in limits that we state explicitly.
+In general they are distinct.
+
+\subsection{Growth Valuation on Finite Capital}\label{subsec:finite_cap}
+
+Let an institution hold finite initial capital \(W_0 > 0\) on a \emph{finite}
+probability space \((\Omega, 2^\Omega, \Plaw_0)\) with full support,
+\(\Plaw_0(\{\omega\}) > 0\) for all \(\omega \in \Omega\). Its uncertainty about the
+physical law is described by the compact convex Kullback--Leibler ball
+\begin{equation}\label{eq:kl_ball}
+  \calP(\varepsilon) \;\equiv\; \Big\{ \Plaw \ll \Plaw_0 \;:\; \DKL(\Plaw \,\|\, \Plaw_0) \le \varepsilon \Big\},
+  \qquad \varepsilon \ge 0.
+\end{equation}
+Liquid tradeable hedging payoffs \(Y_T \in \R^K\) trade at \(p_0 \in \R^K\)
+alongside the funding operator \(\calB_0\) from \Cref{def:funding} and a
+proper, closed, convex execution cost \(C:\R^K \to [0,\infty)\) with
+\(C(0) = 0\), such as
+\begin{equation}\label{eq:friction_cost}
+  C(\theta) \;=\; \sum_{k=1}^K \phi_k |\theta_k| \;+\; \frac{1}{2}\,\theta^\top \Lambda \theta,
+  \qquad \phi_k \ge 0,\quad \Lambda \succ 0.
+\end{equation}
+For initial cash endowment \(W\) and hedge \(\theta \in \R^K\), terminal
+wealth before delivering an external obligation is
+\(W_T(W,\theta) \equiv \calB_0(W - \theta^\top p_0 - C(\theta)) + \theta^\top Y_T\).
+Admissible hedges respect a solvency floor \(\underline{W} \ge 0\). Initial capital is
+feasible, \(\calB_0(W_0) > \underline{W}\), so that \(\theta = 0\) is strictly interior:
+\begin{equation}\label{eq:adm_solvency}
+  \Theta_{\mathrm{adm}}(W, qX) \;\equiv\;
+  \begin{cases}
+    \big\{\theta \in \R^K : W_T(W,\theta) - qX \ge \underline{W} \text{ on }\Omega\big\}, & \text{if } \underline{W} > 0, \\[3pt]
+    \big\{\theta \in \R^K : W_T(W,\theta) - qX > 0 \text{ on }\Omega\big\}, & \text{if } \underline{W} = 0.
+  \end{cases}
+\end{equation}
+For \(\underline{W} > 0\) the constraint set is closed, and \(\log(\cdot)\) is finite and
+continuous up to the boundary. For \(\underline{W} = 0\) the barrier
+\(\log(0^+) = -\infty\) keeps every maximizing sequence bounded away from zero in all
+states of positive probability. We do not assert existence for infinite \(\Omega\) with
+\(\underline{W} = 0\), which requires separate hypotheses of uniform integrability and
+compactness.
+
+\begin{definition}[Growth-Equivalent Ask and Bid Prices]\label{def:growth_primal}
+Define the institution's baseline attainable worst-case log-growth rate on
+capital \(W_0\) by
+\begin{equation}\label{eq:robust_growth_rate}
+  g^*(W_0;\, \calP(\varepsilon))
+  \;\equiv\; \sup_{\theta \in \Theta_{\mathrm{adm}}(W_0, 0)}
+             \inf_{\Plaw \in \calP(\varepsilon)}
+             \E^{\Plaw}\!\left[\log\frac{W_T(W_0,\theta)}{W_0}\right].
+\end{equation}
+For any contingent claim \(X\) of block size \(q > 0\), the \emph{primal
+growth-equivalent ask price} \(\Pi_{\mathrm{G}}^+(X; q, W_0)\) is the
+minimum cash compensation \(c \in \R\) ensuring that delivering \(qX\) does
+not degrade the institution's worst-case compound growth rate:
+\begin{align}\label{eq:growth_primal_def}
+  \Pi_{\mathrm{G}}^+(X; q, W_0)
+  \;\equiv\; \inf\Bigg\{ c \in \R \;:\;
+    &\sup_{\theta \in \Theta_{\mathrm{adm}}(W_0+c,\, qX)}
+     \inf_{\Plaw \in \calP(\varepsilon)}
+     \E^{\Plaw}\!\left[\log\frac{W_T(W_0+c,\theta) - qX}{W_0}\right] \nonumber\\
+    &\qquad \ge\; g^*(W_0;\, \calP(\varepsilon))
+  \Bigg\},
+\end{align}
+with bid price \(\Pi_{\mathrm{G}}^-(X; q, W_0) \equiv -\Pi_{\mathrm{G}}^+(-X; q, W_0)\)
+and per-unit quotes \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0) \equiv \Pi_{\mathrm{G}}^{\pm}(X; q, W_0)/q\).
+\end{definition}
+
+The ask price is the compensation that leaves the institution's worst-case growth rate
+intact, and it meets Desiderata~\textbf{(D1)--(D4)} by construction. Because
+\(\log(u) = -\infty\) for \(u \le 0\), solvency needs no separate enforcement: an obligation
+that threatens insolvency in some state requires enough cash \(c\) to meet it there. The
+growth-optimal portfolio and the worst-case law are not inputs either. They are determined
+jointly, as a minimax saddle point. The logarithm enters as the growth rate of capital.
+The resulting decisions coincide with those of an investor with logarithmic utility, but no
+preference parameter is left to be calibrated.
+
+\begin{theorem}[Endogenous Saddle-Point Deflator and Survival]\label{thm:finite_cap_exist}
+Work on a finite probability space \((\Omega, 2^\Omega, \Plaw_0)\) with
+\(\Plaw_0(\{\omega\}) > 0\) for all \(\omega \in \Omega\), symmetric
+funding \(\calB_0(a) = R_f\,a\), \(R_f > 0\), and
+feasible initial capital \(W_0 > \underline{W}/R_f\). Assume that either
+\textup{(i)} the frictionless market admits no arbitrage under \(\Plaw_0\)
+with non-redundant \(Y_T - R_f p_0\), or \textup{(ii)} the convex cost \(C\)
+is \emph{superlinear} (\(\lim_{\|\theta\|\to\infty} C(\theta)/\|\theta\| = +\infty\);
+mere coercivity is insufficient when \(Y_T - R_f p_0\) has an arbitrage
+exceeding linear slope).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Existence, liability convexity, and survival.} The saddle
+    problem \eqref{eq:robust_growth_rate} admits a minimax saddle point
+    \((\theta^*, \Plaw^*) \in \Theta_{\mathrm{adm}}(W_0,0) \times \calP(\varepsilon)\)
+    with finite \(g^*(W_0;\calP(\varepsilon))\) and optimal terminal wealth
+    \(W_T^* = W_T(W_0,\theta^*)\) satisfying \(W_T^* \ge \underline{W}\)
+    (\(W_T^* > 0\) when \(\underline{W} = 0\)). The primal ask functional
+    \(\Pi_{\mathrm{G}}^+(X; q, W_0)\) is monotone in \(X\), \emph{convex in
+    the total liability \(qX\)} (and hence separately convex in \(X\) for
+    fixed \(q\) and in \(q\) for fixed \(X\)), satisfies
+    \(\Pi_{\mathrm{G}}^+(0; q, W_0) = \Pi_{\mathrm{G}}^-(0; q, W_0) = 0\) and
+    \(\Pi_{\mathrm{G}}^-(X; q, W_0) \le \Pi_{\mathrm{G}}^+(X; q, W_0)\), and
+    equals \(+\infty\) whenever no finite cash-and-hedge pair satisfies
+    \eqref{eq:adm_solvency}.
+  \item \emph{The endogenous deflator.}
+    Let \(\Phi(\theta,\Plaw) \equiv \E^{\Plaw}[\log(W_T(W_0,\theta)/W_0)]\)
+    and let
+    \(\calP_{\mathrm{sp}}(0) \equiv \argmin_{\Plaw\in\calP(\varepsilon)}\sup_{\theta\in\Theta_{\mathrm{adm}}(W_0,0)}\Phi(\theta, \Plaw)\)
+    denote the nonempty compact convex set of baseline saddle-point measures.
+    Assume that the baseline optimum satisfies strict interior solvency
+    \(\min_{\omega\in\Omega} W_T^*(\omega) > \underline{W}\) and that
+    \(\theta^*\) is the unique maximizer of \(\Phi(\cdot, \Plaw^*)\) for
+    every \(\Plaw^* \in \calP_{\mathrm{sp}}(0)\) (which holds automatically
+    whenever \(C\) is strictly convex, or whenever no nontrivial combination of the payoffs \(Y_T\) is
+    riskless and \(\varepsilon < \min_{\omega\in\Omega}\big[-\log\big(1-\Plaw_0(\{\omega\})\big)\big]\),
+    which is the condition under which every \(\Plaw \in \calP(\varepsilon)\) has full support). Then the
+    marginal per-unit ask and bid quotes at \(q \downarrow 0\) satisfy
+    \begin{equation}\label{eq:endog_deflator}
+      \lim_{q\downarrow 0} \pi_{\mathrm{G}}^+(X; q, W_0)
+      = \sup_{\Plaw^* \in \calP_{\mathrm{sp}}(0)} \frac{\E^{\Plaw^*}[X / W_T^*]}{\E^{\Plaw^*}[R_f / W_T^*]},
+      \quad
+      \lim_{q\downarrow 0} \pi_{\mathrm{G}}^-(X; q, W_0)
+      = \inf_{\Plaw^* \in \calP_{\mathrm{sp}}(0)} \frac{\E^{\Plaw^*}[X / W_T^*]}{\E^{\Plaw^*}[R_f / W_T^*]}.
+    \end{equation}
+    In particular, any riskless payoff (\(X \equiv 1\)) is priced identically
+    at \(1/R_f\) even with frictions \(C > 0\) and ambiguity
+    \(\varepsilon > 0\); in the frictionless limit (\(C \equiv 0\)), the
+    interior Euler identity \(\E^{\Plaw^*}[R_f / W_T^*] = 1/W_0\) reduces
+    \eqref{eq:endog_deflator} directly to inverse-GOP pricing
+    \(W_0\E^{\Plaw^*}[X / W_T^*]\). (If instead a positive floor
+    \(\underline{W} > 0\) binds on some state \(\omega\), non-negative KKT
+    boundary multipliers add to the denominator and numerator of
+    \eqref{eq:endog_deflator}.)
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sharpness of the Hypotheses]\label{rem:layer2_sharpness}
+Five examples show that the hypotheses of \Cref{thm:finite_cap_exist} cannot simply be
+dropped.
+
+\emph{Closed floors.} With a positive floor \(\underline{W} > 0\), an \emph{open} solvency
+constraint can exclude the optimizer. For \(W_0 = R_f = p_0 = 1\), \(C = 0\),
+\(\varepsilon = 0\), \(Y = (0, 2)\) with \(\Plaw_0 = (0.1, 0.9)\), and
+\(\underline{W} = 1/2\), one finds \(g'(\theta) = (0.8 - \theta)/(1-\theta^2) > 0\) on
+\((-1/2, 1/2)\). The optimum \(\theta^* = 1/2\) lies on the boundary, where KKT multipliers
+modify \eqref{eq:endog_deflator}.
+
+\emph{Superlinear costs.} With \(Y \equiv 3\), \(p_0 = R_f = 1\) and the merely coercive cost
+\(C(\theta) = |\theta|\), wealth \(W_T = 1 + \theta\) is unbounded for \(\theta > 0\) and
+\(g^* = +\infty\).
+
+\emph{Finite state spaces.} On an infinite state space, \(W_T^* > 0\) a.s.\ without
+\(\operatorname{ess\,inf} W_T^* > 0\) permits boundary optima at which the Euler equality
+fails. For \(Y_T \in [0,1]\) with density \(3y^2\), \(R_f = 1\), \(p_0 = 0.1\), \(W_0 = 1\),
+\(C \equiv 0\) and \(\varepsilon = 0\), admissibility forces \(\theta \le 10\), and
+\(g'(10^-) = +0.085 > 0\) implies \(\theta^* = 10\) with \(W_T^* = 10Y_T > 0\) a.s. Then
+\(\E[1/W_T^*] = 0.15 \neq 1\) and \(\E[Y_T/W_T^*]/\E[1/W_T^*] = 2/3 \neq 0.1\).
+
+\emph{Saddle-point measures.} The set \(\calP_{\mathrm{sp}}(0)\) cannot be replaced by the
+inner minimizers \(\argmin_{\Plaw\in\calP(\varepsilon)}\E^{\Plaw}[\log(W_T^*/W_0)]\) when
+\(W_T^*\) is degenerate. In a symmetric three-state market with \(Y_T = (0.5, 1.0, 1.5)\),
+\(p_0 = 1.0\), \(R_f = 1\) and \(\varepsilon = 0.05 < \log 3\), the optimum
+\(\theta^* = 0\) gives \(W_T^* \equiv 1\). Every \(\Plaw\in\calP(\varepsilon)\) then minimizes
+the inner objective, and \(Y_T\) would be priced at \(1.1283 > 1\). The restriction to
+\(\calP_{\mathrm{sp}}(0) = \{\Plaw\in\calP(\varepsilon) : \E^{\Plaw}[Y_T] = 1\}\) gives the
+correct ask \(1.000000\).
+
+\emph{Full support.} To remove a state from the support, a law has to be conditioned on the other states, which costs \(-\log(1-\Plaw_0(\{\omega\}))\)
+and is much cheaper than concentrating on a single state. With four equally likely states,
+\(Y_T = (0,1,1,2)\), \(p_0 = R_f = W_0 = 1\), \(C \equiv 0\) and \(\underline{W} = 0\), the threshold is \(\log\tfrac{4}{3} = 0.288\). The robust optimum is
+\(\theta^* = 0\) for every \(\varepsilon\). At \(\varepsilon = 0.7\) the ball contains the law that assigns probability \(\tfrac{1}{2}\) to each of the two middle states. It is a saddle-point law, every
+admissible hedge is optimal under it, and \(\theta^*\) is no longer the unique maximizer. For the law with probability \(\tfrac{1}{3}\) on each of the last three states, the
+supremum over hedges is not attained.
+\end{remark}
+
+\begin{theorem}[Finite-Capital Volatility Drag]\label{thm:finite_cap_expand}
+Specialize \Cref{thm:finite_cap_exist} to zero epistemic ambiguity
+(\(\varepsilon = 0\), singleton \(\Plaw_0\)) and zero explicit impact
+(\(C \equiv 0\)), letting \(R_T^* \equiv W_T^*/W_0\) be the endogenous
+frictionless growth-optimal return with a strict positive buffer above the
+actual solvency floor, \(\min_{\omega\in\Omega} W_T^*(\omega) > \underline{W}\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Second-order law over one period.} For a claim \(X\) with
+    \(c_1 \equiv \E^{\Plaw_0}[X / R_T^*]\), define the
+    \(L^2(\Plaw_0)\)-optimal marginal hedge
+    \(\delta_1^* \equiv \argmin_{\delta\in\R^K}\E^{\Plaw_0}\!\big[\big((X - R_f c_1 - \delta^\top(Y_T - R_f p_0))/R_T^*\big)^2\big]\)
+    and the hedged unspanned residual
+    \(X_\perp^{\mathrm{hedged}} \equiv X - R_f c_1 - \delta_1^{*\top}(Y_T - R_f p_0)\).
+    Then for every finite balance sheet \(W_0 \in (0,\infty)\),
+    \begin{equation}\label{eq:finite_cap_drag}
+      \pi_{\mathrm{G}}^{\pm}(X; q, W_0)
+      \;=\; \underbrace{\E^{\Plaw_0}\!\left[\frac{X}{R_T^*}\right]}_{\text{Endogenous GOP price}}
+            \;\pm\; \underbrace{\frac{q}{2\,W_0}\,\E^{\Plaw_0}\!\left[\left(\frac{X_\perp^{\mathrm{hedged}}}{R_T^*}\right)^2\right]}_{\text{Finite-capital volatility-drag spread}}
+            \;+\; O\!\left(\frac{q^2}{W_0^2}\right).
+    \end{equation}
+  \item \emph{Continuous-time semimartingale specialization of
+    \citet{KramkovSirbu2006}.} Let a general semimartingale market satisfy
+    NFLVR, finite indirect utility \(u(W_0) < \infty\)
+    (\citealp{KramkovSirbu2006}, Eq.~(19)) over the admissible nonnegative
+    wealth class \(\mathcal{X}(W_0)\) with normalized traded-gain space, and
+    Assumptions~1, 3, and~4 of \citet{KramkovSirbu2006} for a book of \(m\)
+    contingent claims \(X = (X_1,\dots,X_m)^\top\) with position vector
+    \(q \in \R^m\). Let
+    \(\E_t^{\Plaw_0}[X / R_T^*] = c_1 - \widehat{M}_t + \widehat{N}_t\)
+    be the physical-measure \(\Plaw_0\) Kunita--Watanabe decomposition
+    orthogonal to the space \(\calM^2(\Plaw_0)\) of \(R^*\)-discounted
+    wealth martingales, with residual covariance matrix
+    \((\Sigma_\perp^{\mathrm{KW}})_{ij} \equiv \E^{\Plaw_0}[\langle \widehat{N}^i, \widehat{N}^j \rangle_T]\).
+    Specializing \citet{KramkovSirbu2006} (Theorem~8, Eqs.~(121)--(123), and
+    Theorem~A.1, Eqs.~(138)--(141)) to logarithmic utility (where the
+    risk-tolerance wealth equals \(W_T^*\), the risk-tolerance measure is
+    identically \(\Plaw_0\), and \(-u''(W_0)/u'(W_0) = 1/W_0\)) gives
+    \begin{equation}\label{eq:ks_semimartingale}
+      \Pi_{\mathrm{G}}^{\pm}(X; q, W_0)
+      \;=\; q^\top \E^{\Plaw_0}\!\left[\frac{X}{R_T^*}\right]
+            \;\pm\; \frac{1}{2\,W_0}\,q^\top \Sigma_\perp^{\mathrm{KW}} q
+            \;+\; o(\|q\|^2).
+    \end{equation}
+\end{enumerate}
+For every \emph{unspanned} claim (\(X_\perp^{\mathrm{hedged}} \not\equiv 0\)), finite
+capital \(W_0\) alone opens a spread proportional to \(q / W_0\) between the prices at which the institution would buy and sell. Perfectly replicable claims, riskless cash included
+(\(X_\perp^{\mathrm{hedged}} \equiv 0\)), carry no volatility-drag spread even at finite
+\(W_0\).
+\end{theorem}
+
+The charge has a simple origin. A position of size \(q\) in an unspanned risk adds variance
+of order \((q/W_0)^2\) to the return on capital, and variance lowers the growth rate of a
+multiplicative process by one half of its amount. The quote compensates the institution for
+this loss. A model with utility would read the same spread as risk aversion and calibrate a
+parameter to it. Here the implied absolute risk aversion on unspanned risk is \(1/W_0\), a
+number that can be read off a balance sheet. The Law of One Price is not violated, since it speaks of payoffs that are traded. For a payoff
+that is not, it is silent, and \eqref{eq:finite_cap_drag} says what an institution of a given size should quote.
+
+The next result characterizes the logarithm within the class of utility functions. Within
+this class it is the only objective that distorts physical probabilities in no market.
+
+\begin{corollary}[Uniqueness of Logarithmic Growth]\label{cor:ks_uniqueness}
+Consider the class of regular \(C^2\) strictly increasing, strictly concave
+utilities \(U:(0,\infty) \to \R\) satisfying bounded relative risk aversion
+(\(0 < c_1 \le -w U''(w)/U'(w) \le c_2 < \infty\)) and the Inada solvency
+condition \(U'(0^+) = +\infty\) (as in \citealp{KramkovSirbu2006}, Theorem~7),
+with risk-tolerance measure
+\(d\widehat{\mathbb{R}}(W_0)/d\Plaw_0 = R_T(W_0) U'(W_T^*)/(R_0(W_0) u'(W_0))\),
+where \(R_T(W_0) \equiv -U'(W_T^*)/U''(W_T^*)\). Within this class,
+logarithmic capital growth \(U(w) = a\log w + b\) (\(a > 0\)) is the
+\emph{unique} objective across all finite financial markets that
+simultaneously guarantees:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+  \item strict solvency \(W_T > 0\) a.s.\ via \(U'(0^+) = +\infty\)
+    (unlike wealth-independent CARA valuation in \citealp{Henderson2002},
+    Theorem~5.1);
+  \item universal replicability of the risk-tolerance wealth process
+    \(R(W_0)\) in every finite model (\citealp{KramkovSirbu2006}, Theorem~7),
+    together with the qualitative regularity properties of
+    \citet{KramkovSirbu2006} Theorem~9 (\(p'(W_0) = 0\), symmetry, negative
+    semidefiniteness, and---under Assumptions~1 and~4 for non-redundant
+    unspanned claims---full rank); and
+  \item \emph{no distortion of the physical measure} in the second-order
+    Kunita--Watanabe risk charge: \(\widehat{\mathbb{R}}(W_0) \equiv \Plaw_0\)
+    across every finite market (whereas every non-logarithmic CRRA power
+    utility \(R \neq 1\) distorts physical probabilities via
+    \(d\widehat{\mathbb{R}}/d\Plaw_0 \propto (W_T^*)^{1-R}\) whenever \(W_T^*\)
+    is non-degenerate, \citealp{Henderson2002}, Theorem~4.2).
+\end{enumerate}
+\end{corollary}
+
+\Cref{fig:finite_cap} illustrates the two theorems in a five-state incomplete market
+(\(R_f = 1.03\), \(W_0 = 10.0\), unspanned claim \(X\)). At \(\varepsilon = 0\), bid and ask
+start from the common GOP price \(1.02380483\) and separate with slope
+\(d(\pi_{\mathrm{G}}^+ - \pi_{\mathrm{G}}^-)/dq = 0.00571582\), as
+\eqref{eq:finite_cap_drag} predicts. Closer to the solvency boundary the exact quotes bend
+away from the second-order law. With a second unspanned claim \(X_2\), the matrix in
+\eqref{eq:ks_semimartingale} has the entries
+\(\Sigma_{\perp,11}^{\mathrm{KW}} = 0.057158\), \(\Sigma_{\perp,22}^{\mathrm{KW}} = 0.034848\)
+and \(\Sigma_{\perp,12}^{\mathrm{KW}} = -0.01315555\). The two claims partly hedge each other,
+and a book that sells both is charged less than the sum of its parts. In line with
+\Cref{cor:ks_uniqueness}, the risk-tolerance measure of logarithmic growth coincides with
+\(\Plaw_0\), while a CRRA utility with \(R = 2\) distorts physical probabilities by
+\(0.003216\) nats.
+
+Ambiguity matters most for small positions. With \(\varepsilon = 0.05\), which exceeds the
+minimum calibration divergence of \(0.012975\) nats and makes cash the optimal baseline, bid
+and ask no longer meet as \(q \downarrow 0\). They leave the marginal corridor
+\([0.9655, 1.0874]\), to which finite capital adds its curvature as \(q/W_0\) rises.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block-to-Capital Ratio \(q / W_0\)},
+  ylabel={Per-Unit Quote \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0)\)},
+  title={(a) Finite Capital Only (\(\varepsilon = 0\))},
+  xmin=0, xmax=0.52, ymin=1.005, ymax=1.042,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=qRatio, y=Ask0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Exact primal ask \(\pi_{\mathrm{G}}^+\)}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=qRatio, y=AskLin] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{2nd-order law \eqref{eq:finite_cap_drag}}
+  \addplot[labInk, line width=1.1pt] table[x=qRatio, y=Bid0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Exact primal bid \(\pi_{\mathrm{G}}^-\)}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block-to-Capital Ratio \(q / W_0\)},
+  ylabel={Per-Unit Quote \(\pi_{\mathrm{G}}^{\pm}(X; q, W_0)\)},
+  title={(b) With Ambiguity (\(\varepsilon = 0.05\))},
+  xmin=0, xmax=0.52, ymin=0.935, ymax=1.125,
+  legend style={at={(0.03,0.52)}, anchor=west},
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=qRatio, y=AskRob] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Robust ask (\(\varepsilon = 0.05\))}
+  \addplot[labInk, line width=1.1pt] table[x=qRatio, y=BidRob] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{Robust bid (\(\varepsilon = 0.05\))}
+  \addplot[labSlate, dotted, line width=0.9pt] table[x=qRatio, y=Ask0] {\datdir/fig_finite_cap.dat};
+  \addlegendentry{\(\varepsilon = 0\) ask}
+\end{axis}
+\end{tikzpicture}
+\caption{Growth valuation on finite capital (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}, \(W_0 = 10.0\), no explicit impact). Panel~(a): At \(\varepsilon = 0\), finite capital \(W_0\) alone separates bid and ask, linearly at small \(q/W_0\) according to \eqref{eq:finite_cap_drag} (per-unit ask slope \(0.028579\) in \(q/W_0\)) and convexly at large \(q/W_0\). Panel~(b): KL ambiguity (\(\varepsilon = 0.05\)) opens the marginal corridor \([0.9655, 1.0874]\) at \(q \downarrow 0\), to which finite capital adds curvature.}
+\label{fig:finite_cap}
+\end{figure}
+
+\subsection{Normalized Benchmarked Convex Risk Valuation}\label{subsec:benchmarked_risk}
+
+The logarithmic barrier in \eqref{eq:growth_primal_def} is not additive in cash. This makes
+the growth operator awkward for unbounded payoffs such as Gaussian factor exposures, for
+closed-form hedges and for recursions over many periods. For these purposes we construct a
+second operator, a \emph{normalized benchmarked convex risk functional} in the tradition of
+\citet{FollmerSchied2002} (Theorem~6, Propositions~16 and~20) and \citet{MadanCherny2010}
+(Theorem~2.1).
+
+Anchor the functional at a baseline interior saddle point
+\((\theta^*, \Plaw^*) \in \Theta_{\mathrm{adm}}(W_0,0) \times \calP_{\mathrm{sp}}(0)\)
+from \Cref{thm:finite_cap_exist} (or any fixed positive benchmark deflator
+satisfying the baseline first-order optimality condition). Define the
+\emph{normalized baseline deflator}
+\begin{equation}\label{eq:norm_deflator}
+  \widetilde{M}_* \;\equiv\; \frac{1/W_T^*}{\E^{\Plaw^*}[R_f / W_T^*]},
+  \qquad\text{so that }\;\; \E^{\Plaw^*}[\widetilde{M}_* R_f] \;=\; 1,
+\end{equation}
+the supporting baseline marginal price vector
+\(\tilde{p}_0 \equiv p_0 + g^* = \E^{\Plaw^*}[\widetilde{M}_* Y_T]\) (where
+\(g^* \in \partial C(\theta^*)\) is the subgradient certifying optimality of
+\(\theta^*\) under \(\Plaw^*\); in the frictionless limit \(C \equiv 0\),
+\(g^* = 0\), \(\tilde{p}_0 = p_0\), and \(\widetilde{M}_* = 1/R_T^*\)), and
+the \emph{normalized incremental convex execution cost}
+\begin{equation}\label{eq:inc_cost}
+  \Delta C_{\theta^*}(h) \;\equiv\; C(\theta^* + h) - C(\theta^*) - g^{*\top} h \;\ge\; 0,
+  \qquad h \in \R^K,
+\end{equation}
+which is proper, closed, convex, and satisfies \(\Delta C_{\theta^*}(0) = 0\)
+and \(0 \in \partial \Delta C_{\theta^*}(0)\) (hence its conjugate satisfies
+\(\Delta C_{\theta^*}^*(u) \ge 0\) for all \(u\) with
+\(\Delta C_{\theta^*}^*(0) = 0\)). The institution can also
+trade cash without friction, a position \(h_0 \in \R\) that pays \(R_f\) at the date-\(0\)
+price \(1\), alongside the incremental risky hedges \(h \in \R^K\). The \emph{normalized
+benchmarked primal capital-cost functional} is
+\begin{equation}\label{eq:primal_def}
+  \Pi^+(X; q)
+  \;\equiv\; \inf_{(h_0, h) \in \R \times \R^K}
+  \left\{ h_0 + h^\top \tilde{p}_0 + \Delta C_{\theta^*}(h)
+          + \sup_{\Plaw \in \calP(\varepsilon)}
+            \E^{\Plaw}\!\left[\widetilde{M}_*\big(qX - h_0 R_f - h^\top Y_T\big)\right]
+  \right\},
+\end{equation}
+with bid \(\Pi^-(X;q) = -\Pi^+(-X;q)\) and per-unit quotes
+\(\pi^{\pm}(X;q) = \Pi^{\pm}(X;q)/q\). Two features of the definition matter:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+  \item \emph{Normalization.} Incremental hedges \(h\) are optimized against
+    \(\Delta C_{\theta^*}\) around \(\tilde{p}_0\), so that the cost \(C(\theta)\) of the
+    baseline position is not paid twice. This guarantees \(\Pi^+(0;q) = \Pi^-(0;q) = 0\).
+    Trading \(h_0\) explicitly guarantees \(\Pi^+(1;q) = \Pi^-(1;q) = q/R_f\) for every
+    \(\varepsilon \ge 0\) and convex \(C\).
+  \item \emph{Relation to growth valuation \eqref{eq:growth_primal_def}.} For fixed
+    \(\widetilde{M}_*\) and \(\Delta C_{\theta^*}\), \eqref{eq:primal_def} depends on \(W_0\)
+    only through its baseline anchor \((\theta^*, \Plaw^*)\). Its per-unit quotes at
+    \(q \downarrow 0\) coincide with \eqref{eq:endog_deflator} whenever \(\varepsilon = 0\),
+    or whenever \(W_T^*\) is state-independent, so that \(\widetilde{M}_* \equiv 1/R_f\) and
+    \(\calP_{\mathrm{sp}}(0)\) matches the calibrated KL ball. For general
+    \(\varepsilon > 0\) and non-constant \(W_T^*\), the two operators differ.
+    \eqref{eq:primal_def} optimizes over all cash-calibrated laws in \(\calP(\varepsilon)\)
+    with fixed weights \(\widetilde{M}_*\) and does not solve the nonlinear log-wealth saddle
+    over \(\calP_{\mathrm{sp}}(0)\) again.
+\end{enumerate}
+
+By the variational formula of \citet{DonskerVaradhan1975}, the inner worst-case expectation
+in \eqref{eq:primal_def} is determined by the cumulant generating function of
+\(Z(h_0, h) = \widetilde{M}_*(qX - h_0 R_f - h^\top Y_T)\):
+\begin{equation}\label{eq:dv_formula}
+  \sup_{\Plaw \in \calP(\varepsilon)} \E^{\Plaw}[Z(h_0, h)]
+  \;=\; \inf_{\beta > 0}\; \frac{1}{\beta}
+        \left(\varepsilon + \log \E^{\Plaw_0}\!\left[e^{\beta Z(h_0, h)}\right]\right).
+\end{equation}
+Skewness and tail risk are thus priced through the higher cumulants. Define the
+cash-calibrated family of epistemic deflators
+\begin{equation}\label{eq:norm_deflator_set}
+  \calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)
+  \;\equiv\; \left\{ M_{\Plaw} = \widetilde{M}_*\,\frac{d\Plaw}{d\Plaw_0} \;:\;
+                     \Plaw \in \calP(\varepsilon),\;\;
+                     \E^{\Plaw_0}[M_{\Plaw} R_f] = 1 \right\},
+\end{equation}
+which is always nonempty because \(M_{\Plaw^*} = \widetilde{M}_*(d\Plaw^*/d\Plaw_0)\)
+belongs to \(\calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)\) with
+\(\E^{\Plaw_0}[M_{\Plaw^*} Y_T] = \tilde{p}_0\).
+
+\begin{theorem}[Fenchel--Rockafellar Primal--Dual Inversion]\label{thm:primal_dual}
+Let \(\widetilde{X} \equiv \widetilde{M}_* X\),
+\(\widetilde{Y}_0 \equiv \widetilde{M}_* R_f\), and
+\(\widetilde{Y}_k \equiv \widetilde{M}_* Y_{k,T}\) (\(k=1,\dots,K\)) belong to
+the Orlicz heart \(M^\Phi(\Plaw_0)\) (i.e.,
+\(\E^{\Plaw_0}[e^{\beta(|\widetilde{X}| + |\widetilde{Y}_0| + \|\widetilde{Y}\|)}] < \infty\)
+for all \(\beta > 0\), covering all bounded and Gaussian benchmarked payoffs).
+Let \(\Delta C_{\theta^*}:\R^K \to [0,\infty]\) be the normalized incremental
+cost \eqref{eq:inc_cost} with \(\Delta C_{\theta^*}(0) = 0\),
+\(0 \in \partial \Delta C_{\theta^*}(0)\), and \(\E^{\Plaw^*}[\widetilde{Y}_0] = 1\),
+\(\E^{\Plaw^*}[\widetilde{Y}] = \tilde{p}_0\) for some
+\(\Plaw^* \in \calP(\varepsilon)\). Then \(\Pi^+(X; q)\) in
+\eqref{eq:primal_def} is finite, monotone in \(X\), \emph{convex in the total
+liability \(qX\)} (hence separately convex in \(X\) and in \(q\)), satisfies
+exact zero-claim normalization \(\Pi^+(0; q) = \Pi^-(0; q) = 0\), exact
+riskless-cash pricing \(\Pi^+(1; q) = \Pi^-(1; q) = q/R_f\), and ordering
+\(\Pi^-(X; q) \le \Pi^+(X; q)\), and admits the exact zero-duality-gap
+representation
+\begin{equation}\label{eq:primal_dual}
+  \Pi^+(X; q)
+  \;=\; \sup_{M \in \calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)}
+        \Big\{ q\,\E^{\Plaw_0}[M X] \;-\; \Delta C_{\theta^*}^*\!\big(\E^{\Plaw_0}[M Y_T] - \tilde{p}_0\big) \Big\}.
+\end{equation}
+In particular: \textup{(a)} \(C \equiv 0\) enforces hard calibration
+\(\E^{\Plaw_0}[M Y_T] = p_0\) over \(\calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)\);
+\textup{(b)} \(C(\theta) = \sum_k \phi_k|\theta_k|\) around \(\theta^* = 0\)
+yields the KL-restricted \citet{JouiniKallal1995} consistent-price-system
+bounds \(|\E^{\Plaw_0}[MY_T] - p_0| \le \phi\) (on a finite probability space, and with cash traded without a spread as in
+\eqref{eq:primal_def}, they tend to the unrestricted Jouini--Kallal bounds as \(\varepsilon \to \infty\)); and \textup{(c)}
+quadratic impact \(C(\theta) = \tfrac{1}{2}\theta^\top\Lambda\theta\)
+(\(\Lambda \succ 0\)) yields \(\Delta C_{\theta^*}(h) = \tfrac{1}{2}h^\top\Lambda h\)
+and the finite-capacity quadratic dual penalty
+\(\tfrac{1}{2}(\E^{\Plaw_0}[MY_T] - \tilde{p}_0)^\top \Lambda^{-1}(\E^{\Plaw_0}[MY_T] - \tilde{p}_0)\).
+\end{theorem}
+
+The dual problem shows what is left of the discount factor. Without frictions, only kernels
+that reproduce every traded price are admitted. With price impact, a kernel may misprice the
+hedges, at the cost \(\Delta C_{\theta^*}^*\), which is the largest profit net of execution
+costs that its own mispricing would allow. The maximizing kernel depends on the claim, on its
+size and on the benchmark. It is the multiplier of an institution's hedging problem and not a
+primitive of the market.
+
+\begin{remark}[KL Acceptability and the Non-Conic Law of Two Prices]\label{rem:kl_acceptability}
+Define the \emph{epistemic KL acceptability index} on benchmarked payoffs
+\(\widetilde{Z} = \widetilde{M}_* Z\) piecewise by
+\begin{equation}\label{eq:alpha_kl}
+  \alpha_{\mathrm{KL}}(\widetilde{Z})
+  \;\equiv\; \begin{cases}
+    +\infty, & \text{if } \widetilde{Z} \ge 0 \;\;\Plaw_0\text{-a.s.}, \\[3pt]
+    \sup_{\beta \ge 0}\!\left(-\log\E^{\Plaw_0}\!\left[e^{-\beta\widetilde{Z}}\right]\right),
+             & \text{if } \Plaw_0(\widetilde{Z} < 0) > 0,
+  \end{cases}
+\end{equation}
+which equals \(\sup\{\varepsilon \ge 0 : \inf_{\Plaw\in\calP(\varepsilon)}\E^{\Plaw}[\widetilde{Z}] \ge 0\}\)
+whenever \(\E^{\Plaw_0}[\widetilde{Z}] \ge 0\) (and \(0\) when
+\(\E^{\Plaw_0}[\widetilde{Z}] < 0\)) and satisfies all four acceptability-index
+axioms of \citet{MadanCherny2010} (Section~2). Its interpretation comes from
+large deviations in the sense of Cram{\'e}r and Sanov and not from a parametric
+distortion such as MINMAXVAR. In the frictionless baseline regime (\(C \equiv 0\), linear hedge subspace),
+\Cref{thm:primal_dual}(a) recovers \citet{MadanCherny2010} (Theorem~2.1 and
+Eqs.~(2.8)--(2.16)) with test measures \(\mathcal{D}_\varepsilon = \calP(\varepsilon)\)
+intersected with cash-and-asset calibrated measures
+\(\mathcal{R} = \{\Plaw : \E^{\Plaw}[\widetilde{Y}_0] = 1,\; \E^{\Plaw}[\widetilde{Y}] = p_0\}\).
+Define the no-good-deal threshold over hedges with nonzero payoff,
+\(\gamma^* \equiv \sup\{\alpha_{\mathrm{KL}}(h^\top(\widetilde{Y} - \widetilde{Y}_0 p_0)) : h^\top(\widetilde{Y} - \widetilde{Y}_0 p_0) \not\equiv 0\text{ }\Plaw_0\text{-a.s.}\}\).
+At the frictionless baseline GOP, \(\E^{\Plaw_0}[\widetilde{Y} - \widetilde{Y}_0 p_0] = 0\)
+and hence \(\gamma^* = 0\), whereas an unspanned claim offered at a discount of \(5\%\) has
+\(\alpha_{\mathrm{KL}} = 0.019339\) nats. (Proportional spreads break this linear hedge
+subspace.) Adding superlinear impact
+\(\Delta C_{\theta^*}\) in \Cref{thm:primal_dual} (or finite capital \(W_0\)
+in \Cref{thm:finite_cap_expand}) breaks scale invariance and extends
+Conic Finance to a \emph{Non-Conic Law of Two Prices}, in which the spread depends on size.
+\end{remark}
+
+\begin{proposition}[Gaussian Quotes and the Hedging Threshold]\label{prop:gaussian_primal}
+Analyze the standalone normalized benchmarked risk functional
+\eqref{eq:primal_def} in the cash-anchored baseline regime
+(\(\widetilde{M}_* R_f \equiv 1\), e.g.\ \(\theta^* = 0\) so \(h_0\) drops
+out by translation invariance and \(\calM_{\mathrm{ep}}^{\mathrm{norm}}(\varepsilon)\)
+spans all of \(\calP(\varepsilon)\)), where benchmarked payoffs
+\((\widetilde{X}, \widetilde{Y}) \equiv (\widetilde{M}_* X, \widetilde{M}_* Y_T) \sim \mathcal{N}(\mu, \Sigma)\)
+under \(\Plaw_0\) with \(\mu_Y = \tilde{p}_0\), \(\Sigma_{YY} \succ 0\), and
+\(\Delta C_{\theta^*}(h) = \tfrac{1}{2}h^\top \Lambda h\) (\(\Lambda \succ 0\)).
+\textup{(}Under the solvency constraint of \eqref{eq:growth_primal_def} an obligation whose residual has unbounded losses after every hedge, such as a
+Gaussian claim that is not spanned, would require infinite collateral. The operator \eqref{eq:primal_def} values it.\textup{)} Let
+\(\theta_{\mathrm{MV}} \equiv \Sigma_{YY}^{-1}\Sigma_{YX}\) and
+\(\sigma_\perp^2 \equiv \sigma_X^2 - \Sigma_{YX}^\top \Sigma_{YY}^{-1}\Sigma_{YX} \ge 0\).
+Then for every \(q > 0\) and \(\varepsilon > 0\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact primal--dual per-unit ask quote:} With
+    \(\tilde{h} = h/q\) and
+    \(\tilde{v}(\tilde{h}) = \sigma_X^2 - 2\tilde{h}^\top\Sigma_{YX} + \tilde{h}^\top \Sigma_{YY}\tilde{h}\),
+    \begin{align}\label{eq:gauss_primal}
+      \pi^+(X; q)
+      &\;=\; \mu_X + \inf_{\tilde{h}\in\R^K}\left\{\frac{q}{2}\,\tilde{h}^\top\Lambda\tilde{h}
+             + \sqrt{2\varepsilon\,\tilde{v}(\tilde{h})}\right\} \nonumber\\
+      &\;=\; \mu_X + \max_{\substack{\Delta m \in \operatorname{range}(\Sigma)\\ \frac{1}{2}\Delta m^\top \Sigma^+ \Delta m \le \varepsilon}}
+             \left\{\Delta m_X - \frac{1}{2q}\,\Delta m_Y^\top \Lambda^{-1}\Delta m_Y\right\},
+    \end{align}
+    where \(\Sigma^+\) denotes the Moore--Penrose pseudoinverse (coinciding
+    with \(\Sigma^{-1}\) for \(\sigma_\perp > 0\), and imposing
+    \(\Delta m_X = \theta_{\mathrm{MV}}^\top \Delta m_Y\) with
+    \(\tfrac{1}{2}\Delta m_Y^\top\Sigma_{YY}^{-1}\Delta m_Y \le \varepsilon\)
+    when \(\sigma_\perp = 0\)).
+  \item \emph{Complete spanning and the hedging threshold (\(\sigma_\perp = 0\)):}
+    Define the critical block capacity (setting \(q_{\mathrm{crit}} \equiv +\infty\)
+    when \(\theta_{\mathrm{MV}} = 0\))
+    \begin{equation}\label{eq:q_crit}
+      q_{\mathrm{crit}}
+      \;\equiv\; \frac{\sqrt{2\varepsilon}}{\left\|\Sigma_{YY}^{-1/2}\Lambda\,\theta_{\mathrm{MV}}\right\|_2}.
+    \end{equation}
+    For all \(q \le q_{\mathrm{crit}}\), the unique optimum locks onto exact
+    full replication \(\tilde{h}^*(q) = \theta_{\mathrm{MV}}\) with
+    \(\pi^+(X; q) = \mu_X + \tfrac{1}{2}q\,\theta_{\mathrm{MV}}^\top \Lambda \theta_{\mathrm{MV}}\).
+    For all \(q > q_{\mathrm{crit}}\), marginal market impact exceeds marginal
+    epistemic risk: the institution deliberately under-hedges,
+    \(\tilde{h}^*(q) = (\Sigma_{YY} + \alpha^*\Lambda)^{-1}\Sigma_{YX}\)
+    where \(\alpha^* > 0\) uniquely solves
+    \(\alpha^* = \frac{q}{\sqrt{2\varepsilon}}\sqrt{\tilde{v}(\tilde{h}^*(\alpha^*))}\),
+    and \(\pi^+(X; q)\) saturates concavely toward \(\mu_X + \sqrt{2\varepsilon}\,\sigma_X\).
+  \item \emph{Incomplete spanning (\(\sigma_\perp > 0\)):} Because the hedge
+    objective is \(C^2\) with positive-definite Hessian
+    \(\frac{\sqrt{2\varepsilon}}{\sigma_\perp}\Sigma_{YY} + q\Lambda \succ 0\)
+    at \(\tilde{h} = \theta_{\mathrm{MV}}\), the smooth small-\(q\) expansion
+    holds:
+    \begin{equation}\label{eq:four_term}
+      \pi^{\pm}(X; q)
+      \;=\; \underbrace{\mu_X}_{\text{Endogenous benchmark}}
+            \;\pm\; \underbrace{\sqrt{2\varepsilon}\,\sigma_\perp}_{\text{Epistemic/incompleteness}}
+            \;\pm\; \underbrace{\frac{q}{2}\,\theta_{\mathrm{MV}}^\top\Lambda\theta_{\mathrm{MV}}}_{\text{Capacity impact}}
+            \;+\; O(q^2),
+    \end{equation}
+    while as \(q \to \infty\), \(\tilde{h}^*(q) = O(q^{-1}) \to 0\) and
+    \(\pi^{\pm}(X; q) \to \mu_X \pm \sqrt{2\varepsilon}\,\sigma_X\).
+\end{enumerate}
+\end{proposition}
+
+Part~(b) is a prediction that frictionless replication theory cannot produce. A perfectly
+replicable claim is hedged in full up to the critical size \(q_{\mathrm{crit}}\) and
+under-hedged beyond it. At the threshold, the marginal impact cost of completing the hedge
+equals the marginal charge for the ambiguity that an incomplete hedge leaves open. If the
+claim is not spanned, the threshold disappears and the hedge ratio declines smoothly with
+size.
+
+\Cref{fig:primal_size} shows both cases for \(\mu_X = 1.00\), \(\sigma_X = 0.25\),
+\(\sigma_Y = 0.20\), \(\Lambda = 0.06\) and \(\varepsilon = 0.3051\), the radius that
+\Cref{thm:merton_eps} assigns to \(d=10\), \(T_{\mathrm{hist}} = 30\)\,yr and \(95\%\)
+confidence. With complete spanning (\(\rho = 1.0\)) the hedge ratio stays at \(100\%\) of
+\(\theta_{\mathrm{MV}}\) up to \(q_{\mathrm{crit}} = 2.0831\) and falls to \(41.7\%\) at
+\(q = 5.00\). Outside the Gaussian case, higher cumulants enter the quote. In a five-state
+market with a crash state, the ask is \(1.092945\), against \(1.081705\) in the Gaussian
+approximation and a benchmark price of \(1.006000\). The tail surcharge is \(112.4\)\,bp.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block Size \(q\)},
+  ylabel={Per-Unit Quote \(\pi^{\pm}(X; q)\)},
+  title={(a) Primal Bid--Ask Corridor vs.\ Size \(q\)},
+  xmin=0, xmax=5.0, ymin=0.78, ymax=1.23,
+  legend pos=south east,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x=q, y=Ask10] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 1.0\))}
+  \addplot[labInk, line width=1.1pt] table[x=q, y=Ask08] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 0.8\))}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=q, y=Ask04] {\datdir/fig_primal_size.dat};
+  \addlegendentry{Ask (\(\rho = 0.4\))}
+  \addplot[labIndigo, line width=0.9pt, forget plot] table[x=q, y=Bid10] {\datdir/fig_primal_size.dat};
+  \addplot[labInk, line width=0.9pt, forget plot] table[x=q, y=Bid08] {\datdir/fig_primal_size.dat};
+  \addplot[labSlate, dashed, line width=0.8pt, forget plot] table[x=q, y=Bid04] {\datdir/fig_primal_size.dat};
+  \addplot[labRule, dotted, line width=0.8pt, domain=0:5.0, forget plot] {1.0};
+  \draw[labIndigo, dotted, line width=0.8pt] (axis cs:2.0831,0.78) -- (axis cs:2.0831,1.23);
+  \node[font=\scriptsize, text=labIndigo, anchor=west] at (axis cs:2.13,1.02) {\(q_{\mathrm{crit}} = 2.08\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Block Size \(q\)},
+  ylabel={Hedge Ratio \(\tilde{h}^*(q)/\theta_{\mathrm{MV}}\)},
+  title={(b) Hedge Ratio vs.\ Size \(q\)},
+  xmin=0, xmax=5.0, ymin=0.25, ymax=1.08,
+  legend pos=north east,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=q, y=H10] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 1.0\) (kink at \(q_{\mathrm{crit}}\))}
+  \addplot[labInk, line width=1.1pt] table[x=q, y=H08] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 0.8\)}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=q, y=H04] {\datdir/fig_primal_size.dat};
+  \addlegendentry{\(\rho = 0.4\)}
+  \draw[labIndigo, dotted, line width=0.8pt] (axis cs:2.0831,0.25) -- (axis cs:2.0831,1.08);
+\end{axis}
+\end{tikzpicture}
+\caption{Gaussian quotes and hedges (\Cref{thm:primal_dual,prop:gaussian_primal}). Panel~(a): Ask and bid quotes \(\pi^{\pm}(X; q)\) as functions of block size. Panel~(b): Under complete spanning, the hedge ratio has a kink at \(q_{\mathrm{crit}} = 2.0831\). Without it, the ratio declines smoothly.}
+\label{fig:primal_size}
+\end{figure}
+
+\subsection{Dynamic Consistency and Recursive Valuation}\label{subsec:dynamic_consistency}
+
+Valuation over many periods faces two pitfalls. The iterated kernel compounds its errors
+(\Cref{thm:multiperiod}), and a static KL ball over several periods is dynamically
+inconsistent \citep[][Sections~4.4--5]{EpsteinSchneider2003}. We avoid both by composing
+one-step operators of the form \eqref{eq:primal_def}. The setting is a \emph{finite-state}
+filtered probability space \((\Omega, \{\calF_t\}_{t=0}^T, \Plaw_0)\) with full path support
+\(\Plaw_0(\{\omega\}) > 0\) for every \(\omega \in \Omega\), which avoids questions of
+measurable selection and null histories. All payoffs are expressed
+in units of a strictly positive traded benchmark wealth process \(S_t^* > 0\)
+with reinvested dividends (\(\widetilde{V}_t \equiv V_t/S_t^*\),
+\(\widetilde{p}_t \equiv p_t/S_t^*\), rolled total-return payoffs
+\(\widetilde{Y}_{t+1} \equiv (P_{t+1} + D_{t+1})/S_{t+1}^*\), and normalized
+incremental convex costs \(\Delta\widetilde{C}_t(\theta_t) \ge 0\) with
+\(\Delta\widetilde{C}_t(0) = 0\) and \(0 \in \partial\Delta\widetilde{C}_t(0)\)).
+Because one unit of the benchmark is frictionlessly tradeable at every date,
+each one-step operator is automatically \(\calF_t\)-translation invariant.
+
+For each \(t \in \{0,\dots,T-1\}\) and each atom (history) of \(\calF_t\),
+let \(\calP_t(\varepsilon_t)\) be the one-step conditional KL ball around
+\(\Plaw_{0,t}(\cdot\mid\calF_t)\), let \(\Theta_t \subset \R^K\) be a fixed
+\(\calF_t\)-measurable closed convex hedge constraint set containing \(0\)
+(independent of the valuation output \(\widetilde{V}_t\)), assume one-step
+baseline calibration \(\E_t^{\Plaw_{0,t}}[\widetilde{Y}_{t+1}] = \widetilde{p}_t\),
+and define the one-step benchmarked capital-cost operator
+\begin{equation}\label{eq:bellman_op}
+  \widetilde{\calT}_t(\widetilde{V}_{t+1})
+  \;\equiv\; \inf_{\theta_t \in \Theta_t}
+  \left\{ \theta_t^\top \widetilde{p}_t + \Delta\widetilde{C}_t(\theta_t)
+          + \sup_{\Plaw_t \in \calP_t(\varepsilon_t)}
+            \E_t^{\Plaw_t}\!\left[\widetilde{V}_{t+1} - \theta_t^\top \widetilde{Y}_{t+1}\right]
+  \right\}.
+\end{equation}
+Define the backward recursion strictly on benchmarked terminal inputs
+\(\widetilde{X}_T \in L^\infty(\calF_T)\) by
+\(\widetilde{\Pi}_{T,T}^+(\widetilde{X}_T) \equiv \widetilde{X}_T\) and
+\(\widetilde{\Pi}_{t,T}^+(\widetilde{X}_T) \equiv \widetilde{\calT}_t(\widetilde{\Pi}_{t+1,T}^+(\widetilde{X}_T))\),
+with nominal ask quote
+\(\Pi_{t,T}^+(X; q) \equiv S_t^*\,\widetilde{\Pi}_{t,T}^+(qX/S_T^*)\).
+The functional \(\varphi_t(\widetilde{V}) \equiv -\widetilde{\calT}_t(-\widetilde{V})\) is
+monotone, normalized (\(\varphi_t(0) = -\widetilde{\calT}_t(0) = 0\)),
+\(\calF_t\)-translation invariant and \emph{concave}. The recursion therefore belongs to the
+framework of \citet{CheriditoDelbaenKupper2006} (Definition~3.1, Proposition~4.9, and
+Theorems~4.19 and~4.22). It generalizes \eqref{eq:primal_def} and not the wealth-dependent
+growth operator \eqref{eq:growth_primal_def}.
+
+\begin{theorem}[Multi-Period Dynamic Consistency and Frictional Convex Dual]\label{thm:time_consistency}
+On a finite-state filtered space \((\Omega, \{\calF_t\}_{t=0}^T, \Plaw_0)\)
+with \(\Plaw_0(\{\omega\}) > 0\), suppose each \(\Theta_t \ni 0\) is closed
+convex \(\calF_t\)-measurable, each \(\Delta\widetilde{C}_t \ge 0\) is proper
+closed convex with \(\Delta\widetilde{C}_t(0) = 0\) and
+\(0 \in \partial\Delta\widetilde{C}_t(0)\), and
+\(\E_t^{\Plaw_{0,t}}[\widetilde{Y}_{t+1}] = \widetilde{p}_t\) holds at every
+node. Then each \(\widetilde{\calT}_t\) is finite, monotone, convex,
+\(\calF_t\)-translation invariant, and normalized (\(\widetilde{\calT}_t(0) = 0\)),
+and:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Strong time consistency.} For every \(0 \le t < s < T\),
+    benchmarked and nominal quotes satisfy
+    \(\widetilde{\Pi}_{t,T}^+(\widetilde{X}_T) = \widetilde{\Pi}_{t,s}^+(\widetilde{\Pi}_{s,T}^+(\widetilde{X}_T))\)
+    and \(\Pi_{t,T}^+(X; q) = \Pi_{t,s}^+(\Pi_{s,T}^+(X; q);\, 1)\) with zero
+    double-discounting.
+  \item \emph{Exact frictional and constrained rectangular dual.} Letting
+    \(\calP^{\mathrm{rect}}_{0,T} = \bigotimes_{t=0}^{T-1}\calP_t(\varepsilon_t)\)
+    be the \(m\)-stable rectangular product set of path measures built by
+    pasting conditional kernels \(\Plaw_t \in \calP_t(\varepsilon_t)\), the
+    multi-period capital operator obeys the exact penalty-cocycle dual
+    representation (\citealp{FollmerSchied2002}, Proposition~16;
+    \citealp{CheriditoDelbaenKupper2006}, Theorems~4.19 and~4.22)
+    \begin{align}\label{eq:mp_frictional_dual}
+      \frac{\Pi_{0,T}^+(X; q)}{S_0^*}
+      &\;=\; \sup_{\Plaw \in \calP^{\mathrm{rect}}_{0,T}}
+            \left\{ q\,\E_0^{\Plaw}\!\left[\frac{X}{S_T^*}\right]
+                    - \E_0^{\Plaw}\!\left[\sum_{t=0}^{T-1} \widetilde{\alpha}_t(\Plaw_t)\right]
+            \right\}, \nonumber\\
+      \widetilde{\alpha}_t(\Plaw_t)
+      &\;\equiv\; \sup_{\theta_t\in\Theta_t}
+                 \Big\{\theta_t^\top\big(\E_t^{\Plaw_t}[\widetilde{Y}_{t+1}] - \widetilde{p}_t\big) - \Delta\widetilde{C}_t(\theta_t)\Big\} \;\ge\; 0.
+    \end{align}
+    In the frictionless unconstrained benchmark
+    (\(\Delta\widetilde{C}_t \equiv 0, \Theta_t = \R^K\)),
+    \(\widetilde{\alpha}_t\) enforces one-step rolled-gain martingale
+    calibration \(\E_t^{\Plaw_t}[\widetilde{Y}_{t+1}] = \widetilde{p}_t\),
+    reducing \eqref{eq:mp_frictional_dual} to the supremum over
+    \(\calP^{\mathrm{rect,cal}}_{0,T} \equiv \calP^{\mathrm{rect}}_{0,T} \cap \calM_{\mathrm{mart}}(\widetilde{Y})\).
+    If an exogenous lower obstacle process \(\underline{\widetilde{V}}_t\) is
+    imposed via \(\widetilde{V}_t^{\mathrm{obs}} = \max(\widetilde{\calT}_t(\widetilde{V}_{t+1}^{\mathrm{obs}}), \underline{\widetilde{V}}_t)\)
+    (an American-style stopping obstacle rather than a portfolio solvency
+    constraint), \citet{CheriditoDelbaenKupper2006} (Sections~5.2--5.3) gives
+    the stopped dual
+    \(\sup_{\xi \in \mathcal{T}_{0,T}} \sup_{\Plaw \in \calP^{\mathrm{rect}}_{0,T}} \E_0^{\Plaw}\!\big[\mathbf{1}_{\{\xi<T\}}\underline{\widetilde{V}}_\xi + \mathbf{1}_{\{\xi=T\}}(qX/S_T^*) - \sum_{t=0}^{\xi-1}\widetilde{\alpha}_t(\Plaw_t)\big]\),
+    where penalty accumulation stops at the stopping time \(\xi\).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Linear-in-Horizon Scaling under i.i.d.\ Innovations and Brownian Limit]\label{cor:linear_horizon}
+Let \(\{(e_{m,t}, e_{u,t})\}_{t=1}^T\) be an i.i.d.\ sequence of centered
+finite-state innovations (constant conditional law given \(\calF_{t-1}\),
+\(\E^{\Plaw_0}[e_{m,t}] = \E^{\Plaw_0}[e_{u,t}] = 0\),
+\(\operatorname{Var}^{\Plaw_0}(e_{u,1}) > 0\)) with conditional mean
+orthogonality \(\E^{\Plaw_0}[e_{m,t} \mid \calF_{t-1}, e_{u,t}] = 0\) (zero covariance is not enough).
+Consider the additive benchmarked claim
+\(\widetilde{X}_T = \sum_{t=1}^T (b_m e_{m,t} + b_u e_{u,t})\) with
+\(b_u \neq 0\), zero-cost frictionless one-step futures
+\(\widetilde{Y}_{t+1} = e_{m,t+1}\) (\(\widetilde{p}_t = 0\)), hedges \(\theta_t = b_m \in \Theta_t\) allowed at every node, and constant
+per-step KL radius \(\varepsilon_t \equiv \varepsilon > 0\). Then
+\begin{equation}\label{eq:linear_T}
+  \widetilde{\Pi}_{0,T}^+(\widetilde{X}_T) - \E_0^{\Plaw_0}[\widetilde{X}_T]
+  \;=\; T \cdot \inf_{\beta > 0}\frac{1}{\beta}\left(\varepsilon + \log\E^{\Plaw_0}\!\left[e^{\beta b_u e_{u,1}}\right]\right)
+  \;=\; \Theta(T).
+\end{equation}
+Moreover, for symmetric two-point Brownian increments
+\(e_{u,t} = \pm\sigma_u\sqrt{\Delta t}\) with step KL radius
+\(\varepsilon_t = \bar{\varepsilon}\,\Delta t\), the continuous-time mesh
+refinement limit of the surcharge \eqref{eq:linear_T} over a horizon of \(T\) years is \(T\sqrt{2\bar{\varepsilon}}\,|b_u|\,\sigma_u\).
+\end{corollary}
+
+The surcharge for unspanned risk grows linearly with the horizon and not with its square
+root. The worst-case law is selected anew at every step, so that errors in the law do not
+diversify over time. In a 10-period tree (\(b_m = 0.12\), \(b_u = 0.08\),
+\(\varepsilon = 0.02\)), the ask carries a surcharge of \(15.95\%\), which is
+\(\sqrt{10} = 3.162\) times the \(5.04\%\) that \(\sqrt{T}\) scaling would give.
+
+Three qualifications apply. Stationarity cannot replace the constant conditional law of the
+innovations: a latent regime mixture that is revealed after step~1 strictly reduces the
+leading coefficient below \eqref{eq:linear_T}. Finite meshes \(\Delta t > 0\) carry
+higher-cumulant differences of order \(O(\Delta t)\). They are small in practice. For
+\(T = 10\)\,yr, \(\sigma_u = 15\%\) and \(\bar{\varepsilon} = 0.3051\), the surcharge is
+\(1.17153\) with \(N = 2{,}520\) steps, against the Brownian limit \(1.17176\). Finally, the
+rectangular selection of a law at every step is a stronger form of ambiguity than ignorance
+of one constant drift, to which \Cref{thm:merton_eps} is addressed.

@@ -533,17 +533,27 @@ def returns():
             k = 1 + 2 * H / s ** 2
             log(f"  others hold {phi:.0%} stocks, gap {s:.1%}, H = {H:.0%}: k = {k:5.2f}; "
                 + ", ".join(f"T={T}: {100 * G(w0, s * s * T, k):.2f}%" for T in (10, 30)) + f", limit {100 * (1 - (1 - w0) ** k):.2f}%")
-    # sign of the drift of Z V^m G_k(X, s^2(T-t)) and Z G_k(X, s^2(T-t)) for random admissible coefficients
-    rng, worst = np.random.default_rng(11), -9.
+    # sign of the drift of Z V^m G_k(X, s^2(T-t)) and Z G_k(X, s^2(T-t)), plus supermartingale-deflator weights G - X G_x >= 0 and G_x >= 0
+    rng, worst, min_g_minus_xgx, min_gx = np.random.default_rng(11), -9., 9., 9.
     for _ in range(3000):
         s, H, mb, x, tau = rng.uniform(.03, .3), rng.uniform(0, .1), rng.uniform(0, .4) * rng.integers(2), rng.uniform(.02, .97), rng.uniform(.3, 30)
         k, v, e = 1 + 2 * H / s ** 2 + 2 * mb / s, s * s * tau, 1e-4 * min(x, 1 - x)
         J = np.exp(rng.exponential(.3) * rng.integers(2))                     # exp of the cumulative net outflow beyond the return
         up, mid, lo = G(x + e, v, k), G(x, v, k), G(x - e, v, k)
         gx, gxx, gv = (up - lo) / (2 * e), (up - 2 * mid + lo) / e ** 2, (G(x, v * 1.0001, k) - G(x, v * .9999, k)) / (2e-4 * v)
+        min_g_minus_xgx = min(min_g_minus_xgx, mid - x * gx)
+        min_gx = min(min_gx, gx)
         vol = (J - x) * s * (1 + rng.exponential(1.))
         worst = max(worst, -s * s * gv + (H * (J - x) + mb * vol * rng.uniform(-1, 1)) * gx + .5 * vol ** 2 * gxx)
     log.check(worst < 1e-6, f"largest drift in 3,000 random cases {worst:.1e}, zero or negative as in the proof")
+    log.check(min_g_minus_xgx >= -1e-9 and min_gx >= -1e-9, f"supermartingale-deflator weights non-negative: min(G-xGx)={min_g_minus_xgx:.2e}, min(Gx)={min_gx:.2e}")
+    # Leverage-cap dichotomy (Proposition prop:leverage_dichotomy): w_min = (1 - phi) / (L - phi)
+    w_min = (1 - .6) / (3. - .6)
+    ws = np.logspace(-5, -1, 500)
+    p_clear = np.maximum(0.0, (1 - 3. * ws) / (1 - ws))
+    th_cap = (1 / ws - 1) * SIG * (1 - p_clear)
+    log.check(abs(w_min - 1 / 6) < 1e-12 and th_cap.max() <= 3. * SIG + 1e-12,
+              f"leverage-cap dichotomy: w_min(L=3, phi=0.6)={100*w_min:.2f}%, max Theta under clearing={th_cap.max():.4f} <= L*sigma={3*SIG:.4f}")
     zero, one = lambda w, b: 0 * w, np.ones_like
     cases = [
         ("tree, passive in cash, constant return at 3%, GOP", 10., .03, zero, lambda w: -.03 * (1 / w - 1), one, lambda b: SIG + 0 * b, 0., True),

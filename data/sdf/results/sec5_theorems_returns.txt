@@ -8,6 +8,8 @@ Theorem 5.4 with money that returns to active capital at up to H per unit of pas
   others hold 60% stocks, gap 6.4%, H = 3%: k = 15.65; T=10: 99.80%, T=30: 99.63%, limit 99.62%
   others hold 60% stocks, gap 6.4%, H = 5%: k = 25.41; T=10: 99.99%, T=30: 99.99%, limit 99.99%
   [ok] largest drift in 3,000 random cases 2.4e-07, zero or negative as in the proof
+  [ok] supermartingale-deflator weights non-negative: min(G-xGx)=3.41e-05, min(Gx)=0.00e+00
+  [ok] leverage-cap dichotomy: w_min(L=3, phi=0.6)=16.67%, max Theta under clearing=0.3200 <= L*sigma=0.4800
   tree, passive in cash, constant return at 3%, GOP: market 0.7720 (s.e. 0.0020), smallest gap 0.160, bound 0.7708
   [ok] not above the bound
   [ok] bound attained

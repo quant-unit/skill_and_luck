@@ -147,6 +147,11 @@ def maxima():
         c = [a / x ** r for a, x in zip(p, lows)]
         say(f"  {name}: probability / x^{r}: " + ", ".join(f"{v:.4f}" for v in c))
         check(c[-1] > 0 and abs(c[-1] / c[-2] - 1) < .02, f"tail exponent {r}, so the expected maximum of 1/w is {'infinite' if r <= 1 else 'finite'}")
+    # Proposition D.2(b): confirm drift of w^{-r} is strictly negative everywhere on (0,1) for 1 < r < 1 + 2C/s^2
+    w_grid = np.linspace(1e-4, 1 - 1e-4, 5000)
+    C_test, r_test = 0.25 * s * s, 1.25
+    drift_wr = 0.5 * r_test * s * s * (1 - w_grid) ** 2 * w_grid ** (-r_test - 2) * (r_test - 1 - 2 * C_test / (s * s * (1 - w_grid)))
+    check((drift_wr < 0).all(), f"Prop D.2(b): drift of w^(-{r_test}) strictly negative on (0,1), max={drift_wr.max():.2e}")
 
 
 def value():

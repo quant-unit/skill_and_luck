@@ -1,0 +1,63 @@
+% ==============================================================================
+% SECTION 6: SCOPE, TESTABLE PREDICTIONS, AND CONCLUSION (PAPER B)
+% ==============================================================================
+\section{Scope, Testable Predictions, and Open Problems}\label{sec:scope}
+
+\subsection{Scope and Limits of the Equilibrium Results}\label{subsec:scope}
+
+The conclusions of \Cref{sec:economy,sec:failure,sec:tails} are theorems about an equilibrium, and their assumptions
+can fail. \Cref{subsec:frag_attacks} drops them one at a time. Four limits matter most.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{The identity of active capital and market segmentation.} Active capital means unconstrained growth-optimal capital, not the
+    active mutual fund industry: \citet[Table~6 and Table~C8]{PavlovaSikorskaya2023} show that aggregate U.S.\ active equity funds hold \(74.6\%\) of assets in their benchmark indices (\(87.0\%\) for S\&P~500 active funds) with inelastic benchmark-weight sensitivity \(0.57\), placing most benchmarked funds inside the constrained pool \(p\). Furthermore, \citet{SiriwardaneSunderamWallen2025} document that arbitrage capital is segmented across desks and funding channels (average pairwise correlation \(22\%\) across \(32\) arbitrage spreads, requiring \(10\text{--}11\) principal components), reinforcing \Cref{subsec:hetero}'s lesson that active capital cannot be collapsed into a single aggregate state variable. All expectations are taken under \(\Plaw\); if active investors hold
+    other beliefs, the results on their deflator hold under those beliefs, and \Cref{thm:fundamental}(a) does not depend on
+    their portfolio at all.
+  \item \emph{Entry and leverage limits.} If money returns to active capital ever faster as it becomes scarce, or if active
+    capital keeps a fixed distance from the GOP, the expected maximum can be finite. A bounded rate of return is not enough for this if the gap is uniform (\Cref{prop:return_max}). Under a
+    steady outflow the second way costs log growth of at least \(\nu^2/(2\bar s^2)\) a
+    year on average with weights \((1-w)/w\), if \(\bar s\) bounds the volatility of active against
+    passive capital (\Cref{prop:frag_cost}). A finite leverage limit on active capital enforces the dichotomy of \Cref{prop:leverage_dichotomy}.
+  \item \emph{Continuous trading.} \Cref{prop:flow_alpha} is exact at every trading frequency, and
+    the expected maximum remains infinite. With fixed trading dates and finitely many states, however,
+    a risk-neutral measure exists, and the mean of \(\Theta^2\) is infinite because active
+    capital cannot rebalance within a trough (\Cref{prop:frag_discrete}).
+  \item \emph{The interest rate.} In the tree economy, premia rise in a trough because the riskless rate
+    falls, not because the stock price drops. The price reaction is the subject of
+    \Cref{subsec:flow_impact,subsec:nasset_eq}.
+\end{itemize}
+
+\subsection{Falsifiable Predictions}\label{subsec:predictions}
+
+Five empirical predictions follow from our equilibrium analysis. The first four require an empirical proxy for unconstrained active capital and for the constrained aggregate portfolio, so each test is jointly a test of the proxy.
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt]
+  \item \textbf{Two covariances price the cross section (\Cref{thm:price_of_risk}(a)).}
+    At each date, expected excess returns should be linear in the covariance with the market
+    portfolio \(m\), with a coefficient of one, and in the covariance with the gap \(m-p\), with a coefficient of
+    \(1/w-1\). The second coefficient should rise when the wealth of active capital falls. The two are
+    identified unless passive weights are proportional to market weights. A test must classify investors by holdings rather than by performance, measure \(w\), \(p\) and \(c\) without reference to average returns, and estimate premia out of sample.
+  \item \textbf{Asymptotic sampling error of the price of scarcity (\Cref{thm:price_of_risk}(c)).}
+    The fragility price of risk \(\Theta = (1/w-1)\,s\) can be computed from holdings and return covariances without
+    estimating expected returns. Across markets with long samples of \(T\) years, the deviation of its mean square from twice the \emph{realized} average flow, \(2A_T/T\), should have
+    a standard deviation close to \(\sqrt{8\nu/T}\), whatever their volatilities and passive portfolios. Within a single market of realistic length the confidence band is wide.
+  \item \textbf{Tail exponents that differ by two (\Cref{thm:critical}).}
+    If active capital holds a constant fraction \(f < 2\) of the GOP in a stationary economy with a uniformly bounded gap volatility, the tail exponent of the active share on a date
+    should exceed the exponent of its minimum within a period by two, whatever the assets, the flow and the
+    fraction. At \(f = 2\) the minimum has a logarithmic tail. With heterogeneous active investors the extreme tail is that of the most cautious one (\Cref{thm:cautious}).
+  \item \textbf{Power-law tails of flow multipliers (\Cref{thm:stoch_crowding}).}
+    In the reduced-form benchmark where passive demand absorbs no flows, opportunities and active absorption per unit of wealth are constant, and \(0 < \nu < \Delta g\), flow multipliers have a Pareto tail with index \(2(\Delta g - \nu)/\sigma_{\mathrm{rel}}^2\), which falls when passive inflows \(\nu\) or relative volatility \(\sigma_{\mathrm{rel}}\) rise.
+  \item \textbf{Binding collateral reprices the cross section (\Cref{thm:nasset_master,prop:leverage_dichotomy}).}
+    At given covariances and capitalization shares, a loss of intermediary capital \(W_{2,t}\) that makes
+    \(h_t^\top|D_{2,t}| \le W_{2,t}\) bind strictly raises \(\gamma_{\mathrm{eff}}\) and adds \(\psi_{\mathrm{surv}}h_i\) to the premia of assets that
+    intermediaries hold long, most strongly where haircuts are high. At equal capital and expected returns, no asset reacts less to own flows under a binding constraint than under a slack one, by \eqref{eq:constrained_jacobian}.
+\end{enumerate}
+
+\subsection{Open Problems and Conclusion}\label{subsec:open_problems}
+
+Three open problems frame the empirical and theoretical agenda:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item \emph{Measurement.} Taking \Cref{thm:price_of_risk,thm:fundamental} to data requires measuring \((w_t, s_t, H_t, \nu_t)\) across aggregate equity/bond markets, cross-sectional benchmarked equity portfolios and segmented specialist markets.
+  \item \emph{Endogenous agency contracts and mandate-revision speeds.} Agency models explain why strictly finite benchmark deviation caps persist even when costly \citep{BasakPavlova2013,BuffaVayanosWoolley2022,PavlovaSikorskaya2023}, and slow-moving-capital studies document multi-month reallocation lags alongside procyclical trough outflows \citep{MitchellPedersenPulvino2007,Siriwardane2019,SiriwardaneSunderamWallen2025}. Embedding an endogenous delegation contract directly inside the continuous-time clearing dynamics of \Cref{sec:failure} remains open.
+  \item \emph{Endogenous volatility and global frictional clearing.} \Cref{sec:economy,sec:failure,sec:tails} take return covariances as given, and the clearing Jacobian of \Cref{thm:nasset_master} is local. Solving jointly for endogenous return volatility, elastic passive demand, capital entry and global existence with self-consistent price impact \(\Lambda\)---linking directly to the finite-capacity primal valuation framework of \citet{Tausch2026Primal}---is the natural next step.
+\end{enumerate}
+
+The risk-neutral representation does not fail only at the periphery, where trading costs and estimation error reside. When some investors persistently leave a risk unheld, market clearing breaks \(p = \E[Mx]\) at the center, for the market portfolio itself---and imposing realistic balance-sheet leverage caps replaces the frictionless bubble with binding collateral shadow prices and inelastic fire-sale amplification. Asset pricing should begin from the balance sheets that clear the market; a discount factor, where it exists, is an output rather than a primitive.

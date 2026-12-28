@@ -1,0 +1,85 @@
+% ==============================================================================
+% SECTION 1: INTRODUCTION (PAPER A — CRITIQUE & PRIMAL GROWTH VALUATION)
+% ==============================================================================
+\section{Introduction: The Crisis of the Dual Paradigm}\label{sec:intro}
+
+Modern asset pricing rests on a remarkably compact orthodoxy. Since the
+foundational syntheses of \citet{HarrisonKreps1979},
+\citet{HarrisonPliska1981}, \citet{HansenRichard1987},
+\citet{DelbaenSchachermayer1994}, and \citet{Cochrane2005}, the discipline---equities, fixed income, derivatives, macro-finance, and corporate valuation---has been organized around a single linear pricing equation:
+\begin{equation}\label{eq:sdf_master}
+  p_t(x_{t+1}) \;=\; \E_t^{\Plaw}\!\left[M_{t,t+1}\, x_{t+1}\right],
+\end{equation}
+accompanied by its normalization on a riskless asset,
+\(\E_t^{\Plaw}[M_{t,t+1}] = 1/R_{f,t}\), its risk-neutral twin
+\(p_t(x_{t+1}) = R_{f,t}^{-1}\E_t^{\Qlaw}[x_{t+1}]\), and an expanding
+taxonomy of representative-agent utility specifications for \(M_{t,t+1}\).
+
+At first sight, \eqref{eq:sdf_master} is deeply seductive. It unifies disparate models under one algebraic roof, links cross-sectional expected returns to covariances, and yields diagnostic bounds such as \citet{HansenJagannathan1991}. On closer mathematical and operational inspection, however, the stochastic discount factor (SDF) is \emph{almost trivial} as a representation of one-period linearity and \emph{surprisingly unhelpful} as a tool for real balance sheets that quote prices, hedge blocks, manage funding spreads and learn from finite samples. The equation asserts that some \(M\) prices all traded payoffs. It does not say where \(M\) comes from, how much capital enforces it, or what a balance sheet should quote for an unspanned block of size \(q\).
+
+The thesis of this paper is constructive. A unique, identifiable linear SDF satisfying \(\E_t[M_{t,t+1}] = 1/R_{f,t}\) and invariant to the distribution of wealth is not a primitive law of finance. It is the \emph{local dual tangent hyperplane} of a degenerate limit in which five conditions hold simultaneously:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Zero price impact and conic scalability:} trades can be scaled arbitrarily without moving execution prices;
+  \item \emph{Symmetric funding:} borrowing and lending occur at a single rate \(R_f\), without haircuts or claim-dependent liquidation costs;
+  \item \emph{No free lunch with vanishing risk (NFLVR) and a determinate kernel:} no bubble in the money account violates the cash normalization, and traded payoffs determine the kernel;
+  \item \emph{A known physical law \(\Plaw\):} investors face neither finite-sample estimation error nor structural ambiguity;
+  \item \emph{Representative aggregation:} heterogeneous balance sheets collapse into a pricing rule invariant to the distribution of wealth.
+\end{enumerate}
+\Cref{thm:five_limit} proves that each condition is necessary for the property it secures. Without (1) or (2), no linear kernel reproduces what trades cost. Without (3), the cash normalization or kernel uniqueness fails. Relaxing (4) leaves an empirical kernel indistinguishable from distorted beliefs whose out-of-sample variance diverges cubically like \((1 - N/T)^{-3}\) (\Cref{thm:epistemic_collapse,thm:rmt_collapse}) and which no estimator recovers uniformly across directions unless \(N/T \to 0\) (\Cref{thm:five_limit}(d); compare \citealp{Marchand1993,Pav2014,DaNagelXiu2024}). Relaxing (5) makes every pricing kernel depend on the wealth distribution.
+
+The Fundamental Theorem of Asset Pricing (FTAP) is accordingly an \emph{infinite-liquidity theorem}. Its proof depends on conic scalability: any profitable riskless trade scales at unchanged prices into a money pump. Once execution costs grow faster than trade size---as under quadratic \citet{Kyle1985} impact or empirical \(3/2\)-power impact \citep{BouchaudEtAl2018}---large trades extinguish their own profit. Every price vector is then compatible with bounded profits, no SDF is needed to rule out unbounded ones, and binary ``no arbitrage'' gives way to a quantitative budget, the \emph{finite dollar arbitrage capacity} \(\kappa(p)\) (\Cref{thm:ftap_fc}, specializing the multi-period illiquid duality of \citealp{Pennanen2011,Pennanen2012}).
+
+A defender of \eqref{eq:sdf_master} might reply that these are peripheral frictions and that the frictionless, complete, known-\(\Plaw\) limit remains intact. The companion paper \citet{Tausch2026Clearing} removes that retreat: it closes the market in continuous time with frictionless trading, a known physical law and complete or incomplete markets, and proves that whenever passive capital persistently leaves a risk unheld and return flows are bounded, \emph{every} SDF---and every nonnegative supermartingale deflator---assigns the market portfolio strictly less than its price on every horizon. The two papers are designed to be read independently and together: the present paper delivers the structural critique, finite-capacity arbitrage duality, and single-balance-sheet primal valuation engine; \citet{Tausch2026Clearing} delivers the closed-loop market-clearing equilibrium theory.
+
+% ------------------------------------------------------------------------------
+\subsection{Why Existing Patches Remain Fragmented}\label{subsec:intro_lit}
+
+Rather than questioning the dual linear architecture itself, mainstream asset pricing bolted specialized utility patches onto \eqref{eq:sdf_master}---external habits \citep{CampbellCochrane1999}, recursive preferences with long-run risks \citep{EpsteinZin1989,BansalYaron2004}, and ambiguity multipliers \citep{HansenSargent2008}---creating unobservable parameters that \citet{ChenDouKogan2024} formalize as ``economic dark matter.'' Outside that orthodoxy, four research streams exposed genuine flaws without fusing into a single operational valuation theory:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Real-world num{\'e}raire and viability pricing} \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007,KaratzasKardaras2021,Platen2025BenchmarkNeutral} replaced \(\Qlaw\) with the growth-optimal portfolio (GOP) under \(\Plaw\) under minimal viability (\(\mathrm{NA}_1\)), yet still takes \(S_T^*\) as known and leaves incomplete markets unpriced.
+  \item \emph{Conic, good-deal, illiquid-market and convex risk-measure pricing} \citep{JouiniKallal1995,ArtznerDelbaenEberHeath1999,BernardoLedoit2000,CochraneSaaRequejo2000,JaschkeKuchler2001,FollmerSchied2002,GuasoniRasonyiSchachermayer2010,MadanCherny2010,Pennanen2011} replaced linear point prices with bid--ask cones and convex illiquidity penalties, yet rarely coupled them to finite balance-sheet capital \(W_0\) and finite-sample statistical learning.
+  \item \emph{Pathwise and game-theoretic finance} \citep{deFinetti1974,Fernholz2002,PalWong2016,CuchieroSchachermayerWong2019,ShaferVovk2019} proved that substantial multi-period compounding structure holds path by path without assuming \(\Plaw\), \(\Qlaw\), or utility.
+  \item \emph{Information-geometric calibration and statistical limits of arbitrage} \citep{Csiszar1975,Frittelli2000,KanZhou2007,AoLiZheng2019,MartinNagel2022,ChenDouKogan2024,DaNagelXiu2024} quantified finite-sample fragility and unidentifiable model information, without turning those diagnostics into an operational bid--ask quoting rule.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Desiderata and Architecture}\label{subsec:intro_architecture}
+
+We build an operational physical-measure valuation engine satisfying four design principles: \textbf{(D1)}~\emph{physical-measure primacy and non-circularity} (no erased drifts via \(\Qlaw\), no externally assumed num{\'e}raire \(S_T^*\)); \textbf{(D2)}~\emph{observable operational primitives} (cash flows, funding and collateral schedules, finite capital \(W_0\), tradeable hedges, execution impact and finite sample spans \(T_{\mathrm{hist}}\)); \textbf{(D3)}~\emph{native multi-period recursion} via strongly time-consistent capital operators rather than products \(M_{0,T} = \prod M_{t,t+1}\); and \textbf{(D4)}~\emph{primal nonlinearity, finite capacity and epistemic honesty}, producing size-dependent bid--ask corridors and finite arbitrage capacity \(\kappa(p)\) while nesting classical paradigms under explicit limits (\Cref{fig:architecture_a}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  layer/.style={draw=labInk, rounded corners=3pt, line width=0.7pt,
+    fill=labPaperTwo, text width=12.6cm, inner sep=6.5pt, align=left},
+  accentlayer/.style={draw=labIndigo, rounded corners=3pt, line width=1.0pt,
+    fill=labIndigoDim!55, text width=12.6cm, inner sep=6.5pt, align=left},
+  arr/.style={-{Stealth[length=6pt]}, line width=0.8pt, color=labIndigo},
+  lim/.style={draw=labSlate, dashed, rounded corners=3pt, line width=0.7pt,
+    fill=white, text width=12.6cm, inner sep=6pt, align=center}
+]
+  \node[layer] (L1) {%
+    \textbf{Layer~I --- Pathwise Accounting, Funding Geometry, and Simplex Diversity (\Cref{sec:layer1})}\\
+    \emph{Primitives:} Cash flows \(D_t\), asymmetric funding \((r_t^-, r_t^+, h_t, \underline{V}_t)\), market-cap weights \(\mu_t\in\Delta_+^N\), horizon curves \(\rho_t(h)\).\\
+    \emph{Laws:} Exact pathwise compounding identity (\Cref{prop:compounding}); measure-free discrete SPT master equation (\Cref{prop:spt_master}).};
+
+  \node[accentlayer, below=0.58cm of L1] (L2) {%
+    \textbf{Layer~II --- Num{\'e}raire-Free Primal Growth Valuation \& Epistemic Calibration (\Cref{sec:layer2,sec:epistemic})}\\
+    \emph{Primitives:} Finite capital \(W_0\), tradeable hedges \(Y_T\), superlinear impact \(C(\theta)\), Merton--\(\chi^2\) KL ball \(\calP_t(\varepsilon_t)\).\\
+    \emph{Laws:} Endogenous saddle-point deflator \& finite-capital drag \(\pm\frac{1}{2W_0}q^\top\Sigma_\perp^{\mathrm{KW}}q\) (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}); Fenchel--Rockafellar inversion \& hedging kink \(q_{\mathrm{crit}}\) (\Cref{thm:primal_dual,prop:gaussian_primal}); Bellman recursion (\Cref{thm:time_consistency}); minimum-entropy dark-matter divergence (\Cref{thm:min_entropy,thm:fisher_pyth}).};
+
+  \node[lim, below=0.55cm of L2] (Lim) {%
+    \textbf{Market-Clearing Equilibrium Closure \citep{Tausch2026Clearing} \& Classical Reductions (\Cref{sec:unification}):}\\
+    Layer~II balance sheets clear the market in \citet{Tausch2026Clearing}; switching off frictions, ambiguity and finite capital recovers Classical SDF/FTAP, Black--Scholes, Benchmark/GOP, Conic Finance and SPT (\Cref{thm:grand_nesting}).};
+
+  \draw[arr] (L1.south) -- (L2.north)
+    node[midway, right=6pt, font=\scriptsize, text=labInk]
+    {Funding schedule \(\calB_t\), cash-flow strips, simplex weights \(\mu_t\)};
+  \draw[arr, dashed, color=labSlate] (L2.south) -- (Lim.north);
+\end{tikzpicture}
+\caption{Architecture of single-balance-sheet primal valuation (Layers~I and~II) and its interface to market-clearing equilibrium in the companion paper \citet{Tausch2026Clearing}.}
+\label{fig:architecture_a}
+\end{figure}
+
+The paper proceeds as follows. \Cref{sec:critique} proves the structural breakdown theorems of the SDF, culminating in the High-Dimensional Dual Collapse Theorem (\Cref{thm:rmt_collapse}), the Finite-Capacity FTAP (\Cref{thm:ftap_fc}) and the necessity theorem for the five classical conditions (\Cref{thm:five_limit}). \Cref{sec:layer1} develops the pathwise foundations of Layer~I. \Cref{sec:layer2} constructs Layer~II via num{\'e}raire-free primal growth valuation on finite capital (\Cref{thm:finite_cap_exist,thm:finite_cap_expand}), Fenchel--Rockafellar duality, the hedging phase transition at \(q_{\mathrm{crit}}\) and strongly time-consistent multi-period Bellman recursion. \Cref{sec:epistemic} anchors calibration via Csisz{\'a}r \(I\)-projection, dark-matter divergence and the finite-sample Merton--\(\chi^2\) epistemic radius. \Cref{sec:unification} establishes the Structural Reduction Map, operational decision rules, falsifiable predictions and open problems. Complete proofs appear in \Cref{app:proofs}.

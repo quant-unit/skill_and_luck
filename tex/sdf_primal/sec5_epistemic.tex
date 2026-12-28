@@ -1,0 +1,344 @@
+% ==============================================================================
+% SECTION 6: EPISTEMIC CALIBRATION & INFORMATION-THERMODYNAMIC PRICING
+% ==============================================================================
+\section{Epistemic Calibration and Minimum Entropy}\label{sec:epistemic}
+
+Layer~II takes two inputs, a baseline law and a radius of ambiguity. A replacement for
+the SDF is useful only if both can be calibrated from observable data, without importing
+the unobservable quantities that it set out to remove. This section supplies them. The
+baseline law is the minimum-entropy projection of a reference law onto observed moments,
+and the divergence from this projection measures how much a competing model adds that the
+data do not contain. The radius follows from the precision with which a drift can be
+estimated in a finite sample \citep{Merton1980}.
+
+\subsection{Minimum-Entropy Calibration and Dark-Matter Divergence}
+
+Let \(\Plaw_0\) be a reference law estimated from historical cash-flow growth and realized
+covariances, and let \(\E^{\Plaw}[h(X)] = c \in \R^J\) be a finite vector of moment
+constraints that the analyst regards as reliable. One caveat comes first. By the
+belief--discounting equivalence \eqref{eq:belief_pref_equiv}, observed forward and option
+prices constrain \emph{discounted pricing moments} under \(\Qlaw\) and not physical
+expectations under \(\Plaw\). The projection below has a physical interpretation only if
+(i)~\(h(X)\) encodes genuine historical or macroeconomic constraints, or (ii)~market prices
+are translated into benchmarked physical constraints \(h(X) = \widetilde{M}_* Y_T\) through a
+specified baseline num{\'e}raire. Otherwise (iii)~\(\Plaw^*\) is a minimum-entropy
+\emph{pricing} measure relative to \(\Plaw_0\) \citep{Frittelli2000}. Minimum relative
+entropy selects the law that adds the least information \emph{given} the constraint set
+\(\calC_{\mathrm{obs}} \equiv \{\Plaw \ll \Plaw_0 : \E^{\Plaw}[h(X)] = c\}\). It does not
+decide whether that law is physical.
+
+We use the projection theory of \citet{Csiszar1975} (Corollary~3.1, Case~A, and
+Theorems~2.2 and~3.3, pp.~153--156), which has been applied to incomplete markets and to
+robustness \citep{Frittelli2000,HansenSargent2001,HansenSargent2008}. Define the
+exponential-moment domain
+\(T_{\Plaw_0} \equiv \{\lambda \in \R^J : \E^{\Plaw_0}[\exp(\lambda^\top h(X))] < \infty\}\)
+and the feasible moment set
+\(A_{\Plaw_0} \equiv \{\E^{\Plaw}[h(X)] : \Plaw \ll \Plaw_0,\; \DKL(\Plaw\|\Plaw_0) < \infty\}\).
+
+\begin{theorem}[Minimum-Entropy Calibration via Csisz{\'a}r \(I\)-Projection]\label{thm:min_entropy}
+Suppose: (i)~\(T_{\Plaw_0}\) is an open subset of \(\R^J\) containing the
+origin; (ii)~\(c \in \operatorname{int}(A_{\Plaw_0})\); and (iii)~the
+functions \(\{1, h_1(X), \dots, h_J(X)\}\) are linearly independent
+\(\Plaw_0\)-almost surely. Then by \citet{Csiszar1975} (Theorem~3.3 and
+Corollary~3.1, Case~A), the \(I\)-projection
+\begin{equation}\label{eq:iprojection}
+  \Plaw^* \;\equiv\; \argmin_{\Plaw \in \calC_{\mathrm{obs}}} \DKL(\Plaw \,\|\, \Plaw_0)
+\end{equation}
+exists, is unique, and takes the Gibbs--Boltzmann exponential-tilting form
+\begin{equation}\label{eq:gibbs_tilt}
+  \frac{d\Plaw^*}{d\Plaw_0}
+  \;=\; \frac{\exp(\lambda^{*\top} h(X))}{\E^{\Plaw_0}\!\left[\exp(\lambda^{*\top} h(X))\right]},
+\end{equation}
+where \(\lambda^* \in T_{\Plaw_0}\) is the unique finite minimizer of the
+strictly convex dual problem
+\(\min_{\lambda \in T_{\Plaw_0}}\big\{\log\E^{\Plaw_0}[\exp(\lambda^\top h(X))] - \lambda^\top c\big\}\).
+\end{theorem}
+
+The projection is also a yardstick for competing models. A model
+\(\Qlaw_M \in \calC_{\mathrm{obs}}\) that matches the same moments can differ from
+\(\Plaw^*\) only by information that the moments do not contain. We call this \emph{excess
+divergence} the \emph{dark-matter divergence}, in analogy to \citet{ChenDouKogan2024}.
+
+\begin{proposition}[Csisz{\'a}r Pythagorean Dark-Matter Decomposition]\label{prop:dark_matter}
+Under \Cref{thm:min_entropy}, let \(\Qlaw_M \in \calC_{\mathrm{obs}}\) be any
+calibrated measure induced by a candidate SDF \(M\) matching the exact same
+observable moments \(\E^{\Qlaw_M}[h(X)] = c\) as \(\Plaw^*\). Then relative
+entropy splits additively via Csisz{\'a}r's Pythagorean identity
+\citep[][Corollary~3.1, Case~A]{Csiszar1975}
+\begin{equation}\label{eq:pythagorean_dm}
+  \DKL(\Qlaw_M \,\|\, \Plaw_0)
+  \;=\; \underbrace{\DKL(\Plaw^* \,\|\, \Plaw_0)}_{\text{Observable information}}
+        \;+\; \underbrace{\DKL(\Qlaw_M \,\|\, \Plaw^*)}_{\DDM(M)\,\ge\,0\;\text{(Excess divergence)}},
+\end{equation}
+holding identically both when \(\DKL(\Qlaw_M\|\Plaw_0) < \infty\) and in the
+degenerate case \(+\infty = \text{finite} + \infty\), with \(\DDM(M) = 0\) if
+and only if \(\Qlaw_M = \Plaw^*\) almost surely. For a general convex
+inequality set \(\calC_{\mathrm{obs}}\) that admits an existing
+finite-divergence \(I\)-projection \(\Plaw^* \in \calC_{\mathrm{obs}}\)
+(\(\DKL(\Plaw^*\|\Plaw_0) < \infty\)), equality in \eqref{eq:pythagorean_dm}
+becomes Csisz{\'a}r's Pythagorean inequality
+\(\DKL(\Qlaw_M\|\Plaw_0) \ge \DKL(\Plaw^*\|\Plaw_0) + \DKL(\Qlaw_M\|\Plaw^*)\)
+\citep[][Theorem~2.2]{Csiszar1975}.
+\end{proposition}
+
+The divergence \(\DDM(M)\) measures information in excess of the projection. It does not
+measure the distance from the unknown true law, and a model with a large divergence may be
+right. The calibrated moments, however, provide no evidence for the difference.
+
+\citet{ChenDouKogan2024} (Definition~1, Theorems~1--3) quantify local structural fragility
+by the information ratio \(\varrho(\theta_0) = \lambda_{\max}(I_B^{-1} I_F - I)\), computed
+from long-run moment covariances and adjusted for nuisance parameters. In contrast,
+\(\DDM(M)\) is global, nonparametric and expressed in nats. The next theorem determines when
+the local curvature of \(\DDM\) agrees with \(\varrho(\theta_0)\), and it bounds the distortion
+that excess divergence can cause in the price of an unspanned claim.
+
+\begin{theorem}[Local Fisher--Pythagorean Curvature and Unspanned Distortion Bound]\label{thm:fisher_pyth}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Local Pythagorean ratio and correspondence with
+    \citet{ChenDouKogan2024}.}
+    Let \(\{\Qlaw_\theta\}_{\theta\in\Theta\subset\R^p}\) be a smooth
+    parametric family containing \(\Plaw_0 = \Qlaw_{\theta_0}\) (an interior
+    point of \(\Theta\)) with \(L^2(\Plaw_0)\)-score
+    \(s(X) = \nabla_\theta\log q_\theta(X)|_{\theta_0}\) and full Fisher
+    information \(I_{\mathrm{tot}} = \E^{\Plaw_0}[s s^\top] \succ 0\), such
+    that \(\DKL(\Qlaw_{\theta_0 + \epsilon u}\|\Plaw_0) = \tfrac{1}{2}\epsilon^2 u^\top I_{\mathrm{tot}} u + o(\epsilon^2)\).
+    Assume the observable moment vector \(h(X) \in \R^J\) satisfies the
+    exponential-integrability and linear-independence hypotheses of
+    \Cref{thm:min_entropy} (\(T_{\Plaw_0}\) open containing \(0\),
+    \(\Sigma_h = \Cov_{\Plaw_0}(h) \succ 0\)), and that
+    \(c(\theta) \equiv \E^{\Qlaw_\theta}[h(X)]\) is differentiable at
+    \(\theta_0\) with Jacobian \(G_B = \Cov_{\Plaw_0}(h, s) \in \R^{J\times p}\)
+    and \(c(\theta_0 + \epsilon u) \in \operatorname{int}(A_{\Plaw_0})\) for
+    sufficiently small \(\epsilon > 0\). Let
+    \(I_{\mathrm{obs}} \equiv G_B^\top \Sigma_h^{-1} G_B \preceq I_{\mathrm{tot}}\)
+    and let \(\Plaw^*_\epsilon\) be the unique \(I\)-projection onto
+    \(c_\epsilon = c(\theta_0 + \epsilon u)\). Using the convention
+    \(a / 0^+ = +\infty\) for \(a > 0\) whenever \(u \in \ker(G_B)\setminus\{0\}\)
+    (directions leaving observable moments unchanged to first order, so
+    \(\DKL(\Plaw^*_\epsilon\|\Plaw_0) = o(\epsilon^2)\) while
+    \(\DDM(\Qlaw_{\theta_0 + \epsilon u}) = \tfrac{1}{2}\epsilon^2 u^\top I_{\mathrm{tot}} u + o(\epsilon^2) > 0\)),
+    the local Pythagorean dark-matter ratio equals
+    \begin{align}\label{eq:fisher_pyth}
+      \varrho_{\mathrm{Pyth}}(\theta_0)
+      &\;\equiv\; \sup_{u \neq 0}\lim_{\epsilon\downarrow 0}
+                 \frac{\DDM(\Qlaw_{\theta_0 + \epsilon u})}{\DKL(\Plaw^*_\epsilon \,\|\, \Plaw_0)} \nonumber\\
+      &\;=\; \begin{cases}
+        \lambda_{\max}\!\left(I_{\mathrm{obs}}^{-1} I_{\mathrm{tot}} - I_p\right),
+          & \operatorname{rank}(G_B) = p\;\; (\text{locally identified}), \\[4pt]
+        +\infty,
+          & \operatorname{rank}(G_B) < p\;\; (\text{under-identified}).
+      \end{cases}
+    \end{align}
+    In particular, \(\varrho_{\mathrm{Pyth}}(\theta_0)\) coincides identically
+    with \citet{ChenDouKogan2024}'s fragility ratio
+    \(\varrho(\theta_0) = \lambda_{\max}(I_B^{-1} I_F - I)\) whenever
+    \(I_B = I_{\mathrm{obs}}\) and \(I_F = I_{\mathrm{tot}}\) (for example,
+    under i.i.d.\ sampling when baseline moments are efficient, the full
+    structural restrictions span the likelihood score, and nuisance parameters
+    are projected out).
+  \item \emph{Bound on the distortion of unspanned prices.} Let \(U\) be an
+    unspanned claim with \(\Plaw^*\)-orthogonal residual
+    \(U_\perp \equiv U - \E^{\Plaw^*}[U] - \beta_h^\top(h(X) - c)\)
+    (\(\beta_h = \Cov_{\Plaw^*}(h)^{-1}\Cov_{\Plaw^*}(h, U)\)) and residual
+    standard deviation \(\sigma^*_{U\perp h} \equiv \SD_{\Plaw^*}(U_\perp)\).
+    Assume \(U_\perp\) possesses \emph{two-sided local exponential moments}
+    under \(\Plaw^*\): there exists \(\beta_0 > 0\) such that
+    \(\E^{\Plaw^*}[e^{\pm\beta U_\perp}] < \infty\) for all
+    \(\beta \in (0, \beta_0)\). Then every \(\Qlaw_M \in \calC_{\mathrm{obs}}\)
+    with \(U \in L^1(\Qlaw_M)\) obeys
+    \begin{align}\label{eq:unspanned_dm_bound}
+      \big|\E^{\Qlaw_M}[U] - \E^{\Plaw^*}[U]\big|
+      &\;\le\; \max_{s\in\{-1,+1\}} \inf_{\beta \in (0,\beta_0)}\frac{1}{\beta}
+               \left(\DDM(M) + \log\E^{\Plaw^*}\!\left[e^{s\beta U_\perp}\right]\right) \nonumber\\
+      &\;=\; \sqrt{2\,\DDM(M)}\,\sigma^*_{U\perp h} + o\!\left(\sqrt{\DDM(M)}\right)
+             \qquad (\DDM(M) \downarrow 0).
+    \end{align}
+    The bound is sharp to first order. If \(U_\perp\) is bounded, for instance on a finite space,
+    \begin{equation}\label{eq:dispersion}
+      \sup\Big\{\big|\E^{\Qlaw}[U] - \E^{\Plaw^*}[U]\big| \;:\; \Qlaw \in \calC_{\mathrm{obs}},\ \DKL(\Qlaw\|\Plaw^*) \le d\Big\}
+      \;=\; \sigma^*_{U\perp h}\sqrt{2d} + o(\sqrt{d}) \qquad (d \downarrow 0).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The integrability condition in part~(b) is needed. If \(U_\perp\) has lognormal right tails,
+the bound \eqref{eq:unspanned_dm_bound} fails, because infinitesimal KL perturbations can
+inflate \(\E^{\Qlaw_M}[U]\) arbitrarily. Equation \eqref{eq:dispersion} describes how far the prices of models with the same moments disperse around the
+minimum-entropy price. It does not say that this price is in the middle of the range, and in general it is not.
+
+\Cref{fig:dark_matter} shows how large the distortion becomes in practice. A 61-state
+distribution of equity returns is constrained to match the index price and the option-implied
+variance (\(c_2 = 0.042\), or \(20.5\%\) implied volatility). The \(I\)-projection \(\Plaw^*\)
+has the relative entropy \(\DKL(\Plaw^*\|\Plaw_0) = 0.016582\) and prices the unspanned tail
+claim \(U = \max(-z - 0.30, 0)\) at \(1.083\%\), with a residual volatility
+\(\sigma^*_{U\perp h} = 1.9501\%\). We then add the disaster tilt
+\(\delta\max(-z - 0.25, 0)^2\) and recalibrate, so that both observable constraints continue to
+hold. At \(\delta = 40\) the tail claim costs \(1.630\%\), which is \(50.5\%\) more. The entire
+difference of \(0.5464\%\) rests on an excess divergence of \(\DDM = 0.048205\). The bound
+\eqref{eq:unspanned_dm_bound} allows \(0.6199\%\), and its local approximation
+\(\sqrt{2\DDM}\,\sigma^*_{U\perp h}\) gives \(0.6055\%\). Two analysts who agree on every
+observable price can thus disagree by half on the price of crash insurance, and nothing in
+the pricing equation reveals the disagreement.
+
+For part~(a), consider a locally identified two-parameter exponential family observed through
+\(h_B(z) = (z, \max(z,0))^\top\). The ratio \(\DDM / \DKL(\Plaw^*_\epsilon\|\Plaw_0)\) converges
+to \(\lambda_{\max}(I_{\mathrm{obs}}^{-1} I_{\mathrm{tot}} - I_2) = 0.143219\) as
+\(\epsilon \downarrow 0\).
+
+\begin{remark}[Open Direction: Frictional Entropic Martingale Optimal Transport]\label{rem:femot}
+If the observable constraints include full option smiles, that is, the marginals
+\(\mu_1, \dots, \mu_T\) at several maturities, frictionless model-independent superhedging
+leads to Martingale Optimal Transport (MOT;
+\citealp{BeiglbockHenryLaborderePenkner2013}, Theorem~1.1;
+\citealp{GalichonHenryLabordereTouzi2014}, Theorem~2.1). Its dual optimal dynamic hedges may
+fail to exist (\citealp{BeiglbockHenryLaborderePenkner2013}, Proposition~4.1). Entropy
+regularization combined with the impact conjugates \(\Delta C_t^*\) suggests a
+\emph{Frictional Entropic MOT}, in which finite conjugates penalize deviations from the
+martingale property that MOT rules out. Three questions are open: the attainment of dual
+hedges, the convergence of iterative algorithms under nonlinear impact conjugates, and the
+continuous-time HJB limit of \eqref{eq:bellman_op}. They are not immediate, because a KL ball
+of finite radius may not intersect the prescribed marginals, and the convergence of cyclic
+projections (\citealp{Csiszar1975}, Theorem~3.2) applies to linear sets on finite spaces.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Disaster-Tilt Intensity \(\delta\)},
+  ylabel={Relative Entropy (nats)},
+  title={(a) Pythagorean Decomposition},
+  title style={yshift=8pt},
+  xmin=0, xmax=40, ymin=0, ymax=0.072,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x=Delta, y=KLtot] {\datdir/fig_dark_matter.dat};
+  \addlegendentry{Total \(\DKL(\Qlaw_\delta\|\Plaw_0)\)}
+  \addplot[labInk, dashed, line width=1.0pt] table[x=Delta, y=D_DM] {\datdir/fig_dark_matter.dat};
+  \addlegendentry{Excess div.\ \(\DDM\)}
+  \addplot[labSlate, dotted, line width=0.9pt, domain=0:40] {0.016582};
+  \addlegendentry{Floor \(\DKL(\Plaw^*\|\Plaw_0)\)}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.0cm,
+  xlabel={Disaster-Tilt Intensity \(\delta\)},
+  ylabel={Unspanned Tail Claim Price (\%)},
+  title={(b) Price Distortion at Fixed Observables},
+  title style={yshift=8pt},
+  xmin=0, xmax=40, ymin=0.95, ymax=1.72,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.2pt] table[x=Delta, y=TailQ] {\datdir/fig_dark_matter.dat};
+  \addlegendentry{Dark-matter SDF \(\Qlaw_\delta\)}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=Delta, y=TailStar] {\datdir/fig_dark_matter.dat};
+  \addlegendentry{Minimum-entropy \(\Plaw^*\) (\(1.083\%\))}
+\end{axis}
+\end{tikzpicture}
+\caption{Excess divergence at fixed observables (\Cref{thm:min_entropy,prop:dark_matter}). Every model \(\Qlaw_\delta\) reproduces the same index price and variance swap. The excess divergence \(\DDM(\Qlaw_\delta)\) nevertheless raises the price of the unspanned tail claim by over \(50\%\).}
+\label{fig:dark_matter}
+\end{figure}
+
+\subsection{The Epistemic Radius from Finite Samples}
+
+The radius of the KL ball \(\calP(\varepsilon)\) in Layer~II is not a free preference
+parameter. It can be tied to the statistical precision with which a \(d\)-dimensional drift
+vector is estimated over a finite historical span \(T_{\mathrm{hist}}\).
+
+\begin{theorem}[Finite-Sample Merton--\(\chi^2\) Epistemic Radius]\label{thm:merton_eps}
+Consider the \(d\)-dimensional additive Brownian sampling experiment
+\(dX_t = \mu\,dt + \Sigma^{1/2}\,dB_t\) observed continuously over
+\([0, T_{\mathrm{hist}}]\) with known constant covariance \(\Sigma \succ 0\),
+observed initial value \(X_0\), and unknown constant drift \(\mu \in \R^d\)
+estimated by the sufficient statistic
+\(\widehat{\mu} \equiv (X_{T_{\mathrm{hist}}} - X_0)/T_{\mathrm{hist}} \sim \mathcal{N}(\mu, \Sigma/T_{\mathrm{hist}})\).
+For any confidence level \(1 - \alpha \in (0,1)\) and forward valuation
+horizon \(\Delta t > 0\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact KL embedding of the drift confidence ellipsoid.} Over
+    horizon \(\Delta t\) around the baseline increment law
+    \(\Plaw_0 = \mathcal{N}(\widehat{\mu}\Delta t, \Sigma\Delta t)\), the
+    exact \((1-\alpha)\) frequentist Mahalanobis confidence ellipsoid
+    \(\{\mu \in \R^d : T_{\mathrm{hist}}(\mu - \widehat{\mu})^\top\Sigma^{-1}(\mu - \widehat{\mu}) \le \chi^2_{d,1-\alpha}\}\)
+    maps one-to-one onto the \emph{fixed-covariance Gaussian slice}
+    \(\{\mathcal{N}(m\Delta t, \Sigma\Delta t) : \DKL(\mathcal{N}(m\Delta t, \Sigma\Delta t)\|\Plaw_0) \le \varepsilon_{1-\alpha}\} \subsetneq \calP(\varepsilon_{1-\alpha})\)
+    with exact dimensionless KL radius
+    \begin{equation}\label{eq:merton_eps}
+      \varepsilon_{1-\alpha}(\Delta t;\, T_{\mathrm{hist}}, d)
+      \;=\; \frac{\Delta t}{2\,T_{\mathrm{hist}}}\,\chi^2_{d,\,1-\alpha},
+    \end{equation}
+    where \(\chi^2_{d,1-\alpha}\) is the \((1-\alpha)\)-quantile of the
+    chi-squared distribution with \(d\) degrees of freedom.
+
+  \item \emph{Sampling-frequency invariance.} Formula \eqref{eq:merton_eps}
+    is strictly invariant to the observation sampling frequency
+    \(1/\delta t\) \citep{Merton1980}: subdividing \([0, T_{\mathrm{hist}}]\)
+    into daily or tick intervals leaves \(\widehat{\mu}\) and
+    \(\varepsilon_{1-\alpha}\) unchanged.
+  \item \emph{Width of the Gaussian corridor.} Consider a linear
+    forward claim over horizon \(\Delta t\) whose unspanned exposure to the
+    estimated Gaussian increment has \emph{annualized} benchmarked volatility
+    \(\sigma_\perp^{\mathrm{ann}}\) (hence horizon volatility
+    \(\sigma_\perp(\Delta t) = \sigma_\perp^{\mathrm{ann}}\sqrt{\Delta t}\)).
+    Substituting \eqref{eq:merton_eps} into \Cref{prop:gaussian_primal} yields
+    the exact small-size epistemic bid--ask corridor width
+    \begin{equation}\label{eq:merton_corridor}
+      \pi^+(X; 0^+) - \pi^-(X; 0^+)
+      \;=\; 2\sqrt{2\,\varepsilon_{1-\alpha}}\,\sigma_\perp(\Delta t)
+      \;=\; 2\,\Delta t\,\sqrt{\frac{\chi^2_{d,\,1-\alpha}}{T_{\mathrm{hist}}}}\,\sigma_\perp^{\mathrm{ann}}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The radius shrinks with calendar time and grows with the number of drifts. Sampling more
+often does not reduce it. \Cref{fig:merton_band} shows the consequences for an unspanned asset
+with \(15\%\) annualized residual volatility, a horizon of \(\Delta t = 1\)\,yr and \(95\%\)
+confidence. With \(T_{\mathrm{hist}} = 30\) years of history, the bid--ask corridor is
+\(10.74\%\) wide for a single factor (\(d=1\)), \(23.44\%\) for \(d=10\) factors and \(33.61\%\)
+for \(d=25\). A full century of stationary data (\(T_{\mathrm{hist}} = 100\)) still leaves
+\(12.84\%\) at \(d=10\). The point price \(p = \E[Mx]\) reports none of this. The finding agrees
+with the known limits of learning in high dimension
+\citep{MartinNagel2022,KellyMalamudZhou2024}.
+
+Three remarks delimit the result. First, the nonparametric ball \(\calP(\varepsilon_{1-\alpha})\)
+is strictly larger than the fixed-covariance slice of part~(a). It also contains perturbations
+of variance and tails, such as \(\mathcal{N}(\widehat{\mu}\Delta t, (1+\delta)\Sigma\Delta t)\)
+with \(\tfrac{d}{2}(\delta - \log(1+\delta)) \le \varepsilon_{1-\alpha}\), which affect nonlinear
+payoffs such as \(X^2\) at first order in \(\sqrt{\varepsilon_{1-\alpha}}\). Second, the width
+\eqref{eq:merton_corridor} requires forward exposure to the estimated drifts. An independent
+residual with known mean carries no drift-estimation spread and has to be held fixed, since the full ball would tilt its law as well. Third, the recursion of
+\Cref{thm:time_consistency} with \(\varepsilon_t = \bar{\varepsilon}\,\Delta t\) allows a new law
+at every step. Its corridors are therefore at least as wide as those under uncertainty about a single
+constant drift, with equality for a fixed linear exposure to Gaussian risk, whose worst drift is the same at every step.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.72\textwidth, height=5.3cm,
+  xlabel={Historical Sample Span \(T_{\mathrm{hist}}\) (years)},
+  ylabel={Bid--Ask Corridor Width (\%)},
+  title={Merton--\(\chi^2\) Pricing Corridor (\(\sigma_\perp^{\mathrm{ann}} = 15\%\), \(\Delta t = 1\)\,yr, \(95\%\) conf.)},
+  title style={yshift=4pt},
+  xmin=5, xmax=100, ymin=0, ymax=85,
+  legend pos=north east,
+]
+  \addplot[labIndigo, line width=1.2pt, mark=*, mark size=1.4pt] table[x=Thist, y=W_d25] {\datdir/fig_merton_band.dat};
+  \addlegendentry{\(d = 25\) asset/factor dimensions}
+  \addplot[labInk, line width=1.1pt, mark=square*, mark size=1.3pt] table[x=Thist, y=W_d10] {\datdir/fig_merton_band.dat};
+  \addlegendentry{\(d = 10\) dimensions}
+  \addplot[labSlate, dashed, line width=1.0pt] table[x=Thist, y=W_d5] {\datdir/fig_merton_band.dat};
+  \addlegendentry{\(d = 5\) dimensions}
+  \addplot[labSlate, dotted, line width=1.1pt] table[x=Thist, y=W_d1] {\datdir/fig_merton_band.dat};
+  \addlegendentry{\(d = 1\) dimension}
+\end{axis}
+\end{tikzpicture}
+\caption{Width of the epistemic bid--ask corridor in finite samples (\Cref{thm:merton_eps}; \(\Delta t = 1\)\,yr, \(\sigma_\perp^{\mathrm{ann}} = 15\%\), \(\alpha = 0.05\)). High-frequency sampling does not narrow the corridor. Its width grows with the number \(d\) of estimated drifts, for large \(d\) like \(\sqrt{d}\).}
+\label{fig:merton_band}
+\end{figure}

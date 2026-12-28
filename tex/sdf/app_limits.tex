@@ -56,11 +56,11 @@ with the classical solution of the backward equation that has the same boundary 
 and since \(\partial_Tu \le 0\), \(\partial_xu \ge 0\) and \(h \ge 0\), \(u\) is concave in \(x\).
 
 Let \(N = ZV^m\) and \(\epsilon > 0\). As in the proof of \Cref{lem:extinction}, \(Nw\,e^{A}\) is a local martingale, and therefore
-\(N_-\,dw + d[N,w]\) is the sum of the differential of a local martingale and \(-N_-\,\nu_t\,w_t\,dt\). The volatility of \(w\) is \((1-w_t)s_t\). By It{\^o}'s formula the drift of \(N_t\,u(w_t,T+\epsilon-t)\) is
+\(N_-\,dw + d[N,w]\) is the sum of the differential of a local martingale and \(-N_-\,\nu_t\,w_t\,dt\). The volatility of \(w\) is \((1-w_t)s_t\). Stopping \(w\) upon exit from \([1/n,1-1/n]\) keeps \((w_t,T+\epsilon-t)\) inside a compact rectangle in \((0,1)\times(0,\infty)\) where \(u\) is \(C^{2,1}\), and It{\^o}'s formula shows that the drift of \(N_t\,u(w_t,T+\epsilon-t)\) is
 \[
   N_-\Big[-\partial_Tu - \nu_tw_t\,\partial_xu + \tfrac12(1-w_t)^2s_t^2\,\partial_{xx}u\Big] \;\le\; 0
 \]
-on \([0,T]\), because \(-\nu_tw_t \le (1-w_t)h(w_t)\), \(s_t \ge \underline s\) and \eqref{eq:release_pde} holds. The process is a nonnegative supermartingale, so
+on \([0,T]\), because \(-\nu_tw_t \le (1-w_t)h(w_t)\), \(s_t \ge \underline s\) and \eqref{eq:release_pde} holds. Sending \(n \to \infty\) (since \(w\) stays in \((0,1)\)), the process is a nonnegative local supermartingale and hence a supermartingale, so
 \(\E_0[N_T\,u(w_T,\epsilon)] \le u(w_0,T+\epsilon)\). Let \(\epsilon \downarrow 0\) and use Fatou's lemma.
 
 To see that \(u < 1\), let \(S' = P_{\underline s}\), so that \(S(x_t)\) is a local martingale. By assumption \(S(0+)\) is finite. For \(0 < x < r \le \tfrac12\) the process leaves \((0,r)\) at zero with
@@ -115,7 +115,7 @@ with a constant \(c_1\) that does not depend on \(n\). Hence \(\tfrac14\underlin
 \[
   \tfrac r2\,s^2(1-w)^2\,w^{-r-2}\Big[r-1-\frac{2C}{s^2(1-w)}\Big] .
 \]
-If \(r < 1+2C/s^2\), it tends to \(-\infty\) as \(w \downarrow 0\) and is bounded above on \((0,1)\) by a constant \(c\). Stopping at \(\tau_n\) gives \(n^r\,\Plaw_0(\tau_n \le T) \le w_0^{-r}+cT\), and \(r > 1\) makes this tail integrable.
+If \(1 < r < 1+2C/s^2\), the bracket is strictly negative everywhere on \((0,1)\), because \(2C/(s^2(1-w)) > 2C/s^2 > r-1\). Thus \(w^{-r}\) is a nonnegative supermartingale. Stopping at \(\tau_n\) gives \(n^r\,\Plaw_0(\tau_n \le T) \le w_0^{-r}\), and \(r > 1\) makes this tail integrable.
 \end{proof}
 
 The two properties thus end at different speeds. A bounded rate of return changes neither. A rate proportional to \(1/w\) makes the expected maximum finite even if the factor is small, whereas the market portfolio is priced exactly
@@ -164,7 +164,7 @@ Let active capital hold the GOP and let \(\nu_t \le \bar\nu\) with \(\bar\nu \ge
     \end{equation}
     If a release raises the expected growth rate of an investor's logarithmic wealth by at most \(\tfrac12(\Theta_t+\varsigma)^2\) with a constant \(\varsigma\), then its value to the investor, in units of logarithmic wealth and at the discount rate \(\rho\), is at most
     \(\big(\sqrt{L(w_0)}+\varsigma/\sqrt{2\rho}\big)^2\).
-  \item Suppose that money returns only through releases with the gains described in (a), and that each passive investor is released with an intensity \(e \ge 0\) of the investor's choice, at the cost \(\Gamma(e)\) per unit of time in the same units, where \(\Gamma\) is convex with \(\Gamma(0) = 0\). Let the gap be uniform and let
+  \item Suppose that money returns only through releases with the gains described in (a), and that each passive investor maximizes normalized expected utility \(\E\int_0^\infty e^{-\rho t}[\rho\log C_t - \Gamma(e_t)]\,dt\) by choosing a release intensity \(e \ge 0\) at non-pecuniary flow cost \(\Gamma(e)\) per unit of time (measured in units of logarithmic wealth, corresponding to \(\Gamma(e)/\rho\) in unscaled \(\log C_t\)-utils), where \(\Gamma\) is convex with \(\Gamma(0) = 0\). Let the gap be uniform and let
     \(\Gamma'(e) \ge M\log e\) for all large \(e\) and a constant \(M > 1\). Then money returns at most at a rate \(h(w) = Kw^{-r}\) with constants \(K\) and \(r < 1\), and no SDF prices the market portfolio.
 \end{enumerate}
 \end{proposition}
@@ -172,10 +172,10 @@ Let active capital hold the GOP and let \(\nu_t \le \bar\nu\) with \(\bar\nu \ge
 \begin{proof}
 (a) By \eqref{eq:frag_kappa} with \(\kappa = 0\), the drift of \(e^{-\rho t}\log(1/w_t)\) is at most \(e^{-\rho t}(\bar\nu-\tfrac12\Theta_t^2)\). Hence \(e^{-\rho t}\log(1/w_t) + \int_0^te^{-\rho u}(\tfrac12\Theta_u^2-\bar\nu)\,du\) is a local supermartingale that is
 bounded below by \(-\bar\nu/\rho\), and \eqref{eq:release_value} follows. Compare a released and an unreleased investor with the same wealth. The unreleased one can do without effort, at no cost, until the other loses the status again. From then on both have the same opportunities, and as logarithmic utility is separable in wealth,
-the difference between them is the growth missed until then. The value is therefore at most \(\E_0\int_0^\infty e^{-\rho t}\tfrac12(\Theta_t+\varsigma)^2dt\), and Minkowski's inequality gives the bound.
+the difference between them in normalized utility (equivalently, in units of \(\log W_0\)) is the discounted growth missed until then. The value is therefore at most \(\E_0\int_0^\infty e^{-\rho t}\tfrac12(\Theta_t+\varsigma)^2dt\), and Minkowski's inequality gives the bound.
 
-(b) By dynamic programming the chosen intensity maximizes \(eF_t-\Gamma(e)\), where \(F_t\) is the value of a release at \(t\). If \(e\) is positive, the left derivative of \(\Gamma\) at \(e\) is at most \(F_t\). By (a), for every \(\epsilon > 0\) there is a constant \(K_\epsilon\) with
-\(F_t \le (1+\epsilon)\log(1/w_t)+K_\epsilon\). Hence \(e\) is at most a constant times \(w_t^{-(1+\epsilon)/M}\). Choose \(\epsilon\) with \(r = (1+\epsilon)/M < 1\). Then \(I_{\underline s}(h) < \infty\), and \Cref{prop:threshold}(a) applies.
+(b) In normalized utility, one unit of \(\log W_t\) adds one unit to the value function, so the value difference between being released and remaining passive is \(F_t\), and by dynamic programming the chosen intensity maximizes \(eF_t-\Gamma(e)\). If \(e\) is positive, the left derivative of \(\Gamma\) at \(e\) is at most \(F_t\). By (a), for every \(\epsilon > 0\) there is a constant \(K_\epsilon\) with
+\(F_t \le (1+\epsilon)\log(1/w_t)+K_\epsilon\). Hence \(e\) is at most a constant times \(w_t^{-(1+\epsilon)/M}\). Choose \(\epsilon\) with \(r = (1+\epsilon)/M < 1\). Then \(I_{\underline s}(h) < \infty\), and \Cref{prop:threshold}(a) applies. (If the non-pecuniary cost were instead written directly in unscaled \(\log C_t\)-utils as \(\tilde\Gamma(e)\), the HJB objective would be \(eF_t/\rho - \tilde\Gamma(e)\), changing the condition to \(\rho M > 1\); if \(\Gamma(e)\) were a pecuniary fee reducing passive wealth at rate \(\Gamma(e)\), the total return rate \(e + \Gamma(e)\) would still be of order \(w^{-r}\log(1/w)\) and satisfy \(I_{\underline s} < \infty\) for \(M > 1\).)
 \end{proof}
 
 The numbers are far apart. In the baseline economy with a discount rate of \(4\%\), a constrained investor loses growth at the rate of \(2{,}048\%\) a year when the active share is \(1\%\). Being released at that moment is
@@ -221,8 +221,7 @@ Fix the intensity chosen by an investor and hence the times at which the status 
 \(e^{-\rho t}(W/W^*)(\theta-\theta^*)\) times \(\sigma^2a-\sigma^2\theta^*\) for a verified investor and times \(\sigma^2a-\sigma^2(1+\eta/w)\theta^*\) for an unverified one. Both factors are zero, the second because \(\phi(1+\eta/w) = \phi+(1-\phi)/w = a\). As in that proof, \((\rho W^*,\theta^*)\) is optimal for the given
 status. The required integrability holds because the additional variance \(\phi^2\sigma^2\eta/w\) is at most \(\phi\,\sigma^2a\).
 
-It remains to choose the intensity. The logarithmic wealth \(\log W^*\) of a verified investor grows faster than that of an unverified one by \(g_t = \tfrac12\sigma^2a_t(a_t-\phi) > 0\) on average. Expected utility is thus an increasing function of
-\(\E\int_0^\infty e^{-\rho t}z_t\,g_t\,dt\), where \(z_t\) is the conditional probability, given the path of \(B\), of being verified at \(t\). Since \(\dot z_t \le H(1-z_t)-\delta z_t\) with equality for \(e \equiv H\), this choice maximizes \(z_t\) at every date.
+It remains to choose the adapted verification intensity \(e_t \in [0,H]\). Let \(I_t^{(e)} \in \{0,1\}\) be the indicator that the investor is verified at \(t\). Because \(C^*_t = \rho W^*_t\) and the stochastic integrals in \(\log W^*_t\) are square-integrable martingales by the energy bound on \(\Theta\), the expected discounted utility is an affine increasing function of \(\E\int_0^\infty e^{-\rho t}I_t^{(e)}\,g_t\,dt\), where \(g_t = \tfrac12\sigma^2a_t(a_t-\phi) > 0\) is the excess expected logarithmic growth rate of a verified investor. Realizing any adapted \(e_t \in [0,H]\) by thinning a common rate-\(H\) Poisson verification clock while sharing the same rate-\(\delta\) exit clock couples the status processes so that \(I_t^{(e)} \le I_t^{(H)}\) pathwise for every \(t \ge 0\). Because \(g_t > 0\), the choice \(e \equiv H\) is optimal among all adapted intensities.
 
 The net flow is \(\nu_t = \delta-H(1/w_t-1)\), so that \eqref{eq:return_bound} holds. The unverified portfolio has the beta \(\phi < 1\), and \Cref{thm:fundamental} applies.
 \end{proof}
@@ -234,5 +233,5 @@ dependence of \(v\) on \(w\) is chosen, not derived. We offer the example as a p
 
 What an explanation of the gap has to deliver is now precise. If the other investors choose their portfolios freely, carrying the market must become more expensive for them in proportion to \(1/w\). If they are bound by limits, no such cost is needed. In both cases
 a change of sides must take time, and it must not be cheap to accelerate. The second route demands less and
-looks more plausible to us, because an institution changes its mandate through a decision of its board and a new contract, not through a trade. It can also be refuted. If the owners of passive wealth are observed to change sides in times of scarcity at a rate that rises in proportion to \(1/w\), with a factor of at least \(s^2/2\), the
+is grounded in the agency literature on delegated asset management: \citet[Propositions~4.1 and~4.2]{BuffaVayanosWoolley2022} prove that whenever any positive fraction of managers may be unskilled, optimal delegation contracts impose strictly finite deviation limits around a benchmark that persist even when they constrain skilled managers in dislocated states, and \citet{PavlovaSikorskaya2023} document empirically that benchmarked active and passive U.S.\ equity mutual funds hold the vast majority of their assets in benchmark constituents with inelastic weight sensitivities. Empirical studies of slow-moving capital likewise find that cross-market reallocation after capital shocks takes months to a year rather than days \citep{MitchellPedersenPulvino2007,Duffie2010,Siriwardane2019,SiriwardaneSunderamWallen2025}. The mechanism remains falsifiable. If the owners of passive wealth are observed to change sides in times of scarcity at a rate that rises in proportion to \(1/w\), with a factor of at least \(s^2/2\), the
 failure of the dual representation disappears, and if they change sides at a few percent a year when the gap is small, it is too small to matter at the horizons of most investors.

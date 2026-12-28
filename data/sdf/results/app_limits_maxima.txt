@@ -5,3 +5,4 @@ maxima: probability that w falls to x within ten years under the physical law, s
   [ok] tail exponent 1.0, so the expected maximum of 1/w is infinite
   h = C/w, 2C/s^2 = .5: probability / x^1.5: 2.7213, 2.6772, 2.6733, 2.6729
   [ok] tail exponent 1.5, so the expected maximum of 1/w is finite
+  [ok] Prop D.2(b): drift of w^(-1.25) strictly negative on (0,1), max=-8.00e-07

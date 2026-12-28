@@ -1,0 +1,249 @@
+% ==============================================================================
+% SECTION 5: PRICE IMPACT, COLLATERAL, AND THE LEVERAGE-CAP DICHOTOMY
+% ==============================================================================
+\section{Price Impact, Collateral Constraints, and the Leverage-Cap Dichotomy}\label{sec:frictions}
+
+\subsection{The Price Impact of Flows}\label{subsec:flow_impact}
+
+So far flows act on risk premia in continuous-time weight notation: active wealth share \(w_t\), market and passive weights \((m_t, p_t)\), covariance \(c_t\) and excess drifts \(b_t\). To measure dollar price impacts and balance-sheet collateral constraints, \Cref{subsec:flow_impact,subsec:nasset_eq} write the same market in dollar capitalizations \(P_t\) (simplex weights \(\mu_t = P_t / (\ones^\top P_t)\)), return covariance \(\Sigma_{R,t}\), excess return drifts \(\mu_{R,t} - r_{f,t}\ones\), passive capitalization share \(s_{1,t}\) and active capital \(W_{2,t}\) (so \(w_t = W_{2,t}/M_{\mathrm{tot},t}\) when bonds are in zero net supply). How far flows move prices depends on how demand
+reacts to prices. For \(K\) pools with marked wealth \(W_{k,t}\), wealth
+shares \(w_{k,t}\) and demands \(\phi_{k,t}(P_t;\calI_t,w_t)\), prices and wealth
+satisfy
+\begin{align}
+  P_t &\;=\; \sum_{k=1}^K W_{k,t}\,\phi_{k,t}(P_t; \calI_t, w_t) + F_t,
+  \label{eq:ecology_clearing} \\
+  W_{k,t+1} &\;=\; W_{k,t}\!\left(R_{f,t} + \phi_{k,t}^\top \big(R_{t+1} - R_{f,t}\ones\big)\right) + \Delta F_{k,t+1},
+  \label{eq:ecology_wealth}
+\end{align}
+with exogenous demand \(F_t\) and inflows \(\Delta F_{k,t+1}\)
+\citep{KoijenYogo2019,GabaixKoijen2021}.
+
+\begin{theorem}[Endogenous Macro Flow Multiplier]\label{thm:flow_multiplier}
+Consider an aggregate risky market with capitalization \(P_t > 0\) cleared by
+\eqref{eq:ecology_clearing} at \(F_t = 0\). Assume each pool's dollar demand
+\(D_k(P) \equiv W_{k,t}(P)\phi_{k,t}(P)\) is strictly positive and continuously
+differentiable in a neighborhood of \(P_t\) (at a binding leverage cap, left and right
+one-sided derivatives apply to sell and buy shocks respectively), and assume
+the clearing regularity condition \(1 - \sum_{k=1}^K D_k'(P_t) > 0\). Denote
+pool \(k\)'s share of equity capitalization by \(s_{k,t} \equiv D_k(P_t)/P_t\)
+(\(\sum_k s_{k,t} = 1\)), its local dollar-demand elasticity by
+\(\tilde{\zeta}_k \equiv -\frac{\partial \log D_k}{\partial \log P_t}\), and
+its wealth-normalized price-stabilizing absorption by
+\(\widehat{\zeta}_k \equiv 1 - \frac{1}{w_{k,t}}\frac{\partial D_k}{\partial P_t}\).
+Then an infinitesimal exogenous dollar inflow \(dF_t\) shifts the clearing
+price, on the branch of solutions through \(P_t\), by
+\begin{align}\label{eq:flow_multiplier}
+  \frac{d\log P_t}{dF_t / P_t}
+  &\;=\; \Mel(w_t)
+   \;\equiv\; \left(\sum_{k=1}^K s_{k,t}\big(1 + \tilde{\zeta}_k\big)\right)^{-1}
+   \;=\; \left(\sum_{k=1}^K w_{k,t}\,\widehat{\zeta}_k\right)^{-1}.
+\end{align}
+In particular: \textup{(a)}~under mark-to-market pre-trade wealth
+\(W_{k,t}(P) = W_{k,t}^{\mathrm{cash}} + n_k P\) (so \(W_{k,t}'(P) = n_k\)), a
+fixed-weight passive mandate (\(\phi_{k,t} \equiv \bar{\phi}_k\)) holding
+pre-trade share \(n_k = s_{k,t}\) satisfies
+\(1 + \tilde{\zeta}_k = 1 - \bar{\phi}_k\) identically---vanishing completely
+for all-equity index funds (\(\bar{\phi}_k = 1\), so a \(100\%\) all-equity
+passive market violates clearing regularity); and \textup{(b)}~in a two-pool
+market with active wealth share \(w_{\mathrm{arb},t}\) and fixed absorption
+parameters \(\widehat{\zeta}_{\mathrm{arb}} > \widehat{\zeta}_{\mathrm{pass}} \ge 0\),
+\(\Mel(w_t) = \big(w_{\mathrm{arb},t}\widehat{\zeta}_{\mathrm{arb}} + (1 - w_{\mathrm{arb},t})\widehat{\zeta}_{\mathrm{pass}}\big)^{-1}\)
+rises strictly as \(w_{\mathrm{arb},t}\) declines (diverging hyperbolically
+as \(w_{\mathrm{arb},t} \downarrow 0\) when \(\widehat{\zeta}_{\mathrm{pass}} = 0\),
+or rising toward the finite limit \(\widehat{\zeta}_{\mathrm{pass}}^{-1}\) when
+\(\widehat{\zeta}_{\mathrm{pass}} > 0\)).
+\end{theorem}
+
+What matters is how the demand of passive capital follows the price, not how large it is. An all-equity index fund whose wealth is marked to market demands more
+in proportion as prices rise and absorbs nothing, \(\widehat{\zeta}_{\mathrm{pass}} = 0\). If active absorption per unit of
+wealth is constant, \(\Mel\) is then proportional to \(1/w\), and under the assumptions of \Cref{thm:peaks} its
+expected maximum is infinite. A pool that spends a fixed amount of money on the asset has an absorption of one and keeps \(\Mel\) bounded.
+\Cref{app:reduced_form} simulates this channel with leverage caps and solves
+a reduced-form version in closed form.
+
+\subsection{Ambiguity, Trading Costs and Collateral}\label{subsec:nasset_eq}
+
+We now embed the finite-capital balance sheet of \citet{Tausch2026Primal} in a market with \(N\) assets. If prices follow diffusions, the growth rate of wealth is exactly quadratic in
+the position, and so the first-order conditions below are exact. In discrete time and with large price changes, a quadratic objective is only an approximation. Let
+\(R\) take the values \(\tfrac12\) and \(\tfrac32\) with probabilities \(\tfrac14\) and \(\tfrac34\), and let \(W_2 = R_f = 1\). The position \(D = 1\) is then growth-optimal at a premium
+of \(25\%\), whereas the mean--variance formula would put the premium at \(\Var(R) = 18.75\%\).
+
+\begin{theorem}[Diffusive \(N\)-Asset Expected-Return Master Equation and Exact Clearing Jacobian]\label{thm:nasset_master}
+Consider \(N\) risky assets in unit supply with capitalization vector
+\(P_t \in \R_+^N\), total market value \(M_{\mathrm{tot},t} = \ones^\top P_t\),
+simplex capitalization weights \(\mu_t = P_t / M_{\mathrm{tot},t} \in \Delta_+^N\),
+and continuous-time It{\^o} total-return dynamics
+\(dP_{i,t}/P_{i,t} + (D_{i,t}/P_{i,t})\,dt = \mu_{R,i,t}\,dt + \sigma_{R,i,t}^\top dB_t\)
+with instantaneous drift \(\mu_{R,t}\), covariance \(\Sigma_{R,t} \succ 0\),
+and riskless short rate \(r_{f,t}\). The market is cleared by:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item a passive cap-weighted pool holding capitalization share
+    \(s_{1,t} \in [0,1)\) via \(D_{1,t} = s_{1,t} P_t\), plus exogenous net
+    flow vector \(\Delta F_t \in \R^N\) relative to the pre-flow clearing
+    baseline \(D_{2,t}^{\mathrm{pre}} = M_{\mathrm{tot},t}(1 - s_{1,t})\mu_t\);
+  \item an active balance sheet (pool~2) with capital \(W_{2,t} > 0\),
+    continuous-time Merton--\(\chi^2\) KL-rate ambiguity \(\bar{\varepsilon}_t \ge 0\)
+    (per-unit-time Girsanov entropy budget \(\bar{\varepsilon}_t\,dt\),
+    \citealp{Merton1980,Tausch2026Primal}), instantaneous quadratic rebalancing-cost matrix
+    \(\Lambda_t \succeq 0\) on net active trades
+    \(D_{2,t} - D_{2,t}^{\mathrm{pre}}\), and Minsky collateral constraint
+    \(h_t^\top |D_{2,t}| \le W_{2,t}\) (haircut vector \(h_t \in \R_{++}^N\),
+    Lagrange multiplier \(\psi_{\mathrm{surv},t} \ge 0\) satisfying
+    complementary slackness
+    \(\psi_{\mathrm{surv},t}(W_{2,t} - h_t^\top |D_{2,t}|) = 0\)), maximizing
+    instantaneous worst-case log-wealth growth rate
+    \[
+      \begin{aligned}
+        \max_{h_t^\top |D_2| \le W_{2,t}}
+        \Bigg\{\, &r_{f,t} + \frac{D_2^\top(\mu_{R,t} - r_{f,t}\ones)}{W_{2,t}}
+                  - \frac{1}{2\,W_{2,t}^2}\,D_2^\top \Sigma_{R,t} D_2 \\
+                  &- \frac{\sqrt{2\bar{\varepsilon}_t}}{W_{2,t}}\sqrt{D_2^\top \Sigma_{R,t} D_2}
+                  - \frac{1}{2\,W_{2,t}}(D_2 - D_{2,t}^{\mathrm{pre}})^\top \Lambda_t (D_2 - D_{2,t}^{\mathrm{pre}})
+        \Bigg\}.
+      \end{aligned}
+    \]
+\end{enumerate}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact diffusive four-term Master Equation.} Under market
+    clearing \(D_{1,t} + D_{2,t} + \Delta F_t = P_t\) (so
+    \(D_{2,t} = M_{\mathrm{tot},t}(1 - s_{1,t})\mu_t - \Delta F_t\) and
+    \(D_{2,t} - D_{2,t}^{\mathrm{pre}} = -\Delta F_t\)), the cross-section of
+    physical expected excess return rates satisfies the exact KKT identity
+    \begin{align}\label{eq:nasset_master}
+      \mu_{R,t} - r_{f,t}\ones
+      &\;=\; \underbrace{\gamma_{\mathrm{eff}}(w_t)\,\Sigma_{R,t}\,\mu_t}_{\text{Balance-sheet CAPM}}
+             \;-\; \underbrace{\left(\frac{1}{W_{2,t}}\Sigma_{R,t} + \Lambda_t\right)\Delta F_t}_{\text{Inelastic cross-sectional flow impact}} \nonumber\\
+      &\qquad +\; \underbrace{\sqrt{2\bar{\varepsilon}_t}\,g_{\mathrm{ep}}(D_{2,t})}_{\text{Finite-sample epistemic wedge}}
+             \;+\; \underbrace{\psi_{\mathrm{surv},t}\,\big(h_t \odot y_t\big)}_{\text{Minsky collateral shadow price}},
+    \end{align}
+    where \(\gamma_{\mathrm{eff}}(w_t) \equiv \frac{(1-s_{1,t})M_{\mathrm{tot},t}}{W_{2,t}}\)
+    is the passive-complement capitalization-to-active-capital ratio (matching
+    gross risky leverage \(\|D_{2,t}\|_1/W_{2,t}\) whenever \(\Delta F_t = 0\)
+    and \(D_{2,t} \ge 0\)), \(y_t \in \partial |D_{2,t}|\)
+    (\(y_{i,t} = \operatorname{sign}(D_{2,i,t})\) for \(D_{2,i,t} \neq 0\),
+    \(y_{i,t} \in [-1,1]\) at \(D_{2,i,t} = 0\)), and the epistemic norm
+    subgradient satisfies
+    \(g_{\mathrm{ep}}(D_{2,t}) = \frac{\Sigma_{R,t} D_{2,t}}{\sqrt{D_{2,t}^\top \Sigma_{R,t} D_{2,t}}}\)
+    for \(D_{2,t} \neq 0\) and
+    \(g_{\mathrm{ep}}(0) \in \Sigma_{R,t}^{1/2}\overline{B}_2\) at
+    \(D_{2,t} = 0\).
+  \item \emph{Exact clearing Jacobian.} Suppose
+    fundamental expected payoff anchors \(\bar{X}_i > 0\) are locally fixed
+    (\(1 + \mu_{R,i}(P_i) = \bar{X}_i/P_i\)) alongside locally fixed
+    \((r_f, s_1, W_2, \Sigma_R, \bar{\varepsilon})\) at a regular interior
+    clearing point \(H(P, F) \equiv (1-s_1)P - D_2^*(P) - F = 0\) with
+    \(D_2^* \neq 0\), \(\Lambda = 0\), and slack collateral (\(\psi_{\mathrm{surv}} = 0\)).
+    Define the symmetric positive-definite active demand curvature matrix, whose second term is the Hessian of the
+    ambiguity penalty and has rank \(N-1\) for \(\bar{\varepsilon} > 0\),
+    \begin{equation}\label{eq:active_curv}
+      A_{\mathrm{curv}}(D_2)
+      \;\equiv\; \frac{1}{W_2}\Sigma_R
+                 \;+\; \frac{\sqrt{2\bar{\varepsilon}}}{s}
+                       \left(\Sigma_R - \frac{(\Sigma_R D_2)(\Sigma_R D_2)^\top}{s^2}\right)
+      \;\succ\; 0,
+      \qquad s \equiv \sqrt{D_2^\top \Sigma_R D_2}.
+    \end{equation}
+    Then by the Implicit Function Theorem, the exact local log-price clearing
+    Jacobian with respect to exogenous flows \(F\) is
+    \begin{equation}\label{eq:ift_jacobian}
+      J_{\mathrm{clear}} \;\equiv\; \frac{\partial \log P}{\partial F}
+      \;=\; \Big((1 - s_1)\operatorname{diag}(P) + A_{\mathrm{curv}}(D_2)^{-1}\operatorname{diag}(\mu_{\mathrm{gross}})\Big)^{-1},
+    \end{equation}
+    where \(\mu_{\mathrm{gross},i} = \bar{X}_i/P_i = 1 + \mu_{R,i}\).
+    In general \(J_{\mathrm{clear}}\) is neither symmetric nor proportional to \(W_2^{-1}\Sigma_R\). The normalized matrix
+    \(J_{\mathrm{clear}}\operatorname{diag}(\mu_{\mathrm{gross}})^{-1}\) is symmetric and positive definite. At given
+    \((P, s_1, \mu_{\mathrm{gross}})\) it rises strictly in the Loewner order if \(W_2\) falls. The impact
+    \(J_{\mathrm{clear},ii}\) of a flow into an asset on the price of the same asset then rises for every asset, whereas the impact on the prices of
+    other assets can fall. If \(W_2\) falls at given \((P, F)\), required returns rise as well. Own-price impacts still rise in all assets if
+    their gross returns are sufficiently close to one another.
+  \item \emph{Binding collateral.} Let the assumptions of part~(b) hold, except that the collateral constraint binds with a positive multiplier
+    \(\psi_{\mathrm{surv}} > 0\), and let \(D_{2,i} \ne 0\) for all \(i\). With \(n = h \odot \operatorname{sign}(D_2)\),
+    \begin{equation}\label{eq:constrained_jacobian}
+      J_{\mathrm{clear}} \;=\; \Big((1 - s_1)\operatorname{diag}(P) + \widehat{A}\,\operatorname{diag}(\mu_{\mathrm{gross}})\Big)^{-1},
+      \qquad
+      \widehat{A} \;=\; A_{\mathrm{curv}}^{-1} - \frac{A_{\mathrm{curv}}^{-1}n\,n^\top A_{\mathrm{curv}}^{-1}}{n^\top A_{\mathrm{curv}}^{-1}n} .
+    \end{equation}
+    Since \(\widehat{A} \preceq A_{\mathrm{curv}}^{-1}\), no own-price impact is smaller than in \eqref{eq:ift_jacobian} with the same
+    \(A_{\mathrm{curv}}\) and \(\mu_{\mathrm{gross}}\). If the constraint holds with equality but \(\psi_{\mathrm{surv}} = 0\), the derivatives for inflows and outflows can differ, and neither
+    formula need apply to both.
+\end{enumerate}
+\end{theorem}
+
+\Cref{tab:nasset_eq} evaluates \eqref{eq:nasset_master} for five assets with given haircuts in two states of the market.
+In the calm state active capital is \(W_2 = 40\), the passive pool holds \(55\%\) of the market, the margin requirement is \(h^\top|D_2| = 19.4\), and collateral
+has no price. Central differences of the market-clearing prices agree with \eqref{eq:ift_jacobian}. In the stressed state the passive pool holds \(68\%\), and active
+capital has fallen to \(W_2 = 13.9\), which is just what the margin requires. Its leverage doubles from \(1.13\) to \(2.30\), and collateral carries the shadow price
+\(\psi_{\mathrm{surv}} = 0.045\). The illiquid small stock, which has the highest haircut, responds most strongly in relation to its CAPM premium. Its expected excess return rises
+from \(10.3\%\) to \(17.6\%\). Of these \(7.3\) percentage points, \(3.4\) are compensation for the higher leverage of active capital and \(3.6\) are the price of
+collateral. The flow term, which contains the trading costs \(\Lambda = \Sigma_R/(2W_2)\), stays below half a percentage point. Ambiguity contributes about as much in
+one state as in the other, because its price depends on the direction of the position and not on its size.
+
+\begin{table}[htbp]
+\centering
+\caption{Expected excess returns of five assets and their components by \eqref{eq:nasset_master}, with haircuts \(h = (0.30, 0.45, 0.35, 0.80, 0.70)\). Calm state: slack collateral, leverage \(1.125\). Stressed state: binding collateral, leverage \(2.298\). Source: \texttt{code/sdf/check\_v2\_breakthroughs.py}.}
+\label{tab:nasset_eq}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Yrrrrr|rrrrr@{}}
+\toprule
+ & \multicolumn{5}{c|}{Calm state (\(W_2 = 40.0,\; \psi = 0\))} & \multicolumn{5}{c}{Stressed state (\(W_2 = 13.9,\; \psi = 0.045\))} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Asset & \(\mu_R - r_f\) & CAPM & Flow & Ambig. & Collat. & \(\mu_R - r_f\) & CAPM & Flow & Ambig. & Collat. \\
+\midrule
+MegaCap    & \(+7.16\%\)  & \(+2.31\%\) & \(-0.01\%\) & \(+4.86\%\) & \(0.00\%\) & \(+10.88\%\) & \(+4.71\%\) & \(-0.02\%\) & \(+4.84\%\) & \(+1.35\%\) \\
+Growth     & \(+10.69\%\) & \(+3.47\%\) & \(-0.04\%\) & \(+7.26\%\) & \(0.00\%\) & \(+16.22\%\) & \(+7.08\%\) & \(-0.11\%\) & \(+7.22\%\) & \(+2.02\%\) \\
+Value      & \(+7.31\%\)  & \(+2.28\%\) & \(+0.08\%\) & \(+4.94\%\) & \(0.00\%\) & \(+11.46\%\) & \(+4.67\%\) & \(+0.24\%\) & \(+4.98\%\) & \(+1.57\%\) \\
+SmallIlliq & \(+10.34\%\) & \(+3.21\%\) & \(+0.15\%\) & \(+6.98\%\) & \(0.00\%\) & \(+17.62\%\) & \(+6.56\%\) & \(+0.42\%\) & \(+7.05\%\) & \(+3.60\%\) \\
+HighBeta   & \(+14.27\%\) & \(+4.54\%\) & \(+0.06\%\) & \(+9.67\%\) & \(0.00\%\) & \(+22.29\%\) & \(+9.27\%\) & \(+0.18\%\) & \(+9.68\%\) & \(+3.15\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{thm:nasset_master} adds flows, ambiguity, trading costs and collateral to
+\eqref{eq:gap_premium} at a given date. Its first term is \eqref{eq:gap_premium} for a
+cap-weighted passive pool: \(\gamma_{\mathrm{eff}} = (1-\phi(1-w))/w\) if passive
+capital holds the fraction \(\phi\) of its wealth in the market portfolio and
+bonds are in zero net supply. Ambiguity lowers the position of active capital, and one might expect it to
+make extreme states less likely, as a smaller constant fraction of the GOP does. It
+does not. A fixed ambiguity about the drift scales the position down by the factor
+\(1-\sqrt{2\bar\varepsilon}/S\), where \(S\) is the Sharpe ratio of the GOP, and \(S\) grows without bound as
+active capital becomes scarce. The fraction returns to one exactly where the tail is determined, so the exponents
+are those of the GOP and the expected maximum stays infinite (\Cref{prop:frag_doubt}). A collateral
+constraint works in the opposite direction, because it binds in the trough itself. There active capital can no longer add to its positions as a whole, its demand
+absorbs a flow only by substitution between assets, and by part~(c) prices react more strongly to flows---mirroring the collateral-weighted spreads and binding-cap amplification in \citet{GrombVayanos2002,GrombVayanos2018} and the margin-CAPM wedge of \citet[Corollary~1]{Chabakauri2013}.
+
+This raises a structural question that links \Cref{subsec:no_rn} to \Cref{subsec:nasset_eq}: what happens to the frictionless bubble of \Cref{thm:fundamental} when active capital itself faces a realistic leverage cap? The next proposition resolves the tension as a sharp dichotomy.
+
+\begin{proposition}[The Leverage-Cap Dichotomy]\label{prop:leverage_dichotomy}
+Consider a single risky asset in unit supply (\(m_t = 1\), bounded volatility \(\sigma_t \le \bar\sigma\)) cleared by \(w_t a_t + (1 - w_t)p_t = 1\) with \(p_t \ge 0\), and suppose active capital faces a finite leverage limit \(a_t \le L\) (\(L > 1\)).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Closing gap restores risk-neutral pricing.} If the market clears down to arbitrarily small active shares \(w_t \downarrow 0\), clearing forces \(1 - p_t = w_t(a_t - p_t) \le L\,w_t\), so \(s_t = \sigma_t(1 - p_t) \le \bar\sigma L\,w_t\) and \(\Theta_t = (1/w_t - 1)s_t \le \bar\sigma L\) remain uniformly bounded. By Novikov's criterion, the growth-optimal deflator prices both the market portfolio and the money account exactly on every horizon \(T > 0\); neither the strict-local-martingale bubble of \Cref{thm:fundamental} nor the infinite expected maximum of \Cref{thm:peaks} occurs.
+  \item \emph{Persistent passive cap forces non-clearing or inelastic repricing.} Conversely, if passive capital remains capped at \(p_t \le \phi < 1\), no allocation clears the market whenever
+    \begin{equation}\label{eq:w_min_clearing}
+      w_t \;<\; w_{\min} \;\equiv\; \frac{1 - \phi}{L - \phi} .
+    \end{equation}
+    As \(w_t \downarrow w_{\min}\), clearing must be restored either by a binding collateral shadow price \(\psi_{\mathrm{surv},t} > 0\) with amplified flow multipliers (\Cref{thm:nasset_master}(c)), by breaking the passive limit, or by a collapse in the risky asset's share of total wealth \(m_t\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In (a), \(1 - p_t = w_t(a_t - p_t) \le w_t L\) because \(a_t \le L\) and \(p_t \ge 0\). Thus \(s_t \le \bar\sigma L w_t\), \(\Theta_t = (1-w_t)s_t/w_t \le \bar\sigma L\), and \(|\sigma_t m_t + \vartheta_t| \le \bar\sigma(1 + L)\). Both \(R = V^m/V^a\) and \(1/V^a\) have uniformly bounded stochastic-logarithm volatilities, so Novikov's criterion makes both true martingales. In (b), \(w_t a_t + (1-w_t)p_t \le w_t L + (1-w_t)\phi < 1\) whenever \(w_t < (1-\phi)/(L-\phi)\).
+\end{proof}
+
+\Cref{prop:leverage_dichotomy} places the entire literature on scarce active capital into three mutually exclusive regimes (\Cref{tab:three_regimes}). First, if active capital is unconstrained and passive capital maintains a uniform gap (\Cref{thm:fundamental,thm:peaks}; \citealp{Hugonnier2012}), clearing drives active leverage \(a_t \sim 1/w_t\) to infinity in troughs, destroying risk-neutral pricing and creating a strong bubble on the market portfolio. Second, if active capital faces a leverage or collateral cap (\Cref{thm:nasset_master}; \citealp[Lemma~A.3]{Chabakauri2013}; \citealp{GrombVayanos2002,GrombVayanos2018}), Novikov's condition is restored and frictionless bubbles disappear---at the cost of a binding collateral shadow price \(\psi_{\mathrm{surv},t}(h_t\odot y_t)\), amplified local price impacts \eqref{eq:constrained_jacobian}, and a positive clearing floor \(w_{\min}\) (for \(L = 3\) and \(\phi = 0.6\), \(w_{\min} = 16.7\%\)). Third, if outside investors are unconstrained elastic counterparties such as CARA hedgers (\citealp{KondorVayanos2019}) or hold revocable limits (\Cref{prop:revocable}), they smoothly absorb risk as \(w_t \to 0\), closing the gap linearly in \(w_t\) and preserving true-martingale SDFs with bounded Sharpe ratios (while illiquidity and \(1/w_t\) can still be heavy-tailed, as in \citealp[Proposition~5]{KondorVayanos2019}). In neither of the two realistic institutional regimes does a representative-agent SDF survive intact.
+
+\begin{table}[htbp]
+\centering
+\caption{Three regimes of scarce active capital in market clearing (\Cref{prop:leverage_dichotomy}).}
+\label{tab:three_regimes}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{2.8cm}L{3.1cm}Y@{}}
+\toprule
+Regime & Clearing condition as \(w_t \downarrow 0\) & Pricing kernel / bubbles & Representative models \\
+\midrule
+Uncapped active capital, persistent gap & \(a_t \sim (1-\phi)/w_t \to \infty\); \(s_t \ge \underline s > 0\) & Strict local martingales; \(\pi_{\sup}(V^m_T) < 1\); \(\E[\max \Theta] = \infty\) & \Cref{thm:price_of_risk,thm:peaks,thm:fundamental}; \citet{Hugonnier2012,HugonnierPrieto2015} \\
+Collateral- or leverage-capped active capital & \(a_t \le L\); clearing requires \(w_t \ge w_{\min}\) or repricing & Novikov restored (no frictionless bubble); binding haircut wedge \(\psi_{\mathrm{surv}} h\); amplified impact \eqref{eq:constrained_jacobian} & \Cref{thm:nasset_master}; \citet{Chabakauri2013}; \citet{GrombVayanos2002,GrombVayanos2018} \\
+Elastic counterparties / revocable limits & \(s_t = O(w_t)\); counterparties absorb risk at finite premia & True-martingale SDF, bounded Sharpe ratio; heavy-tailed \(1/w_t\) possible & \Cref{rem:closing_gap,prop:revocable}; \citet{KondorVayanos2019} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+

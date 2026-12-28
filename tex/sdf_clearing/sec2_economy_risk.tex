@@ -1,0 +1,183 @@
+% ==============================================================================
+% SECTION 2: THE ECONOMY AND THE PRICE OF RISK
+% ==============================================================================
+\section{The Economy and the Price of Risk}\label{sec:economy}
+
+We consider a frictionless continuous-time market with arbitrary asset count \(N\), arbitrary passive portfolio rules and capital flows between active and passive pools. Proofs appear in \Cref{app:proofs_main}.
+
+\subsection{The Economy}\label{subsec:clearing_el}
+
+\(N\) risky assets have excess returns \(b_t\,dt + \sigma_t\,dB_t\) over the money
+account, with nonsingular covariance \(c_t = \sigma_t\sigma_t^\top\). Total wealth \(W\)
+is split into two pools. \emph{Active} capital, with wealth share \(w_t \in (0,1)\),
+holds risky weights \(a_t\). Unless stated otherwise it holds the growth-optimal
+portfolio (GOP), characterized by \(c_ta_t = b_t\) \citep{Long1990,KaratzasKardaras2007}. \emph{Passive} capital
+comprises all other investors, such as index funds, benchmarked managers, pension
+mandates and households. Its aggregate weights \(p_t\) may follow any rule. If \(m_t\) denotes the
+value of the risky assets divided by total wealth, clearing requires
+\begin{equation}\label{eq:two_pool_clearing}
+  w_t\,a_t + (1-w_t)\,p_t \;=\; m_t .
+\end{equation}
+The difference \(m_t - p_t\) is the part of the market that passive capital does not
+carry in proportion to its wealth. We call it the \emph{gap} and write
+\(s_t = |\sigma_t^\top(m_t-p_t)|\) for its volatility. We say that the gap is
+\emph{uniform} if \(s_t \ge \underline s\) for a constant \(\underline s > 0\). All coefficients are such that
+the integrals below exist, \(w\) is continuous, and bounds on coefficients are meant to hold for almost
+every date, almost surely.
+
+Pool \(j\) receives net flows at rate \(q^j_t\) per unit of its wealth, including
+payouts, consumption and conversions between pools. The net relative flow to passive
+capital is
+\begin{equation}\label{eq:frag_flow}
+  \nu_t \;\equiv\; (1-w_t)\,(q^p_t - q^a_t),
+  \qquad A_t \;\equiv\; \int_0^t \nu_u\,du .
+\end{equation}
+An inflow of \(\nu W\,dt\) to passive capital gives \(\nu_t = \nu\), and so does the
+conversion of a fraction \(\nu\) of active capital per year. If the fraction \(H\) of passive capital
+becomes active per year, \(\nu_t = -H(1/w_t-1)\).
+
+\begin{lemma}[Flow identity]\label{prop:flow_alpha}
+Let \(V^a\) and \(V^m\) be the values of one unit invested in the active pool and in the
+market portfolio. For all portfolios and all price paths, with or without jumps,
+\begin{equation}\label{eq:frag_identity}
+  \frac{1}{w_T} = \frac{1}{w_0}\,e^{A_T}\,\frac{V^m_T}{V^a_T},
+  \qquad\text{that is,}\qquad
+  \log\frac{V^a_T}{V^m_T} \;=\; A_T + \log\frac{w_T}{w_0} .
+\end{equation}
+If the law of \(w_t\) does not depend on \(t\), then
+\(\tfrac1T\big[\log(V^a_T/V^m_T) - A_T\big] \to 0\) in probability.
+\end{lemma}
+
+The lemma is accounting. In a steady state, active capital outgrows the market at the
+rate at which money leaves it. \citet{Sharpe1991} argues that active and passive capital
+earn the same before costs. That is the case \(p = m\), in which passive capital owns the
+market portfolio. Active capital then cannot outperform, and under a persistent outflow
+its share vanishes.
+
+For numerical illustrations we use the \emph{tree economy}: one tree with volatility
+\(\sigma\), a bond in zero net supply, equal consumption rates in both pools, a constant
+passive stock weight \(\phi < 1\) and constant \(\nu\). It is the equilibrium of optimizing investors with logarithmic utility if
+\(\phi \ge 0\) is an upper limit on the stock weight of passive capital (\Cref{prop:equilibrium}). Without flow and for \(\phi \ge 0\) it is
+the economy of \citet[Section~5]{Hugonnier2012} with an infinite horizon, and for \(\phi = \nu = 0\) that of
+\citet{BasakCuoco1998} with logarithmic utility. The baseline is
+\(\sigma = 16\%\), \(\phi = 0.6\), \(\nu = 2\%\).
+
+
+\subsection{The Price of Risk in Equilibrium}\label{subsec:price_of_risk}
+
+All values are expressed in units of the money account. An \emph{SDF} is here a positive process \(Z\) with
+\(Z_0 = 1\) such that \(ZV\) is a local martingale for the value \(V\) of every self-financing strategy whose
+value stays positive. The money account, the market portfolio and the active portfolio are such strategies, so
+\(Z\), \(ZV^m\) and \(ZV^a\) are local martingales. This is a weak notion. It does not require that the pricing
+equation \(p = \E[Mx]\) holds. With nominal prices and money account \(\beta\), the process \(Z\) corresponds to
+the nominal SDF multiplied by \(\beta\).
+
+\begin{theorem}[The price of risk]\label{thm:price_of_risk}
+Let active capital hold the GOP and let \eqref{eq:two_pool_clearing} hold.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Premia.} The risk premia of all assets are
+    \begin{equation}\label{eq:gap_premium}
+      b_t \;=\; c_t\,m_t \;+\; \Big(\frac{1}{w_t}-1\Big)\,c_t\,(m_t-p_t).
+    \end{equation}
+    The process \(1/V^a\) is an SDF. Up to its sign, its volatility vector is
+    \(\sigma_t^\top m_t + (\tfrac1{w_t}-1)\,\sigma_t^\top(m_t-p_t)\), and no SDF has a loading on \(B\) with a
+    smaller norm.
+  \item \emph{Mean.} Let
+    \begin{equation}\label{eq:theta_def}
+      \Theta_t \;=\; \Big(\frac{1}{w_t}-1\Big)\,s_t
+    \end{equation}
+    denote the norm of the second term. If the law of \((w_t,\nu_t,s_t)\) does not depend on
+    \(t\) and \(\nu_t\) is integrable, then for every \(0 < k < 1\)
+    \begin{equation}\label{eq:cutoff}
+      \E\big[\Theta_t^2\,\mathbf 1_{\{w_t>k\}}\big]
+      \;=\; 2\,\E\Big[\nu_t\Big(1-\frac{k}{w_t}\Big)_{\!+}\Big],
+    \end{equation}
+    and therefore
+    \begin{equation}\label{eq:theta_law}
+      \E\big[\Theta_t^2\big] \;=\; 2\,\E[\nu_t] .
+    \end{equation}
+  \item \emph{Fluctuations.} If the laws of \(w_t\) are tight in \((0,1)\) and
+    \(A_T/T \to \bar\nu > 0\) in probability, then
+    \begin{equation}\label{eq:clt}
+      \sqrt T\,\bigg(\frac1T\int_0^T\Theta_t^2\,dt - \frac{2A_T}{T}\bigg)
+      \;\Longrightarrow\; \mathcal N(0,\,8\bar\nu) .
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Equation \eqref{eq:gap_premium} is the first-order condition of growth-optimal capital,
+rewritten by clearing. The first term is the CAPM with logarithmic utility. The second is
+the compensation for carrying what the others leave. It is proportional to an asset's
+covariance with the gap and grows like \(1/w\). We call \(\Theta\) the \emph{fragility price
+of risk}. The size of the passive sector alone does not matter: if \(p = m\), the
+second term is zero for every \(w\). That premia rise when the wealth of the marginal investors
+falls is the central mechanism of models with limited participation, institutional mandates and scarce intermediary capital
+\citep{BasakCuoco1998,ChienColeLustig2011,BasakPavlova2013,Chabakauri2013,Chabakauri2015,HeKrishnamurthy2013,BrunnermeierSannikov2014,GrombVayanos2018,KondorVayanos2019}.
+Those models specify preferences, technologies and constraints and solve for the
+premium. Representative-agent theory assumes the mechanism away.
+
+Parts (b) and (c) contain no parameter of the economy except the flow. The mean square of
+\(\Theta\) does not depend on the number of assets, on their volatilities, on the rule of
+passive capital or on the size of the gap, which need not even be bounded away from zero.
+If the gap is small, active capital becomes scarcer until the product is the same
+(\Cref{fig:laws}(a)). A net flow of \(1\%\), \(2\%\) or \(4\%\) a year corresponds to a
+root mean square of \(14\%\), \(20\%\) or \(28\%\), in units of an annual Sharpe ratio.
+The reason is that active capital outgrows the market at rate \(\tfrac12\Theta_t^2\) and
+that, by \Cref{prop:flow_alpha}, this rate must equal the flow on average.
+Analogous flow-invariance phenomena arise in specialized settings: in \citet[Proposition~6, Eq.~(36)]{GrombVayanos2018}, the steady-state collateralized arbitrage return per unit of volatility equals the arbitrageurs' consumption drain independently of outside investors' parameters, and in the logarithmic, short-lived-hedger specialization of \citet[Proposition~6]{KondorVayanos2019}, \(\E[\mathrm{SR}_t^2] = 2(\rho - r)\) holds implicitly.
+In an economy with three assets, a passive rule that reacts to the state and a flow that
+varies with it, the two sides of \eqref{eq:cutoff} agree within sampling error
+at every cutoff we tried.
+
+Part (c) limits what can be learned from this. For \(\nu = 2\%\) and long samples, the standard deviation of the
+average of \(\Theta^2\) around twice the realized average flow is close to \(0.4/\sqrt T\) after \(T\) years. After a century
+it is about \(0.04\), as large as the mean itself. The asymptotic variance is the same in every such economy. In the stationary tree economy the exact
+variance is \(8\nu/T - 4\,\E[\log^2(w_T/w_0)]/T^2\), so that finite samples are somewhat more precise than the limit suggests (\Cref{rem:finite_variance}). The stationary price of risk is pinned down
+by theory, and a single history of realistic length says little about it.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  labaxis,
+  width=0.44\textwidth, height=5.8cm,
+  xlabel={Net flow \(\nu\) (\% a year)},
+  ylabel={Root mean square of \(\Theta\) (\%)},
+  title={(a) Stationary Price of Risk},
+  xmin=0, xmax=5.2, ymin=0, ymax=35,
+  legend pos=south east,
+]
+  \addplot[labInk, line width=1.0pt, domain=0.001:5.2, samples=200] {100*sqrt(2*x/100)};
+  \addlegendentry{\(\sqrt{2\nu}\)}
+  \addplot[labIndigo, only marks, mark=*, mark size=1.7pt] table[x=nu, y=A] {\datdir/fig_sec5_average.dat};
+  \addlegendentry{\(\phi = 0\), \(\sigma = 16\%\)}
+  \addplot[labSlate, only marks, mark=o, mark size=2.8pt] table[x=nu, y=B] {\datdir/fig_sec5_average.dat};
+  \addlegendentry{\(\phi = 0.6\), \(\sigma = 16\%\)}
+  \addplot[labInk, only marks, mark=+, mark size=3.6pt] table[x=nu, y=C] {\datdir/fig_sec5_average.dat};
+  \addlegendentry{\(\phi = 0.9\), \(\sigma = 20\%\)}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  labaxis,
+  width=0.44\textwidth, height=5.8cm,
+  xlabel={Active share \(x\)},
+  ylabel={Probability},
+  title={(b) Distribution and Running Minimum},
+  xmin=1e-4, xmax=0.5, ymin=1e-7, ymax=1,
+  legend pos=north west,
+]
+  \addplot[labIndigo, line width=1.1pt] table[x=w, y=Exact] {\datdir/fig_fragility_peak.dat};
+  \addlegendentry{Within one year}
+  \addplot[labSlate, dashed, line width=0.9pt] table[x=w, y=Law] {\datdir/fig_fragility_peak.dat};
+  \addlegendentry{Limit \eqref{eq:peak_stationary}}
+  \addplot[labSlate, dotted, line width=1.1pt] table[x=w, y=Floor] {\datdir/fig_fragility_peak.dat};
+  \addlegendentry{Bound \eqref{eq:frag_floor}}
+  \addplot[labInk, line width=1.1pt] table[x=w, y=Date] {\datdir/fig_fragility_peak.dat};
+  \addlegendentry{On a given date}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{The tree economy in its steady state. Panel~(a): root mean square of the fragility price of risk. Markers are exact values for three economies, the line is \eqref{eq:theta_law}. Panel~(b): probability that the active share is below \(x\) on a given date, and that it reaches \(x\) within one year (baseline parameters).}
+\label{fig:laws}
+\end{figure}
+

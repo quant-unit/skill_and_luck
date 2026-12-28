@@ -1,0 +1,76 @@
+% ==============================================================================
+% SECTION 6: UNIFICATION, OPERATIONAL RULES, AND CONCLUSION (PAPER A)
+% ==============================================================================
+\section{Unification, Operational Rules, and Conclusion}\label{sec:unification}
+
+A constructive replacement for the SDF must state explicitly when established pricing paradigms hold. This section collects the single-balance-sheet and pathwise modules of \Cref{sec:critique,sec:layer1,sec:layer2,sec:epistemic} into the valuation system
+\begin{equation}\label{eq:cd_system}
+  \calS_{\mathrm{val}} \;=\; \Big(\calB,\; \Phi,\; W_0,\; C,\; \calP(\varepsilon)\Big),
+\end{equation}
+proves how five classical frameworks emerge under explicit parameter restrictions (noting how the companion clearing paper \citealp{Tausch2026Clearing} nests demand-system and collateral-equilibrium pricing), states operational decision rules, and closes with falsifiable predictions and open problems.
+
+\subsection{The Structural Reduction Map}\label{subsec:reduction_map}
+
+\begin{theorem}[Structural Reduction Map]\label{thm:grand_nesting}
+Under the hypotheses stated in each item, the following pricing equations of five established paradigms follow from the modules of \(\calS_{\mathrm{val}}\).
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Classical linear SDF and FTAP \citep{HarrisonKreps1979,HansenRichard1987,DelbaenSchachermayer1994,Cochrane2005}.}
+    Restrict Layer~II (\Cref{thm:finite_cap_exist}) to a finite \emph{complete} market in which \((R_f, Y_T)\) spans every payoff \(X \in \R^\Omega\), with symmetric funding \(r^- = r^+\), zero impact \(C \equiv 0\) and no arbitrage / NMA (\Cref{thm:ftap_fc}(d)), no ambiguity \(\varepsilon = 0\), and interior baseline solvency \(\min_\omega W_T^*(\omega) > \underline{W}\). Then \(\pi_{\mathrm{G}}^+(X; q, W_0) = \pi_{\mathrm{G}}^-(X; q, W_0) = \E^{\Plaw_0}[M X]\) at every size \(q > 0\) for the unique strictly positive SDF \(M = 1/R_T^*\), satisfying \(\E^{\Plaw_0}[M] = 1/R_f\).
+  \item \textbf{Risk-neutral replication in complete diffusions \citep{BlackScholes1973,HarrisonPliska1981}.}
+    In a complete continuous-time diffusion market that satisfies NFLVR and admits frictionless dynamic replication, Girsanov's theorem yields a unique equivalent martingale measure \(\Qlaw\). Without frictions and ambiguity, the superreplication corridor collapses to \(\Pi_{t,T}^+(X;q)/q = \Pi_{t,T}^-(X;q)/q = \E_t^{\Qlaw}[e^{-\int_t^T r_s ds} X]\) for every claim whose discounted payoff is integrable under \(\Qlaw\) and replicated by a \(\Qlaw\)-martingale wealth process, reducing to Black--Scholes--Merton for geometric Brownian dynamics.
+  \item \textbf{Benchmark approach and growth-optimal pricing \citep{Long1990,PlatenHeath2006,KaratzasKardaras2007}.}
+    In a frictionless continuous-time market satisfying \(\mathrm{NA}_1\) (where NFLVR may fail through strict-local-martingale bubbles), the minimal superreplication cost of \(X \ge 0\) over nonnegative wealth processes is at least \(\E_0^{\Plaw_0}[X/S_T^*]\) (\(S_0^* = 1\)) and equals it whenever \(X\) is replicated by a strategy whose value divided by \(S^*\) is a martingale (\Cref{thm:rf_breakdown}(c), \eqref{eq:bessel_violation}). For non-replicable claims the gap can be large: with zero interest and a driftless stock driven by one Brownian motion, an indicator on an independent Brownian motion has GOP value \(\tfrac{1}{2}\) and superreplication cost \(1\). For cash, the GOP value strictly undercuts a unit bond when \(1/S^*\) is a strict local martingale, whereas \Cref{thm:finite_cap_exist}(b) always prices a sure unit at \(1/R_f\) on a finite interior market.
+  \item \textbf{Conic Finance and good-deal bounds \citep{JouiniKallal1995,CochraneSaaRequejo2000,BernardoLedoit2000,JaschkeKuchler2001,GuasoniRasonyiSchachermayer2010,MadanCherny2010}.}
+    In the normalized benchmarked convex risk functional \eqref{eq:primal_def} (\Cref{thm:primal_dual}), set \(\Lambda = 0\) and retain \(\varepsilon > 0\) and proportional spreads \(C(\theta) = \sum_k \phi_k|\theta_k|\) around \(\theta^* = 0\). By \Cref{thm:primal_dual}(a)--(b) and \Cref{rem:kl_acceptability}, the bid--ask corridors are positively homogeneous, recovering \citet[Theorem~2.1]{MadanCherny2010} via \(\alpha_{\mathrm{KL}}\) (\(\gamma^* = 0\)) and the KL-restricted consistent price systems of \citet{JouiniKallal1995} (whose unrestricted bounds emerge on a finite space as \(\varepsilon \to \infty\) with frictionless cash).
+  \item \textbf{Stochastic Portfolio Theory \citep{Fernholz2002,FernholzKaratzasKardaras2005,PalWong2016,FernholzKaratzasRuf2018}.}
+    Restrict \(\calS_{\mathrm{val}}\) to the simplex \(\Delta_+^N\) of Layer~I with total-return capitalization weights, equal initial wealths and a concave generating function \(\Phi\), recovering the measure-free master equation \eqref{eq:spt_master}. (In equilibrium, the companion paper \citealp{Tausch2026Clearing} establishes a market-clearing dual of SPT's short-horizon relative arbitrage without assuming exogenous stock-weight diversity, and nests static demand-system asset pricing and diffusive collateral-CAPM equilibria.)
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Structural Reduction Map (\Cref{thm:grand_nesting}): restrictions under which five valuation paradigms emerge from \(\calS_{\mathrm{val}}\), and their limits outside those restrictions.}
+\label{tab:nesting_summary}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{2.2cm}L{4.2cm}Y@{}}
+\toprule
+Paradigm & Active Module(s) & Market Hypotheses / Parameter Restrictions & Limits Outside These Restrictions \\
+\midrule
+Classical SDF / FTAP & Layer~II (finite) & Complete market, \(r^-=r^+, C=0\) (NMA), \(\varepsilon=0\) & Indeterminate off \(\calX\); cubic divergence in high dimension; fails under impact or bubbles \\
+Complete Diffusion (\(\Qlaw\)) & Layer~II (cont.) & Complete diffusion, NFLVR, frictionless dynamic replication & Contains no physical drift \(\mu\); inapplicable to allocation or XVA \\
+Benchmark / GOP & Layer~II (cont.) & \(\mathrm{NA}_1\), nonnegative wealth, replicable claims & Finite-sample GOP unidentifiable; strict-local-martingale cash bubbles \\
+Conic / Good-Deal & Layer~II \eqref{eq:primal_def} & Standalone \eqref{eq:primal_def}, \(\Lambda=0\), proportional \(C\) around \(\theta^*=0\) & Omits finite-capital volatility drag and nonlinear impact \(\Lambda\) \\
+Stochastic Portfolio Th. & Layer~I & Measure-free simplex identity (total-return weights) & Does not price cash-flow streams or balance-sheet funding \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Operational Decision Rules}\label{subsec:op_rules}
+
+\begin{proposition}[Operational Decision Rules]\label{prop:operational_rules}
+Under the valuation system \(\calS_{\mathrm{val}}\):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Pricing an illiquid or institutional block of size \(q\) on capital \(W_0\).}
+    Construct a baseline law \(\Plaw^*\) by minimum-entropy calibration to clearly identified physical or benchmarked constraints (\Cref{thm:min_entropy}) and set the epistemic radius to \(\varepsilon_{1-\alpha} = \frac{\Delta t}{2T_{\mathrm{hist}}}\chi^2_{d,1-\alpha}\) (\Cref{thm:merton_eps}, under constant drift and known covariance). Obtain quotes \([\pi^-, \pi^+]\) either from the growth program \eqref{eq:growth_primal_def} at an interior solvent baseline where the objective is strictly increasing in cash \(c\), or from the normalized benchmarked functional \eqref{eq:primal_def}, whose normalization \(\Pi^\pm(0;q) = 0\) ensures \(\pi^-(X;q) \le \pi^+(X;q)\) everywhere. Selling above \(\pi^+\) or buying below \(\pi^-\) strictly improves worst-case growth or benchmarked capital surplus, and no price triggers both sides simultaneously.
+  \item \emph{Distinguishing riskless arbitrage capacity from positive-growth trades.}
+    Evaluate the riskless dollar arbitrage capacity \(\kappa(p)\) of \Cref{thm:ftap_fc} under an empirical impact cost \(C(\theta)\) (quadratic or \(3/2\)-power) for a specified financing and strategy set. Arbitrage infrastructure is justified only when \(\kappa(p)\) exceeds fixed operational costs. Because \(\kappa(p)\) is a property of the full payoff set, a claim that is negative in some state may still participate in a riskless portfolio; conversely, even when \(\kappa(p) = 0\), a claim priced outside the corridor in (a) strictly raises worst-case growth.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Falsifiable Predictions, Open Problems, and Conclusion}\label{subsec:concl_a}
+
+Four testable predictions follow directly from finite-capacity arbitrage, primal growth valuation and epistemic calibration:
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*,itemsep=2pt]
+  \item \textbf{Arbitrage capacity scales with the dislocation (\Cref{thm:ftap_fc}).}
+    In cross-market dislocations \(\delta\) such as the Treasury--futures basis, covered interest parity or ETF spreads, the largest riskless dollar profit net of impact and financing scales as \(\delta^2/\lambda\) under quadratic impact and as \(\delta^3/\eta^2\) under \(3/2\)-power impact.
+  \item \textbf{Block markups and the hedging kink (\Cref{thm:finite_cap_expand,prop:gaussian_primal}).}
+    A growth-maximizing balance sheet charges a per-unit markup on unspanned risk scaling linearly in \(q/W_0\) for small blocks. Under the normalized benchmarked functional with quadratic impact, perfectly spanned Gaussian risk is hedged in full below \(q_{\mathrm{crit}}\) and at a ratio decaying like \(1/q\) far above it.
+  \item \textbf{Bid--ask corridors reflect sample length (\Cref{thm:merton_eps,cor:linear_horizon}).}
+    For unspanned claims exposed to \(d\) estimated drifts, corridors scale as \(\Delta t\sqrt{\chi^2_{d,1-\alpha}/T_{\mathrm{hist}}}\,\sigma_\perp^{\mathrm{ann}}\) (growing like \(\sqrt{d}\) for large \(d\), invariant to sampling frequency), and linearly with horizon \(T\) under i.i.d.\ innovations and rectangular ambiguity.
+  \item \textbf{Quote dispersion on unspanned claims is bounded by excess divergence (\Cref{prop:dark_matter,thm:fisher_pyth}(b)).}
+    Models matching identical liquid moments with excess divergence at most \(d\) nats can depart from the minimum-entropy price of an unspanned claim by at most \(\sigma^*_{U\perp h}\sqrt{2d}\) to first order; dispersion across claims should line up with \(\sigma^*_{U\perp h}\) and compress whenever a new liquid hedge reduces it.
+\end{enumerate}
+
+Two central problems remain open within single-balance-sheet valuation, alongside the equilibrium program of \citet{Tausch2026Clearing}: (i) proving attainment of dual hedges, algorithmic convergence and continuous-time HJB limits for Frictional Entropic Martingale Optimal Transport (\Cref{rem:femot}); and (ii) extending the finite-capital growth operator \eqref{eq:growth_primal_def} to continuous-time multi-period recursion under state-dependent solvency floors without sacrificing dynamic consistency.
+
+The stochastic discount factor was a unifying abstraction for a frictionless, infinitely liquid limit. In real capital markets, arbitrage has a finite dollar budget, sample kernels collapse in high dimension, funding is asymmetric, and balance sheets bear unspanned risk on finite capital \(W_0\). Valuation should start from those observable primitives---and as the companion paper \citet{Tausch2026Clearing} shows, even when every friction and estimation error is switched off, market clearing itself prevents any SDF from pricing the market portfolio.

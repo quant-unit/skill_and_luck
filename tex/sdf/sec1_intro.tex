@@ -80,23 +80,21 @@ Divide all wealth into two pools. \emph{Active} capital owns the share \(w\) of 
 clears the market against \emph{passive} capital, which comprises everyone else and may follow any
 portfolio rule. Let \(m\) denote the market portfolio and \(p\) the passive portfolio. The
 \emph{gap} \(m-p\) is the part of the market that passive capital leaves for others to carry. Money moves from
-active to passive capital at the net rate \(\nu\). The question matters beyond theory: the growth of passive
-investing has made the demand for individual stocks less elastic
-\citep{HaddadHuebnerLoualiche2025} and has raised the prices of the largest firms disproportionately \citep{JiangVayanosZheng2025}.
+active to passive capital at the net rate \(\nu\). Pure market-cap-weighted equity index funds hold \(p = m\) and therefore produce no gap; the gap arises instead from non-participating households and bond-heavy institutions, from benchmarked institutional mandates that exclude or underweight whole segments of the market \citep{BasakPavlova2013,BuffaVayanosWoolley2022,PavlovaSikorskaya2023}, and from specialized markets where unlevered investors hold little or no exposure \citep{MitchellPedersenPulvino2007,Siriwardane2019,SiriwardaneSunderamWallen2025}, alongside the broader decline in stock-level demand elasticity documented by \citet{HaddadHuebnerLoualiche2025} and \citet{JiangVayanosZheng2025}.
 
 \Cref{sec:layer3} derives what this implies for the discount factor when trading is continuous and frictionless. We
 summarize the results here and state their assumptions precisely there.
 
 \emph{No SDF prices the market portfolio.} If the volatility of the gap stays above a positive constant and money returns to
-active capital at a bounded rate, then every process that turns traded wealth into local martingales assigns the
+active capital at a bounded rate, then every process that turns traded wealth into local martingales---and every nonnegative supermartingale deflator---assigns the
 market portfolio strictly less than its price, on every horizon
 (\Cref{thm:fundamental}). The theorem gives the sharp upper bound for this value, which depends on the active share, the volatility of
-the gap, the rate of return and the horizon alone. If no money returns, it falls to the active share itself. If much money returns, the failure remains but becomes small, so that the quality of the risk-neutral
+the gap, the rate of return and the horizon alone. Under minimal viability (\(\mathrm{NA}_1\)), even in incomplete markets, the same bound caps the superreplication cost of the market portfolio, yielding relative arbitrage on every horizon (linking market clearing to Stochastic Portfolio Theory; \citealp{FernholzKaratzasKardaras2005,FernholzKaratzasRuf2018}) and a strong bubble in the sense of \citet{HerdegenSchweizer2016}. If no money returns, the bound falls to the active share itself. If much money returns, the failure remains but becomes small, so that the quality of the risk-neutral
 approximation depends on the mobility of capital. If the portfolio of passive capital has a market beta of at most one, or if market volatility is
 bounded, then \(\E[M] = 1/R_f\) fails for every SDF as well and no risk-neutral measure exists. The result allows for any number of assets, complete or
 incomplete markets and any portfolio of active capital. It is a statement about clearing. The equation \(p = \E[Mx]\) fails for
 the most important asset of the theory, in an equilibrium that satisfies conditions
-(1), (2) and (4). A gap that closes when active capital becomes scarce is not enough, and neither is one that is met by return flows which rise fast enough in proportion to \(1/w\). \Cref{app:limits} gives the exact threshold.
+(1), (2) and (4). A gap that closes when active capital becomes scarce is not enough, and neither is one that is met by return flows which rise fast enough in proportion to \(1/w\) (\Cref{app:limits} gives the exact threshold). Imposing a realistic leverage cap on active capital removes the frictionless bubble only by closing the gap or forcing binding collateral shadow prices, amplified flow impact and non-clearing below a positive wealth threshold (\Cref{prop:leverage_dichotomy}).
 
 \emph{The price of risk is set by flows, not by preferences.} Let active capital hold the growth-optimal
 portfolio (GOP), and let \(c\) denote the return covariance. Clearing gives the premia
@@ -124,14 +122,14 @@ aggregate state variable cannot carry this information.
 
 Limited participation, scarce intermediary capital and equilibrium bubbles are established
 themes
-\citep{BasakCuoco1998,LoewensteinWillard2000,ChienColeLustig2011,Hugonnier2012,HeKrishnamurthy2013,BrunnermeierSannikov2014,HugonnierPrieto2015}.
-Those papers specify all agents, usually with one risky asset, and solve for the equilibrium. We do not specify
-passive capital at all, and we take the covariance of returns as given. In exchange we obtain
+\citep{BasakCuoco1998,LoewensteinWillard2000,GrombVayanos2002,ChienColeLustig2011,Hugonnier2012,BasakPavlova2013,Chabakauri2013,HeKrishnamurthy2013,BrunnermeierSannikov2014,Chabakauri2015,HugonnierPrieto2015,GrombVayanos2018,KondorVayanos2019}.
+Those papers specify all agents' preferences and constraints---typically in complete markets, and in closed-form bubble equilibria with logarithmic investors \citep{Hugonnier2012,HugonnierPrieto2015}---and solve for the equilibrium. We do not specify
+passive capital at all, allow incomplete markets and arbitrary active portfolios, and take the covariance of returns as given. In exchange we obtain
 statements that hold in all such equilibria at once. \Cref{app:equilibrium} shows that the assumptions are compatible with investors who
-optimize, in an economy that extends the one of \citet{Hugonnier2012}. To our knowledge the following are new: the nonexistence result at this
-level of generality, its sharp bound and the speed of return flows at which it ends, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
-assumptions on flows beyond their sign, the exponents for many assets, and the bounds for heterogeneous
-active capital. The probabilistic tools are known and credited where they are used.
+optimize, in an economy that extends the one of \citet{Hugonnier2012}. To our knowledge the following are new: the all-deflator nonexistence and incomplete-market superreplication result at this
+level of generality, its sharp bound with return flows and the exact speed of return flows at which it ends, the identity \(\E[\Theta^2] = 2\,\E[\nu]\) with its central limit theorem, the infinite expected maximum without
+assumptions on flows beyond their sign, the non-Markovian exponents for many assets, the bounds for heterogeneous
+active capital, and the leverage-cap dichotomy linking frictionless bubbles to collateral-amplified repricing. The probabilistic tools are known and credited where they are used.
 
 The results have limits, which \Cref{subsec:no_rn,subsec:scope} discuss. They need a gap that does not close and a return of money
 to active capital that does not accelerate too much in a trough. They say what clearing makes of such a gap, not why it persists. \Cref{app:limits} shows that limits on portfolios which can be dropped at will do not support it, and that limits which take
