@@ -1,0 +1,160 @@
+% ==============================================================================
+% SECTION 3: WHY THE CLASSICAL SDF CANNOT ESCAPE
+% ==============================================================================
+\section{Why the Classical SDF Cannot Escape}\label{sec:breakdown}
+
+A natural defense of linear SDF pricing treats leverage caps, collateral shadow prices and estimation error as peripheral frictions: strip them away, let active capital trade without leverage constraints in a frictionless continuous-time market under a known law \(\Plaw\), and \(p = \E[Mx]\) should return intact. This section proves the opposite. Removing leverage constraints does not restore risk-neutral pricing; it triggers a \emph{dual-currency flip} in \eqref{eq:master_conservation} that destroys risk-neutral pricing for \emph{every} SDF and every nonnegative supermartingale deflator.
+
+\subsection{The All-Deflator Breakdown and Dual-Currency Flip}\label{subsec:all_deflator}
+
+In the continuous-time market of \Cref{subsec:flow_sharpe}, all values are measured in units of the money account. An \emph{SDF} is a positive process \(Z\) with \(Z_0 = 1\) such that \(ZV\) is a local martingale for every positive self-financing wealth process \(V\); a \emph{nonnegative supermartingale deflator} requires only that \(ZV\) be a nonnegative supermartingale for every nonnegative self-financing \(V\). Neither definition imposes \(\E_0[Z_T V^m_T] = 1\) or \(\E_0[Z_T] = 1\).
+
+\begin{theorem}[No Deflator Prices the Market Portfolio and the Dual-Currency Flip]\label{thm:breakdown}
+Let the passive gap be uniform (\(s_t \ge \underline s > 0\)), and let net capital return from passive to active capital at no more than a constant rate \(H \ge 0\) per unit of passive wealth:
+\begin{equation}\label{eq:return_bound}
+  A_t \;\ge\; -H\int_0^t\!\Big(\frac{1}{w_u} - 1\Big)du
+  \qquad\text{for all } t \le T .
+\end{equation}
+Active capital may hold any portfolio keeping its wealth positive. For \(k \ge 1\), define
+\begin{equation}\label{eq:Gk_def}
+  \calG_k(w,v) \;=\; \mathrm{N}\!\left(\frac{kv/2 + y}{\sqrt v}\right)
+                    \;-\; (1-w)^k\,\mathrm{N}\!\left(\frac{kv/2 - y}{\sqrt v}\right),
+  \qquad y = -\log(1-w),
+\end{equation}
+where \(\mathrm{N}\) is the standard normal distribution function (the probability that a Brownian motion with drift \(k/2\) starting at \(y\) stays positive on \([0,v]\)).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Market portfolio.} Every SDF \(Z\)---and every nonnegative supermartingale deflator \(Z\)---satisfies
+    \begin{equation}\label{eq:Gk_bound}
+      \E_0\big[Z_T V^m_T\big] \;\le\; \calG_k(w_0,\underline s^2 T) \;<\; 1 \;=\; V^m_0,
+      \qquad k = 1 + \frac{2H}{\underline s^2} .
+    \end{equation}
+    The bound decreases in \(T\) from \(1\) to \(1 - (1-w_0)^k\) (\(w_0\) if \(H = 0\)), and is attained in the single-tree economy where fraction \(H\) of passive capital becomes active every year.
+  \item \emph{Money account.} If \((p_t - m_t)^\top c_t m_t \le \bar m\, s_t\) for a constant \(\bar m \ge 0\) (in particular, with \(\bar m = 0\) whenever passive capital has market beta at most one, \(p_t^\top c_t m_t \le m_t^\top c_t m_t\), or with \(\bar m = \sup|\sigma_t^\top m_t|\) if market volatility is bounded), then every SDF satisfies
+    \begin{equation}\label{eq:Gk_cash}
+      \E_0[Z_T] \;\le\; \calG_k(w_0,\underline s^2 T) \;<\; 1,
+      \qquad k = 1 + \frac{2H}{\underline s^2} + \frac{2\bar m}{\underline s},
+    \end{equation}
+    and no equivalent or absolutely continuous local martingale measure exists on \([0,T]\).
+  \item \emph{Exponential decay.} If \(0 \le \underline\nu \le \nu_t \le \bar\nu\) and \(K = 1 + \sqrt{2/\pi}/\underline s\), then for \(T \ge 1\) every SDF satisfies \(\E_0[Z_T V^m_T] \le K w_0 e^{-\underline\nu(T-1)}\). When active capital holds the GOP, \(\Pi_0(T) \equiv \E_0[V^m_T/V^a_T]\) obeys \(w_0 \E_0[e^{-A_T}] \le \Pi_0(T) \le K e^{\bar\nu} w_0 \E_0[e^{-A_T}]\).
+  \item \emph{Incomplete-market superreplication, relative arbitrage and strong bubbles.} Suppose the market satisfies \(\mathrm{NA}_1\) on \([0,T]\) with trivial \(\calF_0\), whether complete or incomplete. Then the minimal initial capital \(\pi_{\sup}(V^m_T)\) needed to superreplicate \(V^m_T\) with nonnegative self-financing wealth satisfies
+    \begin{equation}\label{eq:superrep}
+      \pi_{\sup}(V^m_T) \;=\; \sup_Z \E_0\big[Z_T V^m_T\big] \;\le\; \calG_k(w_0,\underline s^2 T) \;<\; 1 \;=\; V^m_0 .
+    \end{equation}
+    Relative arbitrage with respect to the market portfolio exists on every horizon \(T > 0\), and when \(V^m\) is a buy-and-hold portfolio the market carries a strong bubble in the sense of \citet{HerdegenSchweizer2016}.
+  \item \emph{The dual-currency flip.} If active capital holds the unconstrained GOP under constant \(\nu > 0\) in a steady state with \(\E[1/w_t] < \infty\) and \(\E[|\log w_t|] < \infty\), then under \(M_T = 1/V^a_T\) the active wedge in \eqref{eq:master_conservation} vanishes (\(\calW_T = 0\)), the normalized KL divergence approaches the finite constant \(\DKL(\Plaw\|\Qlaw^m_T) = \log\E[1/w_t] + \E[\log w_t] + o(1)\) so that \(\tfrac{1}{T}\DKL(\Plaw\|\Qlaw^m_T) = O(1/T) \to 0\), while the bubble rate converges to \(\tfrac{1}{T}\log(1/\E_0[M_T V^m_T]) \to \nu\).
+\end{enumerate}
+\end{theorem}
+
+Part~(e) reveals the exact mechanism behind \Cref{fig:core_theory}(b) and resolves a paradox in long-run SDF decomposition \citep{AlvarezJermann2005,HansenScheinkman2009}. In the stationary unconstrained tree economy (\(\sigma = 16\%, \phi = 0.6, \nu = 2\%\)), the local squared price-of-risk budget stays constant at \(\tfrac{1}{2}\E[\Theta_t^2] = 2.00\%\)/yr, yet the normalized measure density \(d\Qlaw^m_T/d\Plaw = (1/w_T)/\E[1/w_T]\) loses its \(e^{-\nu T}\) trend and converges to a constant divergence of \(0.0916\)\,nats. Permanent measure entropy drops to \(0.31\%\)/yr at \(30\) years and \(0.09\%\)/yr at \(100\) years; the remaining \(1.69\%\)/yr and \(1.91\%\)/yr of the conserved \(2.00\%\)/yr flow bill is paid entirely as a market bubble.
+
+Part~(d) links market clearing to Stochastic Portfolio Theory \citep{FernholzKaratzasKardaras2005,FernholzDKaratzas2010,FernholzKaratzasRuf2018}. In \(d \ge 3\) dimensions, an exogenous volatility floor on stock returns need not produce short-horizon relative arbitrage because weights can move tangentially without hitting the simplex boundary \citep[Theorem~6.8]{FernholzKaratzasRuf2018}. Market clearing collapses any \(N\)-asset economy to the scalar wealth split \((w_t, 1-w_t)\), where a uniform gap forces volatility orthogonal to \(\{w = 0\}\) and delivers relative arbitrage and a strong bubble on every horizon \(T > 0\) via optional decomposition in the GOP num{\'e}raire \citep{Kramkov1996,KaratzasKardaras2007}. Complete-market equilibrium bubbles under portfolio constraints were first established in \citet[Sections~2--6]{Hugonnier2012} (including multi-stock convex constraints in Theorem~1 and closed-form stock and cash bubbles in Propositions~6 and~9); \Cref{thm:breakdown} drops complete markets, preference specifications and zero flows, and \Cref{app:equilibrium} extends \citeauthor{Hugonnier2012}'s logarithmic economy with conversions to verify that all hypotheses hold in optimizing equilibrium.
+
+\subsection{When Does the Failure End? Return-Flow Thresholds and Duration of Limits}\label{subsec:return_threshold}
+
+\Cref{thm:breakdown} survives every bounded return rate \(H\). A natural question is how fast capital must rush back into active management in a trough to restore risk-neutral pricing, and whether constrained investors would voluntarily drop their limits when dislocations widen.
+
+\begin{theorem}[Return-Flow Threshold and Duration of Portfolio Limits]\label{thm:return_threshold}
+Consider a continuous-time market cleared by unconstrained growth-optimal active capital against a gap of constant volatility \(s > 0\), with net return rate \(h(w_t) \ge 0\) per unit of passive wealth, so that \(\nu_t = -h(w_t)(1/w_t - 1)\).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact critical trough speed.} The failure of risk-neutral pricing ends at the exact boundary
+    \begin{equation}\label{eq:h_crit}
+      h_{\mathrm{crit}}(w) \;=\; \frac{s^2}{2w} .
+    \end{equation}
+    Specifically, if \(h(w) \le c\,s^2/(2w)\) near \(w = 0\) for some \(c < 1\), then \(R = V^m/V^a\) remains a strict local martingale and every SDF underprices \(V^m_T\) on every horizon \(T > 0\); if \(h(w) \ge s^2/(2w)\) for all small \(w\) (and \(w\) is non-explosive), then \(R\) is a true martingale and the growth-optimal deflator prices the market portfolio exactly (\(\E_0[V^m_T/V^a_T] = 1\)).
+  \item \emph{Revocable limits versus adjustment costs.} If constrained logarithmic investors may drop their portfolio cap instantaneously and costlessly at any time, a uniform gap cannot survive in equilibrium. Conversely, because deep troughs are brief, the lifetime utility gain of being released from a permanent weight cap \(\phi < 1\) scales only logarithmically in \(1/w\),
+    \begin{equation}\label{eq:release_val}
+      \Delta J(w) \;=\; \mathcal{O}\!\big(\log(1/w)\big) \qquad\text{as } w \downarrow 0,
+    \end{equation}
+    rather than like the instantaneous growth-rate loss \(s^2/(2w^2)\). Under any convex acceleration cost \(\Gamma(e)\) growing faster than linearly in the release intensity \(e\), optimal release intensity grows more slowly than \(h_{\mathrm{crit}}(w)\), and risk-neutral pricing remains broken.
+\end{enumerate}
+\end{theorem}
+
+The economic intuition behind \eqref{eq:h_crit} is transparent. In a trough, active capital compounds faster than the market at rate \(\tfrac{1}{2}\Theta^2 \approx s^2/(2w^2)\); an external return rate \(h(w)\) per unit of passive wealth transfers capital into active hands at rate \(h(w)/w\). The two rates match precisely at \(h_{\mathrm{crit}}(w) = s^2/(2w)\). Below this speed, active capital's internal leverage outruns external entry and \(1/w_t\) retains an explosion boundary under the market-num{\'e}raire measure. Agency models of delegated management explain why institutional benchmark limits persist even in troughs \citep{BasakPavlova2013,BuffaVayanosWoolley2022,PavlovaSikorskaya2023}, and \Cref{sec:empirical} shows that actual empirical trough recapitalization is more than fifty times slower than \eqref{eq:h_crit}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labaxis,
+    width=0.47\textwidth, height=5.4cm,
+    title={(a) All-Deflator Upper Bound \(\calG_k(w_0,s^2T)\)},
+    xlabel={Horizon \(T\) (years)},
+    ylabel={Max SDF value \(\E_0[Z_T V^m_T]\) (\% of price)},
+    xmin=0, xmax=50, ymin=30, ymax=102,
+    legend pos=south west,
+  ]
+    \addplot[labSlate, line width=0.9pt, dotted]
+      table[x=T, y=g_hyp]{\datdir/fig_fc_bound.dat};
+    \addlegendentry{Hypothetical ($s=6.4\%$, $H=3\%$)}
+    \addplot[labSlate, line width=1.0pt, dashed]
+      table[x=T, y=g_z1min]{\datdir/fig_fc_bound.dat};
+    \addlegendentry{Fed Z.1 min gap ($s=8.2\%$, $H_{\mathrm{emp}}$)}
+    \addplot[labIndigo, line width=1.2pt]
+      table[x=T, y=g_z1mean]{\datdir/fig_fc_bound.dat};
+    \addlegendentry{Fed Z.1 mean gap ($s=12.1\%$, $H_{\mathrm{emp}}$)}
+    \addplot[labInk, line width=1.0pt]
+      table[x=T, y=g_spec]{\datdir/fig_fc_bound.dat};
+    \addlegendentry{Specialized ($s=16.0\%$, $H_{\mathrm{emp}}$)}
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[
+    labaxis,
+    width=0.47\textwidth, height=5.4cm,
+    title={(b) Critical Return Speed \(h_{\mathrm{crit}}(w) = s^2/(2w)\)},
+    xlabel={Active capital share \(w\) (\%)},
+    ylabel={Annual return speed \(h\) (\%/yr, log scale)},
+    ymode=log,
+    xmin=2, xmax=40, ymin=0.2, ymax=100,
+    legend pos=north east,
+  ]
+    \addplot[labInk, line width=1.0pt]
+      table[x=w, y=h_spec]{\datdir/fig_fc_threshold.dat};
+    \addlegendentry{Specialized ($s=16.0\%$)}
+    \addplot[labIndigo, line width=1.2pt]
+      table[x=w, y=h_mean]{\datdir/fig_fc_threshold.dat};
+    \addlegendentry{Fed Z.1 mean ($s=12.1\%$)}
+    \addplot[labSlate, line width=1.0pt, dashed]
+      table[x=w, y=h_min]{\datdir/fig_fc_threshold.dat};
+    \addlegendentry{Fed Z.1 min ($s=8.2\%$)}
+    \addplot[only marks, mark=*, mark size=2.4pt, labIndigo] coordinates {(3.5, 0.37)};
+    \node[font=\tiny, text=labIndigo, anchor=west] at (axis cs:4.5,0.40) {HKM trough: $H_{\mathrm{emp}}=0.37\%$ ($55\times$ below)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Real-data calibration of \Cref{thm:breakdown,thm:return_threshold} (\(w_0 = 0.30\), measured HKM trough recapitalization speed \(H_{\mathrm{emp}} = 0.37\%\)/yr). Panel~(a): maximum value any SDF or supermartingale deflator can assign to \(V^m_T\). Panel~(b): critical return speed \(h_{\mathrm{crit}}(w) = s^2/(2w)\) compared against the empirical HKM primary-dealer trough point (\(w = 3.5\%\), \(H_{\mathrm{emp}} = 0.37\%\)/yr). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{The Leverage-Cap Dichotomy and Tail Exponents}\label{subsec:dichotomy}
+
+Imposing a realistic leverage limit on active capital resolves the tension between frictionless strict-local-martingale bubbles and collateralized fire sales, while connecting directly to empirical tail behavior.
+
+\begin{proposition}[Leverage-Cap Dichotomy and Universal Tail Exponents]\label{prop:dichotomy}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Closing gap restores risk-neutral pricing.} In a single-risky-asset economy (\(m_t = 1\), bounded \(\sigma_t \le \bar\sigma\)) cleared by \(w_t a_t + (1-w_t)p_t = 1\) with \(p_t \ge 0\) and a finite leverage limit \(a_t \le L\) (\(L > 1\)), if clearing holds down to arbitrarily small \(w_t \downarrow 0\), then \(1 - p_t \le L w_t\), so \(\Theta_t \le \bar\sigma L\) is uniformly bounded; Novikov's condition holds, eliminating the frictionless bubble of \Cref{thm:breakdown}.
+  \item \emph{Persistent passive cap forces collateral repricing or non-clearing.} Conversely, if passive capital remains capped at \(p_t \le \phi < 1\), no allocation clears the market whenever
+    \begin{equation}\label{eq:w_min}
+      w_t \;<\; w_{\min} \;\equiv\; \frac{1 - \phi}{L - \phi} .
+    \end{equation}
+    As \(w_t \downarrow w_{\min}\), clearing requires either a binding collateral shadow price \(\lambda_t > 0\) (inducing elastic passive entry, as in \eqref{eq:closed_eq}, with inflated \(\gamma_{\mathrm{eff}}\) and \Cref{cor:ep_law}), breaking the passive cap, or a collapse in the risky asset's wealth share \(m_t\).
+  \item \emph{Universal tail exponents and running maxima.} In an unconstrained multi-asset economy with bounded gap volatility \(0 < \underline s \le s_t \le \bar s\), bounded market volatility \(|\sigma_t^\top m_t| \le \bar m\) and bounded positive flow \(\underline\nu \le \nu_t \le \bar\nu\), suppose active capital holds a constant fraction \(f > 0\) of the GOP (\(c_t a_t = f b_t\)). Then no steady state exists for \(f > 2\); for \(f < 2\), in any steady state the active share \(w_t\) has parameter-free left-tail exponent \(2/f + 1\) on a date (\(\Plaw(w_t < x) \asymp x^{2/f+1}\)) and \(2/f - 1\) for its running minimum within a period (\(\Plaw(\min_{t\le T} w_t < x) \asymp x^{2/f-1}\)); and at \(f = 1\), \(\E_0[\max_{t\le T} 1/w_t] = \E_0[\max_{t\le T}\Theta_t] = \infty\) on every horizon \(T > 0\).
+\end{enumerate}
+\end{proposition}
+
+\Cref{tab:three_regimes} maps the entire intermediary and limited-participation literature into three mutually exclusive regimes. In neither of the two realistic institutional regimes---uncapped active capital with persistent passive gaps, nor leverage-capped active capital---does a representative-agent SDF survive.
+
+\begin{table}[htbp]
+\centering
+\caption{Three regimes of scarce active capital in market clearing (\Cref{prop:dichotomy}).}
+\label{tab:three_regimes}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{3.2cm}L{4.0cm}Y@{}}
+\toprule
+Regime & Clearing as \(w_t \downarrow 0\) & Pricing Kernel / Bubbles & Representative Models \\
+\midrule
+Uncapped active capital, persistent passive gap & \(a_t \sim (1-\phi)/w_t \to \infty\); \(s_t \ge \underline s > 0\) & Strict local martingales; \(\pi_{\sup}(V^m_T) < 1\); bubble absorbs \(100\%\) of \(\nu\) & \Cref{thm:breakdown,thm:return_threshold}; \citet{Hugonnier2012,HugonnierPrieto2015} \\
+Leverage- or collateral-capped active capital & \(a_t \le L\); clearing needs \(w_t \ge w_{\min}\) or repricing & Novikov restored (no bubble); binding \(\lambda_t > 0\); \Cref{cor:ep_law}; \(\gamma_{\mathrm{eff}} > 1\) & \Cref{thm:flow_sharpe,cor:ep_law}; \citet{Chabakauri2013,GrombVayanos2002,GrombVayanos2018} \\
+Elastic counterparties or revocable limits & \(s_t = O(w_t)\); counterparties absorb risk at finite premia & True-martingale SDF; bounded Sharpe ratio; heavy-tailed \(1/w_t\) possible & \Cref{thm:return_threshold}(b); \citet{KondorVayanos2019} \\
+\bottomrule
+\end{tabularx}
+\end{table}

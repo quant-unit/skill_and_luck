@@ -1,0 +1,18 @@
+=== TABLE 1: LEVERAGE-CAPPED EQUILIBRIUM (sigma=16%, nu=2%, gamma_a=1) ===
+  gp= 3.0, L=1.5: w_bind= 50.0%, P_bind= 99.4%, E[b]= 7.20%, SR=0.450, RMS(Th)= 7.99%, RMS(gap)=29.26%, 0.5Th2=0.32%, Rcoll=1.68%, gam_eff=3.63
+  gp= 3.0, L=2.0: w_bind= 25.0%, P_bind= 63.3%, E[b]= 5.78%, SR=0.361, RMS(Th)=14.50%, RMS(gap)=21.60%, 0.5Th2=1.05%, Rcoll=0.95%, gam_eff=1.42
+  gp= 3.0, L=3.0: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, gam_eff=1.00
+  gp= 3.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.51%, SR=0.345, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, gam_eff=1.00
+  gp= 5.0, L=1.5: w_bind= 58.3%, P_bind= 84.1%, E[b]= 7.19%, SR=0.450, RMS(Th)= 7.76%, RMS(gap)=32.24%, 0.5Th2=0.30%, Rcoll=1.70%, gam_eff=3.75
+  gp= 5.0, L=2.0: w_bind= 37.5%, P_bind= 40.4%, E[b]= 5.70%, SR=0.356, RMS(Th)=12.98%, RMS(gap)=23.88%, 0.5Th2=0.84%, Rcoll=1.16%, gam_eff=1.58
+  gp= 5.0, L=3.0: w_bind= 16.7%, P_bind= 10.3%, E[b]= 5.27%, SR=0.330, RMS(Th)=17.75%, RMS(gap)=20.57%, 0.5Th2=1.58%, Rcoll=0.42%, gam_eff=1.08
+  gp= 5.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.22%, SR=0.326, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, gam_eff=1.00
+  gp=10.0, L=1.5: w_bind= 63.0%, P_bind= 60.6%, E[b]= 7.18%, SR=0.449, RMS(Th)= 7.33%, RMS(gap)=37.61%, 0.5Th2=0.27%, Rcoll=1.73%, gam_eff=4.00
+  gp=10.0, L=2.0: w_bind= 44.4%, P_bind= 25.8%, E[b]= 5.64%, SR=0.352, RMS(Th)=11.77%, RMS(gap)=27.56%, 0.5Th2=0.69%, Rcoll=1.31%, gam_eff=1.74
+  gp=10.0, L=3.0: w_bind= 25.9%, P_bind=  7.3%, E[b]= 5.14%, SR=0.321, RMS(Th)=16.00%, RMS(gap)=22.32%, 0.5Th2=1.28%, Rcoll=0.72%, gam_eff=1.16
+  gp=10.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.00%, SR=0.313, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, gam_eff=1.00
+
+Dual-currency flip: dkl_inf = 0.0916 nats, kl_cap2 = 3.80%/yr
+
+BAA-AAA credit spread on 1/w_t: intercept=0.239%, slope=0.0462% per unit 1/w, R2=43.6%, NW t=5.50
+Global 100 Size x BM (1990-2025, 419 mos): R2=45.7%, lam_m=6.05%, lam_w=19.53%
