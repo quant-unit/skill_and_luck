@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\newcommand{\Plaw}{\mathbb{P}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\sh}{\hat s}
+\newcommand{\hh}{\hat h}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\begin{center}
+{\Large How fast must the passive gap close?}\\[4pt]
+Theorem and proof for review, \emph{Flow-Clearing Asset Pricing}\\[2pt]
+28 December 2026
+\end{center}
+
+\noindent This note states and proves the result proposed to replace the claim that exact pricing holds whenever the passive gap closes. The paper itself has not been changed. Notation is that of Sections 2.2 and 3.
+
+\section{Setting}
+
+Prices, clearing and flows are as in Section~2.2. The active share satisfies \(w_t\in(0,1)\) on \([0,T]\) with \(w_0\) deterministic, the gap volatility is \(s_t=|\sigma_t^\top(m_t-p_t)|\), and
+\[
+  \vartheta_t=\Big(\frac1{w_t}-1\Big)\sigma_t^\top(m_t-p_t),\qquad
+  \Theta_t=|\vartheta_t|=\Big(\frac1{w_t}-1\Big)s_t,\qquad
+  \sigma^m_t=\sigma_t^\top m_t .
+\]
+Let \(e_t=-\nu_t w_t/(1-w_t)\) be the net inflow into active capital per unit of passive wealth, so \(e_t\le 0\) when active capital has net outflows. The flow identity gives \(w_t=w_0e^{-A_t}V^a_t/V^m_t\).
+
+A \emph{gap function} is a locally Lipschitz \(\sh:(0,1)\to(0,\infty)\) that is bounded on \([\tfrac12,1)\). An \emph{inflow function} is a locally Lipschitz \(\hh:(0,1)\to[0,\infty)\) that is bounded on \([\tfrac12,1)\). Define
+\begin{equation}\label{eq:J}
+  \J(\sh)=\int_0^{1/2}\frac{w}{\sh(w)^2}\,dw,
+\end{equation}
+\begin{equation}\label{eq:I}
+  \I(\sh,\hh)=\int_0^{1/2}\frac{\int_0^xP(z)\,dz}{\sh(x)^2(1-x)^2P(x)}\,dx,
+  \qquad P(x)=\exp\!\Big(\int_x^{1/2}\frac{2\hh(z)}{\sh(z)^2(1-z)}\,dz\Big),
+\end{equation}
+with \(\I=\infty\) if the inner integral diverges. When \(\hh=0\), \(P=1\) and \(\J\le\I(\sh,0)\le4\J\). In terms of tracking volatility \(\hat\Theta(w)=(1/w-1)\sh(w)\),
+\begin{equation}\label{eq:theta}
+  \J(\sh)=\infty\quad\Longleftrightarrow\quad\int_0^{1/2}\frac{dw}{w\,\hat\Theta(w)^2}=\infty .
+\end{equation}
+Let \(x\) solve \(dx_t=(1-x_t)\hh(x_t)\,dt+(1-x_t)\sh(x_t)\,d\beta_t\) on \((0,1)\) up to its exit time \(\zeta\). In the coordinate \(-\log(1-x)\) its coefficients \(\hh+\tfrac12\sh^2\) and \(\sh\) are bounded near \(x=1\), so \(x\) does not reach \(1\) and exit can only occur at \(0\).
+
+\section{The theorem}
+
+\begin{theorem}[Speed of gap closing]\label{thm:speed}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{A gap that closes too slowly.} Suppose \(s_t\ge\sh(w_t)\) and \(e_t\le\hh(w_t)\) for \(dt\otimes\Plaw\)-almost every \((t,\omega)\), and \(\I(\sh,\hh)<\infty\). Active capital may hold any portfolio. Then every nonnegative supermartingale deflator \(M\) satisfies
+\begin{equation}\label{eq:bound}
+  \E_0[M_TV^m_T]\;\le\;\Plaw_{w_0}(\zeta\ge T)\;<\;1\qquad\text{for every }T>0 .
+\end{equation}
+If also \(p_t^\top c_tm_t\le m_t^\top c_tm_t\), every SDF satisfies \(\E_0[M_T]\le\Plaw_{w_0}(\zeta\ge T)<1\).
+\item \emph{A gap that closes fast enough.} Suppose active capital holds the growth-optimal portfolio, \(s_t\le\sh(w_t)\), \(\nu_t\le\bar\nu\) for a constant \(\bar\nu\ge0\), and \(\J(\sh)=\infty\). Then \(V^m/V^a\) is a true martingale on every \([0,T]\). If also \(|\sigma^m_t|\le\bar m\), then \(1/V^a\) is a true martingale and \(d\Qlaw=(1/V^a_T)\,d\Plaw\) is an equivalent local martingale measure for money-account prices.
+\item \emph{Exact criterion.} Suppose active capital holds the growth-optimal portfolio, \(s_t=\sh(w_t)\) and \(0\le\nu_t\le\bar\nu\). If \(\J(\sh)=\infty\), then \(\E_0[V^m_T/V^a_T]=1\) for every \(T>0\). If \(\J(\sh)<\infty\), every nonnegative supermartingale deflator values \(V^m_T\) strictly below one for every \(T>0\).
+\end{enumerate}
+\end{theorem}
+
+Part (c) follows from (a) with \(\hh=0\), since \(\nu_t\ge0\) means \(e_t\le0\), and from (b).
+
+\begin{corollary}[Rates]\label{cor:rates}
+In the setting of part (c), suppose that near zero \(\sh(w)=Cw^\beta\) with \(\beta\ge 0\). Pricing is exact if and only if \(\beta\ge1\). If instead \(\sh(w)=Cw(\log(1/w))^q\) near zero, pricing is exact if and only if \(q\le\tfrac12\).
+\end{corollary}
+
+\begin{proof}
+The integrand in \eqref{eq:J} is \(C^{-2}w^{1-2\beta}\) in the first case and \(C^{-2}w^{-1}(\log(1/w))^{-2q}\) in the second.
+\end{proof}
+
+By \eqref{eq:theta}, tracking volatility may diverge as active capital shrinks, but no faster than about \(\sqrt{\log(1/w)}\). With one risky asset of constant volatility and log-active capital, \(b/\sigma=\sigma+\Theta\), so the same limit applies to the Sharpe ratio.
+
+\begin{corollary}[Passive demand]\label{cor:demand}
+Let there be one risky asset with \(m=1\) and constant volatility \(\sigma\), uncapped log-active capital, and \(0\le\nu_t\le\bar\nu\). Let passive demand \(p(b)<1\) be continuously differentiable and nondecreasing in the premium \(b\), with unmet demand \(\varepsilon(b)=1-p(b)>0\) for every \(b\). Then the market is priced exactly if and only if
+\begin{equation}\label{eq:demand}
+  \int^\infty\frac{\log\big(1/\varepsilon(b)\big)}{b^3}\,db=\infty .
+\end{equation}
+Otherwise every nonnegative supermartingale deflator undervalues it at every horizon.
+\end{corollary}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Passive demand & Unmet demand as \(b\to\infty\) & Gap closes as \(w\to0\)? & Pricing \\
+\midrule
+Hard cap \(\phi<1\) & \(1-\phi\) & no & fails \\
+Power saturation & of order \(b^{-q}\) & yes & fails \\
+Logit & of order \(e^{-\beta b}\) & yes & fails \\
+Probit, \(\Phi(\alpha+\beta b)\) & of order \(b^{-1}e^{-(\alpha+\beta b)^2/2}\) & yes & exact \\
+CRRA, \(p=b/(\gamma_p\sigma^2)\) & zero at finite \(b\) & yes, linearly & exact \\
+\bottomrule
+\end{tabular}
+\end{center}
+The CRRA row lies outside Corollary~\ref{cor:demand}, because \(\varepsilon\) vanishes at a finite premium. It follows from Theorem~\ref{thm:speed}(b) with \(\sh(w)=Cw\).
+
+\section{Proof of part (a)}
+
+The idea is to replace the fixed horizon by the \(k\)th arrival of an independent Poisson clock. The comparison functions then solve ordinary differential equations, so no regularity theory for parabolic equations is needed.
+
+\medskip\noindent\textbf{Step 1: the comparison functions.} Fix \(\lambda>0\) and let \(\Gamma_k\) be a sum of \(k\) independent exponential variables with rate \(\lambda\), independent of \(\beta\). Set \(g_0=1\) and \(g_k(x)=\Plaw_x(\zeta>\Gamma_k)\). Write \(\mathcal L f=\tfrac12(1-x)^2\sh^2f''+(1-x)\hh f'\).
+
+\begin{lemma}\label{lem:g}
+For every \(k\ge1\), \(g_k\in C^2(0,1)\), \(\mathcal L g_k=\lambda(g_k-g_{k-1})\), \(0\le g_k\le g_{k-1}\le1\), \(g_k'\ge0\), \(g_k''\le0\) and \(g_k-xg_k'\ge0\).
+\end{lemma}
+
+\begin{proof}
+The bounds \(0\le g_k\le g_{k-1}\) hold because \(\Gamma_k\ge\Gamma_{k-1}\). Two solutions driven by the same \(\beta\) from \(x<x'\) cannot cross before exit, by pathwise uniqueness, so \(g_k\) is nondecreasing.
+
+For smoothness, argue by induction and suppose \(g_{k-1}\) is continuous. Let \([\alpha,\alpha']\subset(0,1)\) and let \(\eta\) be the exit time from it. The strong Markov property and the memoryless property of the first arrival give, for \(x\in[\alpha,\alpha']\),
+\[
+  g_k(x)=\E_x\Big[e^{-\lambda\eta}g_k(x_\eta)+\int_0^\eta\lambda e^{-\lambda t}g_{k-1}(x_t)\,dt\Big].
+\]
+The boundary-value problem \(\mathcal Lf=\lambda(f-g_{k-1})\) on \([\alpha,\alpha']\) with \(f=g_k\) at the endpoints has a unique \(C^2\) solution, because the coefficients are continuous, \(\sh\) is bounded away from zero there and \(\lambda>0\). It\^o's formula shows that this solution has the same representation, so \(f=g_k\).
+
+Since \(\hh\ge0\) and \(g_k'\ge0\),
+\[
+  \tfrac12(1-x)^2\sh^2g_k''=\lambda(g_k-g_{k-1})-(1-x)\hh g_k'\le0 .
+\]
+Concavity then gives \(g_k(x)-xg_k'(x)\ge g_k(0+)\ge0\).
+\end{proof}
+
+\noindent\textbf{Step 2: a supermartingale.} Let \(N\) be a Poisson process with rate \(\lambda\), independent of the market, and enlarge the filtration by \(N\). Independence preserves the local supermartingale property of \(D=MV^m\) and \(MV^a\). Put \(j_t=(k-N_t)^+\) and \(Z_t=D_t\,g_{j_t}(w_t)\).
+
+By the flow identity \(Dw=w_0e^{-A}MV^a\). Since \(-\nu_tw_t=(1-w_t)e_t\),
+\begin{equation}\label{eq:Dw}
+  d(D_tw_t)=w_0e^{-A_t}\,d(M_tV^a_t)+D_{t-}(1-w_t)e_t\,dt .
+\end{equation}
+The volatility of \(w\) is \(w_t\Theta_t=(1-w_t)s_t\). Because \(w\) is continuous, It\^o's formula and the product identity \(D_-dw+d[D,w]=d(Dw)-w\,dD\) give, between arrivals of \(N\) and with \(g=g_j\),
+\[
+  d\big(D_tg(w_t)\big)=(g-w_tg')\,dD_t+g'\,d(D_tw_t)+\tfrac12D_{t-}(1-w_t)^2s_t^2g''\,dt .
+\]
+An arrival at \(j\ge1\) replaces \(g_j\) by \(g_{j-1}\) and contributes drift \(\lambda D_{t-}(g_{j-1}-g_j)\). Almost surely \(N\) and \(D\) do not jump together. Insert \eqref{eq:Dw}. The terms in \(dD\) and \(d(MV^a)\) have the nonnegative, locally bounded integrands \(g-w g'\) and \(w_0e^{-A}g'\), so they are local supermartingales. The remaining drift is \(D_{t-}\) times
+\begin{align*}
+  &\tfrac12(1-w)^2s_t^2g_j''+(1-w)e_tg_j'+\lambda(g_{j-1}-g_j)\\
+  &\qquad\le\tfrac12(1-w)^2\sh(w)^2g_j''+(1-w)\hh(w)g_j'+\lambda(g_{j-1}-g_j)
+  =\mathcal Lg_j-\lambda(g_j-g_{j-1})=0 ,
+\end{align*}
+where the inequality uses \(g_j''\le0\) with \(s_t\ge\sh(w_t)\), and \(g_j'\ge0\) with \(e_t\le\hh(w_t)\). Once \(j=0\), \(Z=D\). So \(Z\) is a nonnegative local supermartingale, hence a supermartingale, and \(\E_0[Z_T]\le g_k(w_0)\). On \(\{N_T\ge k\}\) we have \(Z_T=D_T\), and \(N_T\) is independent of \(D_T\). Therefore
+\begin{equation}\label{eq:poisson}
+  \E_0[M_TV^m_T]\;\le\;\frac{g_k(w_0)}{\Plaw(N_T\ge k)} .
+\end{equation}
+
+\noindent\textbf{Step 3: the limit.} Fix \(T'<T\), take \(\lambda=k/T'\) and let \(k\to\infty\). Then \(\Gamma_k\to T'\) and \(N_T/k\to T/T'>1\) in probability, so \(\Plaw(N_T\ge k)\to1\) and \(\limsup_kg_k(w_0)\le\Plaw_{w_0}(\zeta\ge T')\). Letting \(T'\uparrow T\) gives the first inequality in \eqref{eq:bound}.
+
+\medskip\noindent\textbf{Step 4: strictness.} We show \(\Plaw_x(\zeta<T)>0\) for every \(x\in(0,1)\) and \(T>0\). Let \(S(x)=\int_0^xP(z)\,dz\), which is finite because \(\I<\infty\), and let \(\mu(dz)=2\,dz/(\sh(z)^2(1-z)^2P(z))\) be the speed measure, so that \(\int_0^{1/2}S\,d\mu=2\I<\infty\). Let \(\eta\) be the first hitting time of \(\tfrac12\). The Green function of the interval gives
+\[
+  \E_y[\zeta\wedge\eta]\le\int_0^{1/2}S(y\wedge z)\,\mu(dz)\longrightarrow0\qquad(y\downarrow0)
+\]
+by dominated convergence, with dominating function \(S\). In particular \(\zeta\wedge\eta<\infty\) almost surely, so \(\Plaw_y(\zeta<\eta)=1-S(y)/S(\tfrac12)\to1\) as \(y\downarrow0\). By Markov's inequality,
+\[
+  \Plaw_y(\zeta<T/2)\ge\Plaw_y(\zeta<\eta)-\Plaw_y(\zeta\wedge\eta\ge T/2)\longrightarrow1 .
+\] From \(x\), the diffusion reaches such a \(y\) before \(T/2\) with positive probability, because its coefficients are nondegenerate on compact subsets of \((0,1)\). The strong Markov property completes the argument.
+
+\medskip\noindent\textbf{Step 5: the money account.} Let \(M\) be an SDF and take \(D=M\). Then \(M\), \(X=MV^m\) and \(MV^a\) are local martingales. The volatility vector of \(w\) is \(f_t=(1-w_t)\sigma_t^\top(m_t-p_t)\). Comparing the drift of \(Xw=w_0e^{-A}MV^a\) with \(d[X,w]=V^m\,d[M,w]+M_-V^mf^\top\sigma^m\,dt\) shows that \(Mw\) has drift
+\[
+  M_{t-}\big[(1-w_t)e_t-(1-w_t)(m_t-p_t)^\top c_tm_t\big]\,dt\le M_{t-}(1-w_t)\hh(w_t)\,dt
+\]
+under the covariance condition. Steps 2 and 3 now apply with \(D=M\).\qed
+
+\section{Proof of part (b)}
+
+Let \(y_t=-\log w_t\), and for \(\omega\in\{0,1\}\) let \(L^1=V^m/V^a\) and \(L^0=1/V^a\). Under growth-optimal clearing, \(dL^\omega/L^\omega=-(\vartheta+(1-\omega)\sigma^m)^\top dB\), so each \(L^\omega\) is a positive local martingale and a supermartingale.
+
+\medskip\noindent\textbf{Step 1: a test function.} Put \(\Lambda(y)=\hat\Theta(e^{-y})^2\), so \(\Theta_t^2\le\Lambda(y_t)\). By \eqref{eq:theta} with \(dy=-dw/w\), \(\J=\infty\) means \(\int_{\log2}^\infty dy/\Lambda(y)=\infty\). Let \(I_n=[\log2+n,\log2+n+1)\) for \(n\ge0\), and define
+\[
+  \rho(y)=\min\Big\{1,\Big(\int_{I_n}\frac{2\,dz}{\Lambda(z)}\Big)^{-1}\Big\}\frac{2}{\Lambda(y)}\quad(y\in I_n),
+  \qquad
+  \psi'(y)=\int_{\log2}^ye^{-2(y-z)}\rho(z)\,dz\quad(y\ge\log2),
+\]
+with \(\psi(\log2)=0\) and \(\psi=0\) on \((0,\log2)\). This function has four properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item \(\psi\) is \(C^1\) and nondecreasing, and on \((\log2,\infty)\) it satisfies \(2\psi'+\psi''=\rho\) except at the points \(\log 2+n\).
+\item \(0\le\rho\le2/\Lambda\).
+\item \(\psi'\le\bar\psi:=2/(1-e^{-2})\), because each window \([y-j-1,y-j]\) meets at most two intervals \(I_n\), on each of which \(\rho\) integrates to at most one.
+\item \(\psi(y)\to\infty\). Indeed \(\int\rho=\sum_n\min\{1,\int_{I_n}2/\Lambda\}\) diverges because \(\int2/\Lambda\) does, and Fubini's theorem gives \(\psi(\infty)=\tfrac12\int_{\log2}^\infty\rho\).
+\end{enumerate}
+
+\noindent\textbf{Step 2: change of measure.} Let \(\tau_n=\inf\{t:w_t\le1/n\}\) for \(n>1/w_0\). Up to \(\tau_n\), \(\Theta_t\le(n-1)\sup_{[1/n,1)}\sh<\infty\). When \(\omega=0\), also \(|\sigma^m_t|\le\bar m\). By Novikov's criterion \(L^\omega_{\cdot\wedge\tau_n\wedge T}\) is a martingale and defines \(\Qlaw_n\sim\Plaw\). Under \(\Plaw\), \(dy=(\nu_t-\tfrac12\Theta_t^2)\,dt-\vartheta_t^\top dB_t\). Girsanov's theorem gives, on \([0,\tau_n\wedge T]\) and for a \(\Qlaw_n\)-Brownian motion \(B^n\),
+\[
+  dy_t=\big(\nu_t+\tfrac12\Theta_t^2+(1-\omega)\vartheta_t^\top\sigma^m_t\big)dt-\vartheta_t^\top dB^n_t .
+\]
+
+\noindent\textbf{Step 3: the drift bound.} Since \(\vartheta^\top\sigma^m\le\tfrac12\Theta^2+\tfrac12\bar m^2\) and \(\psi'\ge0\), the drift of \(\psi(y_t)\) on \(\{y_t>\log2\}\) is at most
+\[
+  \tfrac12\Theta_t^2\big(2\psi'+\psi''\big)+\big(\bar\nu+\tfrac12\bar m^2\big)\psi'
+  \;\le\;\tfrac12\Lambda\cdot\frac2\Lambda+\big(\bar\nu+\tfrac12\bar m^2\big)\bar\psi
+  \;=:\;C ,
+\]
+with \(\bar m=0\) when \(\omega=1\). On \(\{y_t<\log2\}\) the drift is zero. The points where \(\psi''\) jumps do not matter, by the It\^o--Tanaka formula, since \(\psi'\) is continuous and \(\int\ind_{\{y_t=c\}}\Theta_t^2\,dt=0\). The stochastic integral has a bounded integrand up to \(\tau_n\). Hence \(\E^{\Qlaw_n}[\psi(y_{T\wedge\tau_n})]\le\psi(y_0)+CT\), and on \(\{\tau_n\le T\}\) the left side is evaluated at \(\log n\), so
+\[
+  \Qlaw_n(\tau_n\le T)\;\le\;\frac{\psi(y_0)+CT}{\psi(\log n)}\;\longrightarrow\;0 .
+\]
+
+\noindent\textbf{Step 4: conclusion.} \(1\ge\E_0[L^\omega_T]\ge\E_0[L^\omega_T\ind_{\{\tau_n>T\}}]=\Qlaw_n(\tau_n>T)\to1\). A supermartingale with constant expectation is a martingale. For \(\omega=0\), every self-financing wealth process divided by \(V^a\) is a local \(\Plaw\)-martingale, so by Bayes' rule it is a local martingale under \(d\Qlaw=(1/V^a_T)\,d\Plaw\) in money-account units.\qed
+
+\section{Proof of Corollary~\ref{cor:demand}}
+
+Log-active capital holds \(a=b/\sigma^2\), so clearing \(w(a-1)=(1-w)(1-p)\) reads
+\begin{equation}\label{eq:clear}
+  \frac{w}{1-w}=\frac{\varepsilon(b)}{b/\sigma^2-1}.
+\end{equation}
+The right side is continuous and strictly decreasing in \(b\in(\sigma^2,\infty)\), from \(\infty\) to \(0\). Hence \(b\) is a strictly decreasing \(C^1\) function of \(w\), with \(b\to\infty\) as \(w\downarrow0\). The gap \(\sh(w)=\sigma\varepsilon(b(w))\) is locally Lipschitz, positive and bounded, and \(\hat\Theta=(b-\sigma^2)/\sigma\). Theorem~\ref{thm:speed}(c) applies.
+
+Put \(\ell=\log(1/\varepsilon)\), which is nondecreasing. Differentiating the logarithm of \eqref{eq:clear},
+\[
+  -\frac{dw}{w(1-w)}=\Big(\ell'(b)+\frac1{b-\sigma^2}\Big)db .
+\]
+By \eqref{eq:theta}, \(\J=\infty\) if and only if \(\int^\infty\big(\ell'(b)+\frac1{b-\sigma^2}\big)\frac{\sigma^2\,db}{(b-\sigma^2)^2}=\infty\). The second term is integrable at infinity, so the condition is \(\int^\infty\ell'(b)b^{-2}\,db=\infty\). For \(b_0>\sigma^2\),
+\[
+  \int_{b_0}^{B}\frac{\ell'(b)}{b^2}\,db=\frac{\ell(B)}{B^2}-\frac{\ell(b_0)}{b_0^2}+2\int_{b_0}^B\frac{\ell(b)}{b^3}\,db .
+\]
+If \(\int^\infty\ell b^{-3}\,db<\infty\), then \(\ell(B)/(2B^2)\le\int_B^\infty\ell b^{-3}\,db\to0\) by monotonicity and the left side stays bounded. If the integral diverges, so does the left side, because \(\ell\) is bounded below and hence \(\liminf_B\ell(B)/B^2\ge0\).\qed
+
+\section{Points to check in review}
+
+\begin{remark}[Relation to the results already in the paper]\label{rem:relation}
+For constant \(\sh=\underline s\), \(\J<\infty\) and \(\Plaw_{w_0}(\zeta\ge T)=\mathcal G_1(w_0,\underline s^2T)\). A constant inflow bound \(\hh=H\) gives \(\mathcal G_k\) with \(k=1+2H/\underline s^2\). Theorem~3.1(a) is still needed, because it allows a bound on \emph{cumulative} inflows, whereas part (a) here bounds the inflow rate. For constant \(\sh=s\), \(\I(s,h)<\infty\) if and only if \(I_s(h)<\infty\), so part (a) contains the underpricing half of Theorem~3.2(a). Part (b) does not contain the other half, in which fast inflows restore exact pricing although \(\J<\infty\).
+\end{remark}
+
+\begin{remark}[Attribution]
+When \(w\) is an autonomous diffusion, the equivalence in part (c) for the deflator \(1/V^a\) is a case of Mijatovi\'c and Urusov (2012, Corollary~2.2) combined with Feller's test. What is added here is the bound over all deflators, the one-sided comparisons for non-Markov gaps and flows, and the demand condition \eqref{eq:demand}. I have not searched the literature for \eqref{eq:demand}.
+\end{remark}
+
+\begin{remark}[No superreplicating strategy is constructed]
+Under \(\mathrm{NA}_1\), the duality in Theorem~3.1(d) and \eqref{eq:bound} bound the superreplication cost by \(\Plaw_{w_0}(\zeta\ge T)\). An explicit strategy would need smoothness of \((x,T)\mapsto\Plaw_x(\zeta\ge T)\), which this proof avoids and does not establish.
+\end{remark}
+
+\begin{remark}[The criterion is asymptotic]\label{rem:asym}
+Match logit and probit demand at \(\sigma=16\%\) to the same level, \(p=0.6\), and the same slope at a premium of \(5\%\). Start at \(w_0=10\%\) with \(\nu=0\) and \(T=30\) years. The table reports the probability under the market tilt that the active share stays above \(e^{-Y}\). As \(Y\to\infty\) it converges to \(\E_0[V^m_T/V^a_T]\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+ & \(Y=25\) & \(Y=100\) & \(Y=390\) & Limit \\
+\midrule
+Logit & \(50\%\) & \(51\%\) & \(51\%\) & about \(51\%\), strictly below one \\
+Probit & \(60\%\) & \(73\%\) & \(87\%\) & one, reached very slowly \\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact pricing under probit demand therefore rests on states in which the active share is below \(e^{-25}\approx10^{-11}\). Observed shares at moderate levels cannot reveal which case holds, and any ceiling on the premium restores exact pricing in both. The theorem classifies models. It is not a testable restriction on data at moderate shares. The entries are finite-difference values accurate to the digits shown. Source: \texttt{code/flow\_clearing/check\_gap\_speed.py}.
+\end{remark}
+\end{document}
