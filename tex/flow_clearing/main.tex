@@ -58,13 +58,14 @@
 \widowpenalty=10000
 \clubpenalty=10000
 
-% Math operators and notation (single unified notation throughout).
+% Math operators and unified notation throughout the manuscript.
 \DeclareMathOperator{\E}{\mathbb{E}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\Corr}{Corr}
 \DeclareMathOperator{\SD}{SD}
 \DeclareMathOperator{\DKL}{D_{\mathrm{KL}}}
+\DeclareMathOperator{\interior}{int}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Plaw}{\mathbb{P}}
@@ -75,6 +76,7 @@
 \newcommand{\calR}{\mathcal{R}}
 \newcommand{\calW}{\mathcal{W}}
 \newcommand{\ones}{\mathbf{1}}
+\newcommand{\Rtilde}{\widetilde{R}}
 
 % Theorem environments numbered within sections.
 \theoremstyle{plain}
@@ -111,7 +113,7 @@
 
 \vspace{-0.4em}
 \begin{abstract}\fontsize{10}{12}\selectfont\noindent
-We develop a preference-free conservation law for asset markets cleared by finite active capital against mandated, constrained or non-participating investors. For any market---discrete or continuous, complete or incomplete, with or without leverage caps---and any positive stochastic discount factor (SDF) or supermartingale deflator, non-CAPM pricing-kernel entropy plus the market bubble rate equals active capital's net outflow rate plus wealth-share drift plus a nonnegative balance-sheet wedge. In continuous time, unconstrained log-growth attains the universal floor \(\E[|\theta^{\mathrm{gap}}|^2] \ge 2\,\E[\nu]\); every realistic friction---leverage limits, collateral haircuts, risk aversion or estimation error---strictly raises risk premia above that floor. Under a binding leverage cap \(L\), the equity premium obeys \(\E[b] = \frac{L+1}{2}\E[\sigma^2] + \E[\nu]/(L-1)\), independent of both active and passive preferences. Removing leverage caps does not rescue risk-neutral pricing: every deflator underprices the market portfolio by at least \(1 - \calG_k(w_0,\underline s^2 T) > 0\) unless trough return flows reach \(s^2/(2w)\). Across a century of US and global data, the law accounts for the aggregate equity premium, separates the factor zoo into flows versus epistemic wedges, predicts nonlinear \(1/w_t\) credit spreads (\(R^2 = 43.6\%\)) and global cross-sections, and measures empirical return flows fifty-five times below the threshold required to restore risk-neutral pricing.
+We develop a preference-free conservation law for asset markets cleared by finite active capital against mandated, constrained or non-participating investors. For any market---discrete or continuous, complete or incomplete, with or without leverage limits---and any positive stochastic discount factor (SDF) or supermartingale deflator, non-CAPM pricing-kernel entropy plus the market bubble rate equals active capital's net relative outflow rate plus its wealth-share drift plus a nonnegative balance-sheet wedge. This identity traps representative-agent SDF pricing in a no-escape pincer. In realistic leverage- or collateral-constrained markets, capital flows and balance-sheet limits---not utility curvature---serve as sufficient statistics for long-run risk premia: unconstrained log-growth attains the universal entropy floor twice the net outflow rate, while any binding positively homogeneous collateral constraint pins down the multi-asset equity premium, the cross-sectional alpha offset, the margin shadow price (haircut basis) and the zero-beta intercept directly from capital flows. Conversely, removing leverage caps to restore a frictionless core destroys risk-neutral pricing: whenever passive participation gaps remain bounded below and external capital returns at a bounded rate, every deflator strictly underprices the market portfolio on every horizon by a sharp closed-form shortfall unless trough inflows match active compounding at speed \(s^2/(2w)\). Across a century of US and global data, the law accounts for the aggregate equity premium, isolates the epistemic wedge in the cross-sectional factor zoo, explains nonlinear inverse-capital credit spreads (\(R^2 = 43.6\%\)) and global 100-portfolio cross-sections with a state-dependent collateral kink, passes the mutual-fund-to-ETF zero-gap control, and shows that empirical trough recapitalization is an order of magnitude too slow to repair frictionless risk-neutral pricing.
 \end{abstract}
 
 {\small
@@ -121,7 +123,7 @@ We develop a preference-free conservation law for asset markets cleared by finit
 
 \vfill
 \noindent\rule{0.35\textwidth}{0.4pt}\par\vspace{0.35em}
-{\small\noindent All proofs, numerical checks and empirical results are reproduced by \texttt{code/sdf/}. A companion technical monograph \citep{Tausch2026Monograph} develops the single-balance-sheet valuation apparatus, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
+{\small\noindent All proofs, numerical checks and empirical results are reproduced by \texttt{code/sdf/}. A companion technical monograph \citep{Tausch2026Monograph} develops single-balance-sheet claim valuation, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
 \clearpage
 
 % ==============================================================================

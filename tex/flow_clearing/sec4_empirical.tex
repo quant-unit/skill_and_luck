@@ -1,62 +1,76 @@
 % ==============================================================================
-% SECTION 4: EMPIRICAL EVIDENCE ACROSS 100 YEARS OF US AND GLOBAL MARKETS
+% SECTION 4: EMPIRICAL EVIDENCE ACROSS US AND GLOBAL MARKETS
 % ==============================================================================
 \section{Empirical Evidence Across US and Global Markets}\label{sec:empirical}
 
-We test the quantitative predictions of \Cref{sec:conservation,sec:breakdown} on four public datasets spanning 35 to 100 years: (i) US and global equity portfolios from the Kenneth French Data Library (US market and 3 factors, 1926--2026; 5 factors, Momentum, 25 Size\(\times\)BM and 49 Industries, 1963--2026; Europe, Japan and Asia-Pacific ex-Japan 25 Size\(\times\)BM, 1990--2025); (ii) the primary-dealer intermediary capital ratio \(w_t\), capital risk factor and dealer equity returns of \citet{HeKellyManela2017} updated through May 2025 (665 months, 1970--2025); (iii) Federal Reserve Financial Accounts (Z.1) via FRED for household direct and indirect equity share \(\phi_t\) (1945--2026, 306 quarters), broker-dealer balance sheets (1970--2026), and mutual-fund versus ETF equity holdings and flows (2005--2026); and (iv) FRED macro-pricing benchmarks: Moody's BAA--AAA corporate default spread (1970--2025, 665 months), CBOE VIX (1990--2025, 425 months), and real personal consumption expenditures (PCE, 1947--2025).
+We test the quantitative predictions of \Cref{sec:conservation,sec:breakdown} on four public datasets spanning 35 to 100 years, reproduced end-to-end from raw files by \texttt{code/sdf/check\_empirical\_clearing.py}: (i) US and international equity portfolios and regional/global market factors from the Kenneth French Data Library (US market, 1926--2026; 5 factors, Momentum and 25 Size\(\times\)BM, 1963--2026; 49 Industries, 1969--2026; Europe, Japan, Asia-Pacific ex-Japan 25 Size\(\times\)BM and Developed regional/global factors, 1990--2025); (ii) the primary-dealer intermediary capital ratio \(w_t\), capital risk factor and dealer equity returns of \citet{HeKellyManela2017} updated through May 2025 (665 deduplicated months, 1970--2025); (iii) Federal Reserve Financial Accounts (Z.1) via FRED for household direct and indirect equity share \(\phi_t\) (strict quarterly, 1952Q1--2026Q3, 299 quarters) and mutual-fund versus ETF equity levels and matching unadjusted quarterly transaction flows (2005Q1--2026Q3); and (iv) FRED macro-pricing benchmarks: Moody's BAA--AAA and BAA--10Y corporate spreads (1970--2025, 665 months), CBOE VIX (1990--2025, 425 months), and real personal consumption expenditures (PCE, 1970Q1--2025Q1).
 
-Rather than merely replicating \citet{HeKellyManela2017}, we focus on five empirical tests unique to Flow-Clearing Asset Pricing: (1) decomposing aggregate equity and factor-zoo entropy into capital flows versus collateral and epistemic wedges; (2) a direct horse race between nonlinear \(1/w_t\) scarcity and linear \(w_t\); (3) global 100-portfolio cross-sectional pricing paired with an out-of-sample epistemic control (49 Industries); (4) the Sharpe-1991 control experiment contrasting zero-gap mutual-fund-to-ETF outflows against persistent household equity gaps; and (5) direct measurement of gap volatility \(s_t\), trough recapitalization speed \(H_{\mathrm{emp}}\) and tail exponents \(\hat\alpha\).
+Rather than merely replicating \citet{HeKellyManela2017}, we organize the evidence around five tests unique to Flow-Clearing Asset Pricing: (1) separating aggregate equity and factor-zoo entropy into harvestable flows versus collateral and epistemic wedges; (2) a direct horse race between nonlinear \(1/w_t\) scarcity and linear \(w_t\), including crisis-exclusion, volatility-control, first-difference and overlapping-horizon inference; (3) US and global 100-portfolio cross-sectional pricing with \citet{Shanken1992} standard errors, a zero-signal epistemic control (49 Industries) and a new conditional collateral-kink test; (4) the \citet{Sharpe1991} zero-gap control experiment contrasting mutual-fund-to-ETF flows against persistent household participation gaps; and (5) an internally consistent balance-sheet calibration of the frictionless counterfactual bound (\Cref{thm:breakdown,thm:return_threshold}).
 
 \subsection{The Aggregate Equity Premium and the Factor-Zoo Decomposition}\label{subsec:emp_entropy}
 
-\Cref{tab:entropy_decomp} evaluates the left-hand side of \Cref{thm:master_conservation,thm:flow_sharpe} across US equity universes of increasing dimension \(N\). On the aggregate US market, the historical excess return is \(8.31\%\)/yr over 1926--2026 (\(\sigma = 18.35\%\), \(\mathrm{SR} = 0.453\)) and \(7.17\%\)/yr over 1963--2026 (\(\sigma = 15.43\%\), \(\mathrm{SR} = 0.465\)), far above the log-CAPM baseline \(\sigma^2\) (\(3.37\%\) and \(2.38\%\)). Yet the exact discrete-time non-CAPM entropy budget \(\E[\log(R^*/R^m)]\) is modest: \(3.21\%\)/yr (1926--2026) and \(4.20\%\)/yr (1963--2026), attained at growth-optimal leverage \(a^* = 2.25\times\) and \(2.70\times\). Notice that \(a^* = 2.25\times\) matches \Cref{cor:ep_law}'s parameter-free optimum \(L^* = 1 + \sqrt{2\nu}/\sigma = 2.25\times\) at \(\sigma = 16\%, \nu = 2\%\). Imposing a realistic leverage cap \(L = 1.50\times\) splits that budget cleanly into \(2.00\%\text{--}2.05\%\)/yr of active excess growth (matching a \(2\%\)/yr capital drain \(\nu\)) plus \(1.20\%\text{--}2.15\%\)/yr of collateral wedge---matching \Cref{tab:capped_eq} (\(7.18\%\text{--}7.20\%\), \(\mathrm{SR} = 0.450\)) with zero preference parameters. Across 20-year subsamples from 1926 to 2026, \(\tfrac{1}{2}(\mathrm{SR}-\sigma)^2\) swings from \(0.02\%\) (1966--1985) to \(30.87\%\) (1946--1965), consistent with \Cref{thm:flow_sharpe}(d)'s universal sampling standard error \(\sqrt{8\nu/20} = 8.9\%\) at \(\nu = 2\%\).
+\Cref{tab:entropy_decomp} evaluates the left-hand side of \Cref{thm:master_conservation,thm:flow_sharpe} across US equity universes of increasing dimension \(N\) (without stacking the market factor as an extra asset). On the aggregate US market, the historical excess return is \(8.31\%\)/yr over 1926--2026 (\(\sigma = 18.35\%\), \(\mathrm{SR} = 0.453\)) and \(7.17\%\)/yr over 1963--2026 (\(\sigma = 15.43\%\), \(\mathrm{SR} = 0.465\)), far above the log-CAPM baseline \(\sigma^2\) (\(3.37\%\) and \(2.38\%\)). Yet the exact discrete-time in-sample non-CAPM entropy budget \(\E[\log(R^*/R^m)]\) is modest: \(3.21\%\)/yr (1926--2026, attained at \(a^* = 2.25\times\)) and \(4.20\%\)/yr (1963--2026, at \(a^* = 2.70\times\)). Evaluated strictly out of sample using a real-time expanding window (120-month burn-in), a leverage cap of \(L = 1.5\times\) yields \(1.65\%\text{--}1.96\%\)/yr of excess log-growth over the market (and static \(a \equiv 1.5\times\) yields \(2.00\%\text{--}2.05\%\)/yr), matching a realistic \(\bar\nu \approx 2\%\)/yr drain plus the collateral wedge of \Cref{tab:capped_eq} (\(\E[b] = 7.18\%\text{--}7.20\%\), \(\mathrm{SR} = 0.450\)) without preference curvature. Across 20-year subsamples from 1926 to 2026, \(\tfrac{1}{2}(\mathrm{SR}-\sigma)^2\) spans \(0.02\%\) (1966--1985), \(0.11\%\) (1926--1945), \(6.02\%\) (1986--2005), \(12.43\%\) (2006--2026) and \(30.87\%\) (1946--1965). Under \Cref{thm:flow_sharpe}(d), the asymptotic sampling standard error of \(\tfrac{1}{2T}\int_0^T\Theta_t^2\,dt\) over 20 years at \(\bar\nu = 2\%\) is \(\sqrt{2\bar\nu/20} = 4.47\%\)---explaining why four of five 20-year windows fluctuate widely around the \(2\%\) mean, while identifying 1946--1965 as a genuine postwar valuation-expansion outlier.
 
 \begin{table}[htbp]
 \centering
-\caption{Empirical Master Conservation Decomposition across US equity universes (Ken French data). In-sample non-CAPM entropy \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) versus feasible leverage-capped or real-time expanding-window out-of-sample (OOS) active excess growth over the market. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Empirical Master Conservation Decomposition across US equity universes (Ken French data). In-sample non-CAPM entropy \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) versus genuine real-time expanding-window out-of-sample (OOS, 120-month burn-in) active excess log-growth over the market under leverage caps \(L = 1.5\times\), \(L = 3.0\times\) and uncapped. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:entropy_decomp}
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}L{2.9cm}rrrrrrY@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}rrrrrrY@{}}
 \toprule
-Universe (Sample) & \(N\) & \(\mathrm{SR}_{\mathrm{gap}}\) & IS \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) & \(g_{\mathrm{rel}}\) (\(L{=}1.5\)) & \(g_{\mathrm{rel}}\) (\(L{=}3.0\)) & OOS \(g_{\mathrm{rel}}\) & Dominant RHS Term in \eqref{eq:master_conservation} \\
+Universe (Sample) & \(N\) & \(|\theta^{\mathrm{gap}}|\) & IS \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) & OOS (\(L{=}1.5\)) & OOS (\(L{=}3.0\)) & OOS Uncap. & Dominant RHS Term in \eqref{eq:master_conservation} \\
 \midrule
-US Market (1926--2026) & \(1\) & \(0.269\) & \(3.63\%\) & \(2.00\%\) & \(1.61\%\) & \(3.21\%\)\textsuperscript{\dag} & Flow \(\nu \approx 2\%\) + mild cap \\
-US Market (1963--2026) & \(1\) & \(0.310\) & \(4.82\%\) & \(2.05\%\) & \(4.04\%\) & \(4.20\%\)\textsuperscript{\dag} & Flow \(\nu \approx 2\%\) + mild cap \\
-FF5 + Mom (1963--2026) & \(6\) & \(1.092\) & \(59.64\%\) & --- & --- & \(-602.1\%\) & Cap (\(78\times\) lev.) + epistemic \\
-25 Size\(\times\)BM (1963--2026) & \(25\) & \(1.368\) & \(93.63\%\) & \(1.00\%\) & \(3.64\%\) & \(9.94\%\)\textsuperscript{\ddag} & Flow \(\nu\) + cap + epistemic \\
-49 Industries (1963--2026) & \(49\) & \(1.170\) & \(68.40\%\) & \(0.01\%\) & \(-0.30\%\) & \(-\infty\) & \(100\%\) epistemic \(\calW_{\mathrm{ep}}\) \\
+US Market (1926--2026)\textsuperscript{\dag} & \(1\) & \(0.269\) & \(3.63\%\) & \(1.96\%\) & \(3.17\%\) & \(3.17\%\) & Flow \(\nu \approx 2\%\) + mild cap \\
+US Market (1963--2026)\textsuperscript{\dag} & \(1\) & \(0.310\) & \(4.82\%\) & \(1.65\%\) & \(3.21\%\) & \(3.21\%\) & Flow \(\nu \approx 2\%\) + mild cap \\
+FF5 + Mom (1963--2026) & \(6\) & \(1.092\) & \(59.64\%\) & \(1.87\%\) & \(7.21\%\) & \(-\infty\) & Cap (\(30\times\) IS / \(80\times\) OOS) + epistemic \\
+25 Size\(\times\)BM (1963--2026)\textsuperscript{\ddag} & \(25\) & \(1.360\) & \(92.47\%\) & \(1.00\%\) & \(3.64\%\) & \(-\infty\) & Flow \(\nu\) + cap + epistemic \\
+49 Industries (1969--2026)\textsuperscript{\ddag} & \(49\) & \(1.119\) & \(62.59\%\) & \(0.01\%\) & \(-0.30\%\) & \(-\infty\) & \(100\%\) epistemic \(\calW_{\mathrm{ep}}\) \\
 \bottomrule
-\multicolumn{8}{@{}l@{}}{\tiny \textsuperscript{\dag}Exact discrete-time optimal \(\E[\log(R^*/R^m)]\) at \(a^*=2.25\times\) (1926--2026) and \(2.70\times\) (1963--2026). \textsuperscript{\ddag}Expanding-window ridge-shrunk active tilt.}
+\multicolumn{8}{@{}p{\textwidth}@{}}{\tiny \textsuperscript{\dag}In-sample exact discrete GOP excess growth is \(3.21\%\) (\(a^*=2.25\times\)) for 1926--2026 and \(4.20\%\) (\(a^*=2.70\times\)) for 1963--2026; fixed static leverage \(a\equiv 1.5\times\) earns \(2.00\%\) and \(2.05\%\) (static \(3.0\times\) drops to \(1.61\%\) over 1926--2026 due to Depression-era over-leverage). \textsuperscript{\ddag}49 Industries begins 1969:07 (\(T=688\)m) when all 49 series are populated; OOS portfolios use 50\% diagonal covariance shrinkage before capping gross active tilt at \(L - 1\). Uncapped ridge-shrunk OOS earns \(9.94\%\) at \(8.2\times\) average gross leverage on 25 Size\(\times\)BM and hits \(-\infty\) at \(12.4\times\) on 49 Industries.}
 \end{tabularx}
 \end{table}
 
-The cross-sectional rows of \Cref{tab:entropy_decomp} resolve the factor-zoo puzzle through the same equation. In sample, adding factors causes \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) to explode to \(59.6\%\)/yr (FF5+Mom), \(93.6\%\)/yr (25 Size\(\times\)BM) and \(68.4\%\)/yr (49 Industries). Why does active capital not compound at \(60\%\text{--}94\%\)/yr and swallow the entire market? Because attaining the in-sample 6-factor GOP requires \(78.3\times\) gross leverage and suffers \(-602.1\%\)/yr out-of-sample growth (instant bankruptcy). Under real-time expanding-window estimation with realistic leverage caps (\(L = 1.5\text{--}3.0\times\)), harvestable excess growth over the market drops to \(1.00\%\text{--}3.64\%\)/yr on 25 Size\(\times\)BM---precisely matching realistic capital outflows \(\nu\)---and collapses to \(0.01\%\)/yr on 49 Industries. In \eqref{eq:master_conservation}, more than \(95\%\) of the in-sample factor-zoo entropy sits inside the active balance-sheet wedge \(\calW_T(M,a)\) (collateral limits plus high-dimensional estimation error, formalized via the Merton--\(\chi^2\) and minimax bounds of \citealp{Tausch2026Monograph}).
+The multi-asset rows of \Cref{tab:entropy_decomp} resolve the factor-zoo puzzle through \eqref{eq:master_conservation}. In sample, adding factors causes \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) to explode to \(59.6\%\)/yr (FF5+Mom), \(92.5\%\)/yr (25 Size\(\times\)BM) and \(62.6\%\)/yr (49 Industries). Why does active capital not compound at \(60\%\text{--}92\%\)/yr and swallow the entire market? Because attaining the in-sample 6-factor GOP requires \(30.0\times\) gross leverage (\(79.8\times\) out of sample), causing uncapped real-time estimation to go bankrupt (\(-\infty\)) in all three cross-sections. Under expanding-window estimation with realistic leverage caps (\(L = 1.5\text{--}3.0\times\)), harvestable excess growth drops to \(1.87\%\text{--}7.21\%\)/yr on FF5+Mom and \(1.00\%\text{--}3.64\%\)/yr on 25 Size\(\times\)BM---precisely the order of realistic outflows \(\bar\nu\)---and collapses to \(0.01\%\)/yr on 49 Industries. More than \(95\%\) of the in-sample factor-zoo entropy sits inside the active balance-sheet wedge \(\calW_T(M,a)\) (collateral limits plus high-dimensional estimation error, formalized via the minimax bounds of \citealp{Tausch2026Monograph}).
 
-\subsection{Nonlinear \texorpdfstring{\(1/w_t\)}{1/w} Scarcity, Credit Spreads, and Tail Exponents}\label{subsec:emp_nonlinear}
+\subsection{Nonlinear \texorpdfstring{\(1/w_t\)}{1/w} Scarcity, Credit Spreads, and Tail Diagnostics}\label{subsec:emp_nonlinear}
 
-Clearing \eqref{eq:clearing} predicts that risk premia and dislocations scale nonlinearly in \emph{inverse} active capital \(1/w_t\) rather than linearly in \(w_t\), and steepen sharply in troughs when collateral constraints bind. \Cref{tab:horse_race} and \Cref{fig:empirical_ts} test this directly on 1970--2025 US primary-dealer capital \(w_t\) \citep{HeKellyManela2017} (mean \(w_t = 6.29\%\), range \(2.23\%\text{--}13.40\%\); Fed Z.1 broker-dealer book equity/assets confirms mean \(5.84\%\), min \(2.13\%\) in 2008Q1).
+Clearing \eqref{eq:clearing} predicts that risk premia and intermediary dislocations scale nonlinearly in \emph{inverse} active capital \(1/w_t\) rather than linearly in \(w_t\). \Cref{tab:horse_race} and \Cref{fig:empirical_ts} test this directly on 1970--2025 US primary-dealer capital \(w_t\) \citep{HeKellyManela2017} (mean \(6.29\%\), range \(2.23\%\text{--}13.40\%\)).
 
 \begin{table}[htbp]
 \centering
-\caption{Direct horse race between linear \(w_t\) and clearing-predicted nonlinear \(1/w_t\) (Newey--West 12-lag \(t\)-statistics; 36-lag for 36m horizon). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Direct horse race between linear \(w_t\) and clearing-predicted nonlinear \(1/w_t\) (Newey--West 12-lag \(t\)-statistics in Panel~A unless noted; horizon-matched NW and \citet{Hodrick1992} 1B \(t\)-statistics in Panel~B). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:horse_race}
-\scriptsize\setlength{\tabcolsep}{4pt}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
 \toprule
-Target Series (Sample, \(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t\)) & Nonlin.\ \(1/w_t\) \(R^2\) (\(t\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & Joint \(R^2\) & Trough / High \\
+\multicolumn{7}{@{}l}{\textbf{Panel A: Contemporaneous Credit Spreads and Implied Volatility}} \\
+Target Series (Sample, \(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t\)) & Nonlin.\ \(1/w_t\) \(R^2\) (\(t\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & Joint \(R^2\) & \(p_{10} / p_{80}\) \\
 \midrule
 Moody's BAA--AAA (1970--2025, 665m) & \(29.3\%\ (-4.68)\) & \(43.6\%\ (+5.50)\) & \(+2.11\) & \(+4.06\) & \(45.9\%\) & \(1.64\% / 0.83\%\) \\
+BAA--AAA, Ex-GFC (641m) & \(27.7\%\ (-4.69)\) & \(37.0\%\ (+5.18)\) & \(+1.24\) & \(+3.20\) & \(37.8\%\) & \(1.48\% / 0.83\%\) \\
+BAA--AAA, NW 60 lags (665m) & \(29.3\%\ (-3.49)\) & \(43.6\%\ (+4.94)\) & \(+2.00\) & \(+3.84\) & \(45.9\%\) & \(1.64\% / 0.83\%\) \\
+BAA--10Y Spread (1970--2025, 665m) & \(2.9\%\ (-1.26)\) & \(5.9\%\ (+1.37)\) & \(+0.99\) & \(+1.26\) & \(7.5\%\) & \(2.38\% / 2.11\%\) \\
 CBOE VIX (1990--2025, 425m) & \(0.8\%\ (-0.55)\) & \(11.8\%\ (+1.96)\) & \(+10.73\) & \(+11.19\) & \(36.7\%\) & \(29.34 / 22.07\) \\
-12m Fwd US Equity (1970--2025, 653m) & \(3.7\%\ (-1.63)\) & \(5.2\%\ (+2.13)\) & \(+0.31\) & \(+1.22\) & \(5.3\%\) & \(12.76\% / 3.67\%\) \\
-36m Fwd US Equity (1970--2025, 629m) & --- & \(9.5\%\ (+1.78)\) & --- & \(+1.99\)\textsuperscript{\dag} & \(10.3\%\)\textsuperscript{\dag} & --- \\
+CBOE VIX, Ex-GFC (401m) & \(0.6\%\ (+0.64)\) & \(0.9\%\ (+0.66)\) & \(+6.86\) & \(+5.44\) & \(22.5\%\) & \(24.84 / 22.49\) \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Forward US Equity Excess Returns (1970--2025)}} \\
+Horizon (\(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & \(1/w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & Joint \(R^2\) & Hodrick \(t\) (\(w;\,1/w\)) \\
+\midrule
+12m Fwd US Equity (653m) & \(3.7\%\ (-1.63)\) & \(5.2\%\ (+2.13)\) & \(+0.31\) & \(+1.22\) & \(5.3\%\) & \(-1.35;\; +1.73\) \\
+36m Fwd US Equity (629m) & \(13.6\%\ (-2.32)\) & \(9.5\%\ (+1.78)\) & \(-1.70\) & \(-0.53\) & \(14.1\%\) & \(-1.39;\; +1.30\) \\
 \bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\tiny \textsuperscript{\dag}Joint regression with trailing 12-month realized market variance (which alone achieves \(R^2 = 0.0\%\), \(t = -0.03\) at 36m). Trough is \(w \le p_{10}\) for spreads/VIX and Q1 (\(w \le p_{20}\)) for 12m equity.}
 \end{tabularx}
 \end{table}
 
-Nonlinear \(1/w_t\) defeats linear \(w_t\) across every series. On 55 years of Moody's BAA--AAA corporate default spreads, \(1/w_t\) explains \(43.6\%\) of the variance on its own (\(t = 5.50\), versus \(29.3\%\) for linear \(w_t\)) and dominates the joint horse race (\(t_{1/w} = 4.06\)); default spreads literally double from \(0.83\%\) in high-\(w\) months to \(1.64\%\) in deep troughs (\Cref{fig:empirical_ts}(b)). On CBOE VIX, linear \(w_t\) carries virtually zero signal (\(R^2 = 0.8\%, t = -0.55\)), whereas \(1/w_t\) captures the crisis spike (\(R^2 = 11.8\%, t = 1.96\)). For future US equity returns, 12-month forward excess returns and realized Sharpe ratios decline strictly monotonically across all five quintiles of \(w_t\) (\Cref{fig:empirical_ts}(a)): from \(12.76\%\) (\(\mathrm{SR} = 0.82\)) in Q1 down to \(3.67\%\) (\(\mathrm{SR} = 0.23\)) in Q5, with primary-dealer equity itself earning \(17.74\%\) over the subsequent 12 months in Q1 versus \(4.0\%\text{--}5.1\%\) in Q2--Q4. At the 36-month horizon, realized variance (the log-CAPM predictor) drops to \(R^2 = 0.0\%\) while \(1/w_t\) reaches \(R^2 = 9.5\%\) (\(10.3\%\) jointly, \(t = 1.99\)).
+The sharpest time-series evidence comes from corporate credit---precisely the intermediated, positive-gap asset class where dealer balance sheets clear marginal risk \citep{Siriwardane2019,HaddadMuir2021}. On 55 years of Moody's BAA--AAA default spreads, \(1/w_t\) explains \(43.6\%\) of total variance (\(t = 5.50\)), outperforming linear \(w_t\) by \(14.3\) percentage points (\(29.3\%\)) and dominating the joint horse race (\(t_{1/w} = 4.06\)); spreads double from \(0.83\%\) in high-\(w\) months to \(1.64\%\) in deep troughs (\Cref{fig:empirical_ts}(b)). Crucially, this nonlinearity is not a GFC artifact or a persistent-level illusion: excluding 2008--2009 leaves \(1/w_t\) at \(R^2 = 37.0\%\) (\(t = 5.18\); joint \(t_{1/w} = 3.20\) versus insignificant \(t_w = 1.24\)); extending Newey--West truncation to 60 lags preserves \(t_{1/w} = 4.94\) (joint \(3.84\)); controlling for trailing 12-month equity volatility (\(\mathrm{RV}_{12}\), the Merton default-risk control) lifts \(1/w_t + \mathrm{RV}_{12}\) to \(R^2 = 50.9\%\) (\(t_{1/w} = 5.11, t_{\mathrm{RV}} = 4.25\); joint \(t_{1/w} = 3.16\) versus \(t_w = 1.34\)); and in 12-month differences (653 months), \(\Delta_{12}(1/w_t)\) alone achieves \(R^2 = 37.4\%\) (\(t = 5.88\); joint \(t_{\Delta 1/w} = 4.64\) versus \(t_{\Delta w} = 1.60\)).
 
-Finally, the empirical Hill tail exponent of \(1/w_t\) over 1970--2025 is \(\hat\alpha = 5.90\) (top 20\% tail, \(1/w \ge 22.8\times\)), \(6.72\) (top 15\%), \(7.81\) (top 10\%) and \(8.38\) (top 5\%, \(1/w \ge 28.7\times\)). Applying \Cref{prop:dichotomy}(c)'s universal tail law \(\alpha = 2/f + 1\) implies an effective Kelly risk fraction \(f = 2/(\hat\alpha - 1) \in [0.27, 0.41]\), confirming that real intermediaries operate cautiously under leverage and risk-budget limits rather than at unconstrained full Kelly (\(f = 1\), \(\alpha = 3\)).
+Equally important is reporting where \(1/w_t\) does \emph{not} cleanly dominate:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{BAA--10Y and VIX U-shape.} BAA--10Y mixes Treasury duration and convenience-yield shifts with corporate default risk, weakening univariate fit (\(R^2 = 5.9\%, t = 1.37\)). On CBOE VIX, the huge positive joint \(t\)-statistics (\(t_w = +10.73, t_{1/w} = +11.19, R^2 = 36.7\%\)) reflect a pronounced U-shape across \(w_t\) quintiles (\([25.12, 18.03, 16.96, 15.56, 22.07]\)): high VIX occurs both in low-\(w\) crises (2008) and in post-Basel-III high-\(w\) episodes (such as 2020, after regulatory capital ratios roughly doubled), causing univariate \(1/w_t\) on VIX to vanish ex-GFC (\(0.9\%, t = 0.66\)).
+  \item \emph{Overlapping-horizon equity predictability.} Across \(w_t\) quintiles (exact medians \(3.77\%\), \(4.80\%\), \(5.84\%\), \(7.06\%\) and \(8.99\%\)), 12-month forward US equity excess returns and realized Sharpe ratios decline strictly monotonically from \(12.76\%\) (\(\mathrm{SR} = 0.82\)) in Q1 to \(3.67\%\) (\(\mathrm{SR} = 0.23\)) in Q5 (\Cref{fig:empirical_ts}(a)), while primary-dealer equity earns \(17.74\%\), \(5.10\%\), \(4.53\%\), \(4.02\%\) and \(8.61\%\) across Q1--Q5. However, \(1/w_t\) is highly persistent (\(\hat\rho = 0.9733\)) with negative innovation correlation (\(\Corr(r_m, u_{1/w}) = -0.724\)), creating upward \citet{Stambaugh1999} bias. Under \citet{Hodrick1992} 1B standard errors, \(1/w_t\) yields \(t = +1.73\) at 12 months and \(+1.30\) at 36 months; strict real-time expanding-window \citet{WelchGoyal2008} OOS \(R^2\) is negative for both predictors (\(-4.39\%\) for \(1/w_t\) vs.\ \(-10.43\%\) for \(w_t\) at 12m; \(-16.61\%\) vs.\ \(-31.06\%\) at 36m); and at the 36-month horizon linear \(w_t\) (\(13.6\%\)) outperforms \(1/w_t\) (\(9.5\%\)).
+\end{enumerate}
+
+Finally, the tail distribution of \(1/w_t\) over 1970--2025 peaks at \(44.8\times\) and exhibits a rapidly thinning upper tail: the Hill tail exponent rises from \(5.90\) (top 20\%, 95\% 12-month moving-block bootstrap CI \([4.63, 8.27]\)) to \(7.81\) (top 10\%) and \(8.38\) (top 5\%, 95\% block-CI \([5.73, 22.03]\); ex-GFC 5\%: \(12.43\)). Because the uncapped full-Kelly power-law exponent \(\alpha = 3\) (\Cref{prop:dichotomy}(c)) lies well below the 95\% confidence interval, the data decisively reject unconstrained full-Kelly intermediary risk-taking and match the leverage-capped stationary regime of \Cref{sec:conservation} (where \(\alpha_{\mathrm{cap}} = 8.75\) at \(\gamma_p = 5, L = 1.5\times\) in \Cref{tab:capped_eq}).
 
 \begin{figure}[htbp]
 \centering
@@ -70,7 +84,7 @@ Finally, the empirical Hill tail exponent of \(1/w_t\) over 1970--2025 is \(\hat
     xlabel={Primary-dealer capital quintile (Q1 lowest \(w_t\))},
     ylabel={12m forward Sharpe ratio},
     xtick={1,2,3,4,5},
-    xticklabels={Q1\\(3.5\%),Q2\\(4.8\%),Q3\\(5.9\%),Q4\\(7.2\%),Q5\\(9.5\%)},
+    xticklabels={Q1\\(3.77\%),Q2\\(4.80\%),Q3\\(5.84\%),Q4\\(7.06\%),Q5\\(8.99\%)},
     xticklabel style={align=center, font=\tiny},
     ymin=0, ymax=0.95,
     nodes near coords,
@@ -98,44 +112,61 @@ Finally, the empirical Hill tail exponent of \(1/w_t\) over 1970--2025 is \(\hat
     \addlegendentry{OLS fit ($R^2 = 43.6\%$, $t = 5.50$)}
   \end{axis}
 \end{tikzpicture}
-\caption{Time-series evidence on 55 years of primary-dealer capital \(w_t\) \citep{HeKellyManela2017}. Panel~(a): realized 12-month forward US equity Sharpe ratios decline monotonically from \(0.82\) (Q1) to \(0.23\) (Q5). Panel~(b): Moody's BAA--AAA corporate default spread binned across deciles of \(1/w_t\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\caption{Time-series evidence on 55 years of primary-dealer capital \(w_t\) \citep{HeKellyManela2017}. Panel~(a): realized 12-month forward US equity Sharpe ratios decline monotonically from \(0.82\) (Q1, median \(w = 3.77\%\)) to \(0.23\) (Q5, median \(w = 8.99\%\)). Panel~(b): Moody's BAA--AAA corporate default spread binned across deciles of \(1/w_t\). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{fig:empirical_ts}
 \end{figure}
 
-\subsection{Global 100-Portfolio Cross-Sectional Pricing}\label{subsec:emp_global}
+\subsection{US and Global Cross-Sectional Pricing and the Conditional Collateral Kink}\label{subsec:emp_global}
 
-\Cref{thm:flow_sharpe}(c) predicts that cross-sectional risk premia are priced by covariance with the market return and with active-share innovations \(d\log w_t\), with collateral shadow prices inflating the apparent slope \(\lambda_w\). Crucially, \Cref{tab:entropy_decomp} also delivers an \emph{out-of-sample negative control}: 25 Size\(\times\)BM portfolios exhibit genuine harvestable excess growth (\(1.0\%\text{--}3.6\%\)/yr), whereas 49 Industries yield \(0.01\%\)/yr OOS and should therefore display zero priced clearing signal.
+\Cref{thm:flow_sharpe}(c) and \Cref{thm:multi_ep}(c) yield three sharp cross-sectional predictions: (i) excess returns are priced by covariance with the market and active-share innovations \(d\log w_t\), with collateral rents inflating the risk price \(\hat\pi_w\) (corresponding to \(\bar\gamma_{\mathrm{eff}} > 1\)); (ii) a binding leverage cap adds a positive zero-beta intercept \(\hat\alpha_0 > 0\) in free-intercept tests; and (iii) \(\hat\pi_w\) must steepen sharply in low-\(w_{t-1}\) states when collateral constraints bind (a \emph{conditional collateral kink}). In addition, \Cref{tab:entropy_decomp} supplies an out-of-sample negative control: 49 Industries yield \(0.01\%\)/yr OOS and should exhibit no priced clearing signal.
+
+\Cref{tab:global_cs} evaluates all four predictions using true zero-intercept \(R^2_0 = 1 - \mathrm{MSE}/\Var(\mu)\), free-intercept \(R^2_{\mathrm{int}}\), Fama--MacBeth and \citet{Shanken1992} errors-in-variables \(t\)-statistics, and official regional/developed-global Ken French market factors (in USD excess of the US risk-free rate, matching the regional portfolio currency).
 
 \begin{table}[htbp]
 \centering
-\caption{Cross-sectional pricing tests: CAPM, Consumption-CAPM (real PCE) and Flow-Clearing (\(\text{Mkt} + d\log w_t\)). Zero-intercept \(R^2_0\), free-intercept \(R^2_{\mathrm{int}}\), annualized RMSE and estimated factor risk prices. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Cross-sectional pricing tests: CAPM, Consumption-CAPM (compounded quarterly PCE) and Flow-Clearing (\(\text{Mkt} + d\log w_t\)). Panel~A reports true zero-intercept \(R^2_0\), free-intercept \(R^2_{\mathrm{int}}\), zero-intercept annualized RMSE and factor risk price \(\hat\pi_w\) with Fama--MacBeth and \citet{Shanken1992} \(t\)-statistics, plus free-intercept \(\hat\alpha_0\). Panel~B tests the conditional collateral kink by splitting months on lagged \(w_{t-1}\). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:global_cs}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}L{3.5cm}rrrrrrr@{}}
+\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}rrrrrrr@{}}
 \toprule
-Test Assets (Sample) & CAPM \(R^2_0\) & CAPM RMSE & FC \(R^2_0\) & FC \(R^2_{\mathrm{int}}\) & FC RMSE & \(\hat\lambda_m\) & \(\hat\lambda_w\) \\
+\multicolumn{8}{@{}l}{\textbf{Panel A: Unconditional Cross-Sectional Pricing (Official Regional / Global Market Factors)}} \\
+Test Assets (Sample) & CAPM \(R^2_0\) & FC \(R^2_0\) & FC \(R^2_{\mathrm{int}}\) & FC RMSE & \(\hat\pi_w\) (0-int) & \(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\) & \(\hat\alpha_0\) (\(t_{\mathrm{Sh}}\)) \\
 \midrule
-US 25 Size\(\times\)BM (1970--2025)\textsuperscript{\dag} & \(-67.7\%\) & \(2.76\%\) & \(+22.3\%\) & \(34.8\%\) & \(1.87\%\) & \(7.14\%\) & \(25.11\%\) \\
-US 49 Industries (1970--2025)\textsuperscript{\ddag} & \(-72.2\%\) & \(2.50\%\) & \(-72.0\%\) & \(0.1\%\) & \(2.50\%\) & \(7.01\%\) & \(8.47\%\) \\
+US 25 Size\(\times\)BM (1970--2025)\textsuperscript{\dag} & \(-69.1\%\) & \(+22.3\%\) & \(34.8\%\) & \(1.87\%\) & \(25.11\%\) & \(4.25 / 4.08\) & \(+9.48\%\ (2.11)\) \\
+US 25 Size\(\times\)BM (Exact \(\Delta\log w_t\)) & \(-72.0\%\) & \(+21.6\%\) & \(36.5\%\) & \(1.86\%\) & \(25.34\%\) & \(4.30 / 4.12\) & \(+9.74\%\ (2.14)\) \\
+US 25 Size\(\times\)BM (Ex-GFC, 641m) & \(-92.6\%\) & \(+27.1\%\) & \(40.1\%\) & \(1.79\%\) & \(27.39\%\) & \(4.62 / 4.37\) & \(+10.05\%\ (2.37)\) \\
+US 49 Industries (Control, 1970--25)\textsuperscript{\ddag} & \(-75.5\%\) & \(-75.2\%\) & \(0.1\%\) & \(2.50\%\) & \(8.47\%\) & \(1.77 / 1.76\) & \(+7.91\%\ (2.95)\) \\
 \midrule
-US 25 Size\(\times\)BM (1990--2025) & \(-85.0\%\) & \(2.53\%\) & \(-33.6\%\) & \(20.8\%\) & \(2.15\%\) & \(8.02\%\) & \(17.52\%\) \\
-Europe 25 Size\(\times\)BM (1990--2025) & \(-16.5\%\) & \(2.16\%\) & \(+25.6\%\) & \(42.9\%\) & \(1.73\%\) & \(5.28\%\) & \(17.98\%\) \\
-Japan 25 Size\(\times\)BM (1990--2025) & \(-24.1\%\) & \(2.24\%\) & \(+36.8\%\) & \(64.7\%\) & \(1.60\%\) & \(3.54\%\) & \(23.04\%\) \\
-Asia-Pac 25 Size\(\times\)BM (1990--2025) & \(-19.1\%\) & \(3.67\%\) & \(+18.1\%\) & \(41.2\%\) & \(3.04\%\) & \(3.84\%\) & \(31.95\%\) \\
-\textbf{Global 100 Pooled (1990--2025)} & \(\mathbf{+28.8\%}\) & \(\mathbf{3.00\%}\) & \(\mathbf{+45.7\%}\) & \(\mathbf{46.6\%}\) & \(\mathbf{2.62\%}\) & \(\mathbf{6.05\%}\) & \(\mathbf{19.53\%}\) \\
+US 25 Size\(\times\)BM (US Mkt, 1990--25) & \(-86.4\%\) & \(-34.2\%\) & \(20.8\%\) & \(2.15\%\) & \(17.52\%\) & \(2.82 / 2.77\) & \(+14.28\%\ (2.83)\) \\
+Europe 25 (Local Mkt, 1990--25) & \(+2.9\%\) & \(+16.3\%\) & \(45.7\%\) & \(1.83\%\) & \(17.43\%\) & \(1.89 / 1.85\) & \(+25.68\%\ (2.52)\) \\
+Japan 25 (Local Mkt, 1990--25) & \(-7.5\%\) & \(-5.1\%\) & \(22.0\%\) & \(2.04\%\) & \(6.78\%\) & \(0.56 / 0.56\) & \(+14.21\%\ (1.68)\) \\
+Asia-Pac 25 (Local Mkt, 1990--25) & \(-5.3\%\) & \(-5.2\%\) & \(5.8\%\) & \(3.45\%\) & \(7.02\%\) & \(0.54 / 0.54\) & \(+22.60\%\ (2.77)\) \\
+\textbf{Global 100 Pooled (Dev.\ Mkt, 1990--25)} & \(\mathbf{+5.3\%}\) & \(\mathbf{+52.7\%}\) & \(\mathbf{64.9\%}\) & \(\mathbf{2.44\%}\) & \(\mathbf{20.17\%}\) & \(\mathbf{2.73 / 2.66}\) & \(\mathbf{+10.80\%\ (1.70)}\) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Conditional Collateral-Kink Test (US 25 Size\(\times\)BM, 1970--2025, Zero-Intercept Split on Lagged \(w_{t-1}\))}} \\
+State Split (\(T\)) & \multicolumn{2}{r}{Low-\(w_{t-1}\) \(R^2_0\)} & \multicolumn{2}{r}{Low-\(w_{t-1}\) \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\))} & High-\(w_{t-1}\) \(R^2_0\) & \multicolumn{2}{r}{High-\(w_{t-1}\) \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\))} \\
+\midrule
+Median Split (\(T = 332\) / \(332\)) & \multicolumn{2}{r}{\(+35.4\%\)} & \multicolumn{2}{r}{\(\mathbf{+36.50\%}\ (4.17 / 3.87)\)} & \(+40.0\%\) & \multicolumn{2}{r}{\(+16.26\%\ (2.12 / 2.07)\)} \\
+Bottom vs.\ Top Tercile (\(T = 221\) / \(221\)) & \multicolumn{2}{r}{\(+38.5\%\)} & \multicolumn{2}{r}{\(\mathbf{+37.69\%}\ (3.17 / 2.95)\)} & \(-33.4\%\) & \multicolumn{2}{r}{\(+15.62\%\ (1.55 / 1.52)\)} \\
 \bottomrule
-\multicolumn{8}{@{}l@{}}{\tiny \textsuperscript{\dag}Quarterly Consumption-CAPM (PCE) on US 25 Size\(\times\)BM yields \(R^2_0 = -95.9\%\) with implied \(\hat\gamma_{\mathrm{CCAPM}} = 302.1\). \textsuperscript{\ddag}Zero-signal epistemic control (\Cref{tab:entropy_decomp}: OOS \(g_{\mathrm{rel}} = 0.01\%\)/yr).}
+\multicolumn{8}{@{}p{\textwidth}@{}}{\tiny \textsuperscript{\dag}Compounded quarterly real-PCE Consumption-CAPM (1970Q1--2025Q1, 221 qtrs) on US 25 Size\(\times\)BM yields \(R^2_0 = -283.5\%\) with implied \(\hat\gamma_{\mathrm{CCAPM}} = 337.3\). Implied \(\bar\gamma_{\mathrm{eff}} = \hat\pi_w/\Var(d\log w) = 4.59\) (HKM factor), \(4.53\) (exact \(\Delta\log w_t\)), and \(5.39\) (Ex-GFC). \textsuperscript{\ddag}Zero-signal epistemic control (\Cref{tab:entropy_decomp}: OOS \(g_{\mathrm{rel}} = 0.01\%\)/yr); free-intercept \(\hat\pi_w = +0.13\%\) (\(t_{\mathrm{Sh}} = 0.02\)).}
 \end{tabularx}
 \end{table}
 
-\Cref{tab:global_cs} and \Cref{fig:empirical_cs}(a) confirm both predictions. Over 1970--2025 on US 25 Size\(\times\)BM, zero-intercept \(R^2\) jumps by ninety percentage points from \(-67.7\%\) (CAPM) and \(-95.9\%\) (Consumption-CAPM, requiring \(\hat\gamma_{\mathrm{CCAPM}} = 302.1\)) to \(+22.3\%\) under Flow-Clearing, cutting RMSE from \(2.76\%\) to \(1.87\%\)/yr. Crucially, the same single US dealer capital factor prices \emph{international} equities over 1990--2025 without refitting a domestic intermediary series: zero-intercept \(R^2\) jumps from \(-16.5\%\) to \(+25.6\%\) in Europe, \(-24.1\%\) to \(+36.8\%\) in Japan, \(-19.1\%\) to \(+18.1\%\) in Asia-Pacific, and \(28.8\%\) to \(45.7\%\) across all \(100\) global portfolios pooled, with a remarkably uniform intermediary risk price \(\hat\lambda_w \approx 18\%\text{--}23\%\)/yr across the US, Europe and Japan. On 49 Industries, as predicted by the \(0.01\%\)/yr OOS check, Flow-Clearing finds no priced signal (\(R^2_{\mathrm{int}} = 0.1\%\)).
+Four results stand out in \Cref{tab:global_cs} and \Cref{fig:empirical_cs}(a):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{US 25 Size\(\times\)BM, exact \(\Delta\log w_t\), and ex-GFC robustness.} Over 1970--2025, Flow-Clearing lifts zero-intercept \(R^2_0\) by \(91.4\) percentage points over CAPM (\(-69.1\%\) to \(+22.3\%\), cutting RMSE from \(2.76\%\) to \(1.87\%\)) and dwarfs compounded quarterly PCE Consumption-CAPM (\(R^2_0 = -283.5\%\), \(\hat\gamma_{\mathrm{CCAPM}} = 337.3\)), with \(\hat\pi_w = 25.11\%\) (\(t_{\mathrm{FM}} = 4.25, t_{\mathrm{Sh}} = 4.08\)) and implied \(\bar\gamma_{\mathrm{eff}} = \hat\pi_w/\Var(d\log w) = 4.59\)---closely matching the collateral-inflated \(\bar\gamma_{\mathrm{eff}} = 3.63\text{--}4.22\) of \Cref{tab:capped_eq}. Replacing the HKM AR(1) capital factor with the exact log-share change \(\Delta\log w_t\) in \eqref{eq:obs_cs} produces virtually identical estimates (\(R^2_0 = +21.6\%, \hat\pi_w = 25.34\%, t_{\mathrm{Sh}} = 4.12, \bar\gamma_{\mathrm{eff}} = 4.53\)), and excluding 2008--2009 \emph{strengthens} the fit (\(R^2_0 = +27.1\%, \hat\pi_w = 27.39\%, t_{\mathrm{Sh}} = 4.37\)). On 49 Industries, as predicted by the \(0.01\%\)/yr OOS control, Flow-Clearing finds zero cross-sectional slope (\(R^2_{\mathrm{int}} = 0.1\%\), free-intercept \(\hat\pi_w = +0.13\%, t_{\mathrm{Sh}} = 0.02\)).
+  \item \emph{Global 100 pooled cross-section and regional segmentation.} Across all 100 global Size\(\times\)BM portfolios (1990--2025) benchmarked against the official Developed Global market factor, adding US dealer capital lifts \(R^2_0\) from \(+5.3\%\) to \(+52.7\%\) (RMSE \(3.46\% \to 2.44\%\), \(\hat\pi_w = 20.17\%, t_{\mathrm{Sh}} = 2.66\)) and free-intercept \(R^2_{\mathrm{int}}\) to \(64.9\%\). Within individual regions using local market factors, US dealer capital improves Europe (\(R^2_0\): \(+2.9\% \to +16.3\%, t_{\mathrm{Sh}} = 1.85\); free-intercept \(45.7\%, \hat\pi_w = +18.51\%\)) and US 1990--2025 (\(t_{\mathrm{Sh}} = 2.77\)), while local Japan and Asia-Pacific show weak incremental loading on US dealers (\(t_{\mathrm{Sh}} = 0.54\text{--}0.56\)), consistent with regional intermediary segmentation.
+  \item \emph{Positive zero-beta intercept.} Across every market in Panel~A, freeing the cross-sectional intercept yields a large positive zero-beta intercept (\(\hat\alpha_0 = +9.48\%, t_{\mathrm{Sh}} = 2.11\) in the US; \(+10.80\%, t_{\mathrm{Sh}} = 1.70\) globally), matching \Cref{thm:multi_ep}(c)'s binding leverage-cap intercept \(\E[\mu_t] > 0\) \citep{FrazziniPedersen2014}. As emphasized by \citet{LewellenNagelShanken2010}, allowing a free intercept collinear with unit market betas reduces precision on the individual slope \(\hat\pi_w\) (which falls to \(+8.51\%, t_{\mathrm{Sh}} = 0.92\) in the US and \(+12.40\%, t_{\mathrm{Sh}} = 1.12\) globally, while remaining \(+18.51\%, t_{\mathrm{Sh}} = 1.68\) in Europe).
+  \item \emph{Signature conditional collateral-kink test (Panel~B).} Splitting US months solely on \emph{lagged} \(w_{t-1}\) directly tests \Cref{thm:flow_sharpe}(c)'s prediction that \(\gamma_{\mathrm{eff},t} = 1 + \calR_t^{\mathrm{coll}}/\Theta_t^2\) jumps when constraints bind. In low-\(w_{t-1}\) months (\(\le\) median, \(T = 332\)), \(\hat\pi_w\) more than doubles to \(+36.50\%\) (\(t_{\mathrm{FM}} = 4.17, t_{\mathrm{Sh}} = 3.87\)) versus \(+16.26\%\) (\(t_{\mathrm{Sh}} = 2.07\)) in high-\(w_{t-1}\) months; comparing bottom versus top terciles gives \(+37.69\%\) (\(R^2_0 = +38.5\%, t_{\mathrm{Sh}} = 2.95\)) versus an insignificant \(+15.62\%\) (\(R^2_0 = -33.4\%, t_{\mathrm{Sh}} = 1.52\)). Globally (1990--2025), bottom-tercile \(R^2_0\) similarly rises to \(+35.7\%\) (\(t_{\mathrm{Sh}} = 2.23\)) versus \(+12.5\%\) (\(t_{\mathrm{Sh}} = 1.84\)) in the top tercile.
+\end{enumerate}
 
-\subsection{The Sharpe-1991 Control Experiment, Measured Gaps, and Real-Data Calibration of \texorpdfstring{\(\calG_k\)}{Gk}}\label{subsec:emp_control}
+\subsection{The Sharpe-1991 Control, Empirical Flows, and Consistent Calibration of Arm~2}\label{subsec:emp_control}
 
-Federal Reserve Z.1 accounts provide a direct natural experiment separating zero-gap capital migration (\(p \approx m\), \(s \approx 0\)) from genuine portfolio gaps (\(p \neq m\), \(s > 0\)), plotted in \Cref{fig:empirical_cs}(b):
+Federal Reserve Z.1 accounts provide a direct natural experiment separating zero-gap capital migration (\(p \approx m\), \(s \approx 0\)) from persistent portfolio gaps (\(p \neq m\), \(s > 0\)), plotted in \Cref{fig:empirical_cs}(b):
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \emph{Zero-gap control: US mutual funds versus ETFs (2005--2026, \$31.4\,trillion combined equities).} Because cap-weighted equity ETFs hold \(p \approx m\), the gap volatility is nearly zero. Over 87 quarters (21.8 years), Z.1 transaction flows show an exact annualized net relative outflow from mutual funds into ETFs of \(\bar\nu_{\mathrm{MF\to ETF}} = +2.50\%\)/yr (\(+3.52\%\)/yr over 2015--2026). Exactly as \Cref{lem:flow} predicts when \(V^a \approx V^m\), mutual funds' share of combined fund equities shrank mechanically from \(95.3\%\) to \(58.1\%\)---an annualized log-share drift of \(-2.28\%\)/yr, leaving net relative excess growth of \(\bar\nu + \Delta\log w/T = +0.22\%\)/yr \(\approx 0\).
-  \item \emph{Persistent-gap treatment: US households (1945--2026, 306 quarters).} By contrast, households' direct plus indirect equity share of financial assets \(\phi_t\) has stayed between \(9.5\%\) (1982Q2) and \(48.9\%\) (2026Q2), with an 81-year mean of \(24.5\%\). The household portfolio gap \(1 - \phi_t\) has never fallen below \(51.1\%\) (mean \(75.5\%\)), generating a uniform gap volatility \(s_t = (1-\phi_t)\sigma_t \in [8.2\%, 14.5\%]\) (mean \(12.1\%\) at \(\sigma = 16\%\))---nearly double a conservative \(60/40\) assumption (\(s = 6.4\%\)).
+  \item \emph{Zero-gap control: US open-end mutual funds versus ETFs (2005Q1--2026Q3, \$31.36\,trillion combined equities).} Using strictly matched unadjusted quarterly transaction flows (Z.1 series \texttt{BOGZ1FU653064100Q} and \texttt{BOGZ1FU563064100Q}; noting that Sector~65 combines active and index open-end mutual funds), 86 quarterly intervals (\(21.50\) years) yield an annualized net relative outflow from mutual funds into ETFs of \(\bar\nu_{\mathrm{MF\to ETF}} = +2.50\%\)/yr (\(+3.51\%\)/yr over 2016--2026). Because equity ETFs hold \(p \approx m\) (\(s \approx 0\)), \Cref{lem:flow} predicts that outflows must shrink mutual funds' share mechanically with zero relative excess return. Indeed, mutual funds' share fell from \(95.3\%\) to \(58.1\%\)---an annualized log-share drift of \(-2.30\%\)/yr---leaving an implied relative excess return of \(\bar\nu + \Delta\log w/T = +0.20\%\)/yr \(\approx 0\) \citep{Sharpe1991}.
+  \item \emph{Persistent household allocation gap (strict quarterly, 1952Q1--2026Q3, 299 quarters).} By contrast, US households' direct plus indirect equity share of total financial assets \(\phi_t\) has ranged from \(9.5\%\) (1982Q2) to \(48.9\%\) (2026Q2), with a 75-year mean of \(24.6\%\) (\(1 - \phi_t \in [51.1\%, 90.5\%]\), mean \(75.4\%\)). Because non-equity household financial assets reflect positive-net-supply government bonds, corporate debt and deposits in addition to equity non-participation, we treat \(1 - \phi_t\) as evidence of persistent cross-asset segmentation rather than multiplying \(75.4\%\) mechanically by S\&P~500 volatility.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -153,7 +184,7 @@ Federal Reserve Z.1 accounts provide a direct natural experiment separating zero
     \addplot[labSlate, dashed, line width=0.8pt, forget plot] coordinates {(2,2) (16,16)};
     \addplot[only marks, mark=*, mark size=1.4pt, labIndigo, opacity=0.78]
       table[x=pred, y=real]{\datdir/fig_fc_global100.dat};
-    \addlegendentry{100 global Size$\times$BM ($R^2 = 45.7\%$)}
+    \addlegendentry{100 global Size$\times$BM ($R^2_0 = 52.7\%$)}
   \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
@@ -163,46 +194,44 @@ Federal Reserve Z.1 accounts provide a direct natural experiment separating zero
     title={(b) Fed Z.1 Control: Gap vs.\ Zero-Gap},
     xlabel={Year},
     ylabel={Share (\%)},
-    xmin=1945, xmax=2026, ymin=0, ymax=100,
+    xmin=1952, xmax=2026, ymin=0, ymax=105,
     xticklabel style={/pgf/number format/set thousands separator={}},
-    legend pos=north west,
+    legend style={at={(0.03,0.78)}, anchor=west, font=\tiny, inner sep=1.5pt},
   ]
     \addplot[labIndigo, line width=1.1pt]
       table[x=year, y=phi_hh]{\datdir/fig_fc_z1_series.dat};
-    \addlegendentry{Household share $\phi_t$ ($1-\phi_t \ge 51\%$)}
+    \addlegendentry{Household $\phi_t$ ($1-\phi_t \ge 51\%$)}
     \addplot[labInk, line width=1.1pt, dashed]
       table[x=year, y=mf_share]{\datdir/fig_fc_z1_series.dat};
-    \addlegendentry{MF share of MF+ETF (95.3\% to 58.1\%)}
+    \addlegendentry{MF share of MF+ETF (95\% to 58\%)}
   \end{axis}
 \end{tikzpicture}
-\caption{Panel~(a): predicted versus realized annualized excess returns across 100 global Size\(\times\)BM portfolios (US, Europe, Japan, Asia-Pacific, 1990--2025) under Flow-Clearing (\(\hat\lambda_m = 6.05\%, \hat\lambda_w = 19.53\%, R^2 = 45.7\%\)). Panel~(b): Fed Z.1 household equity share \(\phi_t\) (persistent 81-year gap) versus mutual-fund share of (MF+ETF) equities (mechanical drain at \(-2.28\%\)/yr under zero-gap ETF inflows \(\bar\nu = 2.50\%\)/yr). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\caption{Panel~(a): predicted versus realized annualized excess returns across 100 global Size\(\times\)BM portfolios (US, Europe, Japan, Asia-Pacific, 1990--2025, Developed Global market factor) under Flow-Clearing (\(\hat\pi_m = 6.01\%, \hat\pi_w = 20.17\%, R^2_0 = 52.7\%, t_{\mathrm{Sh}} = 2.66\)). Panel~(b): Fed Z.1 strict quarterly household equity share \(\phi_t\) (1952Q1--2026Q3) versus mutual-fund share of (MF+ETF) equities (mechanical drain at \(-2.30\%\)/yr under matching NSA ETF inflows \(\bar\nu = +2.50\%\)/yr). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{fig:empirical_cs}
 \end{figure}
 
-How fast does capital return in actual troughs? Applying \Cref{lem:flow} month by month to primary-dealer equity returns \(R^a_t\) and capital ratios \(w_t\) over 1970--2025 reveals strong state-dependent flows: in the highest-\(w\) quintile, net dealer payouts and balance-sheet expansion generate an outflow of \(\nu_{\mathrm{high}} = +11.16\%\)/yr; in the lowest-\(w\) quintile (\(w \le 4.38\%\), median \(3.5\%\)), equity issuance and deleveraging generate an inflow of \(\nu_{\mathrm{low}} = -10.16\%\)/yr. Converting to return rate per unit of outside capital via \(H_{\mathrm{emp}} = -\nu_{\mathrm{low}}/(1/w - 1) = 0.1016/27.6\) yields
-\[
-  H_{\mathrm{emp}} \;=\; 0.37\%/\text{yr}
-  \qquad\text{versus}\qquad
-  h_{\mathrm{crit}}(0.035) \;=\; \frac{0.121^2}{2 \times 0.035} \;=\; 20.9\%/\text{yr}.
-\]
-Actual trough recapitalization is more than \emph{fifty-five times slower} than the critical speed required to restore frictionless risk-neutral pricing (\Cref{fig:bounds}(b)), consistent with micro-level evidence on slow-moving capital in convertible arbitrage, CDS and fixed-income bases \citep{MitchellPedersenPulvino2007,Siriwardane2019,SiriwardaneSunderamWallen2025}.
+How fast does capital return in troughs, and what does that imply for the \emph{frictionless counterfactual} of \Cref{sec:breakdown} (Arm~2 of the pincer: removing leverage caps while holding empirical participation gaps and recapitalization speeds fixed)? Applying \Cref{lem:flow} month by month to HKM primary-dealer equity returns \(R^{\mathrm{dlr}}_t\) and capital ratios \(w_t = E_t/(E_t + D_t)\) over 1970--2025 measures net balance-sheet flow (capturing equity issuance, payouts and balance-sheet deleveraging). Across all 664 monthly transitions, the unconditional mean is \(\bar\nu_{\mathrm{HKM}} = -0.95\%\)/yr (reflecting secular post-Basel-III capital build-up, whereas boom Q5 payouts drain capital at \(+11.16\%\)/yr; independently, management fees, performance fees and redemptions across active funds and hedge funds impose a \(1.5\%\text{--}2.5\%\)/yr steady drain). In crisis troughs, capital flows reverse: in the bottom quintile (\(w \le 4.38\%\), exact median \(3.79\%\)), \(\nu_{\mathrm{Q1}} = -10.16\%\)/yr, yielding an external return speed per unit of outside capital of \(H_{\mathrm{Q1}} = 0.40\%\)/yr (pointwise mean \(0.35\%\)/yr); in the bottom decile (\(w \le 3.79\%\), median \(3.50\%\)), \(\nu_{\mathrm{D1}} = -18.86\%\)/yr, yielding \(H_{\mathrm{D1}} = 0.68\%\)/yr (pointwise mean \(0.63\%\)/yr).
 
 \begin{table}[htbp]
 \centering
-\caption{Real-data calibration of the sharp all-deflator upper bound \(\calG_k(w_0, s^2 T)\) (\Cref{thm:breakdown}) using Fed Z.1 household gap volatility \(s_t\) and HKM trough recapitalization speed \(H_{\mathrm{emp}} = 0.37\%\)/yr. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Internally consistent counterfactual calibration of the all-deflator upper bound \(\calG_k(w_0, s^2 T)\) (\Cref{thm:breakdown}) and critical return speed \(h_{\mathrm{crit}}(w_{\mathrm{trough}}) = s^2/(2w_{\mathrm{trough}})\) (\Cref{thm:return_threshold}) if leverage caps were removed. Every row places \((w_0, w_{\mathrm{trough}}, s, H)\) on a single consistent balance sheet. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:real_bound}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrrr@{}}
 \toprule
-Empirical Calibration Scenario & \(w_0\) & \(s\) & \(H\) & \(k\) & 10\,yr & 30\,yr & 30\,yr Shortfall \\
+Counterfactual Balance-Sheet Scenario & \(w_0\) & \(s\) & \(H\) & \(k\) & \(h_{\mathrm{crit}} / H\) & 10\,yr & 30\,yr & 30\,yr Shortfall \\
 \midrule
-Fed Z.1 Mean Gap + HKM Trough Speed & \(0.300\) & \(12.1\%\) & \(0.37\%\) & \(1.51\) & \(73.7\%\) & \(56.7\%\) & \(43.3\%\) \\
-Fed Z.1 Postwar Min Gap + HKM Trough Speed & \(0.300\) & \(8.2\%\) & \(0.37\%\) & \(2.10\) & \(88.6\%\) & \(72.1\%\) & \(27.9\%\) \\
-Fed Z.1 Mean Gap + \(H = 1.0\%\) & \(0.300\) & \(12.1\%\) & \(1.00\%\) & \(2.37\) & \(78.1\%\) & \(65.0\%\) & \(35.0\%\) \\
-Specialized Markets (\(\phi=0\)) + HKM Speed & \(0.300\) & \(16.0\%\) & \(0.37\%\) & \(1.29\) & \(62.6\%\) & \(47.9\%\) & \(52.1\%\) \\
-Intermediated Capital Ratio + Fed Z.1 Mean & \(0.063\) & \(12.1\%\) & \(0.37\%\) & \(1.51\) & \(18.1\%\) & \(13.0\%\) & \(87.0\%\) \\
+\multicolumn{9}{@{}l}{\textbf{Panel A: Primary-Dealer Credit / MBS Balance Sheet (HKM \(w_0 = 6.3\%\), Trough \(w = 3.8\%\) / \(3.5\%\))}} \\
+Dealer credit/MBS (\(s = 6.0\%\), Q1 \(H_{\mathrm{Q1}}\)) & \(6.3\%\) & \(6.0\%\) & \(0.40\%\) & \(3.22\) & \(11.9\times\) & \(34.8\%\) & \(25.5\%\) & \(74.5\%\) \\
+Dealer credit/MBS (\(s = 6.0\%\), D1 \(H_{\mathrm{D1}}\)) & \(6.3\%\) & \(6.0\%\) & \(0.68\%\) & \(4.80\) & \(7.5\times\) & \(38.8\%\) & \(30.9\%\) & \(69.1\%\) \\
+Dealer credit/MBS (\(s = 8.0\%\), D1 \(H_{\mathrm{D1}}\)) & \(6.3\%\) & \(8.0\%\) & \(0.68\%\) & \(3.13\) & \(13.4\times\) & \(29.0\%\) & \(22.3\%\) & \(77.7\%\) \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Panel B: Broad Equity \& Specialized Arbitrage Sensitivity (\(w_0 = 30.0\%\), Trough \(w = 10.0\%\))}} \\
+Broad equity (\(s = 10.0\%\), \(H = 0.5\%\)) & \(30.0\%\) & \(10.0\%\) & \(0.50\%\) & \(2.00\) & \(10.0\times\) & \(82.3\%\) & \(66.0\%\) & \(34.0\%\) \\
+Broad equity (\(s = 10.0\%\), \(H = 1.0\%\)) & \(30.0\%\) & \(10.0\%\) & \(1.00\%\) & \(3.00\) & \(5.0\times\) & \(85.7\%\) & \(73.5\%\) & \(26.5\%\) \\
+Specialized arbitrage (\(s = 16.0\%\), \(H = 0.5\%\)) & \(30.0\%\) & \(16.0\%\) & \(0.50\%\) & \(1.39\) & \(25.6\times\) & \(63.4\%\) & \(49.2\%\) & \(50.8\%\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\Cref{tab:real_bound} settles the empirical magnitude of \Cref{thm:breakdown}. Whereas a hypothetical \(60\%\) passive stock weight paired with \(3\%\)/yr return flows produces a negligible \(0.4\%\) shortfall over 30 years (\Cref{fig:bounds}(a)), actual US gap volatility and empirical trough recapitalization produce a 30-year all-deflator shortfall of \(43.3\%\) at the Fed Z.1 postwar mean gap, \(27.9\%\) even at the 81-year minimum gap, \(52.1\%\) in specialized intermediated markets, and \(87.0\%\) at the primary-dealer capital ratio \(w_0 = 6.3\%\).
+\Cref{tab:real_bound} avoids mixing dealer leverage ratios with S\&P~500 volatility by placing every calibration row on a single consistent balance sheet. In Panel~A, staying strictly on the primary-dealer credit/MBS balance sheet (\(w_0 = 6.3\%\), unlevered asset volatility \(s = 6\%\text{--}8\%\), matched trough speeds \(H_{\mathrm{Q1}} = 0.40\%\) and \(H_{\mathrm{D1}} = 0.68\%\)/yr), empirical recapitalization is \(7.5\times\text{--}13.4\times\) slower than \(h_{\mathrm{crit}} = 4.75\%\text{--}9.16\%\)/yr (\Cref{fig:bounds}(b)), implying a counterfactual 30-year all-deflator shortfall of \(69.1\%\text{--}77.7\%\). In Panel~B, for broad equity and specialized arbitrage markets (\(w_0 = 30\%\), trough \(w = 10\%\), slow-moving capital \(H = 0.5\%\text{--}1.0\%\)/yr; \citealp{MitchellPedersenPulvino2007,SiriwardaneSunderamWallen2025}), return speeds remain \(5\times\text{--}26\times\) below \(h_{\mathrm{crit}}\), generating counterfactual 30-year shortfalls of \(26.5\%\text{--}50.8\%\). Because real intermediaries operate under binding leverage limits (\Cref{sec:conservation,subsec:emp_nonlinear}), these shortfalls do not imply that live equities currently trade with a \(70\%\) strict-local-martingale bubble; rather, they close Arm~2 of the pincer by proving that removing leverage caps is economically incapable of rescuing risk-neutral pricing.
