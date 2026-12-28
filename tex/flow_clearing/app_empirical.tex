@@ -1,0 +1,118 @@
+% ==============================================================================
+% APPENDIX C: ADDITIONAL EMPIRICAL DIAGNOSTICS
+% Numbers: code/sdf/check_empirical_clearing.py (Parts 3 & 4)
+% ==============================================================================
+\section{Additional Empirical Diagnostics}\label{app:empirical}
+
+This appendix documents three empirical diagnostics that complement the credit-convexity and primary-dealer balance-sheet analysis of \Cref{sec:empirical}: (i) US and global equity cross-sectional pricing tests, covariance-slope restrictions and block-bootstrap state differences; (ii) a Federal Reserve Z.1 equity-holdings accounting decomposition; and (iii) an exact Newton nested discrete log-growth comparison across US equity universes. All calculations are reproduced end-to-end by \texttt{code/sdf/check\_empirical\_clearing.py}.
+
+\subsection{US and Global Equity Cross-Sectional Associations}\label{app:emp_cs}
+
+In \Cref{thm:flow_sharpe}(c), unconstrained log-growth pricing (\(\gamma_a = 1, \lambda_t = 0\)) links expected excess returns linearly to asset \emph{covariances} with \(F = (d\log V^m, d\log w)\): \(b = \Cov(R, F)\,q\) with unit covariance slopes \(q = (1, 1)\) (recovering \citealp{HeKellyManela2017}). Because the two factors are highly correlated (\(\Corr(F_m, F_w) = 0.749\) in US monthly data), structural covariance slopes are recovered by \(\hat q = \Sigma_F^{-1}\hat\pi\), not by marginal variance ratios. \Cref{tab:global_cs} reports unrestricted two-pass fits (using official regional and developed-global Kenneth French market factors, Fama--MacBeth and \citet{Shanken1992} \(t\)-statistics), structural covariance slopes \(\hat q\), the unit-restriction fit \(R^2_0(q{=}1)\), and circular 12-month block-bootstrap intervals on low-minus-high state risk prices.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-sectional pricing associations and structural diagnostics: CAPM versus Flow-Clearing (\(\text{Mkt} + d\log w_t\)). Panel~A reports zero-intercept \(R^2_0\), free-intercept \(R^2_{\mathrm{int}}\), beta risk price \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\)), covariance slopes \(\hat q = \Sigma_F^{-1}\hat\pi\), unit-restriction fit \(R^2_0(q{=}1)\), and free-intercept \(\hat\alpha_0\) (\(t_{\mathrm{Sh}}\)). Panel~B reports exploratory low-minus-high state differences using 5,000 circular 12-month block-bootstrap draws refitting the median split and both passes. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\label{tab:global_cs}
+\scriptsize\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}rrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Unconditional Cross-Sectional Fits and Covariance-Slope Diagnostics}} \\
+Test Assets (Sample) & CAPM \(R^2_0\) & FC \(R^2_0\) & \(R^2_{\mathrm{int}}\) & \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\)) & \(\hat q = (\hat q_m, \hat q_w)\) & \(R^2_0(q{=}1)\) & \(\hat\alpha_0\) (\(t_{\mathrm{Sh}}\)) \\
+\midrule
+US 25 Size\(\times\)BM (1970--25)\textsuperscript{\dag} & \(-69.1\%\) & \(+22.3\%\) & \(34.8\%\) & \(25.11\%\ (4.25/4.08)\) & \((-5.10,\,+7.19)\) & \(-188.2\%\) & \(+9.48\%\ (2.11)\) \\
+US 25 (Exact \(\Delta\log w_t\), 664m) & \(-72.0\%\) & \(+21.6\%\) & \(36.5\%\) & \(25.34\%\ (4.30/4.12)\) & \((-5.26,\,+7.19)\) & \(-201.0\%\) & \(+9.74\%\ (2.14)\) \\
+US 25 (Ex-GFC, 641m) & \(-92.6\%\) & \(+27.1\%\) & \(40.1\%\) & \(27.39\%\ (4.62/4.37)\) & \((-5.85,\,+8.38)\) & \(-326.2\%\) & \(+10.05\%\ (2.37)\) \\
+US 49 Industries (1970--25)\textsuperscript{\ddag} & \(-75.5\%\) & \(-75.2\%\) & \(0.1\%\) & \(8.47\%\ (1.77/1.76)\) & \((+2.42,\,+0.31)\) & \(-159.6\%\) & \(+7.91\%\ (2.95)\) \\
+\midrule
+US 25 (US Mkt, 1990--25) & \(-86.4\%\) & \(-34.2\%\) & \(20.8\%\) & \(17.52\%\ (2.82/2.77)\) & \((-0.43,\,+3.50)\) & \(-489.7\%\) & \(+14.28\%\ (2.83)\) \\
+Europe 25 (Local Mkt, 90--25) & \(+2.9\%\) & \(+16.3\%\) & \(45.7\%\) & \(17.43\%\ (1.89/1.85)\) & \((-1.32,\,+3.92)\) & \(+0.7\%\) & \(+25.68\%\ (2.52)\) \\
+Japan 25 (Local Mkt, 90--25) & \(-7.5\%\) & \(-5.1\%\) & \(22.0\%\) & \(6.78\%\ (0.56/0.56)\) & \((+0.10,\,+1.25)\) & \(-230.4\%\) & \(+14.21\%\ (1.68)\) \\
+Asia-Pac 25 (Local, 90--25) & \(-5.3\%\) & \(-5.2\%\) & \(5.8\%\) & \(7.02\%\ (0.54/0.54)\) & \((+1.03,\,+0.82)\) & \(-6.4\%\) & \(+22.60\%\ (2.77)\) \\
+\textbf{Global 100 Pooled (Dev.\ Mkt)} & \(\mathbf{+5.3\%}\) & \(\mathbf{+52.7\%}\) & \(\mathbf{64.9\%}\) & \(\mathbf{20.17\%\ (2.73/2.66)}\) & \(\mathbf{(-2.67,\,+5.01)}\) & \(\mathbf{+8.0\%}\) & \(\mathbf{+10.80\%\ (1.70)}\) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Exploratory State-Difference Test (Zero-Intercept Split on Lagged \(w_{t-1}\), 5,000 12m Block Bootstraps)}} \\
+Sample (\(T\)) & \multicolumn{2}{r}{Low-\(w_{t-1}\) \(\hat\pi_w\)} & \multicolumn{2}{r}{High-\(w_{t-1}\) \(\hat\pi_w\)} & Low \(-\) High & \multicolumn{2}{r}{95\% Block-Bootstrap CI} \\
+\midrule
+US 25 Size\(\times\)BM (664m) & \multicolumn{2}{r}{\(+36.50\%\)} & \multicolumn{2}{r}{\(+16.26\%\)} & \(+20.24\)\,pp & \multicolumn{2}{r}{\([-19.31,\; +45.95]\)\,pp \ (inconclusive)} \\
+Global 100 Pooled (419m) & \multicolumn{2}{r}{\(+16.56\%\)} & \multicolumn{2}{r}{\(+23.78\%\)} & \(-7.22\)\,pp & \multicolumn{2}{r}{\([-31.27,\; +24.56]\)\,pp \ (inconclusive)} \\
+\bottomrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\tiny \textsuperscript{\dag}Compounded quarterly real-PCE Consumption-CAPM (1970Q1--2025Q1, 221 qtrs) on US 25 yields \(R^2_0 = -283.5\%\) with \(\hat\gamma = 337.3\). Zero-intercept RMSE falls from \(2.76\%\) to \(1.87\%\) on US 25 (and \(3.46\%\) to \(2.44\%\) on Global 100). Free-intercept \(\hat\pi_w\) falls to \(+8.51\%\) (\(t_{\mathrm{Sh}} = 0.92\)) on US 25 and \(+12.40\%\) (\(t_{\mathrm{Sh}} = 1.12\)) on Global 100. \textsuperscript{\ddag}On US 49 Industries, free-intercept \(\hat\pi_w = +0.13\%\) (\(t_{\mathrm{Sh}} = 0.02\)).}
+\end{tabularx}
+\end{table}
+
+\Cref{tab:global_cs} and \Cref{fig:app_emp}(a) confirm strong unrestricted two-factor associations on US 25 Size\(\times\)BM (\(-69.1\% \to +22.3\%, t_{\mathrm{Sh}} = 4.08\), robust to exact \(\Delta\log w_t\) and Ex-GFC) and Global 100 portfolios (\(+5.3\% \to +52.7\%, t_{\mathrm{Sh}} = 2.66\)), alongside negligible fit on 49 Industries (\(R^2_{\mathrm{int}} = 0.1\%\)) and regional segmentation in Japan and Asia-Pacific. However, three structural diagnostics show why these equity regressions do not confirm \eqref{eq:obs_cs} structurally: (i) the unrestricted covariance slopes \(\hat q = (-5.10, +7.19)\) (US) and \((-2.67, +5.01)\) (Global) place a negative weight on the market and reject \(q = (1,1)\) (\(R^2_0(q{=}1) = -188.2\%\) US, \(+8.0\%\) Global); (ii) positive free intercepts (\(\hat\alpha_0 = +9.48\%\text{--}+10.80\%\)) exceed the binding ceiling \(\bar\nu/(L-1) = 4.0\%\)/yr at \(L = 1.5, \bar\nu = 2\%\) while rendering free-intercept \(\hat\pi_w\) imprecise \citep{LewellenNagelShanken2010}; and (iii) circular 12-month block-bootstrap 95\% confidence intervals on low-minus-high state risk prices span zero in both US (\([-19.31, +45.95]\)\,pp) and Global (\([-31.27, +24.56]\)\,pp) samples.
+
+\subsection{Federal Reserve Z.1 Equity-Holdings Accounting Decomposition}\label{app:emp_z1}
+
+\Cref{fig:app_emp}(b) illustrates \Cref{lem:flow} on Federal Reserve Z.1 quarterly open-end mutual-fund versus ETF equity levels and matching unadjusted transaction flows (2005Q1--2026Q3, 86 quarters \(= 21.50\) years, \(\$31.36\)\,trillion combined equities; series \texttt{BOGZ1FU653064100Q} and \texttt{BOGZ1FU563064100Q}). Mutual funds' share of combined MF+ETF equities declined from \(95.3\%\) to \(58.1\%\) (log-share drift \(-2.303\%\)/yr), while the exact end-of-quarter log-flow outflow \eqref{eq:disc_flow_def} averaged \(\bar\nu_{\mathrm{end}} = +2.448\%\)/yr, algebraically implying a relative log-return of \(+0.145\%\)/yr (or \(+0.203\%\)/yr under start-of-quarter flow timing). Because this implied return is computed identically from the same Z.1 levels and flows, it is a descriptive accounting decomposition rather than an independent falsifiable test of \Cref{lem:flow} (which requires comparing against independent fund-return series, noting also that Sector~65 combines active and index mutual funds and that mutual funds and ETFs hold distinct portfolios). For descriptive context, \Cref{fig:app_emp}(b) also displays the strict quarterly US household equity share \(\phi_t\) (1952Q1--2026Q3, 299 quarters: mean \(24.6\%\), range \(9.5\%\text{--}48.9\%\)).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labaxis,
+    width=0.45\textwidth, height=5.0cm,
+    title={(a) Global 100 Portfolios: Unrestricted Fit},
+    xlabel={Predicted excess return (\%/yr)},
+    ylabel={Realized excess return (\%/yr)},
+    xmin=2, xmax=16, ymin=0, ymax=18,
+    legend pos=north west,
+  ]
+    \addplot[labSlate, dashed, line width=0.8pt, forget plot] coordinates {(2,2) (16,16)};
+    \addplot[only marks, mark=*, mark size=1.4pt, labIndigo, opacity=0.78]
+      table[x=pred, y=real]{\datdir/fig_fc_global100.dat};
+    \addlegendentry{100 global Size$\times$BM ($R^2_0 = 52.7\%$)}
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[
+    labaxis,
+    width=0.45\textwidth, height=5.0cm,
+    title={(b) Fed Z.1: Household Share vs.\ MF Share},
+    xlabel={Year},
+    ylabel={Share (\%)},
+    xmin=1952, xmax=2026, ymin=0, ymax=105,
+    xticklabel style={/pgf/number format/set thousands separator={}},
+    legend style={at={(0.03,0.78)}, anchor=west, font=\tiny, inner sep=1.5pt},
+  ]
+    \addplot[labIndigo, line width=1.1pt]
+      table[x=year, y=phi_hh]{\datdir/fig_fc_z1_series.dat};
+    \addlegendentry{Household $\phi_t$ (mean 24.6\%)}
+    \addplot[labInk, line width=1.1pt, dashed]
+      table[x=year, y=mf_share]{\datdir/fig_fc_z1_series.dat};
+    \addlegendentry{MF share of MF+ETF (95\% to 58\%)}
+  \end{axis}
+\end{tikzpicture}
+\caption{Panel~(a): unrestricted zero-intercept predicted versus realized annualized excess returns across 100 global Size\(\times\)BM portfolios (1990--2025, Developed Global market factor; \(R^2_0 = 52.7\%, t_{\mathrm{Sh}} = 2.66\)). Panel~(b): Fed Z.1 strict quarterly household equity share \(\phi_t\) (1952Q1--2026Q3) versus mutual-fund share of (MF+ETF) equities (2005Q1--2026Q3). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\label{fig:app_emp}
+\end{figure}
+
+\subsection{Nested Positive-Wealth Discrete Log-Growth Decomposition}\label{app:emp_portfolio}
+
+In \Cref{thm:master_conservation}, the active portfolio wedge \(\calW_T(M^*, a) = \E_0[\log(V^*_T/V^a_T)]\) separates idealized unconstrained growth from what a constrained real-time active balance sheet can harvest. To separate discrete-time concavity, leverage constraints and parameter estimation cleanly without mismatched samples or objectives, \Cref{tab:nested_portfolio} evaluates every estimator on \emph{identical} post-burn-in monthly dates (after a 120-month initial estimation window) under one strictly concave discrete-time excess log-growth objective:
+\begin{equation}\label{eq:nested_obj}
+  \max_{d \in \R^N,\; \|d\|_1 \le L - 1}\;
+  \frac{12}{T}\sum_{t=1}^T \log\!\left(1 + \frac{d^\top E_t}{R^m_t}\right),
+\end{equation}
+enforcing strict solvency \(1 + d^\top E_t/R^m_t > 0\) on every month. Unconstrained optima are computed to gradient norm \(< 10^{-12}\) via exact damped Newton; constrained and expanding-window out-of-sample portfolios are solved via projected gradient ascent refit annually with zero insolvencies.
+
+\begin{table}[htbp]
+\centering
+\caption{Nested positive-wealth discrete log-growth decomposition across US equity universes (annualized excess log-growth over the US market, \%/yr). Every column in a row uses identical post-burn-in dates and the single concave objective \eqref{eq:nested_obj} (exact damped Newton for unconstrained optima, gradient \(< 10^{-12}\); annual expanding-window OOS refits with zero insolvencies and zero trading or shorting costs). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\label{tab:nested_portfolio}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
+\toprule
+Universe (Eval.\ Sample, \(T\)) & \(N\) & IS Quad.\ \(\tfrac{1}{2}|\theta^{\mathrm{gap}}|^2\) & IS Disc.\ Uncap. & IS \(L{=}1.5\) & IS \(L{=}3.0\) & OOS \(L{=}1.5\) & OOS \(L{=}3.0\) \\
+\midrule
+US Market (1936--2026, \(1084\)m) & \(1\) & \(6.78\%\) & \(5.63\%\) & \(2.52\%\) & \(5.63\%\) & \(+1.94\%\) & \(+2.87\%\) \\
+US Market (1973--2026, \(640\)m) & \(1\) & \(5.88\%\) & \(5.04\%\) & \(2.35\%\) & \(5.04\%\) & \(+1.42\%\) & \(+2.80\%\) \\
+FF5 + Mom (1973--2026, \(640\)m) & \(6\) & \(59.29\%\) & \(45.54\%\) & \(3.12\%\) & \(10.33\%\) & \(+3.12\%\) & \(+8.42\%\) \\
+25 Size\(\times\)BM (1973--2026, \(640\)m) & \(25\) & \(98.61\%\) & \(93.03\%\) & \(4.98\%\) & \(13.91\%\) & \(+4.65\%\) & \(+10.81\%\) \\
+49 Industries (1979--2026, \(568\)m) & \(49\) & \(71.14\%\) & \(65.66\%\) & \(5.63\%\) & \(16.31\%\) & \(+2.33\%\) & \(+3.83\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the aggregate US market (\(N = 1\)), capping leverage at \(L = 1.5\times\) yields \(2.35\%\text{--}2.52\%\)/yr in sample and \(1.42\%\text{--}1.94\%\)/yr out of sample. In multi-asset universes, the leverage cap accounts for the largest reduction from exact unconstrained discrete log-growth (\(45.54\% \to 3.12\%\) on FF5+Mom, \(93.03\% \to 4.98\%\) on 25 Size\(\times\)BM, and \(65.66\% \to 5.63\%\) on 49 Industries at \(L = 1.5\times\)), while real-time estimation attrition grows sharply with dimension and leverage allowance (cutting 49 Industries from \(16.31\%\) to \(3.83\%\) at \(L = 3.0\times\), before trading and shorting costs).

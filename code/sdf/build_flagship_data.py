@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """
 Generate pure-theory numerical tables and PGFPlots .dat files for
-"Flow-Clearing Asset Pricing" (tex/flow_clearing/, Section 2, Table 1, Figure 1).
-
-Empirical .dat files (Figures 2-4) and Tables 3-6 are generated exclusively by
-code/sdf/check_empirical_clearing.py so there is zero overlap or duplication.
+"Flow-Clearing Asset Pricing" (v4, tex/flow_clearing/, Sections 2-3, Tables 1-2, Figures 1-2).
 
 Outputs written to data/sdf/results/:
   - fig_fc_leverage.dat   (Figure 1a: Equity premium vs leverage cap L under elastic passive demand)
-  - fig_fc_dual.dat       (Figure 1b: EXACT finite-horizon dual-currency flip via transition generator!)
-  - flagship_summary.txt  (Verified numerical ledger for Table 1 and Section 2/3 prose)
+  - fig_fc_dual.dat       (Figure 1b: Exact finite-horizon conservation via transition generator)
+  - fig_fc_gapspeed.dat   (Figure 2a: 30-year valuation E_0[V^m/V^a] across gap-closing regimes)
+  - flagship_summary.txt  (Verified numerical ledger for Tables 1-2 and Sections 2-3 prose)
 
 Run: python3 code/sdf/build_flagship_data.py
 """
@@ -20,6 +18,18 @@ import numpy as np
 
 OUT = Path("data/sdf/results")
 OUT.mkdir(parents=True, exist_ok=True)
+
+
+def ncdf(z):
+    return 0.5 * math.erfc(-z / math.sqrt(2.0))
+
+
+def G_1(w, v):
+    if w >= 1.0 or v <= 0.0:
+        return 1.0
+    y = -math.log(1.0 - w)
+    sv = math.sqrt(v)
+    return ncdf((0.5 * v + y) / sv) - (1.0 - w) * ncdf((0.5 * v - y) / sv)
 
 
 def solve_capped_1d(L, gamma_p, sigma=0.16, nu=0.02):
@@ -113,6 +123,43 @@ def tree_generator(n=1200, upper=0.90, s=0.064, nu=0.02):
     return w, p, root, eig, V
 
 
+def solve_implicit_pde(theta_grid, h, T=30.0, nt=600):
+    """Exponentially fitted implicit PDE solver for survival probability in log(w)."""
+    D = 0.5 * theta_grid**2
+    lo = D / h**2 * np.exp(h / 2.0)
+    up = D / h**2 * np.exp(-h / 2.0)
+    n = len(theta_grid)
+    u = np.ones(n)
+    dts = np.diff(np.r_[0.0, np.geomspace(1e-5, T, nt)])
+    for dt in dts:
+        a, c = -dt * lo[1:-1], -dt * up[1:-1]
+        B, r = 1.0 - a - c, u[1:-1].copy()
+        r[-1] -= c[-1]
+        cp, rp = np.empty(n - 2), np.empty(n - 2)
+        cp[0], rp[0] = c[0] / B[0], r[0] / B[0]
+        for i in range(1, n - 2):
+            m = B[i] - a[i] * cp[i - 1]
+            cp[i], rp[i] = c[i] / m, (r[i] - a[i] * rp[i - 1]) / m
+        s = rp
+        for i in range(n - 4, -1, -1):
+            s[i] -= cp[i] * s[i + 1]
+        u[1:-1], u[0], u[-1] = s, 0.0, 1.0
+    return u
+
+
+def logit_probit_curve(kind, sig=0.16, npts=400001):
+    """Matched at p(5%) = 0.6 and identical slope 4.8 at 5%."""
+    b = np.linspace(sig**2 * (1.0 + 1e-7), 24.0 if kind == "logit" else 2.6, npts)
+    if kind == "logit":
+        ell = np.logaddexp(0.0, math.log(1.5) + 20.0 * (b - 0.05))
+    else:
+        beta = 4.8 / (math.exp(-0.2533471**2 / 2.0) / math.sqrt(2.0 * math.pi))
+        z = 0.2533471 + beta * (b - 0.05)
+        ell = -np.log(np.array([0.5 * math.erfc(t / math.sqrt(2.0)) for t in z]))
+    y = np.logaddexp(0.0, np.log(b / sig**2 - 1.0) + ell)
+    return y, (b - sig**2) / sig
+
+
 def main():
     log_lines = []
 
@@ -146,25 +193,23 @@ def main():
                 f"bar_gam_eff={r['gam_eff']:.2f}, alpha_cap={r['alpha_cap']:.2f}")
 
     # ------------------------------------------------------------------
-    # FIGURE 1b: EXACT FINITE-HORIZON DUAL-CURRENCY FLIP (REVERSIBLE GENERATOR)
+    # FIGURE 1b: EXACT FINITE-HORIZON CONSERVATION (REVERSIBLE GENERATOR)
     # ------------------------------------------------------------------
     w, p_stat, root, eig, V = tree_generator(n=1200, upper=0.90, s=0.064, nu=nu)
-    # Stationary constants
     E_w_stat = float(p_stat @ w)
     E_inv_stat = float(p_stat @ (1.0 / w))
     E_log_stat = float(p_stat @ np.log(w))
     dkl_fixed_inf = math.log(E_inv_stat) + E_log_stat
     dkl_stat_inf = math.log(E_w_stat) + math.log(E_inv_stat)
 
-    # Precompute spectral projections for E_0[1/w_T] and E_0[log w_T] at w0 = 0.30, AND E_pi[w_0 / w_T]
     pos30 = int(round(0.30 * 1200)) - 1
     w0 = w[pos30]
     proj_inv = V.T @ (root * (1.0 / w))
     proj_log = V.T @ (root * np.log(w))
-    proj_w0 = V.T @ (root * w)  # since E_pi[w_0 / w_T] = (root*w)^T V exp(T*eig) V^T (root/w)
+    proj_w0 = V.T @ (root * w)
 
     T_grid = [2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]
-    log("\n=== EXACT FINITE-HORIZON DUAL-CURRENCY FLIP (Prop. B.1 tree, s=6.4%, nu=2.0%) ===")
+    log("\n=== EXACT FINITE-HORIZON CONSERVATION (Prop. B.1 tree, s=6.4%, nu=2.0%) ===")
     log(f"  Stationary constants: fixed-start lim DKL = {dkl_fixed_inf:.4f} nats, stationary-start lim DKL = {dkl_stat_inf:.4f} nats")
     with open(OUT / "fig_fc_dual.dat", "w") as f:
         f.write("T kl_30 bub_30 drift_30 kl_stat bub_stat\n")
@@ -176,7 +221,6 @@ def main():
             bub_30 = nu - math.log(w0 * uT) / T
             drift_30 = (lT - math.log(w0)) / T
             assert abs((kl_30 + bub_30) - (nu + drift_30)) < 1e-11
-            # Stationary-start exact conservation (share drift == 0 identically!)
             E_ratio = float(proj_w0 @ (exp_e * proj_inv))
             kl_st = math.log(E_ratio) / T
             bub_st = nu - kl_st
@@ -186,8 +230,45 @@ def main():
                 log(f"  T={T:3d}y | w0=30%: KL={100*kl_30:.3f}%, Shortfall={100*bub_30:.3f}%, Drift={100*drift_30:+.3f}% | "
                     f"Stat-start: KL={100*kl_st:.3f}%, Shortfall={100*bub_st:.3f}% (sum={100*(kl_st+bub_st):.3f}%)")
 
+    # ------------------------------------------------------------------
+    # FIGURE 2a & SECTION 3.3: GAP-CLOSING SPEED (UNIFORM, SQRT, LOGIT, PROBIT, CRRA)
+    # ------------------------------------------------------------------
+    log("\n=== GAP-CLOSING SPEED 30-YEAR VALUATION (sigma=16%, nu=0, T=30y) ===")
+    # 1. Power gap s(w) = 0.16 * sqrt(w)
+    y_sq = -np.linspace(40.0, 1e-3, 2501)
+    w_sq = np.exp(y_sq)
+    th_sq = (1.0 / w_sq - 1.0) * (sigma * np.sqrt(w_sq))
+    u_sq = solve_implicit_pde(th_sq, y_sq[1] - y_sq[0], T=30.0, nt=800)
+
+    # 2. Logit & Probit matched at p(5%) = 0.6, slope 4.8
+    yc_lg, th_lg = logit_probit_curve("logit", sigma)
+    yc_pr, th_pr = logit_probit_curve("probit", sigma)
+    y_lg = -np.linspace(100.0, 1e-3, 3001)
+    u_lg = solve_implicit_pde(np.interp(-y_lg, yc_lg, th_lg), y_lg[1] - y_lg[0], T=30.0, nt=1200)
+
+    w0_plot = [0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50]
+    with open(OUT / "fig_fc_gapspeed.dat", "w") as f:
+        f.write("w0 unif sqrt_w logit exact\n")
+        for x0 in w0_plot:
+            v_unif = G_1(x0, 0.064**2 * 30.0)
+            v_sq = float(np.interp(math.log(x0), y_sq, u_sq))
+            v_lg = float(np.interp(math.log(x0), y_lg, u_lg))
+            f.write(f"{100*x0:.1f} {100*v_unif:.2f} {100*v_sq:.2f} {100*v_lg:.2f} 100.00\n")
+            if x0 in (0.10, 0.30):
+                log(f"  w0={100*x0:4.1f}% | Uniform(6.4%): {100*v_unif:5.1f}% | 0.16*sqrt(w): {100*v_sq:5.1f}% | Logit: {100*v_lg:5.1f}% | CRRA/Probit: 100.0%")
+
+    # Truncation table for Logit vs Probit at w0 = 10%, T = 30y
+    log("  Truncation survival above w = e^{-Y} at w0 = 10%, T = 30y:")
+    for kind, yc, thc in [("Logit", yc_lg, th_lg), ("Probit", yc_pr, th_pr)]:
+        vals = []
+        for Y in (25, 100, 390):
+            yg = -np.linspace(float(Y), 1e-3, 3001)
+            ug = solve_implicit_pde(np.interp(-yg, yc, thc), yg[1] - yg[0], T=30.0, nt=1200)
+            vals.append(float(np.interp(math.log(0.10), yg, ug)))
+        log(f"    {kind:<8}: Y=25 -> {100*vals[0]:5.1f}%, Y=100 -> {100*vals[1]:5.1f}%, Y=390 -> {100*vals[2]:5.1f}%")
+
     (OUT / "flagship_summary.txt").write_text("\n".join(log_lines) + "\n")
-    log("\nWrote exact theory .dat files (fig_fc_leverage.dat, fig_fc_dual.dat) and flagship_summary.txt.")
+    log("\nWrote exact theory .dat files (fig_fc_leverage.dat, fig_fc_dual.dat, fig_fc_gapspeed.dat) and flagship_summary.txt.")
 
 
 if __name__ == "__main__":

@@ -12,9 +12,16 @@
   gp=10.0, L=3.0: w_bind= 25.9%, P_bind=  7.3%, E[b]= 5.14%, slack= 98.4bps, SR=0.321, RMS(Th)=16.00%, RMS(gap)=22.32%, 0.5Th2=1.28%, Rcoll=0.72%, bar_gam_eff=1.28, alpha_cap=7.61
   gp=10.0, L=inf: w_bind=  0.0%, P_bind=  0.0%, E[b]= 5.00%, slack=  0.0bps, SR=0.313, RMS(Th)=20.00%, RMS(gap)=20.00%, 0.5Th2=2.00%, Rcoll=0.00%, bar_gam_eff=1.00, alpha_cap=0.98
 
-=== EXACT FINITE-HORIZON DUAL-CURRENCY FLIP (Prop. B.1 tree, s=6.4%, nu=2.0%) ===
+=== EXACT FINITE-HORIZON CONSERVATION (Prop. B.1 tree, s=6.4%, nu=2.0%) ===
   Stationary constants: fixed-start lim DKL = 0.0916 nats, stationary-start lim DKL = 0.1562 nats
   T=  5y | w0=30%: KL=1.217%, Shortfall=0.317%, Drift=-0.465% | Stat-start: KL=1.133%, Shortfall=0.867% (sum=2.000%)
   T= 10y | w0=30%: KL=0.855%, Shortfall=1.053%, Drift=-0.092% | Stat-start: KL=0.877%, Shortfall=1.123% (sum=2.000%)
   T= 30y | w0=30%: KL=0.312%, Shortfall=1.872%, Drift=+0.184% | Stat-start: KL=0.460%, Shortfall=1.540% (sum=2.000%)
   T=100y | w0=30%: KL=0.092%, Shortfall=1.994%, Drift=+0.085% | Stat-start: KL=0.156%, Shortfall=1.844% (sum=2.000%)
+
+=== GAP-CLOSING SPEED 30-YEAR VALUATION (sigma=16%, nu=0, T=30y) ===
+  w0=10.0% | Uniform(6.4%):  27.8% | 0.16*sqrt(w):  29.8% | Logit:  50.9% | CRRA/Probit: 100.0%
+  w0=30.0% | Uniform(6.4%):  74.4% | 0.16*sqrt(w):  70.9% | Logit:  91.3% | CRRA/Probit: 100.0%
+  Truncation survival above w = e^{-Y} at w0 = 10%, T = 30y:
+    Logit   : Y=25 ->  49.8%, Y=100 ->  50.9%, Y=390 ->  51.1%
+    Probit  : Y=25 ->  59.7%, Y=100 ->  73.5%, Y=390 ->  87.0%

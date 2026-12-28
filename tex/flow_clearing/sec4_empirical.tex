@@ -1,213 +1,148 @@
 % ==============================================================================
-% SECTION 4: EMPIRICAL EVIDENCE AND SENSITIVITY ANALYSIS
+% SECTION 4: EMPIRICAL EVIDENCE AND BALANCE-SHEET ANALYSIS
 % ==============================================================================
-\section{Empirical Evidence and Sensitivity Analysis}\label{sec:empirical}
+\section{Empirical Evidence and Balance-Sheet Analysis}\label{sec:empirical}
 
-We examine the empirical relevance and identification boundaries of \Cref{sec:conservation,sec:breakdown} across four public datasets reproduced end-to-end from raw files by \texttt{code/sdf/check\_empirical\_clearing.py}: (i) US and international equity portfolios and official regional/developed-global market factors from the Kenneth French Data Library (US market, 1926--2026; 5 factors, Momentum and 25 Size\(\times\)BM, 1963--2026; 49 Industries, 1969--2026; Europe, Japan, Asia-Pacific ex-Japan 25 Size\(\times\)BM and Developed regional/global factors, 1990--2025); (ii) the primary-dealer intermediary capital ratio \(w_t\), capital risk factor and dealer equity returns of \citet{HeKellyManela2017} updated through May 2025 (665 deduplicated months, 1970--2025); (iii) Federal Reserve Financial Accounts (Z.1) via FRED for household direct and indirect equity share \(\phi_t\) (strict quarterly, 1952Q1--2026Q3, 299 quarters) and mutual-fund versus ETF equity levels and matching unadjusted quarterly transaction flows (2005Q1--2026Q3); and (iv) FRED macro-pricing series: Moody's BAA--AAA and BAA--10Y corporate spreads (1970--2025, 665 months), CBOE VIX (1990--2025, 425 months), and real personal consumption expenditures (PCE, 1970Q1--2025Q1).
+We focus our main empirical analysis on two markets where intermediary capitalization and balance-sheet clearing are directly observable: corporate credit spreads and primary-dealer balance sheets over 1970--2025 (665 deduplicated monthly observations of the \citet{HeKellyManela2017} intermediary capital ratio \(w_t\) and dealer equity returns, merged with FRED Moody's BAA--AAA and BAA--10Y spreads, CBOE VIX, and Kenneth French market and Treasury bill returns; reproduced end-to-end by \texttt{code/sdf/check\_empirical\_clearing.py}). \Cref{subsec:emp_nonlinear} tests convexity in inverse dealer capitalization across credit spreads, implied volatility and equity predictability, and documents finite-sample limitations of tail-exponent inference. \Cref{subsec:emp_dealer} derives clearing-implied dealer asset volatility, estimates the gap-closing elasticity \(\beta\) of \Cref{cor:demand}(a), and conducts an internally consistent sensitivity analysis of \Cref{thm:breakdown}. Additional empirical diagnostics---US and global equity cross-sectional pricing with circular block-bootstrap state tests, a Federal Reserve Z.1 mutual-fund versus ETF accounting decomposition, and an exact Newton nested discrete log-growth comparison across US equity universes---appear in \Cref{app:empirical}.
 
-Throughout this section we strictly distinguish reduced-form empirical associations from structural tests of \Cref{sec:conservation,sec:breakdown}. \Cref{subsec:emp_nonlinear} compares nonlinear \(1/w_t\) versus linear \(w_t\) across credit spreads, implied volatility and equity predictability, and documents finite-sample limitations of tail-exponent inference. \Cref{subsec:emp_global} evaluates US and global cross-sectional associations alongside explicit covariance-slope restrictions and block-bootstrap state-difference tests. \Cref{subsec:emp_control} conducts an exact log-flow accounting check on Federal Reserve Z.1 data and maps the sensitivity of \Cref{thm:breakdown}'s valuation bound across stipulated gap floors and pathwise inflow bounds. \Cref{app:portfolio} provides a complementary nested positive-wealth discrete log-growth comparison separating leverage-cap losses from estimation losses across US equity universes on identical post-burn-in dates.
+\subsection{Convexity in Corporate Credit Spreads and Time-Series Diagnostics}\label{subsec:emp_nonlinear}
 
-\subsection{Time-Series Credit Spreads, Predictability, and Finite-Sample Tail Caution}\label{subsec:emp_nonlinear}
-
-Clearing \eqref{eq:clearing} directly restricts active portfolio \emph{quantities}, \(a_t - m_t = (1/w_t - 1)(m_t - p_t)\), creating a nonlinear \(1/w_t\) amplification as active capital shrinks. Translating that quantity nonlinearity into observable spreads or expected returns additionally depends on asset covariances, expected default losses, duration and liquidity, so time-series regressions of spreads on \(1/w_t\) versus \(w_t\) test a reduced-form implication rather than an exact structural identity. \Cref{tab:horse_race} and \Cref{fig:empirical_ts} run this horse race on 55 years of US primary-dealer capitalization \(w_t\) \citep{HeKellyManela2017} (mean \(6.29\%\), range \(2.23\%\text{--}13.40\%\)).
+Clearing \eqref{eq:clearing} amplifies active portfolio \emph{quantities} nonlinearly as \(a_t - m_t = (1/w_t - 1)(m_t - p_t)\) when active capital shrinks. Because mapping quantity scarcity into observable credit spreads also involves asset covariances, default losses, duration and liquidity, time-series regressions of spreads on \(w_t\), \(1/w_t\) and squared leverage \(1/w_t^2\) (introduced as a nonlinear intermediary predictor by \citealp{HeKellyManela2017}) test a reduced-form convexity implication rather than an exact structural identity. \Cref{tab:horse_race} and \Cref{fig:empirical_ts}(a) report this comparison across 55 years of primary-dealer capitalization (mean \(6.29\%\), range \(2.23\%\text{--}13.40\%\)).
 
 \begin{table}[htbp]
 \centering
-\caption{Time-series horse race between linear \(w_t\) and inverse active capital \(1/w_t\) (Newey--West 12-lag \(t\)-statistics in Panel~A unless noted; horizon-matched NW and \citet{Hodrick1992} 1B \(t\)-statistics in Panel~B). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Convexity horse race across linear \(w_t\), inverse capitalization \(1/w_t\), and squared leverage \(1/w_t^2\) (Newey--West 12-lag \(t\)-statistics in Panel~A unless noted; horizon-matched NW and \citet{Hodrick1992} 1B \(t\)-statistics in Panel~B). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:horse_race}
-\scriptsize\setlength{\tabcolsep}{3.5pt}
+\scriptsize\setlength{\tabcolsep}{3.0pt}
 \begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
 \toprule
-\multicolumn{7}{@{}l}{\textbf{Panel A: Contemporaneous Credit Spreads and Implied Volatility}} \\
-Target Series (Sample, \(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t\)) & Nonlin.\ \(1/w_t\) \(R^2\) (\(t\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & Joint \(R^2\) & \(p_{10} / p_{80}\) \\
+\multicolumn{7}{@{}l}{\textbf{Panel A: Contemporaneous Credit Spreads, 12-Month Changes, and Implied Volatility}} \\
+Target Series (Sample, \(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t\)) & \(1/w_t\) \(R^2\) (\(t\)) & \(1/w_t^2\) \(R^2\) (\(t\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & \(p_{10} / p_{80}\) \\
 \midrule
-Moody's BAA--AAA (1970--2025, 665m) & \(29.3\%\ (-4.68)\) & \(43.6\%\ (+5.50)\) & \(+2.11\) & \(+4.06\) & \(45.9\%\) & \(1.64\% / 0.83\%\) \\
-BAA--AAA, Ex-GFC (641m) & \(27.7\%\ (-4.69)\) & \(37.0\%\ (+5.18)\) & \(+1.24\) & \(+3.20\) & \(37.8\%\) & \(1.48\% / 0.83\%\) \\
-BAA--AAA, NW 60 lags (665m) & \(29.3\%\ (-3.49)\) & \(43.6\%\ (+4.94)\) & \(+2.00\) & \(+3.84\) & \(45.9\%\) & \(1.64\% / 0.83\%\) \\
-BAA--10Y Spread (1970--2025, 665m) & \(2.9\%\ (-1.26)\) & \(5.9\%\ (+1.37)\) & \(+0.99\) & \(+1.26\) & \(7.5\%\) & \(2.38\% / 2.11\%\) \\
-CBOE VIX (1990--2025, 425m) & \(0.8\%\ (-0.55)\) & \(11.8\%\ (+1.96)\) & \(+10.73\) & \(+11.19\) & \(36.7\%\) & \(29.34 / 22.07\) \\
-CBOE VIX, Ex-GFC (401m) & \(0.6\%\ (+0.64)\) & \(0.9\%\ (+0.66)\) & \(+6.86\) & \(+5.44\) & \(22.5\%\) & \(24.84 / 22.49\) \\
+Moody's BAA--AAA (1970--25, 665m) & \(29.3\%\ (-4.68)\) & \(43.6\%\ (+5.50)\) & \(46.6\%\ (+6.22)\) & \(+2.11\) & \(+4.06\) & \(1.64\% / 0.83\%\) \\
+BAA--AAA, 12m Changes (653m) & \(21.0\%\ (-4.19)\) & \(37.4\%\ (+5.88)\) & \(39.2\%\ (+7.74)\) & \(+1.60\) & \(+4.64\) & --- \\
+BAA--AAA, Ex-GFC (641m) & \(27.7\%\ (-4.69)\) & \(37.0\%\ (+5.18)\) & \(37.6\%\ (+5.12)\) & \(+1.24\) & \(+3.20\) & \(1.48\% / 0.83\%\) \\
+BAA--AAA, NW 60 lags (665m) & \(29.3\%\ (-3.49)\) & \(43.6\%\ (+4.94)\) & \(46.6\%\ (+5.65)\) & \(+2.00\) & \(+3.84\) & \(1.64\% / 0.83\%\) \\
+BAA--10Y Spread (1970--25, 665m) & \(2.9\%\ (-1.26)\) & \(5.9\%\ (+1.37)\) & \(7.5\%\ (+1.43)\) & \(+0.99\) & \(+1.26\) & \(2.38\% / 2.11\%\) \\
+CBOE VIX (1990--25, 425m) & \(0.8\%\ (-0.55)\) & \(11.8\%\ (+1.96)\) & \(19.4\%\ (+3.69)\) & \(+10.73\) & \(+11.19\) & \(29.34 / 22.07\) \\
+CBOE VIX, Ex-GFC (401m) & \(0.6\%\ (+0.64)\) & \(0.9\%\ (+0.66)\) & \(2.9\%\ (+1.32)\) & \(+6.86\) & \(+5.44\) & \(24.84 / 22.49\) \\
 \midrule
 \multicolumn{7}{@{}l}{\textbf{Panel B: Forward US Equity Excess Returns (1970--2025)}} \\
-Horizon (\(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & \(1/w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & Joint \(t_{w}\) & Joint \(t_{1/w}\) & Joint \(R^2\) & Hodrick \(t\) (\(w;\,1/w\)) \\
+Horizon (\(T\)) & Lin.\ \(w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & \(1/w_t\) \(R^2\) (\(t_{\mathrm{NW}}\)) & \(1/w_t^2\) \(R^2\) (\(t_{\mathrm{NW}}\)) & \multicolumn{2}{r}{Hodrick \(t\) (\(w;\,1/w\))} & OOS \(R^2\) (\(w;\,1/w\)) \\
 \midrule
-12m Fwd US Equity (653m) & \(3.7\%\ (-1.63)\) & \(5.2\%\ (+2.13)\) & \(+0.31\) & \(+1.22\) & \(5.3\%\) & \(-1.35;\; +1.73\) \\
-36m Fwd US Equity (629m) & \(13.6\%\ (-2.32)\) & \(9.5\%\ (+1.78)\) & \(-1.70\) & \(-0.53\) & \(14.1\%\) & \(-1.39;\; +1.30\) \\
+12m Fwd US Equity (653m) & \(3.7\%\ (-1.63)\) & \(5.2\%\ (+2.13)\) & \(5.6\%\ (+2.35)\) & \multicolumn{2}{r}{\(-1.35;\; +1.73\)} & \(-10.4\%;\; -4.4\%\) \\
+36m Fwd US Equity (629m) & \(13.6\%\ (-2.32)\) & \(9.5\%\ (+1.78)\) & \(7.5\%\ (+1.69)\) & \multicolumn{2}{r}{\(-1.39;\; +1.30\)} & \(-31.1\%;\; -16.6\%\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The strongest empirical association appears in corporate credit, an intermediated market where dealer balance sheets absorb substantial marginal risk \citep{Siriwardane2019,HaddadMuir2021}. Over 1970--2025, \(1/w_t\) explains \(43.6\%\) of the contemporaneous variation in Moody's BAA--AAA default spreads (\(t = 5.50\)), outperforming linear \(w_t\) by \(14.3\) percentage points (\(29.3\%\)) and dominating the joint regression (\(t_{1/w} = 4.06\)); spreads roughly double from \(0.83\%\) in well-capitalized months to \(1.64\%\) in deep capitalization troughs (\Cref{fig:empirical_ts}(b)). This advantage survives four key robustness checks: excluding 2008--2009 leaves \(1/w_t\) at \(R^2 = 37.0\%\) (\(t = 5.18\); joint \(t_{1/w} = 3.20\) vs.\ \(t_w = 1.24\)); extending Newey--West truncation to 60 lags retains \(t_{1/w} = 4.94\) (joint \(3.84\)); controlling for trailing 12-month equity volatility (\(\mathrm{RV}_{12}\), a Merton default-risk proxy) lifts \(1/w_t + \mathrm{RV}_{12}\) to \(R^2 = 50.9\%\) (\(t_{1/w} = 5.11, t_{\mathrm{RV}} = 4.25\); joint+\(\mathrm{RV}_{12}\) \(t_{1/w} = 3.16\) vs.\ \(t_w = 1.34\), \(R^2 = 51.9\%\)); and in 12-month differences (653 months), \(\Delta_{12}(1/w_t)\) achieves \(R^2 = 37.4\%\) (\(t = 5.88\); joint \(t_{\Delta 1/w} = 4.64\) vs.\ \(t_{\Delta w} = 1.60\), \(R^2 = 38.3\%\)).
+Corporate credit spreads exhibit pronounced convexity in inverse intermediary capitalization \citep{Siriwardane2019,HaddadMuir2021}. On Moody's BAA--AAA spreads over 1970--2025, \(1/w_t\) raises \(R^2\) from \(29.3\%\) (linear \(w_t\)) to \(43.6\%\) (\(t = 5.50\)), while squared leverage \(1/w_t^2\) improves the fit further to \(46.6\%\) (\(t = 6.22\)). Because \(1/w_t^2\) outperforms \(1/w_t\) in both levels and 12-month changes (\(39.2\%\) vs.\ \(37.4\%\), against \(21.0\%\) for \(\Delta_{12} w_t\)), the evidence supports strong convexity in \(1/w_t\) rather than exact \(1/w_t\) linearity. This convex advantage survives every major check: excluding 2008--2009 (\(37.0\%\) and \(37.6\%\) vs.\ \(27.7\%\)), 60-lag Newey--West inference (\(t = 4.94\) and \(5.65\)), and adding trailing 12-month equity volatility \(\mathrm{RV}_{12}\) as a Merton default-risk control (\(1/w_t + \mathrm{RV}_{12}\) reaches \(R^2 = 50.9\%\), \(t_{1/w} = 5.11\); \(1/w_t^2 + \mathrm{RV}_{12}\) reaches \(53.2\%\), \(t_{1/w^2} = 5.52\)).
 
-By contrast, three other time-series diagnostics show clear limitations:
-\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
-  \item \emph{BAA--10Y and VIX U-shape.} BAA--10Y mixes Treasury duration and convenience-yield variation with corporate credit risk, weakening univariate fit (\(R^2 = 5.9\%, t = 1.37\)). On CBOE VIX, the large joint \(t\)-statistics (\(t_w = +10.73, t_{1/w} = +11.19, R^2 = 36.7\%\)) reflect a non-monotone U-shape across \(w_t\) quintiles (\([25.12, 18.03, 16.96, 15.56, 22.07]\)): implied volatility spiked both in low-\(w\) stress (2008) and in post-Basel-III high-\(w\) episodes (such as 2020), so univariate \(1/w_t\) vanishes ex-GFC (\(0.9\%, t = 0.66\)).
-  \item \emph{Weak equity predictability.} Across \(w_t\) quintiles (medians \(3.77\%\), \(4.80\%\), \(5.84\%\), \(7.06\%\) and \(8.99\%\)), 12-month forward US equity excess returns and realized Sharpe ratios decline monotonically from \(12.76\%\) (\(\mathrm{SR} = 0.82\)) in Q1 to \(3.67\%\) (\(\mathrm{SR} = 0.23\)) in Q5 (\Cref{fig:empirical_ts}(a)), while primary-dealer equity earns \(17.74\%\), \(5.10\%\), \(4.53\%\), \(4.02\%\) and \(8.61\%\) across Q1--Q5. However, \(1/w_t\) is highly persistent (\(\hat\rho = 0.9733\)) with negatively correlated innovations (\(\Corr(r_m, u_{1/w}) = -0.724\)), creating upward \citet{Stambaugh1999} bias. Under \citet{Hodrick1992} 1B standard errors, \(1/w_t\) is statistically weak (\(t = +1.73\) at 12m, \(+1.30\) at 36m); expanding-window \citet{WelchGoyal2008} out-of-sample \(R^2\) is negative for both predictors (\(-4.39\%\) for \(1/w_t\) vs.\ \(-10.43\%\) for \(w_t\) at 12m; \(-16.61\%\) vs.\ \(-31.06\%\) at 36m); and at 36 months linear \(w_t\) (\(13.6\%\)) exceeds \(1/w_t\) (\(9.5\%\)).
-  \item \emph{Finite-sample impossibility of rejecting uncapped Kelly via Hill exponents.} Over 1970--2025, \(1/w_t\) peaks at \(44.8\times\) with empirical Hill tail-exponent estimates of \(5.90\) (top 20\%, \(k = 133\)), \(7.81\) (top 10\%, \(k = 66\)) and \(8.38\) (top 5\%, \(k = 33\)). While these numbers lie above the asymptotic full-Kelly exponent \(\alpha = 3\) of \Cref{prop:dichotomy}(c), simulating \(5{,}000\) independent 665-month trajectories directly from our own uncapped full-Kelly stationary equilibrium (\Cref{prop:equilibrium}, \(\nu = 2\%\)) reveals severe finite-sample upward bias and wide dispersion. At the paper baseline \(s = 6.4\%\), the null median Hill estimate is \(5.17\) (95\% interval \([1.89, 16.24]\)) at top 20\%, \(6.29\) (\([1.94, 21.13]\)) at top 10\%, and \(7.83\) (\([2.06, 29.32]\)) at top 5\%, with \(41.7\%\), \(37.6\%\) and \(46.1\%\) of simulated full-Kelly histories producing estimates at least as large as observed; calibrating \(s = 0.836\%\) to match the empirical mean dealer capital share yields \(40.7\%\), \(39.0\%\) and \(49.2\%\) (top-20\% median \(5.07\), 95\% interval \([1.77, 14.96]\)). Tail exponents estimated from 55 years of monthly capitalization data therefore cannot reject unconstrained full-Kelly dynamics.
+Three diagnostics temper this evidence outside BAA--AAA credit:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{BAA--10Y and VIX U-shape.} BAA--10Y mixes Treasury duration and convenience yields with corporate credit risk (\(R^2 = 5.9\%\text{--}7.5\%, t \le 1.43\)). On CBOE VIX, the huge joint \(t\)-statistics reflect a U-shape across \(w_t\) quintiles (\([25.12, 18.03, 16.96, 15.56, 22.07]\)) combining 2008 low-\(w\) stress with post-Basel-III high-\(w\) volatility episodes (such as 2020), so univariate fits vanish ex-GFC (\(0.9\%\text{--}2.9\%\)).
+  \item \emph{Weak equity predictability.} Although 12-month forward US equity returns are higher in low-\(w_t\) months, \(1/w_t\) is highly persistent (\(\hat\rho = 0.9733\), \(\Corr(r_m, u_{1/w}) = -0.724\)), creating upward \citet{Stambaugh1999} bias. \citet{Hodrick1992} 1B \(t\)-statistics are modest (\(+1.73\) at 12m, \(+1.30\) at 36m), expanding-window \citet{WelchGoyal2008} out-of-sample \(R^2\) is negative at both horizons (\(-4.4\%\) and \(-16.6\%\)), and at 36 months linear \(w_t\) (\(13.6\%\)) exceeds both \(1/w_t\) (\(9.5\%\)) and \(1/w_t^2\) (\(7.5\%\)).
+  \item \emph{Finite-sample Hill caution.} Empirical Hill tail exponents of \(1/w_t\) over 665 months are \(5.90\) (top 20\%), \(7.81\) (top 10\%) and \(8.38\) (top 5\%). Simulating \(5{,}000\) independent 665-month paths directly from our uncapped full-Kelly tree (\Cref{prop:equilibrium}, \(\nu = 2\%\)) yields estimates at least as large as observed in \(41.7\%\), \(37.6\%\) and \(46.1\%\) of histories at \(s = 6.4\%\) (and \(40.7\%\), \(39.0\%\), \(49.2\%\) at mean-matched \(s = 0.836\%\); top-20\% 95\% interval \([1.77, 14.96]\)). Fifty-five years of monthly capitalization data therefore cannot reject uncapped full-Kelly dynamics via tail exponents.
 \end{enumerate}
+
+\subsection{Clearing-Implied Dealer Volatility, Gap Elasticity, and Sensitivity}\label{subsec:emp_dealer}
+
+Evaluating \Cref{thm:breakdown,thm:gap_speed} on the primary-dealer balance sheet requires placing initial share \(w_0\), gap volatility \(s\), and capital flows on the \emph{same} balance sheet. In the \citet{HeKellyManela2017} dataset, \(w_t = E_t/(E_t + D_t)\) is the aggregate equity-to-asset ratio of primary dealers (mean \(w_0 = 6.29\%\), roughly \(16\times\) leverage), and primary-dealer equity excess returns \(r^{\mathrm{dlr}}_t - r_{f,t}\) have an annualized volatility of \(23.22\%\)/yr. Assuming dealer debt earns the Treasury bill rate \(r_{f,t}\) (so creditors bear zero asset risk, \(p_t = 0\)), market clearing uniquely determines the total dealer balance-sheet excess return:
+\begin{equation}\label{eq:dealer_clear_ret}
+  r^B_t \;=\; w_{t-1}\big(r^{\mathrm{dlr}}_t - r_{f,t}\big),
+  \qquad R^B_t \;=\; 1 + r_{f,t} + r^B_t .
+\end{equation}
+From \eqref{eq:dealer_clear_ret}, the annualized volatility of dealer balance-sheet assets---and hence the clearing-implied passive gap volatility---is \(s = 1.47\%\)/yr (consistent with \(w_0 \cdot 23.22\% \approx 1.46\%\); stipulating an equity-scale \(6\%\) gap at \(w_0 = 6.3\%\) would instead counterfactually imply roughly \(95\%\)/yr dealer equity volatility).
+
+\paragraph{Empirical gap-closing elasticity \(\hat\beta\).}
+Under \Cref{cor:demand}(a), exact pricing in a power-law gap model \(s(w) = c\, w^\beta\) holds if and only if \(\beta \ge 1\), while a uniform gap corresponds to \(\beta = 0\). Estimating the Gaussian heteroskedastic model \(r^B_t \sim \mathcal{N}(0, c^2 w_{t-1}^{2\beta})\) by quasi-maximum likelihood on the 664 monthly dealer transitions yields
+\[
+  \hat\beta_{\mathrm{QMLE}} \;=\; 0.679
+  \qquad\big(\text{5,000-draw 12-month circular block-bootstrap 95\% CI: } [0.30,\; 0.98]\big).
+\]
+Alternative estimators give closely aligned slopes: OLS of \(\log|r^B_t|\) on \(\log w_{t-1}\) yields \(\hat\beta = 0.723\) (Newey--West 12-lag 95\% CI \([0.36, 1.09]\)), and rolling 12-month realized balance-sheet volatility yields \(\hat\beta = 0.637\) (\([0.32, 0.95]\)). \Cref{fig:empirical_ts}(b) plots decile-binned balance-sheet volatility against \(w_t\) on log--log axes alongside the fitted slope \(\hat\beta = 0.68\), the uniform-gap slope \(\beta = 0\), and the critical boundary \(\beta = 1\). Under the riskless-debt assumption, primary-dealer balance sheets cleanly reject a uniform gap (\(\beta = 0\))---dealers actively shed asset risk as capitalization falls---while leaving the critical boundary \(\beta = 1\) open. Consistent with \Cref{rem:gap_scope}(iii), however, elasticity estimated across moderate capitalization levels (\(w \in [2.2\%, 13.4\%]\)) cannot by itself settle the asymptotic integral \(\calJ(\sh)\) as \(w \downarrow 0\).
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
   \begin{axis}[
     labaxis,
-    ybar,
-    bar width=12pt,
-    width=0.45\textwidth, height=5.1cm,
-    title={(a) 12m US Equity Sharpe Ratio by \(w_t\) Quintile},
-    xlabel={Primary-dealer capital quintile (Q1 lowest \(w_t\))},
-    ylabel={12m forward Sharpe ratio},
-    xtick={1,2,3,4,5},
-    xticklabels={Q1\\(3.77\%),Q2\\(4.80\%),Q3\\(5.84\%),Q4\\(7.06\%),Q5\\(8.99\%)},
-    xticklabel style={align=center, font=\tiny},
-    ymin=0, ymax=0.95,
-    nodes near coords,
-    every node near coord/.append style={font=\scriptsize, text=labInk, yshift=1pt},
+    width=0.46\textwidth, height=5.2cm,
+    title={(a) Moody's BAA--AAA Spread vs.\ \(1/w_t\)},
+    xlabel={Inverse active capital ratio \(1/w_t\) (deciles)},
+    ylabel={BAA--AAA default spread (\%)},
+    xmin=8, xmax=35, ymin=0.5, ymax=2.1,
+    legend pos=north west,
+    legend style={font=\tiny, inner sep=1.5pt, row sep=-0.5pt},
   ]
-    \addplot[fill=labIndigo!75, draw=labIndigo]
-      table[x=q, y=sr12]{\datdir/fig_fc_quintiles.dat};
+    \addplot[only marks, mark=*, mark size=2.0pt, labIndigo]
+      table[x=inv_w, y=sp_mean]{\datdir/fig_fc_credit_bins.dat};
+    \addlegendentry{Decile bin means (665 mos)}
+    \addplot[labSlate, line width=1.0pt, dashed]
+      table[x=inv_w, y=sp_fit]{\datdir/fig_fc_credit_bins.dat};
+    \addlegendentry{OLS $1/w_t$ ($R^2 = 43.6\%$)}
+    \addplot[labInk, line width=1.1pt]
+      table[x=inv_w, y=sp_fit2]{\datdir/fig_fc_credit_bins.dat};
+    \addlegendentry{OLS $1/w_t^2$ ($R^2 = 46.6\%$)}
   \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
   \begin{axis}[
     labaxis,
-    width=0.45\textwidth, height=5.1cm,
-    title={(b) Moody's BAA--AAA Spread vs.\ \(1/w_t\)},
-    xlabel={Inverse active capital ratio \(1/w_t\) (deciles)},
-    ylabel={BAA--AAA default spread (\%)},
-    xmin=8, xmax=35, ymin=0.5, ymax=2.0,
-    legend pos=north west,
+    xmode=log, ymode=log,
+    width=0.46\textwidth, height=5.2cm,
+    title={(b) Dealer Gap Volatility vs.\ Share \(w_t\)},
+    xlabel={Primary-dealer capital ratio \(w_t\) (\%, log scale)},
+    ylabel={Clearing-implied vol \(s_t\) (\%/yr, log scale)},
+    xmin=3.0, xmax=12.0, ymin=0.6, ymax=3.2,
+    xtick={3,4,6,8,10}, xticklabels={3,4,6,8,10},
+    ytick={0.7,1,1.5,2,3}, yticklabels={0.7,1.0,1.5,2.0,3.0},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, inner sep=1.5pt, row sep=-0.5pt},
   ]
-    \addplot[only marks, mark=*, mark size=2.1pt, labIndigo]
-      table[x=inv_w, y=sp_mean]{\datdir/fig_fc_credit_bins.dat};
-    \addlegendentry{Decile bin means (665 mos)}
-    \addplot[labInk, line width=1.1pt]
-      table[x=inv_w, y=sp_fit]{\datdir/fig_fc_credit_bins.dat};
-    \addlegendentry{OLS fit ($R^2 = 43.6\%$, $t = 5.50$)}
+    \addplot[only marks, mark=*, mark size=2.0pt, labIndigo]
+      table[x=w_pct, y=s_emp]{\datdir/fig_fc_dealer_elast.dat};
+    \addlegendentry{Decile RMS vol ($r^B_t$)}
+    \addplot[labIndigo, line width=1.2pt]
+      table[x=w_pct, y=s_qmle]{\datdir/fig_fc_dealer_elast.dat};
+    \addlegendentry{QMLE $\hat\beta = 0.68$ ($[0.30, 0.98]$)}
+    \addplot[labInk, line width=1.0pt, dashed]
+      table[x=w_pct, y=s_crit]{\datdir/fig_fc_dealer_elast.dat};
+    \addlegendentry{Critical boundary $\beta = 1$}
+    \addplot[labSlate, line width=0.9pt, dotted]
+      table[x=w_pct, y=s_unif]{\datdir/fig_fc_dealer_elast.dat};
+    \addlegendentry{Uniform gap $\beta = 0$}
   \end{axis}
 \end{tikzpicture}
-\caption{Time-series evidence on 55 years of primary-dealer capital \(w_t\) \citep{HeKellyManela2017}. Panel~(a): realized 12-month forward US equity Sharpe ratios across \(w_t\) quintiles (in-sample pattern; Hodrick 1B \(t = +1.73\) and OOS \(R^2 = -4.39\%\)). Panel~(b): Moody's BAA--AAA corporate default spread binned across deciles of \(1/w_t\). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Panel~(a): Moody's BAA--AAA corporate default spread across deciles of \(1/w_t\), comparing linear \(1/w_t\) (\(43.6\%\)) and convex \(1/w_t^2\) (\(46.6\%\)) fits. Panel~(b): clearing-implied primary-dealer balance-sheet volatility \(s_t\) from \(r^B_t = w_{t-1}(r^{\mathrm{dlr}}_t - r_{f,t})\) across deciles of \(w_t\) (log--log scale), alongside QMLE slope \(\hat\beta = 0.68\) (95\% block-bootstrap CI \([0.30, 0.98]\)), uniform gap \(\beta = 0\), and critical elasticity \(\beta = 1\). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{fig:empirical_ts}
 \end{figure}
 
-\subsection{Cross-Sectional Associations, Covariance Slopes, and State-Difference Inference}\label{subsec:emp_global}
-
-In \Cref{thm:flow_sharpe}(c), exact unconstrained log-growth pricing (\(\gamma_a = 1, \lambda_t = 0\)) links expected excess returns linearly to asset \emph{covariances} with the two factors \(F = (d\log V^m, d\log w)\): \(b = \Cov(R, F)\,q\) with unit covariance slopes \(q = (1, 1)\). When the two factors are strongly correlated (\(\Corr(F_m, F_w) = 0.749\) in US monthly data), the multivariate factor beta risk prices \(\pi = \Sigma_F q\) differ sharply from marginal variances; recovering the structural covariance slopes requires \(\hat q = \Sigma_F^{-1}\hat\pi\), not the univariate ratio \(\hat\pi_w/\Var(F_w)\). Under a binding uniform leverage cap (\Cref{thm:multi_ep}(c)), \(\lambda_t\) additionally introduces a positive zero-beta intercept \(\E[\mu_t] = (\E[\nu_t] - \tfrac{1}{2}\E[\Theta_t^2])/(L-1)\) and steepens conditional slopes when constraints tighten.
-
-\Cref{tab:global_cs} reports both unrestricted two-pass cross-sectional fits (true zero-intercept \(R^2_0 = 1 - \mathrm{MSE}/\Var(\mu)\), free-intercept \(R^2_{\mathrm{int}}\), Fama--MacBeth and \citet{Shanken1992} \(t\)-statistics, using official regional/developed-global Ken French market factors) and direct structural diagnostics: the implied covariance slopes \(\hat q = \Sigma_F^{-1}\hat\pi\), the zero-intercept fit \(R^2_0(q{=}1)\) under the unit-covariance restriction \(q = (1, 1)\), and circular block-bootstrap confidence intervals on low-minus-high state risk prices in Panel~B.
+\paragraph{Consistent valuation-bound sensitivity (\Cref{tab:real_bound}).}
+Inserting \(R^{\mathrm{dlr}}_t\) and clearing-implied \(R^B_t\) into \Cref{lem:flow} gives an unconditional dealer net outflow of \(\bar\nu = +4.77\%\)/yr, a bottom-decile mean capital-return speed of \(H_{\mathrm{D1}} = 0.053\%\)/yr per unit of debt, and a minimum pathwise prefix-covering speed satisfying \eqref{eq:return_bound} across all 664 monthly prefixes of \(H_{\mathrm{prefix}} = 0.777\%\)/yr. \Cref{tab:real_bound} evaluates \Cref{thm:breakdown}'s upper bound \(\calG_k(w_0, \underline s^2 T)\) across these consistent dealer-scale inputs (Panel~A) and across stipulated broad-market and high-gap parameters (Panel~B).
 
 \begin{table}[htbp]
 \centering
-\caption{Cross-sectional pricing associations and structural diagnostics: CAPM versus Flow-Clearing (\(\text{Mkt} + d\log w_t\)). Panel~A reports zero-intercept \(R^2_0\), free-intercept \(R^2_{\mathrm{int}}\), beta risk price \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\)), true covariance slopes \(\hat q = \Sigma_F^{-1}\hat\pi\), zero-intercept fit \(R^2_0(q{=}1)\) under the unit restriction \(q = (1,1)\), and free-intercept \(\hat\alpha_0\) (\(t_{\mathrm{Sh}}\)). Panel~B reports exploratory low-minus-high state differences using 5,000 circular 12-month block-bootstrap draws refitting the median split and both passes. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
-\label{tab:global_cs}
-\scriptsize\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\textwidth}{@{}L{3.3cm}rrrrrrr@{}}
-\toprule
-\multicolumn{8}{@{}l}{\textbf{Panel A: Unconditional Cross-Sectional Fits and Covariance-Slope Diagnostics}} \\
-Test Assets (Sample) & CAPM \(R^2_0\) & FC \(R^2_0\) & \(R^2_{\mathrm{int}}\) & \(\hat\pi_w\) (\(t_{\mathrm{FM}} / t_{\mathrm{Sh}}\)) & \(\hat q = (\hat q_m, \hat q_w)\) & \(R^2_0(q{=}1)\) & \(\hat\alpha_0\) (\(t_{\mathrm{Sh}}\)) \\
-\midrule
-US 25 Size\(\times\)BM (1970--25)\textsuperscript{\dag} & \(-69.1\%\) & \(+22.3\%\) & \(34.8\%\) & \(25.11\%\ (4.25/4.08)\) & \((-5.10,\,+7.19)\) & \(-188.2\%\) & \(+9.48\%\ (2.11)\) \\
-US 25 (Exact \(\Delta\log w_t\), 664m) & \(-72.0\%\) & \(+21.6\%\) & \(36.5\%\) & \(25.34\%\ (4.30/4.12)\) & \((-5.26,\,+7.19)\) & \(-201.0\%\) & \(+9.74\%\ (2.14)\) \\
-US 25 (Ex-GFC, 641m) & \(-92.6\%\) & \(+27.1\%\) & \(40.1\%\) & \(27.39\%\ (4.62/4.37)\) & \((-5.85,\,+8.38)\) & \(-326.2\%\) & \(+10.05\%\ (2.37)\) \\
-US 49 Industries (1970--25)\textsuperscript{\ddag} & \(-75.5\%\) & \(-75.2\%\) & \(0.1\%\) & \(8.47\%\ (1.77/1.76)\) & \((+2.42,\,+0.31)\) & \(-159.6\%\) & \(+7.91\%\ (2.95)\) \\
-\midrule
-US 25 (US Mkt, 1990--25) & \(-86.4\%\) & \(-34.2\%\) & \(20.8\%\) & \(17.52\%\ (2.82/2.77)\) & \((-0.43,\,+3.50)\) & \(-489.7\%\) & \(+14.28\%\ (2.83)\) \\
-Europe 25 (Local Mkt, 90--25) & \(+2.9\%\) & \(+16.3\%\) & \(45.7\%\) & \(17.43\%\ (1.89/1.85)\) & \((-1.32,\,+3.92)\) & \(+0.7\%\) & \(+25.68\%\ (2.52)\) \\
-Japan 25 (Local Mkt, 90--25) & \(-7.5\%\) & \(-5.1\%\) & \(22.0\%\) & \(6.78\%\ (0.56/0.56)\) & \((+0.10,\,+1.25)\) & \(-230.4\%\) & \(+14.21\%\ (1.68)\) \\
-Asia-Pac 25 (Local, 90--25) & \(-5.3\%\) & \(-5.2\%\) & \(5.8\%\) & \(7.02\%\ (0.54/0.54)\) & \((+1.03,\,+0.82)\) & \(-6.4\%\) & \(+22.60\%\ (2.77)\) \\
-\textbf{Global 100 Pooled (Dev.\ Mkt)} & \(\mathbf{+5.3\%}\) & \(\mathbf{+52.7\%}\) & \(\mathbf{64.9\%}\) & \(\mathbf{20.17\%\ (2.73/2.66)}\) & \(\mathbf{(-2.67,\,+5.01)}\) & \(\mathbf{+8.0\%}\) & \(\mathbf{+10.80\%\ (1.70)}\) \\
-\midrule
-\multicolumn{8}{@{}l}{\textbf{Panel B: Exploratory State-Difference Test (Zero-Intercept Split on Lagged \(w_{t-1}\), 5,000 12m Block Bootstraps)}} \\
-Sample (\(T\)) & \multicolumn{2}{r}{Low-\(w_{t-1}\) \(\hat\pi_w\)} & \multicolumn{2}{r}{High-\(w_{t-1}\) \(\hat\pi_w\)} & Low \(-\) High & \multicolumn{2}{r}{95\% Block-Bootstrap CI} \\
-\midrule
-US 25 Size\(\times\)BM (664m) & \multicolumn{2}{r}{\(+36.50\%\)} & \multicolumn{2}{r}{\(+16.26\%\)} & \(+20.24\)\,pp & \multicolumn{2}{r}{\([-19.31,\; +45.95]\)\,pp \ (inconclusive)} \\
-Global 100 Pooled (419m) & \multicolumn{2}{r}{\(+16.56\%\)} & \multicolumn{2}{r}{\(+23.78\%\)} & \(-7.22\)\,pp & \multicolumn{2}{r}{\([-31.27,\; +24.56]\)\,pp \ (inconclusive)} \\
-\bottomrule
-\multicolumn{8}{@{}p{\textwidth}@{}}{\tiny \textsuperscript{\dag}Compounded quarterly real-PCE Consumption-CAPM (1970Q1--2025Q1, 221 qtrs) on US 25 yields \(R^2_0 = -283.5\%\) with \(\hat\gamma = 337.3\). Zero-intercept RMSE drops from \(2.76\%\) to \(1.87\%\) on US 25 (and \(3.46\%\) to \(2.44\%\) on Global 100). Free-intercept \(\hat\pi_w\) falls to \(+8.51\%\) (\(t_{\mathrm{Sh}} = 0.92\)) on US 25 and \(+12.40\%\) (\(t_{\mathrm{Sh}} = 1.12\)) on Global 100. \textsuperscript{\ddag}On US 49 Industries, free-intercept \(\hat\pi_w = +0.13\%\) (\(t_{\mathrm{Sh}} = 0.02\)).}
-\end{tabularx}
-\end{table}
-
-\Cref{tab:global_cs} and \Cref{fig:empirical_cs}(a) yield four disciplined conclusions:
-\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
-  \item \emph{Unrestricted cross-sectional associations.} Confirming \citet{HeKellyManela2017} on an updated sample through 2025, adding primary-dealer capital shocks lifts zero-intercept \(R^2_0\) on US 25 Size\(\times\)BM from \(-69.1\%\) to \(+22.3\%\) (RMSE \(2.76\% \to 1.87\%\), \(\hat\pi_w = 25.11\%, t_{\mathrm{Sh}} = 4.08\), versus compounded quarterly PCE Consumption-CAPM at \(R^2_0 = -283.5\%\)), with virtually identical estimates using exact \(\Delta\log w_t\) (\(+21.6\%, t_{\mathrm{Sh}} = 4.12\)) or excluding 2008--2009 (\(+27.1\%, t_{\mathrm{Sh}} = 4.37\)). Across all 100 global Size\(\times\)BM portfolios (1990--2025, Developed Global market factor), \(R^2_0\) rises from \(+5.3\%\) to \(+52.7\%\) (\(t_{\mathrm{Sh}} = 2.66\)). By contrast, US dealer shocks have negligible pricing power on 49 Industries (\(R^2_{\mathrm{int}} = 0.1\%\), free-intercept \(\hat\pi_w = +0.13\%, t_{\mathrm{Sh}} = 0.02\)) and on local Japan and Asia-Pacific cross-sections (\(t_{\mathrm{Sh}} = 0.54\text{--}0.56\)).
-  \item \emph{Rejection of the unit-covariance restriction.} The structural covariance slopes \(\hat q = \Sigma_F^{-1}\hat\pi\) reveal an important limitation: on US 25 Size\(\times\)BM, \(\hat q = (-5.10, +7.19)\) (and \((-2.67, +5.01)\) on Global 100), assigning a \emph{negative} covariance weight to the market factor. Imposing the unit log-growth restriction \(q = (1, 1)\) of~\eqref{eq:obs_cs} collapses zero-intercept fit to \(R^2_0(q{=}1) = -188.2\%\) on US 25 (\(-201.0\%\) with exact \(\Delta\log w_t\); \(+8.0\%\) on Global 100). The strong unrestricted two-factor fit should therefore be interpreted as an empirical cross-sectional association with dealer capital shocks, not as structural confirmation of unconstrained unit-slope log-growth pricing.
-  \item \emph{Zero-beta intercept magnitude and free-intercept precision.} Allowing a free intercept yields positive estimates across every cross-section (\(\hat\alpha_0 = +9.48\%, t_{\mathrm{Sh}} = 2.11\) in the US; \(+10.80\%, t_{\mathrm{Sh}} = 1.70\) globally), qualitatively matching the sign of \Cref{thm:multi_ep}(c)'s binding leverage-cap intercept \(\E[\mu_t] > 0\) \citep{FrazziniPedersen2014}. Quantitatively, however, \(\hat\alpha_0 \approx 9.5\%\text{--}10.8\%\) exceeds the binding ceiling \(\bar\nu/(L-1) = 4.0\%\)/yr implied by \(L = 1.5, \bar\nu = 2\%\), and collinearity with nearly unit market betas renders the free-intercept slope \(\hat\pi_w\) statistically imprecise (\(+8.51\%, t_{\mathrm{Sh}} = 0.92\) US; \(+12.40\%, t_{\mathrm{Sh}} = 1.12\) Global; \citealp{LewellenNagelShanken2010}).
-  \item \emph{Inconclusive state-difference inference (Panel~B).} Splitting US months on lagged \(w_{t-1}\) produces higher point estimates in low-\(w_{t-1}\) states (\(+36.50\%\) vs.\ \(+16.26\%\), difference \(+20.24\)\,pp), whereas the Global 100 sample produces the opposite sign (\(+16.56\%\) vs.\ \(+23.78\%\), difference \(-7.22\)\,pp). Evaluating sampling uncertainty via \(5{,}000\) circular 12-month block-bootstrap resamples that re-estimate both the median threshold and both regression passes yields 95\% confidence intervals of \([-19.31, +45.95]\)\,pp (US) and \([-31.27, +24.56]\)\,pp (Global). Existing equity samples thus do not provide statistically conclusive evidence of a state-dependent collateral kink.
-\end{enumerate}
-
-\subsection{Exact Log-Flow Check (Fed Z.1) and Valuation-Bound Sensitivity Analysis}\label{subsec:emp_control}
-
-\paragraph{Exact log-flow accounting check on Federal Reserve Z.1.}
-To illustrate the discrete-time flow identity \eqref{eq:disc_flow_def}--\eqref{eq:flow_id} on independent balance-sheet and transaction-flow data, \Cref{fig:empirical_cs}(b) plots Federal Reserve Z.1 quarterly open-end mutual-fund versus ETF equity holdings (2005Q1--2026Q3, 86 quarterly intervals \(= 21.50\) years, \(\$31.36\)\,trillion combined equities) using matched unadjusted quarterly transaction flows (\texttt{BOGZ1FU653064100Q} and \texttt{BOGZ1FU563064100Q}). Over 21.5 years, mutual funds' share of combined MF+ETF equities declined from \(95.3\%\) to \(58.1\%\), an annualized log-share drift of \(-2.303\%\)/yr, while the exact end-of-quarter log-flow outflow~\eqref{eq:disc_flow_def} averaged \(\bar\nu_{\mathrm{end}} = +2.448\%\)/yr. By \Cref{lem:flow}, this implies an annualized relative log-return of mutual-fund over combined equity holdings of \(+0.145\%\)/yr (or \(+0.203\%\)/yr under start-of-quarter flow timing). We treat this strictly as an equity-holdings accounting check rather than a clean causal test of \citet{Sharpe1991}: Z.1 records aggregate net flows of each sector rather than direct investor switches between them, Sector~65 combines active and index open-end mutual funds, and mutual funds and ETFs hold distinct portfolios. Alongside this series, \Cref{fig:empirical_cs}(b) shows the strict quarterly US household equity share \(\phi_t\) (1952Q1--2026Q3, 299 quarters: mean \(24.6\%\), range \(9.5\%\text{--}48.9\%\)) as descriptive background on durable cross-asset segmentation (noting that non-equity household financial assets also reflect positive-net-supply bonds and deposits rather than pure equity non-participation).
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-  \begin{axis}[
-    labaxis,
-    width=0.45\textwidth, height=5.1cm,
-    title={(a) Global 100 Portfolios: Flow-Clearing Fit},
-    xlabel={Predicted excess return (\%/yr)},
-    ylabel={Realized excess return (\%/yr)},
-    xmin=2, xmax=16, ymin=0, ymax=18,
-    legend pos=north west,
-  ]
-    \addplot[labSlate, dashed, line width=0.8pt, forget plot] coordinates {(2,2) (16,16)};
-    \addplot[only marks, mark=*, mark size=1.4pt, labIndigo, opacity=0.78]
-      table[x=pred, y=real]{\datdir/fig_fc_global100.dat};
-    \addlegendentry{100 global Size$\times$BM ($R^2_0 = 52.7\%$)}
-  \end{axis}
-\end{tikzpicture}\hfill
-\begin{tikzpicture}
-  \begin{axis}[
-    labaxis,
-    width=0.45\textwidth, height=5.1cm,
-    title={(b) Fed Z.1 Series: Household Share vs.\ MF Share},
-    xlabel={Year},
-    ylabel={Share (\%)},
-    xmin=1952, xmax=2026, ymin=0, ymax=105,
-    xticklabel style={/pgf/number format/set thousands separator={}},
-    legend style={at={(0.03,0.78)}, anchor=west, font=\tiny, inner sep=1.5pt},
-  ]
-    \addplot[labIndigo, line width=1.1pt]
-      table[x=year, y=phi_hh]{\datdir/fig_fc_z1_series.dat};
-    \addlegendentry{Household $\phi_t$ (mean 24.6\%)}
-    \addplot[labInk, line width=1.1pt, dashed]
-      table[x=year, y=mf_share]{\datdir/fig_fc_z1_series.dat};
-    \addlegendentry{MF share of MF+ETF (95\% to 58\%)}
-  \end{axis}
-\end{tikzpicture}
-\caption{Panel~(a): unrestricted zero-intercept predicted versus realized annualized excess returns across 100 global Size\(\times\)BM portfolios (US, Europe, Japan, Asia-Pacific, 1990--2025, Developed Global market factor; \(\hat\pi_m = 6.01\%, \hat\pi_w = 20.17\%, R^2_0 = 52.7\%, t_{\mathrm{Sh}} = 2.66\)). Panel~(b): Fed Z.1 strict quarterly household equity share \(\phi_t\) (1952Q1--2026Q3) versus mutual-fund share of (MF+ETF) equities (log-share drift \(-2.303\%\)/yr vs.\ exact log-flow outflow \(+2.448\%\)/yr). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
-\label{fig:empirical_cs}
-\end{figure}
-
-\paragraph{Proxy diagnostics and sensitivity analysis of \Cref{thm:breakdown}.}
-Applying \Cref{thm:breakdown}'s bound \(\E_0[M_T V^m_T] \le \calG_k(w_0, \underline s^2 T)\) quantitatively requires three inputs on a single consistent market: initial active share \(w_0\), a uniform gap floor \(\underline s\), and a \emph{pathwise} capital-return bound \(H\) covering every horizon prefix via~\eqref{eq:return_bound}. Public dealer data do not directly report total balance-sheet asset returns \(R^B_t\): approximating \(R^B_t\) with the US equity market \(R^{\mathrm{US}}_t\) in \Cref{lem:flow} yields a proxy flow \(\widehat{\Delta A}_t = \Delta A^B_t + \log(R^B_t/R^{\mathrm{US}}_t)\) that mixes true capital inflows with relative asset returns. The sensitivity to the denominator proxy is substantial: under the US-equity proxy (1970--2025, 664 monthly transitions), unconditional mean flow is \(-0.95\%\)/yr, bottom-decile mean inflow corresponds to \(H = 0.683\%\)/yr, and the minimum pathwise constant \(H\) satisfying~\eqref{eq:return_bound} across all historical prefixes is \(H_{\mathrm{prefix}} = 4.348\%\)/yr; substituting T-bills as the denominator proxy shifts the unconditional mean to \(+5.19\%\)/yr, bottom-decile \(H\) to \(0.014\%\)/yr, and \(H_{\mathrm{prefix}}\) to \(0.384\%\)/yr.
-
-Because neither \(\underline s\) nor a true pathwise \(H\) is directly observed in public equity or dealer files, \Cref{tab:real_bound} (and \Cref{fig:bounds}) presents a transparent \emph{sensitivity analysis} across stipulated \((w_0, \underline s, H)\) rather than a structural point calibration.
-
-\begin{table}[htbp]
-\centering
-\caption{Sensitivity analysis of the all-deflator valuation bound \(\calG_k(w_0, \underline s^2 T)\) (\Cref{thm:breakdown}) across stipulated initial active share \(w_0\), uniform gap floor \(\underline s\), and pathwise return-flow bound \(H\). Reported values are upper bounds on \(\E_0[M_T V^m_T]\) (at 10 and 30 years) and the corresponding 30-year minimum valuation shortfall \(1 - \calG_k\). Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
+\caption{Sensitivity analysis of \Cref{thm:breakdown}'s all-deflator valuation bound \(\calG_k(w_0, \underline s^2 T)\). Panel~A uses clearing-implied primary-dealer inputs (\(w_0 = 6.3\%\), asset volatility \(s = 1.47\%\)/yr matching \(23.2\%\) dealer equity volatility under riskless debt, and clearing-implied flows \(H_{\mathrm{D1}} = 0.053\%\) and \(H_{\mathrm{prefix}} = 0.777\%\)/yr). Panel~B reports stipulated broad-market and high-gap benchmarks. Source: \texttt{code/sdf/check\_empirical\_clearing.py}.}
 \label{tab:real_bound}
 \scriptsize\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
 \toprule
-Stipulated Balance-Sheet Scenario & \(w_0\) & \(\underline s\) & \(H\) & \(k\) & 10\,yr Bound & 30\,yr Bound & 30\,yr Shortfall \\
+Balance-Sheet Scenario & \(w_0\) & \(\underline s\) & \(H\) & \(k\) & 10\,yr Bound & 30\,yr Bound & 30\,yr Shortfall \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Panel A: Dealer-Scale Initial Share (\(w_0 = 6.3\%\))}} \\
-Low inflow bound (D1 equity-proxy mean) & \(6.3\%\) & \(6.0\%\) & \(0.68\%\) & \(4.80\) & \(38.8\%\) & \(30.9\%\) & \(69.1\%\) \\
-Prefix-covering equity proxy (\(H_{\mathrm{prefix}}\)) & \(6.3\%\) & \(6.0\%\) & \(4.35\%\) & \(25.16\) & \(80.6\%\) & \(80.5\%\) & \(19.5\%\) \\
-Rapid inflow bound (\(H = 10\%\)/yr) & \(6.3\%\) & \(6.0\%\) & \(10.00\%\) & \(56.56\) & \(97.5\%\) & \(97.5\%\) & \(2.5\%\) \\
-Wider gap floor (\(\underline s = 8\%\), \(H_{\mathrm{prefix}}\)) & \(6.3\%\) & \(8.0\%\) & \(4.35\%\) & \(14.59\) & \(61.6\%\) & \(61.2\%\) & \(38.8\%\) \\
+\multicolumn{8}{@{}l}{\textbf{Panel A: Clearing-Implied Primary-Dealer Balance Sheet (\(w_0 = 6.3\%\), \(s = 1.47\%\)/yr)}} \\
+Dealer clearing vol, D1 mean inflow (\(H_{\mathrm{D1}}\)) & \(6.3\%\) & \(1.47\%\) & \(0.053\%\) & \(5.90\) & \(86.7\%\) & \(65.8\%\) & \(34.2\%\) \\
+Dealer clearing vol, intermediate \(H = 0.20\%\) & \(6.3\%\) & \(1.47\%\) & \(0.200\%\) & \(19.51\) & \(91.9\%\) & \(80.6\%\) & \(19.4\%\) \\
+Dealer clearing vol, prefix-covering (\(H_{\mathrm{prefix}}\)) & \(6.3\%\) & \(1.47\%\) & \(0.777\%\) & \(72.95\) & \(99.4\%\) & \(99.1\%\) & \(0.9\%\) \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Panel B: Broad-Market and High-Gap Sensitivity (\(w_0 = 30.0\%\))}} \\
-Broad market, slow inflows (\(H = 0.5\%\)) & \(30.0\%\) & \(10.0\%\) & \(0.50\%\) & \(2.00\) & \(82.3\%\) & \(66.0\%\) & \(34.0\%\) \\
-Broad market, moderate inflows (\(H = 1.0\%\)) & \(30.0\%\) & \(10.0\%\) & \(1.00\%\) & \(3.00\) & \(85.7\%\) & \(73.5\%\) & \(26.5\%\) \\
-Broad market, faster inflows (\(H = 3.0\%\)) & \(30.0\%\) & \(10.0\%\) & \(3.00\%\) & \(7.00\) & \(94.7\%\) & \(92.1\%\) & \(7.9\%\) \\
-High-gap market, slow inflows (\(H = 0.5\%\)) & \(30.0\%\) & \(16.0\%\) & \(0.50\%\) & \(1.39\) & \(63.4\%\) & \(49.2\%\) & \(50.8\%\) \\
+\multicolumn{8}{@{}l}{\textbf{Panel B: Stipulated Broad-Market and High-Gap Benchmarks (\(w_0 = 30.0\%\))}} \\
+Broad market, slow inflows (\(H = 0.5\%\)) & \(30.0\%\) & \(10.00\%\) & \(0.500\%\) & \(2.00\) & \(82.3\%\) & \(66.0\%\) & \(34.0\%\) \\
+Broad market, moderate inflows (\(H = 1.0\%\)) & \(30.0\%\) & \(10.00\%\) & \(1.000\%\) & \(3.00\) & \(85.7\%\) & \(73.5\%\) & \(26.5\%\) \\
+Broad market, faster inflows (\(H = 3.0\%\)) & \(30.0\%\) & \(10.00\%\) & \(3.000\%\) & \(7.00\) & \(94.7\%\) & \(92.1\%\) & \(7.9\%\) \\
+High-gap market, slow inflows (\(H = 0.5\%\)) & \(30.0\%\) & \(16.00\%\) & \(0.500\%\) & \(1.39\) & \(63.4\%\) & \(49.2\%\) & \(50.8\%\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\Cref{tab:real_bound} clarifies the exact economic scope of \Cref{thm:breakdown}. The guaranteed 30-year shortfall floor is highly sensitive to the ratio \(2H/\underline s^2\): at dealer-scale \(w_0 = 6.3\%\) and \(\underline s = 6.0\%\), moving from the bottom-decile proxy mean (\(H = 0.68\%\), shortfall \(69.1\%\)) to the pathwise prefix-covering proxy (\(H = 4.35\%\)) lowers the guaranteed 30-year shortfall to \(19.5\%\) (rising back to \(38.8\%\) if \(\underline s = 8.0\%\)), and rapid inflows (\(H = 10\%\)) reduce it to \(2.5\%\). Across broad-market parameters (\(w_0 = 30\%, \underline s = 10\%\)), slow-moving capital (\(H = 0.5\%\text{--}1.0\%\); \citealp{MitchellPedersenPulvino2007,SiriwardaneSunderamWallen2025}) implies a \(26.5\%\text{--}34.0\%\) floor, falling to \(7.9\%\) at \(H = 3.0\%\). Equally importantly, \Cref{thm:breakdown} governs the \emph{uniform-gap, unrestricted-active} regime; whenever elastic passive demand closes the gap near zero or active leverage caps bind (\Cref{tab:three_regimes}), risk-neutral pricing can remain intact while capital flows manifest instead through collateral shadow prices and constrained active wedges (whose nested magnitude across US equity universes is quantified in \Cref{app:portfolio}).
+\Cref{tab:real_bound} delivers a clear quantitative lesson. On the primary-dealer balance sheet, matching actual dealer equity volatility reduces the implied asset gap to \(1.47\%\)/yr, so the 30-year shortfall floor is substantial at the bottom-decile mean inflow (\(34.2\%\)) yet drops to \(0.9\%\) once the pathwise prefix-covering inflow (\(H_{\mathrm{prefix}} = 0.777\%\)/yr) is enforced---and \Cref{fig:empirical_ts}(b) further shows that dealer asset volatility itself shrinks with \(w_t\) (\(\hat\beta = 0.68\)). Larger shortfalls (\(26.5\%\text{--}50.8\%\)) arise in Panel~B only when high-volatility risky markets (\(\underline s = 10\%\text{--}16\%\)) combine wide participation gaps with slow-moving capital (\(H = 0.5\%\text{--}1.0\%\); \citealp{MitchellPedersenPulvino2007,SiriwardaneSunderamWallen2025}).
+
+\Cref{app:empirical} extends this empirical record to three complementary diagnostics: (i) US and global 100-portfolio equity cross-sectional pricing, where unrestricted zero-intercept fits improve strongly while structural unit-covariance slopes are rejected and circular block-bootstrap state differences are statistically inconclusive; (ii) a Federal Reserve Z.1 equity-holdings accounting decomposition of mutual-fund versus ETF flows; and (iii) an exact Newton nested discrete log-growth comparison quantifying leverage-cap and estimation losses across US equity universes.

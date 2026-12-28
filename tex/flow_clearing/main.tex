@@ -2,7 +2,7 @@
 
 % ==============================================================================
 % Tausch Capital Labs paper style (tauschlabs.sty).
-% Flagship paper: Flow-Clearing Asset Pricing.
+% Flagship paper: Flow-Clearing Asset Pricing (v4).
 % Build: latexmk -pdf main.tex   (TeX Live 2017+ compatible)
 % ==============================================================================
 \usepackage[utf8]{inputenc}
@@ -72,9 +72,13 @@
 \newcommand{\Qlaw}{\mathbb{Q}}
 \newcommand{\calF}{\mathcal{F}}
 \newcommand{\calG}{\mathcal{G}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calJ}{\mathcal{J}}
 \newcommand{\calK}{\mathcal{K}}
 \newcommand{\calR}{\mathcal{R}}
 \newcommand{\calW}{\mathcal{W}}
+\newcommand{\sh}{\hat s}
+\newcommand{\hh}{\hat h}
 \newcommand{\ones}{\mathbf{1}}
 \newcommand{\Rtilde}{\widetilde{R}}
 
@@ -113,17 +117,17 @@
 
 \vspace{-0.4em}
 \begin{abstract}\fontsize{10}{12}\selectfont\noindent
-How do capital outflows and participation gaps constrain asset prices when a finite active sector absorbs the risk that constrained or mandated investors leave unheld? We derive an exact accounting identity linking relative portfolio growth to net capital flows, wealth-share changes, pricing-kernel entropy and deflator valuation shortfalls. In stationary diffusion markets, the identity yields a model-free lower bound on the half-squared price of risk relative to the log-market benchmark equal to the mean net outflow rate. For growth-maximizing active capital subject to positively homogeneous collateral limits, flow conservation decomposes the multi-asset equity premium into a leverage benchmark less nonnegative deductions for cross-sectional portfolio tilts and constraint geometry, and links margin shadow prices and zero-beta intercepts to outflows and tracking variance. With unrestricted active trading, a uniformly positive passive portfolio gap combined with a pathwise bound on cumulative capital inflows forces every stochastic discount factor and nonnegative supermartingale deflator to value the market portfolio strictly below its price at every horizon; the comparison proof yields an explicit self-financing superreplicating strategy, and exact preservation of market value is characterized by a Feller scale-function integral on trough return flows. Contrasting elastic and capped passive demand shows that whether the passive gap closes as active capital shrinks---not merely the presence of an active leverage cap---separates exact martingale pricing from all-deflator valuation shortfalls. In US and global data, inverse primary-dealer capitalization explains substantially more contemporaneous variation in Moody's BAA--AAA credit spreads (\(R^2 = 43.6\%\) vs.\ \(29.3\%\) in levels) while equity predictability and state-dependent cross-sectional slopes remain weak or statistically inconclusive; Federal Reserve Z.1 accounts pass an exact log-flow check, and a sensitivity analysis maps how the valuation shortfall bound varies with assumed gap volatility and capital inflow bounds.
+When finite active capital absorbs risk left unheld by constrained or passive investors, capital flows and participation gaps impose sharp restrictions on asset prices. We establish an exact identity linking relative portfolio growth to net outflows, wealth-share drift, pricing-kernel entropy and deflator shortfalls. In stationary diffusion markets, this delivers a universal floor on the half-squared price of risk relative to the log-market benchmark equal to the mean outflow rate for any active portfolio without optimality assumptions, and decomposes multi-asset equity premia, margin shadow prices and zero-beta intercepts under time-varying collateral capacity. With unrestricted active trading, every nonnegative supermartingale deflator strictly underprices the market portfolio whenever cumulative inflows obey a pathwise bound and the passive gap stays uniformly positive---yielding an explicit superreplicating strategy---or more generally whenever gap volatility \(\sh(w)\) closes too slowly as active share \(w \downarrow 0\) in the sense that \(\int_0^{1/2} w/\sh(w)^2\,dw < \infty\). This criterion separates logit passive demand (closing gap, strict underpricing) from probit and CRRA demand (exact pricing), while a Feller scale integral characterizes trough inflows that restore exact market pricing. Empirically, Moody's BAA--AAA credit spreads exhibit strong convexity in inverse primary-dealer capitalization (\(R^2 = 43.6\%\) in \(1/w\), \(46.6\%\) in \(1/w^2\) vs.\ \(29.3\%\) in \(w\)), and clearing-implied dealer asset volatility (\(1.47\%\)/yr) implies a gap elasticity of \(0.68\) (95\% CI \([0.30, 0.98]\)), rejecting a uniform gap while leaving the critical boundary \(\beta = 1\) open.
 \end{abstract}
 
 {\small
-\labsKeywords{Asset pricing; capital flows; market clearing; stochastic discount factor; entropy bounds; collateral constraints; strict local martingales; equity premium; intermediary asset pricing.}
+\labsKeywords{Asset pricing; capital flows; market clearing; stochastic discount factor; entropy bounds; collateral constraints; strict local martingales; demand systems; intermediary asset pricing.}
 \labsJEL{G11, G12, G13, G14, C61.}
 }
 
 \vfill
 \noindent\rule{0.35\textwidth}{0.4pt}\par\vspace{0.35em}
-{\small\noindent Numerical verifications and empirical calculations are reproduced by \texttt{code/sdf/}. A companion technical monograph \citep{Tausch2026Monograph} develops single-balance-sheet claim valuation, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
+{\small\noindent Replication code is in \texttt{code/sdf/} and \texttt{code/flow\_clearing/}. A companion technical monograph \citep{Tausch2026Monograph} develops single-balance-sheet claim valuation, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
 \clearpage
 
 % ==============================================================================
@@ -142,7 +146,7 @@ How do capital outflows and participation gaps constrain asset prices when a fin
 \appendix
 \input{app_proofs}
 \input{app_equilibrium}
-\input{app_portfolio}
+\input{app_empirical}
 
 \clearpage
 \phantomsection

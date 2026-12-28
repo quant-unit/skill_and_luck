@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
 """
 Master, 100% self-contained, zero-hardcode empirical replication & sensitivity script for
-"Flow-Clearing Asset Pricing" (v3, tex/flow_clearing/, Section 4, Tables 3-6, Figures 2-4).
+"Flow-Clearing Asset Pricing" (v4, tex/flow_clearing/, Section 4 & Appendix C, Tables 3-6, Figures 2-4).
 
-Implements every methodological improvement from the independent review:
-  1. Time-series credit/vol/equity horse races (Table 3): BAA-AAA (full, Ex-GFC, 60-lag NW,
-     Merton RV12, 12m differences), BAA-10Y, VIX (full, Ex-GFC, quintiles), 12m & 36m equity
-     (NW, Hodrick 1B, Stambaugh persistence, Goyal-Welch OOS, quintiles).
-  2. Finite-sample Hill simulation under our OWN uncapped full-Kelly null (Prop. B.1 generator),
-     confirming 41%-50% of 665-month histories yield Hill >= observed 5.90/7.81/8.38.
-  3. Cross-sectional regressions (Table 4): BOTH OLS beta prices (FM & Shanken t) AND true
-     covariance slopes q = Sigma_F^{-1} pi, unit-covariance restriction diagnostic, regional/global
-     Ken French market factors, 49-Industries control, compounded PCE CCAPM, AND circular
-     block-bootstrap 95% CIs (5,000 resamples, 12/24/60m blocks) for low-minus-high state prices.
-  4. Exact log-flow Fed Z.1 MF-vs-ETF accounting check (start-quarter & end-quarter timing),
-     transparent HKM balance-sheet proxy diagnostics (equity vs. T-bill denominator & pathwise
-     prefix bound H_min = 4.35%), and clean Sensitivity Analysis of Theorem 3.1 (Table 5).
-  5. Nested positive-wealth discrete log-growth decomposition on identical post-burn-in dates
-     (Table 6 / Appendix C): separates constraint loss from estimation loss under one objective.
+Implements every methodological improvement from both independent reviews:
+  1. Corporate credit convexity (Table 3): BAA-AAA tested across w_t, 1/w_t, AND 1/w_t^2
+     (crediting He-Kelly-Manela 2017 squared leverage) in levels, Ex-GFC, 60-lag NW, Merton RV12,
+     AND 12-month differences (showing w=21.0%, 1/w=37.4%, 1/w^2=39.2%); plus BAA-10Y, VIX U-shape,
+     weak equity predictability (NW, Hodrick 1B, Stambaugh, Goyal-Welch OOS), and 5,000-path
+     full-Kelly Hill null simulation.
+  2. Clearing-implied dealer balance-sheet analysis & gap elasticity (Section 4.2, Table 4, Figure 3b):
+     Uses clearing R^B_t = w_{t-1} R^{dlr}_t + (1-w_{t-1}) R_{f,t} (under riskless dealer debt),
+     yielding consistent dealer asset/gap volatility s = 1.47%/yr (matching 23.22% dealer equity vol),
+     clearing-implied H_D1 = 0.053%/yr (34.2% 30y shortfall) and H_prefix = 0.777%/yr (0.9% shortfall),
+     AND QMLE / OLS / rolling-vol estimates of gap-closing elasticity beta (QMLE beta = 0.68,
+     5,000 12m block-bootstrap 95% CI [0.30, 0.98]), alongside broad-market sensitivity scenarios.
+  3. Appendix C diagnostics:
+     - C.1 US & Global 100 cross-sectional pricing (Table 5, Figure 4a): FM & Shanken t, true
+       covariance slopes q = Sigma_F^{-1} pi, unit-q diagnostic, 49 Industries, compounded PCE CCAPM,
+       and 5,000-draw circular 12m block-bootstrap CIs on low-minus-high state risk prices.
+     - C.2 Fed Z.1 open-end MF vs. ETF accounting decomposition (Figure 4b, exact log-flow convention)
+       and household equity share (1952-2026).
+     - C.3 Nested positive-wealth discrete log-growth comparison (Table 6) on identical post-burn-in
+       dates using exact damped Newton for uncapped optima (grad < 1e-12) and tight projected gradient
+       ascent for capped optima (zero insolvencies).
 
 Run: python3 code/sdf/check_empirical_clearing.py
 """
@@ -196,16 +202,13 @@ def fm_shanken(E, F, free_intercept=False):
     resid = mu - pred
     r2_true = 1.0 - float(np.mean(resid**2)) / float(np.var(mu))
     rmse_ann = 12.0 * float(np.sqrt(np.mean(resid**2)))
-    # True covariance slopes q = Sigma_f^{-1} lam (scale-invariant!)
     q_cov = np.linalg.solve(Sigma_f, lam)
-    # Unit covariance restriction diagnostic (q = 1, zero intercept)
     unit_pred = B @ (Sigma_f @ np.ones(K))
     r2_unit = 1.0 - float(np.mean((mu - unit_pred) ** 2)) / float(np.var(mu))
     return 12.0 * gam_bar, t_fm, t_sh, r2_true, rmse_ann, pred * 12.0, mu * 12.0, q_cov, r2_unit, 12.0 * Sigma_f
 
 
 def project_l1_ball(v, r):
-    """Exact Euclidean projection onto {x : ||x||_1 <= r}."""
     if np.sum(np.abs(v)) <= r:
         return v.copy()
     u = np.sort(np.abs(v))[::-1]
@@ -217,39 +220,58 @@ def project_l1_ball(v, r):
     return np.sign(v) * np.maximum(np.abs(v) - theta, 0.0)
 
 
-def fit_discrete_log_tilt(E_mat, Rm_vec, L_cap=None, l2_reg=0.0, max_iter=400):
-    """
-    Maximize exact concave discrete excess log-growth:
-      (12/T) * sum_t log(1 + d^T E_t / Rm_t) - 0.5 * l2_reg * ||d||^2
-    subject to ||d||_1 <= L_cap - 1 (when L_cap is set) and strictly positive gross wealth (1 + d^T E_t/Rm_t > 0.02).
-    """
-    X = E_mat / Rm_vec[:, None]  # relative excess returns d^T X_t
+def fit_uncapped_newton(E_mat, Rm_vec):
+    """Exact damped Newton solver for unconstrained strictly concave discrete log-growth."""
+    X = E_mat / Rm_vec[:, None]
     T, N = X.shape
     d = np.zeros(N)
-    r_ball = None if L_cap is None else (L_cap - 1.0)
-    # Use backtracking projected gradient ascent (globally convergent on smooth strictly concave objective)
-    step = 1.0
+    for _ in range(100):
+        den = 1.0 + X @ d
+        val = float(np.mean(np.log(den)))
+        inv = 1.0 / den
+        g = (X.T @ inv) / T
+        if np.linalg.norm(g) < 1e-11:
+            break
+        H = (X.T * (inv**2)) @ X / T + 1e-12 * np.eye(N)
+        step = np.linalg.solve(H, g)
+        alpha = 1.0
+        while alpha > 1e-12:
+            cand = d + alpha * step
+            cden = 1.0 + X @ cand
+            if np.min(cden) > 1e-6 and float(np.mean(np.log(cden))) >= val - 1e-13:
+                d = cand
+                break
+            alpha *= 0.5
+    den = 1.0 + X @ d
+    grad_norm = float(np.linalg.norm((X.T @ (1.0 / den)) / T))
+    assert grad_norm < 1e-10, f"Newton failed to converge: grad={grad_norm}"
+    return d, 12.0 * float(np.mean(np.log(den))), grad_norm
+
+
+def fit_capped_log_tilt(E_mat, Rm_vec, L_cap, max_iter=800):
+    """Projected gradient ascent on smooth strictly concave discrete log-growth over ||d||_1 <= L_cap - 1."""
+    X = E_mat / Rm_vec[:, None]
+    T, N = X.shape
+    d = np.zeros(N)
+    r_ball = L_cap - 1.0
+    step = 2.0
     for _ in range(max_iter):
         denom = 1.0 + X @ d
-        val = float(np.mean(np.log(denom))) - 0.5 * l2_reg * float(d @ d)
-        grad = (X.T @ (1.0 / denom)) / T - l2_reg * d
-        # Line search
+        val = float(np.mean(np.log(denom)))
+        grad = (X.T @ (1.0 / denom)) / T
         cur_step = step
         accepted = False
-        for _ in range(25):
-            cand = d + cur_step * grad
-            if r_ball is not None:
-                cand = project_l1_ball(cand, r_ball)
+        for _ in range(30):
+            cand = project_l1_ball(d + cur_step * grad, r_ball)
             cden = 1.0 + X @ cand
             if np.min(cden) > 0.02:
-                cval = float(np.mean(np.log(cden))) - 0.5 * l2_reg * float(cand @ cand)
-                if cval >= val - 1e-12:
-                    if np.linalg.norm(cand - d) < 1e-9:
+                cval = float(np.mean(np.log(cden)))
+                if cval >= val - 1e-13:
+                    if np.linalg.norm(cand - d) < 1e-11:
                         d = cand
-                        accepted = True
                         return d, 12.0 * cval
                     d = cand
-                    step = min(cur_step * 1.4, 20.0)
+                    step = min(cur_step * 1.5, 50.0)
                     accepted = True
                     break
             cur_step *= 0.5
@@ -299,6 +321,26 @@ def simulate_hill_null(w_data, s, n, upper, nu=0.02, draws=5000):
     return out
 
 
+def qmle_gap_elasticity(rb, wp):
+    """Gaussian QMLE for r^B_t ~ N(0, c^2 w_{t-1}^{2 beta}) via exact Newton."""
+    lw = np.log(wp)
+    r2 = rb**2
+    mlw = float(np.mean(lw))
+    b = 0.7
+    for _ in range(20):
+        wt = r2 * np.exp(-2.0 * b * lw)
+        s0 = float(np.sum(wt))
+        s1 = float(np.sum(wt * lw))
+        s2 = float(np.sum(wt * lw**2))
+        g = mlw - s1 / s0
+        h = 2.0 * (s2 / s0 - (s1 / s0) ** 2)
+        b -= g / h
+        if abs(g) < 1e-12:
+            break
+    c_hat = math.sqrt(12.0 * float(np.mean(r2 * np.exp(-2.0 * b * lw))))
+    return b, c_hat
+
+
 def main():
     lines = []
 
@@ -316,9 +358,9 @@ def main():
     log(f"HKM monthly loaded: {hkm_d[0]}..{hkm_d[-1]} ({len(hkm_d)} mos), duplicate rows deduplicated: {len(hkm_dups)}")
 
     # ==================================================================
-    # PART 1: TIME-SERIES HORSE RACES & FINITE-SAMPLE HILL DIAGNOSTIC
+    # PART 1: CREDIT SPREAD CONVEXITY (w, 1/w, 1/w^2), VOLATILITY, PREDICTABILITY & HILL
     # ==================================================================
-    log("\n=== PART 1: TIME-SERIES CREDIT, VOLATILITY & PREDICTABILITY (TABLE 3) ===")
+    log("\n=== PART 1: CREDIT CONVEXITY, VOLATILITY, PREDICTABILITY & HILL (TABLE 3) ===")
     baa_y = load_fred_eom("data/sdf/empirical/fred_baa.csv")
     aaa_y = load_fred_eom("data/sdf/empirical/fred_aaa.csv")
     defsp = {ym: baa_y[ym] - aaa_y[ym] for ym in set(baa_y) & set(aaa_y)}
@@ -333,7 +375,7 @@ def main():
     rf_hf = x3[np.searchsorted(d3, c_hf), 3]
     rv12_map = {c_hf[t]: math.sqrt(12.0 * np.var(mkt_hf[max(0, t - 11) : t + 1])) for t in range(len(c_hf))}
 
-    def run_level_horse(label, smap, ex_gfc=False, nw_lags=12, ctrl_rv=False):
+    def run_convex_horse(label, smap, ex_gfc=False, nw_lags=12, extra=False):
         cm = np.array(sorted(set(hkm_d) & set(smap)))
         if ex_gfc:
             cm = cm[(cm < 200801) | (cm > 200912)]
@@ -341,29 +383,34 @@ def main():
         y = np.array([smap[d] for d in cm])
         _, _, tl, r2l = nw_ols(y, np.column_stack([np.ones(len(y)), w]), lags=nw_lags)
         _, _, ti, r2i = nw_ols(y, np.column_stack([np.ones(len(y)), 1.0 / w]), lags=nw_lags)
+        _, _, t2, r22 = nw_ols(y, np.column_stack([np.ones(len(y)), 1.0 / w**2]), lags=nw_lags)
         _, _, tj, r2j = nw_ols(y, np.column_stack([np.ones(len(y)), w, 1.0 / w]), lags=nw_lags)
         q10, q80 = np.percentile(w, [10, 80])
-        log(f"  {label:<38} (N={len(y):3d}): Lin R2={100*r2l:5.1f}% (t={tl[1]:5.2f}) | 1/w R2={100*r2i:5.1f}% (t={ti[1]:5.2f}) | "
-            f"Joint t_w={tj[1]:+6.2f}, t_1/w={tj[2]:+6.2f}, R2={100*r2j:5.1f}% | p10/p80={np.mean(y[w<=q10]):.2f}/{np.mean(y[w>=q80]):.2f}")
-        if ctrl_rv:
+        log(f"  {label:<34} (N={len(y):3d}): w={100*r2l:5.1f}% ({tl[1]:+5.2f}) | 1/w={100*r2i:5.1f}% ({ti[1]:+5.2f}) | "
+            f"1/w^2={100*r22:5.1f}% ({t2[1]:+5.2f}) | Joint(w,1/w) t=({tj[1]:+5.2f},{tj[2]:+5.2f}) R2={100*r2j:5.1f}% | p10/p80={np.mean(y[w<=q10]):.2f}/{np.mean(y[w>=q80]):.2f}")
+        if extra:
             rv = np.array([rv12_map[d] for d in cm])
-            _, _, tr, r2r = nw_ols(y, np.column_stack([np.ones(len(y)), 1.0 / w, rv]), lags=nw_lags)
-            _, _, trj, r2rj = nw_ols(y, np.column_stack([np.ones(len(y)), w, 1.0 / w, rv]), lags=nw_lags)
-            log(f"    + Merton RV12: 1/w+RV R2={100*r2r:5.1f}% (t_1/w={tr[1]:+5.2f}, t_RV={tr[2]:+5.2f}) | "
-                f"Joint+RV t_w={trj[1]:+5.2f}, t_1/w={trj[2]:+5.2f}, t_RV={trj[3]:+5.2f}, R2={100*r2rj:5.1f}%")
+            _, _, tr1, r2r1 = nw_ols(y, np.column_stack([np.ones(len(y)), 1.0 / w, rv]), lags=nw_lags)
+            _, _, tr2, r2r2 = nw_ols(y, np.column_stack([np.ones(len(y)), 1.0 / w**2, rv]), lags=nw_lags)
+            log(f"    + Merton RV12: 1/w+RV R2={100*r2r1:5.1f}% (t_1/w={tr1[1]:+5.2f}, t_RV={tr1[2]:+5.2f}) | "
+                f"1/w^2+RV R2={100*r2r2:5.1f}% (t_1/w^2={tr2[1]:+5.2f}, t_RV={tr2[2]:+5.2f})")
             dy12 = y[12:] - y[:-12]
             dw12 = w[12:] - w[:-12]
             diw12 = (1.0 / w[12:]) - (1.0 / w[:-12])
-            _, _, td, r2d = nw_ols(dy12, np.column_stack([np.ones(len(dy12)), diw12]), lags=12)
+            diw212 = (1.0 / w[12:] ** 2) - (1.0 / w[:-12] ** 2)
+            _, _, tdw, r2dw = nw_ols(dy12, np.column_stack([np.ones(len(dy12)), dw12]), lags=12)
+            _, _, tdi, r2di = nw_ols(dy12, np.column_stack([np.ones(len(dy12)), diw12]), lags=12)
+            _, _, td2, r2d2 = nw_ols(dy12, np.column_stack([np.ones(len(dy12)), diw212]), lags=12)
             _, _, tdj, r2dj = nw_ols(dy12, np.column_stack([np.ones(len(dy12)), dw12, diw12]), lags=12)
-            log(f"    12m Diff (N={len(dy12)}): d(1/w) R2={100*r2d:5.1f}% (t={td[1]:+5.2f}) | Joint t_dw={tdj[1]:+5.2f}, t_d1/w={tdj[2]:+5.2f}, R2={100*r2dj:5.1f}%")
+            log(f"    12m Diff (N={len(dy12)}): dw={100*r2dw:5.1f}% ({tdw[1]:+5.2f}) | d(1/w)={100*r2di:5.1f}% ({tdi[1]:+5.2f}) | "
+                f"d(1/w^2)={100*r2d2:5.1f}% ({td2[1]:+5.2f}) | Joint(dw,d1/w) t=({tdj[1]:+5.2f},{tdj[2]:+5.2f}) R2={100*r2dj:5.1f}%")
 
-    run_level_horse("BAA-AAA Default Spread (1970-2025)", defsp, ex_gfc=False, nw_lags=12, ctrl_rv=True)
-    run_level_horse("BAA-AAA Default Spread (Ex-GFC)", defsp, ex_gfc=True, nw_lags=12)
-    run_level_horse("BAA-AAA Default Spread (NW 60 lags)", defsp, ex_gfc=False, nw_lags=60)
-    run_level_horse("BAA-10Y Credit Spread (1970-2025)", baa10, ex_gfc=False, nw_lags=12)
-    run_level_horse("CBOE VIX (1990-2025)", vix, ex_gfc=False, nw_lags=12)
-    run_level_horse("CBOE VIX (Ex-GFC)", vix, ex_gfc=True, nw_lags=12)
+    run_convex_horse("BAA-AAA Default Spread (1970-25)", defsp, ex_gfc=False, nw_lags=12, extra=True)
+    run_convex_horse("BAA-AAA, Ex-GFC", defsp, ex_gfc=True, nw_lags=12)
+    run_convex_horse("BAA-AAA, NW 60 lags", defsp, ex_gfc=False, nw_lags=60)
+    run_convex_horse("BAA-10Y Spread (1970-25)", baa10, ex_gfc=False, nw_lags=12)
+    run_convex_horse("CBOE VIX (1990-25)", vix, ex_gfc=False, nw_lags=12)
+    run_convex_horse("CBOE VIX, Ex-GFC", vix, ex_gfc=True, nw_lags=12)
 
     cm_v = np.array(sorted(set(hkm_d) & set(vix)))
     w_v = hkm_v[np.searchsorted(hkm_d, cm_v), 0]
@@ -382,42 +429,32 @@ def main():
         y = np.array([np.sum(mkt_hf[t + 1 : t + 1 + h]) for t in range(len(mkt_hf) - h)]) * (12.0 / h)
         wt = w_hf[:-h]
         iwt = 1.0 / wt
+        iwt2 = 1.0 / (wt**2)
         _, _, tl, r2l = nw_ols(y, np.column_stack([np.ones(len(y)), wt]), lags=h)
         _, _, ti, r2i = nw_ols(y, np.column_stack([np.ones(len(y)), iwt]), lags=h)
-        _, _, tj, r2j = nw_ols(y, np.column_stack([np.ones(len(y)), wt, iwt]), lags=h)
+        _, _, t2, r22 = nw_ols(y, np.column_stack([np.ones(len(y)), iwt2]), lags=h)
         _, t_hod_l = hodrick_1b_tstat(mkt_hf, w_hf, h)
         _, t_hod_i = hodrick_1b_tstat(mkt_hf, 1.0 / w_hf, h)
         oos_l = goyal_welch_oos(mkt_hf, w_hf, h, burn=180)
         oos_i = goyal_welch_oos(mkt_hf, 1.0 / w_hf, h, burn=180)
-        log(f"  {h:2d}m Fwd US Equity (N={len(y)}): Lin w R2={100*r2l:5.1f}% (NW={tl[1]:+5.2f}, Hod={t_hod_l:+5.2f}, OOS={100*oos_l:+6.2f}%) | "
-            f"1/w R2={100*r2i:5.1f}% (NW={ti[1]:+5.2f}, Hod={t_hod_i:+5.2f}, OOS={100*oos_i:+6.2f}%) | Joint t_w={tj[1]:+5.2f}, t_1/w={tj[2]:+5.2f}, R2={100*r2j:5.1f}%")
+        log(f"  {h:2d}m Fwd US Equity (N={len(y)}): w={100*r2l:5.1f}% (NW={tl[1]:+5.2f}, Hod={t_hod_l:+5.2f}, OOS={100*oos_l:+6.2f}%) | "
+            f"1/w={100*r2i:5.1f}% (NW={ti[1]:+5.2f}, Hod={t_hod_i:+5.2f}, OOS={100*oos_i:+6.2f}%) | 1/w^2={100*r22:5.1f}% (NW={t2[1]:+5.2f})")
 
-    # Save Figure 3a (quintiles) and 3b (BAA-AAA decile bins)
-    fwd12_m = np.array([np.sum(mkt_hf[t + 1 : t + 13]) for t in range(len(mkt_hf) - 12)])
-    fwd12_d = np.array([np.sum((rint_hf - rf_hf)[t + 1 : t + 13]) for t in range(len(mkt_hf) - 12)])
-    wf = w_hf[:-12]
-    qs = np.percentile(wf, [0, 20, 40, 60, 80, 100])
-    with open(OUT / "fig_fc_quintiles.dat", "w") as f:
-        f.write("q w_mid ret12 sr12 dlr12\n")
-        for k in range(5):
-            mask = (wf >= qs[k]) & (wf <= qs[k + 1] if k == 4 else wf < qs[k + 1])
-            wm, mm, sm, md = float(np.median(wf[mask])), float(np.mean(fwd12_m[mask])), float(np.std(fwd12_m[mask])), float(np.mean(fwd12_d[mask]))
-            f.write(f"{k+1} {100*wm:.2f} {100*mm:.2f} {mm/sm:.3f} {100*md:.2f}\n")
-
+    # Save Figure 3a: BAA-AAA deciles vs linear 1/w and quadratic 1/w^2 fits
     c_cr = np.array(sorted(set(hkm_d) & set(defsp)))
     w_cr = hkm_v[np.searchsorted(hkm_d, c_cr), 0]
     inv_w_cr = 1.0 / w_cr
     sp_cr = np.array([defsp[d] for d in c_cr])
-    b_cr, _, _, _ = nw_ols(sp_cr, np.column_stack([np.ones(len(sp_cr)), inv_w_cr]), lags=12)
+    b_cr1, _, _, _ = nw_ols(sp_cr, np.column_stack([np.ones(len(sp_cr)), inv_w_cr]), lags=12)
+    b_cr2, _, _, _ = nw_ols(sp_cr, np.column_stack([np.ones(len(sp_cr)), inv_w_cr**2]), lags=12)
     decs = np.percentile(inv_w_cr, np.linspace(0, 100, 11))
     with open(OUT / "fig_fc_credit_bins.dat", "w") as f:
-        f.write("inv_w sp_mean sp_fit\n")
+        f.write("inv_w sp_mean sp_fit sp_fit2\n")
         for k in range(10):
             mask = (inv_w_cr >= decs[k]) & (inv_w_cr <= decs[k + 1] if k == 9 else inv_w_cr < decs[k + 1])
             xm_v = float(np.mean(inv_w_cr[mask]))
-            f.write(f"{xm_v:.3f} {float(np.mean(sp_cr[mask])):.4f} {float(b_cr[0] + b_cr[1] * xm_v):.4f}\n")
+            f.write(f"{xm_v:.3f} {float(np.mean(sp_cr[mask])):.4f} {float(b_cr1[0] + b_cr1[1] * xm_v):.4f} {float(b_cr2[0] + b_cr2[1] * xm_v**2):.4f}\n")
 
-    # Finite-sample Hill null simulation (5,000 draws from Prop. B.1 uncapped full-Kelly tree)
     log("\n  Finite-sample Hill simulation under uncapped full-Kelly null (Prop. B.1, T=665m, 5000 paths):")
     for tag, s_sim, n_g, up_g in [("Paper tree (s=6.4%)", 0.064, 600, 0.86), ("Mean-matched tree (s=0.836%)", 0.008358, 1200, 0.25)]:
         res_h = simulate_hill_null(w_hf, s_sim, n_g, up_g, nu=0.02, draws=5000)
@@ -425,9 +462,89 @@ def main():
             log(f"    {tag:<30} top {int(100*frac):2d}%: obs={obs:.2f}, null med={med:.2f} [95%: {ci[0]:.2f}, {ci[1]:.2f}], P(sim>=obs)={100*pval:.1f}%")
 
     # ==================================================================
-    # PART 2: CROSS-SECTIONAL ASSOCIATIONS, COVARIANCE SLOPES & STATE DIFFERENCE
+    # PART 2: CLEARING-IMPLIED DEALER VOLATILITY, GAP ELASTICITY & TABLE 4 SENSITIVITY
     # ==================================================================
-    log("\n=== PART 2: CROSS-SECTIONAL ASSOCIATIONS & STRUCTURAL DIAGNOSTICS (TABLE 4) ===")
+    log("\n=== PART 2: CLEARING-IMPLIED DEALER BALANCE SHEET, GAP ELASTICITY & TABLE 4 ===")
+    w_prev = w_hf[:-1]
+    w_mean_hkm = float(np.mean(w_hf))
+    dlr_ex = rint_hf - rf_hf
+    vol_dlr_eq = math.sqrt(12.0) * float(np.std(dlr_ex, ddof=1))
+    # Clearing with riskless dealer debt: R^B_t = w_{t-1} R^{dlr}_t + (1 - w_{t-1}) R_{f,t}
+    r_B_ex = w_prev * dlr_ex[1:]
+    vol_B = math.sqrt(12.0) * float(np.std(r_B_ex, ddof=1))
+    R_B = 1.0 + rf_hf[1:] + r_B_ex
+    R_E = 1.0 + rint_hf[1:]
+    dA_B = np.log(R_E) - np.log(R_B) - np.diff(np.log(w_hf))
+    q10_w = float(np.percentile(w_prev, 10))
+    w_med_d1 = float(np.median(w_prev[w_prev <= q10_w]))
+    nu_B = 12.0 * float(np.mean(dA_B))
+    H_d1_B = -12.0 * float(np.mean(dA_B[w_prev <= q10_w])) / (1.0 / w_med_d1 - 1.0)
+    H_pref_B = float(np.max(-12.0 * np.cumsum(dA_B) / np.cumsum(1.0 / w_prev - 1.0)))
+
+    log(f"  HKM dealer equity excess vol: {100*vol_dlr_eq:.2f}%/yr (mean w = {100*w_mean_hkm:.2f}%)")
+    log(f"  Clearing-implied dealer asset/gap vol (riskless debt): s = {100*vol_B:.2f}%/yr")
+    log(f"  Clearing-implied dealer flows: uncond nu = {100*nu_B:+.2f}%/yr, H_D1 = {100*H_d1_B:.3f}%/yr, H_prefix = {100*H_pref_B:.3f}%/yr")
+
+    # Gap-closing elasticity beta for s(w) ~ c * w^beta
+    b_qmle, c_qmle = qmle_gap_elasticity(r_B_ex, w_prev)
+    rng = np.random.default_rng(42)
+    n_b = len(r_B_ex)
+    bs_b = np.empty(5000)
+    for j in range(5000):
+        starts = rng.integers(0, n_b, size=(math.ceil(n_b / 12), 1))
+        idx = ((starts + np.arange(12)) % n_b).ravel()[:n_b]
+        bs_b[j], _ = qmle_gap_elasticity(r_B_ex[idx], w_prev[idx])
+    ci_qmle = np.percentile(bs_b, [2.5, 97.5])
+    ok_rb = np.abs(r_B_ex) > 0
+    b_ols, se_ols, _, _ = nw_ols(np.log(np.abs(r_B_ex[ok_rb])), np.column_stack([np.ones(np.sum(ok_rb)), np.log(w_prev[ok_rb])]), lags=12)
+    rv_B = np.array([math.sqrt(12.0 * np.mean(r_B_ex[max(0, t - 11) : t + 1] ** 2)) for t in range(len(r_B_ex))])
+    b_rv, se_rv, _, _ = nw_ols(np.log(rv_B[11:]), np.column_stack([np.ones(len(rv_B) - 11), np.log(w_prev[11:])]), lags=12)
+    log(f"  Dealer gap elasticity beta:")
+    log(f"    Gaussian QMLE:    beta = {b_qmle:.3f} [5000 12m block-boot 95% CI: {ci_qmle[0]:.2f}, {ci_qmle[1]:.2f}]")
+    log(f"    OLS log|r_B|:     beta = {b_ols[1]:.3f} [NW 12-lag 95% CI: {b_ols[1]-1.96*se_ols[1]:.2f}, {b_ols[1]+1.96*se_ols[1]:.2f}]")
+    log(f"    Rolling 12m RV_B: beta = {b_rv[1]:.3f} [NW 12-lag 95% CI: {b_rv[1]-1.96*se_rv[1]:.2f}, {b_rv[1]+1.96*se_rv[1]:.2f}]")
+
+    # Save Figure 3b: Dealer gap vol s_t vs w_t across 10 deciles (log-log plot!)
+    d_w = np.percentile(w_prev, np.linspace(0, 100, 11))
+    s_at_mean = c_qmle * (w_mean_hkm**b_qmle)
+    with open(OUT / "fig_fc_dealer_elast.dat", "w") as f:
+        f.write("w_pct s_emp s_qmle s_unif s_crit\n")
+        for k in range(10):
+            mask = (w_prev >= d_w[k]) & (w_prev <= d_w[k + 1] if k == 9 else w_prev < d_w[k + 1])
+            wm = float(np.mean(w_prev[mask]))
+            sm = math.sqrt(12.0 * float(np.mean(r_B_ex[mask] ** 2)))
+            sq = c_qmle * (wm**b_qmle)
+            su = s_at_mean
+            sc = s_at_mean * (wm / w_mean_hkm)
+            f.write(f"{100*wm:.3f} {100*sm:.4f} {100*sq:.4f} {100*su:.4f} {100*sc:.4f}\n")
+
+    # Table 4: Consistent Sensitivity Analysis of Theorem 3.1
+    log("\n  === TABLE 4: CONSISTENT SENSITIVITY ANALYSIS OF THEOREM 3.1 ===")
+    sens_rows = [
+        ("Dealer clearing vol, D1 mean H", w_mean_hkm, vol_B, H_d1_B),
+        ("Dealer clearing vol, H = 0.20%", w_mean_hkm, vol_B, 0.0020),
+        ("Dealer clearing vol, prefix H_prefix", w_mean_hkm, vol_B, H_pref_B),
+        ("Broad market, slow H = 0.5%", 0.300, 0.100, 0.005),
+        ("Broad market, moderate H = 1.0%", 0.300, 0.100, 0.010),
+        ("Broad market, faster H = 3.0%", 0.300, 0.100, 0.030),
+        ("High-gap market, slow H = 0.5%", 0.300, 0.160, 0.005),
+    ]
+    for lbl, w0, sv, Hv in sens_rows:
+        k = 1.0 + 2.0 * Hv / (sv**2)
+        g10 = G_k(w0, sv**2 * 10.0, k)
+        g30 = G_k(w0, sv**2 * 30.0, k)
+        log(f"    {lbl:<38}: w0={100*w0:4.1f}%, s={100*sv:5.2f}%, H={100*Hv:5.3f}%, k={k:5.2f} | 10y={100*g10:5.1f}%, 30y={100*g30:5.1f}%, Shortfall30y={100*(1-g30):5.1f}%")
+
+    # Update Figure 2b: critical power-law speed h_crit = s^2/(2w) with consistent dealer s = 1.47%
+    with open(OUT / "fig_fc_threshold.dat", "w") as f:
+        f.write("w h_dlr h_eq10 h_spec16\n")
+        for w in [0.02, 0.025, 0.035, 0.05, 0.075, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40]:
+            f.write(f"{100*w:.2f} {100*vol_B**2/(2*w):.4f} {100*0.100**2/(2*w):.4f} {100*0.160**2/(2*w):.4f}\n")
+
+    # ==================================================================
+    # PART 3 (APPENDIX C.1 & C.2): CROSS-SECTIONAL DIAGNOSTICS & Z.1 DECOMPOSITION
+    # ==================================================================
+    log("\n=== PART 3 (APPENDIX C.1): CROSS-SECTIONAL ASSOCIATIONS & STATE BOOTSTRAP (TABLE 5) ===")
     deu, _, xeu = load_ff_monthly("data/sdf/empirical/Europe_3_Factors.csv")
     djp, _, xjp = load_ff_monthly("data/sdf/empirical/Japan_3_Factors.csv")
     dap, _, xap = load_ff_monthly("data/sdf/empirical/Asia_Pacific_ex_Japan_3_Factors.csv")
@@ -501,8 +618,7 @@ def main():
         for p_v, r_v in zip(pred100, mu100):
             f.write(f"{100*p_v:.3f} {100*r_v:.3f}\n")
 
-    # Circular block bootstrap (5,000 draws, 12m blocks) for low-minus-high state difference
-    log("\n  Exploratory State-Difference Block Bootstrap (5,000 circular 12m blocks, refitting median & both passes):")
+    log("\n  Exploratory State-Difference Block Bootstrap (5,000 circular 12m blocks):")
     def fast_pi_w(E_sub, F_sub):
         x = F_sub - F_sub.mean(0)
         y = E_sub.mean(0) * 12.0
@@ -518,11 +634,11 @@ def main():
         lo_m = lag <= np.median(lag)
         p_lo, p_hi = fast_pi_w(Es[lo_m], Fs[lo_m]), fast_pi_w(Es[~lo_m], Fs[~lo_m])
         diff_pt = 100.0 * (p_lo - p_hi)
-        rng = np.random.default_rng(20261228 + 12)
+        rng_s = np.random.default_rng(20261228 + 12)
         n = len(lag)
         deltas = np.empty(5000)
         for j in range(5000):
-            starts = rng.integers(0, n, size=(math.ceil(n / 12), 1))
+            starts = rng_s.integers(0, n, size=(math.ceil(n / 12), 1))
             idx = ((starts + np.arange(12)) % n).ravel()[:n]
             l_b = lag[idx]
             m_b = l_b <= np.median(l_b)
@@ -550,10 +666,8 @@ def main():
     gam_cc = lam_cc / float(np.var(dc_v, ddof=1))
     log(f"  Quarterly Compounded PCE CCAPM ({cqs[0]}..{cqs[-1]}, {len(cqs)} qtrs): R2_0={100*r2_cc0:.1f}%, implied gamma={gam_cc:.1f}")
 
-    # ==================================================================
-    # PART 3: EXACT LOG-FLOW Z.1 CHECK, PROXY DIAGNOSTICS & SENSITIVITY TABLE 5
-    # ==================================================================
-    log("\n=== PART 3: Z.1 ACCOUNTING CHECK & VALUATION-BOUND SENSITIVITY (TABLE 5) ===")
+    # Fed Z.1 Accounting Decomposition (Appendix C.2)
+    log("\n=== PART 3b (APPENDIX C.2): FED Z.1 EQUITY-HOLDINGS ACCOUNTING DECOMPOSITION ===")
     etf_l = load_fred_quarterly("data/sdf/empirical/fred_etf_eq_lvl.csv")
     mf_l = load_fred_quarterly("data/sdf/empirical/fred_mf_eq_lvl.csv")
     etf_fu = load_fred_quarterly("data/sdf/empirical/fred_etf_eq_flow.csv")
@@ -566,15 +680,13 @@ def main():
     T_z = (len(z_dates) - 1) / 4.0
     mf_sh = a_z / (a_z + p_z)
     drift_mf = math.log(mf_sh[-1] / mf_sh[0]) / T_z
-    # Exact log-flow convention (Review p. 2 & p. 6):
-    #   end-of-quarter flows: R_t = (W_t - F_t)/W_{t-1}, dA_t = log(1 - F^a_t/W^a_t) - log(1 - F^m_t/W^m_t)
-    #   start-of-quarter flows: R_t = W_t/(W_{t-1} + F_t)
     g_end = 4.0 * float(np.mean(np.log((a_z[1:] - fa_z[1:]) / a_z[:-1]) - np.log((a_z[1:] + p_z[1:] - fa_z[1:] - fp_z[1:]) / (a_z[:-1] + p_z[:-1]))))
     g_start = 4.0 * float(np.mean(np.log(a_z[1:] / (a_z[:-1] + fa_z[1:])) - np.log((a_z[1:] + p_z[1:]) / (a_z[:-1] + p_z[:-1] + fa_z[1:] + fp_z[1:]))))
     nu_end = 4.0 * float(np.mean(np.log(1.0 - fa_z[1:] / a_z[1:]) - np.log(1.0 - (fa_z[1:] + fp_z[1:]) / (a_z[1:] + p_z[1:]))))
+    assert abs((drift_mf + nu_end) - g_end) < 1e-12
     log(f"  Fed Z.1 Open-End MF vs ETF ({z_dates[0]}..{z_dates[-1]}, {len(z_dates)-1} qtrs = {T_z:.2f}y, combined=${(a_z[-1]+p_z[-1])/1e6:.2f}T):")
-    log(f"    MF share: {100*mf_sh[0]:.1f}% -> {100*mf_sh[-1]:.1f}%, log-share drift = {100*drift_mf:.3f}%/yr")
-    log(f"    Exact log-flow outflow nu_end = {100*nu_end:+.3f}%/yr -> implied relative growth: {100*g_end:+.3f}%/yr (end-qtr), {100*g_start:+.3f}%/yr (start-qtr)")
+    log(f"    MF share: {100*mf_sh[0]:.1f}% -> {100*mf_sh[-1]:.1f}%, log-share drift = {100*drift_mf:.3f}%/yr, log-flow outflow = {100*nu_end:+.3f}%/yr")
+    log(f"    Algebraic implied relative return (end-qtr / start-qtr): {100*g_end:+.3f}%/yr / {100*g_start:+.3f}%/yr")
 
     hh = load_fred_quarterly("data/sdf/empirical/fred_hh_eq_share.csv")
     hh_q_dates = sorted(d for d in hh if d >= "1952-01-01")
@@ -590,63 +702,15 @@ def main():
             else:
                 f.write(f"{yr:.3f} {hh[d]:.2f} nan\n")
 
-    # HKM balance-sheet proxy diagnostics (transparently comparing equity vs T-bill denominator & prefix bound!)
-    w_prev = w_hf[:-1]
-    q10_w = float(np.percentile(w_prev, 10))
-    w_med_d1 = float(np.median(w_prev[w_prev <= q10_w]))
-    w_mean_hkm = float(np.mean(w_hf))
-    for b_lbl, base_ret in [("US Equity proxy", rf_hf + mkt_hf), ("T-Bill sensitivity", rf_hf)]:
-        dA = np.log1p(rint_hf[1:]) - np.log1p(base_ret[1:]) - np.diff(np.log(w_hf))
-        H_d1 = -12.0 * float(np.mean(dA[w_prev <= q10_w])) / (1.0 / w_med_d1 - 1.0)
-        H_pref = float(np.max(-12.0 * np.cumsum(dA) / np.cumsum(1.0 / w_prev - 1.0)))
-        log(f"  HKM Proxy ({b_lbl:<18}): uncond nu={100*12*np.mean(dA):+.2f}%/yr, D1 mean H={100*H_d1:.3f}%/yr, min prefix H={100*H_pref:.3f}%/yr")
-        if b_lbl == "US Equity proxy":
-            H_d1_eq, H_pref_eq = H_d1, H_pref
-
-    # Sensitivity Analysis Table 5 (stipulated w0, s_floor, H -> lower bound 1 - G_k on valuation shortfall)
-    log("\n  === TABLE 5: SENSITIVITY ANALYSIS OF THEOREM 3.1 VALUATION BOUND ===")
-    sens_rows = [
-        ("Dealer-scale w0, low H (D1 proxy)", w_mean_hkm, 0.060, H_d1_eq),
-        ("Dealer-scale w0, prefix-covering H", w_mean_hkm, 0.060, H_pref_eq),
-        ("Dealer-scale w0, rapid H = 10%", w_mean_hkm, 0.060, 0.100),
-        ("Dealer-scale w0, s = 8%, prefix H", w_mean_hkm, 0.080, H_pref_eq),
-        ("Broad-market w0 = 30%, s = 10%, H = 0.5%", 0.300, 0.100, 0.005),
-        ("Broad-market w0 = 30%, s = 10%, H = 1.0%", 0.300, 0.100, 0.010),
-        ("Broad-market w0 = 30%, s = 10%, H = 3.0%", 0.300, 0.100, 0.030),
-        ("High-gap market w0 = 30%, s = 16%, H = 0.5%", 0.300, 0.160, 0.005),
-    ]
-    for lbl, w0, sv, Hv in sens_rows:
-        k = 1.0 + 2.0 * Hv / (sv**2)
-        g10 = G_k(w0, sv**2 * 10.0, k)
-        g30 = G_k(w0, sv**2 * 30.0, k)
-        log(f"    {lbl:<44}: w0={100*w0:4.1f}%, s={100*sv:4.1f}%, H={100*Hv:5.2f}%, k={k:5.2f} | 10y={100*g10:5.1f}%, 30y={100*g30:5.1f}%, Shortfall30y={100*(1-g30):5.1f}%")
-
-    # Update Figure 2a (sensitivity curves) & 2b (critical speed curves h_crit = s^2/(2w))
-    with open(OUT / "fig_fc_bound.dat", "w") as f:
-        f.write("T g_dlr_lo g_dlr_pref g_eq10 g_spec16\n")
-        for T in [0.5, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50]:
-            g1 = G_k(w_mean_hkm, 0.060**2 * T, 1.0 + 2 * H_d1_eq / 0.060**2)
-            g2 = G_k(w_mean_hkm, 0.060**2 * T, 1.0 + 2 * H_pref_eq / 0.060**2)
-            g3 = G_k(0.300, 0.100**2 * T, 1.0 + 2 * 0.010 / 0.100**2)
-            g4 = G_k(0.300, 0.160**2 * T, 1.0 + 2 * 0.005 / 0.160**2)
-            f.write(f"{T:.1f} {100*g1:.3f} {100*g2:.3f} {100*g3:.3f} {100*g4:.3f}\n")
-
-    with open(OUT / "fig_fc_threshold.dat", "w") as f:
-        f.write("w h_dlr6 h_eq10 h_spec16\n")
-        for w in [0.02, 0.025, 0.035, 0.05, 0.075, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40]:
-            f.write(f"{100*w:.2f} {100*0.060**2/(2*w):.3f} {100*0.100**2/(2*w):.3f} {100*0.160**2/(2*w):.3f}\n")
-
     # ==================================================================
-    # PART 4: NESTED POSITIVE-WEALTH DISCRETE LOG-GROWTH COMPARISON (TABLE 6)
-    # Identical post-burn-in evaluation dates, ONE discrete log-growth objective!
+    # PART 4 (APPENDIX C.3): EXACT NEWTON NESTED LOG-GROWTH DECOMPOSITION (TABLE 6)
     # ==================================================================
-    log("\n=== PART 4: NESTED POSITIVE-WEALTH LOG-GROWTH DECOMPOSITION (IDENTICAL OOS DATES) ===")
+    log("\n=== PART 4 (APPENDIX C.3): EXACT NEWTON NESTED LOG-GROWTH DECOMPOSITION (TABLE 6) ===")
     def run_nested(label, dates_u, E_u, mkt_u, rf_u, burn=120):
         Rm_u = 1.0 + rf_u + mkt_u
         T_all, N_u = E_u.shape
         E_eval, Rm_eval = E_u[burn:], Rm_u[burn:]
         T_ev = len(E_eval)
-        # Full-sample quadratic on IDENTICAL evaluation dates
         mu_e = 12.0 * np.mean(E_eval, axis=0)
         C_e = 12.0 * np.cov(E_eval, rowvar=False)
         cm_e = np.array([12.0 * np.cov(E_eval[:, j], mkt_u[burn:])[0, 1] for j in range(N_u)])
@@ -655,26 +719,26 @@ def main():
         else:
             gap_e = mu_e - cm_e
             th2 = float(gap_e @ np.linalg.solve(C_e + 1e-10 * np.eye(N_u), gap_e))
-        # In-sample nested positive-wealth discrete log-growth on IDENTICAL dates
-        _, is_un = fit_discrete_log_tilt(E_eval, Rm_eval, L_cap=None, l2_reg=0.0, max_iter=500)
-        _, is_15 = fit_discrete_log_tilt(E_eval, Rm_eval, L_cap=1.5, l2_reg=0.0, max_iter=300)
-        _, is_30 = fit_discrete_log_tilt(E_eval, Rm_eval, L_cap=3.0, l2_reg=0.0, max_iter=300)
-        # Real-time expanding-window OOS discrete log-growth (SAME objective, refit every 12m for speed, strictly positive!)
+        _, is_un, gnorm = fit_uncapped_newton(E_eval, Rm_eval)
+        _, is_15 = fit_capped_log_tilt(E_eval, Rm_eval, L_cap=1.5, max_iter=800)
+        _, is_30 = fit_capped_log_tilt(E_eval, Rm_eval, L_cap=3.0, max_iter=800)
+
         def oos_nested(L_cap):
             lrs = []
             d_cur = np.zeros(N_u)
             for t in range(burn, T_all):
                 if (t - burn) % 12 == 0:
-                    d_cur, _ = fit_discrete_log_tilt(E_u[:t], Rm_u[:t], L_cap=L_cap, l2_reg=0.0, max_iter=150)
+                    d_cur, _ = fit_capped_log_tilt(E_u[:t], Rm_u[:t], L_cap=L_cap, max_iter=300)
                 ratio = 1.0 + float(d_cur @ E_u[t]) / Rm_u[t]
-                assert ratio > 0.0, f"Insolvency at {label} L={L_cap} t={t}"
+                assert ratio > 0.0
                 lrs.append(math.log(ratio))
             return 12.0 * float(np.mean(lrs))
 
         oos_15 = oos_nested(1.5)
         oos_30 = oos_nested(3.0)
         log(f"  {label:<26} ({dates_u[burn]}..{dates_u[-1]}, N={N_u:2d}, T={T_ev:3d}m):")
-        log(f"    IS quad 0.5|th|^2={100*0.5*th2:6.2f}% | IS disc uncap={100*is_un:6.2f}% | IS L=1.5={100*is_15:5.2f}%, L=3.0={100*is_30:5.2f}% | OOS L=1.5={100*oos_15:+5.2f}%, L=3.0={100*oos_30:+5.2f}%")
+        log(f"    IS quad={100*0.5*th2:6.2f}% | IS disc uncap={100*is_un:6.2f}% (grad={gnorm:.1e}) | "
+            f"IS L=1.5={100*is_15:5.2f}%, L=3.0={100*is_30:5.2f}% | OOS L=1.5={100*oos_15:+5.2f}%, L=3.0={100*oos_30:+5.2f}%")
 
     run_nested("US Market (1936-2026)", d3, x3[:, 0:1], x3[:, 0], x3[:, 3], burn=120)
     run_nested("US Market (1973-2026)", d5, x5[:, 0:1], x5[:, 0], x5[:, 5], burn=120)
@@ -693,8 +757,8 @@ def main():
         mkt_p, rf_p = x3[i3, 0], x3[i3, 3]
         run_nested(nm, cm, P - rf_p[:, None], mkt_p, rf_p, burn=120)
 
-    (OUT / "empirical_clearing_v3.txt").write_text("\n".join(lines) + "\n")
-    log("\nSaved complete v3 empirical & sensitivity ledger to data/sdf/results/empirical_clearing_v3.txt")
+    (OUT / "empirical_clearing_v4.txt").write_text("\n".join(lines) + "\n")
+    log("\nSaved complete v4 empirical & sensitivity ledger to data/sdf/results/empirical_clearing_v4.txt")
 
 
 if __name__ == "__main__":
