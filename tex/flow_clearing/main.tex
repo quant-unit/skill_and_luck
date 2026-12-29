@@ -2,7 +2,7 @@
 
 % ==============================================================================
 % Tausch Capital Labs paper style (tauschlabs.sty).
-% Flagship paper: Flow-Clearing Asset Pricing (v4).
+% Flagship paper: Flow-Clearing Asset Pricing (v5).
 % Build: latexmk -pdf main.tex   (TeX Live 2017+ compatible)
 % ==============================================================================
 \usepackage[utf8]{inputenc}
@@ -108,7 +108,7 @@
 % ==============================================================================
 % Title & Front Matter
 % ==============================================================================
-\labsPaper{flowclearing}{2026-12-28}
+\labsPaper{flowclearing}{2026-12-29}
 \title{Flow-Clearing Asset Pricing}
 \labsAuthor{Christian Tausch}{Tausch Capital Labs, Munich}{christian.tausch@quant-unit.com}
 
@@ -117,17 +117,17 @@
 
 \vspace{-0.4em}
 \begin{abstract}\fontsize{10}{12}\selectfont\noindent
-When finite active capital absorbs risk left unheld by constrained or passive investors, capital flows and participation gaps impose sharp restrictions on asset prices. We establish an exact identity linking relative portfolio growth to net outflows, wealth-share drift, pricing-kernel entropy and deflator shortfalls. In stationary diffusion markets, this delivers a universal floor on the half-squared price of risk relative to the log-market benchmark equal to the mean outflow rate for any active portfolio without optimality assumptions, and decomposes multi-asset equity premia, margin shadow prices and zero-beta intercepts under time-varying collateral capacity. With unrestricted active trading, every nonnegative supermartingale deflator strictly underprices the market portfolio whenever cumulative inflows obey a pathwise bound and the passive gap stays uniformly positive---yielding an explicit superreplicating strategy---or more generally whenever gap volatility \(\sh(w)\) closes too slowly as active share \(w \downarrow 0\) in the sense that \(\int_0^{1/2} w/\sh(w)^2\,dw < \infty\). This criterion separates logit passive demand (closing gap, strict underpricing) from probit and CRRA demand (exact pricing), while a Feller scale integral characterizes trough inflows that restore exact market pricing. Empirically, Moody's BAA--AAA credit spreads exhibit strong convexity in inverse primary-dealer capitalization (\(R^2 = 43.6\%\) in \(1/w\), \(46.6\%\) in \(1/w^2\) vs.\ \(29.3\%\) in \(w\)), and clearing-implied dealer asset volatility (\(1.47\%\)/yr) implies a gap elasticity of \(0.68\) (95\% block-bootstrap CI \([0.30, 0.98]\), OLS \([0.36, 1.09]\)), rejecting a uniform gap while sitting near the critical boundary \(\beta = 1\).
+When finite active capital absorbs risk left unheld by passive or constrained investors, wealth accounting and market clearing impose sharp restrictions on every pricing kernel. Starting from an exact five-term identity linking relative portfolio growth to net outflows, wealth-share drift, pricing-kernel entropy and deflator shortfalls, we establish a finite-threshold valuation bound at realistic capitalization levels \(w_t > \varepsilon > 0\): making no assumptions below \(\varepsilon\) (allowing leverage caps or bailouts in distress), every stochastic discount factor must place at least \(1 - \calG_k(w_0,\varepsilon,\underline s^2 T)\) of market value on distress paths where active capital breaches \(\varepsilon\) or into a valuation shortfall, while forcing a proportional pricing-kernel tilt and finite-horizon entropy floor. As \(\varepsilon \downarrow 0\), this recovers strict market-wide underpricing by all supermartingale deflators alongside an explicit long-only superreplicating strategy. For closing passive gaps \(\sh(w)\), exact pricing holds if and only if \(\int_0^{1/2} w/\sh(w)^2\,dw = \infty\): constant Value-at-Risk-to-equity rules sit precisely on the critical boundary \(\beta = 1\), whereas both log-price logit (Koijen--Yogo) and exponential-logit passive demand fail exact pricing. In stationary markets, the same identity yields a simple model-free risk-price floor equal to mean outflows. Empirically, Moody's BAA--AAA credit spreads co-move strongly with inverse primary-dealer capitalization in 12-month changes even against market-drawdown, volatility and synthetic-dealer placebos, while calibrated finite-threshold bounds imply substantial distress-path market value and crash-insurance pricing restrictions.
 \end{abstract}
 
 {\small
-\labsKeywords{Asset pricing; capital flows; market clearing; stochastic discount factor; entropy bounds; collateral constraints; strict local martingales; demand systems; intermediary asset pricing.}
+\labsKeywords{Asset pricing; capital flows; market clearing; stochastic discount factor; entropy bounds; strict local martingales; Value-at-Risk; demand systems; intermediary asset pricing.}
 \labsJEL{G11, G12, G13, G14, C61.}
 }
 
 \vfill
 \noindent\rule{0.35\textwidth}{0.4pt}\par\vspace{0.35em}
-{\small\noindent Replication code is in \texttt{code/sdf/} and \texttt{code/flow\_clearing/}. A companion technical monograph \citep{Tausch2026Monograph} develops single-balance-sheet claim valuation, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
+{\small\noindent Replication code is in \texttt{code/flow\_clearing/} and \texttt{code/sdf/}. A companion technical monograph \citep{Tausch2026Monograph} develops single-balance-sheet claim valuation, finite-capacity arbitrage duality and high-dimensional estimation bounds in full.}
 \clearpage
 
 % ==============================================================================
@@ -147,6 +147,7 @@ When finite active capital absorbs risk left unheld by constrained or passive in
 \input{app_proofs}
 \input{app_equilibrium}
 \input{app_empirical}
+\input{app_collateral}
 
 \clearpage
 \phantomsection

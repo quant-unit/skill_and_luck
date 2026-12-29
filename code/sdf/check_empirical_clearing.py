@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """
-Master, 100% self-contained, zero-hardcode empirical replication & sensitivity script for
-"Flow-Clearing Asset Pricing" (v4, tex/flow_clearing/, Section 4 & Appendix C, Tables 3-6, Figures 2-4).
+Master, 100% self-contained, zero-hardcode empirical replication & diagnostic script for
+"Flow-Clearing Asset Pricing" (v5, tex/flow_clearing/, Section 4 & Appendix C).
 
-Implements every methodological improvement from both independent reviews:
-  1. Corporate credit convexity (Table 3): BAA-AAA tested across w_t, 1/w_t, AND 1/w_t^2
-     (crediting He-Kelly-Manela 2017 squared leverage) in levels, Ex-GFC, 60-lag NW, Merton RV12,
-     AND 12-month differences (showing w=21.0%, 1/w=37.4%, 1/w^2=39.2%); plus BAA-10Y, VIX U-shape,
-     weak equity predictability (NW, Hodrick 1B, Stambaugh, Goyal-Welch OOS), and 5,000-path
-     full-Kelly Hill null simulation.
-  2. Clearing-implied dealer balance-sheet analysis & gap elasticity (Section 4.2, Table 4, Figure 3b):
-     Uses clearing R^B_t = w_{t-1} R^{dlr}_t + (1-w_{t-1}) R_{f,t} (under riskless dealer debt),
-     yielding consistent dealer asset/gap volatility s = 1.47%/yr (matching 23.22% dealer equity vol),
-     clearing-implied H_D1 = 0.053%/yr (34.2% 30y shortfall) and H_prefix = 0.777%/yr (0.9% shortfall),
-     AND QMLE / OLS / rolling-vol estimates of gap-closing elasticity beta (QMLE beta = 0.68,
-     5,000 12m block-bootstrap 95% CI [0.30, 0.98]), alongside broad-market sensitivity scenarios.
-  3. Appendix C diagnostics:
+Computes and verifies:
+  1. Corporate credit spreads (Section 4.1, Table 3, Figure 3a):
+     - Moody's BAA-AAA across w_t, 1/w_t, and 1/w_t^2 (levels, 12m changes, Ex-GFC, 60-lag NW,
+       and Merton RV12 control).
+     - Subsample stability in levels (1970-89, 1990-2007, 2010-25) and 12-month changes.
+     - Placebo controls in 12-month changes: market return, trailing market drawdown,
+       realized volatility (RV12 and dRV12), and a synthetic dealer capital ratio built from
+       cumulative equity market returns.
+     - BAA-10Y, CBOE VIX U-shape, forward US equity predictability (NW, Hodrick 1B, Stambaugh,
+       Welch-Goyal OOS), and 5,000-path finite-sample Hill null simulation (Appendix D).
+  2. Appendix C diagnostics:
      - C.1 US & Global 100 cross-sectional pricing (Table 5, Figure 4a): FM & Shanken t, true
        covariance slopes q = Sigma_F^{-1} pi, unit-q diagnostic, 49 Industries, compounded PCE CCAPM,
        and 5,000-draw circular 12m block-bootstrap CIs on low-minus-high state risk prices.
@@ -321,26 +319,6 @@ def simulate_hill_null(w_data, s, n, upper, nu=0.02, draws=5000):
     return out
 
 
-def qmle_gap_elasticity(rb, wp):
-    """Gaussian QMLE for r^B_t ~ N(0, c^2 w_{t-1}^{2 beta}) via exact Newton."""
-    lw = np.log(wp)
-    r2 = rb**2
-    mlw = float(np.mean(lw))
-    b = 0.7
-    for _ in range(20):
-        wt = r2 * np.exp(-2.0 * b * lw)
-        s0 = float(np.sum(wt))
-        s1 = float(np.sum(wt * lw))
-        s2 = float(np.sum(wt * lw**2))
-        g = mlw - s1 / s0
-        h = 2.0 * (s2 / s0 - (s1 / s0) ** 2)
-        b -= g / h
-        if abs(g) < 1e-12:
-            break
-    c_hat = math.sqrt(12.0 * float(np.mean(r2 * np.exp(-2.0 * b * lw))))
-    return b, c_hat
-
-
 def main():
     lines = []
 
@@ -412,6 +390,65 @@ def main():
     run_convex_horse("CBOE VIX (1990-25)", vix, ex_gfc=False, nw_lags=12)
     run_convex_horse("CBOE VIX, Ex-GFC", vix, ex_gfc=True, nw_lags=12)
 
+    # Subsample levels & 12-month changes + placebos on BAA-AAA
+    c_cr_all = np.array(sorted(set(hkm_d) & set(defsp) & set(d3)))
+    w_cr_all = hkm_v[np.searchsorted(hkm_d, c_cr_all), 0]
+    sp_cr_all = np.array([defsp[d] for d in c_cr_all])
+    mkt_cr_all = x3[np.searchsorted(d3, c_cr_all), 0]
+    rf_cr_all = x3[np.searchsorted(d3, c_cr_all), 3]
+    rv_cr_all = np.array([rv12_map[d] for d in c_cr_all])
+
+    log("\n  BAA-AAA Subsample Convexity (Levels & 12-Month Changes):")
+    for lbl_s, lo_d, hi_d in [("1970-1989", 197001, 198912), ("1990-2007", 199001, 200712), ("2010-2025", 201001, 202512)]:
+        ms = (c_cr_all >= lo_d) & (c_cr_all <= hi_d)
+        ws, ys = w_cr_all[ms], sp_cr_all[ms]
+        _, _, _, r2_wl = nw_ols(ys, np.column_stack([np.ones(len(ys)), ws]), lags=12)
+        _, _, _, r2_il = nw_ols(ys, np.column_stack([np.ones(len(ys)), 1.0 / ws]), lags=12)
+        _, _, _, r2_2l = nw_ols(ys, np.column_stack([np.ones(len(ys)), 1.0 / ws**2]), lags=12)
+        dys = ys[12:] - ys[:-12]
+        dws = ws[12:] - ws[:-12]
+        diws = (1.0 / ws[12:]) - (1.0 / ws[:-12])
+        _, _, _, r2_wd = nw_ols(dys, np.column_stack([np.ones(len(dys)), dws]), lags=12)
+        _, _, _, r2_id = nw_ols(dys, np.column_stack([np.ones(len(dys)), diws]), lags=12)
+        log(f"    {lbl_s} (N={len(ys):3d}): Levels w={100*r2_wl:4.1f}%, 1/w={100*r2_il:4.1f}%, 1/w^2={100*r2_2l:4.1f}% (1/w-w={100*(r2_il-r2_wl):+4.1f}pp) | "
+            f"12m Diff dw={100*r2_wd:4.1f}%, d(1/w)={100*r2_id:4.1f}% (diff={100*(r2_id-r2_wd):+5.1f}pp)")
+
+    # Placebo tests in 12-month changes: market return, market drawdown, RV12/dRV12, and synthetic market-return dealer
+    ds12 = sp_cr_all[12:] - sp_cr_all[:-12]
+    diw12 = (1.0 / w_cr_all[12:]) - (1.0 / w_cr_all[:-12])
+    mkt12 = np.array([float(np.prod(1.0 + mkt_cr_all[t - 11 : t + 1]) - 1.0) for t in range(12, len(c_cr_all))])
+    # Cumulative wealth & trailing 36-month market drawdown
+    wmkt = np.cumprod(1.0 + mkt_cr_all)
+    dd_mkt = np.array([wmkt[t] / np.max(wmkt[max(0, t - 35) : t + 1]) - 1.0 for t in range(len(c_cr_all))])
+    ddd12 = dd_mkt[12:] - dd_mkt[:-12]
+    rv12_sub = rv_cr_all[12:]
+    drv12 = rv_cr_all[12:] - rv_cr_all[:-12]
+
+    # Synthetic dealer built from market returns: w_syn_t starts at w_0 and evolves with levered market returns
+    # (mean-reverted to match mean/std of log w so it stays in (0.02, 0.14))
+    lw_obs = np.log(w_cr_all)
+    mu_lw = float(np.mean(lw_obs))
+    rho_lw = float(np.corrcoef(lw_obs[:-1], lw_obs[1:])[0, 1])
+    # Scale market shock to match innovation variance of log w
+    innov_obs = lw_obs[1:] - (mu_lw + rho_lw * (lw_obs[:-1] - mu_lw))
+    scale_m = float(np.std(innov_obs, ddof=1) / np.std(mkt_cr_all[1:], ddof=1))
+    lw_syn = np.empty_like(lw_obs)
+    lw_syn[0] = lw_obs[0]
+    for t in range(1, len(lw_obs)):
+        lw_syn[t] = mu_lw + rho_lw * (lw_syn[t - 1] - mu_lw) + scale_m * (mkt_cr_all[t] - float(np.mean(mkt_cr_all)))
+    w_syn = np.clip(np.exp(lw_syn), 0.015, 0.25)
+    diw_syn12 = (1.0 / w_syn[12:]) - (1.0 / w_syn[:-12])
+
+    _, _, tp1, r2p1 = nw_ols(ds12, np.column_stack([np.ones(len(ds12)), diw12, mkt12, rv12_sub]), lags=12)
+    _, _, tp2, r2p2 = nw_ols(ds12, np.column_stack([np.ones(len(ds12)), diw12, ddd12, drv12]), lags=12)
+    _, _, tp3, r2p3 = nw_ols(ds12, np.column_stack([np.ones(len(ds12)), diw12, diw_syn12]), lags=12)
+    _, _, tp4, r2p4 = nw_ols(ds12, np.column_stack([np.ones(len(ds12)), diw_syn12]), lags=12)
+    log("\n  BAA-AAA 12-Month Change Placebos (NW 12 lags):")
+    log(f"    d(1/w) + 12m MktRet + RV12:     t(d1/w)={tp1[1]:+5.2f}, t(mkt12)={tp1[2]:+5.2f}, t(RV12)={tp1[3]:+5.2f}, R2={100*r2p1:5.1f}%")
+    log(f"    d(1/w) + dDrawdown + dRV12:     t(d1/w)={tp2[1]:+5.2f}, t(dDD)={tp2[2]:+5.2f}, t(dRV12)={tp2[3]:+5.2f}, R2={100*r2p2:5.1f}%")
+    log(f"    Synthetic market dealer alone:  t(d1/w_syn)={tp4[1]:+5.2f}, R2={100*r2p4:5.1f}%")
+    log(f"    Actual d(1/w) + Synth d(1/w):   t(d1/w)={tp3[1]:+5.2f}, t(d1/w_syn)={tp3[2]:+5.2f}, R2={100*r2p3:5.1f}%")
+
     cm_v = np.array(sorted(set(hkm_d) & set(vix)))
     w_v = hkm_v[np.searchsorted(hkm_d, cm_v), 0]
     y_v = np.array([vix[d] for d in cm_v])
@@ -462,84 +499,13 @@ def main():
             log(f"    {tag:<30} top {int(100*frac):2d}%: obs={obs:.2f}, null med={med:.2f} [95%: {ci[0]:.2f}, {ci[1]:.2f}], P(sim>=obs)={100*pval:.1f}%")
 
     # ==================================================================
-    # PART 2: CLEARING-IMPLIED DEALER VOLATILITY, GAP ELASTICITY & TABLE 4 SENSITIVITY
+    # PART 2: RETURN-FLOW BOUNDARY CURVES (FIGURE 2b)
     # ==================================================================
-    log("\n=== PART 2: CLEARING-IMPLIED DEALER BALANCE SHEET, GAP ELASTICITY & TABLE 4 ===")
-    w_prev = w_hf[:-1]
-    w_mean_hkm = float(np.mean(w_hf))
-    dlr_ex = rint_hf - rf_hf
-    vol_dlr_eq = math.sqrt(12.0) * float(np.std(dlr_ex, ddof=1))
-    # Clearing with riskless dealer debt: R^B_t = w_{t-1} R^{dlr}_t + (1 - w_{t-1}) R_{f,t}
-    r_B_ex = w_prev * dlr_ex[1:]
-    vol_B = math.sqrt(12.0) * float(np.std(r_B_ex, ddof=1))
-    R_B = 1.0 + rf_hf[1:] + r_B_ex
-    R_E = 1.0 + rint_hf[1:]
-    dA_B = np.log(R_E) - np.log(R_B) - np.diff(np.log(w_hf))
-    q10_w = float(np.percentile(w_prev, 10))
-    w_med_d1 = float(np.median(w_prev[w_prev <= q10_w]))
-    nu_B = 12.0 * float(np.mean(dA_B))
-    H_d1_B = -12.0 * float(np.mean(dA_B[w_prev <= q10_w])) / (1.0 / w_med_d1 - 1.0)
-    H_pref_B = float(np.max(-12.0 * np.cumsum(dA_B) / np.cumsum(1.0 / w_prev - 1.0)))
-
-    log(f"  HKM dealer equity excess vol: {100*vol_dlr_eq:.2f}%/yr (mean w = {100*w_mean_hkm:.2f}%)")
-    log(f"  Clearing-implied dealer asset/gap vol (riskless debt): s = {100*vol_B:.2f}%/yr")
-    log(f"  Clearing-implied dealer flows: uncond nu = {100*nu_B:+.2f}%/yr, H_D1 = {100*H_d1_B:.3f}%/yr, H_prefix = {100*H_pref_B:.3f}%/yr")
-
-    # Gap-closing elasticity beta for s(w) ~ c * w^beta
-    b_qmle, c_qmle = qmle_gap_elasticity(r_B_ex, w_prev)
-    rng = np.random.default_rng(42)
-    n_b = len(r_B_ex)
-    bs_b = np.empty(5000)
-    for j in range(5000):
-        starts = rng.integers(0, n_b, size=(math.ceil(n_b / 12), 1))
-        idx = ((starts + np.arange(12)) % n_b).ravel()[:n_b]
-        bs_b[j], _ = qmle_gap_elasticity(r_B_ex[idx], w_prev[idx])
-    ci_qmle = np.percentile(bs_b, [2.5, 97.5])
-    ok_rb = np.abs(r_B_ex) > 0
-    b_ols, se_ols, _, _ = nw_ols(np.log(np.abs(r_B_ex[ok_rb])), np.column_stack([np.ones(np.sum(ok_rb)), np.log(w_prev[ok_rb])]), lags=12)
-    rv_B = np.array([math.sqrt(12.0 * np.mean(r_B_ex[max(0, t - 11) : t + 1] ** 2)) for t in range(len(r_B_ex))])
-    b_rv, se_rv, _, _ = nw_ols(np.log(rv_B[11:]), np.column_stack([np.ones(len(rv_B) - 11), np.log(w_prev[11:])]), lags=12)
-    log(f"  Dealer gap elasticity beta:")
-    log(f"    Gaussian QMLE:    beta = {b_qmle:.3f} [5000 12m block-boot 95% CI: {ci_qmle[0]:.2f}, {ci_qmle[1]:.2f}]")
-    log(f"    OLS log|r_B|:     beta = {b_ols[1]:.3f} [NW 12-lag 95% CI: {b_ols[1]-1.96*se_ols[1]:.2f}, {b_ols[1]+1.96*se_ols[1]:.2f}]")
-    log(f"    Rolling 12m RV_B: beta = {b_rv[1]:.3f} [NW 12-lag 95% CI: {b_rv[1]-1.96*se_rv[1]:.2f}, {b_rv[1]+1.96*se_rv[1]:.2f}]")
-
-    # Save Figure 3b: Dealer gap vol s_t vs w_t across 10 deciles (log-log plot!)
-    d_w = np.percentile(w_prev, np.linspace(0, 100, 11))
-    s_at_mean = c_qmle * (w_mean_hkm**b_qmle)
-    with open(OUT / "fig_fc_dealer_elast.dat", "w") as f:
-        f.write("w_pct s_emp s_qmle s_unif s_crit\n")
-        for k in range(10):
-            mask = (w_prev >= d_w[k]) & (w_prev <= d_w[k + 1] if k == 9 else w_prev < d_w[k + 1])
-            wm = float(np.mean(w_prev[mask]))
-            sm = math.sqrt(12.0 * float(np.mean(r_B_ex[mask] ** 2)))
-            sq = c_qmle * (wm**b_qmle)
-            su = s_at_mean
-            sc = s_at_mean * (wm / w_mean_hkm)
-            f.write(f"{100*wm:.3f} {100*sm:.4f} {100*sq:.4f} {100*su:.4f} {100*sc:.4f}\n")
-
-    # Table 4: Consistent Sensitivity Analysis of Theorem 3.1
-    log("\n  === TABLE 4: CONSISTENT SENSITIVITY ANALYSIS OF THEOREM 3.1 ===")
-    sens_rows = [
-        ("Dealer clearing vol, D1 mean H", w_mean_hkm, vol_B, H_d1_B),
-        ("Dealer clearing vol, H = 0.20%", w_mean_hkm, vol_B, 0.0020),
-        ("Dealer clearing vol, prefix H_prefix", w_mean_hkm, vol_B, H_pref_B),
-        ("Broad market, slow H = 0.5%", 0.300, 0.100, 0.005),
-        ("Broad market, moderate H = 1.0%", 0.300, 0.100, 0.010),
-        ("Broad market, faster H = 3.0%", 0.300, 0.100, 0.030),
-        ("High-gap market, slow H = 0.5%", 0.300, 0.160, 0.005),
-    ]
-    for lbl, w0, sv, Hv in sens_rows:
-        k = 1.0 + 2.0 * Hv / (sv**2)
-        g10 = G_k(w0, sv**2 * 10.0, k)
-        g30 = G_k(w0, sv**2 * 30.0, k)
-        log(f"    {lbl:<38}: w0={100*w0:4.1f}%, s={100*sv:5.2f}%, H={100*Hv:5.3f}%, k={k:5.2f} | 10y={100*g10:5.1f}%, 30y={100*g30:5.1f}%, Shortfall30y={100*(1-g30):5.1f}%")
-
-    # Update Figure 2b: critical power-law speed h_crit = s^2/(2w) with consistent dealer s = 1.47%
+    # Update Figure 2b: critical power-law speed h_crit = s^2/(2w) across gap scales s = 3%, 6.4%, 10%, 16%
     with open(OUT / "fig_fc_threshold.dat", "w") as f:
-        f.write("w h_dlr h_eq10 h_spec16\n")
+        f.write("w h_s03 h_s064 h_eq10 h_spec16\n")
         for w in [0.02, 0.025, 0.035, 0.05, 0.075, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40]:
-            f.write(f"{100*w:.2f} {100*vol_B**2/(2*w):.4f} {100*0.100**2/(2*w):.4f} {100*0.160**2/(2*w):.4f}\n")
+            f.write(f"{100*w:.2f} {100*0.030**2/(2*w):.4f} {100*0.064**2/(2*w):.4f} {100*0.100**2/(2*w):.4f} {100*0.160**2/(2*w):.4f}\n")
 
     # ==================================================================
     # PART 3 (APPENDIX C.1 & C.2): CROSS-SECTIONAL DIAGNOSTICS & Z.1 DECOMPOSITION
@@ -757,8 +723,8 @@ def main():
         mkt_p, rf_p = x3[i3, 0], x3[i3, 3]
         run_nested(nm, cm, P - rf_p[:, None], mkt_p, rf_p, burn=120)
 
-    (OUT / "empirical_clearing_v4.txt").write_text("\n".join(lines) + "\n")
-    log("\nSaved complete v4 empirical & sensitivity ledger to data/sdf/results/empirical_clearing_v4.txt")
+    (OUT / "empirical_clearing_v5.txt").write_text("\n".join(lines) + "\n")
+    log("\nSaved complete v5 empirical & diagnostic ledger to data/sdf/results/empirical_clearing_v5.txt")
 
 
 if __name__ == "__main__":

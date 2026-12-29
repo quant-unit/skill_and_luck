@@ -1,0 +1,159 @@
+% ==============================================================================
+% APPENDIX D: COLLATERAL DECOMPOSITION, CRRA BENCHMARK, AND TAIL EXPONENTS
+% ==============================================================================
+\section{Collateral Decomposition, CRRA Benchmark, and Tail Exponents}\label{app:collateral}
+
+This appendix develops three extensions of \Cref{sec:conservation,sec:breakdown}: (i) an exact multi-asset decomposition linking aggregate equity premia, haircut bases and zero-beta intercepts to capital outflows under time-varying collateral capacity; (ii) an explicit CRRA-passive benchmark illustrating how linearly closing passive gaps preserve exact martingale pricing even without leverage caps; and (iii) universal left-tail exponents of active wealth share under unconstrained constant-fraction trading alongside finite-sample Hill diagnostics.
+
+\subsection{Collateral-Constrained Multi-Asset Decomposition}\label{subsec:app_ep_law}
+
+Let active capital maximize instantaneous log-growth subject to any convex, positively homogeneous collateral constraint
+\begin{equation}\label{eq:coll_constraint}
+  \calK_t \;=\; \big\{a \in \R^N : g_t(a) \le 1\big\},
+  \qquad g_t(\alpha a) = \alpha g_t(a)\quad (\alpha \ge 0),
+\end{equation}
+with \(0 < g_t(m_t) < 1\) (so \(m_t \in \interior(\calK_t)\)). Equation~\eqref{eq:coll_constraint} covers a net leverage cap \(g(a) = L^{-1}\ones^\top a\) (with \(\ones^\top m_t = 1\)), a gross leverage cap \(g(a) = L^{-1}\|a\|_1\), heterogeneous and time-varying collateral haircuts \(g_t(a) = h_t^\top |a|\) \citep{GarleanuPedersen2011}, and a Value-at-Risk or ellipsoidal norm cap \(g_t(a) = \bar\sigma_{\mathrm{VaR}}^{-1}\sqrt{a^\top c_t a}\) \citep{BrunnermeierPedersen2009,AdrianShin2014}. Define active capital's time-varying \emph{effective market leverage capacity} \(L_t \equiv 1/g_t(m_t) > 1\), the market excess return \(b_t^m \equiv m_t^\top b_t\), market variance \(\sigma_{m,t}^2 \equiv m_t^\top c_t m_t\), and the \emph{tilt-and-slackness vector} \(z_t \equiv L_t m_t - a_t\).
+
+\begin{theorem}[Multi-Asset Collateral Decomposition, Haircut Basis, and Zero-Beta Intercept]\label{thm:multi_ep}
+Consider the stationary continuous-time \(N\)-asset market of \Cref{thm:flow_sharpe} with \(\nu_t, \sigma_{m,t}^2 \in L^1\), where active capital maximizes instantaneous log-growth subject to \eqref{eq:coll_constraint} with KKT condition \(b_t = c_t a_t + \psi_t \xi_t\) (\(\psi_t \ge 0\), \(\xi_t \in \partial g_t(a_t)\), \(\psi_t(1 - g_t(a_t)) = 0\)). Suppose effective market leverage capacity satisfies \(1 < \underline L \le L_t \le \bar L < \infty\) a.s.\ for constants \(\underline L, \bar L\). Then \(\psi_t, b_t^m, z_t^\top c_t z_t, \psi_t(1 - L_t m_t^\top\xi_t) \in L^1\) automatically, and:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{Exact multi-asset decomposition under stochastic leverage capacity.}
+    \begin{equation}\label{eq:multi_ep}
+      \E\!\left[(L_t - 1)\Big(b_t^m - \frac{L_t + 1}{2}\,\sigma_{m,t}^2\Big)\right]
+      \;=\; \E[\nu_t]
+            \;-\; \frac{1}{2}\,\E\big[z_t^\top c_t z_t\big]
+            \;-\; \E\big[\psi_t(1 - L_t m_t^\top \xi_t)\big].
+    \end{equation}
+    Both deductions are nonnegative (by homogeneity, \(m_t^\top \xi_t \le 1/L_t\)). When \(L_t \equiv L > 1\) is constant, dividing by \(L - 1\) yields
+    \begin{equation}\label{eq:multi_ep_const}
+      \E[b_t^m] \;=\; \frac{L + 1}{2}\,\E[\sigma_{m,t}^2]
+                       \;+\; \frac{\E[\nu_t]}{L - 1}
+                       \;-\; \frac{\E\big[z_t^\top c_t z_t\big]}{2(L - 1)}
+                       \;-\; \frac{\E\big[\psi_t(1 - L m_t^\top \xi_t)\big]}{L - 1},
+    \end{equation}
+    which is bounded above by \(\tfrac{L+1}{2}\E[\sigma_{m,t}^2] + \E[\nu_t]/(L-1)\). The constraint-geometry deduction vanishes if and only if \(m_t^\top \xi_t = g_t(m_t)\) on binding states---in particular, always under a net leverage cap \(\ones^\top a_t \le L_t\) (with \(\ones^\top m_t = 1\)), and on every long-only interior state (\(a_t > 0\)) under heterogeneous haircuts \(h_t^\top |a_t| \le 1\) with \(m_t \ge 0\) and \(\bar h_t^m \equiv h_t^\top m_t = 1/L_t < 1\).
+  \item \emph{Margin shadow price and haircut basis.} Under heterogeneous haircuts \(h_t^\top |a_t| \le 1\) with \(a_t > 0\) on binding states and \(\bar h_t^m = h_t^\top m_t\) bounded away from \(1\),
+    \begin{equation}\label{eq:haircut_basis}
+      \E\big[(1 - \bar h_t^m)\,\psi_t\big] \;=\; \E[\nu_t] - \tfrac{1}{2}\,\E[\Theta_t^2]
+      \qquad\Big(\text{reducing to } \E[\psi_t] = \frac{\E[\nu_t] - \tfrac{1}{2}\E[\Theta_t^2]}{1 - \bar h^m}\text{ if }\bar h_t^m \equiv \bar h^m\Big).
+    \end{equation}
+    When \(h_t \equiv h\) is constant, any two assets with identical active-portfolio covariances \((c_t a_t)_i = (c_t a_t)_j\) and haircuts \(h_i > h_j\) obey the Law-of-One-Price basis \(\E[b_{i,t} - b_{j,t}] = (h_i - h_j)\,\E[\psi_t]\).
+  \item \emph{Zero-beta intercept (Betting Against Beta).} Under a uniform net leverage cap \(\ones^\top a_t \le L_t\) (\(\ones^\top m_t = 1\)), expected excess returns obey \(b_t = c_t a_t + \mu_t \ones\) with nonnegative zero-beta intercept \(\mu_t \equiv \psi_t/L_t\) satisfying
+    \begin{equation}\label{eq:bab_intercept}
+      \E\big[(L_t - 1)\,\mu_t\big] \;=\; \E[\nu_t] - \tfrac{1}{2}\,\E[\Theta_t^2]
+      \qquad\Big(\text{reducing to } \E[\mu_t] = \frac{\E[\nu_t] - \tfrac{1}{2}\E[\Theta_t^2]}{L - 1}\text{ if }L_t \equiv L\Big).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Dropping the constant-\(L\) restriction immediately brings time-varying VaR caps (\(L_t = \bar\sigma_{\mathrm{VaR}}/\sigma_{m,t}\)) and stochastic margin haircuts inside \eqref{eq:multi_ep}--\eqref{eq:bab_intercept}. In three-asset numerical verifications (\texttt{code/sdf/check\_conservation\_law.py}, \(\nu = 2.50\%\)), all four variants hold to \(10^{-6}\text{--}10^{-8}\): constant haircuts \(h = (0.35, 0.42, 0.50)\) (\(\E[b^m] = 5.182\%\), \(\E[\psi] = 2.243\%\)), net cap \(\ones^\top a \le 2.0\) (\(\E[\mu] = 1.730\%\)), asymmetric ellipsoidal cap \(g(a) = \|Wa\|_2 \le 1\) (tilt \(-0.371\%\), constraint geometry \(-0.048\%\), \(\E[b^m] = 5.092\%\)), and state-dependent stochastic volatility with time-varying haircuts (\(L_t \in [1.92, 2.49]\), exact weighted balance \(1.862\%\) to \(6.3 \times 10^{-8}\)).
+
+\begin{corollary}[Single-Asset Conditional Equity Premium Identity]\label{cor:ep_law}
+Let a single risky asset (\(m_t = 1\)) with volatility \(\sigma_t\) clear against arbitrary passive capital in a stationary equilibrium with \(\nu_t, \sigma_t^2 \in L^1\). Suppose active capital maximizes \(a b_t - \tfrac{1}{2}\gamma_a \sigma_t^2 a^2\) (\(\gamma_a > 0\)) subject to \(a_t \le L\) (\(L > 1\)), with \(b_t, \kappa_t \in L^1\) when \(\gamma_a \neq 1\). Then
+\begin{equation}\label{eq:ep_law}
+  \E[b_t] \;=\; \frac{L + 1}{2}\,\E[\sigma_t^2]
+          \;+\; \frac{\E[\nu_t]}{L - 1}
+          \;-\; \frac{\E\big[(L - a_t)^2\sigma_t^2\big]}{2(L - 1)}
+          \;+\; \frac{\gamma_a - 1}{L - 1}\,\E\big[a_t(L - a_t)\sigma_t^2\mathbf{1}_{\{a_t < L\}}\big].
+\end{equation}
+If \(a_t = L\) a.s.\ (with \(b_t \in L^1\)), the last two terms vanish and \(\E[b_t] = \frac{L+1}{2}\E[\sigma_t^2] + \E[\nu_t]/(L-1)\) holds for arbitrary active and passive preferences. For constant \(\sigma > 0\) and \(\bar\nu = \E[\nu_t] > 0\), the binding benchmark \(\frac{L+1}{2}\sigma^2 + \frac{\bar\nu}{L-1}\) is strictly convex in \(L > 1\), decreasing for \(L < L^* \equiv 1 + \sqrt{2\bar\nu}/\sigma\) and increasing for \(L > L^*\), with minimum \(\sigma^2 + \sigma\sqrt{2\bar\nu}\) at \(L^*\).
+\end{corollary}
+
+In a constant-\((\sigma,\nu)\) benchmark on \((0,1)\), an \emph{everywhere}-binding equilibrium (\(a_t = L\) a.e.) cannot exist: optimality requires \(b_t \ge \gamma_a L\sigma^2\), whence \Cref{lem:rel_wealth} implies \(\log w_t\) turns positive with positive probability, contradicting \(w_t < 1\). Thus the binding benchmark (\(7.20\%\) at \(L = 1.5, \sigma = 16\%, \bar\nu = 2\%\)) is an upper bound for log-active capital; in the equilibrium below, the cap goes slack near \(w = 1\), though the realized slack deduction is only \(0.0\text{--}2.2\)\,bps at \(L = 1.5\).
+
+\subsection{Elastic CRRA-Passive Benchmark}\label{subsec:closed_form}
+
+Let a single risky asset (\(\sigma = 16\%\), \(\nu = 2\%\)/yr, log-active capital \(\gamma_a = 1\)) with a zero-net-supply money account earning exogenous short rate \(r_t = \bar r\) (preserving \(m_t = 1\); cf.\ \citealp{GrombVayanos2018,KondorVayanos2019}) clear between leverage-capped active capital (\(a_t \le L\)) and myopic CRRA passive households (\(\gamma_p > 1\)) demanding \(p_t = b_t/(\gamma_p\sigma^2)\). Clearing \(w_t a_t + (1-w_t)p_t = 1\) has the closed-form solution with binding threshold \(w_{\mathrm{bind}} = \max\{0,(1/L - 1/\gamma_p)/(1 - 1/\gamma_p)\}\):
+\begin{equation}\label{eq:closed_eq}
+  (a_t,\, b_t,\, \lambda_t) \;=\;
+  \begin{cases}
+    \left(\dfrac{1}{w_t + (1-w_t)/\gamma_p},\; \dfrac{\sigma^2}{w_t + (1-w_t)/\gamma_p},\; 0\right), & w_t \ge w_{\mathrm{bind}}, \\[1.1em]
+    \left(L,\; \gamma_p\sigma^2\,\dfrac{1 - Lw_t}{1 - w_t},\; \sigma^2\!\left(\gamma_p\dfrac{1-Lw_t}{1-w_t} - L\right)\right), & w_t < w_{\mathrm{bind}}.
+  \end{cases}
+\end{equation}
+With \(L_{\mathrm{eff}} \equiv \min(L,\gamma_p)\), a unique stationary distribution on \((0,1)\) exists if and only if
+\begin{equation}\label{eq:stat_iff}
+  (L_{\mathrm{eff}} - 1)\Big(\gamma_p - \frac{L_{\mathrm{eff}} + 1}{2}\Big)\sigma^2 \;>\; \nu
+  \qquad\Big(\text{reducing to } \tfrac{1}{2}(\gamma_p - 1)^2\sigma^2 > \nu \text{ for } L \ge \gamma_p\Big).
+\end{equation}
+In the uncapped rows (\(L = \infty\)) of \Cref{tab:capped_eq}, clearing gives \(a_t = \gamma_p/(1 + (\gamma_p - 1)w_t)\), \(p_t = 1/(1 + (\gamma_p - 1)w_t)\), and \(s_t = \sigma(\gamma_p - 1)w_t/(1 + (\gamma_p - 1)w_t) = O(w_t)\): the passive gap closes linearly, the price of risk \(b_t/\sigma \le \gamma_p\sigma\) stays bounded, and exact martingale pricing holds on every horizon. Yet as \Cref{tab:finite_models} in \Cref{sec:breakdown} demonstrates, at high passive curvature (\(\gamma_p = 10\)) the finite-horizon market still concentrates \(72.7\%\) of its value on \(w \le 2\%\) distress paths.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact stationary moments of the CRRA-passive benchmark \eqref{eq:closed_eq} (\(\sigma = 16\%\), \(\nu = 2\%\)/yr, \(\gamma_a = 1\)). Both \(\tfrac{1}{2}\E[\Theta^2] + \E[\calR^{\mathrm{coll}}] = \nu\) and \eqref{eq:ep_law} hold to \(10^{-6}\). The \(L = \infty\) rows are uncapped equilibria with linearly closing passive gaps (\(s_t = O(w_t)\)) and exact martingale pricing. Aggregate \(\bar\gamma_{\mathrm{eff}} \equiv 1 + \E[\calR^{\mathrm{coll}}]/\E[\Theta^2]\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\label{tab:capped_eq}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rr rrrrrrrrr@{}}
+\toprule
+\(\gamma_p\) & \(L\) & \(w_{\mathrm{bind}}\) & \(\Plaw(\text{bind})\) & \(\E[b]\) & Slack & \(\E[\mathrm{SR}]\) & \(\mathrm{RMS}(\Theta)\) & \(\mathrm{RMS}(\theta^{\mathrm{gap}})\) & \(\tfrac{1}{2}\E[\Theta^2] / \E[\calR^{\mathrm{coll}}]\) & \(\bar\gamma_{\mathrm{eff}}\) \\
+\midrule
+\(3.0\) & \(1.5\) & \(50.0\%\) & \(99.4\%\) & \(7.20\%\) & \(0.0\)\,bp & \(0.450\) & \(7.99\%\) & \(29.26\%\) & \(0.32\% / 1.68\%\) & \(3.63\) \\
+\(3.0\) & \(2.0\) & \(25.0\%\) & \(63.3\%\) & \(5.78\%\) & \(6.1\)\,bp & \(0.361\) & \(14.50\%\) & \(21.60\%\) & \(1.05\% / 0.95\%\) & \(1.45\) \\
+\(3.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.51\%\) & --- & \(0.345\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\midrule
+\(5.0\) & \(1.5\) & \(58.3\%\) & \(84.1\%\) & \(7.19\%\) & \(0.7\)\,bp & \(0.450\) & \(7.76\%\) & \(32.24\%\) & \(0.30\% / 1.70\%\) & \(3.82\) \\
+\(5.0\) & \(2.0\) & \(37.5\%\) & \(40.4\%\) & \(5.70\%\) & \(14.0\)\,bp & \(0.356\) & \(12.98\%\) & \(23.88\%\) & \(0.84\% / 1.16\%\) & \(1.69\) \\
+\(5.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.22\%\) & --- & \(0.326\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\midrule
+\(10.0\) & \(1.5\) & \(63.0\%\) & \(60.6\%\) & \(7.18\%\) & \(2.2\)\,bp & \(0.449\) & \(7.33\%\) & \(37.61\%\) & \(0.27\% / 1.73\%\) & \(4.22\) \\
+\(10.0\) & \(2.0\) & \(44.4\%\) & \(25.8\%\) & \(5.64\%\) & \(20.4\)\,bp & \(0.352\) & \(11.77\%\) & \(27.56\%\) & \(0.69\% / 1.31\%\) & \(1.94\) \\
+\(10.0\) & \(3.0\) & \(25.9\%\) & \(7.3\%\) & \(5.14\%\) & \(98.4\)\,bp & \(0.321\) & \(16.00\%\) & \(22.32\%\) & \(1.28\% / 0.72\%\) & \(1.28\) \\
+\(10.0\) & \(\infty\) & \(0.0\%\) & \(0.0\%\) & \(5.00\%\) & --- & \(0.313\) & \(20.00\%\) & \(20.00\%\) & \(2.00\% / 0.00\%\) & \(1.00\) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labaxis,
+    width=0.54\textwidth, height=5.0cm,
+    title={Equity Premium vs.\ Leverage Cap \(L\) (CRRA Passive)},
+    xlabel={Active leverage cap \(L\)},
+    ylabel={Equity premium \(\E[b]\) (\%/yr)},
+    xmin=1.25, xmax=5.1, ymin=4.5, ymax=10.2,
+    legend pos=north east,
+  ]
+    \addplot[labInk, line width=1.0pt, dashed]
+      table[x=L, y=b_bound]{\datdir/fig_fc_leverage.dat};
+    \addlegendentry{$\tfrac{L+1}{2}\sigma^2 + \tfrac{\nu}{L-1}$}
+    \addplot[labIndigo, line width=1.1pt, mark=o, mark size=1.5pt]
+      table[x=L, y=b_gp3]{\datdir/fig_fc_leverage.dat};
+    \addlegendentry{$\gamma_p = 3$}
+    \addplot[labSlate, line width=1.0pt, mark=square, mark size=1.4pt]
+      table[x=L, y=b_gp10]{\datdir/fig_fc_leverage.dat};
+    \addlegendentry{$\gamma_p = 10$}
+    \addplot[labIndigo, dotted, line width=0.8pt] coordinates {(1.25,7.17) (5.1,7.17)};
+    \node[font=\tiny, text=labIndigo, anchor=south west] at (axis cs:2.10,7.24) {US 1963--2026 (7.17\%)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Equilibrium equity premium \(\E[b]\) in the CRRA-passive benchmark \eqref{eq:closed_eq} (\(\sigma = 16\%\), \(\nu = 2\%\)) against the binding upper bound \eqref{eq:ep_law}; slack deductions at \(L = 1.5\times\) remain within \(0.0\text{--}2.2\)\,bps across \(\gamma_p \in [3, 10]\). Source: \texttt{code/sdf/build\_flagship\_data.py}.}
+\label{fig:collateral_bench}
+\end{figure}
+
+\begin{remark}[General-equilibrium risk-free rate and Weil's puzzle]\label{rem:risk_free}
+The benchmark \eqref{eq:closed_eq} fixes \(r_t = \bar r\) and \(\sigma_t = \sigma\). In a Lucas-tree general equilibrium with endogenous consumption clearing \(C^a_t + C^p_t = D_t\) (consumption shares \(\omega^a_t \equiv C^a_t/D_t\), \(\omega^p_t \equiv C^p_t/D_t\)) and zero net external transfers---where internal transfers between pools cancel in aggregate consumption drift provided both pools share the same consumption--wealth ratio (cf.\ \citealp{Chabakauri2013,Chabakauri2015})---\Cref{thm:flow_sharpe,thm:multi_ep,cor:ep_law} continue to hold for arbitrary endogenous stochastic volatility \(\sigma_t\). By contrast, the risk-free rate \(r_t\) is preference-dependent. For unconstrained passive CRRA consumption \(dC^p_t/C^p_t = \mu_{C^p}\,dt + \sigma_{C^p,t}^\top dB_t\), combining the passive Euler equation \(r_t = \rho_p + \gamma_p\mu_{C^p} - \tfrac{1}{2}\gamma_p(\gamma_p+1)|\sigma_{C^p,t}|^2\) with constrained log-active consumption drift \(\mu_{C^a} = r_t + a_t^2\sigma_t^2 + L\lambda_t - \rho_a\) in \(\omega^a_t\mu_{C^a} + \omega^p_t\mu_{C^p} = \mu_D\) yields
+\[
+  r_t\!\left(\omega^a_t + \frac{\omega^p_t}{\gamma_p}\right)
+  \;=\; \mu_D + \omega^a_t\rho_a + \frac{\omega^p_t}{\gamma_p}\rho_p
+        - \omega^a_t\big(a_t^2\sigma_t^2 + L\lambda_t\big)
+        - \omega^p_t\frac{\gamma_p + 1}{2}\,|\sigma_{C^p,t}|^2 .
+\]
+Holding other terms fixed, the collateral term \(-\omega^a_t L\lambda_t\) enters negatively alongside precautionary savings, offsetting \citet{Weil1989}'s high-rate effect; however, a partial derivative with respect to \(\lambda_t\) does not establish a general-equilibrium flight to safety without solving jointly for endogenous \(\omega^a_t, \sigma_t\) and \(\sigma_{C^p,t}\), and in the log--log tree of \Cref{app:equilibrium} \(r_t = \rho + \mu_D - b_t\) becomes volatile and negative in troughs.
+\end{remark}
+
+\subsection{Universal Tail Exponents and Finite-Sample Hill Diagnostics}\label{subsec:app_tails}
+
+\begin{proposition}[Universal Tail Exponents in Unconstrained Uniform-Gap Markets]\label{prop:tails}
+In an unconstrained multi-asset economy with bounded gap volatility \(0 < \underline s \le s_t \le \bar s\), bounded market volatility \(|\sigma_t^\top m_t| \le \bar m\) and bounded nonnegative flow \(0 \le \underline\nu \le \nu_t \le \bar\nu\), suppose active capital holds a constant fraction \(f > 0\) of the GOP (\(c_t a_t = f b_t\)). Then:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item No stationary distribution on \((0,1)\) exists for \(f > 2\).
+  \item For \(f < 2\), in any stationary state \(w_t\) has parameter-free left-tail exponent \(2/f + 1\) on a date (\(\Plaw(w_t < x) \asymp x^{2/f+1}\)) and \(2/f - 1\) for its running minimum within a period (\(\Plaw(\min_{t\le T} w_t < x) \asymp x^{2/f-1}\)).
+  \item At \(f = 2\), conditional on a stationary interior law, \(\Plaw(w_t < x) \asymp x^2\) and \(\Plaw(\min_{t\le T} w_t < x) \sim CT/(2\log(1/x))\) as \(x \downarrow 0\).
+  \item At \(f = 1\), for every deterministic \(w_0 \in (0,1)\) without assuming stationarity, \(\E_0[\max_{t\le T} 1/w_t] = \E_0[\max_{t\le T}\Theta_t] = \infty\) on every horizon \(T > 0\).
+\end{itemize}
+\end{proposition}
+
+\paragraph{Finite-sample Hill caution.}
+Although \Cref{prop:tails} yields a clean asymptotic left-tail exponent of \(3\) for full-Kelly trading (\(f = 1\)), tail exponents are poorly identified in 55 years of monthly capitalization data. On the 665-month \citet{HeKellyManela2017} primary-dealer sample, empirical Hill estimates of \(1/w_t\) are \(5.90\) (top 20\%), \(7.81\) (top 10\%) and \(8.38\) (top 5\%). Simulating \(5{,}000\) independent 665-month histories directly from our uncapped full-Kelly equilibrium (\Cref{prop:equilibrium}, \(\nu = 2\%\)) produces Hill estimates at least as large as observed in \(41.7\%\), \(37.6\%\) and \(46.1\%\) of histories at \(s = 6.4\%\) (and \(40.7\%\), \(39.0\%\), \(49.2\%\) at mean-matched \(s = 0.836\%\); top-20\% 95\% interval \([1.77, 14.96]\); \texttt{code/sdf/check\_empirical\_clearing.py}). Fifty-five years of monthly data therefore cannot reject uncapped full-Kelly dynamics via tail-exponent estimation.

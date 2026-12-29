@@ -1,0 +1,26 @@
+=== FINITE-THRESHOLD VALUATION THEOREM (v5) LEDGER ===
+
+1. Six-Model Distress-Path Value Table (w0=10%, eps=2%, T=10y, nu=0, sigma=16%):
+Passive demand           | Asymp. | s(10%) | s(2%)  | Q^m(tau<=10y) | P(tau<=10y) | Tilt Q/P | KL floor
+------------------------------------------------------------------------------------------------------
+CRRA (gamma=10)          | exact  |  7.58% |  2.44% |         72.7% |       14.5% |    5.00x |    0.741
+Hard cap (phi=0.60)      | fails  |  6.40% |  6.40% |         64.5% |       12.9% |    5.00x |    0.574
+Log-price logit (KY)     | fails  |  4.33% |  2.14% |         50.1% |       10.0% |    5.00x |    0.369
+Exponential logit        | fails  |  4.05% |  1.50% |         44.7% |        8.9% |    5.00x |    0.311
+Probit                   | exact  |  4.02% |  1.43% |         44.1% |        8.8% |    5.00x |    0.304
+CRRA (gamma=3)           | exact  |  2.67% |  0.62% |         12.0% |        2.4% |    5.00x |    0.063
+
+Log-price logit (KY, eta_P=1.20, c0=1%) 30y market valuation (exp-fitted, Y=25): w0=10% -> 36.81%, w0=30% -> 82.56%
+
+2. Calibrated Finite-Threshold Bounds (Section 4.2):
+Scenario                         | w0    | eps  | s     | H     | Q^m>=1-F | P_GOP  | Tilt   | KL>=nats | eps=0 val
+-------------------------------------------------------------------------------------------------------------------
+Broad market, zero inflows       | 10.0% |   2% |  6.4% |  0.0% |    64.5% |  12.9% |  5.00x |    0.574 |     42.9%
+Broad market, H = 0.5%/yr        | 10.0% |   2% |  6.4% |  0.5% |    57.2% |  10.0% |  5.72x |    0.495 |     50.7%
+Broad market, H = 1.0%/yr        | 10.0% |   2% |  6.4% |  1.0% |    50.0% |   7.7% |  6.47x |    0.421 |     58.3%
+Broad market, tighter eps=1%     | 10.0% |   1% |  6.4% |  0.0% |    60.7% |   6.1% | 10.00x |    0.679 |     42.9%
+Broad market, w0=30%, eps=5%     | 30.0% |   5% | 10.0% |  0.0% |    28.5% |   4.8% |  6.00x |    0.188 |     78.5%
+Broad market, w0=30%, H=1%       | 30.0% |   5% | 10.0% |  1.0% |    20.0% |   2.7% |  7.30x |    0.135 |     85.7%
+High-gap market, w0=30%, T=10    | 30.0% |   5% | 16.0% |  0.5% |    43.2% |   6.8% |  6.37x |    0.336 |     63.4%
+Low-vol/dealer scale (s=1.47%)   |  6.3% |   2% |  1.5% |  0.0% |    32.7% |  10.4% |  3.15x |    0.137 |     84.4%
+Low-vol/dealer scale (s=3.0%)    |  6.3% |   2% |  3.0% |  0.0% |    62.2% |  19.7% |  3.15x |    0.377 |     52.3%
