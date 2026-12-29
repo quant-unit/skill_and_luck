@@ -157,3 +157,11 @@ In an unconstrained multi-asset economy with bounded gap volatility \(0 < \under
 
 \paragraph{Finite-sample Hill caution.}
 Although \Cref{prop:tails} yields a clean asymptotic left-tail exponent of \(3\) for full-Kelly trading (\(f = 1\)), tail exponents are poorly identified in 55 years of monthly capitalization data. On the 665-month \citet{HeKellyManela2017} primary-dealer sample, empirical Hill estimates of \(1/w_t\) are \(5.90\) (top 20\%), \(7.81\) (top 10\%) and \(8.38\) (top 5\%). Simulating \(5{,}000\) independent 665-month histories directly from our uncapped full-Kelly equilibrium (\Cref{prop:equilibrium}, \(\nu = 2\%\)) produces Hill estimates at least as large as observed in \(41.7\%\), \(37.6\%\) and \(46.1\%\) of histories at \(s = 6.4\%\) (and \(40.7\%\), \(39.0\%\), \(49.2\%\) at mean-matched \(s = 0.836\%\); top-20\% 95\% interval \([1.77, 14.96]\); \texttt{code/sdf/check\_empirical\_clearing.py}). Fifty-five years of monthly data therefore cannot reject uncapped full-Kelly dynamics via tail-exponent estimation.
+
+\begin{proposition}[Sampling Error of Integrated Tracking Variance]\label{prop:clt}
+In the setting of \Cref{thm:flow_sharpe}, when active capital holds the unconstrained GOP (\(a_t = a_t^{\mathrm{GOP}}\)), the laws of \(w_t\) are tight in \((0,1)\), and \(A_T/T \to \bar\nu > 0\) in probability,
+\begin{equation}\label{eq:clt}
+  \sqrt{T}\left(\frac{1}{2T}\int_0^T \Theta_t^2\,dt \;-\; \frac{A_T}{T}\right)
+  \;\Longrightarrow\; \mathcal{N}(0,\, 2\bar\nu).
+\end{equation}
+\end{proposition}

@@ -19,7 +19,7 @@ In discrete time, flows must be measured independently of returns to give the id
   \Delta A_t \;\equiv\; \log\!\left(1 - \frac{F^a_t}{W^a_t}\right) - \log\!\left(1 - \frac{F^m_t}{W^m_t}\right),
   \qquad A_T \;\equiv\; \sum_{t=1}^T \Delta A_t
 \end{equation}
-(with start-of-period flows \(R^i_t = W^i_t/(W^i_{t-1} + F^i_t)\), \(\Delta A_t = \log(1 + F^m_t/W^m_{t-1}) - \log(1 + F^a_t/W^a_{t-1})\)). Notice that \(A_T\) measures \emph{net relative} flows across the two pools, which coincides with direct transfers between sectors only when total market net external flows \(F^m_t\) are zero.
+(under start-of-period flows \(R^i_t = W^i_t/(W^i_{t-1} + F^i_t)\), \(\Delta A_t = \log(1 + F^m_t/W^m_{t-1}) - \log(1 + F^a_t/W^a_{t-1})\)). Note that \(A_T\) measures \emph{net relative} flows across the two pools, coinciding with direct transfers between sectors when total market net external flows \(F^m_t\) are zero.
 
 \begin{lemma}[Pathwise flow identity]\label{lem:flow}
 For every portfolio rule, every strictly positive wealth and price path (discrete time under \eqref{eq:disc_flow_def}, or continuous time under rate-based flows \eqref{eq:nu_def}, with or without price jumps) and every horizon \(T > 0\),
@@ -32,15 +32,10 @@ For every portfolio rule, every strictly positive wealth and price path (discret
 
 Equation~\eqref{eq:flow_id} is pure accounting: to hold its wealth share steady under a net relative outflow \(A_T > 0\), active capital must outgrow the market portfolio by \(A_T\). If passive investors hold the market portfolio (\(p = m\)), then \(V^a = V^m\) by clearing and \(w_T = w_0 e^{-A_T}\), recovering \citet{Sharpe1991}.
 
-Pairing \eqref{eq:flow_id} with any strictly positive deflator normalized at \(M_0 = 1\) delivers the five-term conservation identity. For any strictly positive integrable random variable \(X > 0\) on \((\Omega,\calF_T,\Plaw)\) with \(\log X \in L^1(\Plaw)\), define the normalized terminal tilt \(d\Qlaw_X/d\Plaw \equiv X/\E_0[X]\). Recall the reverse Kullback--Leibler divergence \(\DKL(\Plaw\|\Qlaw_X) \equiv \E_0[\log(d\Plaw/d\Qlaw_X)] = \log\E_0[X] - \E_0[\log X] \ge 0\). (Across horizons \(T\), the normalized terminal tilts \(\Qlaw^m_T\) need not form a consistent probability measure unless \(M_t V^m_t\) is a true martingale.)
+Pairing \eqref{eq:flow_id} with any strictly positive deflator normalized at \(M_0 = 1\) delivers the five-term conservation identity. For any strictly positive integrable random variable \(X\) with \(\log X \in L^1(\Plaw)\), write \(d\Qlaw_X/d\Plaw \equiv X/\E_0[X]\) for its normalized tilt and \(\DKL(\Plaw\|\Qlaw_X) \equiv \E_0[\log(d\Plaw/d\Qlaw_X)] = \log\E_0[X] - \E_0[\log X] \ge 0\) for reverse Kullback--Leibler divergence.\footnote{Across horizons \(T\), the normalized terminal tilts \(\Qlaw^m_T\) need not form a consistent probability measure unless \(M_t V^m_t\) is a true martingale. Throughout \Cref{thm:master_conservation}, we assume standard \(\Plaw\)-integrability of \(\log(M_{0,T}V^m_T)\), \(A_T\), \(\log(w_T/w_0)\) (which automatically implies \(\log(M_{0,T}V^a_T) \in L^1(\Plaw)\)), and of the analogous sub-pool and num{\'e}raire log-terms in parts~(b)--(c).}
 
 \begin{theorem}[Flow--Entropy--Shortfall Conservation Identity]\label{thm:master_conservation}
-Let \eqref{eq:flow_id} hold on \((\Omega,\calF_T,\Plaw)\) with \(w_0, w_T \in (0,1)\) and \(V^a_T, V^m_T > 0\) a.s., and let \(M_{0,T} > 0\) a.s.\ satisfy \(0 < \E_0[M_{0,T}V^m_T] \le 1\) and \(0 < \E_0[M_{0,T}V^a_T] \le 1\) (in particular, any strictly positive SDF or supermartingale deflator normalized at \(M_0 = 1\)), with \(\log(M_{0,T}V^m_T)\), \(A_T\) and \(\log(w_T/w_0)\) integrable under \(\Plaw\) (which implies \(\log(M_{0,T}V^a_T) \in L^1(\Plaw)\)). Define the normalized terminal tilts
-\[
-  \frac{d\Qlaw^m_T}{d\Plaw} \;\equiv\; \frac{M_{0,T}V^m_T}{\E_0[M_{0,T}V^m_T]},
-  \qquad
-  \frac{d\Qlaw^a_T}{d\Plaw} \;\equiv\; \frac{M_{0,T}V^a_T}{\E_0[M_{0,T}V^a_T]}.
-\]
+Let \eqref{eq:flow_id} hold with \(w_0, w_T \in (0,1)\) and \(V^a_T, V^m_T > 0\) a.s., and let \(M_{0,T} > 0\) a.s.\ satisfy \(0 < \E_0[M_{0,T}V^m_T] \le 1\) and \(0 < \E_0[M_{0,T}V^a_T] \le 1\) (in particular, any strictly positive SDF or supermartingale deflator normalized at \(M_0 = 1\)). Define the normalized terminal tilts \(d\Qlaw^m_T/d\Plaw \equiv M_{0,T}V^m_T/\E_0[M_{0,T}V^m_T]\) and \(d\Qlaw^a_T/d\Plaw \equiv M_{0,T}V^a_T/\E_0[M_{0,T}V^a_T]\).
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
   \item \emph{Exact five-term identity.} For every horizon \(T > 0\),
     \begin{equation}\label{eq:master_conservation}
@@ -56,22 +51,22 @@ Let \eqref{eq:flow_id} hold on \((\Omega,\calF_T,\Plaw)\) with \(w_0, w_T \in (0
       \;=\; -\E_0\big[\log(M_{0,T}V^a_T)\big] \;\ge\; 0
     \end{equation}
     vanishes if and only if \(M_{0,T}V^a_T = 1\) a.s.
-  \item \emph{Multi-pool lower bound.} Suppose total wealth contains \(K\) sub-pools with shares \(w^{(j)}_t = W^{(j)}_t/W_t \in (0,1)\), unit values \(V^{(j)}_T > 0\) a.s.\ and relative outflows \(A^{(j)}_T\) (relative to aggregate market flows) such that \(A^{(j)}_T, \log(w^{(j)}_T/w^{(j)}_0) \in L^1(\Plaw)\) and \(\E_0[M_{0,T}V^{(j)}_T] \le 1\) for each \(j\). Then
+  \item \emph{Multi-pool lower bound.} For any \(K\) sub-pools with shares \(w^{(j)}_t = W^{(j)}_t/W_t \in (0,1)\), unit values \(V^{(j)}_T > 0\) a.s., relative outflows \(A^{(j)}_T\), and \(\E_0[M_{0,T}V^{(j)}_T] \le 1\),
     \begin{equation}\label{eq:multipool_bound}
       \frac{1}{T}\,\DKL\!\big(\Plaw\,\big\|\,\Qlaw^m_T\big)
       \;+\; \frac{1}{T}\log\frac{1}{\E_0[M_{0,T}V^m_T]}
       \;\ge\; \max_{j=1,\dots,K}\left\{\frac{1}{T}\,\E_0[A^{(j)}_T] \;+\; \frac{1}{T}\,\E_0\!\left[\log\frac{w^{(j)}_T}{w^{(j)}_0}\right]\right\}.
     \end{equation}
-  \item \emph{Separation of portfolio loss and deflator choice.} When the market admits a growth-optimal (num{\'e}raire) portfolio \(V^*_T > 0\) satisfying \(\E_0[V^m_T/V^*_T] \le 1\), \(\E_0[V^a_T/V^*_T] \le 1\), \(\E_0[M_{0,T}V^*_T] \le 1\) and \(\log(V^m_T/V^*_T), \log(M_{0,T}V^*_T) \in L^1(\Plaw)\), the active wedge splits cleanly into portfolio log-growth loss plus deflator excess:
+  \item \emph{Separation of portfolio loss and deflator choice.} When the market admits a growth-optimal (num{\'e}raire) portfolio \(V^*_T > 0\) with \(\E_0[V^m_T/V^*_T] \le 1\), \(\E_0[V^a_T/V^*_T] \le 1\) and \(\E_0[M_{0,T}V^*_T] \le 1\), the active wedge splits cleanly:
     \begin{equation}\label{eq:wedge_split}
       \calW_T(M,a) \;=\; \underbrace{\E_0\!\left[\log\frac{V^*_T}{V^a_T}\right]}_{\ge\, 0\text{ (portfolio loss)}}
                          \;+\; \underbrace{\big(-\E_0\big[\log(M_{0,T}V^*_T)\big]\big)}_{\ge\, 0\text{ (deflator choice)}}.
     \end{equation}
-    In particular, for \(M^*_{0,T} = 1/V^*_T\), \(\calW_T(M^*,a) = \E_0[\log(V^*_T/V^a_T)]\), vanishing if and only if \(V^a_T = V^*_T\) a.s.
+    For \(M^*_{0,T} = 1/V^*_T\), \(\calW_T(M^*,a) = \E_0[\log(V^*_T/V^a_T)]\), vanishing iff \(V^a_T = V^*_T\) a.s.
 \end{enumerate}
 \end{theorem}
 
-The separation in~\eqref{eq:wedge_split} is essential. For a generic supermartingale deflator \(M\), \(\calW_T(M,a)\) reflects both active capital's foregone log-growth and the choice of \(M\): taking \(V^a = V^*\) and \(M_t = e^{-\delta t}/V^*_t\) (\(\delta > 0\)) adds \(\delta\) to both the deflator shortfall rate and \(\calW_T/T\) even in a market with an exact pricing kernel. Consequently, \eqref{eq:master_conservation} alone records a \emph{deflator-specific} shortfall; establishing market-wide valuation consequences requires bounding expectations uniformly across all admissible deflators, as done in \Cref{sec:breakdown}.
+The separation in~\eqref{eq:wedge_split} is essential. For an arbitrary supermartingale deflator \(M\), \(\calW_T(M,a)\) mixes active capital's foregone log-growth with the choice of \(M\): setting \(V^a = V^*\) and \(M_t = e^{-\delta t}/V^*_t\) (\(\delta > 0\)) adds \(\delta\) to both the shortfall rate and \(\calW_T/T\) even in a market with an exact pricing kernel. Equation~\eqref{eq:master_conservation} therefore records a \emph{deflator-specific} shortfall; establishing market-wide valuation consequences requires bounding expectations uniformly across all admissible deflators, as done in \Cref{sec:breakdown}.
 
 \subsection{Universal Price-of-Risk Floor and Observable Cross-Section}\label{subsec:flow_sharpe}
 
@@ -87,7 +82,7 @@ Call \(m_t - p_t\) the \emph{gap} left by passive capital and \(s_t \equiv |\sig
   \qquad
   \Theta_t \;\equiv\; |\vartheta_t| \;=\; \Big(\frac{1}{w_t} - 1\Big)s_t
 \]
-for active capital's excess position and tracking-error volatility against the market. Let \(a_t^{\mathrm{GOP}} \equiv c_t^{-1}b_t\) denote the unconstrained growth-optimal portfolio, \(\theta_t^{\mathrm{gap}} \equiv \sigma_t^\top(a_t^{\mathrm{GOP}} - m_t)\) the minimum-norm excess market price of risk relative to the \emph{log-market benchmark} \(c_t m_t\) (so \(|\theta_t^{\mathrm{gap}}|^2 = (b_t - c_t m_t)^\top c_t^{-1}(b_t - c_t m_t)\); under ordinary CAPM \(b_t = \gamma_m c_t m_t\), \(\theta_t^{\mathrm{gap}} = (\gamma_m - 1)\sigma_t^\top m_t\) is nonzero whenever \(\gamma_m \neq 1\)), and \(\kappa_t \equiv d_t^\top(b_t - c_t a_t)\).
+for active capital's excess position and tracking-error volatility against the market. Let \(a_t^{\mathrm{GOP}} \equiv c_t^{-1}b_t\) denote the unconstrained growth-optimal portfolio, \(\theta_t^{\mathrm{gap}} \equiv \sigma_t^\top(a_t^{\mathrm{GOP}} - m_t)\) the minimum-norm excess market price of risk relative to the \emph{log-market benchmark} \(c_t m_t\) (so \(|\theta_t^{\mathrm{gap}}|^2 = (b_t - c_t m_t)^\top c_t^{-1}(b_t - c_t m_t)\); under ordinary CAPM \(b_t = \gamma_m c_t m_t\), \(\theta_t^{\mathrm{gap}} = (\gamma_m - 1)\sigma_t^\top m_t\)), and \(\kappa_t \equiv d_t^\top(b_t - c_t a_t)\).
 
 The economic content of our stationary risk-price floor is elementary. To hold its wealth share steady against net outflow rate \(\nu\), active capital must outgrow the market portfolio by \(\nu\) per year in logarithmic terms; because no portfolio can outgrow the market faster than the unconstrained growth-optimal portfolio's instantaneous excess log-growth \(\tfrac{1}{2}|\theta_t^{\mathrm{gap}}|^2\), the average half-squared risk price relative to the log-market benchmark must be at least \(\E[\nu_t]\). \Cref{thm:flow_sharpe} makes this intuition exact without requiring \(\log w_t \in L^1\), portfolio optimality, or integrability of the drift wedge \(\kappa_t\).
 
@@ -99,31 +94,26 @@ Let \eqref{eq:clearing} hold in the continuous-time \(N\)-asset market with \(\i
       \frac{1}{2}\,\big|\theta_t^{\mathrm{gap}}\big|^2
       \;=\; \frac{1}{2}\,\Theta_t^2 \;+\; \kappa_t \;+\; \frac{1}{2}\,\big|\sigma_t^\top(a_t^{\mathrm{GOP}} - a_t)\big|^2 .
     \end{equation}
-  \item \emph{Universal model-free floor and stationary conservation.} Suppose \((w_t,\nu_t,\theta_t^{\mathrm{gap}},\vartheta_t)\) is stationary with \(\nu_t \in L^1\). Then for \emph{any} active portfolio \(a_t\)---requiring neither portfolio optimality nor \(\kappa_t \in L^1\)---the half-squared price of risk relative to the log-market benchmark obeys
+  \item \emph{Universal model-free floor and stationary conservation.} Suppose \((w_t,\nu_t,\theta_t^{\mathrm{gap}},\vartheta_t)\) is stationary with \(\nu_t \in L^1\). Then for \emph{any} active portfolio \(a_t\)---requiring neither optimality nor \(\kappa_t \in L^1\)---
     \begin{equation}\label{eq:hj_flow_floor}
       \frac{1}{2}\,\E\!\left[\big|\theta_t^{\mathrm{gap}}\big|^2\right]
       \;\ge\; \E[\nu_t] \;+\; \frac{1}{2}\,\E\!\left[\big|\sigma_t^\top(a_t^{\mathrm{GOP}} - a_t)\big|^2\right]
       \;\ge\; \E[\nu_t].
     \end{equation}
-    Moreover, if either (i) \(|\theta_t^{\mathrm{gap}}|^2 \in L^1\), or (ii) active capital maximizes instantaneous log-growth over a closed convex constraint set \(\calK_t \ni m_t\) (so \(b_t - c_t a_t = \lambda_t \in N_{\calK_t}(a_t)\) and the \emph{collateral rent} \(\calR_t^{\mathrm{coll}} \equiv d_t^\top\lambda_t = \kappa_t \ge 0\)), or (iii) \(\kappa_t \in L^1\), then automatically \(\Theta_t^2, \kappa_t \in L^1\),
+    Whenever (i) \(|\theta_t^{\mathrm{gap}}|^2 \in L^1\), (ii) active capital maximizes instantaneous log-growth over a closed convex set \(\calK_t \ni m_t\) (with multiplier \(\lambda_t = b_t - c_t a_t \in N_{\calK_t}(a_t)\) and \emph{collateral rent} \(\calR_t^{\mathrm{coll}} \equiv d_t^\top\lambda_t = \kappa_t \ge 0\)), or (iii) \(\kappa_t \in L^1\), automatically \(\Theta_t^2, \kappa_t \in L^1\),
     \begin{equation}\label{eq:flow_cons_cont}
       \frac{1}{2}\,\E\big[\Theta_t^2\big] \;+\; \E[\kappa_t] \;=\; \E[\nu_t],
     \end{equation}
-    and the first inequality in \eqref{eq:hj_flow_floor} holds with exact equality (attaining \(\E[\nu_t]\) if and only if \(a_t = a_t^{\mathrm{GOP}}\) a.s.). Under~(ii), \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2] = \E[\nu_t] + \tfrac{1}{2}\E[\lambda_t^\top c_t^{-1}\lambda_t]\), and whenever \(s_t > 0\) a.s., the directional gap Sharpe ratio \(\mathrm{SR}_t^{\mathrm{gap}} \equiv d_t^\top(b_t - c_t m_t)/\Theta_t = \Theta_t + \calR_t^{\mathrm{coll}}/\Theta_t\) satisfies \(\tfrac{1}{2}\E[(\mathrm{SR}_t^{\mathrm{gap}})^2] = \E[\nu_t] + \tfrac{1}{2}\E[(\calR_t^{\mathrm{coll}}/\Theta_t)^2] \ge \E[\nu_t]\).
-  \item \emph{Observable cross-sectional pricing.} If active capital maximizes \(a^\top b_t - \tfrac{1}{2}\gamma_a a^\top c_t a\) over \(\calK_t\) (\(\gamma_a > 0\)) with normal-cone multiplier \(\lambda_t \in N_{\calK_t}(a_t)\) (so \(\kappa_t = (\gamma_a - 1)d_t^\top c_t a_t + d_t^\top\lambda_t\)), clearing eliminates the unobserved passive portfolio \(p_t\):
+    and the first inequality in \eqref{eq:hj_flow_floor} holds with equality (attaining \(\E[\nu_t]\) iff \(a_t = a_t^{\mathrm{GOP}}\) a.s.). Under convex-constrained log-growth, \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2] = \E[\nu_t] + \tfrac{1}{2}\E[\lambda_t^\top c_t^{-1}\lambda_t]\), and whenever \(s_t > 0\) a.s.\ the directional gap Sharpe ratio \(\mathrm{SR}_t^{\mathrm{gap}} \equiv d_t^\top(b_t - c_t m_t)/\Theta_t\) satisfies \(\tfrac{1}{2}\E[(\mathrm{SR}_t^{\mathrm{gap}})^2] = \E[\nu_t] + \tfrac{1}{2}\E[(\calR_t^{\mathrm{coll}}/\Theta_t)^2] \ge \E[\nu_t]\).
+  \item \emph{Observable cross-sectional pricing.} If active capital maximizes \(a^\top b_t - \tfrac{1}{2}\gamma_a a^\top c_t a\) over \(\calK_t\) (\(\gamma_a > 0\)) with normal-cone multiplier \(\lambda_t \in N_{\calK_t}(a_t)\), clearing eliminates the unobserved passive portfolio \(p_t\):
     \begin{equation}\label{eq:obs_cs}
       \begin{aligned}
         b_t &\;=\; \gamma_a\,c_t m_t \;+\; \gamma_a\Big(\frac{1}{w_t} - 1\Big)c_t(m_t - p_t) \;+\; \lambda_t \\
             &\;=\; \gamma_a\,\frac{\Cov_t(dR_t, d\log V^m_t)}{dt} \;+\; \gamma_a\,\frac{\Cov_t(dR_t, d\log w_t)}{dt} \;+\; \lambda_t .
       \end{aligned}
     \end{equation}
-    When \(\gamma_a = 1\), \(m_t \in \interior(\calK_t)\) and the constraint binds (\(\lambda_t \neq 0\)), both \(\Theta_t > 0\) and \(\calR_t^{\mathrm{coll}} > 0\) hold strictly, and the \(c_t^{-1}\)-weighted GLS cross-sectional slope of \(b_t - c_t m_t\) onto \(\Cov_t(dR_t, d\log w_t)/dt\) equals \(\gamma_{\mathrm{eff},t} = 1 + \calR_t^{\mathrm{coll}}/\Theta_t^2 > 1\).
-  \item \emph{Sampling error of integrated tracking variance.} When \(a_t = a_t^{\mathrm{GOP}}\), the laws of \(w_t\) are tight in \((0,1)\) and \(A_T/T \to \bar\nu > 0\) in probability,
-    \begin{equation}\label{eq:clt}
-      \sqrt{T}\left(\frac{1}{2T}\int_0^T \Theta_t^2\,dt \;-\; \frac{A_T}{T}\right)
-      \;\Longrightarrow\; \mathcal{N}(0,\, 2\bar\nu).
-    \end{equation}
+    When \(\gamma_a = 1\), \(m_t \in \interior(\calK_t)\) and \(\lambda_t \neq 0\), both \(\Theta_t > 0\) and \(\calR_t^{\mathrm{coll}} > 0\) hold strictly, and the \(c_t^{-1}\)-weighted GLS slope of \(b_t - c_t m_t\) onto \(\Cov_t(dR_t, d\log w_t)/dt\) equals \(\gamma_{\mathrm{eff},t} = 1 + \calR_t^{\mathrm{coll}}/\Theta_t^2 > 1\).
 \end{enumerate}
 \end{theorem}
 
-Two caveats clarify the interpretation of \Cref{thm:flow_sharpe}. First, \eqref{eq:hj_flow_floor} is an equilibrium restriction rather than a one-way causal statement: net relative outflows \(\nu_t\) include intermediary dividends, performance fees, consumption and investor redemptions, all of which respond endogenously to realized profitability and balance-sheet risk. What \eqref{eq:hj_flow_floor} rules out is any stationary equilibrium pairing sustained net outflows with a small excess price of risk. Second, when \(\lambda_t = 0\), \eqref{eq:obs_cs} yields equal covariance loadings on market and capital-share innovations---precisely the two-factor intermediary pricing equation of \citet{HeKellyManela2017}---whereas binding collateral constraints (\(\lambda_t \neq 0\)) compress \(\Theta_t\), shift part of the flow bill into collateral rent \(\calR_t^{\mathrm{coll}}\), lift \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2]\) strictly above \(\E[\nu_t]\), and raise \(\gamma_{\mathrm{eff},t}\) above one. \Cref{app:collateral} develops the resulting multi-asset decomposition under time-varying collateral capacity \(L_t\) (linking aggregate premia, haircut bases and zero-beta intercepts directly to \(\E[\nu_t]\); \Cref{thm:multi_ep,cor:ep_law}) together with the elastic CRRA-passive benchmark (\Cref{tab:capped_eq}) and general-equilibrium risk-free rate (\Cref{rem:risk_free}).
+Two caveats clarify \Cref{thm:flow_sharpe}. First, \eqref{eq:hj_flow_floor} is an equilibrium restriction rather than a one-way causal statement: net relative outflows \(\nu_t\) include intermediary dividends, performance fees, consumption and investor redemptions, all of which respond endogenously to realized profitability and balance-sheet risk. What \eqref{eq:hj_flow_floor} rules out is any stationary equilibrium pairing sustained net outflows with a small excess price of risk. Second, when \(\lambda_t = 0\), \eqref{eq:obs_cs} recovers the two-factor intermediary pricing equation of \citet{HeKellyManela2017}, whereas binding collateral constraints (\(\lambda_t \neq 0\)) compress \(\Theta_t\), shift part of the flow bill into collateral rent \(\calR_t^{\mathrm{coll}}\), lift \(\tfrac{1}{2}\E[|\theta_t^{\mathrm{gap}}|^2]\) strictly above \(\E[\nu_t]\), and raise \(\gamma_{\mathrm{eff},t}\) above one. \Cref{app:collateral} develops the resulting multi-asset decomposition under time-varying collateral capacity \(L_t\) (\Cref{thm:multi_ep,cor:ep_law}), the elastic CRRA-passive benchmark (\Cref{tab:capped_eq}), the general-equilibrium risk-free rate (\Cref{rem:risk_free}), universal tail exponents (\Cref{prop:tails}) and the sampling-error CLT for integrated tracking variance (\Cref{prop:clt}).

@@ -7,7 +7,7 @@ We evaluate the framework empirically in two steps. \Cref{subsec:emp_nonlinear} 
 
 \subsection{Corporate Credit Spreads: Nonlinearity, Subsamples, and Placebos}\label{subsec:emp_nonlinear}
 
-Clearing \eqref{eq:clearing} amplifies active portfolio \emph{quantities} nonlinearly as \(a_t - m_t = (1/w_t - 1)(m_t - p_t)\) when active capital shrinks. Because mapping quantity scarcity into observable credit spreads also involves asset covariances, default losses, duration and liquidity, regressions of spreads on \(w_t\), \(1/w_t\) and squared leverage \(1/w_t^2\) (introduced as a nonlinear intermediary predictor by \citealp{HeKellyManela2017}) test a reduced-form implication rather than an exact structural identity. \Cref{tab:horse_race} and \Cref{fig:empirical_ts}(a) report this evidence across 55 years of primary-dealer capitalization (mean \(6.29\%\), range \(2.23\%\text{--}13.40\%\)).
+Clearing \eqref{eq:clearing} amplifies active portfolio \emph{quantities} nonlinearly as \(a_t - m_t = (1/w_t - 1)(m_t - p_t)\) when active capital shrinks. Mapping quantity scarcity into observable credit spreads also involves asset covariances, default losses, duration and liquidity, so regressions of spreads on \(w_t\), \(1/w_t\) and squared leverage \(1/w_t^2\) (introduced as a nonlinear intermediary predictor by \citealp{HeKellyManela2017}) test a reduced-form implication rather than an exact structural identity. \Cref{tab:horse_race} and \Cref{fig:empirical_ts}(a) report this comparison across 55 years of primary-dealer capitalization (mean \(6.29\%\), range \(2.23\%\text{--}13.40\%\)).
 
 \begin{table}[htbp]
 \centering
@@ -56,9 +56,7 @@ At the same time, two qualifications restrain strong functional-form claims:
 
 \subsection{Calibrated Finite-Threshold Distress Bounds and Crash Insurance}\label{subsec:emp_distress}
 
-A tempting shortcut to test \Cref{cor:demand}(a) directly on the \citet{HeKellyManela2017} primary-dealer series is to form \(r^B_t = w_{t-1}(r^{\mathrm{dlr}}_t - r_{f,t})\) under riskless debt and regress \(\log|r^B_t|\) on \(\log w_{t-1}\). Because \(w_{t-1}\) enters both sides, that slope equals \(1\) plus the elasticity of dealer \emph{equity} volatility identically (yielding \(\beta = 1.00\) even on pure white noise in place of returns, and proving unstable across subsamples), and applies only to dealers' own balance sheets rather than the aggregate risky market. Directly testing \Cref{rem:var_boundary}'s \(\beta = 1\) Value-at-Risk boundary instead requires independent balance-sheet risk measures such as disclosed bank VaR \citep{AdrianShin2014} or option-implied asset volatility.
-
-\Cref{thm:finite_thresh} avoids asymptotic extrapolation altogether by delivering exact finite-horizon bounds at observable capital thresholds \(\varepsilon > 0\). \Cref{tab:finite_cal} and \Cref{fig:empirical_ts}(b) evaluate \Cref{thm:finite_thresh} across realistic initial active shares \(w_0\), distress thresholds \(\varepsilon\), passive-gap volatilities \(\underline s\) and return-flow bounds \(H\) over a 10-year horizon, alongside the exact PDE physical hitting probability \(\Plaw(\tau \le 10)\) under growth-optimal clearing, the implied pricing-kernel tilt \(\Qlaw^m/\Plaw\), the binary KL entropy floor \eqref{eq:finite_kl_cond}, and the \(\varepsilon = 0\) asymptotic 10-year market valuation \(\calG_k(w_0, \underline s^2 T)\).
+While directly testing \Cref{rem:var_boundary}'s \(\beta = 1\) Value-at-Risk boundary requires independent balance-sheet risk measures such as disclosed bank VaR \citep{AdrianShin2014} or option-implied asset volatility,\footnote{Constructing synthetic dealer asset returns \(r^B_t = w_{t-1}(r^{\mathrm{dlr}}_t - r_{f,t})\) under riskless debt and regressing \(\log|r^B_t|\) on \(\log w_{t-1}\) cannot test \(\beta = 1\): because \(w_{t-1}\) enters both sides, that slope equals \(1\) plus the elasticity of dealer equity volatility identically (yielding \(\beta = 1.00\) even on pure white noise, and proving unstable across subsamples), and applies only to dealers' own balance sheets rather than the aggregate market.} \Cref{thm:finite_thresh} avoids asymptotic extrapolation altogether by delivering exact finite-horizon bounds at observable capital thresholds \(\varepsilon > 0\). \Cref{tab:finite_cal} and \Cref{fig:empirical_ts}(b) evaluate \Cref{thm:finite_thresh} across realistic initial active shares \(w_0\), distress thresholds \(\varepsilon\), passive-gap volatilities \(\underline s\) and return-flow bounds \(H\) over a 10-year horizon, alongside the exact PDE physical hitting probability \(\Plaw(\tau \le 10)\) under growth-optimal clearing, the implied pricing-kernel tilt \(\Qlaw^m/\Plaw\), the binary KL entropy floor \eqref{eq:finite_kl_cond}, and the \(\varepsilon = 0\) asymptotic 10-year market valuation \(\calG_k(w_0, \underline s^2 T)\).
 
 \begin{table}[htbp]
 \centering
@@ -89,7 +87,7 @@ Moderate intermediary scale (\(\underline s = 3.0\%\)) & \(6.3\%\) & \(2\%\) & \
 \begin{tikzpicture}
   \begin{axis}[
     labaxis,
-    width=0.46\textwidth, height=5.1cm,
+    width=0.46\textwidth, height=4.7cm,
     title={(a) Moody's BAA--AAA Spread vs.\ \(1/w_t\)},
     xlabel={Inverse active capital ratio \(1/w_t\) (deciles)},
     ylabel={BAA--AAA default spread (\%)},
@@ -111,10 +109,10 @@ Moderate intermediary scale (\(\underline s = 3.0\%\)) & \(6.3\%\) & \(2\%\) & \
 \begin{tikzpicture}
   \begin{axis}[
     labaxis,
-    width=0.46\textwidth, height=5.1cm,
+    width=0.46\textwidth, height=4.7cm,
     title={(b) Finite-Threshold Distress Floor (\(w_0{=}10\%\))},
     xlabel={Horizon \(T\) (years)},
-    ylabel={Minimum distress share \(1 - \calG_k\) (\%)},
+    ylabel={Distress share \(1 - \calG_k\) (\%)},
     xmin=1, xmax=30, ymin=0, ymax=95,
     legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny, inner sep=1.2pt, row sep=-0.5pt},
   ]
@@ -143,4 +141,4 @@ Three quantitative lessons emerge from \Cref{tab:finite_cal} and \Cref{fig:empir
   \item \emph{Direct empirical tests via crash insurance and bailout guarantees.} \Cref{thm:finite_thresh}(b) converts clearing gaps directly into a lower bound \(1 - \calG_{k_0}\) on cash-settled distress insurance paying when active capital breaches \(\varepsilon\). Comparing this bound against financial-sector index put options or primary-dealer CDS spreads provides a sharp empirical test of exact pricing---while directly engaging \citet{KellyLustigVanNieuwerburgh2016}'s finding that implicit government bailout guarantees depress sector-wide financial index put prices in systemic crises, and \citet{HeKrishnamurthy2019}'s systemic-risk calibration of crisis-entry probabilities.
 \end{enumerate}
 
-\Cref{app:empirical} extends this empirical record to three complementary diagnostics: US and global 100-portfolio equity cross-sections (where unrestricted zero-intercept fits improve strongly while structural unit-covariance slopes are rejected and block-bootstrap state differences are statistically inconclusive), a Federal Reserve Z.1 mutual-fund versus ETF accounting decomposition, and an exact Newton nested discrete log-growth comparison.
+\Cref{app:empirical} extends this record to three complementary diagnostics: US and global 100-portfolio equity cross-sections (where unrestricted fits improve strongly while unit-covariance slopes are rejected and block-bootstrap state differences are inconclusive), a Federal Reserve Z.1 mutual-fund versus ETF decomposition, and an exact Newton nested log-growth comparison.
